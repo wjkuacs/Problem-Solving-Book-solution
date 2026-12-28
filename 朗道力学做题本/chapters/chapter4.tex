@@ -1,0 +1,559 @@
+\bookchapter{4}{质点碰撞}
+\booksection{习题}
+
+\begin{problem}{§16 习题 1}{质点分裂后的飞出角关系}
+试求质点分裂后两个质点飞出角 $\theta_1$ 和 $\theta_2$ 之间的关系（在实验室参考系中）。
+\end{problem}
+\begin{solution}
+设母质点在实验室参考系（$L$ 系）中的速度为 $\vec{V}$，分裂后两子质点质量为 $m_1, m_2$。在质心参考系（$C$ 系）中，两子质点沿相反方向飞出，速度大小分别为 $v_{10}, v_{20}$，方向与 $\vec{V}$ 的夹角分别为 $\theta_{10}$ 和 $\theta_{20} = \pi - \theta_{10}$。
+
+在 $L$ 系中，两子质点飞出角 $\theta_1, \theta_2$ 与 $\theta_{10}, \theta_{20}$ 的关系为（朗道 (16.4)）：
+\[
+\tan\theta_1 = \frac{v_{10}\sin\theta_{10}}{V + v_{10}\cos\theta_{10}},
+\qquad
+\tan\theta_2 = \frac{v_{20}\sin\theta_{10}}{V - v_{20}\cos\theta_{10}}.
+\]
+由此反解 $\cos\theta_{10}$ 和 $\sin\theta_{10}$（记 $\theta_0 = \theta_{10}$、$u_1 = V/v_{10}$、$u_2 = V/v_{20}$）：
+\[
+\cos\theta_0 = -u_1\sin^2\theta_1 \pm \cos\theta_1\sqrt{1 - u_1^2\sin^2\theta_1},
+\]
+\[
+\cos\theta_0 = u_2\sin^2\theta_2 \mp \cos\theta_2\sqrt{1 - u_2^2\sin^2\theta_2}.
+\]
+两式消去 $\cos\theta_0$ 即得实验室系中两个飞出角 $\theta_1$ 与 $\theta_2$ 之间的精确关系：
+\[
+\boxed{
+\cos\theta_1\sqrt{1 - u_1^2\sin^2\theta_1} - u_1\sin^2\theta_1
+= -\cos\theta_2\sqrt{1 - u_2^2\sin^2\theta_2} + u_2\sin^2\theta_2
+}
+\]
+（当 $u_i > 1$ 时根号前可取 $\pm$）。
+
+等价地，也可由 $\cot\theta_1 = \frac{V}{v_{10}\sin\theta_0} + \cot\theta_0$ 与 $\cot\theta_2 = \frac{V}{v_{20}\sin\theta_0} - \cot\theta_0$（结合 $m_1 v_{10} = m_2 v_{20}$）消去 $\theta_0$ 得到：
+\[
+\cot\theta_0 = \frac{m_2\cot\theta_1 - m_1\cot\theta_2}{m_1 + m_2},
+\qquad
+\sin\theta_0 = \frac{V}{v_{10}}\frac{m_1 + m_2}{m_1}\frac{\sin\theta_1\sin\theta_2}{\sin(\theta_1 + \theta_2)},
+\]
+代入 $1 + \cot^2\theta_0 = \sin^{-2}\theta_0$ 即得
+\[
+\boxed{
+\frac{V^2}{v_{10}^2}\frac{(m_1 + m_2)^2}{m_1^2}\sin^2\theta_1\sin^2\theta_2
+= \frac{\sin^2(\theta_1 + \theta_2)}{1 + \left(\frac{m_2\cot\theta_1 - m_1\cot\theta_2}{m_1 + m_2}\right)^2}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§16 习题 2}{质点分裂后的飞出方向分布}
+试求实验室参考系中分裂后的质点的飞出方向分布。
+\end{problem}
+\begin{solution}
+在质心参考系（$C$ 系）中，若分裂是各向同性的，则质点飞入立体角元 $\dd o_0 = 2\pi\sin\theta_0\,\dd\theta_0$ 的概率为
+\[
+\dd w = \frac{\dd o_0}{4\pi} = \frac{1}{2}\sin\theta_0\,\dd\theta_0 = -\frac{1}{2}\,\dd(\cos\theta_0).
+\]
+在实验室参考系（$L$ 系）中，由于绕 $\vec{V}$ 轴对称，方位角不变，仅极角 $\theta$（这里略去下标 1）与 $\theta_0$ 满足
+\[
+\tan\theta = \frac{v_0\sin\theta_0}{V + v_0\cos\theta_0}
+\implies \cos\theta_0 = -\frac{V}{v_0}\sin^2\theta \pm \cos\theta\sqrt{1 - \frac{V^2}{v_0^2}\sin^2\theta}.
+\]
+对 $\cos\theta$ 求导得 $\frac{\dd(\cos\theta_0)}{\dd(\cos\theta)}$：
+\[
+\frac{\dd(\cos\theta_0)}{\dd(\cos\theta)}
+= \frac{2V}{v_0}\cos\theta \pm \frac{1 - 2\frac{V^2}{v_0^2}\sin^2\theta + \frac{V^2}{v_0^2}}{\sqrt{1 - \frac{V^2}{v_0^2}\sin^2\theta}}
+= \frac{2V}{v_0}\cos\theta \pm \frac{1 + \frac{V^2}{v_0^2}\cos 2\theta}{\sqrt{1 - \frac{V^2}{v_0^2}\sin^2\theta}}.
+\]
+令 $\gamma = V/v_0$，则概率密度为 $\dd w = \frac{1}{2}\left|\frac{\dd(\cos\theta_0)}{\dd(\cos\theta)}\right|\frac{\dd o}{2\pi}$：
+
+\begin{enumerate}
+\item 当 $V < v_0$（$\gamma < 1$）时，$\theta$ 可取 $[0, \pi]$ 全部角度，且每个 $\theta$ 仅对应一个 $\theta_0$（取正号）：
+\[
+\boxed{
+\dd w = \frac{\dd o}{4\pi}\left[2\gamma\cos\theta + \frac{1 + \gamma^2\cos 2\theta}{\sqrt{1 - \gamma^2\sin^2\theta}}\right].
+}
+\]
+
+\item 当 $V > v_0$（$\gamma > 1$）时，$\theta$ 限制在 $0 \le \theta \le \theta_{\max}$（$\sin\theta_{\max} = 1/\gamma = v_0/V$）内，且每个 $\theta$ 对应两个 $\theta_0$ 值（分别取 $+$、$-$ 号），概率分布为两支贡献之和（$2\gamma\cos\theta$ 项相消）：
+\[
+\boxed{
+\dd w = \frac{\dd o}{2\pi}\frac{1 + \gamma^2\cos 2\theta}{\sqrt{1 - \gamma^2\sin^2\theta}}
+\qquad \left(\sin\theta \le \frac{v_0}{V}\right).
+}
+\]
+注意在最大角 $\theta = \theta_{\max}$ 处分布发散，但积分仍然收敛。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§16 习题 3}{质点分裂后飞出夹角的取值范围}
+试求在实验室参考系中两个分裂后的质点飞出方向之间夹角 $\theta$ 的取值范围。
+\end{problem}
+\begin{solution}
+设两子质点在 $C$ 系中的速度大小为 $v_{10}, v_{20}$，母质点在 $L$ 系中的速度为 $V$。两个子质点在 $L$ 系中的速度为
+\[
+\vec{v}_1 = \vec{V} + \vec{v}_{10},\qquad \vec{v}_2 = \vec{V} + \vec{v}_{20},
+\]
+其中 $\vec{v}_{10}$ 与 $\vec{v}_{20}$ 反向（夹角为 $\pi$）。令 $\theta_0$ 为 $\vec{v}_{10}$ 与 $\vec{V}$ 的夹角，夹角 $\theta = \theta_1 + \theta_2$ 满足
+\[
+\cos\theta = \frac{\vec{v}_1\cdot\vec{v}_2}{v_1 v_2}
+= \frac{V^2 - v_{10}v_{20} + V(v_{10} - v_{20})\cos\theta_0}{\sqrt{(V^2 + v_{10}^2 + 2Vv_{10}\cos\theta_0)(V^2 + v_{20}^2 - 2Vv_{20}\cos\theta_0)}}.
+\]
+记夹角 $\theta = \theta_1 + \theta_2$，利用叉乘 $|\vec{v}_1 \times \vec{v}_2| = V(v_{10} + v_{20})\sin\theta_0$ 与点乘 $\vec{v}_1\cdot\vec{v}_2$，令 $u = \cos\theta_0 \in [-1, 1]$，则
+\[
+\tan\theta = \frac{V(v_{10} + v_{20})\sqrt{1 - u^2}}{V^2 - v_{10}v_{20} + V(v_{10} - v_{20})u}.
+\]
+记 $a = V^2 - v_{10}v_{20}$、$b = V(v_{10} - v_{20})$。对 $u$ 求导并令分子为零，得驻点：
+\[
+\frac{-u}{1-u^2}(a + bu) - b = 0 \implies u_* = -\frac{b}{a} = \frac{V(v_{20} - v_{10})}{V^2 - v_{10}v_{20}}.
+\]
+注意到 $a^2 - b^2 = (V^2 - v_{10}^2)(V^2 - v_{20}^2)$，故 $|u_*| \le 1$ 当且仅当 $V < \min(v_{10}, v_{20})$ 或 $V > \max(v_{10}, v_{20})$。将 $u_* = -b/a$ 代回 $\tan\theta$，得到极值满足
+\[
+\tan\theta_* = \frac{V(v_{10} + v_{20})\,\mathrm{sgn}(a)}{\sqrt{(V^2 - v_{10}^2)(V^2 - v_{20}^2)}}.
+\]
+
+据此可以完整地分类写出 $\theta$ 的取值范围（不妨设 $v_{10} < v_{20}$）：
+\begin{enumerate}
+\item 若 $V < v_{10} < v_{20}$：有 $a < 0$，$u_* \in (-1,1)$，夹角取钝角区间
+\[
+\boxed{
+\theta_{\min} \le \theta \le \pi,
+\qquad \text{其中}\ \tan\theta_{\min} = -\frac{V(v_{10} + v_{20})}{\sqrt{(v_{10}^2 - V^2)(v_{20}^2 - V^2)}}\quad\bigl(\frac{\pi}{2} < \theta_{\min} < \pi\bigr).
+}
+\]
+\item 若 $v_{10} < V < v_{20}$：此时 $|u_*| > 1$，$\tan\theta$ 单调变化，当 $u = -1$ 时 $\theta = \pi$，当 $u = +1$ 时 $\theta = 0$，故
+\[
+\boxed{0 \le \theta \le \pi.}
+\]
+\item 若 $V > v_{20} > v_{10}$：有 $a > 0$，$u_* \in (-1,1)$，夹角取锐角区间
+\[
+\boxed{
+0 \le \theta \le \theta_{\max},
+\qquad \text{其中}\ \tan\theta_{\max} = \frac{V(v_{10} + v_{20})}{\sqrt{(V^2 - v_{10}^2)(V^2 - v_{20}^2)}}\quad\bigl(0 < \theta_{\max} < \frac{\pi}{2}\bigr).
+}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§17 习题}{弹性碰撞后的速度表示}
+运动质点 $m_1$ 和静止质点 $m_2$ 发生碰撞，试用实验室参考系中的偏角表示两个质点碰撞后的速度。
+\end{problem}
+\begin{solution}
+设碰撞前质点 $m_1$ 的速度为 $v_{10}$，$m_2$ 静止。碰撞后在实验室参考系中，两质点的速度分别为 $v_1', v_2'$，它们与入射方向（$\vec{v}_{10}$）的偏转角分别为 $\theta_1, \theta_2$。
+
+由动量守恒和能量守恒：
+\[
+m_1 v_1'\sin\theta_1 = m_2 v_2'\sin\theta_2,
+\]
+\[
+m_1 v_1'\cos\theta_1 + m_2 v_2'\cos\theta_2 = m_1 v_{10},
+\]
+\[
+\frac{1}{2}m_1 v_1'^2 + \frac{1}{2}m_2 v_2'^2 = \frac{1}{2}m_1 v_{10}^2.
+\]
+
+\textbf{求 $v_2'$（用 $\theta_2$ 表示）：} 质心系中两质点速度为 $V = \frac{m_1}{m_1+m_2}v_{10}$，故 $m_2$ 在质心系中的碰撞前后速度大小均等于 $V$，其实验室系速度满足几何关系（等腰三角形）
+\[
+\boxed{v_2' = \frac{2m_1}{m_1 + m_2}v_{10}\cos\theta_2.}
+\]
+（也可将前两式写为 $m_1\vec{v}_1' = m_1\vec{v}_{10} - m_2\vec{v}_2'$，平方后代入能量守恒直接得到 $m_2 v_2'^2\bigl(\frac{m_2}{m_1} + 1\bigr) = 2m_2 v_{10}v_2'\cos\theta_2$，同样立即得上式。）
+
+\textbf{求 $v_1'$（用 $\theta_1$ 表示）：} 将前两式改写为 $m_2\vec{v}_2' = m_1(\vec{v}_{10} - \vec{v}_1')$，平方后代入能量守恒 $m_2 v_2'^2 = m_1(v_{10}^2 - v_1'^2)$：
+\[
+m_1^2(v_{10}^2 + v_1'^2 - 2v_{10}v_1'\cos\theta_1) = m_1 m_2(v_{10}^2 - v_1'^2).
+\]
+整理为关于 $v_1'$ 的二次方程：
+\[
+(m_1 + m_2)v_1'^2 - 2m_1 v_{10}\cos\theta_1\,v_1' + (m_1 - m_2)v_{10}^2 = 0.
+\]
+解得
+\[
+\boxed{
+v_1' = v_{10}\frac{m_1\cos\theta_1 \pm \sqrt{m_2^2 - m_1^2\sin^2\theta_1}}{m_1 + m_2}.
+}
+\]
+当 $m_1 < m_2$ 时，只取正号（使 $v_1' > 0$）；当 $m_1 > m_2$ 时，偏角满足 $\sin\theta_1 \le m_2/m_1$，根号前可取正号或负号（对应两个可能的质心系散射角）。
+\end{solution}
+
+\begin{problem}{§18 习题 1}{刚性球散射的有效截面}
+试求质点在半径为 $a$ 的刚性球上散射的有效截面（即作用规律是当 $r < a$ 时 $U = \infty$，当 $r > a$ 时 $U = 0$）。
+\end{problem}
+\begin{solution}
+质点与半径为 $a$ 的固定刚性球作弹性碰撞，碰撞时遵循反射定律（入射角等于反射角）。若瞄准距离为 $\rho$，则当 $\rho > a$ 时质点不与球碰撞，散射角 $\chi = 0$。当 $\rho \le a$ 时，入射角 $\alpha$ 满足
+\[
+\sin\alpha = \frac{\rho}{a}.
+\]
+由反射定律，入射方向与出射方向的夹角（散射角 $\chi$）为
+\[
+\chi = \pi - 2\alpha \implies \alpha = \frac{\pi - \chi}{2}.
+\]
+因此瞄准距离与散射角的关系为
+\[
+\rho = a\sin\frac{\pi - \chi}{2} = a\cos\frac{\chi}{2}.
+\]
+求导得
+\[
+\left|\frac{\dd\rho}{\dd\chi}\right| = \frac{a}{2}\sin\frac{\chi}{2}.
+\]
+代入微分有效截面公式 $\dd\sigma = 2\pi\rho\left|\frac{\dd\rho}{\dd\chi}\right|\dd\chi = \frac{\rho}{\sin\chi}\left|\frac{\dd\rho}{\dd\chi}\right|\dd o$：
+\[
+\dd\sigma = 2\pi\left(a\cos\frac{\chi}{2}\right)\left(\frac{a}{2}\sin\frac{\chi}{2}\right)\dd\chi
+= \frac{\pi a^2}{2}\sin\chi\,\dd\chi
+= \frac{a^2}{4}\,\dd o.
+\]
+即刚性球散射是\textbf{各向同性}的：
+\[
+\boxed{\dd\sigma = \frac{a^2}{4}\,\dd o,\qquad \sigma = \int \dd\sigma = \pi a^2.}
+\]
+总散射截面正好等于球的截面积 $\pi a^2$。
+\end{solution}
+
+\begin{problem}{§18 习题 2}{刚性球散射截面与能量损失的关系}
+在 §18 习题 1 同样情况下，试将有效截面表示为散射质点损失能量 $\varepsilon$ 的函数。
+\end{problem}
+\begin{solution}
+设入射质点质量为 $m_1$、初动能为 $E_0 = \frac{1}{2}m_1 v_\infty^2$，刚性球（靶粒子）质量为 $m_2$ 且碰撞前静止。记约化质量 $\mu = \frac{m_1 m_2}{m_1 + m_2}$。
+
+在质心系中，刚性球散射为各向同性散射，微分截面为
+\[
+\dd\sigma = \frac{a^2}{4}\,\dd o = \frac{\pi a^2}{2}\sin\chi\,\dd\chi.
+\]
+碰撞后质点 $m_1$ 损失的能量 $\varepsilon$（即靶粒子 $m_2$ 获得的动能）由朗道 (17.6) 给出：
+\[
+\varepsilon = \frac{2m_1 m_2}{(m_1 + m_2)^2}E_0(1 - \cos\chi)
+= \varepsilon_{\max}\sin^2\frac{\chi}{2},
+\]
+其中最大可能能量损失为
+\[
+\varepsilon_{\max} = \frac{4m_1 m_2}{(m_1 + m_2)^2}E_0.
+\]
+对上式微分得
+\[
+\dd\varepsilon = \frac{\varepsilon_{\max}}{2}\sin\chi\,\dd\chi
+\implies \sin\chi\,\dd\chi = \frac{2\,\dd\varepsilon}{\varepsilon_{\max}}.
+\]
+代入微分截面表达式即得
+\[
+\boxed{
+\dd\sigma = \pi a^2\frac{\dd\varepsilon}{\varepsilon_{\max}}
+= \frac{\pi a^2(m_1 + m_2)^2}{4m_1 m_2 E_0}\,\dd\varepsilon
+\qquad \bigl(0 \le \varepsilon \le \varepsilon_{\max}\bigr).
+}
+\]
+可见能量损失在 $[0, \varepsilon_{\max}]$ 内均匀分布。
+\end{solution}
+
+\begin{problem}{§18 习题 3}{幂律势散射截面对速度的依赖关系}
+在场 $U \sim r^{-n}$ 内散射的质点，其有效截面对速度 $v_\infty$ 的依赖关系是什么？
+\end{problem}
+\begin{solution}
+利用 §10 的力学相似律。设坐标缩放因子为 $\alpha$，时间缩放因子为 $\beta$，则势能 $U \sim r^{-n}$ 的变换因子为 $\alpha^{-n}$，动能 $T \sim (\alpha/\beta)^2$ 的变换因子为 $\alpha^2/\beta^2$。
+
+要使运动方程保持不变，须有
+\[
+\frac{\alpha^2}{\beta^2} = \alpha^{-n} \implies \beta = \alpha^{1 + n/2}.
+\]
+此时无穷远处速度 $v_\infty \sim \alpha/\beta$ 与有效截面 $\sigma \sim \alpha^2$ 分别按如下规律缩放：
+\[
+\frac{v_\infty'}{v_\infty} = \frac{\alpha}{\beta} = \alpha^{-n/2} \implies \alpha \propto v_\infty^{-2/n}.
+\]
+因此有效截面（与长度的平方成正比）对速度的依赖关系为
+\[
+\boxed{\sigma \propto \alpha^2 \propto v_\infty^{-4/n}.}
+\]
+例如对库仑场 $n = 1$，有 $\sigma \propto v_\infty^{-4}$（与卢瑟福公式一致）。
+\end{solution}
+
+\begin{problem}{§18 习题 4}{反平方吸引势的坠落截面}
+试求“坠落”至场 $U = -\alpha / r^2$ 中心的质点的有效截面。
+\end{problem}
+\begin{solution}
+设质点质量为 $m$，从无穷远处以速度 $v_\infty$ 和瞄准距离 $\rho$ 射入吸引势场 $U(r) = -\frac{\alpha}{r^2}$（$\alpha > 0$）。其能量与角动量分别为
+\[
+E = \frac{1}{2}mv_\infty^2,\qquad M = mv_\infty\rho.
+\]
+有效势能为
+\[
+U_{\mathrm{eff}}(r) = \frac{M^2}{2mr^2} - \frac{\alpha}{r^2} = \frac{M^2 - 2m\alpha}{2mr^2}.
+\]
+由 §15 习题 2 的分析可知，质点能够“坠落”到中心（$r \to 0$）的充要条件是 $U_{\mathrm{eff}}(r) \le 0$，即
+\[
+M^2 < 2m\alpha \implies m^2 v_\infty^2\rho^2 < 2m\alpha \implies \rho < \rho_{\max} = \sqrt{\frac{2\alpha}{mv_\infty^2}}.
+\]
+因此，发生坠落的有效截面为
+\[
+\boxed{\sigma = \pi\rho_{\max}^2 = \frac{2\pi\alpha}{mv_\infty^2} = \frac{\pi\alpha}{E}.}
+\]
+\end{solution}
+
+\begin{problem}{§18 习题 5}{高次反幂吸引势的坠落截面}
+试求“坠落”至场 $U = -\alpha / r^n$（$n > 2$，$\alpha > 0$）中心的质点的有效截面。
+\end{problem}
+\begin{solution}
+有效势能为
+\[
+U_{\mathrm{eff}}(r) = \frac{M^2}{2mr^2} - \frac{\alpha}{r^n},
+\qquad M = mv_\infty\rho = \sqrt{2mE}\,\rho.
+\]
+因为 $n > 2$，当 $r \to 0$ 时 $U_{\mathrm{eff}} \to -\infty$，当 $r \to \infty$ 时 $U_{\mathrm{eff}} \to 0^+$，中间存在一个极大值（势垒顶）。质点发生坠落的条件是入射能量 $E > U_{\mathrm{eff}}(r_0)$，临界瞄准距离 $\rho_{\max}$ 对应势垒顶恰好等于 $E$，即同时满足：
+\[
+U_{\mathrm{eff}}(r_0) = E,\qquad U_{\mathrm{eff}}'(r_0) = 0.
+\]
+由第二个方程：
+\[
+-\frac{M^2}{mr_0^3} + \frac{n\alpha}{r_0^{n+1}} = 0 \implies \frac{M^2}{mr_0^2} = \frac{n\alpha}{r_0^n}.
+\]
+代入第一个方程：
+\[
+\frac{n\alpha}{2r_0^n} - \frac{\alpha}{r_0^n} = E \implies \frac{(n-2)\alpha}{2r_0^n} = E
+\implies r_0 = \left(\frac{n-2}{2}\frac{\alpha}{E}\right)^{1/n}.
+\]
+再代回 $M_{\max}^2 = 2mE\rho_{\max}^2 = n m\alpha r_0^{2-n}$，得
+\[
+\rho_{\max}^2 = \frac{n\alpha}{2E}\,r_0^{2-n}
+= \frac{n}{2}\frac{\alpha}{E}\left(\frac{n-2}{2}\frac{\alpha}{E}\right)^{\frac{2}{n}-1}
+= \frac{n}{n-2}\left(\frac{n-2}{2}\frac{\alpha}{E}\right)^{2/n}.
+\]
+因此坠落有效截面为
+\[
+\boxed{
+\sigma = \pi\rho_{\max}^2
+= \pi\,\frac{n}{n-2}\left[\frac{(n-2)\alpha}{2E}\right]^{2/n}
+= \pi\,\frac{n}{n-2}\left[\frac{(n-2)\alpha}{mv_\infty^2}\right]^{2/n}.
+}
+\]
+（当 $n \to 2^+$ 时，$\left(\frac{n-2}{2}\right)^{2/n - 1} \to 1$，退化为 §18 习题 4 的结果 $\sigma = \pi\alpha/E$。）
+\end{solution}
+
+\begin{problem}{§18 习题 6}{质点落向引力球体表面的有效截面}
+质点（质量为 $m_1$）落向球体（质量为 $m_2$，半径为 $R$）表面，它们之间的引力符合牛顿定律，试求有效截面。
+\end{problem}
+\begin{solution}
+在质心系中，问题等价于约化质量为 $\mu = \frac{m_1 m_2}{m_1 + m_2}$ 的质点在牛顿引力势 $U(r) = -\frac{\alpha}{r}$（$\alpha = G m_1 m_2$）中运动，并要求其最小距离 $r_{\min} \le R$。
+
+质点从无穷远处以相对速度 $v_\infty$ 和瞄准距离 $\rho$ 射入，能量与角动量为
+\[
+E = \frac{1}{2}\mu v_\infty^2,\qquad M = \mu v_\infty \rho.
+\]
+临界情况为轨道恰好与球面相切，即 $r_{\min} = R$ 且 $\dot{r}(R) = 0$。由能量守恒：
+\[
+\frac{M_{\max}^2}{2\mu R^2} - \frac{\alpha}{R} = E
+\implies \frac{\mu v_\infty^2 \rho_{\max}^2}{2R^2} - \frac{G m_1 m_2}{R} = \frac{1}{2}\mu v_\infty^2.
+\]
+两边同除以 $\frac{1}{2}\mu v_\infty^2$（注意 $\frac{m_1 m_2}{\mu} = m_1 + m_2$），解得
+\[
+\rho_{\max}^2 = R^2\left(1 + \frac{2G(m_1 + m_2)}{R v_\infty^2}\right).
+\]
+因此落向球体表面的有效截面为
+\[
+\boxed{
+\sigma = \pi\rho_{\max}^2 = \pi R^2\left(1 + \frac{2G(m_1 + m_2)}{R v_\infty^2}\right).
+}
+\]
+当 $m_1 \ll m_2$ 时，即退化为 $\sigma = \pi R^2\bigl(1 + \frac{2Gm_2}{Rv_\infty^2}\bigr)$（“引力聚焦”效应）。
+\end{solution}
+
+\begin{problem}{§18 习题 7}{由有效截面反推散射势场（飞尔萨夫公式）}
+给定能量 $E$ 时，已知有效截面与散射角的函数关系，试求散射场的形式 $U(r)$。假设 $U(r)$ 是 $r$ 的单调递减函数（排斥场），并且 $U(0) > E$，$U(\infty) = 0$（O.~B.~飞尔萨夫，1953）。
+\end{problem}
+\begin{solution}
+由于 $U(r)$ 是单调递减的排斥势，$\rho(\chi)$ 也是单调递减函数，故已知截面 $\sigma(\chi) = \int_\chi^\pi \dd\sigma = \pi\rho^2(\chi)$ 即可唯一确定反函数 $\chi(\rho)$。
+
+由朗道 (18.4)，散射角 $\chi(\rho)$ 为
+\[
+\chi(\rho) = \pi - 2\int_{r_{\min}}^\infty \frac{\rho\,\dd r}{r^2\sqrt{1 - \frac{U(r)}{E} - \frac{\rho^2}{r^2}}}.
+\]
+引入变量 $s = r\sqrt{1 - \frac{U(r)}{E}}$（由假设，当 $r$ 从 $r_{\min}$ 增至 $\infty$ 时，$s$ 从 $\rho$ 单调增至 $\infty$），并将 $r$ 视为 $s$ 的函数，即写为 $\ln\frac{r}{s}$ 的形式。
+
+利用阿贝尔积分变换，将 $\chi(\rho)$ 两边乘以 $\frac{\dd\rho}{\sqrt{\rho^2 - s^2}}$ 并对 $\rho$ 从 $s$ 到 $\infty$ 积分：
+\[
+\int_s^\infty \frac{\chi(\rho)\,\dd\rho}{\sqrt{\rho^2 - s^2}}
+= \int_s^\infty \frac{\pi\,\dd\rho}{\sqrt{\rho^2 - s^2}}
+- 2\int_s^\infty \frac{\rho\,\dd\rho}{\sqrt{\rho^2 - s^2}}\int_{r_{\min}(\rho)}^\infty \frac{\dd r}{r^2\sqrt{1 - \frac{U(r)}{E} - \frac{\rho^2}{r^2}}}.
+\]
+（为避免上界发散，取上限 $R \gg s$ 后再令 $R \to \infty$。）交换积分次序，对内层 $\rho$ 积分：设 $u = \rho^2$，令 $a = s^2$，$b = r^2\bigl(1 - U(r)/E\bigr)$，则
+\[
+\int_a^b \frac{\dd u}{\sqrt{(u - a)(b - u)}} = \pi.
+\]
+（具体计算：$2\int_{\sqrt{a}}^{\sqrt{b}}\frac{\rho\,\dd\rho}{\sqrt{(\rho^2-a)(b-\rho^2)}} = \pi$。）于是当 $R \gg s$ 时，第一项为
+\[
+\pi\int_s^R \frac{\dd\rho}{\sqrt{\rho^2 - s^2}} = \pi\operatorname{arccosh}\frac{R}{s} \simeq \pi\ln\frac{2R}{s}.
+\]
+在第二项中，对于 $r < R$（即 $b < R^2$）的部分，内层积分给出 $\pi$，贡献为 $-\pi\int_{r(s)}^R \frac{\dd r}{r} = -\pi\ln\frac{R}{r(s)}$；对于 $r > R$ 的尾部（$U(r)\to 0$，故 $b \simeq r^2$），内层积分为 $\arcsin\sqrt{\frac{R^2-s^2}{r^2-s^2}} \simeq \arcsin(R/r)$，作代换 $x = R/r$ 后贡献为
+\[
+-2\int_0^1 \frac{\arcsin x}{x}\,\dd x = -\pi\ln 2,
+\]
+恰好与第一项中的 $+\pi\ln 2$ 抵消。合并并令 $R \to \infty$，得到
+\[
+\int_s^\infty \frac{\chi(\rho)\,\dd\rho}{\sqrt{\rho^2 - s^2}} = \pi\ln\frac{r(s)}{s}.
+\]
+
+因此，我们严格证得飞尔萨夫公式：
+\[
+\boxed{
+\frac{r(s)}{s} = \exp\!\left[\frac{1}{\pi}\int_s^\infty \frac{\chi(\rho)\,\dd\rho}{\sqrt{\rho^2 - s^2}}\right],
+\qquad
+U(r) = E\left(1 - \frac{s^2}{r^2}\right).
+}
+\]
+由上式即可参数化（以 $s$ 为参数）唯一确定散射势场 $U(r)$。
+\end{solution}
+
+\begin{problem}{§19 习题 1}{反平方排斥势的有效散射截面}
+试求在场 $U = \alpha / r^2$（$\alpha > 0$）中散射的有效截面。
+\end{problem}
+\begin{solution}
+由朗道 (18.4)，散射角 $\chi$ 与瞄准距离 $\rho$ 的关系为
+\[
+\chi = \pi - 2\int_{r_{\min}}^\infty \frac{\rho\,\dd r}{r^2\sqrt{1 - \frac{\alpha}{Er^2} - \frac{\rho^2}{r^2}}}.
+\]
+作代换 $u = \frac{1}{r}$（$\dd u = -\frac{\dd r}{r^2}$），上限为 $u_{\max} = \frac{1}{\sqrt{\rho^2 + \alpha/E}}$：
+\[
+\int_0^{u_{\max}} \frac{\rho\,\dd u}{\sqrt{1 - (\rho^2 + \alpha/E)u^2}}
+= \frac{\rho}{\sqrt{\rho^2 + \alpha/E}}\arcsin(1)
+= \frac{\pi}{2}\frac{\rho}{\sqrt{\rho^2 + \alpha/E}}.
+\]
+代入散射角公式得
+\[
+\chi = \pi\left(1 - \frac{\rho}{\sqrt{\rho^2 + \alpha/E}}\right).
+\]
+由此反解 $\rho^2$：
+\[
+\frac{\rho^2}{\rho^2 + \alpha/E} = \left(1 - \frac{\chi}{\pi}\right)^2
+\implies
+\rho^2 = \frac{\alpha}{E}\frac{(\pi - \chi)^2}{\pi^2 - (\pi - \chi)^2}
+= \frac{\alpha}{E}\frac{(\pi - \chi)^2}{\chi(2\pi - \chi)}.
+\]
+对 $\chi$ 求导：
+\[
+\frac{\dd(\rho^2)}{\dd\chi}
+= \frac{\alpha}{E}\frac{-2\pi^2(\pi - \chi)}{\chi^2(2\pi - \chi)^2}.
+\]
+代入有效截面公式 $\dd\sigma = \frac{\pi}{\sin\chi}\left|\frac{\dd(\rho^2)}{\dd\chi}\right|\dd o$（注意到 $2\pi\rho\,\dd\rho = \pi\,\dd(\rho^2)$）：
+\[
+\boxed{
+\dd\sigma = \frac{2\pi^3\alpha}{E}\frac{\pi - \chi}{\chi^2(2\pi - \chi)^2\sin\chi}\,\dd o.
+}
+\]
+\end{solution}
+
+\begin{problem}{§19 习题 2}{球形势阱散射的有效截面}
+试求被半径为 $a$、深度为 $U_0$ 的球形势阱（即当 $r > a$ 时 $U = 0$，当 $r < a$ 时 $U = -U_0$ 的势场）散射的有效截面。
+\end{problem}
+\begin{solution}
+球形势阱对质点运动的作用等价于光在半径为 $a$、折射率为
+\[
+n = \frac{v_{\mathrm{in}}}{v_{\infty}} = \sqrt{1 + \frac{U_0}{E}} > 1
+\]
+的透明介质球中的折射（见 §7 习题）。
+
+当瞄准距离 $\rho > a$ 时，质点不进入势阱，散射角 $\chi = 0$。当 $\rho \le a$ 时，设在球面处的入射角为 $\alpha$、折射角为 $\beta$，则
+\[
+\sin\alpha = \frac{\rho}{a},\qquad \sin\beta = \frac{\sin\alpha}{n} = \frac{\rho}{na}.
+\]
+质点在球内沿直线穿过，出射时在另一边界再次发生折射，总偏转角（散射角 $\chi$）为
+\[
+\chi = 2(\alpha - \beta) \implies \frac{\chi}{2} = \alpha - \beta.
+\]
+由于 $n > 1$，$\alpha > \beta$，故 $\chi > 0$。当 $\rho$ 从 $0$ 增至 $a$ 时，$\chi$ 从 $0$ 单调增至 $\chi_{\max} = 2\bigl(\frac{\pi}{2} - \arcsin\frac{1}{n}\bigr) = 2\arccos\frac{1}{n}$。
+
+由 $\sin\beta = \frac{1}{n}\sin\alpha$ 与 $\beta = \alpha - \frac{\chi}{2}$ 展开：
+\[
+\sin\alpha\cos\frac{\chi}{2} - \cos\alpha\sin\frac{\chi}{2} = \frac{1}{n}\sin\alpha
+\implies
+\tan\alpha = \frac{\sin(\chi/2)}{\cos(\chi/2) - 1/n}.
+\]
+由此得到 $\rho^2 = a^2\sin^2\alpha$：
+\[
+\rho^2 = a^2\frac{\sin^2(\chi/2)}{\sin^2(\chi/2) + \bigl(\cos(\chi/2) - 1/n\bigr)^2}
+= a^2\frac{n^2\sin^2(\chi/2)}{n^2 + 1 - 2n\cos(\chi/2)}.
+\]
+对 $\chi$ 求导（记 $D = n^2 + 1 - 2n\cos(\chi/2)$）：
+\[
+\frac{\dd(\rho^2)}{\dd\chi}
+= a^2 n^2 \frac{\sin(\chi/2)\cos(\chi/2)\,D - n\sin^3(\chi/2)}{D^2}
+= a^2 n^2 \frac{\sin(\chi/2)\bigl[n\cos(\chi/2) - 1\bigr]\bigl[n - \cos(\chi/2)\bigr]}{D^2}.
+\]
+代入微分有效截面公式 $\dd\sigma = \frac{\pi}{\sin\chi}\left|\frac{\dd(\rho^2)}{\dd\chi}\right|\dd o$（利用 $\sin\chi = 2\sin\frac{\chi}{2}\cos\frac{\chi}{2}$）：
+\[
+\boxed{
+\dd\sigma = \frac{\pi a^2 n^2}{2\cos(\chi/2)}
+\frac{\bigl[n\cos(\chi/2) - 1\bigr]\bigl[n - \cos(\chi/2)\bigr]}{\bigl[n^2 + 1 - 2n\cos(\chi/2)\bigr]^2}\,\dd o,
+}
+\]
+其中 $n = \sqrt{1 + U_0/E}$，散射角范围为 $0 \le \chi \le 2\arccos(1/n)$。（总截面显然为 $\sigma = \pi a^2$。）
+\end{solution}
+
+\begin{problem}{§20 习题 1}{小角度散射公式的推导}
+试由公式 (18.4) 推导公式 (20.3)。
+\end{problem}
+\begin{solution}
+朗道 (18.4) 给出的精确散射角公式为
+\[
+\chi(\rho) = \pi - 2\int_{r_{\min}}^\infty \frac{\rho\,\dd r}{r^2\sqrt{1 - \frac{\rho^2}{r^2} - \frac{U(r)}{E}}}.
+\]
+在小角度散射情况下，$|U(r)| \ll E$，故 $r_{\min} \approx \rho$。直接对被积函数按 $U/E$ 展开会导致在 $r = \rho$ 处出现不可积的奇点。为避免奇点，将 $r$ 改为以 $u = \sqrt{r^2 - \rho^2}$ 或直接按 $\delta = \rho/r$ 的方式分部处理。
+
+将积分写成关于 $U$ 的微商形式：
+\[
+\int_{r_{\min}}^\infty \frac{\rho\,\dd r}{r^2\sqrt{1 - \frac{\rho^2}{r^2} - \frac{U(r)}{E}}}
+= \int_{r_{\min}}^\infty \frac{\rho\,\dd r}{r\sqrt{r^2 - \rho^2 - r^2 U/E}}.
+\]
+作变量替换 $y = r\sqrt{1 - U(r)/E}$（使积分下限恰为 $y_{\min} = \rho$），在一阶近似（$U/E \ll 1$）下有
+\[
+r \approx y\left(1 + \frac{U(y)}{2E}\right),
+\qquad
+\frac{\dd r}{r} \approx \frac{\dd y}{y} + \frac{U'(y)}{2E}\,\dd y.
+\]
+代入精确公式（注意到此时被积函数分母变为 $\sqrt{y^2 - \rho^2}$，不再依赖 $U$！）：
+\[
+\chi(\rho) \approx \pi - 2\int_\rho^\infty \frac{\rho\,\dd y}{y\sqrt{y^2 - \rho^2}}
+- \frac{\rho}{E}\int_\rho^\infty \frac{U'(y)\,\dd y}{\sqrt{y^2 - \rho^2}}.
+\]
+计算第一项积分：
+\[
+2\int_\rho^\infty \frac{\rho\,\dd y}{y\sqrt{y^2 - \rho^2}}
+= 2\operatorname{arcsec}\frac{y}{\rho}\Big|_\rho^\infty
+= 2\cdot\frac{\pi}{2} = \pi,
+\]
+恰好与常数 $\pi$ 抵消！因此（将哑变量 $y$ 改写回 $r$）即得朗道公式 (20.3)：
+\[
+\boxed{
+\chi(\rho) \approx -\frac{\rho}{E}\int_\rho^\infty \frac{\dd U}{\dd r}\frac{\dd r}{\sqrt{r^2 - \rho^2}}
+= -\frac{2\rho}{mv_\infty^2}\int_\rho^\infty \frac{\dd U}{\dd r}\frac{\dd r}{\sqrt{r^2 - \rho^2}}.
+}
+\]
+（对于排斥势 $U' < 0$，$\chi > 0$；若取偏转角绝对值则 $|\chi| = \frac{\rho}{E}\left|\int_\rho^\infty \frac{U'(r)\,\dd r}{\sqrt{r^2-\rho^2}}\right|$。）
+\end{solution}
+
+\begin{problem}{§20 习题 2}{幂律势的小角度散射有效截面}
+试求在场 $U = \alpha / r^n$（$n > 0$）内小角度散射的有效截面。
+\end{problem}
+\begin{solution}
+对 $U(r) = \frac{\alpha}{r^n}$，有 $\frac{\dd U}{\dd r} = -\frac{n\alpha}{r^{n+1}}$。代入小角度散射公式 (20.3)：
+\[
+\chi(\rho) = \frac{n\alpha\rho}{E}\int_\rho^\infty \frac{\dd r}{r^{n+1}\sqrt{r^2 - \rho^2}}.
+\]
+作变量替换 $r = \rho / \sqrt{t}$（$0 \le t \le 1$），则 $\dd r = -\frac{\rho}{2}t^{-3/2}\dd t$，$\sqrt{r^2 - \rho^2} = \rho\sqrt{\frac{1-t}{t}}$，代入得
+\[
+\chi(\rho) = \frac{n\alpha}{2E\rho^n}\int_0^1 t^{\frac{n-1}{2}}(1 - t)^{-1/2}\,\dd t
+= \frac{n\alpha}{2E\rho^n}\frac{\Gamma\bigl(\frac{n+1}{2}\bigr)\Gamma\bigl(\frac{1}{2}\bigr)}{\Gamma\bigl(\frac{n}{2} + 1\bigr)}.
+\]
+利用 $\Gamma\bigl(\frac{n}{2} + 1\bigr) = \frac{n}{2}\Gamma\bigl(\frac{n}{2}\bigr)$ 及 $\Gamma\bigl(\frac{1}{2}\bigr) = \sqrt{\pi}$，化简得
+\[
+\chi(\rho) = \frac{\alpha\sqrt{\pi}}{E\rho^n}\frac{\Gamma\bigl(\frac{n+1}{2}\bigr)}{\Gamma\bigl(\frac{n}{2}\bigr)}
+= \frac{2\alpha\sqrt{\pi}}{mv_\infty^2\rho^n}\frac{\Gamma\bigl(\frac{n+1}{2}\bigr)}{\Gamma\bigl(\frac{n}{2}\bigr)}.
+\]
+（当 $n = 1$ 时，$\frac{\Gamma(1)}{\Gamma(1/2)} = \frac{1}{\sqrt{\pi}}$，退化为小角度卢瑟福公式 $\chi = \frac{\alpha}{E\rho} = \frac{2\alpha}{mv_\infty^2\rho}$。）
+
+由此反解 $\rho$：
+\[
+\rho = \left[\frac{\alpha\sqrt{\pi}}{E\chi}\frac{\Gamma\bigl(\frac{n+1}{2}\bigr)}{\Gamma\bigl(\frac{n}{2}\bigr)}\right]^{1/n}.
+\]
+对小角度 $\chi \ll 1$，$\sin\chi \approx \chi$，故微分有效截面 $\dd\sigma = \frac{\rho}{\chi}\left|\frac{\dd\rho}{\dd\chi}\right|\dd o$ 为
+\[
+\boxed{
+\dd\sigma = \frac{1}{n}\left[\frac{\alpha\sqrt{\pi}}{E}\frac{\Gamma\bigl(\frac{n+1}{2}\bigr)}{\Gamma\bigl(\frac{n}{2}\bigr)}\right]^{2/n}
+\frac{\dd o}{\chi^{2 + 2/n}}.
+}
+\]
+当 $n = 1$ 时退化为小角度卢瑟福公式 $\dd\sigma = \left(\frac{\alpha}{E}\right)^2\frac{\dd o}{\chi^4} = \left(\frac{\alpha}{2E}\right)^2\frac{\dd o}{(\chi/2)^4}$。
+\end{solution}

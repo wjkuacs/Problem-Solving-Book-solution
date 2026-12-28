@@ -1,0 +1,416 @@
+\bookchapter{3}{运动方程的积分}
+\booksection{习题}
+
+\begin{problem}{§11 习题 1}{平面单摆的周期与振幅关系}
+试求平面单摆（质量为 $m$，摆长为 $l$，在重力场中运动）振动周期和振幅之间的函数关系。
+\end{problem}
+\begin{solution}
+取摆角 $\varphi$ 为广义坐标，势能零点取在最低点 $\varphi = 0$。机械能守恒给出
+\[
+E = \frac{1}{2}m l^2\dot{\varphi}^2 + mgl(1 - \cos\varphi) = mgl(1 - \cos\varphi_0),
+\]
+其中 $\varphi_0$ 为最大摆角（振幅，$0 < \varphi_0 < \pi$）。由此解得
+\[
+\dot{\varphi} = \pm\sqrt{\frac{2g}{l}(\cos\varphi - \cos\varphi_0)}.
+\]
+利用半角公式 $\cos\varphi - \cos\varphi_0 = 2\bigl(\sin^2\frac{\varphi_0}{2} - \sin^2\frac{\varphi}{2}\bigr)$，由对称性，一个完整周期为从 $0$ 到 $\varphi_0$ 所需时间的 4 倍：
+\[
+T = 4\sqrt{\frac{l}{4g}}\int_0^{\varphi_0} \frac{\dd\varphi}{\sqrt{\sin^2(\varphi_0/2) - \sin^2(\varphi/2)}}.
+\]
+作变量代换
+\[
+\sin\frac{\varphi}{2} = \sin\frac{\varphi_0}{2}\sin\xi \qquad \bigl(0 \le \xi \le \frac{\pi}{2}\bigr),
+\]
+记模数 $k = \sin\frac{\varphi_0}{2}$，则 $\frac{1}{2}\cos\frac{\varphi}{2}\,\dd\varphi = k\cos\xi\,\dd\xi$，即
+\[
+\dd\varphi = \frac{2k\cos\xi\,\dd\xi}{\sqrt{1 - k^2\sin^2\xi}},
+\qquad
+\sqrt{k^2 - \sin^2(\varphi/2)} = k\cos\xi.
+\]
+代入周期积分得
+\[
+\boxed{
+T = 4\sqrt{\frac{l}{g}}\int_0^{\pi/2}\frac{\dd\xi}{\sqrt{1 - \sin^2(\varphi_0/2)\sin^2\xi}}
+= 4\sqrt{\frac{l}{g}}\,K\!\left(\sin\frac{\varphi_0}{2}\right),
+}
+\]
+其中 $K(k)$ 为第一类完全椭圆积分。对于小振幅（$\varphi_0 \ll 1$），展开被积函数可得
+\[
+T = 2\pi\sqrt{\frac{l}{g}}\left(1 + \frac{\varphi_0^2}{16} + \cdots\right).
+\]
+\end{solution}
+
+\begin{problem}{§11 习题 2}{不同势能下振动周期对能量的依赖关系}
+试求质量为 $m$ 的质点振动周期对能量的依赖关系，其中质点所处力场的势能为：
+\begin{enumerate}
+\item $U = A|x|^n$；
+\item $U = -U_0 / \cosh^2 \alpha x$（$-U_0 < E < 0$）；
+\item $U = U_0 \tan^2 \alpha x$。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+一维保守系统在转折点 $x_1, x_2$ 之间作周期运动的周期为
+\[
+T(E) = \sqrt{2m}\int_{x_1}^{x_2}\frac{\dd x}{\sqrt{E - U(x)}}.
+\]
+以下三个势能均为偶函数，转折点对称于原点（$x_1 = -a,\, x_2 = a$），故 $T(E) = 2\sqrt{2m}\int_0^a \frac{\dd x}{\sqrt{E - U(x)}}$。
+
+\begin{enumerate}
+\item $U(x) = A|x|^n$（$A>0, n>0, E>0$）。正转折点 $a = (E/A)^{1/n}$。令 $x = a u$（$0\le u\le 1$）：
+\[
+T(E) = 2\sqrt{\frac{2m}{E}}\,a\int_0^1 \frac{\dd u}{\sqrt{1 - u^n}}
+= 2\sqrt{2m}\,A^{-1/n} E^{\frac{1}{n}-\frac{1}{2}} \int_0^1 \frac{\dd u}{\sqrt{1 - u^n}}.
+\]
+再令 $u^n = t$，则 $\dd u = \frac{1}{n}t^{\frac{1}{n}-1}\dd t$，利用 Beta 函数 $\mathrm{B}(p,q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$：
+\[
+\int_0^1 \frac{\dd u}{\sqrt{1 - u^n}} = \frac{1}{n}\int_0^1 t^{\frac{1}{n}-1}(1-t)^{-1/2}\dd t
+= \frac{1}{n}\frac{\Gamma(1/n)\Gamma(1/2)}{\Gamma(1/2 + 1/n)}
+= \frac{\sqrt{\pi}\,\Gamma(1/n)}{n\,\Gamma(1/2 + 1/n)}.
+\]
+故
+\[
+\boxed{
+T(E) = \frac{2}{n}\sqrt{\frac{2\pi m}{E}}\left(\frac{E}{A}\right)^{1/n}
+\frac{\Gamma(1/n)}{\Gamma(1/2 + 1/n)}.
+}
+\]
+
+\item $U(x) = -\dfrac{U_0}{\cosh^2\alpha x}$（$U_0>0,\, -U_0 < E < 0$）。令 $|E| = -E > 0$。转折点满足 $\cosh^2\alpha a = U_0 / |E|$。于是
+\[
+T = 2\sqrt{2m}\int_0^a \frac{\cosh\alpha x\,\dd x}{\sqrt{U_0 - |E|\cosh^2\alpha x}}
+= 2\sqrt{\frac{2m}{|E|}}\int_0^a \frac{\cosh\alpha x\,\dd x}{\sqrt{(U_0/|E| - 1) - \sinh^2\alpha x}}.
+\]
+作代换 $u = \sinh\alpha x$（$\dd u = \alpha\cosh\alpha x\,\dd x$），上限为 $u_{\max} = \sqrt{U_0/|E| - 1}$：
+\[
+T = \frac{2}{\alpha}\sqrt{\frac{2m}{|E|}}\int_0^{u_{\max}}\frac{\dd u}{\sqrt{u_{\max}^2 - u^2}}
+= \frac{2}{\alpha}\sqrt{\frac{2m}{|E|}}\cdot\frac{\pi}{2}.
+\]
+因此
+\[
+\boxed{T(E) = \frac{\pi}{\alpha}\sqrt{\frac{2m}{|E|}} = \frac{\pi}{\alpha}\sqrt{\frac{2m}{-E}}.}
+\]
+
+\item $U(x) = U_0\tan^2\alpha x$（$U_0>0,\, E>0$，运动限制在 $|x| < \frac{\pi}{2\alpha}$ 内）。转折点满足 $\tan\alpha a = \sqrt{E/U_0}$。
+\[
+T = 2\sqrt{2m}\int_0^a \frac{\dd x}{\sqrt{E - U_0\tan^2\alpha x}}.
+\]
+作代换 $u = \sin\alpha x$，由于 $\tan^2\alpha x = \frac{u^2}{1-u^2}$ 且 $\dd x = \frac{\dd u}{\alpha\sqrt{1-u^2}}$，有
+\[
+T = \frac{2\sqrt{2m}}{\alpha}\int_0^{u_{\max}}\frac{\dd u}{\sqrt{E - (E+U_0)u^2}},
+\qquad u_{\max} = \sqrt{\frac{E}{E+U_0}}.
+\]
+积分即得 $\arcsin(u/u_{\max})\big|_0^{u_{\max}} = \frac{\pi}{2}$，故
+\[
+\boxed{T(E) = \frac{\pi}{\alpha}\sqrt{\frac{2m}{E + U_0}}.}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§13 习题}{消去质心运动化为 $n$ 体问题}
+质点系由一个质量为 $M$ 的质点和 $n$ 个质量同为 $m$ 的质点组成。试消去质心运动并将该质点系的运动化为 $n$ 体问题。
+\end{problem}
+\begin{solution}
+设质量为 $M$ 的质点矢径为 $\vec{R}_0$，其余 $n$ 个质量为 $m$ 的质点矢径为 $\vec{R}_i$（$i=1,2,\dots,n$）。总质量为 $M_{\mathrm{tot}} = M + nm$。
+
+令质心位于坐标原点：
+\[
+M\vec{R}_0 + m\sum_{i=1}^n \vec{R}_i = 0.
+\]
+引入各质点 $m$ 相对于质点 $M$ 的相对矢径
+\[
+\vec{r}_i = \vec{R}_i - \vec{R}_0 \qquad (i = 1, 2, \dots, n).
+\]
+将 $\vec{R}_i = \vec{R}_0 + \vec{r}_i$ 代入质心条件，解得
+\[
+(M + nm)\vec{R}_0 + m\sum_{i=1}^n \vec{r}_i = 0
+\implies
+\vec{R}_0 = -\frac{m}{M + nm}\sum_{i=1}^n \vec{r}_i.
+\]
+对时间求导：
+\[
+\vec{v}_0 = \dot{\vec{R}}_0 = -\frac{m}{M + nm}\sum_{i=1}^n \dot{\vec{r}}_i,
+\qquad
+\vec{v}_i = \vec{v}_0 + \dot{\vec{r}}_i.
+\]
+
+计算总动能 $T = \frac{1}{2}M\vec{v}_0^2 + \frac{1}{2}m\sum_{i=1}^n (\vec{v}_0 + \dot{\vec{r}}_i)^2$：
+\begin{align*}
+T &= \frac{1}{2}(M + nm)\vec{v}_0^2 + m\vec{v}_0\cdot\sum_{i=1}^n\dot{\vec{r}}_i + \frac{1}{2}m\sum_{i=1}^n\dot{\vec{r}}_i^2\\
+  &= \frac{1}{2}m\sum_{i=1}^n\dot{\vec{r}}_i^2 - \frac{m^2}{2(M + nm)}\left(\sum_{i=1}^n\dot{\vec{r}}_i\right)^2.
+\end{align*}
+势能仅依赖于质点间相对距离，即 $U = U(\vec{r}_1,\dots,\vec{r}_n)$。因此，消去质心运动后系统的拉格朗日函数为
+\[
+\boxed{
+L = \frac{m}{2}\sum_{i=1}^n \dot{\vec{r}}_i^2
+- \frac{m^2}{2(M + nm)}\left(\sum_{i=1}^n \dot{\vec{r}}_i\right)^2
+- U(\vec{r}_1, \dots, \vec{r}_n),
+}
+\]
+这样就化为了以相对坐标 $\vec{r}_1,\dots,\vec{r}_n$ 描述的 $n$ 体问题（包含质量为 $m$ 的有效粒子间的动能耦合项）。
+\end{solution}
+
+\begin{problem}{§14 习题 1}{球面摆的运动方程}
+试求解球面摆的运动方程。球面摆是指质量为 $m$ 的质点沿着半径为 $l$ 的球面在重力场中运动。
+\end{problem}
+\begin{solution}
+取球心为坐标原点，$z$ 轴竖直向上，使用球坐标中的极角 $\theta$（与竖直向下方向或竖直向上方向均可；此处取与竖直向下方向的夹角 $\theta$，则 $z = -l\cos\theta$）和方位角 $\varphi$ 作为广义坐标。
+
+系统的拉格朗日函数为
+\[
+L = \frac{ml^2}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr) + mgl\cos\theta.
+\]
+因为 $\varphi$ 为循环坐标，角动量的竖直分量守恒：
+\[
+M_z = \frac{\partial L}{\partial\dot{\varphi}} = ml^2\dot{\varphi}\sin^2\theta = \mathrm{const}
+\implies \dot{\varphi} = \frac{M_z}{ml^2\sin^2\theta}.
+\]
+系统又满足机械能守恒：
+\[
+E = \frac{ml^2}{2}\dot{\theta}^2 + \frac{M_z^2}{2ml^2\sin^2\theta} - mgl\cos\theta = \mathrm{const}.
+\]
+定义有效势能
+\[
+U_{\mathrm{eff}}(\theta) = \frac{M_z^2}{2ml^2\sin^2\theta} - mgl\cos\theta,
+\]
+由能量方程解出 $\dot{\theta}$：
+\[
+\dot{\theta} = \pm\sqrt{\frac{2}{ml^2}\bigl[E - U_{\mathrm{eff}}(\theta)\bigr]}.
+\]
+积分即得时间与 $\theta$ 的关系以及轨道方程 $\varphi(\theta)$：
+\[
+\boxed{
+t = \int \frac{\dd\theta}{\sqrt{\frac{2}{ml^2}(E + mgl\cos\theta) - \frac{M_z^2}{m^2l^4\sin^2\theta}}},
+}
+\]
+\[
+\boxed{
+\varphi = \frac{M_z}{ml^2}\int \frac{\dd\theta}{\sin^2\theta\sqrt{\frac{2}{ml^2}(E + mgl\cos\theta) - \frac{M_z^2}{m^2l^4\sin^2\theta}}}.
+}
+\]
+（若取 $\theta$ 为与竖直向上 $z$ 轴的夹角，仅需将上述公式中的 $\cos\theta$ 换为 $-\cos\theta$。）
+\end{solution}
+
+\begin{problem}{§14 习题 2}{圆锥面上的质点运动方程}
+在重力场中质点沿着圆锥表面运动，圆锥顶角为 $2\alpha$，竖直放置，顶点向下。试求解该质点的运动方程。
+\end{problem}
+\begin{solution}
+取圆锥顶点为原点，$z$ 轴竖直向上，使用柱坐标 $(r, \varphi, z)$。圆锥面的约束方程为
+\[
+z = r\cot\alpha \implies \dot{z} = \dot{r}\cot\alpha.
+\]
+代入拉格朗日函数 $L = \frac{m}{2}(\dot{r}^2 + r^2\dot{\varphi}^2 + \dot{z}^2) - mgz$，利用 $1 + \cot^2\alpha = \frac{1}{\sin^2\alpha}$ 得
+\[
+L = \frac{m}{2}\left(\frac{\dot{r}^2}{\sin^2\alpha} + r^2\dot{\varphi}^2\right) - mgr\cot\alpha.
+\]
+
+$\varphi$ 为循环坐标，竖直角动量守恒：
+\[
+M_z = mr^2\dot{\varphi} = \mathrm{const} \implies \dot{\varphi} = \frac{M_z}{mr^2}.
+\]
+机械能守恒：
+\[
+E = \frac{m\dot{r}^2}{2\sin^2\alpha} + \frac{M_z^2}{2mr^2} + mgr\cot\alpha = \mathrm{const}.
+\]
+由此解出 $\dot{r}$ 并积分，得到运动方程的积分形式：
+\[
+\boxed{
+t = \frac{1}{\sin\alpha}\int\frac{\dd r}{\sqrt{\frac{2}{m}(E - mgr\cot\alpha) - \frac{M_z^2}{m^2r^2}}},
+}
+\]
+\[
+\boxed{
+\varphi = \frac{M_z}{m\sin\alpha}\int\frac{\dd r}{r^2\sqrt{\frac{2}{m}(E - mgr\cot\alpha) - \frac{M_z^2}{m^2r^2}}}.
+}
+\]
+（若以母线长 $s = r/\sin\alpha$ 为变量，式子形式完全等价。）
+\end{solution}
+
+\begin{problem}{§14 习题 3}{悬挂点可水平运动的平面摆的运动方程}
+试求解质量为 $m_2$ 的平面摆的运动方程，摆的悬挂点质量为 $m_1$，可以沿着 $m_2$ 运动的平面内的水平线运动（见图 2）。
+\begin{center}
+\input{figures/chapter1/fig_1_2.tex}
+
+{\small 图 2}
+\end{center}
+\end{problem}
+\begin{solution}
+由 §5 习题 2，系统的拉格朗日函数为
+\[
+L = \frac{m_1 + m_2}{2}\dot{x}^2 + \frac{m_2}{2}\bigl(l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi\bigr) + m_2 gl\cos\varphi.
+\]
+$x$ 为循环坐标，水平总动量守恒。不妨设质心水平速度为零（即选质心静止的参考系），则
+\[
+p_x = (m_1 + m_2)\dot{x} + m_2 l\dot{\varphi}\cos\varphi = 0
+\implies \dot{x} = -\frac{m_2 l}{m_1 + m_2}\dot{\varphi}\cos\varphi,
+\]
+积分得
+\[
+x = -\frac{m_2 l}{m_1 + m_2}\sin\varphi + \mathrm{const}.
+\]
+代入机械能守恒式 $E = \frac{m_1+m_2}{2}\dot{x}^2 + \frac{m_2}{2}(l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi) - m_2gl\cos\varphi$：
+\[
+E = \frac{m_2 l^2}{2}\dot{\varphi}^2\left(1 - \frac{m_2}{m_1 + m_2}\cos^2\varphi\right) - m_2 gl\cos\varphi
+= \frac{m_2 l^2}{2}\frac{m_1 + m_2\sin^2\varphi}{m_1 + m_2}\dot{\varphi}^2 - m_2 gl\cos\varphi.
+\]
+由此解出 $\dot{\varphi}$ 并积分，得到运动方程的积分形式：
+\[
+\boxed{
+t = l\sqrt{\frac{m_2}{2(m_1 + m_2)}}\int\sqrt{\frac{m_1 + m_2\sin^2\varphi}{E + m_2 gl\cos\varphi}}\,\dd\varphi,
+}
+\]
+\[
+\boxed{
+x = -\frac{m_2 l}{m_1 + m_2}\sin\varphi + \mathrm{const}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§15 习题 1}{开普勒抛物线轨道的参数方程}
+质点在场 $U = -\alpha / r$ 内沿着抛物线运动，能量 $E = 0$，试求质点坐标对时间的依赖关系。
+\end{problem}
+\begin{solution}
+在极坐标 $(r, \varphi)$ 中，能量 $E = 0$ 的轨道方程为抛物线：
+\[
+\frac{p}{r} = 1 + \cos\varphi = 2\cos^2\frac{\varphi}{2},
+\qquad p = \frac{M^2}{m\alpha}.
+\]
+利用角动量守恒 $M = mr^2\dot{\varphi}$，有
+\[
+\dd t = \frac{mr^2}{M}\,\dd\varphi
+= \frac{mp^2}{4M}\frac{\dd\varphi}{\cos^4(\varphi/2)}.
+\]
+引入参数 $\eta = \tan\frac{\varphi}{2}$，则 $\dd\varphi = \frac{2\,\dd\eta}{1+\eta^2}$，$\frac{1}{\cos^2(\varphi/2)} = 1 + \eta^2$。代入得
+\[
+\dd t = \frac{mp^2}{2M}(1 + \eta^2)\,\dd\eta.
+\]
+选择时间零点使 $t = 0$ 时质点经过近心点（$\varphi = 0, \eta = 0$），积分得（注意 $\frac{mp^2}{2M} = \sqrt{\frac{m p^3}{4\alpha}}$）：
+\[
+\boxed{
+t = \sqrt{\frac{mp^3}{4\alpha}}\left(\eta + \frac{\eta^3}{3}\right).
+}
+\]
+同时坐标用参数 $\eta$ 表示为：
+\[
+r = \frac{p}{2\cos^2(\varphi/2)} = \frac{p}{2}(1 + \eta^2),
+\]
+\[
+\boxed{
+x = r\cos\varphi = \frac{p}{2}(1 - \eta^2),\qquad
+y = r\sin\varphi = p\eta.
+}
+\]
+\end{solution}
+
+\begin{problem}{§15 习题 2}{反平方吸引势下的运动方程积分}
+质点在有心力场 $U = -\frac{\alpha}{r^2}$（$\alpha > 0$）内运动，试积分运动方程。
+\end{problem}
+\begin{solution}
+在极坐标中，有效势能为
+\[
+U_{\mathrm{eff}}(r) = \frac{M^2}{2mr^2} - \frac{\alpha}{r^2} = \frac{M^2 - 2m\alpha}{2mr^2}.
+\]
+能量方程给出
+\[
+\dot{r}^2 = \frac{2E}{m} - \frac{M^2 - 2m\alpha}{m^2 r^2},
+\qquad
+\dot{\varphi} = \frac{M}{mr^2}.
+\]
+因此 $r\dot{r} = \pm\sqrt{\frac{2E}{m}r^2 - \frac{M^2 - 2m\alpha}{m^2}}$。令 $s = r^2$，则 $\dot{s} = 2r\dot{r}$，可直接积分得出 $r(t)$；再由 $\frac{\dd\varphi}{\dd r} = \frac{M}{mr^2\dot{r}}$ 求出轨道方程。按 $M^2$ 与 $2m\alpha$ 的大小分三种情形（取 $t=0$ 时到达最近点或相应参考点）：
+
+\textbf{情况一：$M^2 > 2m\alpha$（必然 $E > 0$）。} 记 $\gamma = \sqrt{1 - \frac{2m\alpha}{M^2}} \in (0, 1)$，最小距离 $r_0 = \frac{\gamma M}{\sqrt{2mE}}$。积分得
+\[
+\boxed{
+r^2 = \frac{2E}{m}t^2 + \frac{M^2 - 2m\alpha}{2mE},
+\qquad
+\frac{1}{r} = \frac{1}{r_0}\cos(\gamma\varphi).
+}
+\]
+
+\textbf{情况二：$M^2 = 2m\alpha$。}
+- 若 $E = 0$，则 $\dot{r} = 0$，质点作匀速圆周运动：$r = r_0 = \mathrm{const}$，$\varphi = \frac{M}{mr_0^2}t$。
+- 若 $E > 0$，则 $\dot{r} = \pm\sqrt{2E/m}$，即
+\[
+\boxed{
+r = \pm\sqrt{\frac{2E}{m}}\,t + r_0,
+\qquad
+\varphi = \mp\frac{M}{\sqrt{2mE}}\frac{1}{r} + \mathrm{const}.
+}
+\]
+
+\textbf{情况三：$M^2 < 2m\alpha$（质点会“坠落”到中心）。} 记 $\beta = \sqrt{\frac{2m\alpha}{M^2} - 1} > 0$。
+- 若 $E > 0$：
+\[
+r^2 = \frac{2E}{m}t^2 - \frac{2m\alpha - M^2}{2mE}
+\quad \bigl(|t| > t_0\bigr),
+\qquad
+\frac{1}{r} = \frac{\sqrt{2mE}}{\beta M}\cosh(\beta\varphi)
+\quad (\text{或}\ \sinh(\beta\varphi)).
+\]
+- 若 $E = 0$：
+\[
+r^2 = \pm\frac{2\sqrt{2m\alpha - M^2}}{m}\,t,
+\qquad
+\varphi = \mp\frac{1}{\beta}\ln r + \mathrm{const}\quad(\text{对数螺线}).
+\]
+- 若 $E < 0$（记 $|E| = -E$，最大距离 $r_{\max} = \frac{\beta M}{\sqrt{2m|E|}}$）：
+\[
+\boxed{
+r^2 = \frac{2m\alpha - M^2}{2m|E|} - \frac{2|E|}{m}t^2,
+\qquad
+\frac{1}{r} = \frac{\sqrt{2m|E|}}{\beta M}\cosh(\beta\varphi).
+}
+\]
+\end{solution}
+
+\begin{problem}{§15 习题 3}{微扰开普勒轨道的近心点进动}
+在势能 $U = -\alpha / r$ 上增加一个小的修正 $\delta U$，有限运动的轨道不再封闭，并且每运动一圈轨道的近心点都有很小的角度改变量 $\delta\varphi$。在下面情况下求 $\delta\varphi$：
+\begin{enumerate}
+\item $\delta U = \beta / r^2$；
+\item $\delta U = \gamma / r^3$。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+在有心力场 $U(r) = -\frac{\alpha}{r} + \delta U(r)$ 中，质点在一个径向周期内极角的变化量为
+\[
+\Delta\varphi = 2\int_{r_{\min}}^{r_{\max}}\frac{M/r^2}{\sqrt{2m\bigl(E - U(r)\bigr) - M^2/r^2}}\,\dd r
+= -2\frac{\partial}{\partial M}\int_{r_{\min}}^{r_{\max}}\sqrt{2m\bigl(E - U(r)\bigr) - \frac{M^2}{r^2}}\,\dd r.
+\]
+将上式对小微扰 $\delta U$ 作一阶展开（未微扰开普勒轨道的 $\Delta\varphi_0 = 2\pi$），得近心点进动角公式（朗道 §15）：
+\[
+\delta\varphi = \Delta\varphi - 2\pi
+= \frac{\partial}{\partial M}\left(\frac{2m}{M}\int_0^\pi r^2\,\delta U(r)\,\dd\varphi\right),
+\]
+其中积分沿未微扰的椭圆轨道 $\frac{p}{r} = 1 + e\cos\varphi$（$p = \frac{M^2}{m\alpha}$）进行。
+
+\begin{enumerate}
+\item $\delta U(r) = \dfrac{\beta}{r^2}$。代入积分公式：
+\[
+\frac{2m}{M}\int_0^\pi r^2\cdot\frac{\beta}{r^2}\,\dd\varphi = \frac{2\pi m\beta}{M}.
+\]
+对 $M$ 求偏导得
+\[
+\boxed{
+\delta\varphi = \frac{\partial}{\partial M}\left(\frac{2\pi m\beta}{M}\right)
+= -\frac{2\pi m\beta}{M^2}
+= -\frac{2\pi\beta}{\alpha p}.
+}
+\]
+
+\item $\delta U(r) = \dfrac{\gamma}{r^3}$。沿未微扰椭圆轨道 $\frac{1}{r} = \frac{1 + e\cos\varphi}{p}$ 积分：
+\[
+\frac{2m}{M}\int_0^\pi r^2\cdot\frac{\gamma}{r^3}\,\dd\varphi
+= \frac{2m\gamma}{Mp}\int_0^\pi (1 + e\cos\varphi)\,\dd\varphi
+= \frac{2\pi m\gamma}{Mp}
+= \frac{2\pi m^2\alpha\gamma}{M^3}.
+\]
+对 $M$ 求偏导得
+\[
+\boxed{
+\delta\varphi = \frac{\partial}{\partial M}\left(\frac{2\pi m^2\alpha\gamma}{M^3}\right)
+= -\frac{6\pi m^2\alpha\gamma}{M^4}
+= -\frac{6\pi\gamma}{\alpha p^2}.
+}
+\]
+\end{enumerate}
+（当 $\beta < 0$ 或 $\gamma < 0$ 时，$\delta\varphi > 0$，近心点沿质点运动方向顺行进动。）
+\end{solution}

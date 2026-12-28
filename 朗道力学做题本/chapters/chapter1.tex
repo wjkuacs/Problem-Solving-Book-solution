@@ -1,0 +1,226 @@
+\bookchapter{1}{运动方程}
+\booksection{习题}
+
+\begin{problem}{§5 习题 1}{平面双摆}
+在均匀重力场（重力加速度为 $g$）中，试求平面双摆（图 1）的拉格朗日函数。
+\begin{center}
+\input{figures/chapter1/fig_1_1.tex}
+
+{\small 图 1}
+\end{center}
+\end{problem}
+\begin{solution}
+取摆 $l_1$、$l_2$ 分别与竖直向下方向的夹角 $\varphi_1$、$\varphi_2$ 作为广义坐标。设坐标原点位于悬挂点 $O$，$x$ 轴水平向右，$y$ 轴竖直向下（势能零点取在 $y=0$）。
+
+质点 $m_1$ 的坐标与速度分量满足
+\[
+x_1 = l_1\sin\varphi_1,\qquad y_1 = l_1\cos\varphi_1,
+\]
+故其动能与势能为
+\[
+T_1 = \frac{1}{2}m_1(\dot{x}_1^2 + \dot{y}_1^2) = \frac{1}{2}m_1 l_1^2 \dot{\varphi}_1^2,\qquad
+U_1 = -m_1 g l_1\cos\varphi_1.
+\]
+
+质点 $m_2$ 的坐标为
+\[
+x_2 = l_1\sin\varphi_1 + l_2\sin\varphi_2,\qquad
+y_2 = l_1\cos\varphi_1 + l_2\cos\varphi_2.
+\]
+对时间求导得
+\[
+\dot{x}_2 = l_1\dot{\varphi}_1\cos\varphi_1 + l_2\dot{\varphi}_2\cos\varphi_2,\qquad
+\dot{y}_2 = -l_1\dot{\varphi}_1\sin\varphi_1 - l_2\dot{\varphi}_2\sin\varphi_2.
+\]
+于是速度平方为
+\[
+\dot{x}_2^2 + \dot{y}_2^2
+= l_1^2\dot{\varphi}_1^2 + l_2^2\dot{\varphi}_2^2
++ 2l_1l_2\dot{\varphi}_1\dot{\varphi}_2\bigl(\cos\varphi_1\cos\varphi_2 + \sin\varphi_1\sin\varphi_2\bigr)
+= l_1^2\dot{\varphi}_1^2 + l_2^2\dot{\varphi}_2^2
++ 2l_1l_2\dot{\varphi}_1\dot{\varphi}_2\cos(\varphi_1 - \varphi_2).
+\]
+因此质点 $m_2$ 的动能和势能为
+\[
+T_2 = \frac{1}{2}m_2\bigl[l_1^2\dot{\varphi}_1^2 + l_2^2\dot{\varphi}_2^2 + 2l_1l_2\dot{\varphi}_1\dot{\varphi}_2\cos(\varphi_1 - \varphi_2)\bigr],
+\]
+\[
+U_2 = -m_2 g(l_1\cos\varphi_1 + l_2\cos\varphi_2).
+\]
+
+合并得到系统的拉格朗日函数 $L = (T_1 + T_2) - (U_1 + U_2)$：
+\[
+\boxed{
+L = \frac{m_1 + m_2}{2}l_1^2\dot{\varphi}_1^2
++ \frac{m_2}{2}l_2^2\dot{\varphi}_2^2
++ m_2 l_1 l_2 \dot{\varphi}_1\dot{\varphi}_2\cos(\varphi_1 - \varphi_2)
++ (m_1 + m_2)g l_1\cos\varphi_1
++ m_2 g l_2\cos\varphi_2.
+}
+\]
+\end{solution}
+
+\begin{problem}{§5 习题 2}{悬挂点可水平运动的平面摆}
+在均匀重力场（重力加速度为 $g$）中，质量为 $m_2$ 的平面摆，其悬挂点（质量为 $m_1$）可以沿着位于 $m_2$ 运动平面内的水平直线运动（图 2），试求该系统的拉格朗日函数。
+\begin{center}
+\input{figures/chapter1/fig_1_2.tex}
+
+{\small 图 2}
+\end{center}
+\end{problem}
+\begin{solution}
+取悬挂点 $m_1$ 的水平坐标 $x$ 和摆线与竖直向下方向的夹角 $\varphi$ 为广义坐标。设 $x$ 轴水平向右，$y$ 轴竖直向下（原点位于 $m_1$ 的初始位置，势能零点取在 $y=0$）。
+
+质点 $m_1$ 的动能与势能为
+\[
+T_1 = \frac{1}{2}m_1\dot{x}^2,\qquad U_1 = 0.
+\]
+质点 $m_2$ 的笛卡儿坐标为
+\[
+x_2 = x + l\sin\varphi,\qquad y_2 = l\cos\varphi.
+\]
+对时间求导：
+\[
+\dot{x}_2 = \dot{x} + l\dot{\varphi}\cos\varphi,\qquad \dot{y}_2 = -l\dot{\varphi}\sin\varphi.
+\]
+故
+\[
+\dot{x}_2^2 + \dot{y}_2^2 = \dot{x}^2 + l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi.
+\]
+质点 $m_2$ 的动能和势能为
+\[
+T_2 = \frac{1}{2}m_2\bigl(\dot{x}^2 + l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi\bigr),\qquad
+U_2 = -m_2 g l\cos\varphi.
+\]
+
+因此系统的拉格朗日函数为
+\[
+\boxed{
+L = \frac{m_1 + m_2}{2}\dot{x}^2
++ \frac{m_2}{2}\bigl(l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi\bigr)
++ m_2 g l\cos\varphi.
+}
+\]
+注意 $x$ 为循环坐标，系统的水平总动量 $p_x = \partial L/\partial\dot{x}$ 守恒。
+\end{solution}
+
+\begin{problem}{§5 习题 3}{悬挂点作圆周运动或振动的平面摆}
+在均匀重力场（重力加速度为 $g$）中，设有一平面摆，其悬挂点：
+\begin{enumerate}
+\item 沿着竖直圆以定常圆频率 $\gamma$ 运动（图 3），
+\item 按规律 $a\cos\gamma t$ 在摆的运动平面内水平振动，
+\item 按规律 $a\cos\gamma t$ 竖直振动。
+\end{enumerate}
+试求该系统的拉格朗日函数。
+\begin{center}
+\input{figures/chapter1/fig_1_3.tex}
+
+{\small 图 3}
+\end{center}
+\end{problem}
+\begin{solution}
+设摆长为 $l$、摆锤质量为 $m$，取摆线与竖直向下方向的夹角 $\varphi$ 为广义坐标。建立平面直角坐标系，$x$ 轴水平向右，$y$ 轴竖直向下。若悬挂点运动规律为 $(X(t), Y(t))$，则摆锤坐标为
+\[
+x = X(t) + l\sin\varphi,\qquad y = Y(t) + l\cos\varphi,
+\]
+速度平方为
+\[
+\dot{x}^2 + \dot{y}^2 = \dot{X}^2 + \dot{Y}^2 + l^2\dot{\varphi}^2 + 2l\dot{\varphi}\bigl(\dot{X}\cos\varphi - \dot{Y}\sin\varphi\bigr),
+\]
+势能为 $U = -mgy = -mgY(t) - mgl\cos\varphi$。去掉仅依赖时间 $t$ 的项（它们不影响运动方程），拉格朗日函数可统一写为
+\[
+L = \frac{ml^2}{2}\dot{\varphi}^2 + ml\dot{\varphi}\bigl(\dot{X}\cos\varphi - \dot{Y}\sin\varphi\bigr) + mgl\cos\varphi.
+\]
+利用全时间导数项可以进一步化简。
+
+\begin{enumerate}
+\item 悬挂点沿半径为 $a$ 的竖直圆以角频率 $\gamma$ 匀速运动，设
+\[
+X(t) = a\cos\gamma t,\qquad Y(t) = a\sin\gamma t.
+\]
+（若取 $Y(t) = -a\sin\gamma t$ 仅改变初相或旋转方向。）求导得
+\[
+\dot{X} = -a\gamma\sin\gamma t,\qquad \dot{Y} = a\gamma\cos\gamma t.
+\]
+代入交叉项：
+\[
+\dot{X}\cos\varphi - \dot{Y}\sin\varphi
+= -a\gamma\bigl(\sin\gamma t\cos\varphi + \cos\gamma t\sin\varphi\bigr)
+= -a\gamma\sin(\varphi + \gamma t).
+\]
+（若按图 3 取 $X = a\cos\gamma t,\, Y = -a\sin\gamma t$，则 $\dot{X}\cos\varphi - \dot{Y}\sin\varphi = -a\gamma\sin(\gamma t - \varphi) = a\gamma\sin(\varphi - \gamma t)$。）取与图 3 一致的 $X = a\cos\gamma t,\, Y = -a\sin\gamma t$：
+\[
+ml\dot{\varphi}\cdot a\gamma\sin(\varphi - \gamma t)
+= ml a\gamma(\dot{\varphi} - \gamma)\sin(\varphi - \gamma t) + ml a\gamma^2\sin(\varphi - \gamma t).
+\]
+其中第一项是 $-\frac{\dd}{\dd t}\bigl[mla\gamma\cos(\varphi - \gamma t)\bigr]$，为全时间导数，略去后得
+\[
+\boxed{L = \frac{ml^2}{2}\dot{\varphi}^2 + mla\gamma^2\sin(\varphi - \gamma t) + mgl\cos\varphi.}
+\]
+（若使用另一种绕行方向 $Y = a\sin\gamma t$，则第二项为 $mla\gamma^2\cos(\varphi+\gamma t)$ 或相应相位平移 $mla\gamma^2\sin(\varphi+\gamma t)$ 的写法，即若取 $X=a\sin\gamma t,\,Y=-a\cos\gamma t$，则得 $L=\frac{ml^2}{2}\dot\varphi^2 + mla\gamma^2\cos(\varphi-\gamma t) + mgl\cos\varphi$。）
+
+\item 悬挂点水平振动：$X(t) = a\cos\gamma t,\, Y(t) = 0$。则 $\dot{X} = -a\gamma\sin\gamma t$，交叉项为
+\[
+-mla\gamma\dot{\varphi}\sin\gamma t\cos\varphi
+= -\frac{\dd}{\dd t}\bigl(mla\gamma\sin\gamma t\sin\varphi\bigr) + mla\gamma^2\cos\gamma t\sin\varphi.
+\]
+略去全时间导数项得
+\[
+\boxed{L = \frac{ml^2}{2}\dot{\varphi}^2 + mla\gamma^2\cos\gamma t\sin\varphi + mgl\cos\varphi.}
+\]
+
+\item 悬挂点竖直振动：$X(t) = 0,\, Y(t) = a\cos\gamma t$。则 $\dot{Y} = -a\gamma\sin\gamma t$，交叉项为
+\[
+mla\gamma\dot{\varphi}\sin\gamma t\sin\varphi
+= -\frac{\dd}{\dd t}\bigl(mla\gamma\sin\gamma t\cos\varphi\bigr) + mla\gamma^2\cos\gamma t\cos\varphi.
+\]
+略去全时间导数项得
+\[
+\boxed{L = \frac{ml^2}{2}\dot{\varphi}^2 + mla\gamma^2\cos\gamma t\cos\varphi + mgl\cos\varphi.}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§5 习题 4}{转动菱形连杆系统}
+在均匀重力场（重力加速度为 $g$）中，在图 4 所示的力学系统中，质点 $m_2$ 沿着竖直轴运动，整个系统以常角速度 $\Omega$ 绕该轴转动，试求该系统的拉格朗日函数。
+\begin{center}
+\input{figures/chapter1/fig_1_4.tex}
+
+{\small 图 4}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 4 所示，菱形四根轻杆长度均为 $a$，上端点 $A$ 固定在竖直轴上，两侧各有一个质量为 $m_1$ 的质点，下端点挂有质量为 $m_2$ 的质点，整个系统绕竖直轴以恒定角速度 $\Omega$ 转动。
+
+取连杆与竖直轴的夹角 $\theta$ 为唯一的广义坐标。设原点在 $A$ 点，$z$ 轴竖直向下。采用柱坐标 $(\rho, \varphi, z)$，因系统绕轴匀速转动，$\dot{\varphi} = \Omega$。
+
+每个质点 $m_1$ 的位置为
+\[
+\rho_1 = a\sin\theta,\qquad z_1 = a\cos\theta.
+\]
+其速度平方为
+\[
+v_1^2 = \dot{\rho}_1^2 + \rho_1^2\dot{\varphi}^2 + \dot{z}_1^2
+= a^2\dot{\theta}^2 + a^2\Omega^2\sin^2\theta.
+\]
+故两个质点 $m_1$ 的总动能与总势能分别为
+\[
+T_1 = 2\times \frac{1}{2}m_1 v_1^2 = m_1 a^2\bigl(\dot{\theta}^2 + \Omega^2\sin^2\theta\bigr),\qquad
+U_1 = -2m_1 g a\cos\theta.
+\]
+
+质点 $m_2$ 位于竖直轴上，$\rho_2 = 0$，$z_2 = 2a\cos\theta$。其速度为 $\dot{z}_2 = -2a\dot{\theta}\sin\theta$，故其动能与势能为
+\[
+T_2 = \frac{1}{2}m_2\dot{z}_2^2 = 2m_2 a^2\dot{\theta}^2\sin^2\theta,\qquad
+U_2 = -2m_2 g a\cos\theta.
+\]
+
+因此，整个系统的拉格朗日函数 $L = (T_1 + T_2) - (U_1 + U_2)$ 为
+\[
+\boxed{
+L = a^2\bigl(m_1 + 2m_2\sin^2\theta\bigr)\dot{\theta}^2
++ m_1 a^2\Omega^2\sin^2\theta
++ 2(m_1 + m_2)ga\cos\theta.
+}
+\]
+\end{solution}

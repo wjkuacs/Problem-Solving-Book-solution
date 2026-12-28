@@ -1,0 +1,974 @@
+\bookchapter{5}{微振动}
+\booksection{习题}
+
+\begin{problem}{§21 习题 1}{用初值表示振幅与初相}
+试用坐标和速度的初始值 $x_0$ 和 $v_0$ 表示振动的振幅和初始相位。
+\end{problem}
+\begin{solution}
+一维谐振子的通解为
+\[
+x(t) = a\cos(\omega t + \alpha),\qquad \dot{x}(t) = -a\omega\sin(\omega t + \alpha).
+\]
+在初始时刻 $t = 0$ 时，有
+\[
+x_0 = a\cos\alpha,\qquad v_0 = -a\omega\sin\alpha.
+\]
+将 $x_0$ 与 $v_0/\omega$ 平方相加得振幅 $a$：
+\[
+\boxed{a = \sqrt{x_0^2 + \frac{v_0^2}{\omega^2}}.}
+\]
+两式相除得初始相位 $\alpha$：
+\[
+\boxed{\tan\alpha = -\frac{v_0}{\omega x_0}}
+\]
+（$\alpha$ 所在象限由 $\cos\alpha = x_0/a$ 与 $\sin\alpha = -v_0/(a\omega)$ 的符号共同确定）。
+\end{solution}
+
+\begin{problem}{§21 习题 2}{同位素双原子分子的振动频率之比}
+试求由不同同位素原子组成的两个双原子分子的振动频率 $\omega$ 和 $\omega'$ 的比值，设原子的质量分别等于 $m_1, m_2$ 和 $m_1', m_2'$。
+\end{problem}
+\begin{solution}
+同位素原子具有相同的电子结构，因此两个双原子分子之间的相互作用势能曲线相同，即平衡位置附近的弹性系数 $k = k'$。
+
+双原子分子的相对振动约化质量分别为
+\[
+\mu = \frac{m_1 m_2}{m_1 + m_2},\qquad \mu' = \frac{m_1' m_2'}{m_1' + m_2'}.
+\]
+振动频率为 $\omega = \sqrt{k/\mu}$ 和 $\omega' = \sqrt{k/\mu'}$，故两者之比为
+\[
+\boxed{
+\frac{\omega}{\omega'} = \sqrt{\frac{\mu'}{\mu}}
+= \sqrt{\frac{m_1' m_2'(m_1 + m_2)}{m_1 m_2(m_1' + m_2')}}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§21 习题 3}{弹簧约束下质点沿直线的微振动}
+设质量为 $m$ 的质点沿着直线运动，弹簧一端连在质点上，另一端固定于 $A$ 点（图 22）。$A$ 点到直线的距离为 $l$，弹簧长度为 $l$ 时受力为 $F$，试求质点的振动频率。
+\begin{center}
+\input{figures/chapter5/fig_5_22.tex}
+
+{\small 图 22}
+\end{center}
+\end{problem}
+\begin{solution}
+设平衡位置（$A$ 点在直线上的垂足）为 $x = 0$。当质点偏离平衡位置 $x$（$|x| \ll l$）时，弹簧长度为
+\[
+L(x) = \sqrt{l^2 + x^2} = l\sqrt{1 + \frac{x^2}{l^2}} \approx l + \frac{x^2}{2l}.
+\]
+弹簧伸长量 $\delta l = L(x) - l \approx \frac{x^2}{2l}$。由于此时弹簧拉力为 $F$（$F > 0$ 表示拉力，指向 $A$ 点），势能变化精确到 $x^2$ 项为
+\[
+U(x) \approx F\,\delta l = \frac{F}{2l}x^2.
+\]
+（注意到弹簧弹力随伸长的变化 $\frac{1}{2}k(\delta l)^2 \sim O(x^4)$ 为高阶小量，不影响微振动频率。）
+
+与标准谐振子势能 $U = \frac{1}{2}m\omega^2 x^2$ 比较，即得振动频率：
+\[
+\boxed{\omega = \sqrt{\frac{F}{ml}}.}
+\]
+\end{solution}
+
+\begin{problem}{§21 习题 4}{弹簧约束下质点沿圆周的微振动}
+设质量为 $m$ 的质点沿着半径为 $r$ 的圆运动，弹簧一端连在质点上，另一端固定于 $A$ 点（图 23）。$A$ 点到圆周最近点的距离为 $l$，弹簧长度为 $l$ 时受力为 $F$，试求质点的振动频率。
+\begin{center}
+\input{figures/chapter5/fig_5_23.tex}
+
+{\small 图 23}
+\end{center}
+\end{problem}
+\begin{solution}
+取质点沿圆周偏离平衡位置的角位移为 $\varphi$（$|\varphi| \ll 1$）。由图 23，圆心到 $A$ 点的距离为 $r + l$。由余弦定理，弹簧长度为
+\[
+L(\varphi) = \sqrt{r^2 + (r+l)^2 - 2r(r+l)\cos\varphi}.
+\]
+利用 $\cos\varphi \approx 1 - \frac{\varphi^2}{2}$：
+\[
+L^2(\varphi) \approx l^2 + r(r+l)\varphi^2
+\implies
+L(\varphi) \approx l + \frac{r(r+l)}{2l}\varphi^2.
+\]
+因此弹簧伸长量 $\delta l \approx \frac{r(r+l)}{2l}\varphi^2$。系统的动能与势能精确到二阶小量为
+\[
+T = \frac{1}{2}mr^2\dot{\varphi}^2,
+\qquad
+U \approx F\,\delta l = \frac{Fr(r+l)}{2l}\varphi^2.
+\]
+因此振动频率为
+\[
+\boxed{
+\omega = \sqrt{\frac{Fr(r+l)/l}{mr^2}} = \sqrt{\frac{F(r+l)}{mrl}}.
+}
+\]
+（当 $r \to \infty$ 时退化为 §21 习题 3 的结果 $\omega = \sqrt{F/(ml)}$。）
+\end{solution}
+
+\begin{problem}{§21 习题 5}{悬挂点可水平自由运动单摆的振动频率}
+试求 §5 图 2 所示摆的振动频率，悬挂点（质量为 $m_1$）可沿着水平方向自由运动。
+\begin{center}
+\input{figures/chapter1/fig_1_2.tex}
+
+{\small 图 2}
+\end{center}
+\end{problem}
+\begin{solution}
+由 §5 习题 2，系统拉格朗日函数为
+\[
+L = \frac{m_1 + m_2}{2}\dot{x}^2 + \frac{m_2}{2}\bigl(l^2\dot{\varphi}^2 + 2l\dot{x}\dot{\varphi}\cos\varphi\bigr) + m_2 gl\cos\varphi.
+\]
+对于微振动（$|\varphi| \ll 1$），保留到二阶小量（$\cos\varphi \approx 1 - \frac{\varphi^2}{2}$）：
+\[
+L \approx \frac{m_1 + m_2}{2}\dot{x}^2 + \frac{m_2 l^2}{2}\dot{\varphi}^2 + m_2 l\dot{x}\dot{\varphi} - \frac{m_2 gl}{2}\varphi^2.
+\]
+因为 $x$ 是循环坐标，水平总动量守恒：
+\[
+(m_1 + m_2)\dot{x} + m_2 l\dot{\varphi} = \mathrm{const} = 0
+\implies \dot{x} = -\frac{m_2 l}{m_1 + m_2}\dot{\varphi}
+\]
+（在质心静止的参考系中）。代入拉格朗日函数中的动能部分：
+\[
+T = \frac{m_2 l^2}{2}\dot{\varphi}^2\left(1 - \frac{m_2}{m_1 + m_2}\right)
+= \frac{1}{2}\frac{m_1 m_2 l^2}{m_1 + m_2}\dot{\varphi}^2,
+\qquad U = \frac{1}{2}m_2 gl\varphi^2.
+\]
+（或直接由 §14 习题 3 的能量方程在 $\varphi \ll 1$ 下线性化得到。）故振动频率为
+\[
+\boxed{\omega = \sqrt{\frac{g(m_1 + m_2)}{l m_1}}.}
+\]
+\end{solution}
+
+\begin{problem}{§21 习题 6}{等时摆线曲线的确定}
+设质点沿着某曲线（在重力场中）振动的频率不依赖于振幅，试求该曲线的形状。
+\end{problem}
+\begin{solution}
+取曲线最低点为坐标原点 $O$，$y$ 轴竖直向上，以沿曲线的弧长 $s$ 为广义坐标（最低点 $s = 0$）。质点的拉格朗日函数为
+\[
+L = \frac{1}{2}m\dot{s}^2 - mgy(s).
+\]
+要使振动的频率 $\omega$ \textbf{完全不依赖于振幅}（即无论大小振幅均为频率 $\omega$ 的简谐振动），势能必须严格为弧长 $s$ 的二次函数：
+\[
+mgy(s) = \frac{1}{2}m\omega^2 s^2 \implies y(s) = \frac{\omega^2}{2g}s^2.
+\]
+记 $a = \frac{g}{4\omega^2}$，则 $y = \frac{s^2}{8a}$，对 $s$ 求导得
+\[
+\frac{\dd y}{\dd s} = \frac{s}{4a}.
+\]
+利用弧长微分关系 $\dd s^2 = \dd x^2 + \dd y^2$，引入参数 $\varphi$ 令 $\frac{\dd y}{\dd s} = \sin\frac{\varphi}{2}$，则 $\frac{\dd x}{\dd s} = \cos\frac{\varphi}{2}$ 且 $s = 4a\sin\frac{\varphi}{2}$：
+\[
+y = \frac{s^2}{8a} = 2a\sin^2\frac{\varphi}{2} = a(1 - \cos\varphi),
+\]
+\[
+\dd x = \cos\frac{\varphi}{2}\,\dd s = 2a\cos^2\frac{\varphi}{2}\,\dd\varphi = a(1 + \cos\varphi)\,\dd\varphi
+\implies x = a(\varphi + \sin\varphi).
+\]
+（取 $x(0) = 0$。）这就是\textbf{倒置的摆线}（等时曲线，tautochrone）：
+\[
+\boxed{
+x = a(\varphi + \sin\varphi),\qquad y = a(1 - \cos\varphi)
+\qquad \left(a = \frac{g}{4\omega^2}\right).
+}
+\]
+\end{solution}
+
+\begin{problem}{§22 习题 1}{几种外力作用下的强迫振动}
+如果初始时刻 $t = 0$ 系统静止在平衡位置（$x = \dot{x} = 0$），试求系统在下列几种形式的外力 $F(t)$ 作用下的强迫振动：
+\begin{enumerate}
+\item $F = \mathrm{const} = F_0$；
+\item $F = at$；
+\item $F = F_0 \mathrm{e}^{-\alpha t}$；
+\item $F = F_0 \mathrm{e}^{-\alpha t}\cos\beta t$。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设振子质量为 $m$、固有频率为 $\omega$，运动方程为 $\ddot{x} + \omega^2 x = \frac{F(t)}{m}$，初始条件 $x(0) = \dot{x}(0) = 0$。可直接使用通解公式（朗道 (22.9)）：
+\[
+x(t) = \frac{1}{m\omega}\int_0^t F(\tau)\sin\omega(t - \tau)\,\dd\tau
+= \frac{1}{m\omega}\,\mathrm{Im}\!\left[\mathrm{e}^{i\omega t}\int_0^t F(\tau)\mathrm{e}^{-i\omega\tau}\,\dd\tau\right],
+\]
+或用“特解 + 齐次通解定初值”。
+
+\begin{enumerate}
+\item $F = F_0$。特解为 $x_p = \frac{F_0}{m\omega^2}$，齐次通解 $c_1\cos\omega t + c_2\sin\omega t$。由 $x(0)=\dot{x}(0)=0$ 得 $c_1 = -\frac{F_0}{m\omega^2},\, c_2 = 0$。故
+\[
+\boxed{x(t) = \frac{F_0}{m\omega^2}(1 - \cos\omega t).}
+\]
+
+\item $F = at$。特解为 $x_p = \frac{at}{m\omega^2}$。由 $x(0) = 0,\, \dot{x}(0) = 0$ 得 $c_1 = 0,\, c_2 = -\frac{a}{m\omega^3}$。故
+\[
+\boxed{x(t) = \frac{a}{m\omega^3}(\omega t - \sin\omega t).}
+\]
+
+\item $F = F_0\mathrm{e}^{-\alpha t}$。特解为 $x_p = \frac{F_0}{m(\omega^2+\alpha^2)}\mathrm{e}^{-\alpha t}$。由 $x(0) = 0$ 得 $c_1 = -\frac{F_0}{m(\omega^2+\alpha^2)}$，由 $\dot{x}(0) = 0$ 得 $\omega c_2 = \frac{\alpha F_0}{m(\omega^2+\alpha^2)}$。故
+\[
+\boxed{
+x(t) = \frac{F_0}{m(\omega^2 + \alpha^2)}\left(\mathrm{e}^{-\alpha t} - \cos\omega t + \frac{\alpha}{\omega}\sin\omega t\right).
+}
+\]
+
+\item $F = F_0\mathrm{e}^{-\alpha t}\cos\beta t = \mathrm{Re}\bigl[F_0\mathrm{e}^{(-\alpha + i\beta)t}\bigr]$。令复数特解为
+\[
+\tilde{x}_p(t) = \frac{F_0\mathrm{e}^{(-\alpha+i\beta)t}}{m\bigl[\omega^2 + (-\alpha+i\beta)^2\bigr]}
+= \frac{F_0\bigl[(\omega^2 + \alpha^2 - \beta^2) + 2i\alpha\beta\bigr]}{m\bigl[(\omega^2 + \alpha^2 - \beta^2)^2 + 4\alpha^2\beta^2\bigr]}\mathrm{e}^{(-\alpha+i\beta)t}.
+\]
+取实部得实特解：
+\[
+x_p(t) = \frac{F_0\mathrm{e}^{-\alpha t}}{m\bigl[(\omega^2 + \alpha^2 - \beta^2)^2 + 4\alpha^2\beta^2\bigr]}
+\bigl[(\omega^2 + \alpha^2 - \beta^2)\cos\beta t - 2\alpha\beta\sin\beta t\bigr].
+\]
+加上齐次通解 $c_1\cos\omega t + c_2\sin\omega t$，由 $x(0) = 0$ 和 $\dot{x}(0) = 0$ 解得
+\[
+c_1 = -x_p(0) = -\frac{F_0(\omega^2 + \alpha^2 - \beta^2)}{m D},
+\qquad
+c_2 = -\frac{\dot{x}_p(0)}{\omega} = -\frac{F_0\alpha(\omega^2 + \alpha^2 + \beta^2)}{m\omega D},
+\]
+其中 $D = (\omega^2 + \alpha^2 - \beta^2)^2 + 4\alpha^2\beta^2$。合并得
+\[
+\boxed{
+\begin{aligned}
+x(t) = \frac{F_0}{m D}\Bigl\{&\mathrm{e}^{-\alpha t}\bigl[(\omega^2+\alpha^2-\beta^2)\cos\beta t - 2\alpha\beta\sin\beta t\bigr]\\
+&- (\omega^2+\alpha^2-\beta^2)\cos\omega t
+- \frac{\alpha}{\omega}(\omega^2+\alpha^2+\beta^2)\sin\omega t\Bigr\}.
+\end{aligned}
+}
+\]
+（当 $\beta = 0$ 时退化为 (c) 的结果；当 $\alpha = 0$ 时退化为 $x = \frac{F_0}{m(\omega^2-\beta^2)}(\cos\beta t - \cos\omega t)$。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§22 习题 2}{斜坡阶跃外力作用后的振动振幅}
+设直到 $t = 0$ 时系统静止在平衡位置，力 $F$ 的变化规律为：当 $t < 0$ 时 $F = 0$，当 $0 < t < T$ 时 $F = F_0 t / T$，当 $t > T$ 时 $F = F_0$（图 24）。试求在该力作用后系统振动的最后振幅。
+\begin{center}
+\input{figures/chapter5/fig_5_24.tex}
+
+{\small 图 24}
+\end{center}
+\end{problem}
+\begin{solution}
+在 $0 < t < T$ 内，外力为 $F(t) = \frac{F_0}{T}t$，由 §22 习题 1(b) 知运动方程的解为
+\[
+x(t) = \frac{F_0}{mT\omega^3}(\omega t - \sin\omega t),
+\qquad
+\dot{x}(t) = \frac{F_0}{mT\omega^2}(1 - \cos\omega t).
+\]
+在 $t > T$ 时，外力为常数 $F_0$，新的平衡位置为 $x_{\mathrm{eq}} = \frac{F_0}{m\omega^2}$，质点绕此新平衡位置作自由简谐振动：
+\[
+x(t) = x_{\mathrm{eq}} + c_1\cos\omega(t - T) + c_2\sin\omega(t - T).
+\]
+在 $t = T$ 处由位移与速度连续定出 $c_1, c_2$：
+\[
+c_1 = x(T) - \frac{F_0}{m\omega^2} = -\frac{F_0}{mT\omega^3}\sin\omega T,
+\]
+\[
+c_2 = \frac{\dot{x}(T)}{\omega} = \frac{F_0}{mT\omega^3}(1 - \cos\omega T).
+\]
+因此最终振幅为
+\[
+a = \sqrt{c_1^2 + c_2^2}
+= \frac{F_0}{mT\omega^3}\sqrt{\sin^2\omega T + (1 - \cos\omega T)^2}
+= \frac{F_0}{mT\omega^3}\sqrt{2(1 - \cos\omega T)}.
+\]
+利用 $1 - \cos\omega T = 2\sin^2\frac{\omega T}{2}$ 得
+\[
+\boxed{a = \frac{2F_0}{mT\omega^3}\left|\sin\frac{\omega T}{2}\right|.}
+\]
+可见力施加得越缓慢（$T$ 越大），最终振幅越小（绝热极限）。
+\end{solution}
+
+\begin{problem}{§22 习题 3}{矩形脉冲外力作用后的振动振幅}
+设直到 $t = 0$ 时系统静止在平衡位置，力 $F_0$ 是常数，只在有限时间间隔 $T$ 内作用（图 25）。试求在该力作用后系统振动的最后振幅。
+\begin{center}
+\input{figures/chapter5/fig_5_25.tex}
+
+{\small 图 25}
+\end{center}
+\end{problem}
+\begin{solution}
+利用朗道公式 (22.10)，外力作用结束（$t > T$）后的自由振动振幅为
+\[
+a = \frac{1}{m\omega}\left|\int_0^T F(t)\mathrm{e}^{-i\omega t}\,\dd t\right|.
+\]
+对矩形脉冲 $F(t) = F_0$（$0 < t < T$）：
+\[
+\int_0^T F_0\mathrm{e}^{-i\omega t}\,\dd t
+= \frac{F_0}{-i\omega}\bigl(\mathrm{e}^{-i\omega T} - 1\bigr)
+= \frac{F_0}{i\omega}\bigl(1 - \mathrm{e}^{-i\omega T}\bigr)
+= \frac{2F_0}{\omega}\mathrm{e}^{-i\omega T/2}\sin\frac{\omega T}{2}.
+\]
+取模并除以 $m\omega$ 得
+\[
+\boxed{a = \frac{2F_0}{m\omega^2}\left|\sin\frac{\omega T}{2}\right|.}
+\]
+当 $\omega T = 2n\pi$（$n=1,2,\dots$）时，最后振幅为零（脉冲结束时系统恰好回到平衡位置且速度为零）。
+\end{solution}
+
+\begin{problem}{§22 习题 4}{三角脉冲外力作用后的振动振幅}
+设直到 $t = 0$ 时系统静止在平衡位置，力在从零到 $T$ 的时间间隔内按规律 $F = F_0 t / T$ 作用（图 26）。试求在该力作用后系统振动的最后振幅。
+\begin{center}
+\input{figures/chapter5/fig_5_26.tex}
+
+{\small 图 26}
+\end{center}
+\end{problem}
+\begin{solution}
+利用朗道公式 (22.10) 计算复积分（分部积分）：
+\[
+\int_0^T \frac{F_0}{T}t\,\mathrm{e}^{-i\omega t}\,\dd t
+= \frac{F_0}{T}\left[\left.\frac{t\,\mathrm{e}^{-i\omega t}}{-i\omega}\right|_0^T + \frac{1}{i\omega}\int_0^T \mathrm{e}^{-i\omega t}\,\dd t\right]
+= \frac{F_0}{T}\left[\frac{iT}{\omega}\mathrm{e}^{-i\omega T} + \frac{1 - \mathrm{e}^{-i\omega T}}{\omega^2}\right].
+\]
+提取 $\frac{F_0}{T\omega^2}$ 并取模：
+\[
+\begin{aligned}
+\bigl|1 - (1 - i\omega T)\mathrm{e}^{-i\omega T}\bigr|^2
+&= \bigl(1 - \cos\omega T + \omega T\sin\omega T\bigr)^2 + \bigl(\sin\omega T + \omega T\cos\omega T\bigr)^2\\
+&= 2 + \omega^2 T^2 - 2\cos\omega T - 2\omega T\sin\omega T.
+\end{aligned}
+\]
+除以 $m\omega$ 后得到最终振幅：
+\[
+\boxed{
+a = \frac{F_0}{Tm\omega^3}\sqrt{\omega^2 T^2 - 2\omega T\sin\omega T + 2(1 - \cos\omega T)}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§22 习题 5}{正弦脉冲外力作用后的振动振幅}
+设直到 $t = 0$ 时系统静止在平衡位置，力在从零到 $T = 2\pi/\omega$ 的时间间隔内按规律 $F = F_0 \sin\omega t$ 作用（图 27）。试求在该力作用后系统振动的最后振幅。
+\begin{center}
+\input{figures/chapter5/fig_5_27.tex}
+
+{\small 图 27}
+\end{center}
+\end{problem}
+\begin{solution}
+将正弦脉冲写成复指数形式：
+\[
+F(t) = F_0\sin\omega t = \frac{F_0}{2i}\bigl(\mathrm{e}^{i\omega t} - \mathrm{e}^{-i\omega t}\bigr)
+\qquad \left(0 \le t \le T = \frac{2\pi}{\omega}\right).
+\]
+代入朗道公式 (22.10)：
+\[
+\xi(T) = \frac{1}{m}\int_0^{2\pi/\omega} \frac{F_0}{2i}\bigl(\mathrm{e}^{i\omega t} - \mathrm{e}^{-i\omega t}\bigr)\mathrm{e}^{-i\omega t}\,\dd t
+= \frac{F_0}{2im}\int_0^{2\pi/\omega}\bigl(1 - \mathrm{e}^{-2i\omega t}\bigr)\,\dd t.
+\]
+由于 $\int_0^{2\pi/\omega}\mathrm{e}^{-2i\omega t}\,\dd t = 0$，只剩第一项：
+\[
+\xi(T) = \frac{F_0}{2im}\cdot\frac{2\pi}{\omega} = \frac{\pi F_0}{im\omega}.
+\]
+因此最终振幅 $a = |\xi(T)|/\omega$ 为
+\[
+\boxed{a = \frac{\pi F_0}{m\omega^2}.}
+\]
+\end{solution}
+
+\begin{problem}{§23 习题 1}{两个全同耦合振子的简正振动}
+设两个自由度系统的拉格朗日函数为
+\[
+L = \frac{1}{2}(\dot{x}^2 + \dot{y}^2) - \frac{\omega_0^2}{2}(x^2 + y^2) + \alpha xy
+\]
+（两个全同的本征频率为 $\omega_0$ 的一维系统以相互作用 $-\alpha xy$ 耦合起来），试求系统的振动。
+\end{problem}
+\begin{solution}
+由拉格朗日方程得运动方程组：
+\[
+\ddot{x} + \omega_0^2 x = \alpha y,\qquad \ddot{y} + \omega_0^2 y = \alpha x.
+\]
+将两式分别相加与相减，引入简正坐标
+\[
+q_1 = \frac{x + y}{\sqrt{2}},\qquad q_2 = \frac{x - y}{\sqrt{2}},
+\]
+则方程解耦为两个独立的谐振子：
+\[
+\ddot{q}_1 + (\omega_0^2 - \alpha)q_1 = 0,\qquad
+\ddot{q}_2 + (\omega_0^2 + \alpha)q_2 = 0.
+\]
+（稳定性要求 $|\alpha| < \omega_0^2$。）两个简正频率分别为
+\[
+\boxed{
+\omega_1 = \sqrt{\omega_0^2 - \alpha},\qquad
+\omega_2 = \sqrt{\omega_0^2 + \alpha}.
+}
+\]
+简正坐标的通解为
+\[
+q_1(t) = A_1\cos(\omega_1 t + \delta_1),\qquad q_2(t) = A_2\cos(\omega_2 t + \delta_2),
+\]
+回到原坐标 $x, y$：
+\[
+\boxed{
+\begin{aligned}
+x(t) &= \frac{1}{\sqrt{2}}\bigl[A_1\cos(\omega_1 t + \delta_1) + A_2\cos(\omega_2 t + \delta_2)\bigr],\\
+y(t) &= \frac{1}{\sqrt{2}}\bigl[A_1\cos(\omega_1 t + \delta_1) - A_2\cos(\omega_2 t + \delta_2)\bigr].
+\end{aligned}
+}
+\]
+（若耦合很弱 $|\alpha| \ll \omega_0^2$，则 $\omega_1 \approx \omega_0 - \frac{\alpha}{2\omega_0}$、$\omega_2 \approx \omega_0 + \frac{\alpha}{2\omega_0}$，系统呈现拍频 $\Delta\omega = \alpha/\omega_0$ 的能量往复交换现象。）
+\end{solution}
+
+\begin{problem}{§23 习题 2}{平面双摆的微振动}
+试求平面双摆的微振动（见 §5 图 1）。
+\begin{center}
+\input{figures/chapter1/fig_1_1.tex}
+
+{\small 图 1}
+\end{center}
+\end{problem}
+\begin{solution}
+由 §5 习题 1 的拉格朗日函数，在 $\varphi_1, \varphi_2 \ll 1$ 下保留到二阶小量：
+\[
+L \approx \frac{m_1 + m_2}{2}l_1^2\dot{\varphi}_1^2 + \frac{m_2}{2}l_2^2\dot{\varphi}_2^2 + m_2 l_1 l_2\dot{\varphi}_1\dot{\varphi}_2 - \frac{m_1 + m_2}{2}gl_1\varphi_1^2 - \frac{m_2}{2}gl_2\varphi_2^2.
+\]
+拉格朗日方程为
+\begin{align*}
+(m_1 + m_2)l_1\ddot{\varphi}_1 + m_2 l_2\ddot{\varphi}_2 + (m_1 + m_2)g\varphi_1 &= 0,\\
+l_1\ddot{\varphi}_1 + l_2\ddot{\varphi}_2 + g\varphi_2 &= 0.
+\end{align*}
+设特解形式 $\varphi_1 = A_1\mathrm{e}^{i\omega t},\, \varphi_2 = A_2\mathrm{e}^{i\omega t}$，得齐次线性方程组：
+\[
+\begin{pmatrix}
+(m_1 + m_2)(g - l_1\omega^2) & -m_2 l_2\omega^2 \\
+-l_1\omega^2 & g - l_2\omega^2
+\end{pmatrix}
+\begin{pmatrix} A_1 \\ A_2 \end{pmatrix} = 0.
+\]
+令系数行列式为零，得到特征方程：
+\[
+m_1 l_1 l_2 \omega^4 - (m_1 + m_2)(l_1 + l_2)g\omega^2 + (m_1 + m_2)g^2 = 0.
+\]
+解此关于 $\omega^2$ 的二次方程，得到两个本征（简正）频率：
+\[
+\boxed{
+\omega_{1,2}^2 = \frac{g}{2m_1 l_1 l_2}\left\{
+(m_1 + m_2)(l_1 + l_2)
+\mp \sqrt{(m_1 + m_2)\bigl[(m_1 + m_2)(l_1 + l_2)^2 - 4m_1 l_1 l_2\bigr]}
+\right\}.
+}
+\]
+对应本征振幅比为
+\[
+\frac{A_2}{A_1} = \frac{l_1\omega_{1,2}^2}{l_2\omega_{1,2}^2 - g}.
+\]
+（特例：当 $m_1 = m_2,\, l_1 = l_2 = l$ 时，$\omega_{1,2}^2 = \frac{g}{l}(2 \mp \sqrt{2})$。）
+\end{solution}
+
+\begin{problem}{§23 习题 3}{空间各向同性谐振子的轨道}
+试求质点在有心力场 $U = kr^2 / 2$ 中的运动轨道（称为空间振子）。
+\end{problem}
+\begin{solution}
+由于力场是有心力，运动局限在一个固定平面内（取为 $xy$ 平面）。在笛卡儿坐标中，拉格朗日函数完全分离：
+\[
+L = \frac{m}{2}(\dot{x}^2 + \dot{y}^2) - \frac{k}{2}(x^2 + y^2).
+\]
+因此 $x$、$y$ 方向各自作频率相同（$\omega = \sqrt{k/m}$）的一维简谐振动：
+\[
+x = a\cos(\omega t + \alpha),\qquad y = b\cos(\omega t + \beta).
+\]
+消去时间 $t$：记 $\delta = \beta - \alpha$，由
+\[
+\frac{y}{b} = \frac{x}{a}\cos\delta - \sin(\omega t + \alpha)\sin\delta,
+\qquad
+\sin(\omega t + \alpha) = \pm\sqrt{1 - \frac{x^2}{a^2}},
+\]
+整理得轨道方程：
+\[
+\boxed{
+\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{2xy}{ab}\cos\delta = \sin^2\delta.
+}
+\]
+这是一条\textbf{中心位于力心（原点）的椭圆}（当 $\delta = 0, \pi$ 时退化为过原点的直线段；当 $\delta = \pm\pi/2$ 且 $a=b$ 时为圆）。
+若选择坐标轴与椭圆的主轴重合，则方程简化为标准形 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$，其半长轴、半短轴与能量 $E$ 和角动量 $M$ 满足
+\[
+E = \frac{k}{2}(a^2 + b^2),\qquad M = m\omega ab = \sqrt{mk}\,ab.
+\]
+\end{solution}
+
+\begin{problem}{§24 习题 1}{线性对称三原子分子 $ABA$ 的振动频率}
+求线性 3 原子对称分子 $ABA$（图 28）的振动频率。假设分子势能仅依赖于距离 $A\text{--}B$、$B\text{--}A$ 以及角 $ABA$。
+\begin{center}
+\input{figures/chapter5/fig_5_28.tex}
+
+{\small 图 28}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 28，两个原子 $A$（质量 $m_A$，编号 1 和 3）对称地位于中心原子 $B$（质量 $m_B$，编号 2）两侧，平衡间距均为 $l$。总质量 $\mu = 2m_A + m_B$。
+
+由于是平面（或空间）线性分子，纵向振动（沿分子轴 $x$ 方向）与横向弯曲振动（垂直于分子轴 $y, z$ 方向，两方向简并）完全解耦。
+
+\textbf{（一）纵向振动}：原子纵向位移为 $x_1, x_2, x_3$，质心固定条件为
+\[
+m_A(x_1 + x_3) + m_B x_2 = 0 \implies x_2 = -\frac{m_A}{m_B}(x_1 + x_3).
+\]
+势能仅取决于键长变化 $(x_1 - x_2)$ 与 $(x_2 - x_3)$：
+\[
+U_{\parallel} = \frac{k_1}{2}\bigl[(x_1 - x_2)^2 + (x_2 - x_3)^2\bigr].
+\]
+引入对称与反对称坐标：
+\[
+Q_a = x_1 + x_3,\qquad Q_s = x_1 - x_3.
+\]
+则 $x_1 = \frac{1}{2}(Q_a + Q_s)$，$x_3 = \frac{1}{2}(Q_a - Q_s)$，$x_2 = -\frac{m_A}{m_B}Q_a$。计算动能与势能：
+\[
+T_{\parallel} = \frac{m_A}{2}(\dot{x}_1^2 + \dot{x}_3^2) + \frac{m_B}{2}\dot{x}_2^2
+= \frac{m_A\mu}{4m_B}\dot{Q}_a^2 + \frac{m_A}{4}\dot{Q}_s^2,
+\]
+\[
+U_{\parallel} = \frac{k_1\mu^2}{4m_B^2}Q_a^2 + \frac{k_1}{4}Q_s^2.
+\]
+因此纵向有两个简正频率（对应图 28a 的反对称伸缩和 28b 的对称伸缩）：
+\[
+\boxed{
+\omega_a = \sqrt{\frac{k_1\mu}{m_A m_B}} = \sqrt{\frac{k_1(2m_A + m_B)}{m_A m_B}},
+\qquad
+\omega_s = \sqrt{\frac{k_1}{m_A}}.
+}
+\]
+
+\textbf{（二）横向弯曲振动}（图 28c）：原子横向位移为 $y_1, y_2, y_3$。质心固定与角动量（无整体转动）条件为
+\[
+m_A(y_1 + y_3) + m_B y_2 = 0,\qquad y_1 = y_3.
+\]
+解得 $y_2 = -\frac{2m_A}{m_B}y_1$。键角偏离 $\pi$ 的小角度 $\delta$ 为
+\[
+\delta = \frac{1}{l}\bigl[(y_1 - y_2) + (y_3 - y_2)\bigr] = \frac{2}{l}(y_1 - y_2) = \frac{2\mu}{m_B l}y_1.
+\]
+势能为 $U_\perp = \frac{1}{2}k_2 l^2\delta^2$，动能为 $T_\perp = \frac{m_A}{2}(\dot{y}_1^2 + \dot{y}_3^2) + \frac{m_B}{2}\dot{y}_2^2 = \frac{m_A\mu}{m_B}\dot{y}_1^2$。代入得
+\[
+L_\perp = \frac{m_A\mu}{m_B}\dot{y}_1^2 - \frac{2k_2\mu^2}{m_B^2}y_1^2.
+\]
+因此横向弯曲振动频率（二重简并）为
+\[
+\boxed{\omega_\perp = \sqrt{\frac{2k_2\mu}{m_A m_B}} = \sqrt{\frac{2k_2(2m_A + m_B)}{m_A m_B}}.}
+\]
+\end{solution}
+
+\begin{problem}{§24 习题 2}{三角形三原子分子 $ABA$ 的振动频率}
+求形状为三角形的 3 原子对称分子 $ABA$（图 29）的振动频率。假设分子势能仅依赖于距离 $A\text{--}B$、$B\text{--}A$ 以及角 $ABA$。
+\begin{center}
+\input{figures/chapter5/fig_5_29.tex}
+
+{\small 图 29}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 29，取对称轴为 $y$ 轴（指向原子 $B$），$x$ 轴平行于 $AA$ 连线，键长为 $l$，顶角 $\angle ABA = 2\alpha$。三原子质量为 $m_A, m_B, m_A$，总质量 $\mu = 2m_A + m_B$。
+
+三原子共面振动有 $3\times 2 - 3 = 3$ 个内部自由度。质心静止与无整体转动条件为：
+\begin{align*}
+m_A(x_1 + x_3) + m_B x_2 &= 0,\\
+m_A(y_1 + y_3) + m_B y_2 &= 0,\\
+(y_1 - y_3)\sin\alpha - (x_1 + x_3 - 2x_2)\cos\alpha &= 0.
+\end{align*}
+键长变化量 $\delta l_1$（$AB_1$）、$\delta l_2$（$AB_3$）及键角变化量 $\delta$ 为：
+\begin{align*}
+\delta l_1 &= (x_1 - x_2)\sin\alpha + (y_1 - y_2)\cos\alpha,\\
+\delta l_2 &= -(x_3 - x_2)\sin\alpha + (y_3 - y_2)\cos\alpha,\\
+\delta &= \frac{1}{l}\bigl[(x_1 - x_2)\cos\alpha - (y_1 - y_2)\sin\alpha\bigr] + \frac{1}{l}\bigl[-(x_3 - x_2)\cos\alpha - (y_3 - y_2)\sin\alpha\bigr].
+\end{align*}
+势能为
+\[
+U = \frac{k_1}{2}\bigl(\delta l_1^2 + \delta l_2^2\bigr) + \frac{k_2 l^2}{2}\delta^2.
+\]
+
+按关于 $y$ 轴的镜面对称性分为两种模式：
+\begin{enumerate}
+\item \textbf{反对称振动}（$x_1 = x_3,\, y_1 = -y_3,\, y_2 = 0$，1 个自由度）：
+此时 $\delta = 0$，$\delta l_1 = -\delta l_2$。由质心静止条件得 $x_2 = -\frac{2m_A}{m_B}x_1$；由相对质心无整体转动（角动量为零）条件：
+\[
+m_A\bigl[l\sin\alpha(y_1 - y_3) - y_{10}(x_1 + x_3)\bigr] - m_B y_{20} x_2 = 0,
+\]
+利用 $y_{20} - y_{10} = l\cos\alpha$ 及 $m_A(x_1 + x_3) = -m_B x_2$，化简得
+\[
+(y_1 - y_3)\sin\alpha = (x_1 + x_3)\cos\alpha \implies y_1 = x_1\cot\alpha.
+\]
+代入键长变化与动能（$\mu = 2m_A + m_B$）：
+\[
+\delta l_1 = (x_1 - x_2)\sin\alpha + y_1\cos\alpha
+= \left(\frac{\mu}{m_B}\sin\alpha + \frac{\cos^2\alpha}{\sin\alpha}\right)x_1
+= \frac{m_B + 2m_A\sin^2\alpha}{m_B\sin\alpha}\,x_1,
+\]
+\[
+T_a = m_A(\dot{x}_1^2 + \dot{y}_1^2) + \frac{m_B}{2}\dot{x}_2^2
+= m_A\dot{x}_1^2\left(\frac{\mu}{m_B} + \cot^2\alpha\right)
+= m_A\dot{x}_1^2\frac{m_B + 2m_A\sin^2\alpha}{m_B\sin^2\alpha}.
+\]
+势能为 $U_a = k_1\delta l_1^2 = k_1\frac{(m_B + 2m_A\sin^2\alpha)^2}{m_B^2\sin^2\alpha}x_1^2$。对比 $T_a$ 与 $U_a$，公因子 $(m_B + 2m_A\sin^2\alpha)$ 恰好消去，得反对称振动频率：
+\[
+\boxed{\omega_a^2 = \frac{k_1}{m_A}\left(1 + \frac{2m_A}{m_B}\sin^2\alpha\right).}
+\]
+（当 $\alpha = \pi/2$ 时，精确退化为 §24 习题 1 中的 $\omega_a^2 = \frac{k_1\mu}{m_A m_B}$。）
+
+\item \textbf{对称振动}（$x_1 = -x_3,\, x_2 = 0,\, y_1 = y_3$，2 个自由度）：
+质心条件给出 $y_2 = -\frac{2m_A}{m_B}y_1$，无转动条件自动满足。引入朗道坐标
+\[
+Q_s = 2x_1,\qquad q_{s2} = 2y_1.
+\]
+此时 $\delta l_1 = \delta l_2 = x_1\sin\alpha + \frac{\mu}{m_B}y_1\cos\alpha$，$l\delta = 2x_1\cos\alpha - \frac{2\mu}{m_B}y_1\sin\alpha$。
+由 $T_s = \frac{m_A}{4}\dot{Q}_s^2 + \frac{m_A\mu}{4m_B}\dot{q}_{s2}^2$ 和 $U_s = k_1\delta l_1^2 + \frac{k_2 l^2}{2}\delta^2$，展开特征方程 $\det(K - \omega^2 M) = 0$，得到两个对称振动频率 $\omega_{s1}, \omega_{s2}$ 满足二次方程：
+\[
+\boxed{
+\omega^4 - \omega^2\left[\frac{k_1}{m_A}\left(1 + \frac{2m_A}{m_B}\cos^2\alpha\right) + \frac{2k_2}{m_A}\left(1 + \frac{2m_A}{m_B}\sin^2\alpha\right)\right]
++ \frac{2\mu k_1 k_2}{m_A^2 m_B} = 0.
+}
+\]
+（当 $\alpha = \pi/2$ 时，上式两根精确退化为 §24 习题 1 中的 $\omega_s^2 = k_1/m_A$ 和 $\omega_\perp^2 = 2k_2\mu/(m_A m_B)$！）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§24 习题 3}{线性非对称三原子分子 $ABC$ 的振动频率}
+求线性非对称 3 原子分子 $ABC$（图 30）的振动频率。假设分子势能仅依赖于距离 $A\text{--}B$、$B\text{--}C$ 以及角 $ABC$。
+\begin{center}
+\input{figures/chapter5/fig_5_30.tex}
+
+{\small 图 30}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 30，原子质量为 $m_A, m_B, m_C$（编号 1, 2, 3），键长 $AB = l_1,\, BC = l_2$，总长 $l = l_1 + l_2$，总质量 $\mu = m_A + m_B + m_C$。设键 $AB, BC$ 的弹性系数为 $k_1, k_2$，弯曲弹性系数为 $k_3$。
+
+\textbf{（一）横向弯曲振动}：位移 $y_1, y_2, y_3$ 满足质心静止与无转动条件：
+\[
+m_A y_1 + m_B y_2 + m_C y_3 = 0,\qquad m_A l_1 y_1 = m_C l_2 y_3.
+\]
+（角动量原点取在 $B$ 点。）键角偏离 $\pi$ 的小量为
+\[
+\delta = \frac{y_1 - y_2}{l_1} + \frac{y_3 - y_2}{l_2}.
+\]
+由上面两个约束方程可将 $y_1, y_3$ 用 $y_2$ 表示（更方便的是直接用 $\delta$ 表示 $y_1, y_2, y_3$）：
+\[
+\frac{y_1}{m_C l_2} = \frac{y_3}{m_A l_1} = -\frac{y_2}{m_A l_1 + m_C l_2} \cdot \frac{m_A m_C}{m_A m_C} = \cdots
+\]
+具体解出：令 $y_1 = c\,m_C l_2,\, y_3 = c\,m_A l_1$，代入质心条件得 $y_2 = -\frac{c}{m_B}(m_A m_C l)$。代入 $\delta$：
+\[
+\delta = c\left[\frac{m_C l_2}{l_1} + \frac{m_A l_1}{l_2} + \frac{m_A m_C l^2}{m_B l_1 l_2}\right]
+= \frac{c}{m_B l_1 l_2}\bigl(m_B m_C l_2^2 + m_A m_B l_1^2 + m_A m_C l^2\bigr).
+\]
+同时动能为
+\[
+T_\perp = \frac{1}{2}\bigl(m_A\dot{y}_1^2 + m_B\dot{y}_2^2 + m_C\dot{y}_3^2\bigr)
+= \frac{\dot{c}^2}{2}\frac{m_A m_C}{m_B}\bigl(m_B m_C l_2^2 + m_A m_B l_1^2 + m_A m_C l^2\bigr).
+\]
+势能为 $U_\perp = \frac{1}{2}k_3 l_1 l_2\delta^2$（若按朗道记号写成 $\frac{1}{2}k_3 l^2\delta^2$，仅差归一化常数；这里按朗道原书写为 $U_\perp = \frac{k_3}{2}l^2\delta^2$ 或用 $k_2$）。对比 $T_\perp$ 与 $U_\perp$，括号公因子恰好约去，得：
+\[
+\boxed{
+\omega_\perp^2 = \frac{k_3 l^2}{l_1^2 l_2^2}\left(\frac{l_1^2}{m_C} + \frac{l_2^2}{m_A} + \frac{l^2}{m_B}\right).
+}
+\]
+（当 $m_A = m_C,\, l_1 = l_2$ 时，括号内为 $\frac{l_1^2}{m_A}(2 + 4m_A/m_B) = \frac{2l_1^2\mu}{m_A m_B}$，乘以 $\frac{4k_3}{l_1^2}$ 需与 §24 习题 1 记号对应：朗道原书此处势能记为 $\frac{k_2 l_1 l_2}{2}\delta^2$ 或 $\frac{k_2 l^2}{2}\delta^2$，按 $U_\perp = \frac{k_2}{2}l^2\delta^2$ 时上式精确一致。）
+
+\textbf{（二）纵向振动}：取相对键长变化 $q_1 = x_1 - x_2$，$q_2 = x_2 - x_3$ 作为广义坐标。结合质心条件 $m_A x_1 + m_B x_2 + m_C x_3 = 0$，可解得
+\[
+\dot{x}_1 = \frac{(m_B + m_C)\dot{q}_1 + m_C\dot{q}_2}{\mu},
+\quad
+\dot{x}_2 = \frac{-m_A\dot{q}_1 + m_C\dot{q}_2}{\mu},
+\quad
+\dot{x}_3 = \frac{-m_A\dot{q}_1 - (m_A + m_B)\dot{q}_2}{\mu}.
+\]
+代入动能并化简（或用拉格朗日方程写出关于 $q_1, q_2$ 的二元方程）：
+\[
+\ddot{q}_1 = -\left(\frac{1}{m_A} + \frac{1}{m_B}\right)k_1 q_1 + \frac{k_2}{m_B}q_2,
+\qquad
+\ddot{q}_2 = \frac{k_1}{m_B}q_1 - \left(\frac{1}{m_B} + \frac{1}{m_C}\right)k_2 q_2.
+\]
+（注意 $m_A\ddot{x}_1 = -k_1 q_1$, $m_B\ddot{x}_2 = k_1 q_1 - k_2 q_2$, $m_C\ddot{x}_3 = k_2 q_2$，直接相减立即得到上式！超级简洁！）
+
+设 $q_i \propto \mathrm{e}^{i\omega t}$，令行列式为零，得到纵向两个简正频率满足的二次方程：
+\[
+\boxed{
+\omega^4 - \omega^2\left[k_1\left(\frac{1}{m_A} + \frac{1}{m_B}\right) + k_2\left(\frac{1}{m_B} + \frac{1}{m_C}\right)\right]
++ \frac{k_1 k_2\mu}{m_A m_B m_C} = 0.
+}
+\]
+（验证对称情况 $m_A = m_C, k_1 = k_2$：方程分解为 $(\omega^2 - k_1/m_A)(\omega^2 - k_1\mu/(m_A m_B)) = 0$，与 §24 习题 1 完全一致！）
+\end{solution}
+
+\begin{problem}{§26 习题}{指数调制简谐外力作用下有摩擦的强迫振动}
+试求外力 $f = f_0 \mathrm{e}^{\alpha t}\cos\gamma t$ 作用下有摩擦的强迫振动。
+\end{problem}
+\begin{solution}
+阻尼振子受迫振动方程为
+\[
+\ddot{x} + 2\lambda\dot{x} + \omega_0^2 x = f_0\mathrm{e}^{\alpha t}\cos\gamma t
+= \mathrm{Re}\bigl[f_0\mathrm{e}^{(\alpha + i\gamma)t}\bigr].
+\]
+寻找复指数形式的稳态特解 $\tilde{x} = \tilde{B}\,\mathrm{e}^{(\alpha + i\gamma)t}$。代入方程得
+\[
+\tilde{B}\bigl[(\alpha + i\gamma)^2 + 2\lambda(\alpha + i\gamma) + \omega_0^2\bigr] = f_0.
+\]
+分离分母的实部和虚部：
+\[
+\bigl[\omega_0^2 + \alpha^2 - \gamma^2 + 2\lambda\alpha\bigr] + 2i\gamma(\alpha + \lambda).
+\]
+将其写成模长与辐角形式：
+\[
+\tilde{B} = \frac{f_0}{\sqrt{(\omega_0^2 + \alpha^2 - \gamma^2 + 2\lambda\alpha)^2 + 4\gamma^2(\alpha + \lambda)^2}}\,\mathrm{e}^{i\delta},
+\]
+其中相位延迟 $\delta$ 满足
+\[
+\tan\delta = -\frac{2\gamma(\alpha + \lambda)}{\omega_0^2 + \alpha^2 - \gamma^2 + 2\lambda\alpha}.
+\]
+取实部得到强迫振动特解：
+\[
+\boxed{
+x(t) = \frac{f_0\,\mathrm{e}^{\alpha t}\cos(\gamma t + \delta)}{\sqrt{(\omega_0^2 + \alpha^2 - \gamma^2 + 2\lambda\alpha)^2 + 4\gamma^2(\alpha + \lambda)^2}},
+\qquad
+\tan\delta = -\frac{2\gamma(\alpha + \lambda)}{\omega_0^2 + \alpha^2 - \gamma^2 + 2\lambda\alpha}.
+}
+\]
+（通解为上述特解加上自由阻尼振动项 $c\,\mathrm{e}^{-\lambda t}\cos\bigl(\sqrt{\omega_0^2-\lambda^2}\,t + \beta\bigr)$。）
+\end{solution}
+
+\begin{problem}{§27 习题 1}{$\gamma = 2\omega_0$ 附近参变共振的不稳定区间边界}
+试求在 $\gamma = 2\omega_0$ 附近共振的不稳定区间边界，精确到 $h^2$ 量级。
+\end{problem}
+\begin{solution}
+马蒂厄（Mathieu）方程为
+\[
+\ddot{x} + \omega_0^2\bigl(1 + h\cos\gamma t\bigr)x = 0,
+\]
+其中 $h \ll 1$。设 $\gamma = 2\omega_0 + \varepsilon$（$\varepsilon$ 为小量）。在参变共振不稳定区间的\textbf{边界}上，解具有周期性（周期为 $4\pi/\gamma$，增长率 $s = 0$）。因此可将其展为傅里叶级数（包含 $\frac{\gamma}{2}$ 和 $\frac{3\gamma}{2}$ 频率分量，精确到 $h^2$ 量级）：
+\[
+x(t) = a_1\cos\frac{\gamma t}{2} + b_1\sin\frac{\gamma t}{2} + a_3\cos\frac{3\gamma t}{2} + b_3\sin\frac{3\gamma t}{2} + \cdots.
+\]
+由于两个正交基组（余弦系与正弦系）在方程中\textbf{互不耦合}，可以分别求解。
+
+以余弦系 $x = a_1\cos\frac{\gamma t}{2} + a_3\cos\frac{3\gamma t}{2}$ 为例，利用积化和差
+\[
+\cos\gamma t\cos\frac{\gamma t}{2} = \frac{1}{2}\cos\frac{\gamma t}{2} + \frac{1}{2}\cos\frac{3\gamma t}{2},
+\qquad
+\cos\gamma t\cos\frac{3\gamma t}{2} = \frac{1}{2}\cos\frac{\gamma t}{2} + \frac{1}{2}\cos\frac{5\gamma t}{2}.
+\]
+代入马蒂厄方程并分别令 $\cos\frac{\gamma t}{2}$ 和 $\cos\frac{3\gamma t}{2}$ 的系数为零：
+\begin{align*}
+\left(\omega_0^2 - \frac{\gamma^2}{4} + \frac{h\omega_0^2}{2}\right)a_1 + \frac{h\omega_0^2}{2}a_3 &= 0,\\
+\frac{h\omega_0^2}{2}a_1 + \left(\omega_0^2 - \frac{9\gamma^2}{4}\right)a_3 &= 0.
+\end{align*}
+由第二式得（精确到 $O(h)$）：
+\[
+a_3 \approx -\frac{h\omega_0^2/2}{\omega_0^2 - 9\omega_0^2}a_1 = \frac{h}{16}a_1.
+\]
+代入第一式：
+\[
+\omega_0^2 - \frac{\gamma^2}{4} + \frac{h\omega_0^2}{2} + \frac{h^2\omega_0^2}{32} = 0.
+\]
+将 $\frac{\gamma^2}{4} = \bigl(\omega_0 + \frac{\varepsilon}{2}\bigr)^2 \approx \omega_0^2 + \omega_0\varepsilon + \frac{\varepsilon^2}{4}$ 代入，保留到 $O(h^2)$：
+\[
+-\omega_0\varepsilon - \frac{\varepsilon^2}{4} + \frac{h\omega_0^2}{2} + \frac{h^2\omega_0^2}{32} = 0.
+\]
+将一阶解 $\varepsilon \approx \frac{h\omega_0}{2}$ 代入 $-\frac{\varepsilon^2}{4}$ 项得 $-\frac{h^2\omega_0^2}{16}$，故
+\[
+\varepsilon_+ = \frac{h\omega_0}{2} - \frac{h^2\omega_0}{32}.
+\]
+
+类似地，对正弦系 $x = b_1\sin\frac{\gamma t}{2} + b_3\sin\frac{3\gamma t}{2}$，唯一区别是 $\cos\gamma t\sin\frac{\gamma t}{2} = -\frac{1}{2}\sin\frac{\gamma t}{2} + \frac{1}{2}\sin\frac{3\gamma t}{2}$，即第一式中的 $+\frac{h\omega_0^2}{2}$ 变为 $-\frac{h\omega_0^2}{2}$：
+\[
+-\omega_0\varepsilon - \frac{\varepsilon^2}{4} - \frac{h\omega_0^2}{2} + \frac{h^2\omega_0^2}{32} = 0
+\implies
+\varepsilon_- = -\frac{h\omega_0}{2} - \frac{h^2\omega_0}{32}.
+\]
+
+因此，不稳定区间的边界（精确到 $h^2$ 量级）为
+\[
+\boxed{
+\gamma = 2\omega_0 + \varepsilon,
+\qquad
+\varepsilon = \pm\frac{h\omega_0}{2} - \frac{h^2\omega_0}{32},
+\qquad\text{即}\quad
+-\frac{h}{2} - \frac{h^2}{32} < \frac{\gamma - 2\omega_0}{\omega_0} < \frac{h}{2} - \frac{h^2}{32}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§27 习题 2}{$\gamma = \omega_0$ 附近参变共振的不稳定区间边界}
+试求在 $\gamma = \omega_0$ 附近共振的不稳定区间边界。
+\end{problem}
+\begin{solution}
+在马蒂厄方程 $\ddot{x} + \omega_0^2(1 + h\cos\gamma t)x = 0$ 中，取 $\gamma = \omega_0 + \varepsilon$（$\varepsilon \ll \omega_0$）。此时边界解的周期为 $2\pi/\gamma$，包含零频项、基频 $\gamma$ 与二倍频 $2\gamma$：
+\[
+x(t) = a_0 + a_1\cos\gamma t + b_1\sin\gamma t + a_2\cos 2\gamma t + b_2\sin 2\gamma t + \cdots.
+\]
+余弦系（含常数项 $a_0$）与正弦系仍然互不耦合：
+
+\textbf{（1）正弦系}（$x = b_1\sin\gamma t + b_2\sin 2\gamma t$）：代入方程并比较 $\sin\gamma t$ 和 $\sin 2\gamma t$ 系数：
+\[
+(\omega_0^2 - \gamma^2)b_1 + \frac{h\omega_0^2}{2}b_2 = 0,\qquad
+\frac{h\omega_0^2}{2}b_1 + (\omega_0^2 - 4\gamma^2)b_2 = 0.
+\]
+由第二式 $b_2 \approx \frac{h}{6}b_1$，代入第一式得
+\[
+\omega_0^2 - \gamma^2 + \frac{h^2\omega_0^2}{12} = 0
+\implies -2\omega_0\varepsilon + \frac{h^2\omega_0^2}{12} = 0
+\implies \varepsilon_1 = \frac{h^2\omega_0}{24}.
+\]
+
+\textbf{（2）余弦系}（$x = a_0 + a_1\cos\gamma t + a_2\cos 2\gamma t$）：比较 $1, \cos\gamma t, \cos 2\gamma t$ 系数：
+\begin{align*}
+\omega_0^2 a_0 + \frac{h\omega_0^2}{2}a_1 &= 0,\\
+h\omega_0^2 a_0 + (\omega_0^2 - \gamma^2)a_1 + \frac{h\omega_0^2}{2}a_2 &= 0,\\
+\frac{h\omega_0^2}{2}a_1 + (\omega_0^2 - 4\gamma^2)a_2 &= 0.
+\end{align*}
+由第一、三式得 $a_0 = -\frac{h}{2}a_1$，$a_2 \approx \frac{h}{6}a_1$。代入第二式：
+\[
+\omega_0^2 - \gamma^2 - \frac{h^2\omega_0^2}{2} + \frac{h^2\omega_0^2}{12} = 0
+\implies -2\omega_0\varepsilon - \frac{5}{12}h^2\omega_0^2 = 0
+\implies \varepsilon_2 = -\frac{5}{24}h^2\omega_0.
+\]
+
+因此 $\gamma = \omega_0$ 附近不稳定区间的边界（精确到 $h^2$ 量级）为
+\[
+\boxed{
+-\frac{5}{24}h^2\omega_0 < \gamma - \omega_0 < \frac{1}{24}h^2\omega_0.
+}
+\]
+其宽度为 $\Delta\gamma = \frac{1}{4}h^2\omega_0 \sim O(h^2)$，比主共振（$O(h)$）窄一个量级。
+\end{solution}
+
+\begin{problem}{§27 习题 3}{悬挂点竖直振动平面摆的参变共振条件}
+设平面摆的悬挂点在竖直方向上振动，试求此平面摆微振动的参变共振条件。
+\end{problem}
+\begin{solution}
+设悬挂点按 $Y(t) = a\cos\gamma t$ 竖直振动（$a \ll l$）。由 §5 习题 3(c)，单摆的拉格朗日函数为
+\[
+L = \frac{ml^2}{2}\dot{\varphi}^2 + mla\gamma^2\cos\gamma t\cos\varphi + mgl\cos\varphi.
+\]
+对微振动（$|\varphi| \ll 1$），$\cos\varphi \approx 1 - \frac{\varphi^2}{2}$，拉格朗日方程为
+\[
+\ddot{\varphi} + \omega_0^2\left(1 + \frac{a\gamma^2}{g}\cos\gamma t\right)\varphi = 0,
+\qquad \omega_0 = \sqrt{\frac{g}{l}}.
+\]
+这是一个标准马蒂厄方程，调制深度参数为 $h = \frac{a\gamma^2}{g}$。对于主参变共振 $\gamma \approx 2\omega_0$，有 $h \approx \frac{4a}{l}$。
+
+代入主参变共振不稳定区间条件 $|\gamma - 2\omega_0| < \frac{h\omega_0}{2}$：
+\[
+\boxed{
+\left|\gamma - 2\omega_0\right| < \frac{2a}{l}\omega_0,
+\qquad\text{即}\quad
+2\omega_0\left(1 - \frac{a}{l}\right) < \gamma < 2\omega_0\left(1 + \frac{a}{l}\right),
+}
+\]
+其中 $\omega_0 = \sqrt{g/l}$。（更高阶共振出现在 $\gamma \approx 2\omega_0/n$ 附近，区间宽度按 $(a/l)^n$ 迅速减小。）
+\end{solution}
+
+\begin{problem}{§29 习题}{非线性振动在 $\gamma \approx 3\omega_0$ 处的共振曲线}
+试求在频率 $\gamma \approx 3\omega_0$ 上共振的函数关系 $b(\varepsilon)$。
+\end{problem}
+\begin{solution}
+考虑具有三次非谐项的受迫振动方程（朗道 §29）：
+\[
+\ddot{x} + 2\lambda\dot{x} + \omega_0^2 x + \beta x^3 = f\cos\gamma t,
+\]
+其中 $\gamma = 3\omega_0 + \varepsilon$（$\varepsilon \ll \omega_0$）。先求一级强迫解（忽略微弱非线性与阻尼）：
+\[
+x^{(0)} = \frac{f}{\omega_0^2 - \gamma^2}\cos\gamma t \approx -\frac{f}{8\omega_0^2}\cos\gamma t.
+\]
+（更精确的写法保留 $x^{(0)} = \frac{f}{\omega_0^2-\gamma^2}\cos\gamma t$。）加上接近固有频率 $\gamma/3$ 的共振项：
+\[
+x = x^{(0)} + x^{(1)},\qquad x^{(1)} = b\cos\!\left(\frac{\gamma t}{3} + \delta\right).
+\]
+将 $x = x^{(0)} + x^{(1)}$ 代入非线性项 $\beta x^3$，重点提取频率为 $\gamma/3$ 的共振谐波项。利用三角恒等式：
+\[
+x^3 = (x^{(0)})^3 + 3(x^{(0)})^2 x^{(1)} + 3x^{(0)}(x^{(1)})^2 + (x^{(1)})^3.
+\]
+其中包含 $\cos\bigl(\frac{\gamma t}{3} + \delta\bigr)$ 和 $\sin\bigl(\frac{\gamma t}{3} + \delta\bigr)$ 的项来自：
+\begin{itemize}
+\item $(x^{(1)})^3$：产生 $\frac{3}{4}b^3\cos\bigl(\frac{\gamma t}{3} + \delta\bigr)$；
+\item $3(x^{(0)})^2 x^{(1)}$：产生 $\frac{3}{2}\left(\frac{f}{\omega_0^2-\gamma^2}\right)^2 b\cos\bigl(\frac{\gamma t}{3} + \delta\bigr)$；
+\item $3x^{(0)}(x^{(1)})^2$：产生 $3\left(\frac{f}{\omega_0^2-\gamma^2}\right)\frac{b^2}{2}\cos\gamma t\cos\!\left(\frac{2\gamma t}{3} + 2\delta\right) \to \frac{3}{4}\frac{fb^2}{\omega_0^2-\gamma^2}\cos\!\left(\frac{\gamma t}{3} - 2\delta\right)$。
+\end{itemize}
+记 $A = -\frac{f}{8\omega_0^2}$。在方程中平衡 $\gamma/3$ 频率项（利用复数振幅 $\tilde{b} = b\mathrm{e}^{i\delta}$，注意 $\omega_0^2 - (\gamma/3)^2 \approx -\frac{2}{3}\omega_0\varepsilon$）：
+\[
+\left[-\frac{2}{3}\omega_0\varepsilon + \frac{2}{3}i\lambda\omega_0 + \frac{3\beta}{4}b^2 + \frac{3\beta}{2}A^2\right]\tilde{b}
++ \frac{3\beta}{4}A\tilde{b}^{*2} = 0.
+\]
+两边同乘 $\tilde{b}^*/b$（或直接消去相位 $\delta$），记 $\kappa = \frac{3\beta}{8\omega_0}$ 为非线性频移系数（与朗道 §28 一致），则
+\[
+\left[-\frac{\varepsilon}{3} + i\lambda + \kappa(b^2 + 2A^2)\right] + \kappa A b\,\mathrm{e}^{-3i\delta} = 0.
+\]
+移项后两边取模平方消去 $\delta$，得到隐式共振曲线方程 $b(\varepsilon)$：
+\[
+\boxed{
+\left[\frac{\varepsilon}{3} - \kappa\left(b^2 + \frac{f^2}{32\omega_0^4}\right)\right]^2 + \lambda^2
+= \left(\frac{\kappa f}{8\omega_0^2}\right)^2 b^2,
+}
+\]
+其中 $\kappa = \frac{3\beta}{8\omega_0}$。（显然 $b = 0$ 总是方程的一个解；非零分谐波共振解仅在驱动力 $f$ 超过阈值时才会出现。）
+\end{solution}
+
+\begin{problem}{§30 习题 1}{高频竖直振动悬挂点摆的稳定平衡位置}
+试求摆的稳定平衡位置，假设悬挂点以高频 $\gamma$（$\gamma \gg \sqrt{g/l}$）在竖直方向振动。
+\end{problem}
+\begin{solution}
+由 §5 习题 3(c)，悬挂点按 $Y(t) = a\cos\gamma t$ 竖直振动时，摆的运动方程为
+\[
+\ddot{\varphi} + \frac{g}{l}\sin\varphi = -\frac{a\gamma^2}{l}\cos\gamma t\sin\varphi.
+\]
+（对应慢变势能 $U(\varphi) = -mgl\cos\varphi$ 和高频快变广义力 $f(\varphi, t) = -mla\gamma^2\cos\gamma t\sin\varphi$。）
+
+按朗道 §30 的有效势能公式（卡皮察摆方法）：
+\[
+U_{\mathrm{eff}}(\varphi) = U(\varphi) + \frac{1}{2ml^2}\avg{\left(\int f\,\dd t\right)^2}
+= U(\varphi) + \frac{m}{4}\avg{\dot{Y}^2}\sin^2\varphi.
+\]
+更直接地代入 $f = -mla\gamma^2\cos\gamma t\sin\varphi$：
+\[
+\frac{1}{ml^2}\int f\,\dd t = -\frac{a\gamma}{l}\sin\gamma t\sin\varphi.
+\]
+对高频时间平均（$\avg{\sin^2\gamma t} = \frac{1}{2}$），得到有效势能：
+\[
+\boxed{
+U_{\mathrm{eff}}(\varphi) = mgl\left(-\cos\varphi + \frac{a^2\gamma^2}{4gl}\sin^2\varphi\right).
+}
+\]
+求极值条件 $U_{\mathrm{eff}}'(\varphi) = 0$：
+\[
+mgl\sin\varphi\left(1 + \frac{a^2\gamma^2}{2gl}\cos\varphi\right) = 0.
+\]
+平衡位置及稳定性判据（要求 $U_{\mathrm{eff}}''(\varphi) > 0$）：
+\begin{enumerate}
+\item $\varphi = 0$（竖直向下）：$U_{\mathrm{eff}}''(0) = mgl\left(1 + \frac{a^2\gamma^2}{2gl}\right) > 0$，\textbf{始终稳定}。
+\item $\varphi = \pi$（竖直向上倒立）：$U_{\mathrm{eff}}''(\pi) = mgl\left(-1 + \frac{a^2\gamma^2}{2gl}\right)$。因此当
+\[
+\boxed{a^2\gamma^2 > 2gl}
+\]
+时，倒立位置 $\varphi = \pi$ 成为\textbf{稳定平衡位置}！
+\item $\cos\varphi = -\frac{2gl}{a^2\gamma^2}$（仅当 $a^2\gamma^2 > 2gl$ 时存在）：$U_{\mathrm{eff}}'' = -\frac{mgl a^2\gamma^2}{2gl}\sin^2\varphi < 0$，始终\textbf{不稳定}。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§30 习题 2}{高频水平振动悬挂点摆的稳定平衡位置}
+试求摆的稳定平衡位置，假设悬挂点以高频 $\gamma$（$\gamma \gg \sqrt{g/l}$）在水平方向振动。
+\end{problem}
+\begin{solution}
+由 §5 习题 3(b)，悬挂点按 $X(t) = a\cos\gamma t$ 水平振动时，拉格朗日函数为
+\[
+L = \frac{ml^2}{2}\dot{\varphi}^2 + mla\gamma^2\cos\gamma t\sin\varphi + mgl\cos\varphi.
+\]
+故慢变势能为 $U(\varphi) = -mgl\cos\varphi$，高频广义力为
+\[
+f(\varphi, t) = mla\gamma^2\cos\gamma t\cos\varphi.
+\]
+按朗道 §30 计算有效势能：
+\[
+\frac{1}{2ml^2}\avg{\left(\int f\,\dd t\right)^2}
+= \frac{ml^2}{2}\cdot\frac{a^2\gamma^2}{l^2}\cos^2\varphi\avg{\sin^2\gamma t}
+= \frac{ma^2\gamma^2}{4}\cos^2\varphi.
+\]
+因此有效势能为
+\[
+\boxed{
+U_{\mathrm{eff}}(\varphi) = mgl\left(-\cos\varphi + \frac{a^2\gamma^2}{4gl}\cos^2\varphi\right).
+}
+\]
+求极值条件 $U_{\mathrm{eff}}'(\varphi) = 0$：
+\[
+mgl\sin\varphi\left(1 - \frac{a^2\gamma^2}{2gl}\cos\varphi\right) = 0.
+\]
+稳定性由 $U_{\mathrm{eff}}''(\varphi) = mgl\left(\cos\varphi - \frac{a^2\gamma^2}{2gl}\cos 2\varphi\right)$ 判断：
+\begin{enumerate}
+\item 当 $a^2\gamma^2 < 2gl$ 时：仅 $\varphi = 0$（竖直向下）为\textbf{稳定平衡位置}（$U_{\mathrm{eff}}''(0) = mgl(1 - \frac{a^2\gamma^2}{2gl}) > 0$）。
+\item 当 $a^2\gamma^2 > 2gl$ 时：$\varphi = 0$ 和 $\varphi = \pi$ 均不稳定，而在对称的倾斜位置
+\[
+\boxed{\cos\varphi = \frac{2gl}{a^2\gamma^2}}
+\]
+处，$U_{\mathrm{eff}}''(\varphi) = \frac{ma^2\gamma^2}{2}\sin^2\varphi > 0$，成为两个对称的\textbf{稳定平衡位置}。
+\end{enumerate}
+\end{solution}

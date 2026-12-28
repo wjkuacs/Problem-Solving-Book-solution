@@ -1,0 +1,216 @@
+\bookchapter{2}{守恒定律}
+\booksection{习题}
+
+\begin{problem}{§7 习题}{势能阶跃面处的折射}
+质量为 $m$ 的质点以速度 $\vec{v}_1$ 从一个势能为常数 $U_1$ 的半空间运动到另一个势能为常数 $U_2$ 的半空间。求质点运动方向的改变。
+\end{problem}
+\begin{solution}
+取两个半空间的分界面为 $yz$ 平面，法线沿 $x$ 轴方向，质点从 $x < 0$（势能 $U_1$）运动到 $x > 0$（势能 $U_2$）。
+
+由于势能 $U$ 仅依赖于 $x$，系统沿 $y$、$z$ 方向具有平移不变性，因此动量平行于分界面的分量守恒：
+\[
+m v_{1y} = m v_{2y},\qquad m v_{1z} = m v_{2z}.
+\]
+记入射角和折射角（速度矢量与界面法线 $x$ 轴的夹角）分别为 $\theta_1$ 和 $\theta_2$，则切向速度分量守恒给出
+\[
+v_1\sin\theta_1 = v_2\sin\theta_2.
+\]
+又由能量守恒：
+\[
+\frac{1}{2}m v_1^2 + U_1 = \frac{1}{2}m v_2^2 + U_2
+\implies v_2 = \sqrt{v_1^2 + \frac{2(U_1 - U_2)}{m}}.
+\]
+（当 $U_2 - U_1 > \frac{1}{2}mv_1^2\cos^2\theta_1$ 时，质点无法进入第二半空间，发生全反射。）
+
+代入切向速度守恒式，得到折射定律（斯涅耳定律的力学形式）：
+\[
+\boxed{
+\frac{\sin\theta_1}{\sin\theta_2}
+= \frac{v_2}{v_1}
+= \sqrt{1 + \frac{2(U_1 - U_2)}{mv_1^2}}.
+}
+\]
+因此运动方向相对于界面法线的偏转角为 $\Delta\theta = \theta_2 - \theta_1$，其中
+\[
+\sin\theta_2 = \frac{\sin\theta_1}{\sqrt{1 + \frac{2(U_1 - U_2)}{mv_1^2}}}.
+\]
+若 $U_2 > U_1$ 且 $\sin\theta_1 > \sqrt{1 - \frac{2(U_2 - U_1)}{mv_1^2}}$（即 $v_{1x}^2 < \frac{2(U_2 - U_1)}{m}$），质点在分界面处被反射，满足 $\theta_2 = \pi - \theta_1$。
+\end{solution}
+
+\begin{problem}{§8 习题}{不同惯性参考系下作用量的变换关系}
+求相对两个不同惯性参考系的作用量之间的变换关系。
+\end{problem}
+\begin{solution}
+设惯性参考系 $K'$ 相对于惯性参考系 $K$ 以恒定速度 $\vec{V}$ 作匀速直线运动。对于任意质点系（总质量 $M = \sum m_a$），两参考系中质点速度满足伽利略变换 $\vec{v}_a = \vec{v}_a' + \vec{V}$。
+
+根据朗道《力学》§4，两个参考系中的拉格朗日函数只差一个关于时间的全导数。具体地，动能变换为
+\[
+T = \sum_a \frac{1}{2}m_a(\vec{v}_a' + \vec{V})^2
+= T' + \vec{V}\cdot\sum_a m_a\vec{v}_a' + \frac{1}{2}M V^2
+= T' + \frac{\dd}{\dd t}\!\left(M\vec{R}'\cdot\vec{V} + \frac{1}{2}M V^2 t\right),
+\]
+其中 $\vec{R}' = \frac{1}{M}\sum_a m_a\vec{r}_a'$ 为质点系在 $K'$ 系中的质心矢径。势能 $U$ 仅依赖于质点间的相对位置，在伽利略变换下不变，故 $L = L' + \frac{\dd}{\dd t}\bigl(M\vec{R}'\cdot\vec{V} + \frac{1}{2}M V^2 t\bigr)$。
+
+对时间从 $t_1$ 到 $t_2$ 积分，即得作用量 $S = \int_{t_1}^{t_2} L\,\dd t$ 的变换关系：
+\[
+\boxed{
+S = S' + M\vec{V}\cdot\bigl(\vec{R}_2' - \vec{R}_1'\bigr) + \frac{1}{2}M V^2 (t_2 - t_1),
+}
+\]
+若写为作用量作为末端坐标与时间的函数（并取固定起点），则可将常数项吸收或写为
+\[
+\boxed{
+S(\vec{r}, t) = S'(\vec{r}', t) + M\vec{V}\cdot\vec{R}' + \frac{1}{2}M V^2 t + \mathrm{const},
+}
+\]
+也可以用 $K$ 系坐标 $\vec{R} = \vec{R}' + \vec{V}t$ 等价地表示：
+\[
+S = S' + M\vec{V}\cdot\vec{R} - \frac{1}{2}M V^2 t + \mathrm{const}.
+\]
+对单个质量为 $m$ 的自由质点，即 $S = S' + m\vec{V}\cdot\vec{r}' + \frac{1}{2}mV^2 t + \mathrm{const}$。
+\end{solution}
+
+\begin{problem}{§9 习题 1}{柱坐标下的角动量表示}
+用柱坐标 $r, \varphi, z$ 表示质点角动量的笛卡儿坐标分量以及角动量的大小。
+\end{problem}
+\begin{solution}
+柱坐标 $(r, \varphi, z)$ 与笛卡儿坐标 $(x, y, z)$ 的关系为
+\[
+x = r\cos\varphi,\qquad y = r\sin\varphi,\qquad z = z.
+\]
+对时间求导得笛卡儿速度分量：
+\[
+\dot{x} = \dot{r}\cos\varphi - r\dot{\varphi}\sin\varphi,\qquad
+\dot{y} = \dot{r}\sin\varphi + r\dot{\varphi}\cos\varphi,\qquad
+\dot{z} = \dot{z}.
+\]
+
+角动量 $\vec{M} = m(\vec{r} \times \vec{v})$ 的三个笛卡儿分量分别为：
+\begin{align*}
+M_x &= m(y\dot{z} - z\dot{y}) = m\bigl[r\dot{z}\sin\varphi - z(\dot{r}\sin\varphi + r\dot{\varphi}\cos\varphi)\bigr]
+= m\bigl[(r\dot{z} - z\dot{r})\sin\varphi - zr\dot{\varphi}\cos\varphi\bigr],\\[4pt]
+M_y &= m(z\dot{x} - x\dot{z}) = m\bigl[z(\dot{r}\cos\varphi - r\dot{\varphi}\sin\varphi) - r\dot{z}\cos\varphi\bigr]
+= m\bigl[(z\dot{r} - r\dot{z})\cos\varphi - zr\dot{\varphi}\sin\varphi\bigr],\\[4pt]
+M_z &= m(x\dot{y} - y\dot{x}) = m r^2\dot{\varphi}.
+\end{align*}
+
+由 $M_x^2 + M_y^2 = m^2\bigl[(r\dot{z} - z\dot{r})^2 + z^2 r^2\dot{\varphi}^2\bigr]$，得角动量大小：
+\[
+\boxed{
+M = \sqrt{M_x^2 + M_y^2 + M_z^2}
+= m\sqrt{r^2\dot{\varphi}^2(r^2 + z^2) + (r\dot{z} - z\dot{r})^2}.
+}
+\]
+也可记为 $M_x = m\bigl[(r\dot{z}-z\dot{r})\sin\varphi - rz\dot{\varphi}\cos\varphi\bigr]$、$M_y = m\bigl[(z\dot{r}-r\dot{z})\cos\varphi - rz\dot{\varphi}\sin\varphi\bigr]$、$M_z = mr^2\dot{\varphi}$。
+\end{solution}
+
+\begin{problem}{§9 习题 2}{球坐标下的角动量表示}
+用球坐标 $r, \theta, \varphi$ 表示质点角动量的笛卡儿坐标分量以及角动量的大小。
+\end{problem}
+\begin{solution}
+球坐标 $(r, \theta, \varphi)$ 与笛卡儿坐标的关系为
+\[
+x = r\sin\theta\cos\varphi,\qquad y = r\sin\theta\sin\varphi,\qquad z = r\cos\theta.
+\]
+对时间求导：
+\begin{align*}
+\dot{x} &= \dot{r}\sin\theta\cos\varphi + r\dot{\theta}\cos\theta\cos\varphi - r\dot{\varphi}\sin\theta\sin\varphi,\\
+\dot{y} &= \dot{r}\sin\theta\sin\varphi + r\dot{\theta}\cos\theta\sin\varphi + r\dot{\varphi}\sin\theta\cos\varphi,\\
+\dot{z} &= \dot{r}\cos\theta - r\dot{\theta}\sin\theta.
+\end{align*}
+
+代入角动量分量定义 $\vec{M} = m(\vec{r}\times\vec{v})$：
+\begin{align*}
+M_x &= m(y\dot{z} - z\dot{y}) = -m r^2\bigl(\dot{\theta}\sin\varphi + \dot{\varphi}\sin\theta\cos\theta\cos\varphi\bigr),\\[4pt]
+M_y &= m(z\dot{x} - x\dot{z}) = m r^2\bigl(\dot{\theta}\cos\varphi - \dot{\varphi}\sin\theta\cos\theta\sin\varphi\bigr),\\[4pt]
+M_z &= m(x\dot{y} - y\dot{x}) = m r^2\dot{\varphi}\sin^2\theta.
+\end{align*}
+
+注意到
+\[
+M_x^2 + M_y^2 = m^2 r^4\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\cos^2\theta\bigr),
+\]
+再与 $M_z^2 = m^2 r^4\dot{\varphi}^2\sin^4\theta$ 相加，得
+\[
+M^2 = m^2 r^4\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta(\cos^2\theta + \sin^2\theta)\bigr)
+= m^2 r^4\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr).
+\]
+因此角动量大小为
+\[
+\boxed{M = m r^2\sqrt{\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta}.}
+\]
+（这也直接对应于球坐标下速度的横向分量 $v_\perp = r\sqrt{\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta}$ 与 $M = m r v_\perp$。）
+\end{solution}
+
+\begin{problem}{§9 习题 3}{对称场中的动量与角动量守恒分量}
+在下列场中运动时，动量 $\vec{P}$ 和角动量 $\vec{M}$ 的哪些分量守恒？
+\begin{enumerate}
+\item 无限大均匀平面场；
+\item 无限长均匀圆柱场；
+\item 无限长均匀棱柱场；
+\item 两个点场；
+\item 无限大均匀半平面场；
+\item 均匀圆锥场；
+\item 均匀圆环场；
+\item 无限长均匀圆柱形螺旋线场。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+根据诺特定理，力学系统在某方向上具有连续平移不变性，则该方向上的动量分量守恒；绕某轴具有连续转动不变性，则绕该轴的角动量分量守恒。在螺旋对称变换（同时平移和转动）下，动量与角动量的相应线性组合守恒。
+
+逐项分析如下：
+\begin{enumerate}
+\item \textbf{无限大均匀平面场}（设平面为 $xy$ 平面，法线沿 $z$ 轴）：场沿 $x$、$y$ 方向平移不变，绕任意平行于 $z$ 轴的直线转动不变。故守恒量为：$P_x$、$P_y$、$M_z$。
+\item \textbf{无限长均匀圆柱场}（设圆柱轴为 $z$ 轴）：场沿 $z$ 轴平移不变，绕 $z$ 轴转动不变。故守恒量为：$P_z$、$M_z$。
+\item \textbf{无限长均匀棱柱场}（设棱柱轴为 $z$ 轴）：仅沿 $z$ 轴连续平移不变（绕 $z$ 轴仅有离散转动对称）。故守恒量为：$P_z$。
+\item \textbf{两个点场}（设两点连线为 $z$ 轴）：绕两点连线 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。
+\item \textbf{无限大均匀半平面场}（设半平面边界直线为 $z$ 轴）：沿边界直线 $z$ 轴平移不变，无连续转动对称。故守恒量为：$P_z$。
+\item \textbf{均匀圆锥场}（设对称轴为 $z$ 轴）：绕圆锥轴 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。
+\item \textbf{均匀圆环场}（设过圆心垂直于环面的轴为 $z$ 轴）：绕 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。
+\item \textbf{无限长均匀圆柱形螺旋线场}（设螺旋轴为 $z$ 轴，螺距为 $h$）：系统在沿 $z$ 轴平移 $\delta z$ 同时绕 $z$ 轴转动 $\delta\varphi = \frac{2\pi}{h}\delta z$ 的联合变换下不变。相应无穷小变换引起的拉格朗日量不变性给出守恒组合：
+\[
+\boxed{M_z + \frac{h}{2\pi}P_z = \mathrm{const}}
+\]
+（符号取决于螺旋线的旋向；对右旋螺旋线，坐标增量为 $\delta z$ 与 $\delta\varphi = +\frac{2\pi}{h}\delta z$，故 $\delta L = \frac{\dd}{\dd t}\bigl(P_z\delta z + M_z\delta\varphi\bigr) = 0$，即 $M_z + \frac{h}{2\pi}P_z = \mathrm{const}$）。单独的 $P_z$ 和 $M_z$ 都不守恒。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§10 习题 1}{力学相似律：不同质量的运动时间关系}
+质量不同、势能相同的质点沿着相同轨道运动，它们的运动时间满足什么关系？
+\end{problem}
+\begin{solution}
+按力学相似变换，设坐标缩放因子 $\alpha = 1$（轨道相同），时间缩放因子为 $\beta$，质量由 $m$ 变为 $m' = \gamma m$。势能相同意味着势能标度因子为 $1$（即 $U' = U$）。
+
+动能变换为
+\[
+T' = \frac{1}{2}m'\left(\frac{\dd\vec{r}'}{\dd t'}\right)^2 = \frac{\gamma}{\beta^2}T.
+\]
+为了使运动方程保持不变，动能与势能必须乘以相同的常数因子。因势能不变，故要求
+\[
+\frac{\gamma}{\beta^2} = 1 \implies \beta = \sqrt{\gamma}.
+\]
+因此运动时间与质量的平方根成正比：
+\[
+\boxed{\frac{t'}{t} = \sqrt{\frac{m'}{m}}.}
+\]
+\end{solution}
+
+\begin{problem}{§10 习题 2}{力学相似律：不同势能标度的运动时间之比}
+质点有相同的质量但势能相差一个常数因子，试求沿着相同轨道运动的时间之比。
+\end{problem}
+\begin{solution}
+设两质点质量相同（$m' = m$），轨道相同（$\vec{r}' = \vec{r}$），势能满足 $U'(\vec{r}) = k\,U(\vec{r})$（常数因子 $k > 0$）。设时间变换为 $t' = \beta t$。
+
+此时动能变换为
+\[
+T' = \frac{1}{2}m\left(\frac{\dd\vec{r}}{\dd t'}\right)^2 = \frac{1}{\beta^2}T,
+\]
+势能变换为 $U' = k\,U$。要使拉格朗日函数 $L' = T' - U'$ 仅为原 $L = T - U$ 的常数倍（从而保持轨道方程不变），须有
+\[
+\frac{1}{\beta^2} = k \implies \beta = \frac{1}{\sqrt{k}}.
+\]
+因此沿着相同轨道运动的时间之比为
+\[
+\boxed{\frac{t'}{t} = \frac{1}{\sqrt{k}} = \sqrt{\frac{U}{U'}}.}
+\]
+\end{solution}

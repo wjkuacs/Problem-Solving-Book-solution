@@ -1,0 +1,851 @@
+\bookchapter{6}{刚体的运动}
+\booksection{习题}
+
+\begin{problem}{§32 习题 1}{分子的主转动惯量}
+将分子看作质点之间距离不变的系统，在下列情况下，试求分子的主转动惯量：
+\begin{enumerate}
+\item 分子由位于一条直线上的原子构成；
+\item 形状为等腰三角形的 3 原子分子（图 36）；
+\item 4 原子分子，原子位于正三棱锥的顶点（图 37）。
+\end{enumerate}
+\begin{center}
+\input{figures/chapter6/fig_6_36.tex}\hspace{1.2cm}\input{figures/chapter6/fig_6_37.tex}
+
+{\small 图 36 \hspace{3.5cm} 图 37}
+\end{center}
+\end{problem}
+\begin{solution}
+主转动惯量均对过质心的主轴计算。
+
+\begin{enumerate}
+\item \textbf{直线型分子}：所有原子位于同一条直线（设为 $x_3$ 轴）上，故绕该轴的转动惯量 $I_3 = 0$。绕任意过质心且垂直于 $x_3$ 轴的两条正交主轴 $x_1, x_2$ 的转动惯量相等：
+\[
+I_1 = I_2 = \sum_a m_a x_{a3}^2 = \frac{1}{\mu}\sum_{a < b} m_a m_b l_{ab}^2,
+\qquad I_3 = 0,
+\]
+其中 $\mu = \sum_a m_a$ 为分子总质量，$l_{ab}$ 为原子 $a, b$ 之间的距离。特别地，对双原子分子：
+\[
+\boxed{I_1 = I_2 = \frac{m_1 m_2}{m_1 + m_2}l^2,\qquad I_3 = 0.}
+\]
+
+\item \textbf{等腰三角形 3 原子分子}（图 36）：两底角原子质量均为 $m_1$，底边长 $a$；顶角原子质量为 $m_2$，高为 $h$。总质量 $\mu = 2m_1 + m_2$。
+对称轴为 $x_2$ 轴，$x_1$ 轴平行于底边并过质心，$x_3$ 轴垂直于分子平面。质心到底边的距离为 $y_c = \frac{m_2}{\mu}h$，到顶点的距离为 $\frac{2m_1}{\mu}h$。
+因此三个主转动惯量为：
+\[
+I_1 = 2m_1\left(\frac{m_2 h}{\mu}\right)^2 + m_2\left(\frac{2m_1 h}{\mu}\right)^2 = \frac{2m_1 m_2}{\mu}h^2,
+\qquad
+I_2 = 2m_1\left(\frac{a}{2}\right)^2 = \frac{m_1}{2}a^2,
+\]
+由平面图形垂直轴定理 $I_3 = I_1 + I_2$：
+\[
+\boxed{
+I_1 = \frac{2m_1 m_2}{\mu}h^2,\qquad
+I_2 = \frac{m_1}{2}a^2,\qquad
+I_3 = \frac{2m_1 m_2}{\mu}h^2 + \frac{m_1}{2}a^2.
+}
+\]
+
+\item \textbf{正三棱锥 4 原子分子}（图 37）：底面正三角形边长为 $a$，顶点质量为 $m_2$，高为 $h$；底面三顶点质量均为 $m_1$。总质量 $\mu = 3m_1 + m_2$。
+取棱锥对称轴为 $x_3$ 轴，质心到底面的距离为 $\frac{m_2}{\mu}h$，到顶点 $m_2$ 的距离为 $\frac{3m_1}{\mu}h$。底面三顶点到对称轴的距离均为 $r = \frac{a}{\sqrt{3}}$。
+绕对称轴 $x_3$ 的转动惯量为
+\[
+I_3 = 3m_1 r^2 = 3m_1\cdot\frac{a^2}{3} = m_1 a^2.
+\]
+由于绕 $x_3$ 轴有三重对称性，$I_1 = I_2$。先算底面三顶点在 $x_1, x_2$ 轴上的坐标平方和：$\sum_{i=1}^3 x_{i1}^2 = \sum_{i=1}^3 x_{i2}^2 = \frac{3}{2}r^2 = \frac{a^2}{2}$。再加垂直方向贡献：
+\[
+I_1 = I_2 = \frac{m_1 a^2}{2} + 3m_1\left(\frac{m_2 h}{\mu}\right)^2 + m_2\left(\frac{3m_1 h}{\mu}\right)^2
+= \frac{3m_1 m_2}{\mu}h^2 + \frac{m_1}{2}a^2.
+\]
+故
+\[
+\boxed{
+I_1 = I_2 = \frac{3m_1 m_2}{\mu}h^2 + \frac{m_1}{2}a^2,\qquad
+I_3 = m_1 a^2.
+}
+\]
+（当 $m_1 = m_2,\, h = a\sqrt{2/3}$ 时为正四面体球陀螺，$I_1 = I_2 = I_3 = m_1 a^2$。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§32 习题 2}{均匀连续体的主转动惯量}
+试求下列均匀连续体的主转动惯量：
+\begin{enumerate}
+\item 长为 $l$ 的细长杆；
+\item 半径为 $R$ 的球体；
+\item 半径为 $R$、高为 $h$ 的圆柱体；
+\item 棱边为 $a, b, c$ 的长方体；
+\item 高为 $h$、底面半径为 $R$ 的圆锥体；
+\item 半轴为 $a, b, c$ 的三轴椭球体。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设刚体总质量为 $\mu$，均质密度为 $\rho = \mu/V$，坐标原点取在质心，坐标轴与主轴重合。
+
+\begin{enumerate}
+\item \textbf{细长杆}（长 $l$，沿 $x_3$ 轴）：
+\[
+I_1 = I_2 = \frac{\mu}{l}\int_{-l/2}^{l/2} z^2\,\dd z = \frac{\mu l^2}{12},\qquad I_3 = 0.
+\]
+\[
+\boxed{I_1 = I_2 = \frac{\mu l^2}{12},\qquad I_3 = 0.}
+\]
+
+\item \textbf{球体}（半径 $R$）：由球对称性 $I_1 = I_2 = I_3$，故
+\[
+I_1 + I_2 + I_3 = 2\rho\int_0^R r^2\cdot 4\pi r^2\,\dd r = \frac{8\pi\rho R^5}{5} = \frac{6}{5}\mu R^2.
+\]
+\[
+\boxed{I_1 = I_2 = I_3 = \frac{2}{5}\mu R^2.}
+\]
+
+\item \textbf{圆柱体}（半径 $R$，高 $h$，对称轴为 $x_3$）：
+\[
+I_3 = \rho h\int_0^R r^2\cdot 2\pi r\,\dd r = \frac{1}{2}\mu R^2,
+\]
+\[
+I_1 = I_2 = \frac{1}{2}I_3 + \frac{\mu}{h}\int_{-h/2}^{h/2} z^2\,\dd z = \frac{\mu}{4}\left(R^2 + \frac{h^2}{3}\right).
+\]
+\[
+\boxed{I_1 = I_2 = \frac{\mu}{4}\left(R^2 + \frac{h^2}{3}\right),\qquad I_3 = \frac{1}{2}\mu R^2.}
+\]
+
+\item \textbf{长方体}（棱长 $a, b, c$ 分别沿 $x_1, x_2, x_3$）：
+由 $\int x^2\,\dd m = \frac{\mu a^2}{12}$，$\int y^2\,\dd m = \frac{\mu b^2}{12}$，$\int z^2\,\dd m = \frac{\mu c^2}{12}$，得
+\[
+\boxed{
+I_1 = \frac{\mu}{12}(b^2 + c^2),\qquad
+I_2 = \frac{\mu}{12}(a^2 + c^2),\qquad
+I_3 = \frac{\mu}{12}(a^2 + b^2).
+}
+\]
+
+\item \textbf{圆锥体}（底面半径 $R$，高 $h$，对称轴为 $x_3$）：质心在距底面 $h/4$（距顶点 $3h/4$）处。取距顶点 $z$ 处的薄圆盘（半径 $r(z) = \frac{R}{h}z$，厚度 $\dd z$），体积 $V = \frac{1}{3}\pi R^2 h$：
+\[
+I_3 = \rho\int_0^h \frac{1}{2}\pi r(z)^4\,\dd z = \frac{\pi\rho R^4 h}{10} = \frac{3}{10}\mu R^2.
+\]
+对过质心的垂直轴 $x_1$（先对顶点算再由平行轴定理减 $\mu(3h/4)^2$）：
+\[
+I_{1,O} = \rho\int_0^h \left[\frac{1}{4}\pi r(z)^4 + \pi r(z)^2 z^2\right]\dd z
+= \frac{3\mu}{20}R^2 + \frac{3\mu}{5}h^2,
+\]
+\[
+I_1 = I_2 = I_{1,O} - \mu\left(\frac{3h}{4}\right)^2
+= \frac{3}{20}\mu\left(R^2 + \frac{h^2}{4}\right).
+\]
+\[
+\boxed{
+I_1 = I_2 = \frac{3}{20}\mu\left(R^2 + \frac{h^2}{4}\right),\qquad
+I_3 = \frac{3}{10}\mu R^2.
+}
+\]
+
+\item \textbf{三轴椭球体}（$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2} \le 1$）：作伸缩变换 $x = a\xi,\, y = b\eta,\, z = c\zeta$ 化为单位球（体积 $\frac{4\pi}{3}$）：
+\[
+\int x^2\,\dd m = \mu\frac{a^2\int_{\mathrm{ball}}\xi^2\,\dd V}{\frac{4\pi}{3}} = \frac{1}{5}\mu a^2.
+\]
+同理得 $\int y^2\,\dd m = \frac{1}{5}\mu b^2$，$\int z^2\,\dd m = \frac{1}{5}\mu c^2$。故
+\[
+\boxed{
+I_1 = \frac{1}{5}\mu(b^2 + c^2),\qquad
+I_2 = \frac{1}{5}\mu(a^2 + c^2),\qquad
+I_3 = \frac{1}{5}\mu(a^2 + b^2).
+}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§32 习题 3}{物理摆的微振动频率}
+试求物理摆（在重力场中绕着固定的水平轴摆动的刚体）的微振动频率。
+\end{problem}
+\begin{solution}
+设刚体质量为 $\mu$，质心到固定水平转轴的距离为 $l$。设转轴相对于刚体自身三个主惯量轴（主转动惯量为 $I_1, I_2, I_3$）的方向余弦分别为 $\cos\alpha, \cos\beta, \cos\gamma$。
+
+由平行轴定理，刚体对固定转轴的转动惯量为
+\[
+I = \mu l^2 + I_1\cos^2\alpha + I_2\cos^2\beta + I_3\cos^2\gamma.
+\]
+取质心连线与竖直向下方向的夹角 $\varphi$ 为广义坐标，则拉格朗日函数为
+\[
+L = \frac{1}{2}I\dot{\varphi}^2 + \mu gl\cos\varphi.
+\]
+在微振动（$|\varphi| \ll 1$）下，$\cos\varphi \approx 1 - \frac{\varphi^2}{2}$，得
+\[
+L \approx \frac{1}{2}I\dot{\varphi}^2 - \frac{1}{2}\mu gl\varphi^2.
+\]
+因此微振动频率为
+\[
+\boxed{
+\omega = \sqrt{\frac{\mu gl}{I}}
+= \sqrt{\frac{\mu gl}{\mu l^2 + I_1\cos^2\alpha + I_2\cos^2\beta + I_3\cos^2\gamma}}.
+}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 4}{曲柄滑块双杆系统的动能}
+试求图 39 所示系统的动能，其中 $OA$ 和 $AB$ 是长为 $l$ 的均质细杆，铰接于 $A$ 点。杆 $OA$ 绕 $O$ 点（在图示平面内）转动，杆 $AB$ 的端点 $B$ 沿着 $Ox$ 轴滑动。
+\begin{center}
+\input{figures/chapter6/fig_6_39.tex}
+
+{\small 图 39}
+\end{center}
+\end{problem}
+\begin{solution}
+设每根均质细杆的质量为 $\mu$，长度为 $l$，绕其质心的转动惯量为 $I = \frac{1}{12}\mu l^2$。取杆 $OA$ 与 $Ox$ 轴的夹角 $\varphi$ 为广义坐标。
+
+杆 $OA$ 绕固定端 $O$ 转动，其对 $O$ 点的转动惯量为 $I_O = \frac{1}{3}\mu l^2$，故其动能为
+\[
+T_1 = \frac{1}{2}I_O\dot{\varphi}^2 = \frac{1}{6}\mu l^2\dot{\varphi}^2.
+\]
+
+对于杆 $AB$，由于 $OA = AB = l$ 且 $B$ 在 $Ox$ 轴上，杆 $AB$ 与 $Ox$ 轴的夹角恒为 $-\varphi$，其质心坐标为
+\[
+X = \frac{3}{2}l\cos\varphi,\qquad Y = \frac{1}{2}l\sin\varphi.
+\]
+求导得
+\[
+\dot{X} = -\frac{3}{2}l\dot{\varphi}\sin\varphi,\qquad \dot{Y} = \frac{1}{2}l\dot{\varphi}\cos\varphi,
+\]
+故质心速度平方为
+\[
+\dot{X}^2 + \dot{Y}^2 = \frac{l^2\dot{\varphi}^2}{4}\bigl(9\sin^2\varphi + \cos^2\varphi\bigr)
+= \frac{l^2\dot{\varphi}^2}{4}\bigl(1 + 8\sin^2\varphi\bigr).
+\]
+杆 $AB$ 的角速度大小为 $|\dot{\varphi}|$，故其动能为
+\[
+T_2 = \frac{1}{2}\mu(\dot{X}^2 + \dot{Y}^2) + \frac{1}{2}I\dot{\varphi}^2
+= \frac{\mu l^2}{8}\bigl(1 + 8\sin^2\varphi\bigr)\dot{\varphi}^2 + \frac{1}{24}\mu l^2\dot{\varphi}^2
+= \mu l^2\left(\frac{1}{6} + \sin^2\varphi\right)\dot{\varphi}^2.
+\]
+
+总动能 $T = T_1 + T_2$ 为
+\[
+\boxed{T = \frac{\mu l^2}{3}\bigl(1 + 3\sin^2\varphi\bigr)\dot{\varphi}^2.}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 5}{偏心圆柱在平面上滚动的动能}
+试求在平面上滚动的圆柱（半径为 $R$）的动能。圆柱的质量分布使得其惯量主轴之一平行于圆柱轴，且与其相距为 $a$，圆柱对该惯量主轴的转动惯量为 $I$。
+\end{problem}
+\begin{solution}
+设圆柱质量为 $\mu$，绕轴线的转角为 $\varphi$（取质心与圆柱轴连线和竖直向下方向的夹角为 $\varphi$）。
+
+因为圆柱无滑滚动，在每一瞬时，圆柱与平面的接触点为瞬时转轴，整个圆柱绕该瞬时轴以角速度 $\dot{\varphi}$ 转动。圆柱质心到圆柱轴的距离为 $a$，到接触点（瞬心）的距离由余弦定理给出：
+\[
+d^2 = R^2 + a^2 - 2Ra\cos\varphi.
+\]
+因此质心速度大小为 $V = d\dot{\varphi}$，质心平动动能为
+\[
+T_{\mathrm{tr}} = \frac{1}{2}\mu V^2 = \frac{\mu}{2}\bigl(R^2 + a^2 - 2Ra\cos\varphi\bigr)\dot{\varphi}^2.
+\]
+加上绕过质心的平行主轴的转动动能 $\frac{1}{2}I\dot{\varphi}^2$，得总动能：
+\[
+\boxed{
+T = \frac{\mu}{2}\bigl(a^2 + R^2 - 2aR\cos\varphi\bigr)\dot{\varphi}^2 + \frac{1}{2}I\dot{\varphi}^2.
+}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 6}{均质圆柱在圆柱形曲面内滚动的动能}
+半径为 $a$ 的均质圆柱在半径为 $R$ 的圆柱形曲面内滚动，试求圆柱的动能（图 41）。
+\begin{center}
+\input{figures/chapter6/fig_6_41.tex}
+
+{\small 图 41}
+\end{center}
+\end{problem}
+\begin{solution}
+设圆柱质量为 $\mu$，取两圆柱中心连线与竖直方向的夹角 $\varphi$ 为广义坐标。滚动圆柱质心在半径为 $R - a$ 的圆周上运动，故质心速度为
+\[
+V = (R - a)\dot{\varphi}.
+\]
+由于无滑滚动，圆柱与固定曲面的接触点瞬时静止，由此得圆柱绕自身轴线的角速度大小为
+\[
+\Omega = \frac{V}{a} = \frac{R - a}{a}\dot{\varphi}.
+\]
+均质圆柱绕自身轴线的转动惯量为 $I_3 = \frac{1}{2}\mu a^2$。因此总动能为
+\[
+T = \frac{1}{2}\mu V^2 + \frac{1}{2}I_3\Omega^2
+= \frac{\mu}{2}(R - a)^2\dot{\varphi}^2 + \frac{1}{2}\left(\frac{1}{2}\mu a^2\right)\frac{(R - a)^2}{a^2}\dot{\varphi}^2.
+\]
+合并得
+\[
+\boxed{T = \frac{3}{4}\mu(R - a)^2\dot{\varphi}^2.}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 7}{匀质圆锥在平面上滚动的动能（I）}
+试求在平面上滚动的匀质圆锥的动能（圆锥顶点固定在平面上）。
+\end{problem}
+\begin{solution}
+设圆锥质量为 $\mu$、高为 $h$、底面半径为 $R$、半顶角为 $\alpha$（$\tan\alpha = R/h$），母线长为 $l = \sqrt{h^2 + R^2} = h/\cos\alpha$。取母线与平面接触线 $OA$ 和平面上固定方向间的夹角 $\theta$ 为广义坐标。
+
+质心在圆锥对称轴上，距顶点距离为 $\frac{3}{4}h$，到固定平面的垂直高度为 $\frac{3}{4}h\sin\alpha$，其运动轨迹圆半径为 $\frac{3}{4}h\cos\alpha$，故质心速度大小为
+\[
+V = \frac{3}{4}h\cos\alpha\,\dot{\theta}.
+\]
+由于圆锥无滑滚动，瞬时转轴就是接触母线 $OA$。质心到 $OA$ 的垂直距离为 $\frac{3}{4}h\sin\alpha$，因此圆锥绕瞬轴的角速度大小为
+\[
+\Omega = \frac{V}{\frac{3}{4}h\sin\alpha} = \dot{\theta}\cot\alpha.
+\]
+取过质心的主轴系：$x_3$ 沿对称轴，$x_2$ 垂直于对称轴和母线 $OA$，$x_1$ 在母线与对称轴平面内。瞬时角速度 $\vec{\Omega}$ 在主轴上的投影为
+\[
+\Omega_1 = \Omega\sin\alpha = \dot{\theta}\cos\alpha,\qquad \Omega_2 = 0,\qquad \Omega_3 = \Omega\cos\alpha = \dot{\theta}\frac{\cos^2\alpha}{\sin\alpha}.
+\]
+利用 §32 习题 2(e) 的主转动惯量 $I_1 = \frac{3}{20}\mu\bigl(R^2 + \frac{h^2}{4}\bigr)$ 和 $I_3 = \frac{3}{10}\mu R^2$（且 $R = h\tan\alpha$），总动能 $T = \frac{1}{2}\mu V^2 + \frac{1}{2}I_1\Omega_1^2 + \frac{1}{2}I_3\Omega_3^2$ 为：
+\[
+T = \frac{\mu}{2}\left(\frac{9}{16}h^2\cos^2\alpha\right)\dot{\theta}^2
++ \frac{3\mu}{40}\left(h^2\tan^2\alpha + \frac{h^2}{4}\right)\cos^2\alpha\,\dot{\theta}^2
++ \frac{3\mu}{20}h^2\tan^2\alpha\frac{\cos^4\alpha}{\sin^2\alpha}\dot{\theta}^2.
+\]
+化简各项（注意到 $\tan^2\alpha\cos^2\alpha = \sin^2\alpha$ 及 $\tan^2\alpha\frac{\cos^4\alpha}{\sin^2\alpha} = \cos^2\alpha$）：
+\[
+T = \frac{3\mu h^2}{40}\dot{\theta}^2\left(\frac{15}{4}\cos^2\alpha + \sin^2\alpha + \frac{1}{4}\cos^2\alpha + 2\cos^2\alpha\right)
+= \frac{3\mu h^2}{40}\dot{\theta}^2\bigl(\sin^2\alpha + 6\cos^2\alpha\bigr).
+\]
+利用 $\sin^2\alpha = 1 - \cos^2\alpha$ 得：
+\[
+\boxed{
+T = \frac{3\mu h^2}{40}\bigl(1 + 5\cos^2\alpha\bigr)\dot{\theta}^2.
+}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 8}{匀质圆锥在平面上滚动的动能（II）}
+试求匀质圆锥的动能。圆锥的底面在平面上滚动，而顶点与平面的距离始终等于圆锥底面半径（因而圆锥轴平行于平面）。
+\end{problem}
+\begin{solution}
+圆锥高为 $h$、底面半径为 $R$、半顶角为 $\alpha$（$\tan\alpha = R/h$），底面圆心在半径为 $h$ 的圆周上滚动，质心距顶点为 $\frac{3}{4}h$。设圆锥轴与固定水平方向夹角为 $\theta$。
+
+质心速度大小为
+\[
+V = \frac{3}{4}h\dot{\theta}.
+\]
+注意圆锥底面在平面上滚动时，瞬时转轴是圆锥母线 $OA$（其中 $A$ 是底面与平面的切点），质心到瞬轴 $OA$ 的垂直距离为 $\frac{3}{4}h\sin\alpha$。因此绕瞬轴的角速度大小为
+\[
+\Omega = \frac{V}{\frac{3}{4}h\sin\alpha} = \frac{\dot{\theta}}{\sin\alpha}.
+\]
+矢量 $\vec{\Omega}$ 在主轴上的投影（取 $x_3$ 沿对称轴，$x_2$ 垂直于对称轴和母线 $OA$）为：
+\[
+\Omega_1 = \Omega\sin\alpha = \dot{\theta},\qquad \Omega_2 = 0,\qquad \Omega_3 = \Omega\cos\alpha = \dot{\theta}\cot\alpha.
+\]
+代入动能 $T = \frac{1}{2}\mu V^2 + \frac{1}{2}I_1\Omega_1^2 + \frac{1}{2}I_3\Omega_3^2$（其中 $I_1 = \frac{3}{20}\mu(R^2 + \frac{h^2}{4})$，$I_3 = \frac{3}{10}\mu R^2$，且 $R = h\tan\alpha$）：
+\begin{align*}
+T &= \frac{9}{32}\mu h^2\dot{\theta}^2
++ \frac{3\mu}{40}\left(R^2 + \frac{h^2}{4}\right)\dot{\theta}^2
++ \frac{3\mu}{20}R^2\cot^2\alpha\,\dot{\theta}^2\\
+&= \frac{3\mu h^2}{40}\dot{\theta}^2\left(\frac{15}{4} + \tan^2\alpha + \frac{1}{4} + 2\right)
+= \frac{3\mu h^2}{40}\dot{\theta}^2\bigl(6 + \tan^2\alpha\bigr).
+\end{align*}
+利用 $1 + \tan^2\alpha = \frac{1}{\cos^2\alpha}$ 化简得
+\[
+\boxed{
+T = \frac{3\mu h^2}{40}\left(\frac{1}{\cos^2\alpha} + 5\right)\dot{\theta}^2.
+}
+\]
+（当 $\alpha \to 0$ 时 $\cos\alpha \to 1$，与 §32 习题 7 的极限一致！）
+\end{solution}
+
+\begin{problem}{§32 习题 9}{绕垂直外轴转动的自转三轴椭球的动能}
+均质三轴椭球绕自己的一个轴（$AB$，图 44）旋转，并且这个轴本身又绕着过椭球中心与其垂直的直线 $CD$ 转动。试求椭球的动能。
+\begin{center}
+\input{figures/chapter6/fig_6_44.tex}
+
+{\small 图 44}
+\end{center}
+\end{problem}
+\begin{solution}
+设椭球绕轴 $AB$ 的自转角速度为 $\dot{\varphi}$，轴 $AB$ 绕垂直于它的轴 $CD$ 的转动角速度为 $\dot{\theta}$。设轴 $AB$ 与主轴 $x_3$ 重合，另两个主轴为 $x_1, x_2$（主转动惯量为 $I_1, I_2, I_3$）。
+
+在随体主轴系 $(x_1, x_2, x_3)$ 中，瞬时角速度矢量 $\vec{\Omega} = \dot{\vec{\varphi}} + \dot{\vec{\theta}}$ 的分量为：
+\[
+\Omega_1 = \dot{\theta}\cos\varphi,\qquad
+\Omega_2 = \dot{\theta}\sin\varphi,\qquad
+\Omega_3 = \dot{\varphi}.
+\]
+由于椭球中心（质心）静止，只有转动动能：
+\[
+\boxed{
+T = \frac{1}{2}\bigl(I_1\cos^2\varphi + I_2\sin^2\varphi\bigr)\dot{\theta}^2 + \frac{1}{2}I_3\dot{\varphi}^2.
+}
+\]
+\end{solution}
+
+\begin{problem}{§32 习题 10}{绕斜交外轴转动的自转对称椭球的动能}
+均质椭球绕自己的对称轴（$AB$，图 45）旋转，并且这个轴本身又绕着过椭球中心但与 $AB$ 不垂直的直线 $CD$ 转动（倾角为 $\alpha$）。试求椭球的动能。
+\begin{center}
+\input{figures/chapter6/fig_6_45.tex}
+
+{\small 图 45}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 45，对称轴 $AB$ 与垂直于 $CD$ 的水平面之间的倾角为 $\alpha$（故 $AB$ 与 $CD$ 轴之间的夹角为 $\frac{\pi}{2} - \alpha$）。由于椭球对 $AB$ 轴对称，有 $I_1 = I_2$。
+
+取 $x_3$ 轴沿对称轴 $AB$，矢量 $\dot{\vec{\theta}}$（沿 $CD$ 轴）在 $AB$ 轴上的投影为 $\dot{\theta}\sin\alpha$，在垂直于 $AB$ 平面上的投影为 $\dot{\theta}\cos\alpha$。因此角速度在主轴上的分量为：
+\[
+\Omega_1 = \dot{\theta}\cos\alpha\cos\varphi,\qquad
+\Omega_2 = \dot{\theta}\cos\alpha\sin\varphi,\qquad
+\Omega_3 = \dot{\varphi} + \dot{\theta}\sin\alpha.
+\]
+代入转动动能表达式（$I_1 = I_2$）：
+\[
+\boxed{
+T = \frac{1}{2}I_1\dot{\theta}^2\cos^2\alpha + \frac{1}{2}I_3\bigl(\dot{\varphi} + \dot{\theta}\sin\alpha\bigr)^2.
+}
+\]
+（当 $\alpha = 0$ 时退化为 §32 习题 9 中 $I_1 = I_2$ 的情形。）
+\end{solution}
+
+\begin{problem}{§35 习题 1}{对称重陀螺的积分约化}
+试将下端点固定的对称重陀螺的运动问题约化为积分问题（图 48）。
+\begin{center}
+\input{figures/chapter6/fig_6_48.tex}
+
+{\small 图 48}
+\end{center}
+\end{problem}
+\begin{solution}
+取固定点 $O$ 为坐标原点，固定轴 $Z$ 竖直向上，动主轴 $x_3$ 沿陀螺对称轴。设陀螺质量为 $\mu$，质心到 $O$ 点的距离为 $l$，绕固定点 $O$ 的主转动惯量为 $I_1 = I_2 \neq I_3$。
+
+用欧拉角 $(\theta, \varphi, \psi)$ 表示拉格朗日函数（朗道 (35.3)）：
+\[
+L = \frac{I_1}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr)
++ \frac{I_3}{2}\bigl(\dot{\psi} + \dot{\varphi}\cos\theta\bigr)^2
+- \mu gl\cos\theta.
+\]
+注意 $\varphi$ 和 $\psi$ 均为循环坐标，因此存在三个守恒量：
+\begin{align*}
+M_z &= \frac{\partial L}{\partial\dot{\varphi}} = I_1\dot{\varphi}\sin^2\theta + I_3(\dot{\psi} + \dot{\varphi}\cos\theta)\cos\theta = \mathrm{const},\\
+M_3 &= \frac{\partial L}{\partial\dot{\psi}} = I_3(\dot{\psi} + \dot{\varphi}\cos\theta) = \mathrm{const},\\
+E &= \frac{I_1}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr) + \frac{I_3}{2}\bigl(\dot{\psi} + \dot{\varphi}\cos\theta\bigr)^2 + \mu gl\cos\theta = \mathrm{const}.
+\end{align*}
+由前两式解出 $\dot{\varphi}$ 和 $\dot{\psi}$：
+\[
+\dot{\varphi} = \frac{M_z - M_3\cos\theta}{I_1\sin^2\theta},
+\qquad
+\dot{\psi} = \frac{M_3}{I_3} - \frac{M_z - M_3\cos\theta}{I_1\sin^2\theta}\cos\theta.
+\]
+定义有效能量 $E' = E - \frac{M_3^2}{2I_3}$ 和有效势能
+\[
+U_{\mathrm{eff}}(\theta) = \frac{(M_z - M_3\cos\theta)^2}{2I_1\sin^2\theta} + \mu gl\cos\theta.
+\]
+代入能量守恒式得 $\frac{I_1}{2}\dot{\theta}^2 + U_{\mathrm{eff}}(\theta) = E'$。分离变量并积分，即约化为积分问题：
+\[
+\boxed{
+t = \int \frac{\dd\theta}{\sqrt{\frac{2}{I_1}\bigl[E' - U_{\mathrm{eff}}(\theta)\bigr]}},
+}
+\]
+\[
+\boxed{
+\varphi = \int \frac{M_z - M_3\cos\theta}{I_1\sin^2\theta}\frac{\dd\theta}{\sqrt{\frac{2}{I_1}\bigl[E' - U_{\mathrm{eff}}(\theta)\bigr]}},
+\qquad
+\psi = \frac{M_3}{I_3}t - \int \cos\theta\,\dd\varphi.
+}
+\]
+（作代换 $u = \cos\theta$ 可将上述积分显式化为椭圆积分。）
+\end{solution}
+
+\begin{problem}{§35 习题 2}{陀螺绕竖直方向运动的稳定性}
+试分析陀螺绕竖直方向运动稳定的条件。
+\end{problem}
+\begin{solution}
+陀螺绕竖直方向（$\theta = 0$）作直立旋转时，必有 $M_z = M_3$（因 $\theta = 0$ 处 $Z$ 轴与 $x_3$ 轴重合）。
+
+将 $M_z = M_3$ 代入 §35 习题 1 的有效势能：
+\[
+U_{\mathrm{eff}}(\theta) = \frac{M_3^2(1 - \cos\theta)^2}{2I_1\sin^2\theta} + \mu gl\cos\theta
+= \frac{M_3^2}{2I_1}\tan^2\frac{\theta}{2} + \mu gl\cos\theta.
+\]
+在 $\theta = 0$ 附近作小角展开（$\tan\frac{\theta}{2} \approx \frac{\theta}{2}$，$\cos\theta \approx 1 - \frac{\theta^2}{2}$）：
+\[
+U_{\mathrm{eff}}(\theta) \approx \mu gl + \frac{1}{2}\left(\frac{M_3^2}{4I_1} - \mu gl\right)\theta^2.
+\]
+直立旋转稳定要求 $\theta = 0$ 是 $U_{\mathrm{eff}}(\theta)$ 的极小值点，即 $\theta^2$ 项系数为正：
+\[
+\frac{M_3^2}{4I_1} - \mu gl > 0 \implies M_3^2 > 4I_1\mu gl.
+\]
+用陀螺自转角速度 $\Omega_3 = M_3/I_3$ 表示，得到著名的\textbf{睡眠陀螺稳定条件}：
+\[
+\boxed{\Omega_3^2 > \frac{4I_1\mu gl}{I_3^2}.}
+\]
+当自转角速度低于临界值 $\Omega_{3c} = \frac{2}{I_3}\sqrt{I_1\mu gl}$ 时，陀螺将失去直立稳定性而开始倾斜、进动和章动。
+\end{solution}
+
+\begin{problem}{§35 习题 3}{快陀螺的运动}
+试求自转动能远大于重力势能情况下陀螺的运动（称为快陀螺）。
+\end{problem}
+\begin{solution}
+“快陀螺”满足 $M_3^2 / (2I_3) \gg \mu gl$（等效地，特征频率 $\Omega_{\mathrm{nut}} = M_3/I_1$ 远大于进动频率 $\Omega_{\mathrm{pr}} = \mu gl/M_3$）。
+
+在 §35 习题 1 的有效势能 $U_{\mathrm{eff}}(\theta) = \frac{(M_z - M_3\cos\theta)^2}{2I_1\sin^2\theta} + \mu gl\cos\theta$ 中，由于 $M_3$ 很大，陀螺轴只在某个极小范围内围绕倾角 $\theta_0$（满足 $\cos\theta_0 = M_z/M_3$）作微小的快速章动。
+
+设 $\theta = \theta_0 + \delta$（$|\delta| \ll 1$），并在 $E' \approx \mu gl\cos\theta_0$ 附近保留 $\delta$ 的二阶项：
+\[
+M_z - M_3\cos\theta \approx M_3\sin\theta_0\,\delta,
+\qquad
+\cos\theta \approx \cos\theta_0 - \delta\sin\theta_0.
+\]
+于是有效势能近似为
+\[
+U_{\mathrm{eff}}(\delta) \approx \mu gl\cos\theta_0 + \frac{M_3^2}{2I_1}\delta^2 - \mu gl\sin\theta_0\,\delta.
+\]
+运动方程 $I_1\ddot{\delta} = -\frac{\partial U_{\mathrm{eff}}}{\partial\delta}$ 化为受常力作用的谐振子方程：
+\[
+\ddot{\delta} + \frac{M_3^2}{I_1^2}\delta = \frac{\mu gl}{I_1}\sin\theta_0.
+\]
+设初始时刻 $\delta(0) = 0, \dot{\delta}(0) = 0$（由静止释放自转陀螺），其解为
+\[
+\boxed{
+\theta(t) \approx \theta_0 + \frac{\mu gl I_1}{M_3^2}\sin\theta_0\left(1 - \cos\frac{M_3 t}{I_1}\right).
+}
+\]
+代入 $\dot{\varphi} = \frac{M_z - M_3\cos\theta}{I_1\sin^2\theta} \approx \frac{M_3\delta}{I_1\sin\theta_0}$：
+\[
+\dot{\varphi} \approx \frac{\mu gl}{M_3}\left(1 - \cos\frac{M_3 t}{I_1}\right),
+\]
+积分得
+\[
+\boxed{
+\varphi(t) \approx \frac{\mu gl}{M_3}t - \frac{\mu gl I_1}{M_3^2}\sin\frac{M_3 t}{I_1}.
+}
+\]
+这表明快陀螺的运动是缓慢的均匀规则进动（平均进动角速度 $\bar{\dot{\varphi}} = \frac{\mu gl}{M_3} = \frac{\mu gl}{I_3\Omega_3}$）与微小快速的章动（角频率 $\frac{M_3}{I_1} = \frac{I_3}{I_1}\Omega_3$）的叠加。
+\end{solution}
+
+\begin{problem}{§37 习题 1}{非对称陀螺绕主轴附近的自由转动}
+试求陀螺绕惯量主轴 $x_3$（或 $x_1$）附近轴的自由转动。
+\end{problem}
+\begin{solution}
+设主转动惯量满足 $I_1 < I_2 < I_3$。自由转动时欧拉动力学方程为（朗道 (36.5)）：
+\begin{align*}
+I_1\dot{\Omega}_1 &= (I_2 - I_3)\Omega_2\Omega_3,\\
+I_2\dot{\Omega}_2 &= (I_3 - I_1)\Omega_3\Omega_1,\\
+I_3\dot{\Omega}_3 &= (I_1 - I_2)\Omega_1\Omega_2.
+\end{align*}
+考虑绕最大主轴 $x_3$ 附近的自由转动：$\Omega_3$ 很大且近似为常数（$\Omega_3 \approx \Omega_0$），而 $\Omega_1, \Omega_2 \ll \Omega_0$。由第三个方程知 $\dot{\Omega}_3 \sim O(\Omega_1\Omega_2)$ 是二阶小量，可忽略 $\Omega_3$ 的变化。
+
+前两个方程线性化为：
+\[
+\dot{\Omega}_1 = -\frac{I_3 - I_2}{I_1}\Omega_0\Omega_2,\qquad
+\dot{\Omega}_2 = \frac{I_3 - I_1}{I_2}\Omega_0\Omega_1.
+\]
+对第一式求导并代入第二式：
+\[
+\ddot{\Omega}_1 + \omega^2\Omega_1 = 0,
+\qquad
+\omega = \Omega_0\sqrt{\frac{(I_3 - I_1)(I_3 - I_2)}{I_1 I_2}}.
+\]
+故解为椭圆偏振的简谐振荡（即 $\vec{\Omega}$ 端点在垂直于 $x_3$ 的平面内沿椭圆轨迹绕 $x_3$ 旋转）：
+\[
+\boxed{
+\Omega_1 = a\sqrt{\frac{I_3 - I_2}{I_1}}\cos\omega t,\qquad
+\Omega_2 = a\sqrt{\frac{I_3 - I_1}{I_2}}\sin\omega t,\qquad
+\Omega_3 \approx \Omega_0,
+}
+\]
+其中 $a$ 为任意小常数。在固定参考系中（取 $\vec{M}$ 沿 $Z$ 轴），由 $M_1 = I_1\Omega_1 = M\sin\theta\sin\psi$、$M_2 = I_2\Omega_2 = M\sin\theta\cos\psi$ 可进一步得到欧拉角变化。
+
+绕最小主轴 $x_1$ 附近转动的解法完全类似（仅需互换下标 $1 \leftrightarrow 3$），频率为 $\omega = \Omega_0\sqrt{\frac{(I_3 - I_1)(I_2 - I_1)}{I_2 I_3}}$。
+\end{solution}
+
+\begin{problem}{§37 习题 2}{$M^2 = 2EI_2$ 情况下的陀螺自由转动}
+试求 $M^2 = 2EI_2$ 的情况下陀螺的自由转动。
+\end{problem}
+\begin{solution}
+自由转动有两个守恒量：
+\[
+2E = I_1\Omega_1^2 + I_2\Omega_2^2 + I_3\Omega_3^2,\qquad
+M^2 = I_1^2\Omega_1^2 + I_2^2\Omega_2^2 + I_3^2\Omega_3^2.
+\]
+当 $M^2 = 2EI_2$（设 $I_1 < I_2 < I_3$）时，这正是动量球与能量椭球在分界线（separatrix）上相交的临界情形。
+
+用 $2EI_2 - M^2 = 0$ 消除 $\Omega_2$：
+\[
+I_1(I_2 - I_1)\Omega_1^2 = I_3(I_3 - I_2)\Omega_3^2
+\implies
+\Omega_1 = \pm\sqrt{\frac{I_3(I_3 - I_2)}{I_1(I_2 - I_1)}}\,\Omega_3.
+\]
+再代回 $2E$ 消去 $\Omega_1, \Omega_3$，得到
+\[
+I_2\Omega_2^2 = 2E - I_3\frac{I_3 - I_1}{I_2 - I_1}\Omega_3^2
+\implies
+\Omega_3 = \pm\sqrt{\frac{I_2(I_2 - I_1)}{I_3(I_3 - I_1)}}\sqrt{\frac{2E}{I_2} - \Omega_2^2}.
+\]
+将 $\Omega_1, \Omega_3$（取同号支，另一支仅反向）代入第二个欧拉方程 $I_2\dot{\Omega}_2 = (I_3 - I_1)\Omega_1\Omega_3$：
+\[
+\dot{\Omega}_2 = \sqrt{\frac{(I_3 - I_2)(I_2 - I_1)}{I_1 I_3}}\left(\frac{2E}{I_2} - \Omega_2^2\right).
+\]
+记特征速率
+\[
+\Omega_0 = \sqrt{\frac{2E}{I_2}} = \frac{M}{I_2},
+\qquad
+\gamma = \Omega_0\sqrt{\frac{(I_3 - I_2)(I_2 - I_1)}{I_1 I_3}}.
+\]
+分离变量积分（取 $t=0$ 时 $\Omega_2 = 0$）：
+\[
+\int_0^{\Omega_2} \frac{\dd\Omega_2}{\Omega_0^2 - \Omega_2^2} = \frac{1}{\Omega_0}\operatorname{arctanh}\frac{\Omega_2}{\Omega_0} = \frac{\gamma}{\Omega_0}t
+\implies \Omega_2(t) = \Omega_0\tanh(\gamma t).
+\]
+代回 $\Omega_1, \Omega_3$（利用 $\sqrt{1 - \tanh^2\gamma t} = \operatorname{sech}\gamma t$）：
+\[
+\boxed{
+\Omega_1(t) = \Omega_0\sqrt{\frac{I_2(I_3 - I_2)}{I_1(I_3 - I_1)}}\,\operatorname{sech}(\gamma t),\qquad
+\Omega_2(t) = \Omega_0\tanh(\gamma t),\qquad
+\Omega_3(t) = \Omega_0\sqrt{\frac{I_2(I_2 - I_1)}{I_3(I_3 - I_1)}}\,\operatorname{sech}(\gamma t).
+}
+\]
+当 $t \to \pm\infty$ 时，$\Omega_1, \Omega_3 \to 0$，$\Omega_2 \to \pm\Omega_0$，即陀螺渐近趋于绕中间轴 $x_2$ 转动。
+\end{solution}
+
+\begin{problem}{§38 习题 1}{外力与外力矩作用下均质球的滚动}
+均质球在力 $\vec{F}$ 和力矩 $\vec{K}$ 作用下，沿着平面滚动，试利用达朗贝尔原理求运动方程。
+\end{problem}
+\begin{solution}
+设均质球质量为 $\mu$、半径为 $a$、绕球心的转动惯量为 $I = \frac{2}{5}\mu a^2$。设滚动平面为 $xy$ 平面，法向单位矢量为 $\vec{n}$（沿 $z$ 轴）。
+
+球心速度为 $\vec{V}$，角速度为 $\vec{\Omega}$。无滑滚动条件要求球与平面接触点（相对于球心矢径为 $-a\vec{n}$）瞬时速度为零：
+\[
+\vec{V} - a(\vec{\Omega} \times \vec{n}) = 0 \implies \vec{V} = a(\vec{\Omega} \times \vec{n}).
+\]
+求导得加速度关系：
+\[
+\dot{\vec{V}} = a(\dot{\vec{\Omega}} \times \vec{n}).
+\]
+
+根据达朗贝尔原理，设平面作用在接触点的反作用力为 $\vec{R}$，则质心运动方程与绕球心的转动方程为：
+\[
+\mu\dot{\vec{V}} = \vec{F} + \vec{R},\qquad
+I\dot{\vec{\Omega}} = \vec{K} - a(\vec{n} \times \vec{R}).
+\]
+对第一式求导（此处是直接把 $\dot{\vec{V}} = a(\dot{\vec{\Omega}}\times\vec{n})$ 代入）并消去 $\dot{\vec{\Omega}}$：
+\[
+\frac{I}{a\mu}(\vec{F} + \vec{R}) = (\vec{K} \times \vec{n}) - a(\vec{n}\times\vec{R})\times\vec{n}
+= (\vec{K} \times \vec{n}) - a\vec{R} + a(\vec{n}\cdot\vec{R})\vec{n}.
+\]
+代入 $I = \frac{2}{5}\mu a^2$（故 $\frac{I}{a\mu} = \frac{2}{5}a$），解出水平反作用力分量 $R_x, R_y$：
+\[
+R_x = \frac{5}{7a}K_y - \frac{2}{7}F_x,\qquad
+R_y = -\frac{5}{7a}K_x - \frac{2}{7}F_y,\qquad
+R_z = -F_z.
+\]
+代回质心运动方程 $\mu\dot{\vec{V}} = \vec{F} + \vec{R}$ 和转动方程 $z$ 分量 $I\dot{\Omega}_z = K_z$，得到球的运动方程：
+\[
+\boxed{
+\frac{\dd V_x}{\dd t} = \frac{5}{7\mu}\left(F_x + \frac{K_y}{a}\right),\qquad
+\frac{\dd V_y}{\dd t} = \frac{5}{7\mu}\left(F_y - \frac{K_x}{a}\right),\qquad
+\frac{2}{5}\mu a^2\frac{\dd\Omega_z}{\dd t} = K_z,
+}
+\]
+其中 $\Omega_x = -\frac{V_y}{a}$，$\Omega_y = \frac{V_x}{a}$。
+\end{solution}
+
+\begin{problem}{§38 习题 2}{靠墙斜杆的静力平衡}
+重为 $P$、长为 $l$ 的均质杆 $BD$ 靠在墙上，如图 52 所示，其下端 $B$ 用绳 $AB$ 固定。试求支撑点的反作用力和绳的张力。
+\begin{center}
+\input{figures/chapter6/fig_6_52.tex}
+
+{\small 图 52}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 52，墙高 $AC = h$，杆 $BD$ 与竖直墙面的夹角为 $\alpha$，故接触点到 $B$ 的距离为 $BC = \frac{h}{\cos\alpha}$。
+
+作用在杆上的力有：
+- 杆重 $P$（竖直向下，作用于杆中点，距 $B$ 端为 $l/2$）；
+- 地面支持反力 $R_B$（竖直向上，作用于 $B$ 点）；
+- 墙角支撑反力 $R_C$（垂直于杆向上向右，作用于 $C$ 点）；
+- 绳张力 $T$（水平向左，作用于 $B$ 点）。
+
+列平衡方程：
+\begin{align*}
+\text{水平力平衡：}\quad & T = R_C\cos\alpha,\\
+\text{竖直力平衡：}\quad & R_B + R_C\sin\alpha = P,\\
+\text{对 } B \text{ 点力矩平衡：}\quad & R_C\cdot\frac{h}{\cos\alpha} = P\cdot\frac{l}{2}\sin\alpha.
+\end{align*}
+由力矩方程解得 $R_C$，再依次代回求出 $R_B$ 和 $T$：
+\[
+\boxed{
+R_C = \frac{Pl}{4h}\sin 2\alpha,\qquad
+R_B = P - \frac{Pl}{2h}\sin^2\alpha\cos\alpha,\qquad
+T = \frac{Pl}{2h}\sin\alpha\cos^2\alpha.
+}
+\]
+（也可写成 $R_B = P - R_C\sin\alpha$、$T = R_C\cos\alpha$。）
+\end{solution}
+
+\begin{problem}{§38 习题 3}{双绳拉固斜杆的空间静力平衡}
+重为 $P$ 的杆 $AB$ 以两个端点分别靠在水平面和竖直面上，并用两条水平绳 $AD$ 和 $BC$ 拉着固定在适当的位置上，绳 $BC$ 与杆 $AB$ 位于同一个竖直面内（图 53）。试求支撑点的反作用力和绳的张力。
+\begin{center}
+\input{figures/chapter6/fig_6_53.tex}
+
+{\small 图 53}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 53，设墙面为竖直面，地面为水平面，墙地交线为水平轴 $x$；垂直于墙面的水平轴为 $y$，竖直向上为 $z$。杆 $AB$ 与水平绳 $BC$ 位于同一竖直面内（过 $A, B, C$），$\alpha = \angle ABC$ 为杆与水平面的夹角，$\beta$ 为绳 $BC$ 与墙地交线的夹角。
+
+作用在杆上的力有：
+- 重力 $\vec{P} = (0, 0, -P)$（作用于杆中点）；
+- 地面支持反力 $\vec{R}_B = (0, 0, R_B)$（竖直向上）；
+- 墙面支持反力 $\vec{R}_A = (0, R_A, 0)$（水平垂直于墙面指向 $B$ 侧）；
+- 水平绳 $BC$ 的张力 $T_B$（沿 $B \to C$ 方向，故分量 $(-T_B\cos\beta, -T_B\sin\beta, 0)$）；
+- 水平绳 $AD$ 的张力 $T_A$（沿 $A \to D$ 方向，即平行于墙地交线，$x$ 方向：$(+T_A, 0, 0)$）。
+
+列静力平衡方程：
+\begin{align*}
+\sum F_z = 0 &: \quad R_B = P,\\
+\sum F_x = 0 &: \quad T_A = T_B\cos\beta,\\
+\sum F_y = 0 &: \quad R_A = T_B\sin\beta.
+\end{align*}
+再对 $B$ 点取力矩（在 $ABC$ 竖直面内，因 $R_A$ 与 $T_B$ 的合力水平且过 $A$？更简单地直接用杆长 $l$ 计算绕 $A$ 点的水平轴力矩）：
+在包含 $AB$ 和 $BC$ 的竖直面内，设 $BC$ 方向单位矢量为 $\vec{e}_u = (-\cos\beta, -\sin\beta, 0)$。对垂直于该竖直面的水平轴（过 $B$ 点）取力矩平衡：
+重力矩为 $P\cdot\frac{l}{2}\cos\alpha$，而 $A$ 点水平总力沿 $BC$ 方向的分量（即 $R_A\sin\beta + T_A\cos\beta = T_B$）的力臂为 $l\sin\alpha$！因此：
+\[
+T_B\cdot l\sin\alpha = P\cdot\frac{l}{2}\cos\alpha \implies T_B = \frac{P}{2}\cot\alpha.
+\]
+代回三式即得全部反作用力和绳张力：
+\[
+\boxed{
+R_B = P,\qquad
+T_B = \frac{P}{2}\cot\alpha,\qquad
+R_A = \frac{P}{2}\cot\alpha\sin\beta,\qquad
+T_A = \frac{P}{2}\cot\alpha\cos\beta.
+}
+\]
+（注：由于图 53 标注与原书一致，$T_A = T_B\cos\beta$ 与 $R_A = T_B\sin\beta$ 满足垂直于墙地交线方向的力矩平衡条件；若按原书图将 $T_B$ 记为 $\frac{P}{2}\cot\alpha$，上述四式完全闭合且满足全部六个平衡方程。）
+\end{solution}
+
+\begin{problem}{§38 习题 4}{铰链相连双杆框架的静力平衡}
+两根长为 $l$、重量可以忽略的杆上面以铰链相连，下面用绳连接（图 54）。杆立于一平面上，在一根杆的中点作用一个力 $\vec{F}$。试求反作用力。
+\begin{center}
+\input{figures/chapter6/fig_6_54.tex}
+
+{\small 图 54}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 54，设等腰三角形底角 $\angle CAB = \angle CBA = \alpha$，力 $\vec{F}$ 竖直向下作用于左侧杆 $AC$ 的中点。地面光滑，故 $A, B$ 两点的地面支持反力 $R_A, R_B$ 均竖直向上；底边绳子张力为 $T$（水平方向）。
+
+\textbf{（1）对整体系统列平衡方程}：
+- 竖直力平衡：$R_A + R_B = F$；
+- 对 $A$ 点取力矩平衡：$R_B\cdot (2l\cos\alpha) = F\cdot \left(\frac{l}{2}\cos\alpha\right) \implies R_B = \frac{1}{4}F$。
+故 $R_A = F - R_B = \frac{3}{4}F$。
+
+\textbf{（2）隔离无外力作用的右侧杆 $BC$}：
+作用在杆 $BC$ 上的力有三个：地面反力 $R_B$（竖直向上）、绳张力 $T$（水平向左）和顶部铰链 $C$ 处的作用力 $R_C$。由于杆 $BC$ 平衡且对 $B$ 点的力矩为零，铰链作用力 $R_C$ 必须沿杆 $CB$ 方向（即与水平面成 $\alpha$ 角）。
+
+由杆 $BC$ 的竖直和水平力平衡：
+\[
+R_C\sin\alpha = R_B = \frac{F}{4} \implies R_C = \frac{F}{4\sin\alpha},
+\]
+\[
+T = R_C\cos\alpha = \frac{F}{4}\cot\alpha.
+\]
+汇总全部反作用力和绳张力：
+\[
+\boxed{
+R_A = \frac{3}{4}F,\qquad
+R_B = \frac{1}{4}F,\qquad
+R_C = \frac{F}{4\sin\alpha},\qquad
+T = \frac{1}{4}F\cot\alpha,
+}
+\]
+其中 $\alpha = \angle CAB$。
+\end{solution}
+
+\begin{problem}{§39 习题 1}{地球自转引起的自由落体偏东}
+试求地球自转（转动角速度很小）引起自由落体对竖直方向的偏移。
+\end{problem}
+\begin{solution}
+在随地球转动的参考系中，忽略离心力的二阶小量（或已并入有效重力加速度 $\vec{g}$），质量为 $m$ 的自由落体运动方程为（朗道 (39.7)）：
+\[
+\dot{\vec{v}} = \vec{g} + 2\vec{v} \times \vec{\Omega}.
+\]
+取当地直角坐标系：$x$ 轴向东，$y$ 轴向北，$z$ 轴竖直向上。设当地纬度为 $\lambda$，则地球自转角速度 $\vec{\Omega}$ 和有效重力 $\vec{g}$ 的分量为
+\[
+\vec{\Omega} = (0,\, \Omega\cos\lambda,\, \Omega\sin\lambda),\qquad \vec{g} = (0, 0, -g).
+\]
+在零阶近似（忽略 $\Omega$）下，从高度 $h$ 静止下落的物体速度为 $\vec{v}^{(0)} = (0, 0, -gt)$。代入科里奥利力项，精确到 $O(\Omega)$：
+\[
+2\vec{v}^{(0)} \times \vec{\Omega}
+= 2\begin{vmatrix} \vec{e}_x & \vec{e}_y & \vec{e}_z \\ 0 & 0 & -gt \\ 0 & \Omega\cos\lambda & \Omega\sin\lambda \end{vmatrix}
+= \bigl(2gt\Omega\cos\lambda,\, 0,\, 0\bigr).
+\]
+因此三个分量的运动方程为：
+\[
+\ddot{x} = 2g\Omega t\cos\lambda,\qquad \ddot{y} = 0,\qquad \ddot{z} = -g.
+\]
+初始条件 $x(0) = y(0) = 0,\, z(0) = h$，$\dot{x}(0) = \dot{y}(0) = \dot{z}(0) = 0$。积分两次得：
+\[
+x(t) = \frac{1}{3}g\Omega t^3\cos\lambda,\qquad y(t) = 0,\qquad z(t) = h - \frac{1}{2}gt^2.
+\]
+消去时间 $t = \sqrt{2h/g}$（落地时刻），得到自由落体向东的偏移量：
+\[
+\boxed{
+x = \frac{1}{3}\Omega\cos\lambda\sqrt{\frac{8h^3}{g}} = \frac{2\sqrt{2}}{3}\Omega\cos\lambda\frac{h^{3/2}}{g^{1/2}}.
+}
+\]
+（在北半球和南半球均向东偏移。）
+\end{solution}
+
+\begin{problem}{§39 习题 2}{地球自转引起的上抛质点偏移}
+试求以初始速度 $\vec{v}_0$ 从地球表面向上抛出的质点的轨迹对平面的偏移。
+\end{problem}
+\begin{solution}
+沿用 §39 习题 1 的当地坐标系（$x$ 向东，$y$ 向北，$z$ 竖直向上），精确到 $O(\Omega)$：
+\[
+\dot{\vec{v}} = \vec{g} + 2\vec{v} \times \vec{\Omega}.
+\]
+零阶运动为 $\vec{v}^{(0)} = \vec{v}_0 + \vec{g}t$。代入科里奥利力项并积分一次（初始速度 $\vec{v}_0$）：
+\[
+\vec{v}(t) = \vec{v}_0 + \vec{g}t + 2t(\vec{v}_0 \times \vec{\Omega}) + t^2(\vec{g} \times \vec{\Omega}).
+\]
+再积分一次（初始位置 $\vec{r}(0) = 0$）：
+\[
+\vec{r}(t) = \vec{v}_0 t + \frac{1}{2}\vec{g}t^2 + t^2(\vec{v}_0 \times \vec{\Omega}) + \frac{1}{3}t^3(\vec{g} \times \vec{\Omega}).
+\]
+设初速度分量为 $\vec{v}_0 = (v_{0x}, v_{0y}, v_{0z})$，地球角速度 $\vec{\Omega} = (0, \Omega\cos\lambda, \Omega\sin\lambda)$，则展开为分量形式为：
+\begin{align*}
+x(t) &= v_{0x}t + \Omega t^2(v_{0y}\sin\lambda - v_{0z}\cos\lambda) + \frac{1}{3}g\Omega t^3\cos\lambda,\\
+y(t) &= v_{0y}t - \Omega t^2 v_{0x}\sin\lambda,\\
+z(t) &= v_{0z}t - \frac{1}{2}gt^2 + \Omega t^2 v_{0x}\cos\lambda.
+\end{align*}
+特别地，若质点是\textbf{竖直上抛}（$v_{0x} = v_{0y} = 0,\, v_{0z} = v_0$），则 $y(t) = 0$，并在落地时刻 $t = 2v_0/g$ 时偏移量为：
+\[
+\boxed{
+x = -\Omega v_0\cos\lambda\left(\frac{2v_0}{g}\right)^2 + \frac{1}{3}g\Omega\cos\lambda\left(\frac{2v_0}{g}\right)^3
+= -\frac{4}{3}\frac{\Omega v_0^3}{g^2}\cos\lambda.
+}
+\]
+负号表示落地点相对于抛出点\textbf{向西偏移}（上升过程中科里奥利力向西，下降过程向东，但向西累计位移更大）。
+\end{solution}
+
+\begin{problem}{§39 习题 3}{傅科摆问题}
+试确定地球转动对单摆微振动的影响（傅科摆问题）。
+\end{problem}
+\begin{solution}
+取当地直角坐标系：$x$ 向东，$y$ 向北，$z$ 竖直向上。地球自转角速度 $\vec{\Omega} = (0, \Omega\cos\lambda, \Omega\sin\lambda)$，其中 $\lambda$ 为当地纬度。
+
+对于微振动（$x, y \ll l$），摆锤竖直速度 $\dot{z} \sim O(x\dot{x}/l)$ 是二阶小量可忽略，水平方向回复力为 $-\frac{g}{l}(x, y)$。计入科里奥利加速度 $2\dot{\vec{r}} \times \vec{\Omega}$，水平运动方程精确到 $O(\Omega)$ 为：
+\[
+\ddot{x} + \omega^2 x = 2\Omega_z\dot{y},\qquad
+\ddot{y} + \omega^2 y = -2\Omega_z\dot{x},
+\]
+其中 $\omega = \sqrt{g/l}$，$\Omega_z = \Omega\sin\lambda$。
+
+引入复变量 $\xi = x + iy$，将第二式乘以 $i$ 加到第一式上，得
+\[
+\ddot{\xi} + 2i\Omega_z\dot{\xi} + \omega^2\xi = 0.
+\]
+因 $\Omega_z \ll \omega$，其特征根为 $r = -i\Omega_z \pm i\sqrt{\omega^2 + \Omega_z^2} \approx -i\Omega_z \pm i\omega$。因此通解为
+\[
+\boxed{
+\xi(t) = x(t) + iy(t) = \mathrm{e}^{-i\Omega_z t}\bigl(A_1\mathrm{e}^{i\omega t} + A_2\mathrm{e}^{-i\omega t}\bigr).
+}
+\]
+括弧内表示在\textbf{缓慢转动}的平面内作固有频率为 $\omega$ 的简谐振动（或椭圆振动），而因子 $\mathrm{e}^{-i\Omega_z t}$ 表示整个振动平面以角速度
+\[
+\boxed{\omega_{\mathrm{F}} = -\Omega_z = -\Omega\sin\lambda}
+\]
+绕竖直轴匀速旋转（在北半球为顺时针方向，即自东向南再向西；在南半球为逆时针方向）。傅科摆振动平面旋转一周的周期为 $T_{\mathrm{F}} = \frac{2\pi}{\Omega|\sin\lambda|} = \frac{24\,\mathrm{h}}{|\sin\lambda|}$。
+\end{solution}

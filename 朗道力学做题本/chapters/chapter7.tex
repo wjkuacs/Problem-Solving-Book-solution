@@ -1,0 +1,579 @@
+\bookchapter{7}{正则方程}
+\booksection{习题}
+
+\begin{problem}{§40 习题 1}{不同坐标系下质点的哈密顿函数}
+试求在笛卡儿坐标、柱坐标和球坐标下一个质点的哈密顿函数。
+\end{problem}
+\begin{solution}
+对于质量为 $m$、势能为 $U$ 的质点，在正交曲线坐标系下，由拉格朗日函数 $L = T - U$ 求出广义动量 $p_i = \partial L/\partial\dot{q}_i$，再通过勒让德变换 $H = \sum_i p_i\dot{q}_i - L = T + U$ 得到哈密顿函数。
+
+\begin{enumerate}
+\item \textbf{笛卡儿坐标} $(x, y, z)$：$T = \frac{m}{2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2)$，广义动量 $p_x = m\dot{x},\, p_y = m\dot{y},\, p_z = m\dot{z}$。故
+\[
+\boxed{
+H = \frac{1}{2m}\bigl(p_x^2 + p_y^2 + p_z^2\bigr) + U(x, y, z).
+}
+\]
+
+\item \textbf{柱坐标} $(r, \varphi, z)$：$T = \frac{m}{2}(\dot{r}^2 + r^2\dot{\varphi}^2 + \dot{z}^2)$，广义动量 $p_r = m\dot{r},\, p_\varphi = mr^2\dot{\varphi},\, p_z = m\dot{z}$。故
+\[
+\boxed{
+H = \frac{1}{2m}\left(p_r^2 + \frac{p_\varphi^2}{r^2} + p_z^2\right) + U(r, \varphi, z).
+}
+\]
+
+\item \textbf{球坐标} $(r, \theta, \varphi)$：$T = \frac{m}{2}(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\varphi}^2)$，广义动量 $p_r = m\dot{r},\, p_\theta = mr^2\dot{\theta},\, p_\varphi = mr^2\sin^2\theta\,\dot{\varphi}$。故
+\[
+\boxed{
+H = \frac{1}{2m}\left(p_r^2 + \frac{p_\theta^2}{r^2} + \frac{p_\varphi^2}{r^2\sin^2\theta}\right) + U(r, \theta, \varphi).
+}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{§40 习题 2}{匀速转动参考系中的哈密顿函数}
+试求质点在匀速转动参考系中的哈密顿函数。
+\end{problem}
+\begin{solution}
+在以常角速度 $\vec{\Omega}$ 匀速转动的参考系中，质点的拉格朗日函数为（朗道 (39.4)）：
+\[
+L = \frac{1}{2}m\vec{v}^2 + m\vec{v}\cdot(\vec{\Omega} \times \vec{r}) + \frac{1}{2}m(\vec{\Omega} \times \vec{r})^2 - U(\vec{r}).
+\]
+广义动量为
+\[
+\vec{p} = \frac{\partial L}{\partial\vec{v}} = m\vec{v} + m(\vec{\Omega} \times \vec{r}),
+\]
+（注意它恰好等于惯性系中的动量，只是投影到了转动坐标系轴上。）
+
+反解速度：$\vec{v} = \frac{\vec{p}}{m} - \vec{\Omega}\times\vec{r}$。进行勒让德变换：
+\begin{align*}
+H &= \vec{p}\cdot\vec{v} - L
+= \frac{1}{2}m\vec{v}^2 - \frac{1}{2}m(\vec{\Omega}\times\vec{r})^2 + U\\
+&= \frac{1}{2m}\bigl[\vec{p} - m(\vec{\Omega}\times\vec{r})\bigr]^2 - \frac{1}{2}m(\vec{\Omega}\times\vec{r})^2 + U\\
+&= \frac{\vec{p}^2}{2m} - \vec{p}\cdot(\vec{\Omega}\times\vec{r}) + U.
+\end{align*}
+利用混合积循环性质 $\vec{p}\cdot(\vec{\Omega}\times\vec{r}) = \vec{\Omega}\cdot(\vec{r}\times\vec{p}) = \vec{\Omega}\cdot\vec{M}$，即得
+\[
+\boxed{
+H = \frac{\vec{p}^2}{2m} - \vec{\Omega}\cdot(\vec{r}\times\vec{p}) + U(\vec{r}) = H_0 - \vec{\Omega}\cdot\vec{M}.
+}
+\]
+（这也是朗道 (39.12) 的重要公式：转动系哈密顿量等于惯性系哈密顿量减去 $\vec{\Omega}\cdot\vec{M}$。）
+\end{solution}
+
+\begin{problem}{§40 习题 3}{消去质心运动后 $n+1$ 质点系的哈密顿函数}
+设有一个由质量为 $M$ 的质点和 $n$ 个质量为 $m$ 的质点组成的系统，不考虑系统质心的运动，试求这个系统的哈密顿函数（参见 §13 习题）。
+\end{problem}
+\begin{solution}
+由 §13 习题，以各质点 $m$ 相对于质点 $M$ 的矢径 $\vec{r}_i = \vec{R}_i - \vec{R}_0$（$i=1,\dots,n$）为广义坐标，消去质心运动后的拉格朗日函数为
+\[
+L = \frac{m}{2}\sum_{i=1}^n \dot{\vec{r}}_i^2
+- \frac{m^2}{2(M + nm)}\left(\sum_{i=1}^n \dot{\vec{r}}_i\right)^2
+- U(\vec{r}_1,\dots,\vec{r}_n).
+\]
+求广义动量 $\vec{p}_i = \partial L/\partial\dot{\vec{r}}_i$：
+\[
+\vec{p}_i = m\dot{\vec{r}}_i - \frac{m^2}{M + nm}\sum_{k=1}^n \dot{\vec{r}}_k.
+\]
+对 $i = 1,\dots,n$ 求和：
+\[
+\sum_{i=1}^n \vec{p}_i = m\left(1 - \frac{nm}{M + nm}\right)\sum_{k=1}^n \dot{\vec{r}}_k
+= \frac{mM}{M + nm}\sum_{k=1}^n \dot{\vec{r}}_k
+\implies
+\sum_{k=1}^n \dot{\vec{r}}_k = \frac{M + nm}{mM}\sum_{i=1}^n \vec{p}_i.
+\]
+代回 $\vec{p}_i$ 的定义式，解出速度 $\dot{\vec{r}}_i$：
+\[
+\dot{\vec{r}}_i = \frac{\vec{p}_i}{m} + \frac{1}{M}\sum_{k=1}^n \vec{p}_k.
+\]
+（物理意义非常清晰：在质心系中，质点 $M$ 的动量为 $\vec{p}_0 = -\sum_{k=1}^n \vec{p}_k$，故 $\dot{\vec{r}}_i = \vec{v}_i - \vec{v}_0 = \frac{\vec{p}_i}{m} - \frac{\vec{p}_0}{M}$。）
+
+因此系统的动能（即 $H - U$）为
+\[
+T = \frac{1}{2}\sum_{i=1}^n \vec{p}_i\cdot\dot{\vec{r}}_i
+= \frac{1}{2m}\sum_{i=1}^n \vec{p}_i^2 + \frac{1}{2M}\left(\sum_{i=1}^n \vec{p}_i\right)^2.
+\]
+故哈密顿函数为
+\[
+\boxed{
+H = \frac{1}{2m}\sum_{i=1}^n \vec{p}_i^2 + \frac{1}{2M}\left(\sum_{i=1}^n \vec{p}_i\right)^2 + U(\vec{r}_1,\dots,\vec{r}_n).
+}
+\]
+（第二项在原子物理中称为质量极化项。）
+\end{solution}
+
+\begin{problem}{§41 习题}{外力场中对称陀螺的罗斯函数}
+试消去循环坐标 $\psi$，求在外力场 $U(\varphi, \theta)$ 中对称陀螺的罗斯函数，其中 $\psi, \varphi, \theta$ 是欧拉角。
+\end{problem}
+\begin{solution}
+外力场中对称陀螺的拉格朗日函数为
+\[
+L = \frac{I_1}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr)
++ \frac{I_3}{2}\bigl(\dot{\psi} + \dot{\varphi}\cos\theta\bigr)^2
+- U(\varphi, \theta).
+\]
+由于 $\psi$ 是循环坐标，其共轭广义动量守恒：
+\[
+p_\psi = \frac{\partial L}{\partial\dot{\psi}} = I_3(\dot{\psi} + \dot{\varphi}\cos\theta) = \mathrm{const}.
+\]
+由此解出 $\dot{\psi} = \frac{p_\psi}{I_3} - \dot{\varphi}\cos\theta$。
+
+按罗斯函数定义 $R = p_\psi\dot{\psi} - L$（朗道 §41 约定：对循环坐标作勒让德变换，使得 $R$ 对非循环坐标扮演 $-L$ 的角色；或等价地 $\mathcal{R} = L - p_\psi\dot{\psi}$）：
+\[
+p_\psi\dot{\psi} - L
+= p_\psi\left(\frac{p_\psi}{I_3} - \dot{\varphi}\cos\theta\right)
+- \frac{I_1}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr)
+- \frac{p_\psi^2}{2I_3}
++ U(\varphi, \theta).
+\]
+化简得（常数项 $\frac{p_\psi^2}{2I_3}$ 不影响运动方程，可省略或保留）：
+\[
+\boxed{
+R(\theta, \varphi; \dot{\theta}, \dot{\varphi}; p_\psi)
+= -\frac{I_1}{2}\bigl(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta\bigr)
+- p_\psi\dot{\varphi}\cos\theta
++ U(\varphi, \theta) + \frac{p_\psi^2}{2I_3}.
+}
+\]
+（注：若采用正拉格朗日符号约定 $R' = L - p_\psi\dot{\psi}$，则 $R' = \frac{I_1}{2}(\dot{\theta}^2 + \dot{\varphi}^2\sin^2\theta) + p_\psi\dot{\varphi}\cos\theta - U(\varphi, \theta) - \frac{p_\psi^2}{2I_3}$。）
+\end{solution}
+
+\begin{problem}{§42 习题 1}{动量与角动量分量的泊松括号}
+试求质点的动量 $\vec{p}$ 和角动量 $\vec{M} = \vec{r} \times \vec{p}$ 的笛卡儿坐标分量组成的泊松括号。
+\end{problem}
+\begin{solution}
+按朗道《力学》§42 的泊松括号定义：
+\[
+\{f, g\} = \sum_k \left(\frac{\partial f}{\partial p_k}\frac{\partial g}{\partial q_k} - \frac{\partial f}{\partial q_k}\frac{\partial g}{\partial p_k}\right).
+\]
+（注意：不同教材对 $\{f, g\}$ 的正负号约定可能相反；此处严格采用朗道约定，即 $\{p_i, q_k\} = \delta_{ik}$、$\{q_k, p_i\} = -\delta_{ik}$。）
+
+角动量分量为 $M_x = yp_z - zp_y$，$M_y = zp_x - xp_z$，$M_z = xp_y - yp_x$。直接计算：
+\begin{align*}
+\{p_x, M_x\} &= \{p_x, yp_z - zp_y\} = 0,\\
+\{p_x, M_y\} &= \{p_x, zp_x - xp_z\} = -\{p_x, x\}p_z = -p_z,\\
+\{p_x, M_z\} &= \{p_x, xp_y - yp_x\} = \{p_x, x\}p_y = p_y.
+\end{align*}
+由轮换对称性（或 Levi-Civita 符号 $e_{ikl}$），可得一般公式：
+\[
+\boxed{
+\{p_i, M_k\} = e_{ikl}\,p_l
+}
+\]
+（即 $\{M_i, p_k\} = -e_{ikl}\,p_l$，例如 $\{M_x, p_y\} = -p_z,\, \{M_x, p_z\} = p_y,\, \{M_x, p_x\} = 0$）。
+（验证朗道 (42.10)：$\{\vec{M}, \vec{f}\} = \vec{n}\times\vec{f}$，在朗道符号下 $\{M_x, p_y\} = -p_z$ 正好对应。若使用另一符号约定 $[f,g] = -\{f,g\}$，则整体变号。）
+\end{solution}
+
+\begin{problem}{§42 习题 2}{角动量各分量之间的泊松括号}
+试求角动量 $\vec{M}$ 的分量组成的泊松括号。
+\end{problem}
+\begin{solution}
+继续采用朗道泊松括号约定 $\{p_i, q_k\} = \delta_{ik}$。计算 $\{M_x, M_y\}$：
+\begin{align*}
+\{M_x, M_y\} &= \{yp_z - zp_y,\, zp_x - xp_z\}\\
+&= \{yp_z, zp_x\} - \{yp_z, xp_z\} - \{zp_y, zp_x\} + \{zp_y, xp_z\}\\
+&= y p_x \{p_z, z\} + x p_y \{z, p_z\}\\
+&= y p_x - x p_y = -M_z.
+\end{align*}
+由轮换对称性，全部角动量分量之间的泊松括号为：
+\[
+\boxed{
+\{M_x, M_y\} = -M_z,\qquad
+\{M_y, M_z\} = -M_x,\qquad
+\{M_z, M_x\} = -M_y,
+}
+\]
+写成张量形式即 $\{M_i, M_k\} = -e_{ikl}M_l$。
+（若采用相反的泊松括号符号约定 $[f,g] = \sum(\frac{\partial f}{\partial q}\frac{\partial g}{\partial p} - \frac{\partial f}{\partial p}\frac{\partial g}{\partial q})$，则为 $[M_i, M_k] = e_{ikl}M_l$。）
+\end{solution}
+
+\begin{problem}{§42 习题 3}{标量函数与角动量的泊松括号}
+试证
+\[
+\{\varphi, M_z\} = 0,
+\]
+其中 $\varphi$ 是质点坐标和动量的任意标量函数。
+\end{problem}
+\begin{solution}
+对任意坐标和动量的函数 $\varphi(\vec{r}, \vec{p})$，按朗道泊松括号定义：
+\[
+\{\varphi, M_z\}
+= \frac{\partial\varphi}{\partial\vec{p}}\cdot\frac{\partial M_z}{\partial\vec{r}}
+- \frac{\partial\varphi}{\partial\vec{r}}\cdot\frac{\partial M_z}{\partial\vec{p}}.
+\]
+考虑绕 $z$ 轴作一无穷小转动 $\delta\vec{\theta} = \delta\theta\,\vec{n}$（$\vec{n}$ 为 $z$ 轴单位矢量）。在此转动下，位置矢量与动量矢量的变化分别为
+\[
+\delta\vec{r} = \delta\vec{\theta}\times\vec{r},\qquad \delta\vec{p} = \delta\vec{\theta}\times\vec{p}.
+\]
+另一方面，计算 $M_z = \vec{n}\cdot(\vec{r}\times\vec{p})$ 对 $\vec{r}$ 和 $\vec{p}$ 的梯度：
+\[
+\frac{\partial M_z}{\partial\vec{r}} = \vec{p}\times\vec{n} = -\vec{n}\times\vec{p},
+\qquad
+\frac{\partial M_z}{\partial\vec{p}} = \vec{n}\times\vec{r}.
+\]
+代入泊松括号式并乘以 $\delta\theta$：
+\[
+\delta\theta\,\{\varphi, M_z\}
+= -\frac{\partial\varphi}{\partial\vec{p}}\cdot(\delta\vec{\theta}\times\vec{p})
+- \frac{\partial\varphi}{\partial\vec{r}}\cdot(\delta\vec{\theta}\times\vec{r})
+= -\left(\frac{\partial\varphi}{\partial\vec{r}}\cdot\delta\vec{r} + \frac{\partial\varphi}{\partial\vec{p}}\cdot\delta\vec{p}\right)
+= -\delta\varphi.
+\]
+因为 $\varphi$ 是\textbf{标量函数}，在空间转动下保持不变，故 $\delta\varphi = 0$。由于 $\delta\theta$ 任意，即证得
+\[
+\boxed{\{\varphi, M_z\} = 0.}
+\]
+（此结论对任意力学量的标量函数及角动量的任意分量均成立，即 $\{\varphi, \vec{M}\} = 0$。）
+\end{solution}
+
+\begin{problem}{§42 习题 4}{矢量函数与角动量的泊松括号}
+试证
+\[
+\{\vec{f}, M_z\} = \vec{f} \times \vec{n},
+\]
+其中 $\vec{f}$ 是质点坐标和动量的矢量函数，而 $\vec{n}$ 是沿着 $z$ 方向的单位矢量。
+\end{problem}
+\begin{solution}
+沿用 §42 习题 3 的推导。对任意函数 $g(\vec{r}, \vec{p})$，在绕 $z$ 轴的无穷小转动 $\delta\vec{\theta} = \delta\theta\,\vec{n}$ 下，有
+\[
+\delta\theta\,\{g, M_z\} = -\delta g.
+\]
+将上式应用于矢量函数 $\vec{f}(\vec{r}, \vec{p})$ 的三个笛卡儿分量：
+\[
+\delta\theta\,\{\vec{f}, M_z\} = -\delta\vec{f}.
+\]
+因为 $\vec{f}$ 是\textbf{矢量函数}，在无穷小转动 $\delta\vec{\theta} = \delta\theta\,\vec{n}$ 下，它与坐标矢量遵循相同的变换规律：
+\[
+\delta\vec{f} = \delta\vec{\theta} \times \vec{f} = \delta\theta\,(\vec{n} \times \vec{f}).
+\]
+代入前式并消去任意小量 $\delta\theta$，得
+\[
+\{\vec{f}, M_z\} = -(\vec{n} \times \vec{f}) = \vec{f} \times \vec{n}.
+\]
+证毕：
+\[
+\boxed{\{\vec{f}, M_z\} = \vec{f} \times \vec{n}.}
+\]
+（特别地，当 $\vec{f} = \vec{p}$ 或 $\vec{f} = \vec{M}$ 时，立即重现 §42 习题 1 与习题 2 的结果！）
+\end{solution}
+
+\begin{problem}{§44 习题}{由莫培督原理推导轨道微分方程}
+试由变分原理 (44.10) 推导出轨道的微分方程。
+\end{problem}
+\begin{solution}
+朗道公式 (44.10) 给出了保守单质点在固定能量 $E$ 下的莫培督（雅可比）最小作用量原理：
+\[
+\delta\int \sqrt{2m(E - U)}\,\dd l = 0,
+\]
+其中 $\dd l = |\dd\vec{r}|$ 为轨道弧长元素。
+
+对弧长积分进行变分：
+\[
+\delta\int \sqrt{E - U}\,\dd l
+= \int \left[\delta\bigl(\sqrt{E - U}\bigr)\,\dd l + \sqrt{E - U}\,\delta(\dd l)\right] = 0.
+\]
+分别计算两项变分（设轨道起点与终点固定，故端点变分 $\delta\vec{r} = 0$）：
+\begin{enumerate}
+\item $\delta\bigl(\sqrt{E - U}\bigr) = -\frac{1}{2\sqrt{E - U}}\frac{\partial U}{\partial\vec{r}}\cdot\delta\vec{r}$；
+\item 由 $\dd l^2 = \dd\vec{r}\cdot\dd\vec{r}$，得 $\dd l\,\delta(\dd l) = \dd\vec{r}\cdot\dd(\delta\vec{r})$，即 $\delta(\dd l) = \frac{\dd\vec{r}}{\dd l}\cdot\dd(\delta\vec{r})$。
+\end{enumerate}
+将第二项分部积分（利用端点处 $\delta\vec{r} = 0$ 去掉边界项）：
+\[
+\int \sqrt{E - U}\,\frac{\dd\vec{r}}{\dd l}\cdot\dd(\delta\vec{r})
+= -\int \frac{\dd}{\dd l}\left(\sqrt{E - U}\,\frac{\dd\vec{r}}{\dd l}\right)\cdot\delta\vec{r}\,\dd l.
+\]
+合并两项变分并由 $\delta\vec{r}$ 的任意性令被积函数系数为零：
+\[
+\frac{\dd}{\dd l}\left(\sqrt{E - U}\,\frac{\dd\vec{r}}{\dd l}\right)
+= -\frac{1}{2\sqrt{E - U}}\frac{\partial U}{\partial\vec{r}}.
+\]
+展开左侧导数并乘以 $2\sqrt{E - U}$：
+\[
+2(E - U)\frac{\dd^2\vec{r}}{\dd l^2} - \left(\frac{\partial U}{\partial\vec{r}}\cdot\frac{\dd\vec{r}}{\dd l}\right)\frac{\dd\vec{r}}{\dd l} = -\frac{\partial U}{\partial\vec{r}}.
+\]
+记轨道单位切矢量为 $\vec{t} = \frac{\dd\vec{r}}{\dd l}$，则 $\frac{\dd^2\vec{r}}{\dd l^2} = \frac{\vec{n}}{R}$（其中 $\vec{n}$ 为主法线单位矢量，$R$ 为曲率半径），且力 $\vec{F} = -\frac{\partial U}{\partial\vec{r}}$。因此轨道微分方程为
+\[
+\boxed{
+\frac{\dd^2\vec{r}}{\dd l^2}
+= \frac{1}{2(E - U)}\left[\vec{F} - (\vec{F}\cdot\vec{t})\vec{t}\right]
+= \frac{\vec{F}_n}{2(E - U)},
+}
+\]
+其中 $\vec{F} = -\nabla U$，$\vec{F}_n$ 为力在轨道法线方向上的分量（即 $mv^2/R = F_n$）。
+\end{solution}
+
+\begin{problem}{§48 习题 1}{库仑场与均匀场复合场中的哈密顿--雅可比方程}
+设质点在场
+\[
+U = \frac{\alpha}{r} - Fz
+\]
+（库仑场和均匀场的复合）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动特有的作为坐标和动量函数的守恒量。
+\end{problem}
+\begin{solution}
+在抛物面坐标 $(\xi, \eta, \varphi)$ 中，坐标变换定义为：
+\[
+x = \sqrt{\xi\eta}\cos\varphi,\qquad y = \sqrt{\xi\eta}\sin\varphi,\qquad z = \frac{1}{2}(\xi - \eta),
+\]
+其中 $r = \sqrt{x^2 + y^2 + z^2} = \frac{1}{2}(\xi + \eta)$。
+
+线元平方为
+\[
+\dd s^2 = \frac{\xi + \eta}{4\xi}\dd\xi^2 + \frac{\xi + \eta}{4\eta}\dd\eta^2 + \xi\eta\,\dd\varphi^2.
+\]
+因此动能在抛物面坐标中的表达式（由度规系数求逆）为
+\[
+T = \frac{2}{m(\xi + \eta)}\bigl(\xi p_\xi^2 + \eta p_\eta^2\bigr) + \frac{p_\varphi^2}{2m\xi\eta}.
+\]
+势能为
+\[
+U = \frac{2\alpha}{\xi + \eta} - \frac{F}{2}(\xi - \eta).
+\]
+将 $p_i = \partial S_0/\partial q_i$ 代入定态哈密顿--雅可比方程 $H = E$，两边同乘 $\frac{m(\xi + \eta)}{2}$：
+\[
+2\xi\left(\frac{\partial S_0}{\partial\xi}\right)^2 + 2\eta\left(\frac{\partial S_0}{\partial\eta}\right)^2
++ \frac{1}{2}\left(\frac{1}{\xi} + \frac{1}{\eta}\right)\left(\frac{\partial S_0}{\partial\varphi}\right)^2
++ m\alpha - \frac{mF}{4}(\xi^2 - \eta^2) = \frac{mE}{2}(\xi + \eta).
+\]
+变量完全可分离！设全积分为
+\[
+S = -Et + p_\varphi\varphi + S_\xi(\xi) + S_\eta(\eta),
+\]
+引入分离常数 $\beta$（记 $\beta_1 + \beta_2 = -m\alpha$，或令 $\beta = \beta_1$、$\beta_2 = -m\alpha - \beta$）：
+\begin{align*}
+2\xi\left(\frac{\dd S_\xi}{\dd\xi}\right)^2 + \frac{p_\varphi^2}{2\xi} - \frac{mE}{2}\xi - \frac{mF}{4}\xi^2 &= -\beta_1,\\
+2\eta\left(\frac{\dd S_\eta}{\dd\eta}\right)^2 + \frac{p_\varphi^2}{2\eta} - \frac{mE}{2}\eta + \frac{mF}{4}\eta^2 &= -\beta_2.
+\end{align*}
+解出并积分得哈密顿--雅可比方程的全积分：
+\[
+\boxed{
+S = -Et + p_\varphi\varphi
++ \int\sqrt{\frac{mE}{4} - \frac{\beta_1}{2\xi} - \frac{p_\varphi^2}{4\xi^2} + \frac{mF}{8}\xi}\,\dd\xi
++ \int\sqrt{\frac{mE}{4} - \frac{\beta_2}{2\eta} - \frac{p_\varphi^2}{4\eta^2} - \frac{mF}{8}\eta}\,\dd\eta,
+}
+\]
+其中 $\beta_1 + \beta_2 = -m\alpha$。
+
+\textbf{求特有的守恒量}：由上面两式相减消去 $m\alpha$（记分离常数 $\beta = \beta_2 - \beta_1$）：
+\[
+\beta = 2\xi p_\xi^2 - 2\eta p_\eta^2 + \frac{p_\varphi^2}{2}\left(\frac{1}{\xi} - \frac{1}{\eta}\right) - \frac{mE}{2}(\xi - \eta) - \frac{mF}{4}(\xi^2 + \eta^2).
+\]
+利用拉格朗日--楞次矢量 $\vec{A} = \vec{p}\times\vec{M} + m\alpha\frac{\vec{r}}{r}$ 的 $z$ 分量（注意纯库仑场 $F=0$ 时 $\beta = m A_z$！），在复合场 $U = \frac{\alpha}{r} - Fz$ 下，附加的均匀场项为 $-\frac{mF}{2}(x^2 + y^2) = -\frac{mF}{2}\rho^2$（因为 $\xi^2 + \eta^2 = (\xi+\eta)^2 - 2\xi\eta$，而 $Fz(\xi+\eta)$ 合并后正好给出 $\rho^2$ 项）：
+\[
+\boxed{
+\frac{\beta}{m} = \frac{1}{m}\bigl(\vec{p}\times\vec{M}\bigr)_z + \alpha\frac{z}{r} - \frac{F}{2}\bigl(x^2 + y^2\bigr) = \mathrm{const}.
+}
+\]
+（当 $F = 0$ 时，正好退化为库仑场守恒量即拉格朗日--楞次矢量的 $z$ 分量 $A_z$！）
+\end{solution}
+
+\begin{problem}{§48 习题 2}{双固定中心库仑场中的哈密顿--雅可比方程}
+设质点在场
+\[
+U = \frac{\alpha_1}{r_1} + \frac{\alpha_2}{r_2}
+\]
+（两个相距 $2\sigma$ 的固定点的库仑场）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动特有的作为坐标和动量函数的守恒量。
+\end{problem}
+\begin{solution}
+采用以两个力心为焦点的椭球（长椭球）坐标 $(\xi, \eta, \varphi)$：
+\[
+\xi = \frac{r_1 + r_2}{2\sigma}\ (\xi \ge 1),\qquad
+\eta = \frac{r_1 - r_2}{2\sigma}\ (-1 \le \eta \le 1),
+\]
+其中 $r_1, r_2$ 为质点到两个固定力心的距离，方位角 $\varphi$ 绕两力心连线（$z$ 轴）。
+
+势能化为
+\[
+U = \frac{\alpha_1}{\sigma(\xi + \eta)} + \frac{\alpha_2}{\sigma(\xi - \eta)}
+= \frac{(\alpha_1 + \alpha_2)\xi + (\alpha_2 - \alpha_1)\eta}{\sigma(\xi^2 - \eta^2)}.
+\]
+动能为（朗道 §48）：
+\[
+T = \frac{1}{2m\sigma^2(\xi^2 - \eta^2)}\left[(\xi^2 - 1)p_\xi^2 + (1 - \eta^2)p_\eta^2\right]
++ \frac{p_\varphi^2}{2m\sigma^2(\xi^2 - 1)(1 - \eta^2)}.
+\]
+将 $p_i = \partial S_0/\partial q_i$ 代入 $H = E$，两边同乘 $2m\sigma^2(\xi^2 - \eta^2)$，利用恒等式
+\[
+\frac{\xi^2 - \eta^2}{(\xi^2 - 1)(1 - \eta^2)} = \frac{1}{\xi^2 - 1} + \frac{1}{1 - \eta^2},
+\]
+得到完全分离的方程：
+\[
+(\xi^2 - 1)p_\xi^2 + \frac{p_\varphi^2}{\xi^2 - 1} + 2m\sigma(\alpha_1 + \alpha_2)\xi - 2mE\sigma^2\xi^2
++ (1 - \eta^2)p_\eta^2 + \frac{p_\varphi^2}{1 - \eta^2} + 2m\sigma(\alpha_2 - \alpha_1)\eta + 2mE\sigma^2\eta^2 = 0.
+\]
+设分离常数为 $\beta$，令前四项等于 $-\beta$，后四项等于 $+\beta$，解得全积分：
+\[
+\boxed{
+\begin{aligned}
+S = -Et + p_\varphi\varphi
+&+ \int\sqrt{2mE\sigma^2 - \frac{2m\sigma(\alpha_1+\alpha_2)\xi + \beta}{\xi^2 - 1} - \frac{p_\varphi^2}{(\xi^2 - 1)^2}}\,\dd\xi\\
+&+ \int\sqrt{2mE\sigma^2 - \frac{2m\sigma(\alpha_2-\alpha_1)\eta - \beta}{1 - \eta^2} - \frac{p_\varphi^2}{(1 - \eta^2)^2}}\,\dd\eta.
+\end{aligned}
+}
+\]
+
+\textbf{求特有的守恒量}：由上述分离关系直接写出 $\beta$，并转换回关于两力心角动量 $\vec{M}_1, \vec{M}_2$ 的优美矢量形式。注意到对于双中心问题，
+\[
+\vec{M}_1\cdot\vec{M}_2 = \vec{M}^2 - \sigma^2(p_x^2 + p_y^2),
+\]
+代入 $\beta$ 的表达式并化简可得：
+\[
+\boxed{
+\beta = -\vec{M}_1\cdot\vec{M}_2 + 2m\sigma\bigl(\alpha_1\cos\theta_1 + \alpha_2\cos\theta_2\bigr) = \mathrm{const},
+}
+\]
+其中 $\theta_1, \theta_2$ 为矢径 $\vec{r}_1, \vec{r}_2$ 与两力心连线 $z$ 轴的夹角（即 $\cos\theta_1 = \frac{z - \sigma}{r_1},\, \cos\theta_2 = \frac{z + \sigma}{r_2}$）。
+\end{solution}
+
+\begin{problem}{§50 习题}{频率随时间变化的简谐振子的正则运动方程}
+对频率依赖于时间的简谐振子（哈密顿函数为 (49.11)）写出用正则变量 $I, w$ 表示的运动方程。
+\end{problem}
+\begin{solution}
+频率随时间变化的简谐振子哈密顿函数为（朗道 (49.11)）：
+\[
+H(q, p, t) = \frac{p^2}{2m} + \frac{1}{2}m\omega^2(t)q^2.
+\]
+从旧正则变量 $(q, p)$ 到作用--角变量 $(I, w)$ 的正则变换由第一类母函数 $F_1(q, w, t)$ 生成（朗道 (49.12)）：
+\[
+F_1(q, w, t) = \frac{1}{2}m\omega(t)q^2\cot w.
+\]
+（检验：$p = \frac{\partial F_1}{\partial q} = m\omega q\cot w$，$I = -\frac{\partial F_1}{\partial w} = \frac{m\omega q^2}{2\sin^2 w} = \frac{H}{\omega}$，故反变换为
+\[
+q = \sqrt{\frac{2I}{m\omega}}\sin w,\qquad p = \sqrt{2Im\omega}\cos w.
+\]
+）
+
+新哈密顿函数 $H'(I, w, t)$ 为
+\[
+H' = H + \frac{\partial F_1}{\partial t}
+= I\omega + \frac{1}{2}m\dot{\omega}q^2\cot w.
+\]
+代入 $q^2 = \frac{2I}{m\omega}\sin^2 w$，利用 $2\sin w\cos w = \sin 2w$ 得：
+\[
+H'(I, w, t) = I\omega(t) + \frac{I\dot{\omega}(t)}{2\omega(t)}\sin 2w.
+\]
+由正则方程 $\dot{I} = -\frac{\partial H'}{\partial w}$ 和 $\dot{w} = \frac{\partial H'}{\partial I}$，即得用正则变量 $(I, w)$ 表示的运动方程：
+\[
+\boxed{
+\dot{I} = -I\frac{\dot{\omega}}{\omega}\cos 2w,
+\qquad
+\dot{w} = \omega + \frac{\dot{\omega}}{2\omega}\sin 2w.
+}
+\]
+（注意当 $\omega(t)$ 缓慢变化时，$\dot{I}$ 对快变角变量 $w$ 的平均值为零，这正是浸渐不变量 $I \approx \mathrm{const}$ 的直接体现！）
+\end{solution}
+
+\begin{problem}{§51 习题 1}{光滑阶跃变频振子的浸渐不变量变化量级}
+设简谐振子的频率按规律
+\[
+\omega^2 = \omega_0^2 \frac{1 + a\mathrm{e}^{\alpha t}}{1 + \mathrm{e}^{\alpha t}}
+\]
+从 $t = -\infty$ 时的值 $\omega_- = \omega_0$ 到 $t = \infty$ 时的值 $\omega_+ = \sqrt{a}\,\omega_0$（$a > 0$，$\alpha \ll \omega_0$）缓慢变化，试估算 $\Delta I$ 的量级。
+\end{problem}
+\begin{solution}
+根据朗道 §51 的理论，当解析函数 $\omega(t)$ 缓慢变化时，作用变量的总变化量 $\Delta I = I(+\infty) - I(-\infty)$ 是指数小量，其量级由函数 $\omega(t)$ 在复时间平面上半平面内距实轴最近的奇点（零点或极点）$t_0$ 决定：
+\[
+\frac{\Delta I}{I} \sim \exp\!\left(-2\,\mathrm{Im}\int_0^{t_0} \omega(t)\,\dd t\right).
+\]
+（具体到 $\dot{I} = -I\frac{\dot{\omega}}{\omega}\cos 2w$，积分中涉及 $\mathrm{e}^{2i\int^t \omega\,\dd t'}$，故指数因子中带有因子 $2$。）
+
+考察
+\[
+\omega^2(t) = \omega_0^2\frac{1 + a\mathrm{e}^{\alpha t}}{1 + \mathrm{e}^{\alpha t}}.
+\]
+在上半复平面中，距实轴最近的奇点是：
+- 分母的零点：$1 + \mathrm{e}^{\alpha t} = 0 \implies \mathrm{e}^{\alpha t} = -1 \implies t_p = \frac{i\pi}{\alpha}$；
+- 分子的零点：$1 + a\mathrm{e}^{\alpha t} = 0 \implies \mathrm{e}^{\alpha t} = -\frac{1}{a} \implies t_z = \frac{-\ln a + i\pi}{\alpha}$。
+
+两个奇点具有相同的虚部 $\mathrm{Im}\,t_0 = \frac{\pi}{\alpha}$！沿平行于虚轴的路径（或实轴加虚轴 $t = iy$, $0 \le y \le \pi/\alpha$）估算指数：
+\[
+\mathrm{Im}\int_0^{t_0} \omega(t)\,\dd t \sim \frac{\pi\omega_0}{\alpha}\quad (\text{精确量级系数依赖 } a).
+\]
+因此 $\Delta I$ 呈指数小衰减，其量级估算为：
+\[
+\boxed{
+\Delta I \sim I\exp\!\left(-\frac{2\pi\omega_0}{\alpha}\right)
+}
+\]
+（更精细地，对 $a$ 的不同大小，靠近零点 $t_z$ 的那一段积分将给出因子 $\frac{2\pi\omega_0}{\alpha}$ 乘以一个依赖 $a$ 的 $O(1)$ 常数，例如当 $a$ 与 $1$ 相差不大时，即直接为 $\mathrm{e}^{-2\pi\omega_0/\alpha}$ 量级。）
+\end{solution}
+
+\begin{problem}{§51 习题 2}{弱线性阻尼下势阱振动的能量变化规律}
+质点在势阱中振动。试求在摩擦力 $f_{\mathrm{fr}} = -\alpha \dot{x}$ 作用下能量变化规律，其中系数 $\alpha$ 很小，$x$ 为笛卡儿坐标。
+\end{problem}
+\begin{solution}
+在微小摩擦力 $f_{\mathrm{fr}} = -\alpha\dot{x}$ 作用下，质点能量的瞬时变化率为摩擦力的功率：
+\[
+\frac{\dd E}{\dd t} = f_{\mathrm{fr}}\dot{x} = -\alpha\dot{x}^2.
+\]
+由于 $\alpha$ 很小，能量在一个振动周期 $T(E)$ 内变化很小，可以对一个周期作时间平均（浸渐近似）：
+\[
+\frac{\dd E}{\dd t} \approx -\frac{\alpha}{T(E)}\oint \dot{x}^2\,\dd t
+= -\frac{\alpha}{T(E)}\oint \dot{x}\,\dd x
+= -\frac{\alpha}{mT(E)}\oint p\,\dd x.
+\]
+识别出相空间积分正是作用变量 $I(E) = \frac{1}{2\pi}\oint p\,\dd x$：
+\[
+\frac{\dd E}{\dd t} = -\frac{2\pi\alpha}{mT(E)}\,I(E).
+\]
+又由作用变量的基本性质 $\frac{\dd E}{\dd I} = \omega(E) = \frac{2\pi}{T(E)}$，有 $\frac{\dd E}{\dd t} = \frac{2\pi}{T(E)}\frac{\dd I}{\dd t}$。比较两式，因子 $\frac{2\pi}{T(E)}$ 竟然\textbf{精确约去}：
+\[
+\frac{\dd I}{\dd t} = -\frac{\alpha}{m}I!
+\]
+直接积分得作用变量的指数衰减规律：
+\[
+\boxed{I(t) = I_0\,\mathrm{e}^{-(\alpha/m)t}.}
+\]
+能量 $E(t)$ 的变化规律即由已知的 $I(E)$ 函数关系隐式决定：
+\[
+\boxed{I(E) = I(E_0)\,\mathrm{e}^{-(\alpha/m)t}.}
+\]
+（对于简谐振子 $E = \omega I$，立即得到经典的指数衰减 $E(t) = E_0\,\mathrm{e}^{-(\alpha/m)t}$。）
+\end{solution}
+
+\begin{problem}{§52 习题}{开普勒椭圆运动的作用变量}
+试求在场 $U = -\alpha / r$ 中椭圆运动的作用变量。
+\end{problem}
+\begin{solution}
+在有心力场 $U = -\frac{\alpha}{r}$（$\alpha > 0,\, E < 0$）中，极坐标下存在两个作用变量 $I_\varphi$ 和 $I_r$。
+
+\textbf{（1）角向作用变量 $I_\varphi$}：因 $p_\varphi = M = \mathrm{const}$，
+\[
+\boxed{
+I_\varphi = \frac{1}{2\pi}\oint p_\varphi\,\dd\varphi = \frac{1}{2\pi}\int_0^{2\pi} M\,\dd\varphi = M.
+}
+\]
+
+\textbf{（2）径向作用变量 $I_r$}：
+\[
+I_r = \frac{1}{2\pi}\oint p_r\,\dd r
+= \frac{1}{\pi}\int_{r_{\min}}^{r_{\max}}\sqrt{2mE + \frac{2m\alpha}{r} - \frac{M^2}{r^2}}\,\dd r.
+\]
+利用朗道 §52 的留数积分法（或标准积分公式
+\[
+\int_{r_1}^{r_2}\frac{\sqrt{(r_2 - r)(r - r_1)}}{r}\,\dd r
+= \pi\left(\frac{r_1 + r_2}{2} - \sqrt{r_1 r_2}\right)
+\]
+直接计算，这里 $r_1, r_2$ 为二次方程 $2mEr^2 + 2m\alpha r - M^2 = 0$ 的两正根）。
+
+由韦达定理：
+\[
+r_1 + r_2 = -\frac{\alpha}{E} = \frac{\alpha}{|E|},\qquad
+r_1 r_2 = -\frac{M^2}{2mE} = \frac{M^2}{2m|E|}.
+\]
+代入积分公式：
+\[
+I_r = \frac{\sqrt{2m|E|}}{\pi}\cdot\pi\left(\frac{r_1 + r_2}{2} - \sqrt{r_1 r_2}\right)
+= \sqrt{2m|E|}\left(\frac{\alpha}{2|E|} - \frac{M}{\sqrt{2m|E|}}\right)
+= \alpha\sqrt{\frac{m}{2|E|}} - M.
+\]
+因此径向作用变量为
+\[
+\boxed{
+I_r = -M + \alpha\sqrt{\frac{m}{2|E|}} = -I_\varphi + \alpha\sqrt{\frac{m}{2(-E)}}.
+}
+\]
+由此也可反解出能量关于作用变量的著名开普勒公式（仅依赖于和 $I = I_r + I_\varphi$，体现了开普勒问题的简并性）：
+\[
+E = -\frac{m\alpha^2}{2(I_r + I_\varphi)^2}.
+\]
+\end{solution}
