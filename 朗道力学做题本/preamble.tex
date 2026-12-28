@@ -25,8 +25,8 @@
 \newcommand{\booksection}[1]{\phantomsection\addcontentsline{toc}{section}{#1}}
 \newcounter{probidx}
 \newenvironment{problem}[2]{%
- \vspace{1.2em}\stepcounter{probidx}\pdfbookmark[2]{#1}{prob:\theprobidx}\noindent%
- \begin{tcolorbox}[enhanced,colback=gray!7,colframe=gray!65,boxrule=.5pt,leftrule=2.5pt,arc=1pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=4pt,after skip=6pt,nobeforeafter=false]
+ \clearpage\stepcounter{probidx}\pdfbookmark[2]{#1}{prob:\theprobidx}\noindent%
+ \begin{tcolorbox}[enhanced,colback=gray!7,colframe=gray!65,boxrule=.5pt,leftrule=2.5pt,arc=1pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=0pt,after skip=8pt,nobeforeafter=false]
  \textbf{\large #1}\hfill{\small #2}\end{tcolorbox}\par\noindent
 }{\par\vspace{0.3em}}
 \newenvironment{solution}{%

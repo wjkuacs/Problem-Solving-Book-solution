@@ -35,7 +35,7 @@
 ### 3.1 排版与环境
 - 文档类：沿用 `\documentclass[11pt,a4paper,oneside,openany]{ctexbook}`。
 - 数学排版：保留 `\everymath{\displaystyle}`、`lineskiplimit=5pt`、`lineskip=5pt`，防止高大行内公式与相邻文字行重叠。
-- 题目环境：保留源做题本的 `problem` 标题栏（含 `\pdfbookmark[2]` 导航书签），**去掉一页一题末尾强制的 `\vfill\clearpage`**（改为题间适当留白或使用 `breakable` 的解答框，避免大量空白页，也可按需要保留每题新起一页但解答可跨页）。
+- 题目环境：保留源做题本的 `problem` 标题栏（含 `\pdfbookmark[2]` 导航书签），**每道题均须另起新的一页**（在 `problem` 环境开头使用 `\clearpage`）；去掉原做题本末尾强制的 `\vfill\clearpage`，改由下一题开头分页，使长解答可以自然跨页续排。
 - 解答环境：统一使用 `\begin{solution} ... \end{solution}`（建议用带左竖线与浅色标题的 `tcolorbox` 或清晰段落样式，支持 `breakable` 跨页断开），包含：
   - 物理建模 / 坐标与广义坐标选取 / 守恒量分析
   - 关键方程与完整代数/微积分推导（不跳关键步骤）
