@@ -204,12 +204,12 @@ y=A\sin(Bx+C),\qquad y=A\cos x,\qquad y=\tan x,\qquad y=x^k\quad(k=1,2,\ldots).
 \]
 \begin{solution}
 （1）对 $y = A\sin(Bx+C)$，令中间变量 $u = Bx+C$，利用和差化积先求基本导数 $(\sin u)'$：
-\[
-(\sin u)' = \lim_{\Delta u\to 0}\frac{\sin(u+\Delta u)-\sin u}{\Delta u}
-= \lim_{\Delta u\to 0}\frac{2\cos\!\left(u+\frac{\Delta u}{2}\right)\sin\frac{\Delta u}{2}}{\Delta u}
-= \lim_{\Delta u\to 0}\cos\!\left(u+\frac{\Delta u}{2}\right)\frac{\sin(\Delta u/2)}{\Delta u/2}
+\begin{align*}
+(\sin u)' &= \lim_{\Delta u\to 0}\frac{\sin(u+\Delta u)-\sin u}{\Delta u}
+= \lim_{\Delta u\to 0}\frac{2\cos\!\left(u+\frac{\Delta u}{2}\right)\sin\frac{\Delta u}{2}}{\Delta u} \\
+&= \lim_{\Delta u\to 0}\cos\!\left(u+\frac{\Delta u}{2}\right)\frac{\sin(\Delta u/2)}{\Delta u/2}
 = \cos u.
-\]
+\end{align*}
 再由链式求导法则得
 \[
 y' = A\cos u\cdot \frac{\dd u}{\dd x} = \boxed{AB\cos(Bx+C)}.
