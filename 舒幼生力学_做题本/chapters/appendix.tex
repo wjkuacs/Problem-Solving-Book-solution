@@ -1,0 +1,917 @@
+\chapter{数学补充知识}
+
+\input{chapters/examples_chapter9.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{附-1}{原书第 384 页}
+使用递归方法，导出 $n$ 阶行列式展开项数 $L_n$。
+
+\begin{solution}
+按行列式的递归定义，一个 $n$ 阶行列式可以按第一行展开为 $n$ 个 $(n-1)$ 阶行列式（代数余子式）的线性组合：
+\[
+D_n = \sum_{j=1}^{n} (-1)^{1+j} a_{1j} M_{1j}.
+\]
+其中每个 $(n-1)$ 阶余子式 $M_{1j}$ 展开后含有 $L_{n-1}$ 项，且不同 $j$ 对应的展开项因所含第一行元素 $a_{1j}$ 各不相同而彼此独立（不能合并）。因此展开项数满足递归关系
+\[
+L_n = n L_{n-1} \qquad (n \ge 2).
+\]
+当 $n=1$ 时，一阶行列式 $|a_{11}| = a_{11}$ 只有 $1$ 项，即起始条件为 $L_1 = 1$。逐级递推得
+\[
+L_n = n L_{n-1} = n(n-1) L_{n-2} = \cdots = n(n-1)\cdots 2\cdot L_1 = \boxed{n!}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-2}{原书第 384 页}
+应用行列式求解方程组：
+\[\begin{cases}2x+y+z=2,\\ x+2y-z=7,\\ -x-y+2z=-9.\end{cases}\]
+
+\begin{solution}
+写出方程组的系数行列式 $D$：
+\begin{align*}
+D &= \begin{vmatrix} 2 & 1 & 1 \\ 1 & 2 & -1 \\ -1 & -1 & 2 \end{vmatrix} \\
+&= 2\begin{vmatrix} 2 & -1 \\ -1 & 2 \end{vmatrix} - 1\begin{vmatrix} 1 & -1 \\ -1 & 2 \end{vmatrix} + 1\begin{vmatrix} 1 & 2 \\ -1 & -1 \end{vmatrix} \\
+&= 2(4-1) - 1(2-1) + 1(-1+2) = 6 - 1 + 1 = 6 \ne 0.
+\end{align*}
+因 $D \ne 0$，方程组有唯一解。依次将系数行列式的第 1、2、3 列替换为常数项列 $(2,7,-9)^{\mathrm{T}}$，计算 $D_x$、$D_y$、$D_z$：
+\begin{align*}
+D_x &= \begin{vmatrix} 2 & 1 & 1 \\ 7 & 2 & -1 \\ -9 & -1 & 2 \end{vmatrix}
+= 2(4-1) - 1(14-9) + 1(-7+18) = 6 - 5 + 11 = 12, \\[4pt]
+D_y &= \begin{vmatrix} 2 & 2 & 1 \\ 1 & 7 & -1 \\ -1 & -9 & 2 \end{vmatrix}
+= 2(14-9) - 2(2-1) + 1(-9+7) = 10 - 2 - 2 = 6, \\[4pt]
+D_z &= \begin{vmatrix} 2 & 1 & 2 \\ 1 & 2 & 7 \\ -1 & -1 & -9 \end{vmatrix}
+= 2(-18+7) - 1(-9+7) + 2(-1+2) = -22 + 2 + 2 = -18.
+\end{align*}
+由克莱姆法则得
+\[
+x = \frac{D_x}{D} = \frac{12}{6} = 2,\qquad
+y = \frac{D_y}{D} = \frac{6}{6} = 1,\qquad
+z = \frac{D_z}{D} = \frac{-18}{6} = -3.
+\]
+代入原方程组检验：$2(2)+1+(-3)=2$，$2+2(1)-(-3)=7$，$-2-1+2(-3)=-9$，全部满足。故方程组的解为
+\[
+\boxed{x=2,\quad y=1,\quad z=-3}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-3}{原书第 384 页}
+（1）已知 $\bm A=(4,-4,-3)$，$\bm B=(-1,2,-6)$，求：$A,B,\bm A+\bm B,\bm A-\bm B$，并证明 $(\bm A+\bm B)\perp(\bm A-\bm B)$。
+
+（2）对给定的两个矢量 $\bm A,\bm B$，若 $\bm A\ne\pm\bm B$，但 $A=B$，试证：$(\bm A+\bm B)\perp(\bm A-\bm B)$。
+
+\begin{solution}
+（1）计算各量：
+\begin{align*}
+A &= \sqrt{4^2 + (-4)^2 + (-3)^2} = \sqrt{16 + 16 + 9} = \boxed{\sqrt{41}}, \\
+B &= \sqrt{(-1)^2 + 2^2 + (-6)^2} = \sqrt{1 + 4 + 36} = \boxed{\sqrt{41}}, \\
+\bm A + \bm B &= (4-1,\,-4+2,\,-3-6) = \boxed{(3,-2,-9)}, \\
+\bm A - \bm B &= (4+1,\,-4-2,\,-3+6) = \boxed{(5,-6,3)}.
+\end{align*}
+显然 $\bm A + \bm B \ne \bm 0$ 且 $\bm A - \bm B \ne \bm 0$。计算二者的标积：
+\[
+(\bm A + \bm B)\cdot(\bm A - \bm B) = 3\times 5 + (-2)\times(-6) + (-9)\times 3 = 15 + 12 - 27 = 0.
+\]
+故 $(\bm A + \bm B)\perp(\bm A - \bm B)$。
+
+（2）由 $\bm A \ne \pm\bm B$ 可知 $\bm A + \bm B \ne \bm 0$ 且 $\bm A - \bm B \ne \bm 0$。利用标积的分配律与交换律展开：
+\[
+(\bm A + \bm B)\cdot(\bm A - \bm B) = \bm A\cdot\bm A - \bm A\cdot\bm B + \bm B\cdot\bm A - \bm B\cdot\bm B = A^2 - B^2.
+\]
+因已知 $A = B$，故 $A^2 - B^2 = 0$，即 $(\bm A + \bm B)\cdot(\bm A - \bm B) = 0$。因此 $(\bm A + \bm B)\perp(\bm A - \bm B)$。
+（几何意义：等长矢量构成的平行四边形为菱形，其两条对角线互相垂直。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-4}{原书第 384 页}
+试证
+\[\bm A\times\bm B=\begin{vmatrix}\bm i&A_x&B_x\\\bm j&A_y&B_y\\\bm k&A_z&B_z\end{vmatrix}.\]
+
+\begin{solution}
+在右手直角坐标系中，正交单位矢量 $\bm i,\bm j,\bm k$ 满足：
+\[
+\bm i\times\bm i = \bm j\times\bm j = \bm k\times\bm k = \bm 0,
+\]
+\[
+\bm i\times\bm j = -\bm j\times\bm i = \bm k,\qquad
+\bm j\times\bm k = -\bm k\times\bm j = \bm i,\qquad
+\bm k\times\bm i = -\bm i\times\bm k = \bm j.
+\]
+将 $\bm A = A_x\bm i + A_y\bm j + A_z\bm k$ 与 $\bm B = B_x\bm i + B_y\bm j + B_z\bm k$ 代入矢积，按分配律展开：
+\begin{align*}
+\bm A\times\bm B
+&= (A_x\bm i + A_y\bm j + A_z\bm k)\times(B_x\bm i + B_y\bm j + B_z\bm k) \\
+&= (A_y B_z - A_z B_y)\bm i + (A_z B_x - A_x B_z)\bm j + (A_x B_y - A_y B_x)\bm k \\
+&= (A_y B_z - A_z B_y)\bm i - (A_x B_z - A_z B_x)\bm j + (A_x B_y - A_y B_x)\bm k.
+\end{align*}
+另一方面，将题给三阶行列式按第一列展开：
+\begin{align*}
+\begin{vmatrix} \bm i & A_x & B_x \\ \bm j & A_y & B_y \\ \bm k & A_z & B_z \end{vmatrix}
+&= \bm i\begin{vmatrix} A_y & B_y \\ A_z & B_z \end{vmatrix}
+ - \bm j\begin{vmatrix} A_x & B_x \\ A_z & B_z \end{vmatrix}
+ + \bm k\begin{vmatrix} A_x & B_x \\ A_y & B_y \end{vmatrix} \\
+&= (A_y B_z - A_z B_y)\bm i - (A_x B_z - A_z B_x)\bm j + (A_x B_y - A_y B_x)\bm k.
+\end{align*}
+两者完全相等，命题得证。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-5}{原书第 384 页}
+试证：
+\[\bm A\cdot(\bm B\times\bm C)=\begin{vmatrix}A_x&B_x&C_x\\ A_y&B_y&C_y\\ A_z&B_z&C_z\end{vmatrix}.\]
+
+\begin{solution}
+由题附-4 的结论，$\bm B\times\bm C$ 的各直角坐标分量为：
+\[
+(\bm B\times\bm C)_x = \begin{vmatrix} B_y & C_y \\ B_z & C_z \end{vmatrix},\qquad
+(\bm B\times\bm C)_y = -\begin{vmatrix} B_x & C_x \\ B_z & C_z \end{vmatrix},\qquad
+(\bm B\times\bm C)_z = \begin{vmatrix} B_x & C_x \\ B_y & C_y \end{vmatrix}.
+\]
+将其与 $\bm A = A_x\bm i + A_y\bm j + A_z\bm k$ 作标积，得
+\begin{align*}
+\bm A\cdot(\bm B\times\bm C)
+&= A_x(\bm B\times\bm C)_x + A_y(\bm B\times\bm C)_y + A_z(\bm B\times\bm C)_z \\
+&= A_x\begin{vmatrix} B_y & C_y \\ B_z & C_z \end{vmatrix}
+ - A_y\begin{vmatrix} B_x & C_x \\ B_z & C_z \end{vmatrix}
+ + A_z\begin{vmatrix} B_x & C_x \\ B_y & C_y \end{vmatrix}.
+\end{align*}
+上式恰好是三阶行列式
+\[
+\begin{vmatrix} A_x & B_x & C_x \\ A_y & B_y & C_y \\ A_z & B_z & C_z \end{vmatrix}
+\]
+按第一列的展开式，因此
+\[
+\bm A\cdot(\bm B\times\bm C) = \begin{vmatrix} A_x & B_x & C_x \\ A_y & B_y & C_y \\ A_z & B_z & C_z \end{vmatrix}.
+\]
+证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-6}{原书第 384 页}
+已知 $\bm A=(3,1,-1)$，$\bm B=(1,-1,-1)$，$\bm C=(-1,3,2)$，试证 $\bm A,\bm B,\bm C$ 共面。
+
+\begin{solution}
+三个矢量共面的充要条件是它们的标量三重积为零（即它们张成的平行六面体体积为零）。利用题附-5 的行列式公式计算 $\bm A\cdot(\bm B\times\bm C)$：
+\begin{align*}
+\bm A\cdot(\bm B\times\bm C)
+&= \begin{vmatrix}
+3 & 1 & -1 \\
+1 & -1 & 3 \\
+-1 & -1 & 2
+\end{vmatrix} \\
+&= 3\begin{vmatrix} -1 & 3 \\ -1 & 2 \end{vmatrix}
+ - 1\begin{vmatrix} 1 & -1 \\ -1 & 2 \end{vmatrix}
+ + (-1)\begin{vmatrix} 1 & -1 \\ -1 & 3 \end{vmatrix} \\
+&= 3(-2+3) - 1(2-1) - 1(3-1) \\
+&= 3 - 1 - 2 = 0.
+\end{align*}
+因此 $\bm A,\bm B,\bm C$ 共面。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-7}{原书第 384 页}
+试证 $\bm A\times(\bm B\times\bm C)+\bm B\times(\bm C\times\bm A)+\bm C\times(\bm A\times\bm B)=0$。
+
+\begin{solution}
+利用矢量三重积展开式（拉格朗日公式）
+\[
+\bm X\times(\bm Y\times\bm Z) = \bm Y(\bm X\cdot\bm Z) - \bm Z(\bm X\cdot\bm Y),
+\]
+分别展开左端三项：
+\begin{align*}
+\bm A\times(\bm B\times\bm C) &= \bm B(\bm A\cdot\bm C) - \bm C(\bm A\cdot\bm B), \\
+\bm B\times(\bm C\times\bm A) &= \bm C(\bm B\cdot\bm A) - \bm A(\bm B\cdot\bm C), \\
+\bm C\times(\bm A\times\bm B) &= \bm A(\bm C\cdot\bm B) - \bm B(\bm C\cdot\bm A).
+\end{align*}
+将三式相加，并利用标积的交换律 $\bm A\cdot\bm B = \bm B\cdot\bm A$、$\bm B\cdot\bm C = \bm C\cdot\bm B$、$\bm C\cdot\bm A = \bm A\cdot\bm C$，各项两两抵消：
+\begin{align*}
+&\bm A\times(\bm B\times\bm C)+\bm B\times(\bm C\times\bm A)+\bm C\times(\bm A\times\bm B) \\
+&\quad = \bm A(\bm C\cdot\bm B - \bm B\cdot\bm C) + \bm B(\bm A\cdot\bm C - \bm C\cdot\bm A) + \bm C(\bm B\cdot\bm A - \bm A\cdot\bm B) = \bm 0.
+\end{align*}
+命题（雅可比恒等式）得证。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-8}{原书第 384 页}
+求下列函数的导数：
+\[y=\frac{a-x}{a+x},\qquad y=\sqrt{x^2-a^2},\qquad y=\cos^2(ax+b),\qquad y=x^2e^{-ax}.\]
+
+\begin{solution}
+（1）对 $y = \frac{a-x}{a+x}$（$x \ne -a$），应用商的求导法则：
+\[
+y' = \frac{(a-x)'(a+x) - (a-x)(a+x)'}{(a+x)^2}
+= \frac{-(a+x) - (a-x)}{(a+x)^2}
+= \boxed{-\frac{2a}{(a+x)^2}}.
+\]
+
+（2）对 $y = \sqrt{x^2 - a^2} = (x^2 - a^2)^{1/2}$（$|x| > |a|$），应用链式求导法则：
+\[
+y' = \frac{1}{2}(x^2 - a^2)^{-1/2}\cdot (x^2 - a^2)'
+= \frac{2x}{2\sqrt{x^2 - a^2}}
+= \boxed{\frac{x}{\sqrt{x^2 - a^2}}}.
+\]
+
+（3）对 $y = \cos^2(ax+b)$，应用链式求导法则：
+\[
+y' = 2\cos(ax+b)\cdot\bigl[-\sin(ax+b)\bigr]\cdot a
+= -2a\sin(ax+b)\cos(ax+b)
+= \boxed{-a\sin[2(ax+b)]}.
+\]
+
+（4）对 $y = x^2\mathrm{e}^{-ax}$，应用乘积与链式求导法则：
+\[
+y' = (x^2)'\mathrm{e}^{-ax} + x^2(\mathrm{e}^{-ax})'
+= 2x\mathrm{e}^{-ax} - ax^2\mathrm{e}^{-ax}
+= \boxed{x(2-ax)\mathrm{e}^{-ax}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-9}{原书第 384 页}
+求 $xe^x$ 的极值点，判定是极大值点还是极小值点，再画出函数曲线检查解答的正确性。
+
+\begin{solution}
+设 $y = x\mathrm{e}^x$（定义域为 $(-\infty,+\infty)$），求一阶与二阶导数：
+\[
+y' = (1+x)\mathrm{e}^x, \qquad y'' = (2+x)\mathrm{e}^x.
+\]
+由于 $\mathrm{e}^x > 0$ 恒成立，令 $y' = 0$ 得唯一驻点
+\[
+1 + x = 0 \implies x = -1.
+\]
+在 $x = -1$ 处，二阶导数为
+\[
+y''(-1) = (2-1)\mathrm{e}^{-1} = \mathrm{e}^{-1} > 0,
+\]
+故 $x = -1$ 为\textbf{极小值点}（也是全局最小值点），极小值为
+\[
+y_{\min} = y(-1) = \boxed{-\mathrm{e}^{-1} \approx -0.368}.
+\]
+（另由一阶导数符号检验：当 $x < -1$ 时 $y'<0$，函数单调递减；当 $x > -1$ 时 $y'>0$，函数单调递增，同样确认 $x=-1$ 为极小值点。）
+
+此外，$\lim_{x\to -\infty} x\mathrm{e}^x = 0^-$（$x$ 轴负半轴为水平渐近线），$y(0)=0$，$\lim_{x\to +\infty} x\mathrm{e}^x = +\infty$。函数曲线如下，可见在 $x=-1$ 处确为唯一最低点：
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,xscale=1.2,yscale=1.4]
+\draw[->] (-4.2,0) -- (1.6,0) node[right] {$x$};
+\draw[->] (0,-0.8) -- (0,2.2) node[above] {$y$};
+\draw[thick,blue!75!black,domain=-4.0:0.9,samples=120,smooth] plot (\x,{\x*exp(\x)});
+\draw[dashed,gray] (-1,0) -- (-1,{-exp(-1)}) -- (0,{-exp(-1)});
+\fill[red!80!black] (-1,{-exp(-1)}) circle (1.5pt);
+\node[above] at (-1,0) {$-1$};
+\node[right] at (0,{-exp(-1)}) {$-\mathrm{e}^{-1}$};
+\node[below right] at (0,0) {$O$};
+\node[right,blue!75!black] at (0.85,2.0) {$y=x\mathrm{e}^x$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-10}{原书第 384 页}
+在 $|x|\leq1$ 的区域内将 $(1+x)^{-1}$ 展开成麦克劳林级数，在 $-1<x\leq1$ 的区域内将 $\ln(1+x)$ 展开成麦克劳林级数。
+
+\begin{solution}
+（1）展开 $f(x) = (1+x)^{-1}$。
+
+逐次求导：
+\[
+f(x) = (1+x)^{-1},\quad f'(x) = -(1+x)^{-2},\quad f''(x) = 2!(1+x)^{-3},\quad \ldots,\quad f^{(n)}(x) = (-1)^n n!(1+x)^{-n-1}.
+\]
+在 $x=0$ 处有 $f^{(n)}(0) = (-1)^n n!$（$n=0,1,2,\ldots$）。代入马克劳林级数公式得
+\[
+(1+x)^{-1} = \sum_{n=0}^{\infty} \frac{(-1)^n n!}{n!} x^n = \boxed{\sum_{n=0}^{\infty} (-1)^n x^n = 1 - x + x^2 - x^3 + \cdots + (-1)^n x^n + \cdots}.
+\]
+（此式也可直接看作首项为 $1$、公比为 $-x$ 的无穷等比级数之和，收敛区间为 $|x| < 1$。）
+
+（2）展开 $g(x) = \ln(1+x)$。
+
+逐次求导（或直接对（1）的结果在 $[0,x]$ 上逐项积分）：
+\[
+g(0) = \ln 1 = 0,\qquad g'(x) = (1+x)^{-1},\qquad g^{(n)}(x) = (-1)^{n-1}(n-1)!(1+x)^{-n}\quad (n\ge 1).
+\]
+在 $x=0$ 处有 $g^{(n)}(0) = (-1)^{n-1}(n-1)!$。代入马克劳林级数公式得
+\[
+\ln(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}(n-1)!}{n!} x^n = \boxed{\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n} x^n = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots + (-1)^{n-1}\frac{x^n}{n} + \cdots}.
+\]
+当 $|x|<1$ 时级数绝对收敛；在右端点 $x=1$ 处变为交错调和级数 $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}$，由莱布尼茨判别法条件收敛（且由阿贝尔定理收敛于 $\ln 2$）；在左端点 $x=-1$ 处变为发散的负调和级数（$\ln 0$ 无定义）。故收敛域确为 $-1 < x \le 1$。
+
+\textbf{注：} 原书题干对 $(1+x)^{-1}$ 写作“在 $|x|\le 1$ 的区域内”，此处为原书印刷/表述笔误：等比级数 $\sum_{n=0}^{\infty}(-1)^n x^n$ 在端点 $x=1$（部分和在 $1,0$ 间振荡）和 $x=-1$（级数各项全为 $1$ 且原函数无定义）处均\textbf{不收敛}，其严格收敛域应为 $|x| < 1$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-11}{原书第 384 页}
+质点沿 $y=x^2/A$ 曲线运动，位矢 $\bm r=x\bm i+y\bm j$ 中 $x$ 随时间 $t$ 的变化规律为 $x=v_0t$，其中 $v_0$ 是常量，试求质点运动速度 $\bm v$ 和加速度 $\bm a$。
+
+\begin{solution}
+将 $x = v_0 t$ 代入轨道方程 $y = x^2/A$，得 $y$ 随时间的变化规律：
+\[
+y(t) = \frac{(v_0 t)^2}{A} = \frac{v_0^2}{A} t^2.
+\]
+故质点的位矢为
+\[
+\bm r(t) = v_0 t\,\bm i + \frac{v_0^2}{A} t^2\,\bm j.
+\]
+对时间 $t$ 求一阶导数，得速度矢量：
+\[
+\bm v = \frac{\dd\bm r}{\dd t} = \boxed{v_0\bm i + \frac{2v_0^2 t}{A}\bm j}.
+\]
+对速度 $\bm v$ 再求一阶导数，得加速度矢量：
+\[
+\bm a = \frac{\dd\bm v}{\dd t} = \boxed{\frac{2v_0^2}{A}\bm j}.
+\]
+可见质点做的是沿 $x$ 轴匀速、沿 $y$ 轴匀加速的抛体运动（恒加速度沿 $y$ 轴正方向）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-12}{原书第 384 页}
+设 $a_{11},a_{12},a_{21},a_{22}$ 均为 $t$ 的函数，它们对 $t$ 的导数分别为 $a'_{11},a'_{12},a'_{21},a'_{22}$，试证
+\[\frac{\mathrm d}{\mathrm dt}\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}
+=\begin{vmatrix}a'_{11}&a_{12}\\a'_{21}&a_{22}\end{vmatrix}
++\begin{vmatrix}a_{11}&a'_{12}\\a_{21}&a'_{22}\end{vmatrix}.\]
+
+\begin{solution}
+将二阶行列式展开并对 $t$ 求导（应用乘积求导法则）：
+\begin{align*}
+\frac{\dd}{\dd t}\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}
+&= \frac{\dd}{\dd t}\bigl(a_{11}a_{22} - a_{12}a_{21}\bigr) \\
+&= \bigl(a'_{11}a_{22} + a_{11}a'_{22}\bigr) - \bigl(a'_{12}a_{21} + a_{12}a'_{21}\bigr) \\
+&= \bigl(a'_{11}a_{22} - a_{12}a'_{21}\bigr) + \bigl(a_{11}a'_{22} - a'_{12}a_{21}\bigr) \\
+&= \begin{vmatrix} a'_{11} & a_{12} \\ a'_{21} & a_{22} \end{vmatrix}
+ + \begin{vmatrix} a_{11} & a'_{12} \\ a_{21} & a'_{22} \end{vmatrix}.
+\end{align*}
+证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-13}{原书第 385 页}
+（1）设 $\int f(x)\,\mathrm dx=F(x)$，试证 $\int f(ax)\,\mathrm dx=\frac1aF(ax)$。
+
+（2）求不定积分 $\int\sin(ax)\,\mathrm dx$ 和 $\int\cos(ax)\,\mathrm dx$。
+
+\begin{solution}
+（1）设常量 $a \ne 0$。由题意 $\int f(x)\,\dd x = F(x)$，意味着 $F'(x) = f(x)$（原书省写了任意积分常数 $C$）。
+
+对 $\frac{1}{a}F(ax)$ 关于 $x$ 求导，应用复合函数链式求导法则：
+\[
+\frac{\dd}{\dd x}\left[\frac{1}{a}F(ax)\right] = \frac{1}{a}\cdot F'(ax)\cdot \frac{\dd(ax)}{\dd x} = \frac{1}{a}\cdot f(ax)\cdot a = f(ax).
+\]
+按不定积分的定义（补写任意常数 $C$ 即更完整），得
+\[
+\int f(ax)\,\dd x = \frac{1}{a}F(ax) \quad (\text{精确写法：}\frac{1}{a}F(ax)+C).
+\]
+（也可令 $u=ax$，$\dd x = \frac{1}{a}\dd u$，则 $\int f(ax)\,\dd x = \frac{1}{a}\int f(u)\,\dd u = \frac{1}{a}F(u) = \frac{1}{a}F(ax)$。）
+
+（2）设 $a \ne 0$。利用已知基本积分 $\int\sin u\,\dd u = -\cos u + C$ 和 $\int\cos u\,\dd u = \sin u + C$，结合（1）的结论得：
+\[
+\int\sin(ax)\,\dd x = \boxed{-\frac{1}{a}\cos(ax) + C},\qquad
+\int\cos(ax)\,\dd x = \boxed{\frac{1}{a}\sin(ax) + C},
+\]
+其中 $C$ 为任意积分常数。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-14}{原书第 385 页}
+试求不定积分：$\int\sin^2x\,\mathrm dx$，$\int\sin^3x\,\mathrm dx$，$\int\sin^4x\,\mathrm dx$。
+
+\begin{solution}
+（1）利用降幂公式 $\sin^2 x = \frac{1-\cos 2x}{2}$：
+\[
+\int\sin^2 x\,\dd x = \int\frac{1-\cos 2x}{2}\,\dd x = \boxed{\frac{x}{2} - \frac{\sin 2x}{4} + C}.
+\]
+
+（2）凑微分 $\sin x\,\dd x = -\dd(\cos x)$，并利用 $\sin^2 x = 1 - \cos^2 x$：
+\begin{align*}
+\int\sin^3 x\,\dd x &= \int(1 - \cos^2 x)\sin x\,\dd x = -\int(1 - \cos^2 x)\,\dd(\cos x) \\
+&= \boxed{-\cos x + \frac{\cos^3 x}{3} + C}.
+\end{align*}
+
+（3）两次利用降幂公式：
+\begin{align*}
+\sin^4 x &= (\sin^2 x)^2 = \left(\frac{1-\cos 2x}{2}\right)^2 = \frac{1}{4}\bigl(1 - 2\cos 2x + \cos^2 2x\bigr) \\
+&= \frac{1}{4}\left(1 - 2\cos 2x + \frac{1+\cos 4x}{2}\right) = \frac{3}{8} - \frac{1}{2}\cos 2x + \frac{1}{8}\cos 4x.
+\end{align*}
+逐项积分得
+\[
+\int\sin^4 x\,\dd x = \boxed{\frac{3}{8}x - \frac{1}{4}\sin 2x + \frac{1}{32}\sin 4x + C}.
+\]
+（上述各式中 $C$ 均为任意积分常数。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-15}{原书第 385 页}
+计算抛物线 $y=x^2$ 从 $x=0$ 到 $x=1$ 的一段曲线与 $x$ 轴所夹面积 $S$。
+
+\begin{solution}
+在区间 $[0,1]$ 上，$y = x^2 \ge 0$。由例题 附-13 的面积公式，曲线与 $x$ 轴所夹面积为
+\[
+S = \int_0^1 x^2\,\dd x = \left.\frac{x^3}{3}\right|_0^1 = \frac{1^3}{3} - \frac{0^3}{3} = \boxed{\frac{1}{3}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-16}{原书第 385 页}
+查阅数学手册中有关的不定积分公式，计算抛物线 $y=x^2/2$ 从 $x=0$ 到 $x=1$ 的一段曲线长度 $l$。
+
+\begin{solution}
+由 $y = \frac{x^2}{2}$ 得 $y' = x$。代入例题 附-14 的弧长积分公式：
+\[
+l = \int_0^1 \sqrt{1 + (y')^2}\,\dd x = \int_0^1 \sqrt{1 + x^2}\,\dd x.
+\]
+查数学手册得不定积分公式：
+\[
+\int\sqrt{a^2 + x^2}\,\dd x = \frac{x}{2}\sqrt{a^2 + x^2} + \frac{a^2}{2}\ln\!\left(x + \sqrt{a^2 + x^2}\right) + C.
+\]
+（验证：可令 $x = \sinh t$，则 $\sqrt{1+x^2} = \cosh t$，$\dd x = \cosh t\,\dd t$，得 $\int\cosh^2 t\,\dd t = \frac{t}{2} + \frac{\sinh 2t}{4} + C = \frac{1}{2}\operatorname{arsinh} x + \frac{1}{2}x\sqrt{1+x^2} + C = \frac{1}{2}\bigl[x\sqrt{1+x^2} + \ln(x+\sqrt{1+x^2})\bigr] + C$。）
+
+取 $a = 1$ 并代入上下限 $x=0$ 与 $x=1$：
+\begin{align*}
+l &= \left.\frac{1}{2}\left[x\sqrt{1+x^2} + \ln\!\left(x + \sqrt{1+x^2}\right)\right]\right|_0^1 \\
+&= \frac{1}{2}\left[\sqrt{2} + \ln(1+\sqrt{2}) - (0 + \ln 1)\right]
+= \boxed{\frac{1}{2}\left[\sqrt{2} + \ln(1+\sqrt{2})\right] \approx 1.148}.
+\end{align*}
+（量级检验：连接 $(0,0)$ 与 $(1,1/2)$ 的弦长为 $\sqrt{1+1/4} = \sqrt{5}/2 \approx 1.118$，弧长略大于弦长，结果合理。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-17}{原书第 385 页}
+设 $y=x_1x_2\sin(x_1x_2)$，求 $y$ 的全微分。再将 $y$ 处理成复合函数，即 $y=u\sin u$，$u=x_1x_2$，重新求 $y$ 的全微分，检查所得结果是否与前相同。
+
+\begin{solution}
+（1）\textbf{直接求偏导数计算全微分：}
+\begin{align*}
+\frac{\partial y}{\partial x_1} &= x_2\sin(x_1x_2) + x_1x_2\cdot x_2\cos(x_1x_2) = x_2\bigl[\sin(x_1x_2) + x_1x_2\cos(x_1x_2)\bigr], \\
+\frac{\partial y}{\partial x_2} &= x_1\sin(x_1x_2) + x_1x_2\cdot x_1\cos(x_1x_2) = x_1\bigl[\sin(x_1x_2) + x_1x_2\cos(x_1x_2)\bigr].
+\end{align*}
+因此 $y$ 的全微分为
+\[
+\dd y = \frac{\partial y}{\partial x_1}\dd x_1 + \frac{\partial y}{\partial x_2}\dd x_2
+= \boxed{\bigl[\sin(x_1x_2) + x_1x_2\cos(x_1x_2)\bigr](x_2\,\dd x_1 + x_1\,\dd x_2)}.
+\]
+
+（2）\textbf{按复合函数（一阶微分形式不变性）计算全微分：}
+
+令 $y = u\sin u$，$u = x_1x_2$。先求
+\[
+\dd y = (\sin u + u\cos u)\,\dd u, \qquad \dd u = x_2\,\dd x_1 + x_1\,\dd x_2.
+\]
+将 $u$ 与 $\dd u$ 回代得
+\[
+\dd y = \bigl[\sin(x_1x_2) + x_1x_2\cos(x_1x_2)\bigr](x_2\,\dd x_1 + x_1\,\dd x_2).
+\]
+与（1）所得结果完全相同。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-18}{原书第 385 页}
+半径 $R$、质量 $m$ 的匀质圆盘，绕着过中心且与圆平面垂直的轴旋转，角速度为 $\omega$，试求圆盘动能 $E_k$。
+
+\begin{solution}
+圆盘均匀分布，面密度为
+\[
+\sigma = \frac{m}{\pi R^2}.
+\]
+将圆盘分割为无数个以转轴为公共圆心的同心薄圆环。取半径介于 $r$ 与 $r+\dd r$ 之间的薄圆环，其面积元为 $\dd S = 2\pi r\,\dd r$，质量元为
+\[
+\dd m = \sigma\,\dd S = 2\pi\sigma r\,\dd r.
+\]
+该圆环上各点到转轴的距离均为 $r$，线速度大小均为 $v = r\omega$，故其动能元为
+\[
+\dd E_k = \frac{1}{2}v^2\,\dd m = \frac{1}{2}(r\omega)^2(2\pi\sigma r\,\dd r) = \pi\sigma\omega^2 r^3\,\dd r.
+\]
+从 $r=0$ 积分至 $r=R$，得圆盘总动能：
+\[
+E_k = \int_0^R \pi\sigma\omega^2 r^3\,\dd r = \pi\sigma\omega^2 \left.\frac{r^4}{4}\right|_0^R = \frac{1}{4}\pi\sigma\omega^2 R^4.
+\]
+代入 $\sigma = \frac{m}{\pi R^2}$，得
+\[
+E_k = \boxed{\frac{1}{4}mR^2\omega^2}.
+\]
+（检验：匀质圆盘绕中心轴转动惯量 $J = \frac{1}{2}mR^2$，故 $E_k = \frac{1}{2}J\omega^2 = \frac{1}{4}mR^2\omega^2$，完全一致。）
+\end{solution}
+\end{problem}
+
+\section*{习题 B 组}\addcontentsline{toc}{section}{习题 B 组}
+
+\begin{problem}{附-19}{原书第 385 页}
+取火柴游戏。
+
+放置一堆火柴，根数 $n\geq1$。两人交替从中拿取，每次至少取1根，至多取 $a$ 根（$a\geq1$），取走最后一根者为输家，对方为赢家。试问 $n$ 是什么数时，开局先取者必能找到一种策略使自己成为赢家？$n$ 是什么数时，开局后取者必能找到一种策略，使先取者为输家？
+
+\begin{solution}
+我们从剩余火柴根数较少的情形出发，利用递推（反向归纳）分析“当前轮到取火柴的人”是必胜态（W）还是必败态（L）：
+\begin{itemize}
+\item $n = 1$：只剩 1 根，轮到取者被迫拿走最后一根而输，故为\textbf{必败态（L）}。
+\item $2 \le n \le a+1$：轮到取者一次可取走 $n-1$ 根（满足 $1 \le n-1 \le a$），给对方留下 $1$ 根（L 态），故为\textbf{必胜态（W）}。
+\item $n = a+2$：轮到取者无论取走 $r$ 根（$1 \le r \le a$），留给对方的根数均落在 $[2,\,a+1]$ 内（全是 W 态），故为\textbf{必败态（L）}。
+\end{itemize}
+由此猜测并归纳证明：当且仅当 $n = k(a+1) + 1$（$k = 0,1,2,\ldots$，即 $n \equiv 1 \pmod{a+1}$）时，轮到取者处于\textbf{必败态}。
+
+\textbf{必胜策略（补数法）：}
+\begin{enumerate}
+\item 若开局 $n = k(a+1) + 1$（$k=0,1,2,\ldots$）：先取者无论取走 $r$ 根（$1 \le r \le a$），\textbf{后取者}只需随即取走 $(a+1)-r$ 根（显然同样满足 $1 \le a+1-r \le a$）。每经过一轮，总数恰减少 $a+1$ 根，故留给先取者的火柴根数始终保持 $m(a+1)+1$ 的形式。如此反复，最后必给先取者留下 $1$ 根，先取者必输，后取者必赢。
+\item 若开局 $n \ne k(a+1) + 1$：将 $n$ 写作 $n = k(a+1) + 1 + s$，其中 $k \ge 0$ 为整数，余数满足 $1 \le s \le a$。\textbf{先取者}只需在第一轮拿走 $s$ 根，使剩余根数变为 $k(a+1)+1$，从而将局面转化为（1）中对方先取的必败态；此后每当后取者拿 $r$ 根，先取者就拿 $(a+1)-r$ 根，最终必给后取者留下 $1$ 根，先取者必赢。
+\end{enumerate}
+
+综上：
+\[
+\boxed{
+\begin{aligned}
+&\text{当 } n \ne k(a+1)+1\ (k=0,1,2,\ldots)\text{ 时，开局先取者必胜；} \\
+&\text{当 } n = k(a+1)+1\ (k=0,1,2,\ldots)\text{ 时，开局后取者必胜。}
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-20}{原书第 385 页}
+机器猫和玩具鼠。
+
+如图所示，在 $x$ 坐标轴的原点 $O$ 处有一个不动的玩具鼠，在 $x=1$ 处有一个机器猫。机器猫在 $x$ 轴上分别以二分之一的概率或朝着 $O$ 点，或背离 $O$ 点一步一步行走，步长恒为 $|\Delta x|=1$。规定猫到达 $O$ 点“捉到”鼠，游戏结束，否则将继续进行下去。试求机器猫捉到玩具鼠的概率。
+
+\begin{center}\input{figures/chapter9/fig_app_20.tex}\end{center}
+
+\begin{solution}
+设机器猫从坐标 $x = k$（$k = 0,1,2,\ldots$）出发时，最终能够到达原点 $O$（捉到玩具鼠）的概率为 $P_k$。
+
+显然，当猫已在原点时游戏结束，故边界条件为
+\[
+P_0 = 1.
+\]
+当 $k \ge 1$ 时，机器猫下一步有 $\frac{1}{2}$ 的概率走到 $k-1$，有 $\frac{1}{2}$ 的概率走到 $k+1$。由全概率公式（递归思想），有
+\[
+P_k = \frac{1}{2}P_{k-1} + \frac{1}{2}P_{k+1} \qquad (k = 1,2,3,\ldots).
+\]
+将上式变形为
+\[
+P_{k+1} - P_k = P_k - P_{k-1}.
+\]
+这表明序列 $\{P_k\}$ 是等差数列！设其公差为 $d$，结合 $P_0 = 1$ 得通项公式：
+\[
+P_k = P_0 + kd = 1 + kd \qquad (k = 0,1,2,\ldots).
+\]
+由于概率必须满足 $0 \le P_k \le 1$ 对\textbf{所有}非负整数 $k$ 成立：
+\begin{itemize}
+\item 由 $P_1 = 1 + d \le 1$，得 $d \le 0$；
+\item 若 $d < 0$，则取足够大的正整数 $k > -1/d$ 时会有 $P_k = 1 + kd < 0$，与概率非负矛盾！
+\end{itemize}
+因此只能有 $d = 0$，从而对任意 $k \ge 0$ 均有 $P_k = 1$。特别地，从 $x=1$ 出发捉到玩具鼠的概率为
+\[
+\boxed{P_1 = 1}.
+\]
+（这正是著名的一维对称随机游走常返性定理的体现：只要游戏不限步数地进行下去，机器猫几乎必然能够捉到玩具鼠。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-21}{原书第 385 页}
+矢积逆运算。
+
+对已给出的两个彼此垂直的矢量 $\bm B,\bm C$，试求 $\bm A$，使得 $\bm A\times\bm B=\bm C$。
+
+\begin{solution}
+（1）一般情形：$\bm B \ne \bm 0$。
+
+将未知矢量 $\bm A$ 唯一分解为平行于 $\bm B$ 的分量 $\bm A_\parallel$ 与垂直于 $\bm B$ 的分量 $\bm A_\perp$：
+\[
+\bm A = \bm A_\parallel + \bm A_\perp, \qquad \bm A_\parallel = c\bm B, \qquad \bm A_\perp\cdot\bm B = 0,
+\]
+其中 $c$ 为任意实标量。代入方程 $\bm A\times\bm B = \bm C$，由于 $\bm B\times\bm B = \bm 0$，得
+\[
+\bm A_\perp\times\bm B = \bm C.
+\]
+方程两边同时从左侧叉乘 $\bm B$：
+\[
+\bm B\times(\bm A_\perp\times\bm B) = \bm B\times\bm C.
+\]
+利用拉格朗日公式 $\bm B\times(\bm A_\perp\times\bm B) = \bm A_\perp(\bm B\cdot\bm B) - \bm B(\bm B\cdot\bm A_\perp)$，并因 $\bm B\cdot\bm A_\perp = 0$，得
+\[
+B^2 \bm A_\perp = \bm B\times\bm C \implies \bm A_\perp = \frac{\bm B\times\bm C}{B^2}.
+\]
+回代检验（利用题给条件 $\bm B\cdot\bm C = 0$）：
+\[
+\bm A_\perp\times\bm B = \frac{(\bm B\times\bm C)\times\bm B}{B^2} = \frac{\bm C B^2 - \bm B(\bm B\cdot\bm C)}{B^2} = \bm C,
+\]
+确为原方程的一个特解。再加上任意平行分量 $c\bm B$，即得通解：
+\[
+\boxed{\bm A = \frac{\bm B\times\bm C}{B^2} + c\bm B \quad (c \in \mathbb{R}\text{ 为任意标量})}.
+\]
+（2）退化情形：$\bm B = \bm 0$。此时若 $\bm C = \bm 0$，则任意矢量 $\bm A$ 均为解；若 $\bm C \ne \bm 0$，则无解。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-22}{原书第 385 页}
+安培力。
+
+（1）匀强磁场中一个任意形状的单连通闭合电流线圈，若其中电流处处相同，试证它所受的安培力为零。
+
+（2）匀强磁场中，试证相同的电流从空间任意一点 $a$ 经过不同的曲线（包括直线）段到达空间另一点 $b$，所受到的安培力 $\bm f$ 相同。
+
+（3）匀强磁场中，日字形电阻网络如图所示，电流 $I$ 从 $a$ 端流入，$d$ 端流出，网络内形成电流分布。试证此网络电流所受安培力，等于电流 $I$ 从 $a$ 端经过直线段到达 $d$ 端时所受安培力。
+
+\begin{center}\input{figures/chapter9/fig_app_22.tex}\end{center}
+
+\begin{solution}
+（1）在匀强磁场 $\bm B$ 中（$\bm B$ 为常矢量），电流元 $I\,\dd\bm l$ 所受的安培力为 $\dd\bm f = I\,\dd\bm l\times\bm B$。对闭合线圈积分，因 $I$ 和 $\bm B$ 均为常量，可提到积分号外：
+\[
+\bm f = \oint I\,\dd\bm l\times\bm B = I\left(\oint\dd\bm l\right)\times\bm B.
+\]
+闭合曲线上所有微元位移矢量 $\dd\bm l$ 的矢量和必为零（首尾相接），即 $\oint\dd\bm l = \bm 0$，故
+\[
+\bm f = \bm 0.
+\]
+
+（2）设连接 $a$、$b$ 两点的任意有向曲线为 $\Gamma$（起点位置矢量为 $\bm r_a$，终点位置矢量为 $\bm r_b$）。该载流曲线段所受的安培力为
+\[
+\bm f = \int_\Gamma I\,\dd\bm l\times\bm B = I\left(\int_a^b \dd\bm l\right)\times\bm B = I(\bm r_b - \bm r_a)\times\bm B = I\bm r_{ab}\times\bm B.
+\]
+结果仅取决于电流 $I$、磁场 $\bm B$ 及从 $a$ 指向 $b$ 的直线位移矢量 $\bm r_{ab}$，与具体路径 $\Gamma$ 的形状无关。因此相同的电流从 $a$ 沿不同曲线（包括直线）段流到 $b$ 所受安培力相同。
+
+（3）将日字形电阻网络的 6 个节点依次标记为：底排从左到右为 $a$、$b$、$c$，顶排从左到右为 $e$、$f$、$d$（即 7 条支路分别为 $ae$、$ab$、$ef$、$bf$、$bc$、$fd$、$cd$）。设各支路参考电流分别为：
+\[
+I_1\ (a\to e),\quad I_2\ (a\to b),\quad I_3\ (e\to f),\quad I_4\ (b\to f),\quad I_5\ (b\to c),\quad I_6\ (f\to d),\quad I_7\ (c\to d).
+\]
+（无论实际电流流向如何，均可取带符号的代数值表示。）由基尔霍夫电流定律（各节点流入电流等于流出电流）：
+\[
+\begin{cases}
+\text{节点 } a:\ I_1 + I_2 = I, \\
+\text{节点 } e:\ I_3 = I_1, \\
+\text{节点 } b:\ I_4 + I_5 = I_2, \\
+\text{节点 } f:\ I_6 = I_3 + I_4, \\
+\text{节点 } c:\ I_7 = I_5, \\
+\text{节点 } d:\ I_6 + I_7 = I.
+\end{cases}
+\]
+由（2）可知，每条直支路 $PQ$ 上电流 $I_k$ 所受的安培力为 $I_k(\bm r_Q - \bm r_P)\times\bm B$。将 7 条支路所受安培力相加并按节点位置矢量合并同类项：
+\begin{align*}
+\bm F &= \Bigl[I_1(\bm r_e - \bm r_a) + I_2(\bm r_b - \bm r_a) + I_3(\bm r_f - \bm r_e) + I_4(\bm r_f - \bm r_b) \\
+&\qquad + I_5(\bm r_c - \bm r_b) + I_6(\bm r_d - \bm r_f) + I_7(\bm r_d - \bm r_c)\Bigr]\times\bm B \\
+&= \Bigl[-(I_1+I_2)\bm r_a + (I_1-I_3)\bm r_e + (I_2-I_4-I_5)\bm r_b \\
+&\qquad + (I_3+I_4-I_6)\bm r_f + (I_5-I_7)\bm r_c + (I_6+I_7)\bm r_d\Bigr]\times\bm B.
+\end{align*}
+代入各节点的基尔霍夫电流方程，所有中间节点 $e,b,f,c$ 的系数均为 $0$，仅余 $a,d$ 两端：
+\[
+\bm F = I(\bm r_d - \bm r_a)\times\bm B = \boxed{I\bm r_{ad}\times\bm B}.
+\]
+这恰等于电流 $I$ 从 $a$ 端经直线段到达 $d$ 端时所受的安培力。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-23}{原书第 385 页}
+$k$ 维正方体。
+
+3维正方体有8个顶点，12条棱，6个面。若棱长为 $a$，它的体积 $V_3=a^3$，面积 $S_3=6a^2$。
+
+为了一致，可将2维空间的正方形规范地称作2维空间的正方“体”，原正方形的边成为这个正方“体”的“面”，“面”与棱重合。2维空间正方“体”有4个顶点，4条棱，4个“面”。若棱长为 $a$，它的“体积” $V_2=a^2$，“面积” $S_2=4a$。
+
+同样，1维空间的一条线段可称作1维空间的正方“体”，则“体”与棱重合，原线段的顶点成为这个正方“体”的“面”，即“面”与顶点重合。1维空间正方“体”有2个顶点，1条棱，2个“面”。若棱长为 $a$，它的“体积” $V_1=a$，“面积” $S_1=2$。
+
+（1）从度量的角度分析，为什么数学上给出 $S_1=2$？
+
+（2）对 $k$ 维空间正方体，用递归方法求出它的顶点数、棱数和面数；若棱长为 $a$，再求它的体积 $V_k$ 和面积 $S_k$。
+
+\begin{solution}
+（1）从度量的角度看，对于 $k$ 维空间的正方体，若固定其中心，将其每个“面”沿外法线方向同时向外平移微小距离 $\dd h$，则正方体增加的“体积”元 $\dd V_k$ 等于总“面积” $S_k$ 乘以厚度 $\dd h$：
+\[
+\dd V_k = S_k\,\dd h \implies S_k = \frac{\dd V_k}{\dd h}.
+\]
+注意到每个“面”外移 $\dd h$ 时，棱长 $a$ 变为 $a + 2\,\dd h$（即 $\dd a = 2\,\dd h$），因此
+\[
+S_k = 2\frac{\dd V_k}{\dd a}.
+\]
+检验 $k=3$：$S_3 = 2\frac{\dd(a^3)}{\dd a} = 6a^2$；检验 $k=2$：$S_2 = 2\frac{\dd(a^2)}{\dd a} = 4a$。当 $k=1$ 时，线段长度为 $V_1 = a$，向两端各外移 $\dd h$ 使长度增加 $\dd V_1 = 2\,\dd h$，故
+\[
+S_1 = \frac{\dd V_1}{\dd h} = 2\frac{\dd a}{\dd a} = 2.
+\]
+等价地，1 维线段的边界是 2 个 0 维端点，在数学中 0 维测度是计数测度（每个点的测度为 $1$），所以 2 个端点的总“面积”为 $1 + 1 = 2$。
+
+（2）采用递归构造方法：将一个 $(k-1)$ 维正方体沿与其所在 $(k-1)$ 维空间垂直的新坐标轴方向平移距离 $a$，其扫过的轨迹恰好是一个棱长为 $a$ 的 $k$ 维正方体。
+
+设 $k$ 维正方体的顶点数、棱数、$(k-1)$ 维“面”数分别为 $N_k$、$E_k$、$F_k$，体积与表面积分别为 $V_k$、$S_k$。
+
+\begin{itemize}
+\item \textbf{顶点数 $N_k$：} 原 $(k-1)$ 维正方体在起点与终点各产生一份顶点副本，故
+\[
+N_k = 2N_{k-1}, \qquad N_1 = 2 \implies \boxed{N_k = 2^k}.
+\]
+
+\item \textbf{棱数 $E_k$：} 起点与终点各有一份 $(k-1)$ 维正方体的棱（共 $2E_{k-1}$ 条），同时原正方体的每个顶点在平移中扫出一条新的棱（共 $N_{k-1} = 2^{k-1}$ 条），故
+\[
+E_k = 2E_{k-1} + 2^{k-1}, \qquad E_1 = 1.
+\]
+两边同除以 $2^k$ 得 $\frac{E_k}{2^k} - \frac{E_{k-1}}{2^{k-1}} = \frac{1}{2}$。这是一个首项为 $\frac{E_1}{2^1} = \frac{1}{2}$、公差为 $\frac{1}{2}$ 的等差数列，因此
+\[
+\frac{E_k}{2^k} = \frac{k}{2} \implies \boxed{E_k = k 2^{k-1}}.
+\]
+
+\item \textbf{“面”数 $F_k$：} 起点与终点的 $(k-1)$ 维正方体本身构成 $2$ 个新的 $(k-1)$ 维“面”，而原 $(k-1)$ 维正方体的每个 $(k-2)$ 维“面”在平移中各扫出 $1$ 个侧“面”（共 $F_{k-1}$ 个），故
+\[
+F_k = F_{k-1} + 2, \qquad F_1 = 2 \implies \boxed{F_k = 2k}.
+\]
+
+\item \textbf{体积 $V_k$：} 柱体的“体积”等于“底面积” $V_{k-1}$ 乘以高 $a$，故
+\[
+V_k = a V_{k-1}, \qquad V_1 = a \implies \boxed{V_k = a^k}.
+\]
+
+\item \textbf{面积 $S_k$：} $k$ 维正方体的表面由 $F_k = 2k$ 个棱长为 $a$ 的 $(k-1)$ 维正方体构成，每个的“面积”为 $V_{k-1} = a^{k-1}$，故
+\[
+S_k = F_k V_{k-1} = \boxed{2k a^{k-1}}
+\]
+（此式亦满足 $S_k = 2\frac{\dd V_k}{\dd a} = 2k a^{k-1}$）。
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-24}{原书第 386 页}
+加速度的分解计算。
+
+质点 $P$ 沿半径为 $R$ 的圆周逆时针方向运动，转过的圆心角对时间的变化率称为角速度，记作 $\omega$。角速度对时间的变化率称为角加速度，记作 $\beta$。任一时刻质点的加速度 $\bm a$ 可分解为沿圆运动切线方向的分量 $\bm a_\tau$ 和指向圆心的分量 $\bm a_\text{心}$，试求 $\bm a_\tau$ 与 $\bm a_\text{心}$。
+
+\begin{solution}
+以圆心 $O$ 为原点在圆平面内建立直角坐标系 $Oxy$。设 $t$ 时刻质点径矢 $\bm r$ 与 $x$ 轴正方向的夹角为 $\theta(t)$，按题意有
+\[
+\frac{\dd\theta}{\dd t} = \omega, \qquad \frac{\dd\omega}{\dd t} = \beta.
+\]
+引入随质点转动的径向单位矢量 $\bm e_r$（沿径矢向外）和切向单位矢量 $\bm e_\tau$（沿逆时针切线方向）：
+\[
+\bm e_r = \cos\theta\,\bm i + \sin\theta\,\bm j, \qquad
+\bm e_\tau = -\sin\theta\,\bm i + \cos\theta\,\bm j.
+\]
+对时间求导可得：
+\[
+\frac{\dd\bm e_r}{\dd t} = (-\sin\theta\,\bm i + \cos\theta\,\bm j)\frac{\dd\theta}{\dd t} = \omega\bm e_\tau, \qquad
+\frac{\dd\bm e_\tau}{\dd t} = (-\cos\theta\,\bm i - \sin\theta\,\bm j)\frac{\dd\theta}{\dd t} = -\omega\bm e_r.
+\]
+质点的位矢为 $\bm r = R\bm e_r$。对时间求一阶导数，得速度矢量：
+\[
+\bm v = \frac{\dd\bm r}{\dd t} = R\frac{\dd\bm e_r}{\dd t} = R\omega\bm e_\tau.
+\]
+对速度再求一阶导数，应用乘积求导法则得加速度矢量：
+\[
+\bm a = \frac{\dd\bm v}{\dd t} = R\frac{\dd\omega}{\dd t}\bm e_\tau + R\omega\frac{\dd\bm e_\tau}{\dd t} = R\beta\bm e_\tau - R\omega^2\bm e_r.
+\]
+因此，切向加速度分量与向心加速度分量分别为：
+\[
+\boxed{\bm a_\tau = R\beta\bm e_\tau\quad(\text{大小 } R|\beta|,\ \beta>0\text{ 时沿逆时针切线方向})},
+\]
+\[
+\boxed{\bm a_{\text{心}} = -R\omega^2\bm e_r\quad\left(\text{大小 } R\omega^2 = \frac{v^2}{R},\ \text{始终指向圆心}\right)}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-25}{原书第 386 页}
+加速度的整体计算。
+
+水平面上有一固定圆环，细绳绕环的外侧，一端连接小球 $P$。让 $P$ 在此水平面上运动，使环上的绳不断打开。设打开的绳始终处于拉直状态，$P$ 的速度 $\bm v$ 大小恒定，且总与绳长方向垂直，如图所示。当打开的绳段长为 $l$ 时，试求 $P$ 的加速度 $\bm a$。
+
+\begin{center}\input{figures/chapter9/fig_app_25.tex}\end{center}
+
+\begin{solution}
+\textbf{方法一（几何整体分析）：}
+
+在极短时间 $\dd t$ 内，小球 $P$ 沿着垂直于当前拉直绳段 $QP$ 的方向移动了距离 $\dd s = v\,\dd t$。由于拉直的绳段总是与圆环相切于切点 $Q$，在 $\dd t$ 内切点 $Q$ 沿圆环移动了微小的弧长，但这一移动是沿着绳段方向进行的，故到一阶无穷小为止，绳段 $QP$ 绕切点 $Q$ 转过的微小角度为
+\[
+\dd\theta = \frac{\dd s}{l} = \frac{v\,\dd t}{l}.
+\]
+由此得拉直绳段转动（即切线方向变化）的瞬时角速度大小为
+\[
+\omega = \frac{\dd\theta}{\dd t} = \frac{v}{l}.
+\]
+因为小球速度 $\bm v$ 始终与绳段 $QP$ 垂直，所以速度矢量 $\bm v$ 同样以角速度 $\omega$ 转动。又因速率 $v$ 恒定不变，在 $\dd t$ 内速度矢量仅改变方向、不改变大小，速度增量的大小为
+\[
+|\dd\bm v| = v\,\dd\theta = v\omega\,\dd t = \frac{v^2}{l}\,\dd t,
+\]
+方向垂直于 $\bm v$ 并指向切点 $Q$（即沿绳段 $PQ$ 指向圆环切点）。因此，加速度大小为
+\[
+\boxed{a = \frac{v^2}{l}},\qquad \textbf{方向沿绳段 } PQ \textbf{ 指向圆环上的切点 } Q.
+\]
+
+\textbf{方法二（解析验证）：}
+
+设圆环半径为 $R$，以环心为原点，切点 $Q$ 的极角为 $\theta$，打开的绳长为 $l = R\theta$（因 $\dd l = R\,\dd\theta$）。引入随 $Q$ 转动的正交单位矢量 $\bm e_r$（沿 $OQ$ 向外）和 $\bm e_\tau$（沿 $QP$ 的反方向，即从 $Q$ 指向 $P$ 的单位矢量为 $-\bm e_\tau$）。则 $P$ 的位矢为
+\[
+\bm r_P = R\bm e_r - l\bm e_\tau.
+\]
+对时间求导（利用 $\dot{\bm e}_r = \dot\theta\bm e_\tau$、$\dot{\bm e}_\tau = -\dot\theta\bm e_r$ 和 $\dot l = R\dot\theta$）：
+\[
+\bm v = \dot{\bm r}_P = R\dot\theta\bm e_\tau - \dot l\bm e_\tau + l\dot\theta\bm e_r = l\dot\theta\bm e_r.
+\]
+因速率恒为 $v$，得 $l\dot\theta = v$，即 $\dot\theta = \frac{v}{l}$，且 $\bm v = v\bm e_r$。再对时间求导得
+\[
+\bm a = \frac{\dd}{\dd t}(v\bm e_r) = v\dot\theta\bm e_\tau = \frac{v^2}{l}\bm e_\tau,
+\]
+大小仍为 $\frac{v^2}{l}$，方向沿 $\bm e_\tau$（即从 $P$ 指向切点 $Q$），且结果与圆环半径 $R$ 无关。
+\end{solution}
+\end{problem}
+
+\begin{problem}{附-26}{原书第 386 页}
+$k$ 维球。
+
+3维空间球的表面方程为 $x^2+y^2+z^2=R^2$，$R$ 为半径，面积 $S_3=4\pi R^2$，体积 $V_3=\frac43\pi R^3$。圆是2维空间“球”，圆周是它的“球面”，方程为 $x^2+y^2=R^2$，$R$ 为半径，“面积”（即圆周长）$S_2=2\pi R$，“体积”（即圆面积）$V_2=\pi R^2$。直线段是1维空间“球”，两个端点是它的“面”，方程为 $x^2=R^2$，$R$ 为半径，“面积” $S_1=2$（参见题附-23），“体积”（即线段长度）$V_1=2R$。
+
+$k$ 维空间球的球面方程可表述为 $x_1^2+x_2^2+\cdots+x_k^2=R^2$，$R$ 为半径，面积记为 $S_k(R)$，体积记为 $V_k(R)$。试通过建立 $V_k(R)$ 与 $S_k(R)$ 的关系、$S_k(R)$ 与 $S_{k-1}(R)$ 间的递归关系、$V_k(R)$ 与 $V_{k-1}(R)$ 间的递归关系，求出 $S_k(R)$ 和 $V_k(R)$ 表达式。
+
+\begin{solution}
+由量纲与相似缩放关系，可记
+\[
+S_k(R) = s_k R^{k-1}, \qquad V_k(R) = c_k R^k,
+\]
+其中 $s_k$、$c_k$ 为仅与维数 $k$ 有关的无量纲常数（已知 $s_1=2,\,c_1=2$；$s_2=2\pi,\,c_2=\pi$；$s_3=4\pi,\,c_3=\frac{4}{3}\pi$）。
+
+\textbf{（1）$V_k(R)$ 与 $S_k(R)$ 的关系：}
+
+将半径为 $R$ 的 $k$ 维球分解为无数个同心薄球壳，半径在 $r$ 到 $r+\dd r$ 之间的薄球壳体积元为 $\dd V_k = S_k(r)\,\dd r$。因此
+\[
+\frac{\dd V_k(R)}{\dd R} = S_k(R), \qquad V_k(R) = \int_0^R S_k(r)\,\dd r = \frac{R}{k}S_k(R),
+\]
+即常数间满足
+\[
+c_k = \frac{s_k}{k}.
+\]
+
+\textbf{（2）$S_k(R)$ 与 $S_{k-1}(R)$ 的递归关系：}
+
+在 $k$ 维球面上引入与 $x_k$ 轴的夹角 $\theta \in [0,\pi]$，则 $x_k = R\cos\theta$。固定 $\theta$ 时，其余 $k-1$ 个坐标满足
+\[
+x_1^2 + x_2^2 + \cdots + x_{k-1}^2 = R^2 - x_k^2 = (R\sin\theta)^2,
+\]
+是一个半径为 $R\sin\theta$ 的 $(k-1)$ 维球面。角元 $\dd\theta$ 对应的球面带宽度为 $R\,\dd\theta$，故面积元为 $\dd S_k = S_{k-1}(R\sin\theta)\cdot R\,\dd\theta$。积分得
+\[
+S_k(R) = \int_0^\pi S_{k-1}(R\sin\theta)\,R\,\dd\theta = R^{k-1} s_{k-1} \int_0^\pi \sin^{k-2}\theta\,\dd\theta.
+\]
+记定积分 $I_m = \int_0^\pi \sin^m\theta\,\dd\theta$（$m=0,1,2,\ldots$），则
+\[
+s_k = s_{k-1} I_{k-2} \qquad (k \ge 2).
+\]
+
+\textbf{（3）$V_k(R)$ 与 $V_{k-1}(R)$ 的递归关系：}
+
+沿 $x_k$ 轴将 $k$ 维球切成无数个垂直于 $x_k$ 轴的薄圆片。在坐标 $x_k \in [-R,R]$ 处，截面是半径为 $\sqrt{R^2 - x_k^2}$ 的 $(k-1)$ 维球，厚度为 $\dd x_k$，故
+\[
+V_k(R) = \int_{-R}^{R} V_{k-1}\!\left(\sqrt{R^2 - x_k^2}\right)\dd x_k.
+\]
+作三角代换 $x_k = R\cos\theta$（$\theta$ 从 $\pi$ 到 $0$），$\dd x_k = -R\sin\theta\,\dd\theta$，$\sqrt{R^2-x_k^2} = R\sin\theta$，得
+\[
+V_k(R) = \int_0^\pi c_{k-1}(R\sin\theta)^{k-1}\cdot R\sin\theta\,\dd\theta = R^k c_{k-1} \int_0^\pi \sin^k\theta\,\dd\theta = R^k c_{k-1} I_k,
+\]
+即
+\[
+c_k = c_{k-1} I_k \qquad (k \ge 2).
+\]
+
+\textbf{（4）求解 $S_k(R)$ 与 $V_k(R)$：}
+
+对 $I_m = \int_0^\pi \sin^m\theta\,\dd\theta$ 作分部积分（$m \ge 2$）：
+\[
+I_m = \bigl[-\sin^{m-1}\theta\cos\theta\bigr]_0^\pi + (m-1)\int_0^\pi \sin^{m-2}\theta\cos^2\theta\,\dd\theta = (m-1)(I_{m-2} - I_m),
+\]
+整理得递推式 $I_m = \frac{m-1}{m}I_{m-2}$。注意到相邻两项之积满足
+\[
+I_m I_{m-1} = \frac{m-1}{m} I_{m-1} I_{m-2} = \frac{m-1}{m}\cdot\frac{m-2}{m-1} I_{m-2} I_{m-3} = \cdots = \frac{1}{m} I_0 I_1.
+\]
+由初值 $I_0 = \int_0^\pi \dd\theta = \pi$、$I_1 = \int_0^\pi \sin\theta\,\dd\theta = 2$，得
+\[
+I_m I_{m-1} = \frac{2\pi}{m} \qquad (m \ge 1).
+\]
+利用 $s_k = s_{k-1} I_{k-2}$ 作两步递推：
+\[
+s_k = s_{k-2} I_{k-3} I_{k-2} = \frac{2\pi}{k-2} s_{k-2} \qquad (k \ge 3),
+\]
+同理利用 $c_k = c_{k-1} I_k$（或 $c_k = s_k/k$）得
+\[
+c_k = \frac{2\pi}{k} c_{k-2} \qquad (k \ge 3).
+\]
+按维数 $k$ 的奇偶性分别递推至 $k=1$（$s_1=2,\,c_1=2$）和 $k=2$（$s_2=2\pi,\,c_2=\pi$）：
+\begin{itemize}
+\item 当 $k = 2n$ 为偶数（$n=1,2,\ldots$）时：
+\[
+c_{2n} = \frac{2\pi}{2n}\cdot\frac{2\pi}{2n-2}\cdots\frac{2\pi}{4}\cdot c_2 = \frac{\pi^n}{n!}, \qquad
+s_{2n} = 2n\,c_{2n} = \frac{2\pi^n}{(n-1)!}.
+\]
+\item 当 $k = 2n+1$ 为奇数（$n=0,1,2,\ldots$，约定 $(-1)!!=1$）时：
+\[
+c_{2n+1} = \frac{2\pi}{2n+1}\cdot\frac{2\pi}{2n-1}\cdots\frac{2\pi}{3}\cdot c_1 = \frac{2(2\pi)^n}{(2n+1)!!}, \qquad
+s_{2n+1} = (2n+1)c_{2n+1} = \frac{2(2\pi)^n}{(2n-1)!!}.
+\]
+\end{itemize}
+因此，$k$ 维球的面积与体积表达式为：
+\[
+\boxed{\begin{aligned}
+S_k(R) &= \begin{cases}
+\dfrac{2\pi^n}{(n-1)!}\,R^{2n-1}, & k = 2n\ (n=1,2,\ldots), \\[8pt]
+\dfrac{2(2\pi)^n}{(2n-1)!!}\,R^{2n}, & k = 2n+1\ (n=0,1,2,\ldots),
+\end{cases}\\[6pt]
+V_k(R) &= \begin{cases}
+\dfrac{\pi^n}{n!}\,R^{2n}, & k = 2n\ (n=1,2,\ldots), \\[8pt]
+\dfrac{2(2\pi)^n}{(2n+1)!!}\,R^{2n+1}, & k = 2n+1\ (n=0,1,2,\ldots).
+\end{cases}
+\end{aligned}}
+\]
+\textbf{注：} 若使用伽马函数 $\Gamma(z)$（满足 $\Gamma(z+1)=z\Gamma(z)$、$\Gamma(1)=1$、$\Gamma(\frac{1}{2})=\sqrt{\pi}$），上述奇偶两式可统一写作
+\[
+S_k(R) = \frac{2\pi^{k/2}}{\Gamma(k/2)}\,R^{k-1}, \qquad
+V_k(R) = \frac{\pi^{k/2}}{\Gamma(k/2+1)}\,R^k.
+\]
+\end{solution}
+\end{problem}

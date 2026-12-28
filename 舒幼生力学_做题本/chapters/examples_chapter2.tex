@@ -1,0 +1,668 @@
+\section*{正文例题}\addcontentsline{toc}{section}{例题}
+
+\begin{problem}{例题 2-1}{原书第 46 页}
+一桶水以匀角速度 $\omega$ 绕竖直的桶轴旋转，试证当水与桶处于相对静止时，桶内水的表面形状是一个旋转抛物面。
+\begin{solution}
+取随桶一起以匀角速度 $\omega$ 绕竖直轴旋转的非惯性参考系，以自由水面的最低点为坐标原点 $O$，竖直向上为 $z$ 轴，径向向外为 $r$ 轴。
+
+考虑自由水面上距转轴为 $r$、高度为 $z$ 处的一个水微元 $\dd m$。在旋转参考系中，水与桶处于相对静止状态，因此该微元不受科里奥利力，也不受切向黏性力，只受到以下三个力：
+\begin{enumerate}
+  \item 竖直向下的重力：$\bm F_g = -\dd m\, g\, \bm e_z$；
+  \item 沿径向向外的离心惯性力：$\bm F_{\mathrm{c}} = \dd m\, \omega^2 r\, \bm e_r$；
+  \item 周围水体对它的作用力 $\bm F_n$。
+\end{enumerate}
+
+由于水处于相对静止平衡状态，水不能承受切向应力，故周围水体对自由面上微元的作用力 $\bm F_n$ 必须垂直于自由水面，即 $\bm F_g + \bm F_{\mathrm{c}}$ 的合力（等效重力）必定处处垂直于水面。
+
+在 $rz$ 截面内，水面曲线在 $(r, z)$ 处的切线斜率为 $\frac{\dd z}{\dd r}$，它与等效重力方向垂直，因而有
+\[
+\frac{\dd z}{\dd r} = \frac{F_{\mathrm{c}}}{|F_g|} = \frac{\dd m\,\omega^2 r}{\dd m\,g} = \frac{\omega^2}{g} r.
+\]
+对上式从原点 $(0, 0)$ 积分到 $(r, z)$：
+\[
+\int_0^z \dd z = \int_0^r \frac{\omega^2}{g} r\,\dd r \implies z = \frac{\omega^2}{2g} r^2.
+\]
+由于问题绕竖直 $z$ 轴轴对称，上式在三维直角坐标系 $(x, y, z)$ 中写为
+\[
+\boxed{z = \frac{\omega^2}{2g}(x^2 + y^2)}
+\]
+这是一个以 $z$ 轴为对称轴、开口向上的\textbf{旋转抛物面}。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-2}{原书第 47 页}
+如图 2-9 所示，光滑的水平面上放一个大三角形木块，在木块的光滑斜面上放一个小长方木块。将两者从静止自由释放，试问小木块到达地面前是否会离开大木块？
+\begin{center}
+\input{figures/chapter2/fig_ex_2_2.tex}\\[3pt]
+{\small 图 2-9}
+\end{center}
+\begin{solution}
+设大三角形木块质量为 $M$，斜面倾角为 $\theta$（$0 < \theta < \pi/2$），小长方木块质量为 $m$。如图 2-9 所示，斜面朝向左上方，小木块沿斜面向左下滑动时，会对大木块施加指向右下方的正压力，因此大木块将在光滑水平面上向右加速运动。
+
+假设小木块未离开斜面，此时大木块向右的加速度大小记为 $a_M$。先以地面为参考系，研究大木块水平方向的受力：它只受到小木块对它的压力 $N' = N$ 的水平向右分力 $N\sin\theta$，故
+\[
+N\sin\theta = M a_M \implies a_M = \frac{N\sin\theta}{M}.
+\]
+
+再取随大木块平动的非惯性参考系。小木块在该系中受到重力 $mg$（竖直向下）、斜面的法向支持力 $N$（垂直斜面指向左上）以及平移惯性力 $F_i = m a_M$（水平向左）。
+
+由于小木块相对斜面无离开趋势时垂直斜面方向加速度为零，将上述力投影到垂直斜面向上的方向：
+\[
+N + m a_M \sin\theta - mg\cos\theta = 0.
+\]
+将 $a_M = \frac{N\sin\theta}{M}$ 代入上式，解出支持力 $N$：
+\[
+N\left(1 + \frac{m}{M}\sin^2\theta\right) = mg\cos\theta \implies \boxed{N = \frac{Mmg\cos\theta}{M + m\sin^2\theta}}.
+\]
+
+\textbf{判定与讨论：}
+\begin{itemize}
+  \item 在整个下滑过程中，$M, m > 0$ 且 $0 < \theta < \pi/2$，故 $\cos\theta > 0$，求得的支持力 $N$ 为一严格大于零的常量。
+  \item 极限检验：当 $M \to \infty$ 时，$N \to mg\cos\theta$，回到固定斜面的情形。
+\end{itemize}
+因为支持力始终满足 $N > 0$，所以小木块在到达地面前\textbf{不会离开}大木块。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-3}{原书第 47 页}
+质量分别为 $m_1$ 和 $m_2$（$m_2<m_1$）的两个重物用轻绳悬挂于滑轮两侧，滑轮固定不转动，半径为 $R$，如图 2-11 所示。设绳与滑轮接触处的摩擦因数同为 $\mu$，试问 $\mu$ 取何值，重物方能运动，运动加速度 $a$ 为多大，绳与滑轮接触处单位长度所受法向支持力 $n$ 为多大？
+\begin{center}
+\input{figures/chapter2/fig_ex_2_3.tex}\\[3pt]
+{\small 图 2-11}
+\end{center}
+\begin{solution}
+因为 $m_1 > m_2$，若重物能够运动，必为 $m_1$ 向下加速、$m_2$ 向上加速，加速度大小同为 $a$。此时轻绳相对于固定滑轮从右侧（$m_2$ 侧）向左（$m_1$ 侧）滑动，绳受到滑轮的摩擦力沿切向指向右侧。
+
+在绳与滑轮接触的圆弧上，从右侧水平切点（记为 $\theta = 0$，此处张力为 $T_2$）逆时针量取极角 $\theta$（左侧水平切点为 $\theta = \pi$，此处张力为 $T_1$）。截取对应圆心角为 $\dd\theta$、弧长为 $\dd s = R\dd\theta$ 的一小段轻绳为研究对象。该微元质量为零，受力平衡：
+\begin{itemize}
+  \item \textbf{法向平衡}：两端的张力为 $T(\theta)$ 与 $T(\theta) + \dd T$，滑轮对微元的法向支持力为 $\dd N = n R\,\dd\theta$。法向平衡给出
+  \[
+  \dd N = T\sin\frac{\dd\theta}{2} + (T + \dd T)\sin\frac{\dd\theta}{2} \approx T\,\dd\theta \implies n = \frac{T}{R}.
+  \]
+  \item \textbf{切向平衡}：滑动摩擦力（或临界最大静摩擦力）为 $\dd f = \mu\,\dd N = \mu T\,\dd\theta$，指向 $\theta$ 减小方向。切向平衡给出
+  \[
+  (T + \dd T)\cos\frac{\dd\theta}{2} - T\cos\frac{\dd\theta}{2} = \dd f \implies \dd T = \mu T\,\dd\theta.
+  \]
+\end{itemize}
+分离变量并积分：
+\[
+\int_{T_2}^{T(\theta)} \frac{\dd T}{T} = \int_0^\theta \mu\,\dd\theta \implies T(\theta) = T_2 \mathrm{e}^{\mu\theta}.
+\]
+特别地，当 $\theta = \pi$ 时得到著名的欧拉（Euler）--埃特尔韦恩绳摩擦公式：
+\[
+T_1 = T_2 \mathrm{e}^{\mu\pi}.
+\]
+
+再对两重物分别列出牛顿第二定律方程（设 $m_1$ 向下、$m_2$ 向上为正）：
+\[
+m_1 g - T_1 = m_1 a, \qquad T_2 - m_2 g = m_2 a.
+\]
+联立 $T_1 = T_2 \mathrm{e}^{\mu\pi}$，消去 $T_1, T_2$：
+\[
+m_1 g - m_2(g + a)\mathrm{e}^{\mu\pi} = m_1 a \implies \boxed{a = \frac{m_1 - m_2 \mathrm{e}^{\mu\pi}}{m_1 + m_2 \mathrm{e}^{\mu\pi}} g}.
+\]
+
+\textbf{（1）重物方能运动的条件：}要求 $a > 0$，即 $m_1 > m_2 \mathrm{e}^{\mu\pi}$，解得
+\[
+\boxed{\mu < \frac{1}{\pi}\ln\frac{m_1}{m_2}}.
+\]
+
+\textbf{（2）单位长度所受法向支持力 $n$：}由 $T_2 = m_2(g + a)$ 得
+\[
+T_2 = m_2 g \left(1 + \frac{m_1 - m_2 \mathrm{e}^{\mu\pi}}{m_1 + m_2 \mathrm{e}^{\mu\pi}}\right) = \frac{2 m_1 m_2 g}{m_1 + m_2 \mathrm{e}^{\mu\pi}}.
+\]
+代入 $n(\theta) = \frac{T(\theta)}{R} = \frac{T_2 \mathrm{e}^{\mu\theta}}{R}$，得
+\[
+\boxed{n(\theta) = \frac{2 m_1 m_2 g \mathrm{e}^{\mu\theta}}{R\left(m_1 + m_2 \mathrm{e}^{\mu\pi}\right)} \quad (0 \le \theta \le \pi)}.
+\]
+
+\textbf{极限检验：}当 $\mu = 0$ 时，$a = \frac{m_1 - m_2}{m_1 + m_2}g$，$T_1 = T_2 = \frac{2m_1 m_2 g}{m_1 + m_2}$，$n = \frac{2m_1 m_2 g}{R(m_1 + m_2)}$ 处处均匀，与光滑滑轮结论完全一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-4}{原书第 48 页}
+（1）一根自由长度 $L_0$、劲度系数 $k_0$ 的均匀弹簧，从中截取一段 $L$ 长度，其劲度系数 $k$ 取何值？
+
+（2）导出满足胡克定律的弹性体的串并联公式。
+\begin{solution}
+\textbf{（1）截取弹簧的劲度系数：}
+
+设对原均匀弹簧施加拉力 $F$，其总伸长量为 $\Delta L_0$，由胡克定律有
+\[
+F = k_0 \Delta L_0.
+\]
+由于弹簧均匀，各处张力同为 $F$，故每单位长度的伸长量（即应变）处处相同。因此其中自由长度为 $L$ 的一段的伸长量为
+\[
+\Delta L = \frac{L}{L_0}\,\Delta L_0.
+\]
+由该段弹簧的胡克定律 $F = k\,\Delta L$ 可得
+\[
+k = \frac{F}{\Delta L} = \frac{F}{\frac{L}{L_0}\Delta L_0} = \frac{L_0}{L}\cdot\frac{F}{\Delta L_0} = \boxed{\frac{L_0}{L} k_0}.
+\]
+可见弹簧越短越“硬”（劲度系数越大），弹簧越长越“软”。
+
+\textbf{（2）弹性体的串并联公式：}
+
+设参与组合的 $n$ 个弹性体（弹簧）满足胡克定律，劲度系数分别为 $k_1, k_2, \dots, k_n$，忽略弹性体自身质量。
+
+\begin{itemize}
+  \item \textbf{串联：}将各弹性体首尾相连，施加外力 $F$。平衡时每个弹性体所受拉力大小均为 $F$，故第 $i$ 个弹性体的伸长量为 $\Delta x_i = \frac{F}{k_i}$。总伸长量等于各段伸长量之和：
+  \[
+  \Delta x = \sum_{i=1}^{n} \Delta x_i = F \sum_{i=1}^{n} \frac{1}{k_i}.
+  \]
+  设等效劲度系数为 $k_{\text{串}}$，由 $F = k_{\text{串}}\,\Delta x$ 即得
+  \[
+  \boxed{\frac{1}{k_{\text{串}}} = \sum_{i=1}^{n} \frac{1}{k_i}}.
+  \]
+  \item \textbf{并联：}将各弹性体并列连接在同两个刚性端板上，施加外力 $F$ 使整体产生伸长量 $\Delta x$。此时每个弹性体的伸长量相同，均为 $\Delta x_i = \Delta x$，第 $i$ 个弹性体提供的弹力为 $F_i = k_i\,\Delta x$。总外力等于各弹力之和：
+  \[
+  F = \sum_{i=1}^{n} F_i = \left(\sum_{i=1}^{n} k_i\right)\Delta x.
+  \]
+  设等效劲度系数为 $k_{\text{并}}$，由 $F = k_{\text{并}}\,\Delta x$ 即得
+  \[
+  \boxed{k_{\text{并}} = \sum_{i=1}^{n} k_i}.
+  \]
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-5}{原书第 49 页}
+如果某种引力大小与距离一次方成正比，试证任何质点系 $\{M_i\}$ 对外质点 $m$ 的引力，均可等效为一个“力心质点”$M_C$ 单独对质点 $m$ 的引力。
+\begin{solution}
+建立任意参考坐标系，设质点系中第 $i$ 个质点的质量为 $M_i$、位矢为 $\bm r_i$（$i = 1, 2, \dots, n$），外质点 $m$ 的位矢为 $\bm r$。
+
+按题意，质点 $M_i$ 对外质点 $m$ 的引力大小为 $k M_i m |\bm r - \bm r_i|$（其中 $k > 0$ 为比例常量），方向由 $m$ 指向 $M_i$，即沿 $-(\bm r - \bm r_i)$ 方向。故矢量形式为
+\[
+\bm F_i = -k M_i m (\bm r - \bm r_i).
+\]
+由力的叠加原理，整个质点系对外质点 $m$ 的合引力为
+\[
+\bm F = \sum_{i=1}^{n} \bm F_i = -k m \sum_{i=1}^{n} M_i (\bm r - \bm r_i) = -k m \left(\sum_{i=1}^{n} M_i\right)\bm r + k m \sum_{i=1}^{n} M_i \bm r_i.
+\]
+引入总质量 $M_C$ 与质点系的质心位矢 $\bm r_C$：
+\[
+M_C = \sum_{i=1}^{n} M_i, \qquad \bm r_C = \frac{\sum_{i=1}^{n} M_i \bm r_i}{\sum_{i=1}^{n} M_i},
+\]
+则上式可改写为
+\[
+\boxed{\bm F = -k M_C m (\bm r - \bm r_C)}.
+\]
+这表明，质点系 $\{M_i\}$ 对外质点 $m$ 的引力，完全等效于一个质量等于质点系总质量 $M_C = \sum_i M_i$、位于质点系质心 $\bm r_C$ 处的“力心质点”单独对 $m$ 的引力。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-6}{原书第 54 页}
+高 $h$、长 $l>h$ 的长方形车厢沿水平地面以 $a_0<g$ 的匀加速度前行，某时刻在车厢前壁顶部某处自由释放小球 $A$，同时在车厢后壁底部以初速率 $v_0$ 对准 $A$ 抛出小球 $B$，如图 2-18 所示。试问 $v_0$ 取何值，两球能在与车厢相碰前彼此相遇？
+\begin{center}
+\input{figures/chapter2/fig_ex_2_6.tex}\\[3pt]
+{\small 图 2-18}
+\end{center}
+\begin{solution}
+取随车厢一起平动的非惯性参考系，以后壁底部（$B$ 的出发点）为原点 $O$，水平向前为 $x$ 轴，竖直向上为 $y$ 轴。则两球初始坐标分别为 $A(l, h)$ 与 $B(0, 0)$。
+
+在车厢参考系中，两球均受到恒定的重力 $-m\bm g$ 和平移惯性力 $-m\bm a_0$，即处在同一个等效匀强重力场中，等效重力加速度为
+\[
+\bm g' = (-a_0,\,-g).
+\]
+在车厢内，两球相遇前的运动方程为：
+\[
+\bm r_A(t) = (l, h) + \frac{1}{2}\bm g' t^2, \qquad \bm r_B(t) = \bm v_0 t + \frac{1}{2}\bm g' t^2,
+\]
+其中 $\bm v_0 = \left(v_0 \frac{l}{\sqrt{l^2 + h^2}},\, v_0 \frac{h}{\sqrt{l^2 + h^2}}\right)$ 指向 $A$。
+
+因此 $B$ 相对 $A$ 的位矢为
+\[
+\bm r_B(t) - \bm r_A(t) = \bm v_0 t - (l, h).
+\]
+只要两球在此前均未与车厢相碰，它们必定在时刻
+\[
+t^* = \frac{\sqrt{l^2 + h^2}}{v_0}
+\]
+彼此相遇。
+
+下面检查相遇前两球均不碰车厢壁的条件：
+\begin{enumerate}
+  \item \textbf{球 $A$ 不碰壁}：$x_A(t) = l - \frac{1}{2}a_0 t^2$，$y_A(t) = h - \frac{1}{2}gt^2$。不碰后壁（$x_A > 0$）要求 $t^* < \sqrt{\frac{2l}{a_0}}$；不碰地板（$y_A > 0$）要求 $t^* < \sqrt{\frac{2h}{g}}$。
+  \item \textbf{球 $B$ 不碰壁}：由于 $v_{0x} = \frac{l}{t^*}$、$v_{0y} = \frac{h}{t^*}$，对于任意 $0 < t < t^*$ 有
+  \[
+  x_B(t) = \frac{t}{t^*} l - \frac{1}{2}a_0 t^2 < l, \qquad y_B(t) = \frac{t}{t^*} h - \frac{1}{2}gt^2 < h,
+  \]
+  故 $B$ 不会先撞到前壁或顶板。又因为函数 $x_B(t)$ 和 $y_B(t)$ 均为开口向下的抛物线，起点为 $0$，且若 $A$ 在 $t^*$ 时刻仍满足 $x_A(t^*) > 0$、$y_A(t^*) > 0$，则 $x_B(t^*) = x_A(t^*) > 0$、$y_B(t^*) = y_A(t^*) > 0$，从而对一切 $0 < t < t^*$ 均有 $x_B(t) > 0$ 和 $y_B(t) > 0$。
+\end{enumerate}
+
+由此可见，两球在碰车厢前相遇的充要条件是
+\[
+t^* < \min\left(\sqrt{\frac{2l}{a_0}},\,\sqrt{\frac{2h}{g}}\right).
+\]
+题目已知 $l > h$ 且 $a_0 < g$，因此 $\frac{l}{a_0} > \frac{h}{g}$，即 $\min\left(\sqrt{\frac{2l}{a_0}},\,\sqrt{\frac{2h}{g}}\right) = \sqrt{\frac{2h}{g}}$。代入 $t^* = \frac{\sqrt{l^2 + h^2}}{v_0}$ 得
+\[
+\frac{\sqrt{l^2 + h^2}}{v_0} < \sqrt{\frac{2h}{g}} \implies \boxed{v_0 > \sqrt{\frac{g(l^2 + h^2)}{2h}}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-7}{原书第 54 页}
+\textbf{二体约化质量。}
+
+质量分别为 $m_A$ 和 $m_B$ 的质点 $A$ 和 $B$，其间作用力与反作用力分别为 $\bm F_A$ 和 $\bm F_B$。无外力，试求 $A$ 相对于 $B$ 的动力学方程。
+\begin{solution}
+设惯性参考系中质点 $A$ 和 $B$ 的位矢分别为 $\bm r_A$ 和 $\bm r_B$。因系统无外力，由牛顿第二定律有
+\[
+m_A \ddot{\bm r}_A = \bm F_A, \qquad m_B \ddot{\bm r}_B = \bm F_B.
+\]
+由牛顿第三定律，相互作用力满足 $\bm F_B = -\bm F_A$。将两式分别除以 $m_A$ 和 $m_B$ 后相减：
+\[
+\ddot{\bm r}_A - \ddot{\bm r}_B = \frac{\bm F_A}{m_A} - \frac{\bm F_B}{m_B} = \left(\frac{1}{m_A} + \frac{1}{m_B}\right)\bm F_A = \frac{m_A + m_B}{m_A m_B}\bm F_A.
+\]
+定义 $A$ 相对于 $B$ 的位矢 $\bm r = \bm r_A - \bm r_B$，以及二体系统的\textbf{约化质量}
+\[
+\mu = \frac{m_A m_B}{m_A + m_B}.
+\]
+整理即得 $A$ 相对于 $B$ 的动力学方程：
+\[
+\boxed{\mu \ddot{\bm r} = \bm F_A, \quad \text{其中 } \mu = \frac{m_A m_B}{m_A + m_B}}.
+\]
+（亦可从随质点 $B$ 平动的非惯性系理解：$\bm a_B = \bm F_B/m_B = -\bm F_A/m_B$，$A$ 受真实力 $\bm F_A$ 与平移惯性力 $-m_A \bm a_B = \frac{m_A}{m_B}\bm F_A$，合力为 $\left(1 + \frac{m_A}{m_B}\right)\bm F_A = \frac{m_A + m_B}{m_B}\bm F_A$，故 $m_A \ddot{\bm r} = \frac{m_A + m_B}{m_B}\bm F_A$，化简后完全相同。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-8}{原书第 54 页}
+\textbf{潮汐。}
+
+地球在太阳引力作用下绕太阳运动是形成潮汐原因之一。将地球运动轨道近似处理成圆，试用平移惯性力解释之。
+\begin{solution}
+设太阳质量为 $M_{\mathrm{S}}$，地球质量为 $M_{\mathrm{E}}$，地球半径为 $R_{\mathrm{E}}$，日地距离为 $R$（$R_{\mathrm{E}} \ll R$）。
+
+在惯性系中，地心绕太阳做近似匀速圆周运动，其向心加速度完全由太阳对地球的万有引力提供：
+\[
+\bm a_0 = -\frac{G M_{\mathrm{S}}}{R^2}\,\bm e_R,
+\]
+其中 $\bm e_R$ 为从太阳中心指向地心的单位矢量。
+
+现取随地心一起平动的非惯性参考系（坐标原点在地心，$x$ 轴沿日地连线背向太阳，$y$ 轴在轨道平面内垂直于 $x$ 轴，$z$ 轴垂直轨道平面）。地球表面上任意一质量为 $m$ 的水微元，除受地球引力和地面支持力外，与太阳相关的等效作用力（引潮力）为太阳引力与平移惯性力之和：
+\[
+\bm F_{\mathrm{tide}} = \bm F_{\mathrm{S}}(\bm r) - m\bm a_0 = -\frac{G M_{\mathrm{S}} m}{|\bm R + \bm r|^3}(\bm R + \bm r) + \frac{G M_{\mathrm{S}} m}{R^2}\bm e_R,
+\]
+其中 $\bm R = R\bm e_R$，$\bm r = (x, y, z)$ 为微元相对地心的位矢（$|\bm r| = R_{\mathrm{E}} \ll R$）。
+
+利用 $r \ll R$ 做一阶泰勒展开：
+\[
+\frac{1}{|\bm R + \bm r|^3} = \frac{1}{(R^2 + 2Rx + r^2)^{3/2}} \approx \frac{1}{R^3}\left(1 - \frac{3x}{R}\right).
+\]
+代入并保留到 $r/R$ 的一阶小量，得
+\[
+\bm F_{\mathrm{tide}} \approx -\frac{G M_{\mathrm{S}} m}{R^3}\left(1 - \frac{3x}{R}\right)\bigl((R + x)\bm e_x + y\bm e_y + z\bm e_z\bigr) + \frac{G M_{\mathrm{S}} m}{R^2}\bm e_x \approx \frac{G M_{\mathrm{S}} m}{R^3}\bigl(2x\,\bm e_x - y\,\bm e_y - z\,\bm e_z\bigr).
+\]
+
+\textbf{物理图像与潮汐成因：}
+\begin{itemize}
+  \item \textbf{向阳点（$x = -R_{\mathrm{E}},\, y = z = 0$）}：太阳引力大于平移惯性力，$F_x \approx -\frac{2GM_{\mathrm{S}} m R_{\mathrm{E}}}{R^3}$，引潮力指向太阳（远离地心），海水隆起形成高潮。
+  \item \textbf{背阳点（$x = +R_{\mathrm{E}},\, y = z = 0$）}：平移惯性力大于太阳引力，$F_x \approx +\frac{2GM_{\mathrm{S}} m R_{\mathrm{E}}}{R^3}$，引潮力背向太阳（远离地心），海水同样隆起形成高潮。
+  \item \textbf{垂直日地连线的环带（$x = 0$）}：$F_y = -\frac{GM_{\mathrm{S}} m}{R^3}y$，$F_z = -\frac{GM_{\mathrm{S}} m}{R^3}z$，引潮力指向地心，海水被压低形成低潮。
+\end{itemize}
+因此，地球表面在太阳引潮力作用下呈沿日地连线拉长的橄榄球（椭球）状。随着地球每天自转一周，地球上任一固定地点将两次经过高潮区、两次经过低潮区，从而形成\textbf{每昼夜两涨两落}的潮汐现象（实际海洋潮汐还同时受月球引潮力主导作用，机理完全相同）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-9}{原书第 56 页}
+如俯视图 2-24 所示，宽 $2d$、长 $4d$ 的卡车车厢被车头牵动，在内半径为 $R$ 的道路上靠边匀速率顺时针行驶。车厢后门打开着，地板后侧中间位置有一小木箱，木箱与地板间的摩擦因数为 $\mu$。为使小木箱不会掉落到车外，试在车厢参考系和地面参考系分别求解卡车行驶速率 $v_0$ 的可取值。
+\begin{center}
+\input{figures/chapter2/fig_ex_2_9.tex}\\[3pt]
+{\small 图 2-24}
+\end{center}
+\begin{solution}
+由于卡车车厢宽度为 $2d$，靠道路内边缘（半径为 $R$）行驶，而小木箱位于地板后侧中间位置，因此小木箱做圆周运动的轨道半径为
+\[
+r = R + d.
+\]
+卡车匀速圆周行驶，车厢各处角速度大小均为 $\omega = \frac{v_0}{r_{\text{参考}}}$。题中“行驶速率 $v_0$”指卡车（取小木箱所在轨迹处）的线速率 $v_0$，则木箱做圆周运动的向心加速度大小为 $a_n = \frac{v_0^2}{R + d}$。
+
+\textbf{解法一：车厢参考系（随车厢平动或转动）}
+
+以随车厢一起转动的非惯性参考系观察，小木箱若不掉落，应相对车厢地板静止。此时木箱受到：
+\begin{itemize}
+  \item 水平方向：沿径向向外的离心惯性力 $F_{\mathrm{c}} = m\frac{v_0^2}{R + d}$；以及地板施加的静摩擦力 $f$（沿径向向内）；
+  \item 竖直方向：重力 $mg$ 与地板支持力 $N$ 平衡，故 $N = mg$。
+\end{itemize}
+由水平平衡及最大静摩擦力限制得
+\[
+f = F_{\mathrm{c}} = m\frac{v_0^2}{R + d} \le \mu N = \mu mg \implies v_0^2 \le \mu g(R + d).
+\]
+因此卡车行驶速率的可取值为
+\[
+\boxed{v_0 \le \sqrt{\mu g(R + d)}}.
+\]
+
+\textbf{解法二：地面参考系（惯性系）}
+
+在地面参考系中，小木箱随车厢做速率为 $v_0$、半径为 $r = R + d$ 的匀速圆周运动。竖直方向 $N = mg$；水平方向只有地板提供的静摩擦力 $f$ 充当向心力，由牛顿第二定律有
+\[
+f = m\frac{v_0^2}{R + d}.
+\]
+小木箱不相对地板滑动（不掉落）的条件是静摩擦力不超过最大静摩擦力 $f_{\max} = \mu N = \mu mg$，即
+\[
+m\frac{v_0^2}{R + d} \le \mu mg \implies \boxed{v_0 \le \sqrt{\mu g(R + d)}}.
+\]
+两种参考系所得结果完全一致。
+
+\textbf{注：}图 2-24 中道路圆心在车厢下方、车头及速度箭头 $v_0$ 指向左方、后门在右端，这在俯视图中实际对应\textbf{逆时针}行驶，与题干“顺时针行驶”的文字描述相反；但行驶方向不影响本题速率上限的计算结果。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-10}{原书第 60 页}
+如图 2-32 所示，半径 $R$ 的水平圆盘绕通过圆盘中心 $O$ 的竖直轴以角速度 $\omega$ 匀速旋转。盘上的射手站在边缘 $A$ 处相对于盘以水平速度 $v_0$ 发射子弹，目标是直径 $AB$ 的另一端随盘一起旋转的等高点 $B$。设 $\omega$ 恒定不变，$\omega R\ll v_0$，重力和空气阻力均可略，为击中 $B$，试求发射方向与直径 $AB$ 间的夹角 $\theta$，并确定子弹相对圆盘的轨迹线。
+\begin{center}
+\input{figures/chapter2/fig_ex_2_10.tex}\\[3pt]
+{\small 图 2-32}
+\end{center}
+\begin{solution}
+以圆盘中心 $O$ 为原点建立随圆盘一起匀速旋转的直角坐标系 $Oxy$，设初始时刻直径 $AB$ 沿 $x$ 轴，$A(-R, 0)$，$B(R, 0)$，圆盘按图 2-32 所示逆时针方向旋转（$\bm\omega = \omega\bm e_z$）。发射方向与直径 $AB$（即 $+x$ 方向）的夹角为 $\theta$（偏向 $+y$ 一侧）。
+
+\textbf{方法一：圆盘非惯性参考系}
+
+在圆盘参考系中，忽略重力与空气阻力，子弹只受离心惯性力 $\bm F_{\mathrm{c}} = m\omega^2 \bm r$ 和科里奥利力 $\bm F_{\mathrm{cor}} = -2m\bm\omega\times\bm v$。
+
+因 $\omega R \ll v_0$，量级比较表明：
+\[
+\frac{|\bm F_{\mathrm{c}}|}{|\bm F_{\mathrm{cor}}|} \sim \frac{\omega^2 R}{\omega v_0} = \frac{\omega R}{v_0} \ll 1.
+\]
+因此可忽略离心惯性力，仅保留科里奥利力。子弹初速度分量（由小角度假设 $\theta \ll 1$）为 $v_{x0} \approx v_0$，$v_{y0} \approx v_0\theta$。由于飞行中速率近似不变，科里奥利力分量为
+\[
+F_{\mathrm{cor},x} = 2m\omega v_y \approx 0, \qquad F_{\mathrm{cor},y} = -2m\omega v_x \approx -2m\omega v_0.
+\]
+故子弹相对圆盘的运动方程为
+\[
+\ddot{x} \approx 0, \qquad \ddot{y} \approx -2\omega v_0.
+\]
+结合初始条件 $x(0) = -R,\, y(0) = 0,\, \dot{x}(0) = v_0,\, \dot{y}(0) = v_0\theta$，积分得
+\[
+x(t) = -R + v_0 t, \qquad y(t) = v_0\theta t - \omega v_0 t^2.
+\]
+要求子弹击中 $B(R, 0)$：由 $x(t_1) = R$ 得飞行时间 $t_1 = \frac{2R}{v_0}$；代入 $y(t_1) = 0$ 得
+\[
+v_0\theta\left(\frac{2R}{v_0}\right) - \omega v_0\left(\frac{2R}{v_0}\right)^2 = 0 \implies \boxed{\theta = \frac{2\omega R}{v_0}}.
+\]
+（检验自洽性：$\theta = \frac{2\omega R}{v_0} \ll 1$，且 $v_y \sim \omega R \ll v_0$，忽略 $F_{\mathrm{cor},x}$ 和离心力完全合理。）
+
+\textbf{确定相对圆盘的轨迹线：}
+
+由 $t = \frac{x + R}{v_0}$ 消去时间 $t$，并代入 $\theta = \frac{2\omega R}{v_0}$，得
+\[
+y = \frac{2\omega R}{v_0}(x + R) - \frac{\omega}{v_0}(x + R)^2 = \boxed{\frac{\omega}{v_0}(R^2 - x^2)} \quad (-R \le x \le R).
+\]
+这是一条开口向下、过 $A(-R,0)$ 与 $B(R,0)$ 两点的\textbf{抛物线}（在 $\omega R \ll v_0$ 的一级近似下，也可视为弦长为 $2R$、半径为 $\frac{v_0}{2\omega}$ 的小圆弧）。
+
+\textbf{方法二（地面参考系交叉检验）：}
+
+射手在 $A$ 点具有牵连速度 $\bm v_A = \bm\omega \times \bm r_A = (0, -\omega R)$。子弹在地面系中的绝对速度为
+\[
+\bm v_{\mathrm{abs}} = \bm v_0 + \bm v_A \approx (v_0,\, v_0\theta - \omega R).
+\]
+飞行时间 $t_1 \approx \frac{2R}{v_0}$ 内，$B$ 点逆时针转过圆心角 $\Delta\varphi = \omega t_1 = \frac{2\omega R}{v_0}$。由圆周角定理，弦 $AB'$ 与直径 $AB$ 的夹角为 $\alpha = \frac{1}{2}\Delta\varphi = \frac{\omega R}{v_0}$。故
+\[
+\frac{v_0\theta - \omega R}{v_0} = \alpha = \frac{\omega R}{v_0} \implies \theta = \frac{2\omega R}{v_0},
+\]
+与非惯性系结果完全一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-11}{原书第 60--61 页}
+竖直平面上有一半径 $R$ 的固定光滑大圆环，上套的小珠从最低处以水平初速率 $v_0$ 向上运动，则可知当 $v_0\geq\sqrt{4Rg}$ 时，小珠可到达环的最高点。
+
+将一小珠套在半径 $R$ 的水平光滑大圆环上，环绕着过其边缘点 $A$ 的固定竖直轴以角速度 $\omega$ 沿逆时针方向匀速旋转。开始时小珠在 $A$ 的对径点上，沿着逆时针方向相对环以初速率 $v_0$ 运动，试问 $v_0$ 取何值时小珠能到达 $A$ 点？
+\begin{solution}
+取随水平大圆环一起匀速旋转的非惯性参考系，大圆环在该系中静止。
+
+小珠套在光滑圆环上相对圆环运动，受力分析如下：
+\begin{itemize}
+  \item 竖直方向：重力 $mg$ 与圆环的竖直支持力平衡，无竖直运动。
+  \item 水平方向：圆环的水平法向支持力 $\bm N$、科里奥利力 $\bm F_{\mathrm{cor}} = -2m\bm\omega\times\bm v$ 以及离心惯性力 $\bm F_{\mathrm{c}} = m\omega^2 \bm r$（其中 $\bm r$ 为由转轴 $A$ 指向小珠的水平位矢，大小 $r = |\bm r|$）。
+\end{itemize}
+
+注意到圆环法向支持力 $\bm N$ 与科里奥利力 $\bm F_{\mathrm{cor}}$ 始终垂直于小珠相对圆环的速度 $\bm v$，因此它们对小珠均不做功！唯一沿切向做功的力是离心惯性力 $\bm F_{\mathrm{c}} = m\omega^2 \bm r$。
+
+设小珠从初始点 $B$（$A$ 的对径点，$r_B = 2R$）运动到 $A$ 点（$r_A = 0$）的过程中，离心惯性力做功为
+\[
+W_{\mathrm{c}} = \int_{\bm r_B}^{\bm r_A} m\omega^2 \bm r\cdot\dd\bm r = \int_{2R}^{0} m\omega^2 r\,\dd r = -\frac{1}{2}m\omega^2(2R)^2 = -2m\omega^2 R^2.
+\]
+（亦可类比重力场：离心势能 $U_{\mathrm{c}}(r) = -\frac{1}{2}m\omega^2 r^2$，从 $B$ 到 $A$ 势能增量为 $\Delta U_{\mathrm{c}} = U_{\mathrm{c}}(0) - U_{\mathrm{c}}(2R) = 2m\omega^2 R^2$，相当于重力场中上升高度 $2R$ 所增加的重力势能 $2mgR$。）
+
+由动能定理（或广义机械能守恒）：
+\[
+\frac{1}{2}m v_A^2 - \frac{1}{2}m v_0^2 = W_{\mathrm{c}} = -2m\omega^2 R^2 \implies v_A^2 = v_0^2 - 4\omega^2 R^2.
+\]
+要使小珠能够到达 $A$ 点，要求 $v_A^2 \ge 0$，即
+\[
+\boxed{v_0 \ge 2\omega R}.
+\]
+\textbf{说明：}严格而言，当 $v_0 = 2\omega R$ 时，小珠到达 $A$ 点时速度趋于零，所需时间趋于无穷；若要求在有限时间内到达 $A$ 点，则应取严格不等号 $v_0 > 2\omega R$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-12}{原书第 67 页}
+水平地面上竖立一根高 $H$ 的绝缘固定圆直管道，周围有水平匀强磁场 $\bm B$，管道上端有一质量 $m$、电量 $q>0$ 的带电小球，从静止开始落入管内，因运动而受的磁场力为 $\bm F=q\bm v\times\bm B$。设小球截面积略小于管道内腔截面积，小球与管道内壁之间的摩擦因数为 $\mu$。
+
+（1）计算小球在落到地面前的全过程中给管道的冲量大小 $I$；
+
+（2）已知小球触地前瞬间的加速度大小为 $0.99g$，试求 $H$。
+\begin{solution}
+取小球在管内任意时刻的竖直向下速度为 $v$（以向下为 $y$ 轴正方向）。
+
+\textbf{（1）小球给管道的冲量大小 $I$：}
+
+在水平方向，小球受到的洛伦兹力大小为 $F_B = qvB$（方向与 $\bm B$ 垂直），它压向管道一侧内壁，因此管道内壁对小球的水平支持力大小与之平衡：
+\[
+N = qvB.
+\]
+小球在管道中下滑时，受到管壁向上的滑动摩擦力
+\[
+f = \mu N = \mu qvB.
+\]
+设小球从管道上端落至地面所用总时间为 $T$。由牛顿第三定律，小球对管道的水平作用力大小恒为 $N$（方向不变），竖直向下的摩擦力大小恒为 $f$。因此，在 $[0, T]$ 内小球给管道的水平冲量大小和竖直冲量大小分别为：
+\[
+I_x = \int_0^T N\,\dd t = \int_0^T qvB\,\dd t = qB \int_0^T \dd y = qBH,
+\]
+\[
+I_y = \int_0^T f\,\dd t = \int_0^T \mu qvB\,\dd t = \mu qBH.
+\]
+两者互相垂直，故小球给管道的总冲量大小为
+\[
+\boxed{I = \sqrt{I_x^2 + I_y^2} = qBH\sqrt{1 + \mu^2}}.
+\]
+
+\textbf{（2）求管道高度 $H$：}
+
+小球下落过程的竖直方向牛顿第二定律方程为
+\[
+mg - \mu qvB = ma \implies a = g - \gamma v,
+\]
+其中令常量 $\gamma = \frac{\mu q B}{m}$。
+
+已知触地前瞬间加速度大小 $a_f = 0.99g$，代入得触地前瞬间速率 $v_f$：
+\[
+g - \gamma v_f = 0.99g \implies \gamma v_f = 0.01g \implies v_f = \frac{0.01g}{\gamma} = \frac{0.01mg}{\mu qB}.
+\]
+利用 $a = v\frac{\dd v}{\dd y}$ 分离变量并积分（初态 $y=0, v=0$；末态 $y=H, v=v_f$）：
+\[
+H = \int_0^{v_f} \frac{v\,\dd v}{g - \gamma v} = \int_0^{v_f} \left(-\frac{1}{\gamma} + \frac{g}{\gamma(g - \gamma v)}\right)\dd v = \left[-\frac{v}{\gamma} - \frac{g}{\gamma^2}\ln(g - \gamma v)\right]_0^{v_f}.
+\]
+代入上下限得精确结果：
+\[
+H = -\frac{v_f}{\gamma} - \frac{g}{\gamma^2}\ln\left(1 - \frac{\gamma v_f}{g}\right) = \frac{m^2 g}{\mu^2 q^2 B^2}\bigl[-0.01 - \ln(0.99)\bigr].
+\]
+利用小量展开 $\ln(1 - \varepsilon) = -\varepsilon - \frac{\varepsilon^2}{2} - \frac{\varepsilon^3}{3} - \cdots$（此处 $\varepsilon = 0.01$）：
+\[
+-0.01 - \ln(0.99) \approx \frac{0.01^2}{2} = 5.0\times 10^{-5}.
+\]
+故管道高度为
+\[
+\boxed{H = \frac{m^2 g}{\mu^2 q^2 B^2}\bigl[-0.01 - \ln(0.99)\bigr] \approx 5.0\times 10^{-5}\,\frac{m^2 g}{\mu^2 q^2 B^2}}.
+\]
+（检验：若近似认为加速度恒为 $g$，则 $H \approx \frac{v_f^2}{2g} = \frac{(0.01g/\gamma)^2}{2g} = 5.0\times 10^{-5}\frac{g}{\gamma^2}$，与展开主项完全一致；保留 $\varepsilon^3/3$ 修正为 $5.03\times 10^{-5}\frac{m^2 g}{\mu^2 q^2 B^2}$.)
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-13}{原书第 68 页}
+如图 2-38 所示，质量 $M$ 的匀质细软绳，下端恰好与水平地面接触，上端用手提住，使绳处于静止伸直状态。而后松手，绳自由落下，试求绳落下 $l<L$ 长度段时刻地面所受正压力大小 $N$。
+\begin{center}
+\input{figures/chapter2/fig_ex_2_13.tex}\\[3pt]
+{\small 图 2-38}
+\end{center}
+\begin{solution}
+细软绳的线密度为 $\lambda = \frac{M}{L}$。松手后，由于绳柔软无张力，空中尚未着地部分的每一微元都以重力加速度 $g$ 自由下落。
+
+当绳落下长度 $l$（$l < L$）的时刻，地面所受正压力 $N$ 由两部分组成：
+\begin{enumerate}
+  \item \textbf{已堆积在地面上的静止绳段的重力 $N_1$：}
+  \[
+  N_1 = \lambda l g = \frac{l}{L} Mg.
+  \]
+  \item \textbf{正在撞击地面的绳微元引起的冲击力 $N_2$：}
+  刚触地时刻绳微元的下落速率为 $v = \sqrt{2gl}$。在随后极短时间 $\dd t$ 内，将要着地的绳段长度为 $\dd l = v\,\dd t$，质量为 $\dd m = \lambda\,\dd l = \lambda v\,\dd t$。该微元与地面作用后竖直速度由 $v$ 减为 $0$。以向上为正，由动量定理得地面给该微元的平均冲力 $N_2'$ 满足
+  \[
+  N_2'\,\dd t = 0 - (-\dd m\, v) = \lambda v^2\,\dd t \implies N_2 = N_2' = \lambda v^2 = 2\lambda g l = \frac{2l}{L} Mg.
+  \]
+\end{enumerate}
+
+两部分相加，得到该时刻地面所受正压力大小为
+\[
+\boxed{N = N_1 + N_2 = \frac{3l}{L} Mg}.
+\]
+\textbf{讨论：}在整根绳刚刚全部落地的瞬间（$l \to L^-$），地面所受正压力达到最大值 $N_{\max} = 3Mg$；全部落地静止后突降为 $Mg$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-14}{原书第 68 页}
+足够高的桌面上开一小孔，长 $L$、质量 $M$ 的均匀细杆竖直穿过小孔，一半在孔的上方。细杆下端有一质量 $m\ll M$ 的小虫，小虫正下方的地面上有一支点燃的蜡烛，如图 2-39 所示。设开始时细杆、小虫均处于静止状态，而后在系统自由释放后的瞬间，小虫以相对细杆恒定的速度 $v$ 向上爬行，且在到达小孔前始终未离开杆。
+
+（1）小虫为避免被蜡烛烧伤，$v$ 可取的最小值 $v_0$ 多大？
+
+（2）小虫取 $v_0$ 相对细杆向上爬行，爬到小孔处相对桌面的速度 $v_m$ 多大？
+\begin{center}
+\input{figures/chapter2/fig_ex_2_14.tex}\\[3pt]
+{\small 图 2-39}
+\end{center}
+\begin{solution}
+以桌面小孔处为坐标原点 $O$，竖直向上为 $y$ 轴正方向，释放瞬间为 $t = 0$。
+
+由于小虫质量 $m \ll M$，且小虫相对细杆以恒定速度 $v$ 向上爬行（匀速爬行时小虫相对杆加速度为零，小虫与细杆间的相互作用力仅为大小约等于 $mg$ 的静摩擦力，对杆的影响 $\frac{m}{M}g \ll g$ 可略），因此细杆在到达蜡烛前近似做自由落体运动。
+
+\textbf{（1）求最小值 $v_0$：}
+
+细杆下端在 $t$ 时刻的位置为
+\[
+y_{\text{杆}}(t) = -\frac{L}{2} - \frac{1}{2}gt^2.
+\]
+小虫相对细杆以恒定速度 $v$ 向上爬行，故 $t$ 时刻小虫相对桌面的位置为
+\[
+y_{\text{虫}}(t) = y_{\text{杆}}(t) + vt = -\frac{L}{2} + vt - \frac{1}{2}gt^2.
+\]
+由于桌面足够高，小虫只要能在落到蜡烛前爬到小孔处（即逃回桌面上），就可避免被烧伤。因此要求方程 $y_{\text{虫}}(t) = 0$ 有实数解（且对应的爬行时间 $t > 0$）：
+\[
+\frac{1}{2}gt^2 - vt + \frac{L}{2} = 0.
+\]
+该一元二次方程有实根的条件是判别式非负：
+\[
+\Delta = v^2 - 4\left(\frac{g}{2}\right)\left(\frac{L}{2}\right) = v^2 - gL \ge 0 \implies v \ge \sqrt{gL}.
+\]
+故小虫相对细杆向上爬行速度的最小值为
+\[
+\boxed{v_0 = \sqrt{gL}}.
+\]
+
+\textbf{（2）求小虫取 $v_0$ 爬到小孔处相对桌面的速度 $v_m$：}
+
+当 $v = v_0 = \sqrt{gL}$ 时，判别式 $\Delta = 0$，小虫到达小孔的时刻为
+\[
+t_0 = \frac{v_0}{g} = \sqrt{\frac{L}{g}}.
+\]
+此时小虫相对桌面的速度为
+\[
+v_m = \left.\frac{\dd y_{\text{虫}}}{\dd t}\right|_{t=t_0} = v_0 - g t_0 = \sqrt{gL} - g\sqrt{\frac{L}{g}} = \boxed{0}.
+\]
+（物理意义：当取最小速率 $v_0$ 时，小虫在相对桌面竖直上抛运动的最高点处恰好抵达小孔。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-15}{原书第 70 页}
+火箭初始质量为 $m_0$，其中液体燃料质量为 $m_{\mathrm{liq}}$，自地面竖直向上发射，重力加速度近似取成常量 $g$，略去阻力。设火箭在单位时间向下喷出的液体燃料质量为 $\alpha$，喷射速度为常量 $u_0$，试求燃料喷尽时火箭的速度 $v_e$。
+\begin{solution}
+设 $u_0$ 为燃气相对于火箭向下喷射的速率。在任意时刻 $t$，火箭（含剩余燃料）的质量为
+\[
+m(t) = m_0 - \alpha t,
+\]
+向上飞行的速度为 $v(t)$。取竖直向上为正方向，在极短时间 $[t, t+\dd t]$ 内，火箭喷出质量为 $\dd m_{\mathrm{gas}} = \alpha\,\dd t = -\dd m$ 的燃气，燃气相对于地面的速度为 $v - u_0$。
+
+对“火箭 + $\dd t$ 内喷出的燃气”这一系统在 $[t, t+\dd t]$ 内应用动量定理（外力为重力 $-mg$）：
+\[
+-mg\,\dd t = \bigl[(m + \dd m)(v + \dd v) + (-\dd m)(v - u_0)\bigr] - mv.
+\]
+展开并略去二阶小量 $\dd m\,\dd v$，整理得密歇尔斯基（变质量）火箭方程：
+\[
+m\frac{\dd v}{\dd t} = -mg - u_0\frac{\dd m}{\dd t} = -mg + \alpha u_0.
+\]
+两边同除以 $m = m_0 - \alpha t$：
+\[
+\dd v = \left(\frac{\alpha u_0}{m_0 - \alpha t} - g\right)\dd t.
+\]
+从初始时刻 $t = 0$（$v = 0$）积分到燃料喷尽时刻 $t_e = \frac{m_{\mathrm{liq}}}{\alpha}$（$v = v_e$）：
+\[
+v_e = \int_0^{m_{\mathrm{liq}}/\alpha} \left(\frac{\alpha u_0}{m_0 - \alpha t} - g\right)\dd t = \left[-u_0\ln(m_0 - \alpha t) - gt\right]_0^{m_{\mathrm{liq}}/\alpha}.
+\]
+代入上下限得
+\[
+\boxed{v_e = u_0\ln\frac{m_0}{m_0 - m_{\mathrm{liq}}} - \frac{g m_{\mathrm{liq}}}{\alpha}}.
+\]
+\textbf{讨论：}第一项为无重力时的齐奥尔科夫斯基公式，第二项为重力损失。只有当推力大于初始重力（即 $\alpha u_0 > m_0 g$）时火箭才能离地升空；否则需在推力达到重力后才能起飞。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 2-16}{原书第 71 页}
+如图 2-42 所示，质量 $m$ 的小球下系一根足够长的柔软均匀且不可伸长的细绳，绳的质量线密度为 $\lambda$。将小球以初速 $v_0$ 从地面竖直上抛，略去空气阻力，试求小球可上升的最大高度 $x_0$。
+\begin{center}
+\input{figures/chapter2/fig_ex_2_16.tex}\\[3pt]
+{\small 图 2-42}
+\end{center}
+\begin{solution}
+如图 2-42 所示，取地面为原点 $O$，竖直向上为 $x$ 轴正方向。
+
+在任意时刻 $t$，小球上升到高度 $x$，此时小球和已被拉起悬在空中的那段长度同样为 $x$ 的细绳以共同的速度 $v = \frac{\dd x}{\dd t}$ 向上运动，运动部分的总质量为
+\[
+M(x) = m + \lambda x.
+\]
+在极短时间 $\dd t$ 内，高度增加 $\dd x = v\,\dd t$，原来静止在地面上的一段质量为 $\dd M = \lambda\,\dd x$ 的细绳被拉起并获得速度 $v$。取“当前运动部分 + 这段刚被拉起的微元”为研究系统，系统受到的合外力仅为重力 $-M(x)g$（地面上静止绳段对微元无拉力，因绳柔软无刚度）。
+
+由动量定理：
+\[
+-M(x)g\,\dd t = \dd\bigl[M(x)v\bigr].
+\]
+记运动部分的总动量为 $p = M(x)v = (m + \lambda x)v$，并注意到 $\dd t = \frac{\dd x}{v} = \frac{M(x)}{p}\,\dd x$，代入上式得
+\[
+-g M^2(x)\,\frac{\dd x}{p} = \dd p \implies p\,\dd p = -g(m + \lambda x)^2\,\dd x.
+\]
+（此方法直接以动量 $p$ 为变量，无需猜测积分因子。）
+
+对上式从初始状态（$x = 0,\, p = m v_0$）积分到最高点（$x = x_0,\, p = 0$）：
+\[
+\int_{m v_0}^{0} p\,\dd p = -g \int_0^{x_0} (m + \lambda x)^2\,\dd x,
+\]
+即
+\[
+-\frac{1}{2}m^2 v_0^2 = -\frac{g}{3\lambda}\Bigl[(m + \lambda x_0)^3 - m^3\Bigr].
+\]
+整理求解 $(m + \lambda x_0)^3$：
+\[
+\left(1 + \frac{\lambda x_0}{m}\right)^3 = 1 + \frac{3\lambda v_0^2}{2mg}.
+\]
+开立方即得小球可上升的最大高度：
+\[
+\boxed{x_0 = \frac{m}{\lambda}\left[\left(1 + \frac{3\lambda v_0^2}{2mg}\right)^{1/3} - 1\right]}.
+\]
+
+\textbf{极限检验：}当细绳质量可忽略（$\lambda \to 0$）时，利用 $(1 + \varepsilon)^{1/3} \approx 1 + \frac{1}{3}\varepsilon$，有
+\[
+x_0 \approx \frac{m}{\lambda}\cdot\frac{1}{3}\left(\frac{3\lambda v_0^2}{2mg}\right) = \frac{v_0^2}{2g},
+\]
+与无绳竖直上抛的最大高度完全一致。
+\end{solution}
+\end{problem}

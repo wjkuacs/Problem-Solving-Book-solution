@@ -1,0 +1,760 @@
+\section*{正文例题}\addcontentsline{toc}{section}{例题}
+
+\begin{problem}{例题 1-1}{原书第 7 页}
+在离地 $36.0\,\mathrm{m}$ 高处，以 $v_0=11.8\,\mathrm{m/s}$ 的初速竖直上抛一小球，试求抛出后 $1\,\mathrm{s}$ 和 $3\,\mathrm{s}$ 末小球位置和速度，并确定小球可达到的最高位置和从抛出到落地所经时间。
+
+\begin{solution}
+取地面为坐标原点 $O$，竖直向上为 $y$ 轴正方向，抛出时刻为 $t=0$。取重力加速度 $g=9.80\,\mathrm{m/s^2}$，初始条件为 $y_0=36.0\,\mathrm{m}$，$v_0=11.8\,\mathrm{m/s}$。小球作匀变速直线运动，其加速度为 $a_y=-g$，故运动学方程为
+\[
+y(t)=y_0+v_0 t-\frac{1}{2}gt^2=36.0+11.8t-4.90t^2\quad(\mathrm{m}),
+\]
+\[
+v_y(t)=v_0-gt=11.8-9.80t\quad(\mathrm{m/s}).
+\]
+
+\begin{enumerate}
+\item \textbf{$t_1=1\,\mathrm{s}$ 末的位置和速度：}
+\[
+y(1)=36.0+11.8\times 1-4.90\times 1^2=42.9\,\mathrm{m},
+\]
+\[
+v_y(1)=11.8-9.80\times 1=2.0\,\mathrm{m/s}\quad(\text{方向竖直向上}).
+\]
+\item \textbf{$t_2=3\,\mathrm{s}$ 末的位置和速度：}
+\[
+y(3)=36.0+11.8\times 3-4.90\times 3^2=27.3\,\mathrm{m},
+\]
+\[
+v_y(3)=11.8-9.80\times 3=-17.6\,\mathrm{m/s}\quad(\text{方向竖直向下}).
+\]
+\item \textbf{最高位置：}
+在最高点处瞬时速度 $v_y(t_{\mathrm{m}})=0$，则到达最高点的时间为
+\[
+t_{\mathrm{m}}=\frac{v_0}{g}=\frac{11.8}{9.80}\,\mathrm{s}\approx 1.20\,\mathrm{s}.
+\]
+最高位置高度为
+\[
+y_{\max}=y_0+\frac{v_0^2}{2g}=36.0+\frac{11.8^2}{2\times 9.80}\approx 36.0+7.10=43.1\,\mathrm{m}.
+\]
+\item \textbf{落地时间：}
+小球落地时 $y(t)=0$，即
+\[
+4.90t^2-11.8t-36.0=0.
+\]
+解此一元二次方程并舍去负根，得
+\[
+t=\frac{11.8+\sqrt{11.8^2+4\times 4.90\times 36.0}}{2\times 4.90}=\frac{11.8+\sqrt{844.84}}{9.80}\approx\frac{11.8+29.07}{9.80}\approx 4.17\,\mathrm{s}.
+\]
+\end{enumerate}
+
+综上，答案为：
+\[
+\boxed{
+\begin{aligned}
+&t=1\,\mathrm{s}:\quad y=42.9\,\mathrm{m},\quad v_y=2.0\,\mathrm{m/s}\ (\text{向上});\\
+&t=3\,\mathrm{s}:\quad y=27.3\,\mathrm{m},\quad v_y=-17.6\,\mathrm{m/s}\ (\text{向下});\\
+&y_{\max}=43.1\,\mathrm{m},\qquad t_{\text{落}}=4.17\,\mathrm{s}.
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-2}{原书第 8 页}
+如图1-5所示，在倾角为 $\phi$ 的光滑斜面顶端有一小球 $A$ 从静止开始自由下滑，与此同时，在斜面底部有一小球 $B$ 从静止开始以匀加速度 $a$ 在光滑水平面上背向斜面运动。设 $A$ 下滑到斜面底部能沿着光滑的小弯曲部分平稳地朝 $B$ 运动，为使 $A$ 不能追上 $B$，试求 $a$ 的取值范围。
+
+\begin{center}\input{figures/chapter1/fig_ex_1_2.tex}\end{center}
+
+\begin{solution}
+设斜面长度为 $L$。$A$ 沿斜面下滑时加速度大小为 $a_A=g\sin\phi$，滑到斜面底端所需时间为 $t_1$，到达底端时的速率为 $v_A$，则
+\[
+L=\frac{1}{2}(g\sin\phi)t_1^2 \implies t_1=\sqrt{\frac{2L}{g\sin\phi}},
+\]
+\[
+v_A=(g\sin\phi)t_1=\sqrt{2gL\sin\phi}.
+\]
+此后（$t\ge t_1$），$A$ 在光滑水平面上以恒定速率 $v_A$ 追赶 $B$。以斜面底端为坐标原点 $O$，水平向右（$B$ 的运动方向）为 $x$ 轴正方向，则在 $t\ge t_1$ 时刻两球的坐标分别为
+\[
+x_A(t)=v_A(t-t_1),\qquad x_B(t)=\frac{1}{2}at^2.
+\]
+两球之间的距离为
+\[
+\Delta x(t)=x_B(t)-x_A(t)=\frac{1}{2}at^2-v_A t+v_A t_1.
+\]
+显然，在 $0\le t\le t_1$ 内 $A$ 尚未进入水平面，不可能追上 $B$。在 $t>t_1$ 内，要使 $A$ 不能追上 $B$，须对所有 $t\ge t_1$ 恒有 $\Delta x(t)>0$。
+
+观察二次函数 $\Delta x(t)$，其开口向上，对称轴位于
+\[
+t^*=\frac{v_A}{a}.
+\]
+若 $A$ 与 $B$ 刚好能追上（临界情况），则此时两球位置相同且速度相等，即 $\Delta x(t^*)=0$：
+\[
+\frac{1}{2}a\left(\frac{v_A}{a}\right)^2-v_A\left(\frac{v_A}{a}\right)+v_A t_1=0 \implies v_A t_1=\frac{v_A^2}{2a}.
+\]
+由此解得临界加速度为
+\[
+a_{\mathrm{c}}=\frac{v_A}{2t_1}=\frac{(g\sin\phi)t_1}{2t_1}=\frac{1}{2}g\sin\phi.
+\]
+校验临界时刻 $t^*=\frac{v_A}{a_{\mathrm{c}}}=2t_1>t_1$，确实发生在 $A$ 进入水平面之后。
+
+当 $a>a_{\mathrm{c}}$ 时，上述二次方程的判别式 $\Delta=v_A^2-2av_A t_1<0$，故对一切实数 $t$（特别地对所有 $t\ge t_1$）恒有 $\Delta x(t)>0$，$A$ 不能追上 $B$。注意，该结果与斜面长度 $L$ 无关。
+
+因此，$a$ 的取值范围为
+\[
+\boxed{a>\frac{1}{2}g\sin\phi}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-3}{原书第 9 页}
+沿光滑直铁轨设置 $x$ 轴，火车以额定功率在此铁轨上行驶时，它的加速度 $a_x$ 与速度 $v_x$ 的乘积是恒量，记作 $C$。设 $t=0$ 时，火车的位置 $x=0$，速度 $v_x=v_0$，试求 $v_x$--$t$、$a_x$--$t$、$v_x$--$x$、$x$--$t$ 诸关系式。
+
+\begin{solution}
+由题意，$a_x v_x = C$（恒量）。
+\begin{enumerate}
+\item \textbf{$v_x$--$t$ 关系：}
+利用 $a_x=\frac{\dd v_x}{\dd t}$，有
+\[
+v_x\frac{\dd v_x}{\dd t}=C \implies v_x\,\dd v_x=C\,\dd t.
+\]
+从初始状态 $(t=0, v_x=v_0)$ 积分至任意时刻 $(t, v_x)$：
+\[
+\int_{v_0}^{v_x} v_x'\,\dd v_x' = \int_0^t C\,\dd t' \implies \frac{1}{2}(v_x^2-v_0^2)=Ct,
+\]
+故（取火车正向行驶，或与 $v_0$ 同号）
+\[
+\boxed{v_x=\sqrt{v_0^2+2Ct}}
+\]
+\item \textbf{$a_x$--$t$ 关系：}
+由 $a_x=\frac{C}{v_x}$ 直接代入上述结果，得
+\[
+\boxed{a_x=\frac{C}{\sqrt{v_0^2+2Ct}}}
+\]
+\item \textbf{$v_x$--$x$ 关系：}
+利用链式法则 $a_x=\frac{\dd v_x}{\dd t}=\frac{\dd v_x}{\dd x}\frac{\dd x}{\dd t}=v_x\frac{\dd v_x}{\dd x}$，代入 $a_x v_x=C$ 得
+\[
+v_x^2\frac{\dd v_x}{\dd x}=C \implies v_x^2\,\dd v_x=C\,\dd x.
+\]
+从 $(x=0, v_x=v_0)$ 积分至 $(x, v_x)$：
+\[
+\int_{v_0}^{v_x} v_x'^2\,\dd v_x' = \int_0^x C\,\dd x' \implies \frac{1}{3}(v_x^3-v_0^3)=Cx,
+\]
+故
+\[
+\boxed{v_x=\left(v_0^3+3Cx\right)^{1/3}}
+\]
+\item \textbf{$x$--$t$ 关系：}
+由 $\frac{\dd x}{\dd t}=v_x=\sqrt{v_0^2+2Ct}$ 对时间积分：
+\[
+x=\int_0^t \sqrt{v_0^2+2Ct'}\,\dd t'=\frac{1}{2C}\cdot\frac{2}{3}\left.(v_0^2+2Ct')^{3/2}\right|_0^t,
+\]
+即
+\[
+\boxed{x=\frac{1}{3C}\left[(v_0^2+2Ct)^{3/2}-v_0^3\right]}
+\]
+（交叉验证：将 $v_x=(v_0^2+2Ct)^{1/2}$ 代入 $x=\frac{v_x^3-v_0^3}{3C}$，结果完全一致。量纲检查：$[C]=[a][v]=\mathrm{L^2T^{-3}}$，$[Ct]=\mathrm{L^2T^{-2}}=[v^2]$，$[(Ct)^{3/2}/C]=\mathrm{L^3T^{-3}}/\mathrm{L^2T^{-3}}=\mathrm{L}=[x]$，正确。）
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-4}{原书第 11 页}
+小球在竖直平面的 $O$ 点斜向上方抛出，抛射角为 $\theta$，速度大小为 $v_0$。在此竖直平面内作 $OM$ 射线与小球抛射方向垂直，如图1-9所示。小球到达 $OM$ 射线时的速率 $v$ 多大？
+
+\begin{center}\input{figures/chapter1/fig_ex_1_4.tex}\end{center}
+
+\begin{solution}
+以抛出点 $O$ 为原点建立斜交直角坐标系：$x$ 轴沿初速度 $\bm v_0$ 方向（斜向右上方，与水平面夹角为 $\theta$），$y$ 轴沿射线 $OM$ 方向（斜向右下方，与 $x$ 轴垂直）。
+
+在此坐标系中，小球的初位置、初速度和加速度分量分别为
+\[
+x_0=0,\quad y_0=0;\qquad v_{x0}=v_0,\quad v_{y0}=0;\qquad a_x=-g\sin\theta,\quad a_y=g\cos\theta.
+\]
+运动学方程为
+\[
+x(t)=v_0 t-\frac{1}{2}g\sin\theta\,t^2,\qquad y(t)=\frac{1}{2}g\cos\theta\,t^2,
+\]
+\[
+v_x(t)=v_0-g\sin\theta\,t,\qquad v_y(t)=g\cos\theta\,t.
+\]
+小球到达射线 $OM$ 时，其坐标满足 $x(t)=0$（且 $t>0$），由此解得飞行时间
+\[
+t=\frac{2v_0}{g\sin\theta}.
+\]
+将该时刻代入速度分量公式，得
+\[
+v_x=v_0-g\sin\theta\cdot\frac{2v_0}{g\sin\theta}=-v_0,
+\]
+\[
+v_y=g\cos\theta\cdot\frac{2v_0}{g\sin\theta}=2v_0\cot\theta.
+\]
+因此，小球到达 $OM$ 射线时的速率为
+\[
+v=\sqrt{v_x^2+v_y^2}=\sqrt{(-v_0)^2+(2v_0\cot\theta)^2}=v_0\sqrt{1+4\cot^2\theta}.
+\]
+特例检查：当 $\theta=90^\circ$（竖直上抛）时，$OM$ 沿水平线，$\cot 90^\circ=0$，得 $v=v_0$，即小球落回同一水平面时速率仍为 $v_0$，与事实相符。
+\[
+\boxed{v=v_0\sqrt{1+4\cot^2\theta}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-5}{原书第 12 页}
+篮球比赛中，球不经碰撞直接进入篮圈，称为空心入篮。运动员在场内某处为使球能空心入篮，需要掌握球的抛射角 $\theta$ 和球的初速率 $v$。实现空心入篮的 $(\theta,v)$ 解并不唯一。引入最佳抛射角 $\theta_0$（对应的初速率记为 $v_0$），意即在 $\theta_0$ 附近运动员由于抛射角 $\theta_0$ 掌握不够准确而产生小偏离量 $\Delta\theta$ 时，为使球能空心入篮，需调整的 $v_0$ 偏移量 $\Delta v$ 为最小。
+
+某运动员站在3分线处立定投篮，3分线与篮圈中心线间的水平距离为 $6.25\,\mathrm{m}$，篮圈离地高度 $3.05\,\mathrm{m}$，运动员投篮时出射点的高度为 $2.23\,\mathrm{m}$。求最佳抛射角 $\theta_0$ 和对应的初速率 $v_0$。
+
+\begin{solution}
+以篮球出射点为坐标原点 $O$，水平向右为 $x$ 轴正方向，竖直向上为 $y$ 轴正方向。篮圈中心坐标为 $(x,y)$，其中
+\[
+x=6.25\,\mathrm{m},\qquad y=3.05-2.23=0.82\,\mathrm{m}.
+\]
+由斜抛运动轨迹方程
+\[
+y=x\tan\theta-\frac{gx^2}{2v^2\cos^2\theta},
+\]
+可解出实现空心入篮所需的初速率 $v$ 与抛射角 $\theta$ 的关系：
+\[
+v^2=\frac{gx^2}{2\cos^2\theta(x\tan\theta-y)}=\frac{gx^2}{x\sin 2\theta-y(1+\cos 2\theta)}.
+\]
+记分母为 $f(\theta)=x\sin 2\theta-y\cos 2\theta-y$。在 $\theta$ 附近产生微小偏离 $\Delta\theta$ 时，所需调整的初速率偏移量满足
+\[
+\Delta v\approx\frac{\dd v}{\dd\theta}\,\Delta\theta.
+\]
+要使 $|\Delta v|$ 最小，即要求 $\left|\frac{\dd v}{\dd\theta}\right|$ 取最小值 $0$，等价于 $\frac{\dd f}{\dd\theta}=0$（此时 $v$ 取极小值）。利用辅助角公式将 $f(\theta)$ 写为
+\[
+f(\theta)=\sqrt{x^2+y^2}\,\sin(2\theta-\alpha)-y,
+\]
+其中 $\alpha=\arctan\left(\frac{y}{x}\right)$ 为出射点到篮圈中心连线的仰角。
+
+显然，当 $2\theta_0-\alpha=\frac{\pi}{2}$ 时，$f(\theta)$ 取得最大值
+\[
+f_{\max}=\sqrt{x^2+y^2}-y,
+\]
+此时 $\frac{\dd v}{\dd\theta}=0$ 且 $v$ 取最小值 $v_0$（即曲线 $v(\theta)$ 的极小值点最平缓）。因此最佳抛射角为
+\[
+\theta_0=\frac{\pi}{4}+\frac{\alpha}{2}=\frac{\pi}{4}+\frac{1}{2}\arctan\frac{y}{x}.
+\]
+对应的最小初速率满足
+\[
+v_0^2=\frac{gx^2}{\sqrt{x^2+y^2}-y}=\frac{gx^2(\sqrt{x^2+y^2}+y)}{(x^2+y^2)-y^2}=g\left(\sqrt{x^2+y^2}+y\right).
+\]
+
+代入已知数据（取 $g=9.80\,\mathrm{m/s^2}$）：
+\[
+\alpha=\arctan\frac{0.82}{6.25}=\arctan(0.1312)\approx 7.47^\circ,
+\]
+\[
+\theta_0=45^\circ+\frac{7.47^\circ}{2}\approx 48.7^\circ,
+\]
+\[
+\sqrt{x^2+y^2}=\sqrt{6.25^2+0.82^2}=\sqrt{39.7349}\approx 6.304\,\mathrm{m},
+\]
+\[
+v_0=\sqrt{9.80\times(6.304+0.82)}=\sqrt{69.81}\approx 8.36\,\mathrm{m/s}.
+\]
+
+因此，最佳抛射角与对应的初速率为
+\[
+\boxed{\theta_0\approx 48.7^\circ,\qquad v_0\approx 8.36\,\mathrm{m/s}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-6}{原书第 16 页}
+如图1-17所示，质点 $P$ 于 $t=0$ 时刻从 $\theta=0$ 角位置开始，逆时针方向沿半径为 $R$ 的圆周运动。$P$ 在 $x$ 轴上的分运动，在第\,I、II\,象限内是匀加速运动，在第\,III、IV\,象限是匀减速运动，加速度大小相同。已知圆运动周期为 $T$，试求在第一个周期圆运动角速度 $\omega$、角加速度 $\beta$ 和向心加速度大小 $a_n$ 各自随 $t$ 的变化关系。
+
+\begin{center}\input{figures/chapter1/fig_ex_1_6.tex}\end{center}
+
+\begin{solution}
+质点 $P$ 在 $x$ 轴上的投影坐标为 $x=R\cos\theta$。由题意，在前半周期（第 I、II 象限，$0\le\theta\le\pi$）内，$x$ 坐标从 $+R$ 匀加速运动到 $-R$，故加速度沿 $x$ 轴负方向，设为 $a_x=-a$（$a>0$）；在后半周期（第 III、IV 象限，$\pi\le\theta\le 2\pi$）内，$x$ 坐标从 $-R$ 匀减速运动回到 $+R$，故加速度沿 $x$ 轴正方向，为 $a_x=+a$。
+
+由运动周期性及对称性可知，在 $\theta=0$（即 $t=0$ 和 $t=T$）处有 $v_x=0$，在 $\theta=\pi$（即 $t=T/2$）处前后两段运动耗时相同，均为 $T/2$。
+
+\textbf{1. 前半周期（$0<t<\dfrac{T}{2}$）：}
+由匀加速运动方程
+\[
+x(t)=R-\frac{1}{2}at^2,\qquad v_x(t)=-at.
+\]
+在 $t=T/2$ 时 $x=-R$，代入得
+\[
+-R=R-\frac{1}{2}a\left(\frac{T}{2}\right)^2 \implies a=\frac{16R}{T^2}.
+\]
+于是
+\[
+\cos\theta=\frac{x(t)}{R}=1-\frac{8t^2}{T^2},\qquad v_x(t)=-\frac{16R}{T^2}t.
+\]
+因为在第 I、II 象限内 $\sin\theta\ge 0$，所以
+\[
+\sin\theta=\sqrt{1-\cos^2\theta}=\sqrt{1-\left(1-\frac{8t^2}{T^2}\right)^2}=\frac{4t}{T}\sqrt{1-\frac{4t^2}{T^2}}=\frac{4t}{T^2}\sqrt{T^2-4t^2}.
+\]
+对 $x=R\cos\theta$ 求导得 $v_x=-R\omega\sin\theta$，故角速度为
+\[
+\omega(t)=-\frac{v_x}{R\sin\theta}=\frac{\frac{16R}{T^2}t}{R\cdot\frac{4t}{T^2}\sqrt{T^2-4t^2}}=\frac{4}{\sqrt{T^2-4t^2}}.
+\]
+对时间求导得角加速度：
+\[
+\beta(t)=\frac{\dd\omega}{\dd t}=4\left(-\frac{1}{2}\right)(T^2-4t^2)^{-3/2}(-8t)=\frac{16t}{(T^2-4t^2)^{3/2}}.
+\]
+向心加速度大小为
+\[
+a_n(t)=R\omega^2=\frac{16R}{T^2-4t^2}.
+\]
+
+\textbf{2. 后半周期（$\dfrac{T}{2}<t<T$）：}
+质点从 $t=T/2$ 时的 $x=-R$ 匀减速（$a_x=+a$）至 $t=T$ 时到达 $x=+R$ 且 $v_x=0$。以终点 $t=T$ 为参考，有
+\[
+x(t)=R-\frac{1}{2}a(T-t)^2=R\left[1-\frac{8(T-t)^2}{T^2}\right],\qquad v_x(t)=a(T-t)=\frac{16R}{T^2}(T-t).
+\]
+（检验：$t=T/2$ 时 $x=-R$，$v_x=8R/T$，与前半周期连续衔接。）
+
+在第 III、IV 象限内 $\sin\theta\le 0$，故
+\[
+\sin\theta=-\sqrt{1-\cos^2\theta}=-\frac{4(T-t)}{T^2}\sqrt{T^2-4(T-t)^2}.
+\]
+同理可得角速度、角加速度与向心加速度大小为
+\[
+\omega(t)=-\frac{v_x}{R\sin\theta}=\frac{4}{\sqrt{T^2-4(T-t)^2}},
+\]
+\[
+\beta(t)=\frac{\dd\omega}{\dd t}=-\frac{16(T-t)}{\left[T^2-4(T-t)^2\right]^{3/2}},
+\]
+\[
+a_n(t)=R\omega^2=\frac{16R}{T^2-4(T-t)^2}.
+\]
+
+汇总结果（注意在 $t=0, T$ 处 $\omega,\beta,a_n\to\infty$，在 $t=T/2$ 处 $\omega=\frac{4}{T}$、$a_n=\frac{16R}{T^2}$ 连续，而 $\beta$ 发生跳变）：
+\[
+\boxed{
+\begin{aligned}
+\omega(t)&=\begin{cases}
+\dfrac{4}{\sqrt{T^2-4t^2}}, & 0<t\le\dfrac{T}{2},\\[10pt]
+\dfrac{4}{\sqrt{T^2-4(T-t)^2}}, & \dfrac{T}{2}\le t<T;
+\end{cases}\\[6pt]
+\beta(t)&=\begin{cases}
+\dfrac{16t}{(T^2-4t^2)^{3/2}}, & 0<t<\dfrac{T}{2},\\[10pt]
+-\dfrac{16(T-t)}{\left[T^2-4(T-t)^2\right]^{3/2}}, & \dfrac{T}{2}<t<T;
+\end{cases}\\[6pt]
+a_n(t)&=\begin{cases}
+\dfrac{16R}{T^2-4t^2}, & 0<t\le\dfrac{T}{2},\\[10pt]
+\dfrac{16R}{T^2-4(T-t)^2}, & \dfrac{T}{2}\le t<T.
+\end{cases}
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-7}{原书第 18 页}
+质点沿半长轴 $A$、半短轴 $B$ 的椭圆轨道运动，速率为常量 $v$，试求质点在椭圆轨道两个顶点处的加速度大小 $a_A$ 和 $a_B$。
+
+\begin{solution}
+建立以椭圆中心为原点的直角坐标系，使长轴沿 $x$ 轴、短轴沿 $y$ 轴，椭圆的参数方程为
+\[
+x=A\cos\theta,\qquad y=B\sin\theta,
+\]
+其中 $\theta=\theta(t)$ 为参量角（未必随时间均匀变化）。
+
+对时间求一阶和二阶导数，得到速度和加速度的分量：
+\[
+v_x=-A\dot\theta\sin\theta,\qquad v_y=B\dot\theta\cos\theta,
+\]
+\[
+a_x=-A\dot\theta^2\cos\theta-A\ddot\theta\sin\theta,\qquad a_y=-B\dot\theta^2\sin\theta+B\ddot\theta\cos\theta.
+\]
+由于质点作匀速率运动，其切向加速度 $a_\tau=\frac{\dd v}{\dd t}=0$，总加速度即为法向（向心）加速度，垂直于速度方向。
+
+\begin{enumerate}
+\item \textbf{长轴顶点处（取 $\theta=0$，即 $(A,0)$）：}
+此时 $\sin\theta=0$，$\cos\theta=1$，速度分量为
+\[
+v_x=0,\qquad v_y=B\dot\theta.
+\]
+因速率恒为 $v$，有 $v_y^2=v^2\implies\dot\theta=\frac{v}{B}$（假设逆时针运动）。此时速度沿 $y$ 轴方向，切向加速度 $a_y=a_\tau=0$，故加速度仅沿 $x$ 轴方向：
+\[
+a_x=-A\dot\theta^2=-\frac{Av^2}{B^2},\qquad a_y=0.
+\]
+因此长轴顶点处的加速度大小为
+\[
+a_A=\frac{Av^2}{B^2}.
+\]
+\item \textbf{短轴顶点处（取 $\theta=\frac{\pi}{2}$，即 $(0,B)$）：}
+此时 $\sin\theta=1$，$\cos\theta=0$，速度分量为
+\[
+v_x=-A\dot\theta,\qquad v_y=0.
+\]
+由速率为 $v$ 得 $\dot\theta=\frac{v}{A}$。此时速度沿 $x$ 轴方向，切向加速度 $a_x=a_\tau=0$，加速度仅沿 $y$ 轴方向：
+\[
+a_x=0,\qquad a_y=-B\dot\theta^2=-\frac{Bv^2}{A^2}.
+\]
+因此短轴顶点处的加速度大小为
+\[
+a_B=\frac{Bv^2}{A^2}.
+\]
+\end{enumerate}
+
+（交叉检验：椭圆顶点处的曲率半径分别为 $\rho_A=\frac{B^2}{A}$、$\rho_B=\frac{A^2}{B}$，由 $a_n=\frac{v^2}{\rho}$ 得同样结果；当 $A=B=R$ 退化为圆时，$a_A=a_B=\frac{v^2}{R}$，完全一致。）
+\[
+\boxed{a_A=\frac{Av^2}{B^2},\qquad a_B=\frac{Bv^2}{A^2}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-8}{原书第 21 页}
+狐狸沿半径 $R$ 的圆轨道以恒定速率 $v$ 奔跑，在狐狸出发的同时，猎犬从圆心出发以相同的速率 $v$ 追击。过程中，圆心、猎犬和狐狸始终连成一直线。取圆心 $O$ 为坐标原点，从 $O$ 到狐狸初始位置设置极轴，建立极坐标系。
+
+（1）导出猎犬 $v_r,v_\theta,a_r,a_\theta$ 与猎犬所在位置参量 $r,\theta$ 间的关系；
+
+（2）确定猎犬运动轨道的极坐标方程，并画出轨道曲线；
+
+（3）判断猎犬能否追上狐狸？
+
+\begin{solution}
+设狐狸沿逆时针方向奔跑，其角速度为常量
+\[
+\dot\theta=\omega=\frac{v}{R},\qquad \ddot\theta=0.
+\]
+由于圆心 $O$、猎犬与狐狸始终共线，猎犬的极角 $\theta$ 及其导数 $\dot\theta,\ddot\theta$ 与狐狸完全相同。
+
+\begin{enumerate}
+\item \textbf{速度与加速度分量：}
+猎犬的横向速度分量为
+\[
+v_\theta=r\dot\theta=\frac{r}{R}v.
+\]
+又因猎犬速率恒为 $v$，即 $v_r^2+v_\theta^2=v^2$，且追击过程中猎犬向外运动（$v_r\ge 0$），故径向速度分量为
+\[
+v_r=\dot r=\sqrt{v^2-v_\theta^2}=v\sqrt{1-\frac{r^2}{R^2}}.
+\]
+对 $v_r$ 求时间导数得径向二阶导数：
+\[
+\ddot r=\frac{\dd v_r}{\dd t}=\frac{\dd v_r}{\dd r}\dot r=v_r\frac{\dd v_r}{\dd r}=\frac{1}{2}\frac{\dd(v_r^2)}{\dd r}=\frac{1}{2}\frac{\dd}{\dd r}\left[v^2\left(1-\frac{r^2}{R^2}\right)\right]=-\frac{rv^2}{R^2}.
+\]
+于是极坐标下的加速度分量为
+\[
+a_r=\ddot r-r\dot\theta^2=-\frac{rv^2}{R^2}-r\left(\frac{v}{R}\right)^2=-\frac{2rv^2}{R^2},
+\]
+\[
+a_\theta=r\ddot\theta+2\dot r\dot\theta=0+2\left(v\sqrt{1-\frac{r^2}{R^2}}\right)\frac{v}{R}=\frac{2v^2}{R}\sqrt{1-\frac{r^2}{R^2}}.
+\]
+（检验：由 $v_r a_r+v_\theta a_\theta=0$ 可知切向加速度为零，符合猎犬匀速率运动。）
+
+因此，
+\[
+\boxed{v_r=v\sqrt{1-\frac{r^2}{R^2}},\quad v_\theta=\frac{r}{R}v,\quad a_r=-\frac{2rv^2}{R^2},\quad a_\theta=\frac{2v^2}{R}\sqrt{1-\frac{r^2}{R^2}}}
+\]
+（也可以将下问所得 $r=R\sin\theta$ 代入，直接写为 $\theta$ 的函数：$v_r=v\cos\theta$，$v_\theta=v\sin\theta$，$a_r=-\frac{2v^2}{R}\sin\theta$，$a_\theta=\frac{2v^2}{R}\cos\theta$。）
+
+\item \textbf{轨道极坐标方程：}
+由
+\[
+\frac{\dd r}{\dd\theta}=\frac{\dot r}{\dot\theta}=\frac{v\sqrt{1-r^2/R^2}}{v/R}=\sqrt{R^2-r^2},
+\]
+分离变量并由初始条件 $\theta=0$ 时 $r=0$ 积分：
+\[
+\int_0^r\frac{\dd r'}{\sqrt{R^2-r'^2}}=\int_0^\theta\dd\theta' \implies \arcsin\frac{r}{R}=\theta,
+\]
+即猎犬的轨道方程为
+\[
+\boxed{r=R\sin\theta\qquad\left(0\le\theta\le\frac{\pi}{2}\right)}
+\]
+在直角坐标系中，$r=R\sin\theta$ 化为 $x^2+y^2=Ry$，即 $x^2+\left(y-\frac{R}{2}\right)^2=\left(\frac{R}{2}\right)^2$。可见猎犬轨道是以 $(0, R/2)$ 为圆心、半径为 $R/2$ 的半圆弧（位于第一象限，如下图所示）。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.1,font=\small]
+\draw[->] (-0.4,0)--(2.6,0) node[right]{$x$（极轴）};
+\draw[->] (0,-0.4)--(0,2.6) node[above]{$y$};
+\draw[dashed] (2,0) arc[start angle=0,end angle=95,radius=2];
+\draw[thick,blue!70!black] (1,1) arc[start angle=0,end angle=90,radius=1];
+\draw[thick,blue!70!black] (0,0) arc[start angle=-90,end angle=90,radius=1];
+\fill (0,0) circle(1.4pt) node[below left]{$O$};
+\fill (0,2) circle(1.5pt) node[above right]{$(R,\pi/2)$ 追上点};
+\fill (2,0) circle(1.4pt) node[below]{$R$};
+\node[right,blue!70!black] at (1.05,1.0) {猎犬轨道 $r=R\sin\theta$};
+\node[above right] at (1.42,1.42) {狐狸轨道 $r=R$};
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{能否追上：}
+当 $\theta=\frac{\pi}{2}$ 时，$r=R\sin\frac{\pi}{2}=R$，猎犬与狐狸位置重合。此时耗时
+\[
+t=\frac{\theta}{\omega}=\frac{\pi R}{2v}
+\]
+为有限值。因此，猎犬\textbf{能}追上狐狸，追上点位于 $\left(R,\frac{\pi}{2}\right)$。
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-9}{原书第 22 页}
+某质点的空间运动方程为
+\[
+\bm r=(R\cos\omega t)\bm i+(R\sin\omega t)\bm j+(ut)\bm k,
+\qquad R>0,\quad u>0,\quad t\geq0.
+\]
+（1）确定质点运动轨道并画图；
+
+（2）计算 $t$ 时刻质点运动速度 $\bm v$ 和加速度 $\bm a$。
+
+\begin{solution}
+\begin{enumerate}
+\item \textbf{运动轨道：}
+质点的直角坐标参数方程为
+\[
+x=R\cos\omega t,\qquad y=R\sin\omega t,\qquad z=ut\qquad(t\ge 0).
+\]
+消去时间参量 $t$，前两式满足
+\[
+x^2+y^2=R^2,
+\]
+表明质点在 $xy$ 平面上的投影是以原点为圆心、半径为 $R$ 的圆周，即质点位于半径为 $R$ 的圆柱面上。同时，每经过时间 $T=\frac{2\pi}{|\omega|}$（假设 $\omega>0$ 时绕 $z$ 轴逆时针旋转），$x,y$ 回到原值，而 $z$ 坐标均匀增加一个螺距
+\[
+h=uT=\frac{2\pi u}{|\omega|}.
+\]
+因此，质点的运动轨道是以 $z$ 轴为中心轴、底圆半径为 $R$、螺距为 $h=\frac{2\pi u}{|\omega|}$ 的\textbf{等距圆柱螺旋线}（当 $\omega>0$ 时为右旋螺旋线）。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.95,font=\small]
+\draw[->] (-1.8,0)--(2.2,0) node[right]{$y$};
+\draw[->] (0,-0.4)--(0,4.2) node[above]{$z$};
+\draw[->] (0,0)--(-1.2,-0.8) node[below left]{$x$};
+\draw[dashed,gray] (-1.2,0) arc[start angle=180,end angle=360,x radius=1.2,y radius=0.35];
+\draw[dashed,gray] (-1.2,0) arc[start angle=180,end angle=0,x radius=1.2,y radius=0.35];
+\draw[dashed,gray] (-1.2,0)--(-1.2,3.6);
+\draw[dashed,gray] (1.2,0)--(1.2,3.6);
+\draw[thick,blue!70!black,domain=0:6.28*2.1,samples=180,variable=\t]
+  plot ({1.2*sin(\t r)}, {0.28*\t - 0.3*cos(\t r)});
+\draw[<->,thin] (1.45,0.28*0-0.3)--(1.45,0.28*6.28-0.3) node[midway,right]{$h=\dfrac{2\pi u}{\omega}$};
+\draw[<->,thin] (0,0.0)--(1.2,0.0) node[midway,above]{$R$};
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{速度和加速度：}
+对位矢 $\bm r$ 求时间一阶导数，得速度矢量：
+\[
+\bm v=\frac{\dd\bm r}{\dd t}=(-R\omega\sin\omega t)\bm i+(R\omega\cos\omega t)\bm j+u\bm k.
+\]
+速度大小为常量：$v=\sqrt{R^2\omega^2+u^2}$。
+
+再对 $\bm v$ 求时间导数，得加速度矢量：
+\[
+\bm a=\frac{\dd\bm v}{\dd t}=(-R\omega^2\cos\omega t)\bm i-(R\omega^2\sin\omega t)\bm j.
+\]
+加速度恒垂直于 $z$ 轴并指向 $z$ 轴，大小恒为 $a=R\omega^2$。
+
+\[
+\boxed{
+\begin{aligned}
+\bm v&=(-R\omega\sin\omega t)\bm i+(R\omega\cos\omega t)\bm j+u\bm k,\\
+\bm a&=(-R\omega^2\cos\omega t)\bm i-(R\omega^2\sin\omega t)\bm j.
+\end{aligned}
+}
+\]
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-10}{原书第 28 页}
+宽 $L$ 的河流，流速与离岸距离成正比，河中央流速为 $v_0$，两岸处流速为零。小船相对水流以恒定的垂直速度 $v_r$ 从此岸驶向对岸，在距此岸 $L/4$ 处突然掉头，以相对速度 $v_r/2$ 垂直于水流驶回此岸。以小船出发位置为原点，导出直角坐标系下小船运动轨迹，并计算小船返回此岸的位置与出发点之间的距离。
+
+\begin{solution}
+以小船出发点为坐标原点 $O$，沿水流方向为 $x$ 轴正方向，垂直于河岸指向对岸为 $y$ 轴正方向。
+
+由于流速与离岸距离成正比，且 $y=0$ 时水流速度为 $0$，$y=L/2$（河中央）时流速为 $v_0$，所以在小船活动的区域 $0\le y\le L/4$（在河中央一侧）内，水流速度为
+\[
+u(y)=\frac{2v_0}{L}y.
+\]
+小船对地的速度由水流速度与船对水的速度叠加而成。
+
+\begin{enumerate}
+\item \textbf{去程（$0\le y\le \dfrac{L}{4}$）：}
+小船的速度分量为
+\[
+v_x=\frac{\dd x}{\dd t}=u(y)=\frac{2v_0}{L}y,\qquad v_y=\frac{\dd y}{\dd t}=v_r.
+\]
+消去时间 $\dd t$ 得轨迹微分方程：
+\[
+\frac{\dd x}{\dd y}=\frac{2v_0}{Lv_r}y.
+\]
+由初始条件 $(x=0, y=0)$ 积分，得去程轨迹方程：
+\[
+x=\frac{v_0}{Lv_r}y^2\qquad\left(0\le y\le\frac{L}{4}\right).
+\]
+当小船到达掉头点 $y=\frac{L}{4}$ 时，其横坐标为
+\[
+x_1=\frac{v_0}{Lv_r}\left(\frac{L}{4}\right)^2=\frac{v_0 L}{16v_r}.
+\]
+
+\item \textbf{返程（$y$ 由 $\dfrac{L}{4}$ 回到 $0$）：}
+小船掉头后相对水流以 $v_r/2$ 沿 $y$ 轴负方向行驶，故速度分量为
+\[
+v_x=\frac{\dd x}{\dd t}=\frac{2v_0}{L}y,\qquad v_y=\frac{\dd y}{\dd t}=-\frac{v_r}{2}.
+\]
+轨迹微分方程为
+\[
+\frac{\dd x}{\dd y}=-\frac{4v_0}{Lv_r}y.
+\]
+从掉头点 $\left(x_1,\frac{L}{4}\right)$ 积分至 $(x,y)$：
+\[
+\int_{x_1}^{x}\dd x'=-\frac{4v_0}{Lv_r}\int_{L/4}^{y}y'\,\dd y'=\frac{2v_0}{Lv_r}\left(\frac{L^2}{16}-y^2\right).
+\]
+代入 $x_1=\frac{v_0 L}{16v_r}$，得返程轨迹方程：
+\[
+x=\frac{3v_0 L}{16v_r}-\frac{2v_0}{Lv_r}y^2\qquad\left(0\le y\le\frac{L}{4}\right).
+\]
+
+\item \textbf{返回此岸时距出发点的距离：}
+在返程轨迹中令 $y=0$，得小船返回此岸时的位置横坐标为
+\[
+x_2=\frac{3v_0 L}{16v_r}.
+\]
+\end{enumerate}
+
+因此，小船的运动轨迹由两段抛物线组成，返回此岸位置与出发点之间的距离为
+\[
+\boxed{
+\begin{aligned}
+&\text{去程:}\quad x=\frac{v_0}{Lv_r}y^2\quad\left(0\le y\le\frac{L}{4}\right);\\
+&\text{返程:}\quad x=\frac{3v_0 L}{16v_r}-\frac{2v_0}{Lv_r}y^2\quad\left(0\le y\le\frac{L}{4}\right);\\
+&\text{距离:}\quad x_2=\frac{3v_0 L}{16v_r}.
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-11}{原书第 29 页}
+半径 $R$ 的圆环沿地面直线向右纯滚，转动角速度 $\omega_0$ 为常量。以某时刻环心位置为原点，在地面系的竖直平面上设置极坐标系 $S$，图1-34中半 $x$ 轴代表的极轴方向水平朝右。同一时刻以环心位置为原点构建旋转极坐标系 $S'$，极轴的初始方向也是水平朝右，$S'$ 系绕着过原点且垂直于极坐标平面的水平轴，相对 $S$ 系顺时针方向旋转，角速度大小也是 $\omega_0$。
+
+（1）确定环心在 $S'$ 系中的轨迹曲线；
+
+（2）说明圆环作为刚体，在 $S'$ 系中是什么样的运动，并作图示意。
+
+\begin{center}\input{figures/chapter1/fig_ex_1_11.tex}\end{center}
+
+\begin{solution}
+\begin{enumerate}
+\item \textbf{环心在 $S'$ 系中的轨迹曲线：}
+圆环沿地面向右作纯滚动，环心相对地面系 $S$ 的速度大小为 $v_C=\omega_0 R$，方向水平向右。设 $t=0$ 时环心位于坐标原点 $O$，则任意时刻 $t\ge 0$ 环心在 $S$ 系中的极坐标为
+\[
+r=v_C t=R\omega_0 t,\qquad \theta=0.
+\]
+由于旋转参考系 $S'$ 相对 $S$ 系绕过原点的水平轴\textbf{顺时针}旋转，角速度大小为 $\omega_0$，因此在 $t$ 时刻，$S'$ 系的极轴相对 $S$ 系极轴转过了角度 $-\omega_0 t$（以逆时针方向为极角正方向）。于是，环心在 $S'$ 系中的极坐标 $(r',\theta')$ 满足
+\[
+r'=r=R\omega_0 t,\qquad \theta'=\theta-(-\omega_0 t)=\omega_0 t.
+\]
+消去时间 $t$，得环心在 $S'$ 系中的轨迹方程为
+\[
+\boxed{r'=R\theta'\qquad(\theta'\ge 0)}
+\]
+这是一条从原点出发、按逆时针方向向外展开的\textbf{阿基米德螺线}。
+
+\item \textbf{圆环在 $S'$ 系中的刚体运动性质：}
+圆环在地面系 $S$ 中向右纯滚时，自身绕环心沿\textbf{顺时针}方向转动，角速度大小为 $\omega_0$；而参考系 $S'$ 相对地面系 $S$ 也沿\textbf{顺时针}方向转动，角速度大小同样为 $\omega_0$。
+
+由角速度的相对性（或直接观察圆环上任意一根半径矢量在 $S'$ 系中的方向角变化），圆环相对 $S'$ 系的角速度为
+\[
+\bm\omega_{\text{环}/S'}=\bm\omega_{\text{环}/S}-\bm\omega_{S'/S}=\bm 0.
+\]
+这表明，圆环上任意一条固定线段在运动过程中相对 $S'$ 系的取向始终保持不变。因此，圆环作为刚体在 $S'$ 系中作\textbf{曲线平动}（即平动），圆环上各点的轨迹都是形状完全相同、彼此平移的阿基米德螺线，如下图所示（示意图中以标有黑点的圆环半径始终平行于初始方向表示平动）。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.85,font=\small]
+\draw[->] (-2.2,0)--(2.8,0) node[right]{$x'$};
+\draw[->] (0,-2.0)--(0,2.5) node[above]{$y'$};
+\node[below left] at (0,0){$O'$};
+\draw[thick,blue!70!black,domain=0:2.2*pi,samples=180,variable=\t]
+  plot ({0.28*\t*cos(\t r)}, {0.28*\t*sin(\t r)});
+\foreach \ang in {0, 2.2, 4.4, 5.8}{
+  \pgfmathsetmacro{\cx}{0.28*\ang*cos(\ang r)}
+  \pgfmathsetmacro{\cy}{0.28*\ang*sin(\ang r)}
+  \draw[thin,gray!80] (\cx,\cy) circle (0.55);
+  \fill (\cx,\cy) circle (1.2pt);
+  \draw[->,red!70!black,thick] (\cx,\cy)--++(0,0.55);
+}
+\node[above right,blue!70!black] at (1.55,-0.55) {$r'=R\theta'$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 1-12}{原书第 29 页}
+直角三角板 $ABC$ 的边长 $BC=a$，$AC=b$，开始时 $AB$ 边靠在 $y$ 轴上，$B$ 与坐标原点 $O$ 重合。今使 $A$ 点单调地沿 $y$ 轴负方向朝 $O$ 点移动，$B$ 点单调地沿 $x$ 轴正方向移动，如图1-36所示。
+
+（1）设 $AC$ 边与 $x$ 轴平行时，即三角板处于图1-37所示位置时，$A$ 点速度大小为 $v_A$，试求此时 $C$ 点速度 $\bm v_C$ 和加速度 $\bm a_C$；
+
+（2）取三角板从图1-36所示的初始位置到图1-38所示终止位置的过程，试求 $C$ 点通过的路程 $s$。
+
+\begin{center}\input{figures/chapter1/fig_ex_1_12.tex}\end{center}
+
+\begin{solution}
+斜边长为 $c=AB=\sqrt{a^2+b^2}$。在运动过程中，$A$ 点沿 $y$ 轴移动，$B$ 点沿 $x$ 轴移动。
+
+\begin{enumerate}
+\item \textbf{图1-37 时刻 $C$ 点的速度 $\bm v_C$ 和加速度 $\bm a_C$：}
+此时 $AC$ 平行于 $x$ 轴，且 $\angle ACB=90^\circ$，故 $BC$ 平行于 $y$ 轴，三点坐标为
+\[
+A(0,a),\qquad B(b,0),\qquad C(b,a).
+\]
+对应的相对位矢为
+\[
+\overrightarrow{AB}=(b,-a),\qquad \overrightarrow{AC}=(b,0).
+\]
+设该瞬时三角板的角速度为 $\bm\omega=\omega\bm k$（逆时针为正），角加速度为 $\bm\beta=\beta\bm k$。已知 $\bm v_A=(0,-v_A)$，而 $B$ 点仅沿 $x$ 轴运动，即 $v_{By}=0$。由刚体平面运动速度公式：
+\[
+\bm v_B=\bm v_A+\bm\omega\times\overrightarrow{AB}=(0,-v_A)+(\omega a,\omega b)=(\omega a,\,-v_A+\omega b).
+\]
+由 $v_{By}=0$ 得
+\[
+-v_A+\omega b=0 \implies \omega=\frac{v_A}{b}.
+\]
+由此求得 $C$ 点速度：
+\[
+\bm v_C=\bm v_A+\bm\omega\times\overrightarrow{AC}=(0,-v_A)+(0,\omega b)=(0,-v_A+v_A)=\bm 0.
+\]
+（直观验证：该瞬时过 $A$ 作 $\bm v_A$ 的垂线为直线 $y=a$，过 $B$ 作 $\bm v_B$ 的垂线为直线 $x=b$，两垂线交点正是 $C(b,a)$，所以 $C$ 是此瞬时的速度瞬心，$\bm v_C=\bm 0$。）
+
+设此时 $A$ 点的加速度为 $\bm a_A=(0,a_{Ay})$（题中未限定 $A$ 匀速运动）。由于 $B$ 点始终沿 $x$ 轴运动，故 $a_{By}=0$。由刚体平面运动加速度公式：
+\[
+\bm a_B=\bm a_A+\bm\beta\times\overrightarrow{AB}-\omega^2\overrightarrow{AB}.
+\]
+取 $y$ 分量：
+\[
+0=a_{Ay}+\beta b-\omega^2(-a)=a_{Ay}+\beta b+\omega^2 a \implies \beta b=-a_{Ay}-\omega^2 a.
+\]
+再将加速度公式应用于 $C$ 点：
+\[
+\bm a_C=\bm a_A+\bm\beta\times\overrightarrow{AC}-\omega^2\overrightarrow{AC}=(0,a_{Ay})+(0,\beta b)-(\omega^2 b,0)=(-\omega^2 b,\,a_{Ay}+\beta b).
+\]
+将 $\beta b=-a_{Ay}-\omega^2 a$ 与 $\omega=\frac{v_A}{b}$ 代入，可见 $a_{Ay}$ 恰好消去：
+\[
+a_{Cx}=-\omega^2 b=-\frac{v_A^2}{b},\qquad a_{Cy}=-\omega^2 a=-\frac{a}{b^2}v_A^2.
+\]
+因此，
+\[
+\boxed{\bm v_C=\bm 0,\qquad \bm a_C=-\frac{v_A^2}{b}\bm i-\frac{a}{b^2}v_A^2\bm j}
+\]
+（加速度大小为 $a_C=\frac{\sqrt{a^2+b^2}}{b^2}v_A^2$，方向由 $C$ 指向原点 $O$。）
+
+\item \textbf{$C$ 点通过的路程 $s$：}
+在运动过程中的任意时刻，$\angle AOB=90^\circ$ 且 $\angle ACB=90^\circ$，故 $O, A, C, B$ 四点共圆（以 $AB$ 为直径）。由同弧所对圆周角相等，有
+\[
+\angle BOC=\angle BAC=\arctan\frac{a}{b}=\text{常量}.
+\]
+这表明 $C$ 点始终在过原点 $O$ 的同一条固定射线上作直线运动！
+
+考察线段 $OC$ 的长度在全过程中的变化：
+\begin{itemize}
+\item 图1-36 初始位置：$B$ 与 $O$ 重合，此时 $OC=BC=a$；
+\item 图1-37 中间位置：$OC$ 为该圆的直径，$OC=AB=\sqrt{a^2+b^2}$（达到最大值）；
+\item 图1-38 终止位置：$A$ 与 $O$ 重合，此时 $OC=AC=b$。
+\end{itemize}
+由于 $A$ 单调向下、$B$ 单调向右移动，$C$ 点沿该射线先从 $OC=a$ 处单调远离原点至 $OC=\sqrt{a^2+b^2}$，再单调返回原点方向至 $OC=b$。因此，$C$ 点通过的总路程为
+\[
+s=\left(\sqrt{a^2+b^2}-a\right)+\left(\sqrt{a^2+b^2}-b\right)=2\sqrt{a^2+b^2}-a-b.
+\]
+\[
+\boxed{s=2\sqrt{a^2+b^2}-a-b}
+\]
+\end{enumerate}
+\end{solution}
+\end{problem}

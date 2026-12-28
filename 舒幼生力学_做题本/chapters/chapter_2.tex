@@ -1,0 +1,1487 @@
+\chapter{牛顿定律 动量定理}
+
+\input{chapters/examples_chapter2.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{习题 2-1}{章末习题 · A 组}
+如图 2-43 所示, 一轻绳跨过光滑的定滑轮, 绳的两端等高处分别有一个胖猴和瘦猴, 两猴身高相同. 胖猴使劲沿着绳向上爬, 瘦猴懒洋洋地挂在绳上, 试问吊在滑轮下边的香蕉将归谁所有?
+
+\begin{center}
+\resizebox{0.26\textwidth}{!}{\input{figures/chapter2/fig2_43.tex}}\\[4pt]
+{\small 图 2-43（题 2-1）}
+\end{center}
+\begin{solution}
+设胖猴的质量为 $M$，瘦猴的质量为 $m$，且有 $M > m$。由于绳为轻绳且滑轮光滑，绳中张力处处相等，设某一时刻绳中的张力为 $T$（由胖猴拉绳的反作用力产生）。
+
+以地面为惯性参考系，取竖直向上为正方向，分别对两猴应用牛顿第二定律：
+\begin{itemize}
+  \item 胖猴：$T - Mg = M a_1 \implies a_1 = \frac{T}{M} - g$；
+  \item 瘦猴：$T - mg = m a_2 \implies a_2 = \frac{T}{m} - g$。
+\end{itemize}
+因为 $M > m$，故在任意时刻恒有
+\[
+a_2 - a_1 = T\left(\frac{1}{m} - \frac{1}{M}\right) > 0 \implies a_2 > a_1.
+\]
+初始时刻两猴静止且等高、身高相同，因此在随后的任意时刻，瘦猴相对于地面的速度与上升高度均大于胖猴（当胖猴向上爬升 $h$ 时，瘦猴上升得更高）。因此，吊在滑轮下边的香蕉将\textbf{归瘦猴所有}。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-2}{章末习题 · A 组}
+天花板下悬挂轻质光滑小圆环 $P, P$ 可绕着过悬挂点的竖直轴无摩擦地旋转，长为 $L$ 的轻绳穿过 $P$ ，两端分别连接质量 $m_{1}$ 和 $m_{2}$ 的小球. 设两球同时作图 2-44 所示的圆锥摆运动，且在任意时刻两球和绳均在同一个竖直平面内，试求两小球各自到 $P$ 点的距离 $l_{1}$ 和 $l_{2}$ .
+
+\begin{center}
+\resizebox{0.44\textwidth}{!}{\input{figures/chapter2/fig2_44.tex}}\\[4pt]
+{\small 图 2-44（题 2-2）}
+\end{center}
+\begin{solution}
+因任意时刻两球和绳均在同一竖直平面内，两球必绕过 $P$ 点的竖直轴以相同的角速度 $\omega$ 做匀速圆周运动。又小圆环 $P$ 光滑且轻绳质量可略，故绳中张力处处相等，设其大小为 $T$。
+
+设两段绳与竖直方向的夹角分别为 $\phi_1$ 和 $\phi_2$，如图 2-44 所示。对两球分别在竖直方向与水平径向列出牛顿第二定律方程：
+\[
+\begin{cases}
+T\cos\phi_1 = m_1 g, \\
+T\sin\phi_1 = m_1 \omega^2 (l_1 \sin\phi_1),
+\end{cases}
+\qquad
+\begin{cases}
+T\cos\phi_2 = m_2 g, \\
+T\sin\phi_2 = m_2 \omega^2 (l_2 \sin\phi_2).
+\end{cases}
+\]
+因 $\sin\phi_1 \neq 0$、$\sin\phi_2 \neq 0$，由水平方向两式约去 $\sin\phi_1$ 与 $\sin\phi_2$ 得
+\[
+T = m_1 \omega^2 l_1 = m_2 \omega^2 l_2 \implies m_1 l_1 = m_2 l_2.
+\]
+结合绳长约束 $l_1 + l_2 = L$，联立解得：
+\[
+\boxed{l_1 = \frac{m_2}{m_1 + m_2} L, \qquad l_2 = \frac{m_1}{m_1 + m_2} L}.
+\]
+\textbf{说明：}顺带可验证两球所在高度 $h_1 = l_1\cos\phi_1 = \frac{T}{m_1\omega^2}\cdot\frac{m_1 g}{T} = \frac{g}{\omega^2} = l_2\cos\phi_2 = h_2$，即两球确在同一水平面内（与图 2-44 一致）；且旋转角速度需满足 $\omega^2 > \frac{g}{\min(l_1, l_2)} = \frac{g(m_1 + m_2)}{L\min(m_1, m_2)}$ 才能维持圆锥摆构型。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-3}{章末习题 · A 组}
+质量 $m$, 长 $l$ 的匀质细杆 OA, 在光滑的水平面上绕其固定端 $O$ 旋转, 旋转角速度为 $\omega$ 常量. 以 $O$ 端为原点, 在杆上建立沿 OA 方向的 $x$ 轴, 试求细杆中张力 $T$ 随 $x$ 的分布函数.
+\begin{solution}
+细杆的质量线密度为 $\lambda = \frac{m}{l}$。
+
+\textbf{方法一（隔离微元积分法）：}
+
+在杆上坐标 $x$ 到 $x + \dd x$ 处截取一微元，其质量为 $\dd m = \lambda\,\dd x$。该微元在水平面内做半径为 $x$、角速度为 $\omega$ 的匀速圆周运动，其向心力由两侧张力之差 $T(x) - T(x + \dd x) = -\dd T$ 提供：
+\[
+-\dd T = \dd m\,\omega^2 x = \lambda\omega^2 x\,\dd x.
+\]
+由于自由端 $x = l$ 处不受外力，边界条件为 $T(l) = 0$。从 $x$ 积分到 $l$：
+\[
+\int_{T(x)}^{0} (-\dd T) = \int_x^l \lambda\omega^2 x'\,\dd x' \implies T(x) = \frac{1}{2}\lambda\omega^2 (l^2 - x^2).
+\]
+代入 $\lambda = \frac{m}{l}$，得细杆中张力随 $x$ 的分布函数为
+\[
+\boxed{T(x) = \frac{m\omega^2}{2l}(l^2 - x^2) \quad (0 \le x \le l)}.
+\]
+
+\textbf{方法二（质心法验证）：}
+
+取坐标在 $[x, l]$ 之间的整段杆为研究对象，其质量为 $\lambda(l - x)$，质心位于 $x_C = \frac{x + l}{2}$。该段只受截面 $x$ 处向内的张力 $T(x)$，由质心运动定理：
+\[
+T(x) = \lambda(l - x)\omega^2\frac{x + l}{2} = \frac{m\omega^2}{2l}(l^2 - x^2),
+\]
+结果一致。在固定端 $x = 0$ 处张力最大，为 $T_{\max} = \frac{1}{2}m\omega^2 l$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-4}{章末习题 · A 组}
+估算月球中心到地球中心的距离 $r$.
+\begin{solution}
+近似认为月球绕地球做匀速圆周运动，其向心力完全由地球对月球的万有引力提供：
+\[
+\frac{G M_{\mathrm{E}} m}{r^2} = m \omega^2 r = m \left(\frac{2\pi}{T}\right)^2 r,
+\]
+其中 $M_{\mathrm{E}}$ 为地球质量，$T$ 为月球绕地球公转的恒星月周期。
+
+另一方面，忽略地球自转对重力的微小影响，地球表面重力加速度 $g$ 满足
+\[
+\frac{G M_{\mathrm{E}}}{R_{\mathrm{E}}^2} = g \implies G M_{\mathrm{E}} = g R_{\mathrm{E}}^2,
+\]
+其中 $R_{\mathrm{E}}$ 为地球平均半径。将上式代入向心力方程并解出 $r$：
+\[
+r^3 = \frac{g R_{\mathrm{E}}^2 T^2}{4\pi^2} \implies r = \left(\frac{g R_{\mathrm{E}}^2 T^2}{4\pi^2}\right)^{1/3}.
+\]
+代入常用天文与物理常量：
+\[
+g = 9.8\,\mathrm{m/s^2}, \qquad R_{\mathrm{E}} \approx 6.37\times 10^6\,\mathrm{m}, \qquad T \approx 27.3\,\mathrm{d} = 27.3\times 86400\,\mathrm{s} \approx 2.36\times 10^6\,\mathrm{s},
+\]
+计算得
+\[
+r \approx \left(\frac{9.8\times (6.37\times 10^6)^2 \times (2.36\times 10^6)^2}{4\pi^2}\right)^{1/3} \approx \left(5.61\times 10^{25}\right)^{1/3}\,\mathrm{m} \approx \boxed{3.83\times 10^8\,\mathrm{m}}.
+\]
+该估算值约合 $3.83\times 10^5\,\mathrm{km}$，与地月平均距离的实测值（约 $3.84\times 10^5\,\mathrm{km}$）高度吻合。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-5}{章末习题 · A 组}
+$A$, $B$ 两本书各 300 张, 每张质量 3 $g$, 纸间摩擦因数同为 $\mu=0.3$ . 将 $A$, $B$ 两书逐张交叠放在光滑水平桌面上, 试问为将两书水平拉开至少要用多大的力?
+\begin{solution}
+设每本书的纸张数为 $n = 300$，每张纸质量为 $m = 3\,\mathrm{g} = 3\times 10^{-3}\,\mathrm{kg}$。两本书逐张交叠放置后，共有 $2n = 600$ 张纸，相邻纸张间共有 $2n - 1 = 599$ 个接触面。
+
+由于是逐张交叠排列（即自上而下依次为 $A_1, B_1, A_2, B_2, \dots, A_n, B_n$），这 $2n - 1$ 个接触面\textbf{全部}是 $A$ 书纸张与 $B$ 书纸张之间的接触面！
+
+以自上而下第 $k$ 个接触面（$k = 1, 2, \dots, 2n - 1$）为例，其上方共有 $k$ 张纸，因此该接触面上的正压力为 $N_k = kmg$，所能提供的最大静摩擦力为
+\[
+f_k = \mu N_k = \mu k mg.
+\]
+水平拉动书 $A$（同时水平固定书 $B$）时，书 $A$ 的所有纸张将同时在各自上下接触面处受到书 $B$ 提供的阻碍拉动的最大静摩擦力，这些摩擦力之总和即为水平拉开两书所需的最小拉力：
+\[
+F_{\min} = \sum_{k=1}^{2n-1} f_k = \mu mg \sum_{k=1}^{2n-1} k = \mu mg\cdot\frac{(2n-1)(2n)}{2} = \mu n(2n - 1)mg.
+\]
+代入 $n = 300$、$m = 3\times 10^{-3}\,\mathrm{kg}$、$\mu = 0.3$、$g = 9.8\,\mathrm{m/s^2}$：
+\[
+F_{\min} = 0.3\times 300\times 599\times 3\times 10^{-3}\times 9.8\,\mathrm{N} \approx \boxed{1.58\times 10^3\,\mathrm{N}}.
+\]
+（若取 $g = 10\,\mathrm{m/s^2}$，则约为 $1.62\times 10^3\,\mathrm{N}$，约合 $162\,\mathrm{kg}$ 物体的重力。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-6}{章末习题 · A 组}
+如图 2-45 所示,传送带水平段长度为 $l$,传动速度为 $v_{0}$ ,小物块无水平初速地放在传送带的左端,经时间 $t$ 到达右端.已知小物块与传送带之间的摩擦因数处处相同,试求小物块到达右端时的速度 $v$ 及摩擦因数 $\mu$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter2/fig2_45.tex}}\\[4pt]
+{\small 图 2-45（题 2-6）}
+\end{center}
+\begin{solution}
+小物块放上传送带左端后，在滑动摩擦力作用下向右做匀加速直线运动，加速度大小为 $a = \mu g$。由于不知物块在到达右端前是否已加速至传送带速度 $v_0$，需分两种情况讨论：
+
+\textbf{情况一：物块在传送带上始终做匀加速运动}
+
+此时物块在时间 $t$ 内通过位移 $l$，末速度 $v$ 满足 $v \le v_0$。由匀加速运动的平均速度公式：
+\[
+l = \frac{0 + v}{2} t \implies v = \frac{2l}{t}.
+\]
+此情况成立的条件是 $v \le v_0$，即 $v_0 \ge \frac{2l}{t}$。此时加速度 $a = \frac{v}{t} = \frac{2l}{t^2}$，由 $a = \mu g$ 得
+\[
+\mu = \frac{2l}{gt^2}.
+\]
+
+\textbf{情况二：物块先匀加速至 $v_0$，再随传送带匀速到达右端}
+
+此情况成立的条件是 $v_0 < \frac{2l}{t}$。由于总平均速度 $\frac{l}{t}$ 必须小于 $v_0$，还需满足 $v_0 > \frac{l}{t}$。
+
+设匀加速阶段持续时间为 $t_1$，则匀速阶段持续时间为 $t - t_1$。总位移为：
+\[
+l = \frac{v_0}{2} t_1 + v_0(t - t_1) = v_0 t - \frac{v_0}{2} t_1 \implies t_1 = 2\left(t - \frac{l}{v_0}\right) = \frac{2(v_0 t - l)}{v_0}.
+\]
+到达右端时物块的速度即为 $v = v_0$；由匀加速阶段 $v_0 = a t_1 = \mu g t_1$，解得摩擦因数：
+\[
+\mu = \frac{v_0}{g t_1} = \frac{v_0^2}{2g(v_0 t - l)}.
+\]
+
+\textbf{综合结论：}
+\[
+\boxed{
+\begin{cases}
+v = \dfrac{2l}{t}, \quad \mu = \dfrac{2l}{gt^2}, & \text{当 } v_0 \ge \dfrac{2l}{t}; \\[10pt]
+v = v_0, \quad \mu = \dfrac{v_0^2}{2g(v_0 t - l)}, & \text{当 } \dfrac{l}{t} < v_0 < \dfrac{2l}{t}.
+\end{cases}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-7}{章末习题 · A 组}
+圆锥形筒底圆水平、顶点向下倒置，半顶角为 $\theta$，绕其竖直中央轴以恒定的角速度 $\omega$ 旋转，在筒内侧面距筒顶 $l$ 处放一小物块，如图 2-46 所示.设物块与筒间摩擦因数为 $\mu$ ，试问 $l$ 取何值时，小物块能相对筒静止？
+
+\begin{center}
+\resizebox{0.30\textwidth}{!}{\input{figures/chapter2/fig2_46.tex}}\\[4pt]
+{\small 图 2-46（题 2-7）}
+\end{center}
+\begin{solution}
+取随圆锥筒一起匀速旋转的非惯性参考系。小物块距筒顶距离为 $l$，其圆周运动轨道半径为 $r = l\sin\theta$。在旋转系中，物块受竖直向下的重力 $mg$、水平向外的离心惯性力 $F_{\mathrm{c}} = m\omega^2 r = m\omega^2 l\sin\theta$、垂直筒壁向内上的法向支持力 $N$ 以及沿筒壁方向的静摩擦力 $f$。
+
+建立沿筒壁向上和垂直筒壁向内上的正交坐标轴，相对静止平衡方程为：
+\[
+\begin{cases}
+N = mg\sin\theta + m\omega^2 l\sin\theta\cos\theta, \\
+f = mg\cos\theta - m\omega^2 l\sin^2\theta \quad (\text{沿筒壁向上为正}).
+\end{cases}
+\]
+物块相对筒静止的条件是 $|f| \le \mu N$，即 $-\mu N \le f \le \mu N$：
+
+\textbf{（1）不向下滑动（$f \le \mu N$，对应 $l$ 的下限）：}
+\[
+mg\cos\theta - m\omega^2 l\sin^2\theta \le \mu(mg\sin\theta + m\omega^2 l\sin\theta\cos\theta),
+\]
+整理得
+\[
+\omega^2 l\sin\theta(\sin\theta + \mu\cos\theta) \ge g(\cos\theta - \mu\sin\theta).
+\]
+\begin{itemize}
+  \item 若 $\mu < \cot\theta$（即 $\mu\tan\theta < 1$），解得下限：
+  \[
+  l \ge l_{\min} = \frac{g(\cos\theta - \mu\sin\theta)}{\omega^2\sin\theta(\sin\theta + \mu\cos\theta)} = \frac{g(1 - \mu\tan\theta)}{\omega^2\sin\theta(\tan\theta + \mu)};
+  \]
+  \item 若 $\mu \ge \cot\theta$，则右侧 $\le 0$，不等式对任意 $l \ge 0$ 恒成立，物块不会向下滑。
+\end{itemize}
+
+\textbf{（2）不向上滑动（$-f \le \mu N$，对应 $l$ 的上限）：}
+\[
+m\omega^2 l\sin^2\theta - mg\cos\theta \le \mu(mg\sin\theta + m\omega^2 l\sin\theta\cos\theta),
+\]
+整理得
+\[
+\omega^2 l\sin\theta(\sin\theta - \mu\cos\theta) \le g(\cos\theta + \mu\sin\theta).
+\]
+\begin{itemize}
+  \item 若 $\mu < \tan\theta$，解得上限：
+  \[
+  l \le l_{\max} = \frac{g(\cos\theta + \mu\sin\theta)}{\omega^2\sin\theta(\sin\theta - \mu\cos\theta)} = \frac{g(1 + \mu\tan\theta)}{\omega^2\sin\theta(\tan\theta - \mu)};
+  \]
+  \item 若 $\mu \ge \tan\theta$，则左侧 $\le 0$，不等式对任意 $l \ge 0$ 恒成立，物块不会向上滑。
+\end{itemize}
+
+\textbf{综合结论：}
+\[
+\boxed{l_{\min} \le l \le l_{\max}}
+\]
+其中
+\[
+l_{\min} = \begin{cases} \dfrac{g(1 - \mu\tan\theta)}{\omega^2\sin\theta(\tan\theta + \mu)}, & \mu < \cot\theta, \\ 0, & \mu \ge \cot\theta, \end{cases}
+\qquad
+l_{\max} = \begin{cases} \dfrac{g(1 + \mu\tan\theta)}{\omega^2\sin\theta(\tan\theta - \mu)}, & \mu < \tan\theta, \\ +\infty, & \mu \ge \tan\theta. \end{cases}
+\]
+（检验：当 $\mu = 0$ 时，$l_{\min} = l_{\max} = \frac{g}{\omega^2\sin\theta\tan\theta} = \frac{g\cot\theta}{\omega^2\sin\theta}$，回到光滑圆锥筒的唯一平衡位置。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-8}{章末习题 · A 组}
+将小物块放在水平转盘距中心 $r_{1}=0.10\ m$ 处，转盘以 $\beta=20\ rad/s^{2}$ 的角加速度绕着过中心的竖直轴旋转，当角速度达到 $\omega=7.0\ rad/s$ 时，小物块开始滑动。如果小物块开始时放在距盘心 $r_{2}=0.15\ m$ 处，摩擦因数不变，盘的旋转情况同前，问达到多大角速度 $\omega_{2}$ 时，小物块开始滑动？
+\begin{solution}
+小物块随水平转盘做匀角加速圆周运动时，在开始滑动前，其加速度由切向加速度 $a_\tau = r\beta$ 和法向（向心）加速度 $a_n = r\omega^2$ 合成，合加速度大小为
+\[
+a = \sqrt{a_n^2 + a_\tau^2} = r\sqrt{\omega^4 + \beta^2}.
+\]
+水平方向只有转盘施加的静摩擦力提供所需的合外力，故开始滑动的临界条件为
+\[
+ma = \mu mg \implies r\sqrt{\omega^4 + \beta^2} = \mu g.
+\]
+由于摩擦因数 $\mu$ 不变，两次临界状态满足
+\[
+r_1\sqrt{\omega_1^4 + \beta^2} = r_2\sqrt{\omega_2^4 + \beta^2}.
+\]
+两边平方并解出 $\omega_2$：
+\[
+\omega_2^4 = \left(\frac{r_1}{r_2}\right)^2\bigl(\omega_1^4 + \beta^2\bigr) - \beta^2.
+\]
+代入 $r_1 = 0.10\,\mathrm{m}$、$r_2 = 0.15\,\mathrm{m}$、$\omega_1 = 7.0\,\mathrm{rad/s}$、$\beta = 20\,\mathrm{rad/s^2}$：
+\[
+\omega_2^4 = \left(\frac{2}{3}\right)^2\bigl(7.0^4 + 20^2\bigr) - 20^2 = \frac{4}{9}\times 2801 - 400 \approx 1244.9 - 400 = 844.9\,\mathrm{rad^4/s^4}.
+\]
+开四次方得：
+\[
+\boxed{\omega_2 \approx 5.4\,\mathrm{rad/s}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-9}{章末习题 · A 组}
+高台跳水运动员入水后, 当向下的速度降到约 $2 \mathrm{~m} / \mathrm{s}$ 时翻身, 并以双脚蹬池底向上浮出水面为宜. 运动员在水中所受阻力可近似表述为 $\frac{1}{2} C \rho S v^{2}$ , 其中 $C = 0.5$ 是阻力系数, $\rho$ 是人体密度, $S$ 是人体垂直于运动方向的截面积, $v$ 是运动速率, 试为女子 $10 \mathrm{~m}$ 高台跳水设计游泳池的深度.
+\begin{solution}
+运动员从 $H = 10\,\mathrm{m}$ 高台跳下，忽略空气阻力，入水瞬间的速率为
+\[
+v_0 = \sqrt{2gH} = \sqrt{2\times 9.8\times 10} = 14\,\mathrm{m/s}.
+\]
+由于人体密度 $\rho$ 与水的密度 $\rho_{\text{水}}$ 非常接近，运动员入水后所受重力与水的浮力近似抵消。因此竖直向下方向主要受到水的阻力 $f = \frac{1}{2}C\rho S v^2$。
+
+设运动员质量为 $m$，将其等效为沿运动方向（竖直方向）长度为 $L$、垂直运动方向截面积为 $S$ 的柱体，则 $m = \rho S L$。取入水点为原点，竖直向下为 $y$ 轴正方向，运动方程为：
+\[
+m v\frac{\dd v}{\dd y} = -\frac{1}{2}C\rho S v^2 \implies \rho S L\frac{\dd v}{\dd y} = -\frac{1}{2}C\rho S v.
+\]
+约去 $\rho S$，分离变量并从入水点 $(y = 0, v = v_0)$ 积分到翻身点 $(y = h, v = v_1 = 2\,\mathrm{m/s})$：
+\[
+\int_{v_0}^{v_1} \frac{\dd v}{v} = -\frac{C}{2L}\int_0^h \dd y \implies h = \frac{2L}{C}\ln\frac{v_0}{v_1} = \frac{L}{C}\ln\frac{2gH}{v_1^2}.
+\]
+代入 $C = 0.5$、$v_0 = 14\,\mathrm{m/s}$、$v_1 = 2\,\mathrm{m/s}$：
+\[
+h = \frac{2L}{0.5}\ln\frac{14}{2} = 4L\ln 7 \approx 7.78\,L.
+\]
+若按女子跳水运动员直体入水时的等效长度 $L \approx 1.6\,\mathrm{m}$ 估算，则由此简单模型得出
+\[
+h \approx 7.78\times 1.6\,\mathrm{m} \approx \boxed{12.5\,\mathrm{m}}.
+\]
+\textbf{注：}国际泳联规定 $10\,\mathrm{m}$ 跳台跳水池的实际标准深度约为 $5\,\mathrm{m}$。本题简化模型得出偏大值的原因是：真实运动员在入水后很快屈身、划水并做翻身动作，使有效阻力系数 $C$ 和迎水截面积 $S$ 远大于直体压水花时的取值，同时实际入水时还存在空泡溃灭和附加水体质量等减速效应。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-10}{章末习题 · A 组}
+光滑的水平面上放一个大三角形木块, 在木块的光滑斜面上放一个小长方木块. 将两者从静止自由释放, 试利用平移惯性力建立小长方木块相对大三角形木块的动力学方程, 以协助判定小长方木块到达地面前是否会离开大木块.
+\begin{solution}
+设大三角形木块质量为 $M$，斜面倾角为 $\theta$（$0 < \theta < \pi/2$），小长方木块质量为 $m$。假设释放后小木块未离开斜面，大木块在光滑水平面上受小木块压力的水平分力作用，沿水平方向背离斜面下滑端做加速运动，加速度大小记为 $a_M$。
+
+\textbf{（1）大木块在地面惯性系中的动力学方程：}
+
+大木块水平方向只受小木块对它的正压力 $N' = N$ 的水平分力 $N\sin\theta$，故
+\[
+N\sin\theta = M a_M \implies a_M = \frac{N\sin\theta}{M}.
+\]
+
+\textbf{（2）小木块在随大木块平动的非惯性系中的动力学方程：}
+
+以大木块为非惯性参考系，建立沿斜面向下为 $x$ 轴、垂直斜面向上为 $y$ 轴的直角坐标系。小木块在该系中受三个力：重力 $mg$（竖直向下）、斜面支持力 $N$（沿 $+y$ 方向）以及平移惯性力 $F_i = m a_M$（水平指向斜面高处方向）。
+
+小木块相对大木块的动力学方程为：
+\[
+\begin{cases}
+m a_{rx} = mg\sin\theta + m a_M \cos\theta, \\
+m a_{ry} = N + m a_M \sin\theta - mg\cos\theta.
+\end{cases}
+\]
+
+\textbf{（3）判定小木块是否离开大木块：}
+
+若小木块紧贴斜面下滑，则 $a_{ry} = 0$。由 $y$ 方向方程及 $a_M = \frac{N\sin\theta}{M}$ 得：
+\[
+N + \frac{m}{M}N\sin^2\theta = mg\cos\theta \implies \boxed{N = \frac{Mmg\cos\theta}{M + m\sin^2\theta}}.
+\]
+顺带可得小木块相对斜面的加速度为：
+\[
+a_{rx} = g\sin\theta + \frac{N\sin\theta\cos\theta}{M} = \frac{(M + m)g\sin\theta}{M + m\sin^2\theta}.
+\]
+由于 $M, m > 0$ 且 $0 < \theta < \pi/2$ 时 $\cos\theta > 0$，支持力 $N$ 在整个下滑过程中始终是一个严格大于零的常量。因此，小长方木块在到达地面前\textbf{不会离开}大木块（与例题 2-2 结论一致）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-11}{章末习题 · A 组}
+车厢内的滑轮装置如图 2-47 所示, 滑轮固定不转动, 只是为轻绳提供光滑的接触. 物块 $A$ 与水平桌面间摩擦因数 $\mu=0.25$ , $A$ 的质量 $m_{A}=20\ kg$ , 物块 $B$ 的质量 $m_{B}=30\ kg$ . 今使车厢沿图示水平朝左方向匀加速运动, 加速度 $a_{0}=2\ m/s^{2}$ , 稳定后绳将倾斜不晃, 试求绳中张力 $T$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter2/fig2_47.tex}}\\[4pt]
+{\small 图 2-47（题 2-11）}
+\end{center}
+\begin{solution}
+取随车厢一起向左以加速度 $a_0 = 2\,\mathrm{m/s^2}$ 平动的非惯性参考系。在此系中，物块 $A$ 和 $B$ 均受到水平\textbf{向右}的平移惯性力，大小分别为 $m_A a_0$ 和 $m_B a_0$。
+
+\textbf{先判别物块 $A$ 是否相对车厢静止：}
+
+若 $A$、$B$ 均相对车厢静止，则对 $B$ 有 $T = m_B\sqrt{g^2 + a_0^2} = 30\sqrt{9.8^2 + 2^2} \approx 300\,\mathrm{N}$；此时 $A$ 受向右的力为 $T + m_A a_0 \approx 340\,\mathrm{N}$，远大于 $A$ 与桌面间的最大静摩擦力 $f_{\max} = \mu m_A g = 0.25\times 20\times 9.8 = 49\,\mathrm{N}$。因此\textbf{物块 $A$ 必定相对桌面向右加速滑动}！
+
+\textbf{稳定状态动力学求解：}
+
+由于绳不可伸长，且稳定后悬吊 $B$ 的绳段保持倾斜角 $\theta$（偏向竖直右方）不变，故 $A$ 相对桌面向右的加速度大小 $a$ 与 $B$ 相对车厢沿绳方向（斜向右下方）的加速度大小相等，同为 $a$。
+
+\begin{itemize}
+  \item 对物块 $A$（水平向右为正）：
+  \[
+  T + m_A a_0 - \mu m_A g = m_A a.
+  \]
+  \item 对物块 $B$：引入等效重力 $\bm g' = (a_0, -g)$，其大小为 $g' = \sqrt{g^2 + a_0^2}$，方向斜向右下方，与竖直方向夹角满足 $\tan\alpha = \frac{a_0}{g}$。垂直于绳方向 $B$ 无加速度，故稳定时绳必沿等效重力方向（$\theta = \alpha$）；沿绳方向（斜向右下方为正）：
+  \[
+  m_B g' - T = m_B a.
+  \]
+\end{itemize}
+
+联立上述两式消去加速度 $a$：
+\[
+\frac{T + m_A(a_0 - \mu g)}{m_A} = \frac{m_B g' - T}{m_B} \implies T\left(\frac{1}{m_A} + \frac{1}{m_B}\right) = g' - a_0 + \mu g,
+\]
+解得
+\[
+T = \frac{m_A m_B}{m_A + m_B}\bigl(\sqrt{g^2 + a_0^2} - a_0 + \mu g\bigr).
+\]
+代入数据 $m_A = 20\,\mathrm{kg}$、$m_B = 30\,\mathrm{kg}$、$\mu = 0.25$、$a_0 = 2\,\mathrm{m/s^2}$、$g = 9.8\,\mathrm{m/s^2}$：
+\[
+\sqrt{g^2 + a_0^2} = \sqrt{96.04 + 4} = \sqrt{100.04} \approx 10.00\,\mathrm{m/s^2},
+\]
+\[
+T = \frac{20\times 30}{20 + 30}\bigl(10.00 - 2 + 0.25\times 9.8\bigr) = 12\times 10.45\,\mathrm{N} \approx \boxed{125.4\,\mathrm{N}}.
+\]
+（检验：$a = g' - T/m_B = 10.00 - 4.18 = 5.82\,\mathrm{m/s^2} > 0$，假设完全自洽。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-12}{章末习题 · A 组}
+游乐场中的转笼是一个半径 3 $m$ 的直立圆筒, 可绕中央竖直轴旋转, 游客可背靠筒壁站立在水平踏板上, 筒壁上有粗糙的网纹以增大游客与筒壁之间的摩擦因数 $\mu$ . 当转速达到每分钟 30 转时, 游客脚下踏板脱落, 从转笼参考系考虑, 为使游客不会掉下落地, 试问 $\mu$ 至少为多大?
+\begin{solution}
+转笼的转速为 $n = 30\,\mathrm{r/min} = 0.5\,\mathrm{r/s}$，对应的角速度为
+\[
+\omega = 2\pi n = 2\pi\times 0.5 = \pi\,\mathrm{rad/s}.
+\]
+取随转笼一起匀速旋转的非惯性参考系。游客背靠筒壁相对转笼静止，受力分析如下：
+\begin{itemize}
+  \item 水平方向：沿径向向外的离心惯性力 $F_{\mathrm{c}} = m\omega^2 R$ 与筒壁给游客的法向支持力 $N$ 平衡，故
+  \[
+  N = m\omega^2 R.
+  \]
+  \item 竖直方向：游客所受重力 $mg$ 与筒壁向上的静摩擦力 $f$ 平衡，故
+  \[
+  f = mg.
+  \]
+\end{itemize}
+为使游客不致掉下落地，所需静摩擦力不得超过最大静摩擦力 $f_{\max} = \mu N$，即
+\[
+mg \le \mu m\omega^2 R \implies \mu \ge \frac{g}{\omega^2 R}.
+\]
+代入 $R = 3\,\mathrm{m}$、$\omega = \pi\,\mathrm{rad/s}$、$g = 9.8\,\mathrm{m/s^2}$：
+\[
+\mu_{\min} = \frac{9.8}{\pi^2\times 3} \approx \boxed{0.331}.
+\]
+因此摩擦因数 $\mu$ 至少为 $0.331$（约 $0.33$）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-13}{章末习题 · A 组}
+不计空气阻力, 近似计算小球从赤道上空 100 $m$ 高处自由下落时, 因受科里奥利力影响产生的落地偏东值. (数学处理时,可利用复合函数微商链锁法则： $\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}y}{\mathrm{d}u} \frac{\mathrm{d}u}{\mathrm{d}x}$)
+\begin{solution}
+在赤道上空释放点 $O$ 建立固连于地球的右手直角坐标系：$x$ 轴水平向东，$y$ 轴水平向北，$z$ 轴竖直向上，小球初始位于 $(0, 0, h)$。地球自转角速度矢量指向正北，即 $\bm\omega = (0, \omega, 0)$，其中 $\omega = \frac{2\pi}{T} = \frac{2\pi}{86400\,\mathrm{s}} \approx 7.27\times 10^{-5}\,\mathrm{rad/s}$。
+
+因 $\omega$ 很小，作为一级近似，忽略偏东速度引起的二次科里奥利力，小球下落速度近似为 $\bm v \approx (0, 0, -gt)$。则科里奥利力为：
+\[
+\bm F_{\mathrm{cor}} = -2m\bm\omega\times\bm v \approx -2m\begin{vmatrix}\bm e_x & \bm e_y & \bm e_z \\ 0 & \omega & 0 \\ 0 & 0 & -gt\end{vmatrix} = (2m\omega gt,\, 0,\, 0),
+\]
+沿 $+x$（向东）方向。
+
+向东方向的运动方程为：
+\[
+\frac{\dd^2 x}{\dd t^2} = 2\omega gt.
+\]
+利用复合函数链式法则（设下落深度 $u = h - z = \frac{1}{2}gt^2$，亦即直接从 $t$ 积分两次）：
+\[
+v_x = \frac{\dd x}{\dd t} = \omega g t^2 \quad (\text{初始 } v_x(0) = 0).
+\]
+按题示链式法则写出 $\frac{\dd x}{\dd u} = \frac{\dd x}{\dd t}\frac{\dd t}{\dd u}$：由 $u = \frac{1}{2}gt^2$ 得 $\frac{\dd u}{\dd t} = gt = \sqrt{2gu}$，故
+\[
+\frac{\dd x}{\dd u} = \frac{v_x}{\sqrt{2gu}} = \frac{2\omega u}{\sqrt{2gu}} = \omega\sqrt{\frac{2u}{g}}.
+\]
+对 $u$ 从 $0$ 积分到 $h$（初始 $x(0) = 0$）：
+\[
+x = \int_0^h \omega\sqrt{\frac{2u}{g}}\,\dd u = \frac{2}{3}\omega h\sqrt{\frac{2h}{g}}.
+\]
+代入 $h = 100\,\mathrm{m}$、$g = 9.8\,\mathrm{m/s^2}$、$\omega \approx 7.27\times 10^{-5}\,\mathrm{rad/s}$：
+\[
+x = \frac{2}{3}\times 7.27\times 10^{-5}\times 100\times\sqrt{\frac{200}{9.8}} \approx 0.0219\,\mathrm{m} \approx \boxed{2.2\,\mathrm{cm}}.
+\]
+（直接对 $t$ 积分同样得 $x = \frac{1}{3}\omega gt^3$，代入 $t = \sqrt{2h/g}$ 结果完全相同。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-14}{章末习题 · A 组}
+以角速度 $\omega$ 绕着过中心竖直轴匀速旋转的水平大圆盘上有一弦心距为 $d$ 的足够长直弦槽，槽内有一个质量 $m$ 的小物块从槽的中央 $O$ 处以初始相对速率 $v_{0}$ 沿槽运动。已知小物块与槽的侧壁光滑接触，与槽底间的摩擦因数为 $\mu$ 。试问 $\mu$ 为何值，小物块最终能停住？再设所给 $\mu$ 值能使小物块停住，试导出小物块滑动时槽的侧壁所受正压力大小 $N$ 与物块经过的路程 $x$ 之间的关系，并计算小物块通过的总路程 $s$ 。
+\begin{solution}
+取随大圆盘一起匀速旋转的非惯性参考系，以弦槽中点 $O$ 为原点，沿物块初始运动方向为 $x$ 轴，垂直于弦槽向外（远离盘心方向）为 $y$ 轴。则物块位于 $x$ 处时，相对盘心的位矢为 $\bm r = (x, d)$，速度为 $\bm v = (v, 0)$（停止前 $v = \dot{x} > 0$）。
+
+在旋转系中，物块在水平面内受以下力：
+\begin{itemize}
+  \item 离心惯性力：$\bm F_{\mathrm{c}} = m\omega^2\bm r = (m\omega^2 x,\, m\omega^2 d)$；
+  \item 科里奥利力：$\bm F_{\mathrm{cor}} = -2m\bm\omega\times\bm v$，大小 $2m\omega v$，方向垂直于弦槽（沿 $+y$ 或 $-y$，取决于圆盘转向与 $v_0$ 方向）；
+  \item 槽底的滑动摩擦力：$f = \mu mg$（沿 $-x$ 方向；因槽侧壁光滑，侧壁无摩擦）；
+  \item 槽侧壁的正压力：沿 $y$ 方向，大小记为 $N$。
+\end{itemize}
+
+\textbf{（1）沿槽运动方程与 $v(x)$ 关系：}
+
+由 $x$ 方向牛顿第二定律：
+\[
+m v\frac{\dd v}{\dd x} = m\omega^2 x - \mu mg.
+\]
+分离变量并从 $(x = 0, v = v_0)$ 积分到 $(x, v)$：
+\[
+\frac{1}{2}(v^2 - v_0^2) = \frac{1}{2}\omega^2 x^2 - \mu gx \implies v^2 = v_0^2 - 2\mu gx + \omega^2 x^2.
+\]
+
+\textbf{（2）物块最终能停住的条件：}
+
+物块能够停住，需满足方程 $v^2(x) = \omega^2 x^2 - 2\mu gx + v_0^2 = 0$ 有实正根。判别式要求：
+\[
+\Delta = (2\mu g)^2 - 4\omega^2 v_0^2 \ge 0 \implies \boxed{\mu \ge \frac{\omega v_0}{g}}.
+\]
+当物块第一次停下时，其位置为较小的正根：
+\[
+s = \frac{\mu g - \sqrt{\mu^2 g^2 - \omega^2 v_0^2}}{\omega^2} \le \frac{\mu g}{\omega^2}.
+\]
+此时沿槽向外的离心力分量为 $m\omega^2 s \le \mu mg$，不超过槽底最大静摩擦力，因此物块一旦停下就不会再次启动！
+
+\textbf{（3）槽侧壁所受正压力大小 $N(x)$：}
+
+垂直槽方向平衡给出 $N$ 需平衡离心力 $y$ 分量与科里奥利力之和。因题干未指明圆盘转向与 $v_0$ 的相对关系，科里奥利力可能与 $m\omega^2 d$ 同向或反向，故
+\[
+\boxed{N(x) = \bigl|m\omega^2 d \pm 2m\omega v(x)\bigr| = m\omega\left|\omega d \pm 2\sqrt{v_0^2 - 2\mu gx + \omega^2 x^2}\right|}.
+\]
+（其中“$+$”号对应科里奥利力与离心力垂槽分量同向的情形，“$-$”号对应反向的情形。）
+
+\textbf{（4）物块通过的总路程 $s$：}
+
+由（2）已得
+\[
+\boxed{s = \frac{\mu g - \sqrt{\mu^2 g^2 - \omega^2 v_0^2}}{\omega^2}}.
+\]
+\textbf{极限检验：}当圆盘不旋转（$\omega \to 0$）时，$\sqrt{\mu^2 g^2 - \omega^2 v_0^2} \approx \mu g - \frac{\omega^2 v_0^2}{2\mu g}$，故 $s \to \frac{v_0^2}{2\mu g}$，与静止水平面匀减速滑行距离完全一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-15}{章末习题 · A 组}
+半长轴为 $a$、半短轴为 $b$ 的椭圆，长轴端点处的曲率半径 $\rho=b^{2}/a$ .质量 $m$ 的人造卫星绕地球作椭圆运动, 近地点离地面的高度为 2R, 远地点离地面的高度为 3R, 其中 $R$ 是地球半径. 已知地球表面处重力加速度为 $g$, 试求人造卫星从远地点到近地点运行过程中, 地球万有引力给它的总冲量大小 $I$.
+\begin{solution}
+卫星轨道的近地点地心距和远地点地心距分别为：
+\[
+r_p = R + 2R = 3R, \qquad r_a = R + 3R = 4R.
+\]
+椭圆轨道的半长轴 $a$ 和半短轴 $b$ 分别为：
+\[
+a = \frac{r_p + r_a}{2} = \frac{7}{2}R, \qquad b = \sqrt{r_p r_a} = \sqrt{12}\,R.
+\]
+因此长轴端点（近地点与远地点）处的曲率半径为：
+\[
+\rho = \frac{b^2}{a} = \frac{12R^2}{\frac{7}{2}R} = \frac{24}{7}R.
+\]
+在近地点和远地点，卫星速度均垂直于万有引力方向，故万有引力全部提供法向加速度 $\frac{v^2}{\rho}$。利用地球表面重力加速度 $GM_{\mathrm{E}} = gR^2$：
+\begin{itemize}
+  \item 在近地点：$\frac{m v_p^2}{\rho} = \frac{mgR^2}{r_p^2} \implies v_p = \frac{R}{r_p}\sqrt{g\rho} = \frac{1}{3}\sqrt{\frac{24}{7}gR} = \sqrt{\frac{8}{21}gR}$；
+  \item 在远地点：$\frac{m v_a^2}{\rho} = \frac{mgR^2}{r_a^2} \implies v_a = \frac{R}{r_a}\sqrt{g\rho} = \frac{1}{4}\sqrt{\frac{24}{7}gR} = \sqrt{\frac{3}{14}gR}$。
+\end{itemize}
+
+由于卫星在远地点与近地点处的速度方向恰好相反，由动量定理，从远地点到近地点运行过程中地球万有引力给卫星的总冲量大小为：
+\[
+I = |\Delta\bm p| = m(v_p + v_a) = m\sqrt{gR}\left(\sqrt{\frac{8}{21}} + \sqrt{\frac{3}{14}}\right) = m\sqrt{gR}\cdot\frac{\sqrt{16} + \sqrt{9}}{\sqrt{42}} = m\sqrt{gR}\cdot\frac{7}{\sqrt{42}} = \boxed{m\sqrt{\frac{7}{6}gR}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-16}{章末习题 · A 组}
+光滑水平地面上有一个倾角 $\phi$ 、高 $H$ 、质量 $M$ 的劈形木块, 它的顶部有一质量 $m$ 的小物块, 两者间有摩擦. 开始时系统静止, 如图 2-48 所示, 而后小物块能够沿斜面下滑到底部, 试求过程中劈形木块在地面上通过的路程 $s$.
+
+\begin{center}
+\resizebox{0.47\textwidth}{!}{\input{figures/chapter2/fig2_48.tex}}\\[4pt]
+{\small 图 2-48（题 2-16）}
+\end{center}
+\begin{solution}
+取劈形木块 $M$ 与小物块 $m$ 组成的系统为研究对象。尽管 $m$ 与 $M$ 之间存在滑动摩擦力，但该摩擦力属于系统内力；水平地面光滑，系统在水平方向不受任何外力。
+
+因此，系统在水平方向动量守恒。又初始时刻系统静止，总水平动量恒为零，故在任意时刻均有
+\[
+M v_M + m v_m = 0,
+\]
+其中 $v_M$、$v_m$ 分别为劈形木块和小物块相对地面的水平速度分量（取向右为正）。
+
+对时间从释放到小物块滑至斜面底部积分，得水平位移满足：
+\[
+M \Delta x_M + m \Delta x_m = 0.
+\]
+如图 2-48 所示，小物块沿斜面向左下方滑到底部时，劈形木块向右移动了路程 $s$（即 $\Delta x_M = s$），而小物块相对劈形木块向左移动的水平距离为 $H\cot\phi$，因此小物块相对地面的水平位移为 $\Delta x_m = s - H\cot\phi$。
+
+代入上式：
+\[
+Ms + m(s - H\cot\phi) = 0 \implies (M + m)s = mH\cot\phi.
+\]
+解得劈形木块在地面上通过的路程为：
+\[
+\boxed{s = \frac{m}{M + m} H\cot\phi}.
+\]
+\textbf{说明：}只要小物块能滑到底部，该结果与斜面和物块间的摩擦因数 $\mu$ 无关（因摩擦力为内力，不改变水平质心位置）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-17}{章末习题 · A 组}
+炮车以仰角 $\alpha$ 发射一炮弹, 两者质量分别为 $M$ 和 $m$. 已知炮弹出口时相对地面速度大小为 $v$, 略去炮车与水平地面间的摩擦, 试求炮车反冲速度 $v_{0}$ .
+\begin{solution}
+取炮车和炮弹组成的系统为研究对象。发射过程中时间极短，且忽略炮车与水平地面间的摩擦，故系统在水平方向不受外力，水平动量守恒。
+
+发射前系统静止，总水平动量为零；发射后炮弹相对地面的水平速度分量为 $v\cos\alpha$，设炮车向相反方向反冲的速度大小为 $v_0$。由水平动量守恒：
+\[
+m v\cos\alpha - M v_0 = 0.
+\]
+解得炮车的反冲速度大小为：
+\[
+\boxed{v_0 = \frac{m}{M} v\cos\alpha}
+\]
+（方向水平向后，与炮弹水平射出方向相反）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-18}{章末习题 · A 组}
+平直轨道上停着一节质量 $M = 20m$ 的车厢, 车厢与铁轨间摩擦可略. 有 $N$ 名学生列队前行, 教员在最后, 每名学生的质量同为 $m$ . 当他们发现前面车厢时, 都以相同速度 $v_{0}$ 跑步, 每名学生在接近车厢时又以 $2v_{0}$ 速度跑着上车坐下, 教员却因跑步速度没有改变而恰好未能上车, 试求 $N$ .
+\begin{solution}
+取 $N$ 名学生与车厢组成的系统为研究对象。忽略车厢与铁轨间的摩擦，无论学生是一个个依次上车还是同时上车，系统在水平方向不受外力，总水平动量守恒。
+
+教员始终以速度 $v_0$ 跑步而\textbf{恰好未能上车}，说明当全部 $N$ 名学生都跑上车厢坐下后，车厢（含 $N$ 名学生）的速度恰好等于教员的跑步速度 $v_0$。
+
+由初、末状态水平动量守恒：
+\[
+N m(2v_0) + M\cdot 0 = (M + Nm) v_0.
+\]
+将 $M = 20m$ 代入并约去 $mv_0$：
+\[
+2N = 20 + N \implies \boxed{N = 20}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-19}{章末习题 · A 组}
+从喷泉中喷出的水柱, 把一个质量 $m$ 的圆筒倒顶在空中, 如图 2-49 所示. 水以恒定的速率 $v_{0}$ 从面积为 $S$ 的小孔喷出, 射向空中, 在冲击桶底后, 一半水附在桶底, 随即顺内壁流下, 其速度可略, 另一半水则以原速竖直溅下. 将水的密度记为 $\rho$ , 试求桶停留的高度 $H$.
+
+\begin{center}
+\resizebox{0.36\textwidth}{!}{\input{figures/chapter2/fig2_49.tex}}\\[4pt]
+{\small 图 2-49（题 2-19）}
+\end{center}
+\begin{solution}
+喷泉稳定喷水时，水柱在高度 $H$ 处的竖直向上速度为
+\[
+v = \sqrt{v_0^2 - 2gH}.
+\]
+尽管水柱上升过程中速度减小、截面积增大，但由连续性方程，单位时间内冲击桶底的水质量流量恒为
+\[
+\frac{\dd m_{\text{水}}}{\dd t} = \rho S v_0.
+\]
+取竖直向上为正方向，考察极短时间 $\dd t$ 内撞击桶底的水微元 $\dd m_{\text{水}} = \rho S v_0\,\dd t$：
+\begin{itemize}
+  \item 一半水（质量 $\frac{1}{2}\dd m_{\text{水}}$）附在桶底，速度由 $+v$ 变为 $0$，动量变化量为 $-\frac{1}{2}v\,\dd m_{\text{水}}$；
+  \item 另一半水（质量 $\frac{1}{2}\dd m_{\text{水}}$）以原速率竖直溅下，速度由 $+v$ 变为 $-v$，动量变化量为 $-\frac{1}{2}(2v)\,\dd m_{\text{水}} = -v\,\dd m_{\text{水}}$。
+\end{itemize}
+因此，由动量定理，桶底对水柱的作用力大小为
+\[
+F = \left|\frac{\Delta p_{\text{水}}}{\dd t}\right| = \frac{3}{2} v \frac{\dd m_{\text{水}}}{\dd t} = \frac{3}{2}\rho S v_0 v.
+\]
+由牛顿第三定律，水柱对圆筒向上的冲击力大小同为 $F$。圆筒悬停在空中处于平衡状态，故 $F = mg$：
+\[
+\frac{3}{2}\rho S v_0 v = mg \implies v = \frac{2mg}{3\rho S v_0}.
+\]
+代入 $v = \sqrt{v_0^2 - 2gH}$ 并解出高度 $H$：
+\[
+v_0^2 - 2gH = \frac{4m^2 g^2}{9\rho^2 S^2 v_0^2} \implies \boxed{H = \frac{v_0^2}{2g} - \frac{2m^2 g}{9\rho^2 S^2 v_0^2}}.
+\]
+（要求 $H \ge 0$，即喷射初速率需满足 $v_0^2 \ge \frac{2mg}{3\rho S}$，否则水柱不足以顶起圆筒。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-20}{章末习题 · A 组}
+质量 $m_{0}$ 、初速 $v_{0}$ 的无动力飞行器在太空尘埃中运动，运动过程中飞行器会吸附尘埃，吸附质量与路程成正比，比例系数为常量 $\alpha$ .
+
+(1) 确定飞行器停止前通过的总路程；
+
+(2) 确定飞行器运动速度与时间的关系.
+\begin{solution}
+设经过时间 $t$，飞行器通过的路程为 $x$，此时飞行器（含已吸附的静止太空尘埃）的总质量为
+\[
+m(x) = m_0 + \alpha x.
+\]
+由于飞行器无动力且在太空中不受外力，系统总动量守恒：
+\[
+m(x) v = m_0 v_0 \implies (m_0 + \alpha x) v = m_0 v_0.
+\]
+
+\textbf{（1）确定飞行器停止前通过的总路程：}
+
+由动量守恒直接可得速率与路程的关系：
+\[
+v(x) = \frac{m_0 v_0}{m_0 + \alpha x}.
+\]
+由于 $m_0, v_0, \alpha > 0$，对于任何有限路程 $x < +\infty$ 恒有 $v(x) > 0$；只有当 $x \to +\infty$ 时，$v(x) \to 0$。因此，飞行器在有限路程内\textbf{不会停止}，停止前通过的总路程为\textbf{无穷大（$s \to +\infty$）}。
+
+\textbf{（2）确定飞行器运动速度与时间的关系：}
+
+将 $v = \frac{\dd x}{\dd t}$ 代入动量守恒方程，分离变量：
+\[
+(m_0 + \alpha x)\,\dd x = m_0 v_0\,\dd t.
+\]
+从初始状态 $(t = 0, x = 0)$ 积分到 $(t, x)$：
+\[
+m_0 x + \frac{1}{2}\alpha x^2 = m_0 v_0 t.
+\]
+将上式配方整理为关于 $(m_0 + \alpha x)$ 的完全平方：
+\[
+\left(m_0 + \alpha x\right)^2 = m_0^2 + 2\alpha m_0 v_0 t = m_0^2\left(1 + \frac{2\alpha v_0}{m_0} t\right).
+\]
+开方（取正根）得 $m_0 + \alpha x = m_0\sqrt{1 + \frac{2\alpha v_0}{m_0} t}$，代回 $v = \frac{m_0 v_0}{m_0 + \alpha x}$ 即得速度随时间的变化关系：
+\[
+\boxed{v(t) = \frac{v_0}{\sqrt{1 + \dfrac{2\alpha v_0}{m_0} t}}}.
+\]
+\textbf{注：}从（2）式亦可直观看出，随着 $t \to +\infty$，$v(t) \sim t^{-1/2} \to 0$，而路程 $x(t) = \frac{m_0}{\alpha}\left(\sqrt{1 + \frac{2\alpha v_0}{m_0} t} - 1\right) \sim t^{1/2} \to +\infty$。原题第（1）问易使人误以为存在有限停程，严谨结果应指出总路程趋于无穷大。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-21}{章末习题 · A 组}
+长 $l$ 、质量线密度为 $\lambda$ 的匀质软绳，开始时两端 $A$ 和 $B$ 一起悬挂在固定点上。使 $B$ 端脱离悬挂点自由下落，当如图 2-50 所示， $B$ 端下落高度 $x < l$ 时，试求悬挂点所受拉力 $T$ 的大小。
+
+\begin{center}
+\resizebox{0.34\textwidth}{!}{\input{figures/chapter2/fig2_50.tex}}\\[4pt]
+{\small 图 2-50（题 2-21）}
+\end{center}
+\begin{solution}
+如图 2-50 所示，当 $B$ 端自由下落距离 $x$（$x < l$）时，软绳被底端弯折点分为两部分：
+\begin{itemize}
+  \item 右侧正在自由下落的一段长度为 $\frac{1}{2}(l - x)$，其速度大小为 $v = \sqrt{2gx}$；
+  \item 左侧已静止悬挂的一段长度为 $\frac{1}{2}(l + x)$，质量为 $m_1 = \frac{1}{2}\lambda(l + x)$。
+\end{itemize}
+（底端弯折处的弧长极小，其质量可忽略不计。）
+
+在随后极短时间 $\dd t$ 内，$B$ 端下落高度增加 $\dd x = v\,\dd t$，右侧将有一段长度为 $\frac{1}{2}\dd x$、质量为 $\dd m = \frac{1}{2}\lambda\,\dd x = \frac{1}{2}\lambda v\,\dd t$ 的软绳通过弯折处由向下速度 $v$ 急剧减速至静止，并入左侧静止段。
+
+取左侧静止段与该微元为研究对象，取竖直向上为正方向，应用动量定理：
+\[
+\bigl(T - m_1 g\bigr)\,\dd t = 0 - \bigl(-\dd m\, v\bigr) = \frac{1}{2}\lambda v^2\,\dd t.
+\]
+代入 $m_1 = \frac{1}{2}\lambda(l + x)$ 和 $v^2 = 2gx$：
+\[
+T = \frac{1}{2}\lambda(l + x)g + \frac{1}{2}\lambda(2gx) = \boxed{\frac{1}{2}\lambda g(l + 3x)}.
+\]
+\textbf{检验：}在刚释放瞬间 $x = 0$ 时，$T = \frac{1}{2}\lambda gl$，等于半根绳的重力；在 $B$ 端刚刚完全拉直瞬间 $x \to l^-$ 时，$T \to 2\lambda gl$，达到整根绳重力的 2 倍。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-22}{章末习题 · A 组}
+盛有水的两个桶 $A$, $B$ 用足够长的轻绳挂在无摩擦定滑轮两侧，$A$, $B$ 质量同为 $m_{0}$ ，已包括桶内水的质量 $m_{0}/2$ ，初始状态系统静止。如图 2-51 所示，某时刻开始 $A$ 桶内的水从桶底小孔无相对速度地流出，流出质量与时间成正比，比例系数为 $\alpha$ 。试求当 $A$ 桶内的水刚好流完时，$A$ 桶上升速度 $v_{e}$ 。
+
+\begin{center}
+\resizebox{0.19\textwidth}{!}{\input{figures/chapter2/fig2_51.tex}}\\[4pt]
+{\small 图 2-51（题 2-22）}
+\end{center}
+\begin{solution}
+在任意时刻 $t$，$A$ 桶（含剩余水）的总质量为
+\[
+m_A(t) = m_0 - \alpha t,
+\]
+而 $B$ 桶总质量恒为 $m_B = m_0$。水刚好流完的时刻为
+\[
+t_e = \frac{m_0/2}{\alpha} = \frac{m_0}{2\alpha}.
+\]
+
+因为 $A$ 桶内的水是从桶底小孔\textbf{无相对速度地流出}（即流出水滴离开瞬间与 $A$ 桶具有相同的速度，相对喷射速度 $u = 0$），所以漏水对 $A$ 桶不产生任何反冲推力！
+
+由此，任一时刻 $t$ 系统的加速度方程（设 $A$ 上升、$B$ 下降为正方向）由牛顿第二定律直接给出：
+\[
+\bigl(m_B + m_A(t)\bigr)a = \bigl(m_B - m_A(t)\bigr)g.
+\]
+代入 $m_A(t) = m_0 - \alpha t$、$m_B = m_0$，得
+\[
+a = \frac{\dd v}{\dd t} = \frac{\alpha t}{2m_0 - \alpha t}\,g = g\left(-1 + \frac{2m_0}{2m_0 - \alpha t}\right).
+\]
+从初始时刻 $t = 0$（$v = 0$）积分到 $t_e = \frac{m_0}{2\alpha}$（$v = v_e$）：
+\[
+v_e = g\int_0^{m_0/(2\alpha)} \left(-1 + \frac{2m_0}{2m_0 - \alpha t}\right)\dd t = g\left[-t - \frac{2m_0}{\alpha}\ln(2m_0 - \alpha t)\right]_0^{m_0/(2\alpha)}.
+\]
+代入上下限化简：
+\[
+v_e = g\left[-\frac{m_0}{2\alpha} + \frac{2m_0}{\alpha}\ln\frac{2m_0}{\frac{3}{2}m_0}\right] = \boxed{\frac{m_0 g}{\alpha}\left(2\ln\frac{4}{3} - \frac{1}{2}\right)}.
+\]
+（数值系数 $2\ln\frac{4}{3} - \frac{1}{2} \approx 0.0754 > 0$，表明 $A$ 桶确在加速上升，量纲为 $\frac{\mathrm{kg\cdot m/s^2}}{\mathrm{kg/s}} = \mathrm{m/s}$，完全正确。）
+\end{solution}
+\end{problem}
+
+\section*{习题 B 组}\addcontentsline{toc}{section}{习题 B 组}
+
+\begin{problem}{习题 2-23}{章末习题 · B 组}
+系统如图 2-52 所示, 滑轮与细绳的质量均可略, 绳不可伸长. 设系统所有部位都没有摩擦, 物体 $B$ 借助于固定在大滑块 $C$ 右侧的导轨被限定沿 $C$ 的右侧面运动, 试求大滑块 $C$ 的运动加速度 $a_{c}$ .
+
+\begin{center}
+\resizebox{0.48\textwidth}{!}{\input{figures/chapter2/fig2_52.tex}}\\[4pt]
+{\small 图 2-52（题 2-23）}
+\end{center}
+\begin{solution}
+如图 2-52 所示，物体 $B$ 下滑时拉动物体 $A$ 相对滑块 $C$ 向右滑动，同时大滑块 $C$（连同物体 $B$ 一起）在光滑水平地面上向左加速运动。
+
+设地面参考系中：
+\begin{itemize}
+  \item 大滑块 $C$ 向左的加速度大小为 $a_c$（因 $B$ 被导轨限定沿 $C$ 右侧面竖直运动，故 $B$ 的水平向左加速度亦为 $a_c$）；
+  \item 物体 $A$ 相对滑块 $C$ 向右的加速度大小为 $a_r$；因绳不可伸长，物体 $B$ 相对滑块 $C$（亦即相对地面）向下的加速度大小同为 $a_r$。
+\end{itemize}
+因此，物体 $A$ 相对地面向右的加速度为 $a_{Ax} = a_r - a_c$。
+
+设轻绳中的张力大小为 $T$。由系统各部分牛顿第二定律得：
+\begin{enumerate}
+  \item 对物体 $A$（水平向右为正）：
+  \[
+  T = m_A (a_r - a_c).
+  \]
+  \item 对物体 $B$（竖直向下为正）：
+  \[
+  m_B g - T = m_B a_r.
+  \]
+  \item 对 $A$、$B$、$C$ 组成的整体系统：水平方向无外力，总水平动量守恒，故质心水平加速度为零：
+  \[
+  m_A(a_r - a_c) - (m_B + m_C) a_c = 0 \implies m_A a_r = (m_A + m_B + m_C) a_c.
+  \]
+\end{enumerate}
+
+将第（1）、（2）两式相加消去张力 $T$：
+\[
+m_B g = (m_A + m_B) a_r - m_A a_c.
+\]
+把由第（3）式得到的 $a_r = \frac{m_A + m_B + m_C}{m_A} a_c$ 代入上式：
+\[
+m_B g = \left[\frac{(m_A + m_B)(m_A + m_B + m_C)}{m_A} - m_A\right] a_c = \frac{m_B^2 + 2m_A m_B + (m_A + m_B)m_C}{m_A}\,a_c.
+\]
+解得大滑块 $C$ 的加速度大小为：
+\[
+\boxed{a_c = \frac{m_A m_B g}{m_B^2 + 2m_A m_B + (m_A + m_B)m_C}}
+\]
+（方向水平向左）。
+
+\textbf{极限检验：}当 $m_C \to \infty$ 时，$a_c \to 0$；当 $m_A \to 0$ 或 $m_B \to 0$ 时，$a_c \to 0$；当 $m_C = 0$ 时，$a_c = \frac{m_A m_B g}{m_B^2 + 2m_A m_B} = \frac{m_A g}{m_B + 2m_A}$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-24}{章末习题 · B 组}
+如图 2-53 所示, $xy$ 平面是一绝缘水平面, $z$ 轴竖直向上, 在 $A(x_0,0,0)$ 处放置一电量为 $-q < 0$ , 质量可略的小物块, 物块与水平面间的摩擦因数为 $\mu$ , 物块与一细线相连, 细线的另一端 $B$ 穿过位于坐标原点 $O$ 的光滑小孔, 在水平面下方. 空间加一匀强电场, 场强 $E$ 的方向垂直于 $x$ 轴, 与 $z$ 轴夹角为 $\theta < \pi / 2$ , 且有 $\mu = \tan \theta$ . 今竖直向下缓慢拉动细线 $B$ 端, 使物块在水平面上移动过程的任一位置都可近似认为物块处于力平衡状态. 已知物块的移动轨迹是一条圆锥曲线, 试求其轨迹方程. (物块在电场中受力为 $F = -qE$ .)
+
+\begin{center}
+\resizebox{0.48\textwidth}{!}{\input{figures/chapter2/fig2_53.tex}}\\[4pt]
+{\small 图 2-53（题 2-24）}
+\end{center}
+\begin{solution}
+因为场强 $\bm E$ 垂直于 $x$ 轴、与 $+z$ 轴夹角为 $\theta < \pi/2$，设 $\bm E$ 位于 $yz$ 平面内（不妨取 $\bm E = E(0, -\sin\theta, \cos\theta)$；若 $\bm E$ 偏向 $+y$ 一侧，仅需将下述结果中 $y$ 反号，轨迹关于 $x$ 轴对称）。
+
+小物块带电量为 $-q$，所受电场力为
+\[
+\bm F = -q\bm E = (0,\; qE\sin\theta,\; -qE\cos\theta).
+\]
+物块质量可略，故在竖直方向水平面对它的正压力大小为 $N = qE\cos\theta$。滑动摩擦力大小为
+\[
+f = \mu N = \tan\theta\cdot qE\cos\theta = qE\sin\theta.
+\]
+记 $F_0 = qE\sin\theta$，则水平面内电场力分量 $\bm F_\parallel = F_0\bm e_y$ 与滑动摩擦力 $\bm f$ 的\textbf{大小恰好相等}：
+\[
+|\bm f| = |\bm F_\parallel| = F_0.
+\]
+
+在水平面内采用极坐标 $(r, \varphi)$（以 $O$ 为极点、$+x$ 轴为极轴），记径向单位矢量为 $\bm e_r$，横向单位矢量为 $\bm e_\varphi$，轨迹弧长增量为 $\dd s$，物块运动方向（切向）单位矢量为 $\bm e_t = \frac{\dd\bm r}{\dd s}$。
+
+缓慢拉动时，细线拉力 $\bm T = -T\bm e_r$，滑动摩擦力 $\bm f = -F_0\bm e_t$。水平面内准静态平衡方程为：
+\[
+\bm F_\parallel + \bm f + \bm T = \bm 0 \implies \bm e_t = \bm e_y - \frac{T}{F_0}\bm e_r.
+\]
+两边取模平方（利用 $|\bm e_t| = |\bm e_y| = |\bm e_r| = 1$ 且 $\bm e_y\cdot\bm e_r = \sin\varphi$）：
+\[
+1 = 1 - 2\frac{T}{F_0}\sin\varphi + \left(\frac{T}{F_0}\right)^2.
+\]
+拉动时细线张紧，取非零根得：
+\[
+\frac{T}{F_0} = 2\sin\varphi \quad (\varphi > 0).
+\]
+将 $\bm e_y = \sin\varphi\,\bm e_r + \cos\varphi\,\bm e_\varphi$ 和 $\frac{T}{F_0} = 2\sin\varphi$ 代回 $\bm e_t$ 表达式，得
+\[
+\bm e_t = \frac{\dd r}{\dd s}\bm e_r + r\frac{\dd\varphi}{\dd s}\bm e_\varphi = -\sin\varphi\,\bm e_r + \cos\varphi\,\bm e_\varphi.
+\]
+比较两分量得微分方程：
+\[
+\frac{\dd r}{\dd s} = -\sin\varphi, \qquad r\frac{\dd\varphi}{\dd s} = \cos\varphi.
+\]
+两式相除消去 $\dd s$：
+\[
+\frac{\dd r}{r} = -\tan\varphi\,\dd\varphi = \frac{\dd(\cos\varphi)}{\cos\varphi}.
+\]
+积分得 $r = C\cos\varphi$。代入初始条件 $A(x_0, 0, 0)$（即 $\varphi = 0$ 时 $r = x_0$），确定积分常数 $C = x_0$。故极坐标轨迹方程为
+\[
+r = x_0\cos\varphi \qquad \left(0 \le \varphi \le \frac{\pi}{2}\right).
+\]
+化为直角坐标方程（两边同乘 $r$）：
+\[
+x^2 + y^2 = x_0 x \iff \boxed{\left(x - \frac{x_0}{2}\right)^2 + y^2 = \left(\frac{x_0}{2}\right)^2} \quad (y \ge 0).
+\]
+这是一个圆心在 $\left(\frac{x_0}{2}, 0\right)$、半径为 $\frac{x_0}{2}$、过起点 $A(x_0, 0)$ 与小孔 $O(0, 0)$ 的半圆（圆是偏心率 $e = 0$ 的圆锥曲线；若 $\bm E$ 沿 $+y$ 偏斜，则为下半圆 $y \le 0$）。
+
+\textbf{注：}图 2-53 中坐标系 $(x, y, z)$ 与矢量 $\bm E$ 的透视示意不够规范：按标准右手系，$x$ 向右、$z$ 向上时 $y$ 应指向纸外（左下方）；且图中 $\bm E$ 画在 $xz$ 平面左侧，视觉上与题干“$\bm E$ 垂直于 $x$ 轴”不符。以上解答严格依据题干文字条件导出。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-25}{章末习题 · B 组}
+如图 2-54 所示, 平而薄的匀质圆板放在水平桌面上, 圆板绕着过中心 $O$ 的竖直轴旋转, $O$ 点沿桌面运动. 如果圆板与桌面间的摩擦因数处处相同, 试证圆板所受合摩擦力的方向必与 $O$ 点运动方向相反.
+
+\begin{center}
+\resizebox{0.32\textwidth}{!}{\input{figures/chapter2/fig2_54.tex}}\\[4pt]
+{\small 图 2-54（题 2-25）}
+\end{center}
+\begin{solution}
+设匀质圆板的半径为 $R$、面密度为 $\sigma$，圆板与桌面间的动摩擦因数为 $\mu$。
+
+在某瞬时，以圆心 $O$ 为原点建立平面直角坐标系 $Oxy$，使 $x$ 轴正向与圆心 $O$ 的瞬时速度 $\bm v_0$ 方向一致（即 $\bm v_0 = v_0\bm e_x$，$v_0 > 0$）。设圆板绕过 $O$ 点的竖直轴以角速度 $\bm\omega = \omega\bm e_z$ 逆时针旋转（顺时针情形完全对称）。
+
+在圆板上取极坐标 $(r, \theta)$ 处的面元 $\dd S = r\,\dd r\,\dd\theta$，其质量为 $\dd m = \sigma r\,\dd r\,\dd\theta$。该面元相对于桌面的瞬时速度为：
+\[
+\bm v = \bm v_0 + \bm\omega\times\bm r = (v_0 - \omega r\sin\theta,\; \omega r\cos\theta),
+\]
+其速率为
+\[
+v(r, \theta) = \sqrt{v_0^2 + \omega^2 r^2 - 2v_0\omega r\sin\theta}.
+\]
+该面元受到桌面施加的滑动摩擦力为
+\[
+\dd\bm f = -\mu g\,\dd m\,\frac{\bm v}{v} = -\mu g\sigma r\,\dd r\,\dd\theta\,\frac{\bm v}{v}.
+\]
+
+\textbf{（1）证明合摩擦力的 $y$ 分量恒为零：}
+\[
+f_y = -\mu g\sigma \int_0^R r\,\dd r \int_0^{2\pi} \frac{\omega r\cos\theta}{\sqrt{v_0^2 + \omega^2 r^2 - 2v_0\omega r\sin\theta}}\,\dd\theta.
+\]
+作变量代换或利用对称性：对内积分，关于 $\theta = \frac{\pi}{2}$ 与 $\theta = \frac{3\pi}{2}$，满足 $\sin(\pi - \theta) = \sin\theta$，而 $\cos(\pi - \theta) = -\cos\theta$。因此被积函数在 $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ 与 $\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$ 两段上的积分互为相反数，恒有
+\[
+\int_0^{2\pi} \frac{\omega r\cos\theta}{\sqrt{v_0^2 + \omega^2 r^2 - 2v_0\omega r\sin\theta}}\,\dd\theta = 0 \implies f_y = 0.
+\]
+
+\textbf{（2）证明合摩擦力的 $x$ 分量恒为负值：}
+\[
+f_x = -\mu g\sigma \int_0^R r\,\dd r \int_0^{2\pi} \frac{v_0 - \omega r\sin\theta}{\sqrt{v_0^2 + \omega^2 r^2 - 2v_0\omega r\sin\theta}}\,\dd\theta.
+\]
+将内积分中 $\theta \in [0, \pi]$ 与 $2\pi - \theta \in [\pi, 2\pi]$ 配对相加（利用 $\sin(2\pi - \theta) = -\sin\theta$）：
+\[
+f_x = -\mu g\sigma \int_0^R r\,\dd r \int_0^{\pi} \left[\frac{v_0 - a}{\sqrt{c - 2v_0 a}} + \frac{v_0 + a}{\sqrt{c + 2v_0 a}}\right]\dd\theta,
+\]
+其中简记 $a = \omega r\sin\theta \ge 0$，$c = v_0^2 + \omega^2 r^2$。
+
+考察方括号内的被积函数 $I(r, \theta)$：
+\begin{itemize}
+  \item 若 $v_0 \ge a$，两项均非负且第二项严格大于零，故 $I > 0$；
+  \item 若 $v_0 < a$，需比较 $\frac{a + v_0}{\sqrt{c + 2v_0 a}}$ 与 $\frac{a - v_0}{\sqrt{c - 2v_0 a}}$ 的大小。将两式平方并通分，分子之差为：
+  \[
+  (a + v_0)^2(c - 2v_0 a) - (a - v_0)^2(c + 2v_0 a) = 4v_0 a(c - a^2 - v_0^2) = 4v_0 a\omega^2 r^2\cos^2\theta \ge 0,
+  \]
+  且除孤立点 $\theta = \pi/2$ 外严格大于零，故同样有 $I > 0$。
+\end{itemize}
+因此整个二重积分严格大于零，从而恒有 $f_x < 0$。
+
+综合（1）、（2），圆板所受合摩擦力 $\bm f = (f_x, 0)$，其中 $f_x < 0$，即方向必与圆心 $O$ 的运动方向 $\bm v_0$ 相反。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-26}{章末习题 · B 组}
+质量同为 $m$ 的两个小球, 各自在空气中以速率 $v$ 运动时所受阻力大小为 $f = \alpha mv$ , 其中 $\alpha$ 是一个常量. 使两球位于同一竖直线上, 球 1 在球 2 上方 $h$ 处, 球 2 离地足够高, 在自由释放球 1 的同时, 以初速度 $v_0$ 将球 2 竖直向上抛出. 试问经多长时间 $t_0$ , 两球相遇?
+\begin{solution}
+以球 2 的抛出点为坐标原点 $O$，竖直向上为 $y$ 轴正方向。因空气阻力均为 $\bm f = -\alpha m\bm v$（与速度成正比），两球在空中的运动方程分别为：
+\[
+\begin{cases}
+m\ddot{y}_1 = -mg - \alpha m\dot{y}_1, & y_1(0) = h,\; \dot{y}_1(0) = 0, \\
+m\ddot{y}_2 = -mg - \alpha m\dot{y}_2, & y_2(0) = 0,\; \dot{y}_2(0) = v_0.
+\end{cases}
+\]
+定义两球的相对高度 $\Delta y = y_1 - y_2$。将两式相减并约去 $m$，重力项恰好完全抵消：
+\[
+\ddot{\Delta y} = -\alpha\,\dot{\Delta y}, \qquad \Delta y(0) = h, \quad \dot{\Delta y}(0) = -v_0.
+\]
+（这是一个简单的一阶常系数线性微分方程。）
+
+对相对速度 $\Delta v = \dot{\Delta y}$ 积分：
+\[
+\frac{\dd(\Delta v)}{\Delta v} = -\alpha\,\dd t \implies \Delta v(t) = -v_0 \mathrm{e}^{-\alpha t}.
+\]
+再对时间从 $0$ 积分到 $t$：
+\[
+\Delta y(t) - h = \int_0^t \bigl(-v_0\mathrm{e}^{-\alpha t'}\bigr)\,\dd t' = -\frac{v_0}{\alpha}\bigl(1 - \mathrm{e}^{-\alpha t}\bigr).
+\]
+两球相遇的条件是 $\Delta y(t_0) = 0$，即：
+\[
+h = \frac{v_0}{\alpha}\bigl(1 - \mathrm{e}^{-\alpha t_0}\bigr) \implies \mathrm{e}^{-\alpha t_0} = 1 - \frac{\alpha h}{v_0}.
+\]
+解得两球相遇所需时间为：
+\[
+\boxed{t_0 = \frac{1}{\alpha}\ln\frac{v_0}{v_0 - \alpha h}}.
+\]
+\textbf{讨论与极限检验：}
+\begin{itemize}
+  \item 相遇条件：必须满足 $v_0 > \alpha h$（否则球 2 在空中始终无法追上球 1）；
+  \item 无阻力极限：当 $\alpha \to 0$ 时，利用 $\ln(1 - \varepsilon) \approx -\varepsilon$，得 $t_0 = -\frac{1}{\alpha}\ln\left(1 - \frac{\alpha h}{v_0}\right) \to \frac{h}{v_0}$，与无阻力时相对匀速相遇时间完全一致。
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-27}{章末习题 · B 组}
+在静止的车厢内有一辐角为 $\theta (0 < \theta < 90^{\circ})$ 的圆锥摆，当摆球处于图 2-55 的最左位置时车厢开始以常量 $a$ 向右作水平匀加速运动.试问摆球相对车厢能否恰好从此时刻开始，以某 $\theta^{\prime}(0 < \theta^{\prime} < 90^{\circ})$ 为辐角作圆锥摆运动？
+
+\begin{center}
+\resizebox{0.47\textwidth}{!}{\input{figures/chapter2/fig2_55.tex}}\\[4pt]
+{\small 图 2-55（题 2-27）}
+\end{center}
+\begin{solution}
+设摆长为 $l$，摆球质量为 $m$。
+
+\textbf{（1）加速前（静止车厢内）：}
+
+摆球在竖直重力场 $\bm g$ 中以辐角 $\theta$ 做圆锥摆运动，在最左位置时的速度方向垂直于纸面，大小为 $v_0$。由圆锥摆运动方程：
+\[
+\frac{m v_0^2}{l\sin\theta} = mg\tan\theta \implies v_0 = \sqrt{gl\sin\theta\tan\theta}.
+\]
+
+\textbf{（2）车厢开始向右以加速度 $a$ 匀加速后的瞬间：}
+
+取随车厢平动的非惯性参考系。摆球处于恒定的等效重力场 $\bm g' = \bm g - \bm a$ 中，等效重力加速度大小为
+\[
+g' = \sqrt{g^2 + a^2} = \frac{g}{\cos\beta},
+\]
+方向向左下方倾斜，与竖直方向的夹角为 $\beta = \arctan\frac{a}{g}$（$0 < \beta < 90^\circ$）。
+
+在车厢启动瞬间，摆球位置与速度均不发生突变：
+\begin{itemize}
+  \item 摆线与新等效竖直线 $\bm g'$ 的夹角为 $\theta' = |\theta - \beta|$；
+  \item 摆球速度 $v_0$ 仍然垂直于由悬点、摆球和新等效竖直线 $\bm g'$ 所确定的平面（均垂直于纸面）。
+\end{itemize}
+因此，摆球能否恰好从此时刻起以辐角 $\theta'$ 作等效圆锥摆运动，唯一取决于其瞬时速率 $v_0$ 是否恰好等于等效圆锥摆所需的速率 $v_0' = \sqrt{g' l \sin\theta'\tan\theta'}$，即：
+\[
+g\sin\theta\tan\theta = g'\sin\theta'\tan\theta' \iff \frac{\sin^2\theta}{\cos\theta} = \frac{\sin^2|\theta - \beta|}{\cos\beta\cos|\theta - \beta|}.
+\]
+
+\textbf{（3）分情况讨论方程解的存在性：}
+\begin{itemize}
+  \item \textbf{若 $\beta = \theta$（即 $a = g\tan\theta$）：}$\theta' = 0$，不符合 $0 < \theta' < 90^\circ$（摆球将在垂直等效竖直线的方向起摆，做摆动而非圆锥摆）。
+  \item \textbf{若 $0 < \beta < \theta$（即 $0 < a < g\tan\theta$）：}$\theta' = \theta - \beta \in (0, \theta)$。此时有 $\sin^2(\theta - \beta) < \sin^2\theta$，同时利用积化和差：
+  \[
+  \cos\beta\cos(\theta - \beta) = \frac{1}{2}\bigl[\cos\theta + \cos(\theta - 2\beta)\bigr] > \cos\theta \quad (\text{因 } |\theta - 2\beta| < \theta < \pi/2).
+  \]
+  故恒有 $\frac{\sin^2(\theta - \beta)}{\cos\beta\cos(\theta - \beta)} < \frac{\sin^2\theta}{\cos\theta}$，\textbf{严格无解}！
+  \item \textbf{若 $\theta < \beta < \frac{\pi}{2}$（即 $a > g\tan\theta$）：}$\theta' = \beta - \theta \in (0, \frac{\pi}{2} - \theta)$。考察右端函数
+  \[
+  f(\beta) = \frac{\sin^2(\beta - \theta)}{\cos\beta\cos(\beta - \theta)}.
+  \]
+  当 $\beta \to \theta^+$ 时，$f(\beta) \to 0$；当 $\beta \to \left(\frac{\pi}{2}\right)^-$ 时，$\cos\beta \to 0^+$，故 $f(\beta) \to +\infty$。又 $f(\beta)$ 在 $(\theta, \frac{\pi}{2})$ 上严格单调递增且连续，由介值定理，\textbf{必存在唯一的 $\beta \in (\theta, \frac{\pi}{2})$}（即唯一确定的加速度 $a = g\tan\beta > g\tan\theta$），使 $f(\beta) = \frac{\sin^2\theta}{\cos\theta}$。
+\end{itemize}
+
+\textbf{结论：}对于给定的 $\theta$ 和任意给定的 $a$，一般\textbf{不能}；但\textbf{若恰当地选取加速度 $a > g\tan\theta$}，使得满足方程
+\[
+\boxed{\frac{\sin^2\theta}{\cos\theta} = \frac{\sin^2(\beta - \theta)}{\cos\beta\cos(\beta - \theta)} \quad \left(\tan\beta = \frac{a}{g},\; \beta > \theta\right)}
+\]
+则摆球\textbf{能够}恰好从此时刻开始，以辐角 $\theta' = \beta - \theta$ 作等效圆锥摆运动。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-28}{章末习题 · B 组}
+盛满同种液体的大容器以恒定的角速度 $\omega$ 绕着一固定轴旋转, 稳定后设液体密度 $\rho_{0}$ 仍可近似认为处处相同.
+
+(1)如图 2-56 所示，在容器中以转轴与某旋转平面交点为坐标原点，设置径向坐标轴 $x$ ，沿 $x$ 方向取一细长条液柱，它的两端坐标分别为 $x_{1}$ 和 $x_{2}$ ，并且 $x_{2} > x_{1} \gg (x_{2} - x_{1})$ ，截面积同为 $S$ ，试求此液柱所受离心力 $\pmb{F}_{\mathrm{c}}$
+
+(2) 不计重力, 计算 $x$ 处液体压强 $p(x)$ ;
+
+(3) 将图 2-56 中的细液柱置换为外加的固态或液态细柱体, 不计重力, 计算它受到的 $\rho_{0}$ 液体施加的浮力 $F$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter2/fig2_56.tex}}\\[4pt]
+{\small 图 2-56（题 2-28）}
+\end{center}
+\begin{solution}
+\textbf{（1）细长条液柱所受离心力 $\bm F_{\mathrm{c}}$：}
+
+在坐标 $x$ 处截取长度为 $\dd x$ 的微元液柱，其质量为 $\dd m = \rho_0 S\,\dd x$。该微元在旋转参考系中所受离心惯性力沿 $+x$ 方向，大小为 $\dd F_{\mathrm{c}} = \dd m\,\omega^2 x = \rho_0 S\omega^2 x\,\dd x$。
+
+对整个液柱从 $x_1$ 积分到 $x_2$：
+\[
+F_{\mathrm{c}} = \int_{x_1}^{x_2} \rho_0 S\omega^2 x\,\dd x = \frac{1}{2}\rho_0 S\omega^2 (x_2^2 - x_1^2).
+\]
+写成矢量形式（$\bm e_x$ 为径向向外单位矢量）：
+\[
+\boxed{\bm F_{\mathrm{c}} = \frac{1}{2}\rho_0 S\omega^2(x_2^2 - x_1^2)\bm e_x}.
+\]
+（因 $x_2 > x_1 \gg (x_2 - x_1)$，亦可写作 $\bm F_{\mathrm{c}} = \rho_0 S\omega^2 \bar{x}(x_2 - x_1)\bm e_x$，其中 $\bar{x} = \frac{x_1 + x_2}{2} \approx x_1$。）
+
+\textbf{（2）不计重力时 $x$ 处的液体压强 $p(x)$：}
+
+取一段长度 $\dd x$、截面积 $S$ 的液柱微元，相对静止时其两侧压力差与离心力平衡：
+\[
+\bigl[p(x + \dd x) - p(x)\bigr]S = \rho_0 S\omega^2 x\,\dd x \implies \frac{\dd p}{\dd x} = \rho_0\omega^2 x.
+\]
+从转轴 $x = 0$（设压强为 $p_0 = p(0)$）积分到 $x$：
+\[
+\int_{p_0}^{p(x)} \dd p = \int_0^x \rho_0\omega^2 x'\,\dd x' \implies \boxed{p(x) = p_0 + \frac{1}{2}\rho_0\omega^2 x^2}.
+\]
+
+\textbf{（3）置换后细柱体所受液体的浮力 $F$：}
+
+不计重力时，容器内液体压强分布 $p(x)$ 仅由旋转产生，不受所置换细柱体材质的影响。因此细柱体所受液体施加的浮力即为其两端面所受液体压力之合力：
+\[
+F = \bigl[p(x_2) - p(x_1)\bigr]S = \boxed{\frac{1}{2}\rho_0 S\omega^2(x_2^2 - x_1^2)}
+\]
+（方向沿 $-x$ 方向，即\textbf{指向转轴}，恰好等于被排开的同体积液体所受离心力 $\bm F_{\mathrm{c}}$ 的反力，体现了旋转参考系中的阿基米德原理）。
+
+\textbf{注：}图 2-56 中 $\omega$ 的旋转箭头画在 $x$ 轴右端，视觉上易被误解为绕 $x$ 轴自转，实际应表示 $x$ 轴（及液体）绕过 $O$ 点且垂直于 $x$ 轴的固定轴旋转。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-29}{章末习题 · B 组}
+如图 2-57 所示, 质量 $m_{1}$ 的航天飞机 $A$ 绕地球作匀速圆周运动, 轨道半径 $R$ , 从航天飞机伸出长 $L \ll R$ 的刚性杆, 杆端固定质量 $m_{2} \ll m_{1}$ 的卫星 $S$ . $A-S$ 系统的位置用 $\alpha$ 角表示, $\alpha$ 是杆与 $A$ 和地心连线之间的夹角. 试求 $A-S$ 系统的平衡位置, 并讨论平衡的稳定性. (稍偏离平衡位置, 静态下若有返回趋势者称为稳定平衡, 有远离趋势者称为不稳定平衡, 能停留者称为随遇平衡.)
+
+\begin{center}
+\resizebox{0.46\textwidth}{!}{\input{figures/chapter2/fig2_57.tex}}\\[4pt]
+{\small 图 2-57（题 2-29）}
+\end{center}
+\begin{solution}
+因 $m_2 \ll m_1$，系统的运动轨道与角速度由航天飞机 $A$ 决定：
+\[
+\omega^2 = \frac{GM_{\mathrm{E}}}{R^3}.
+\]
+取随航天飞机 $A$ 一起绕地心匀速转动的非惯性参考系，以 $A$ 为原点建立直角坐标系：$x$ 轴沿地心指向 $A$ 的方向（故“至地心”方向为 $-x$），$y$ 轴在轨道平面内垂直于 $x$ 轴（指向航天飞机运动方向的反方向，与图 2-57 一致）。
+
+卫星 $S$ 的坐标为 $(x, y) = (-L\cos\alpha,\, L\sin\alpha)$，其到地心的位矢为 $\bm r_S = (R + x,\, y) = (R - L\cos\alpha,\, L\sin\alpha)$。
+
+在旋转参考系中，卫星 $S$ 除受刚性杆的作用力外，还受到地球万有引力 $\bm F_g$ 与绕地心转动的离心惯性力 $\bm F_{\mathrm{c}}$ 之和（即重力梯度力）：
+\[
+\bm F_{\mathrm{eff}} = -\frac{GM_{\mathrm{E}} m_2}{r_S^3}\bm r_S + m_2\omega^2\bm r_S.
+\]
+利用 $L \ll R$ 对 $\frac{1}{r_S^3}$ 做一阶展开：
+\[
+\frac{1}{r_S^3} = \bigl[(R + x)^2 + y^2\bigr]^{-3/2} \approx \frac{1}{R^3}\left(1 - \frac{3x}{R}\right).
+\]
+代入 $\omega^2 = \frac{GM_{\mathrm{E}}}{R^3}$ 并保留到 $L/R$ 的一阶小量：
+\[
+\bm F_{\mathrm{eff}} \approx -m_2\omega^2\left(1 - \frac{3x}{R}\right)\bigl((R + x)\bm e_x + y\bm e_y\bigr) + m_2\omega^2\bigl((R + x)\bm e_x + y\bm e_y\bigr) \approx 3m_2\omega^2 x\,\bm e_x.
+\]
+（可见垂直于地心连线的 $y$ 分量在一阶近似下完全抵消。）
+
+将 $x = -L\cos\alpha$ 代入，得：
+\[
+\bm F_{\mathrm{eff}} = -3m_2\omega^2 L\cos\alpha\,\bm e_x.
+\]
+杆对卫星的力总沿杆方向，决定系统平衡与否的是 $\bm F_{\mathrm{eff}}$ 在垂直于杆方向（取 $\alpha$ 增大的方向 $\bm e_\alpha = (\sin\alpha, \cos\alpha)$）的分量：
+\[
+F_\alpha = \bm F_{\mathrm{eff}}\cdot\bm e_\alpha = -3m_2\omega^2 L\cos\alpha\sin\alpha = -\frac{3}{2}m_2\omega^2 L\sin(2\alpha).
+\]
+
+\textbf{（1）平衡位置：}令 $F_\alpha = 0$，即 $\sin(2\alpha) = 0$，得到四个平衡位置：
+\[
+\boxed{\alpha = 0,\quad \frac{\pi}{2},\quad \pi,\quad \frac{3\pi}{2}}.
+\]
+
+\textbf{（2）平衡稳定性讨论：}
+
+考察回复力矩方向（即导数 $\frac{\dd F_\alpha}{\dd\alpha} = -3m_2\omega^2 L\cos(2\alpha)$ 的符号）：
+\begin{itemize}
+  \item 当 $\alpha = 0$ 或 $\alpha = \pi$（杆沿径向，即卫星位于航天飞机的正下方或正上方）时，$\cos(2\alpha) = +1$，故 $\frac{\dd F_\alpha}{\dd\alpha} = -3m_2\omega^2 L < 0$。稍偏离平衡位置时，回复力 $F_\alpha$ 指向平衡位置，为\textbf{稳定平衡}；
+  \item 当 $\alpha = \frac{\pi}{2}$ 或 $\alpha = \frac{3\pi}{2}$（杆沿轨道切线方向）时，$\cos(2\alpha) = -1$，故 $\frac{\dd F_\alpha}{\dd\alpha} = +3m_2\omega^2 L > 0$。稍偏离平衡位置时，切向力使偏离继续增大，为\textbf{不稳定平衡}。
+\end{itemize}
+（这就是航天器“重力梯度稳定”技术的基本原理。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-30}{章末习题 · B 组}
+不计空气阻力, 近似计算小球从北半球纬度 $\psi$ 上空 $h$ 处自由下落 ( $h \ll R$ (地球半径)), 因受科里奥利力影响产生的落地偏移值.
+\begin{solution}
+在北半球纬度 $\psi$ 处的释放点建立固连于地球的局部右手直角坐标系：$x$ 轴水平向东，$y$ 轴水平向北，$z$ 轴竖直向上。小球初始位于 $(0, 0, h)$。
+
+地球自转角速度矢量 $\bm\omega$ 指向北天极，在该坐标系中的分量为：
+\[
+\bm\omega = (0,\; \omega\cos\psi,\; \omega\sin\psi).
+\]
+忽略二次小量（$\omega^2$ 项），将小球下落速度近似为自由落体速度 $\bm v \approx (0, 0, -gt)$。则科里奥利力为：
+\[
+\bm F_{\mathrm{cor}} = -2m\bm\omega\times\bm v \approx -2m\begin{vmatrix}\bm e_x & \bm e_y & \bm e_z \\ 0 & \omega\cos\psi & \omega\sin\psi \\ 0 & 0 & -gt\end{vmatrix} = (2m\omega gt\cos\psi,\; 0,\; 0).
+\]
+可见一级近似下科里奥利力完全指向正东（$+x$ 方向），南北方向无偏移。
+
+水平向东的运动方程为：
+\[
+\frac{\dd^2 x}{\dd t^2} = 2\omega gt\cos\psi.
+\]
+结合初始条件 $x(0) = 0$、$\dot{x}(0) = 0$，对时间积分两次：
+\[
+\dot{x}(t) = \omega g t^2\cos\psi, \qquad x(t) = \frac{1}{3}\omega g t^3\cos\psi.
+\]
+将自由落体总时间 $t = \sqrt{\frac{2h}{g}}$ 代入，即得落地偏东值：
+\[
+\boxed{x = \frac{1}{3}\omega g\left(\frac{2h}{g}\right)^{3/2}\cos\psi = \frac{2}{3}\omega h\cos\psi\sqrt{\frac{2h}{g}}}.
+\]
+\textbf{检验：}当纬度 $\psi = 0$（赤道）时，退化为习题 2-13 的结果 $\frac{2}{3}\omega h\sqrt{\frac{2h}{g}}$；当 $\psi = 90^\circ$（北极）时，偏移值为 $0$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-31}{章末习题 · B 组}
+如图 2-58 所示, 四个质量同为 $m$ 的小球, 用长度相同且不可伸长的轻绳连结成菱形 $ABCD$ , 静放在光滑的水平面上. 今突然给小球 $A$ 一个历时极短沿 $CA$ 方向的冲击, 使 $A$ 获得速度 $v$ . 已知 $\angle BAD = 2\alpha \left( \alpha < \frac{\pi}{4} \right)$ , 试求系统受冲击后瞬间具有的动量 $p$ 以及 $B, C, D$ 球各自速度 $v_B, v_C, v_D$ .
+
+\begin{center}
+\resizebox{0.49\textwidth}{!}{\input{figures/chapter2/fig2_58.tex}}\\[4pt]
+{\small 图 2-58（题 2-31）}
+\end{center}
+\begin{solution}
+如图 2-58 所示，取沿 $CA$ 方向（向左）为 $x$ 轴正方向，垂直于 $AC$ 向上（由 $B$ 指向 $D$）为 $y$ 轴正方向。
+
+冲击瞬间各绳均可能受到张力冲量。由菱形对称性：
+\begin{itemize}
+  \item 绳 $AB$ 与 $AD$ 的张力冲量大小相等，记为 $J_1$；
+  \item 绳 $BC$ 与 $DC$ 的张力冲量大小相等，记为 $J_2$（暂设 $J_2 > 0$，随后检验）；
+  \item 小球 $C$ 只能沿 $x$ 轴运动，速度为 $(v_C, 0)$；
+  \item 小球 $B$、$D$ 的速度分量对称，记为 $B(v_x, v_y)$、$D(v_x, -v_y)$（其中 $v_x, v_y > 0$，$B$ 向左上方靠近 $AC$ 轴运动）。
+\end{itemize}
+
+\textbf{（1）动量定理方程（对 $B$、$C$ 球）：}
+\[
+\begin{cases}
+m v_x = (J_1 - J_2)\cos\alpha, \\
+m v_y = (J_1 + J_2)\sin\alpha, \\
+m v_C = 2 J_2 \cos\alpha.
+\end{cases}
+\]
+由前两式消去 $J_1$：
+\[
+\frac{v_y}{\sin\alpha} - \frac{v_x}{\cos\alpha} = \frac{2J_2}{m} = \frac{v_C}{\cos\alpha} \implies v_y = (v_x + v_C)\tan\alpha.
+\]
+
+\textbf{（2）轻绳不可伸长运动学约束：}
+
+沿绳方向两端球的速度投影必须相等：
+\begin{itemize}
+  \item 绳 $AB$（方向矢量 $(\cos\alpha, -\sin\alpha)$）：
+  \[
+  v\cos\alpha = v_x\cos\alpha - v_y\sin\alpha \implies (v - v_x)\cos\alpha = v_y\sin\alpha;
+  \]
+  \item 绳 $BC$（由 $B$ 指向 $C$ 的单位方向矢量为 $(-\cos\alpha, \sin\alpha)$）：
+  \[
+  \bm v_B\cdot(-\cos\alpha, \sin\alpha) = \bm v_C\cdot(-\cos\alpha, \sin\alpha) \implies -v_x\cos\alpha + v_y\sin\alpha = -v_C\cos\alpha,
+  \]
+  即 $(v_x - v_C)\cos\alpha = v_y\sin\alpha$。
+\end{itemize}
+
+\textbf{（3）联立求解：}
+
+比较两绳约束方程得：
+\[
+v - v_x = v_x - v_C \implies v_C = 2v_x - v.
+\]
+将其代入 $v_y = (v_x + v_C)\tan\alpha = (3v_x - v)\tan\alpha$，再代入绳 $AB$ 约束 $(v - v_x)\cos\alpha = (3v_x - v)\tan\alpha\sin\alpha$：
+\[
+(v - v_x)\cos^2\alpha = (3v_x - v)\sin^2\alpha \implies v(\cos^2\alpha + \sin^2\alpha) = v_x(\cos^2\alpha + 3\sin^2\alpha).
+\]
+由此依次解出：
+\[
+v_x = \frac{v}{1 + 2\sin^2\alpha}, \qquad v_C = 2v_x - v = \frac{\cos 2\alpha}{1 + 2\sin^2\alpha}\,v, \qquad v_y = \frac{\sin 2\alpha}{1 + 2\sin^2\alpha}\,v.
+\]
+\textbf{自洽性检验：}题目已知 $\alpha < \frac{\pi}{4}$，故 $\cos 2\alpha > 0$，从而 $v_C > 0$、$J_2 = \frac{mv_C}{2\cos\alpha} > 0$，确实所有四根绳在冲击瞬间全部拉紧！
+
+\textbf{（4）各球速度大小与系统总动量：}
+
+$B$、$D$ 两球速度大小相等：
+\[
+\boxed{v_B = v_D = \sqrt{v_x^2 + v_y^2} = \frac{\sqrt{1 + \sin^2 2\alpha}}{1 + 2\sin^2\alpha}\,v}
+\]
+（方向分别为：$\bm v_B$ 沿向左偏上角 $\arctan(\sin 2\alpha)$，$\bm v_D$ 沿向左偏下角 $\arctan(\sin 2\alpha)$）。
+
+$C$ 球速度为（方向沿 $CA$ 向左）：
+\[
+\boxed{v_C = \frac{\cos 2\alpha}{1 + 2\sin^2\alpha}\,v}.
+\]
+
+系统受冲击后瞬间沿 $CA$ 方向（向左）的总动量大小为（$B$、$D$ 的 $y$ 分量相互抵消）：
+\[
+p = m(v + 2v_x + v_C) = mv\left(1 + \frac{2 + \cos 2\alpha}{1 + 2\sin^2\alpha}\right) = mv\frac{(1 + 2\sin^2\alpha) + 2 + (1 - 2\sin^2\alpha)}{1 + 2\sin^2\alpha} = \boxed{\frac{4mv}{1 + 2\sin^2\alpha}}.
+\]
+（极限检验：$\alpha \to 0$ 时菱形退化为直线，$v_B = v_C = v_D = v$，$p = 4mv$；$\alpha \to \pi/4$ 时为正方形，$v_C = 0$，$p = 2mv$，完全合理。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-32}{章末习题 · B 组}
+从地面发射的炮弹在达到最高点处炸裂成质量相同的两块, 第一块在炸裂后 1 $s$ 落到爆炸点正下方的地面上, 该处与发射点的距离为 $s_{1}=1000$ $m$. 已知最高点距地面高度 h=19.6 $m$, 忽略空气阻力,试求第二块的落地点与发射点的距离.
+\begin{solution}
+炮弹到达最高点（高度 $h = 19.6\,\mathrm{m}$）时，其竖直分速度为零，只具有水平分速度 $v_0$。由发射到最高点的时间与从高度 $h$ 自由下落的时间相等：
+\[
+t_0 = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2\times 19.6}{9.8}} = 2.0\,\mathrm{s}.
+\]
+因此爆炸前瞬间炮弹的水平速度为：
+\[
+v_0 = \frac{s_1}{t_0} = \frac{1000}{2.0} = 500\,\mathrm{m/s}.
+\]
+
+设炮弹总质量为 $2m$，炸裂后两块质量均为 $m$。以发射点为原点、水平飞行方向为 $x$ 轴、竖直向上为 $y$ 轴。
+
+第一块在炸裂后 $t_1 = 1.0\,\mathrm{s}$ 落到爆炸点正下方地面上，故其爆炸后瞬间的水平分速度为 $v_{1x} = 0$，竖直向下的初速度大小 $v_{1y}$ 满足：
+\[
+h = v_{1y} t_1 + \frac{1}{2}g t_1^2 \implies 19.6 = v_{1y}(1.0) + 4.9(1.0)^2 \implies v_{1y} = 14.7\,\mathrm{m/s}.
+\]
+即第一块的初速度分量为 $(v_{1x}, v_{1y}) = (0,\, -14.7\,\mathrm{m/s})$。
+
+炸裂瞬间内力远大于重力，系统动量守恒：
+\[
+\begin{cases}
+2m v_0 = m v_{1x} + m v_{2x} \implies v_{2x} = 2v_0 = 1000\,\mathrm{m/s}, \\
+0 = m(-14.7) + m v_{2y} \implies v_{2y} = +14.7\,\mathrm{m/s}\;(\text{竖直向上}).
+\end{cases}
+\]
+
+设第二块炸裂后经时间 $t_2$ 落到地面，由竖直方向位移方程：
+\[
+h + v_{2y} t_2 - \frac{1}{2}g t_2^2 = 0 \implies 19.6 + 14.7 t_2 - 4.9 t_2^2 = 0.
+\]
+两边同除以 $-4.9$ 得：
+\[
+t_2^2 - 3t_2 - 4 = 0 \implies (t_2 - 4)(t_2 + 1) = 0.
+\]
+舍去负根，得 $t_2 = 4.0\,\mathrm{s}$。
+
+因此，第二块落地点与发射点的距离为：
+\[
+s_2 = s_1 + v_{2x} t_2 = 1000 + 1000\times 4.0 = \boxed{5000\,\mathrm{m}}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-33}{章末习题 · B 组}
+船静止在水面上, 人从船的一端走到另一端, 再返回这一端, 若不计水的阻力, 船往返合成位移为零. 真实情况下水有阻力, 如果来回走的快慢不一样, 船就有可能获得非零的合成位移. 水的阻力较复杂, 可以改取水平地面上有摩擦的长木板, 板上的小物块替换人, 组合成较初等的题目.
+
+如图 2-59 所示, 质量 M=3m, 长 2l 的均匀长木板静止在水平地面上, 两者间摩擦因数 $\mu=1/8$ . 板的右端有一质量 $m$ 的小物块, 从静止出发通过与木板的某种相互作用机制, 相对木板以朝左的恒定加速度 $a = \frac{1}{2}\alpha g$ 运动，其中 $\alpha > 1$ 是一个不变的参数。小物块到达板中央后，立即改成以 $a = \frac{1}{2}\alpha g$ 的反向加速度继续相对木板运动到左端停下，直到木板在地面上不再运动为止。
+
+(1) 计算木板在地面上朝右的总位移大小 $s_{\text{右}}$ ;
+
+(2) 若小物块再以同样方式从板的左端运动到板的右端, 只是将 $a$ 换成 $a' = \frac{1}{2} \alpha' g, \alpha' > 1$ , 导出此过程中木板朝左总位移大小 $s_{\text{左}}$ ;
+
+(3) 小物块如上所述, 在木板上往返一次, 确定木板在地面上合成位移的方向和大小 $s$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter2/fig2_59.tex}}\\[4pt]
+{\small 图 2-59（题 2-33）}
+\end{center}
+\begin{solution}
+\textbf{（1）计算木板在地面上朝右的总位移大小 $s_{\text{右}}$：}
+
+木板受到地面最大静摩擦力（亦等于滑动摩擦力）大小为：
+\[
+f_g = \mu(M + m)g = \frac{1}{8}(3m + m)g = \frac{1}{2}mg.
+\]
+小物块相对木板加速和减速的加速度大小均为 $a = \frac{1}{2}\alpha g$（$\alpha > 1$），相对位移各为 $l$，因此加速阶段与减速阶段的持续时间相等，均记为 $t_1$：
+\[
+t_1 = \sqrt{\frac{2l}{a}} = 2\sqrt{\frac{l}{\alpha g}} \equiv 2\tau, \qquad \text{其中 } \tau = \sqrt{\frac{l}{\alpha g}}.
+\]
+下面按木板的运动状态分为四个连续阶段求解：
+
+\textbf{阶段一：小物块从右端相对木板向左加速至中央（耗时 $t_1 = 2\tau$）}
+
+物块相对木板向左加速，故木板受物块向右的作用力 $f_1$，木板向右加速，设加速度大小为 $a_1$。此时物块相对地面的向左加速度为 $a - a_1$，故 $f_1 = m(a - a_1)$。对木板（向右为正）：
+\[
+m(a - a_1) - \frac{1}{2}mg = 3m a_1 \implies 4a_1 = a - \frac{1}{2}g = \frac{\alpha - 1}{2}g \implies a_1 = \frac{\alpha - 1}{8}g > 0.
+\]
+阶段一末，木板向右的速度与位移为：
+\[
+v_1 = a_1 t_1 = \frac{\alpha - 1}{4}g\tau, \qquad s_1 = \frac{1}{2}a_1 t_1^2 = \frac{\alpha - 1}{4}g\tau^2 = \frac{\alpha - 1}{4\alpha}\,l.
+\]
+
+\textbf{阶段二：小物块从中央向右减速，木板继续向右减速至静止}
+
+物块相对木板向左减速，加速度 $a$ 方向\textbf{向右}。木板向右减速，设向左的加速度大小为 $a_2$。此时物块相对地面向右的加速度为 $a - a_2$，故物块受木板向右的力 $f_2 = m(a - a_2)$，木板受物块向左的力 $f_2$ 以及地面向左的摩擦力 $f_g = \frac{1}{2}mg$。对木板（向左为正）：
+\[
+m(a - a_2) + \frac{1}{2}mg = 3m a_2 \implies 4a_2 = a + \frac{1}{2}g = \frac{\alpha + 1}{2}g \implies a_2 = \frac{\alpha + 1}{8}g.
+\]
+木板从 $v_1$ 减速到静止所需时间为：
+\[
+t_2' = \frac{v_1}{a_2} = \frac{2(\alpha - 1)}{\alpha + 1}\tau < 2\tau = t_1.
+\]
+可见在物块尚未到达左端前，木板即已停止向右运动！此阶段木板向右的位移为：
+\[
+s_2 = \frac{v_1^2}{2a_2} = \frac{(\alpha - 1)^2}{4(\alpha + 1)}g\tau^2 = \frac{(\alpha - 1)^2}{4\alpha(\alpha + 1)}\,l.
+\]
+
+\textbf{阶段三：小物块仍相对木板向左减速，木板反向向左加速（剩余时间 $\Delta t = t_1 - t_2'$）}
+
+木板停下瞬间，物块相对板减速仍需对木板施加向左的力 $ma = \frac{1}{2}\alpha mg > \frac{1}{2}mg = f_g$，故木板将反向\textbf{向左加速}！剩余时间为：
+\[
+\Delta t = t_1 - t_2' = \left(2 - \frac{2(\alpha - 1)}{\alpha + 1}\right)\tau = \frac{4}{\alpha + 1}\tau.
+\]
+设木板向左的加速度大小为 $a_3$，则地面摩擦力向右，对木板（向左为正）：
+\[
+m(a - a_3) - \frac{1}{2}mg = 3m a_3 \implies a_3 = \frac{\alpha - 1}{8}g = a_1.
+\]
+此阶段末木板向左的速度和向左的位移为：
+\[
+v_3 = a_3\,\Delta t = \frac{\alpha - 1}{2(\alpha + 1)}g\tau, \qquad s_3 = \frac{1}{2}a_3(\Delta t)^2 = \frac{\alpha - 1}{(\alpha + 1)^2}g\tau^2 = \frac{\alpha - 1}{\alpha(\alpha + 1)^2}\,l.
+\]
+
+\textbf{阶段四：物块到达左端停下相对静止，整体向左匀减速至静止}
+
+整体向左运动的减速度大小为 $a_4 = \mu g = \frac{1}{8}g$，此阶段向左滑行的位移为：
+\[
+s_4 = \frac{v_3^2}{2a_4} = \frac{(\alpha - 1)^2}{(\alpha + 1)^2}g\tau^2 = \frac{(\alpha - 1)^2}{\alpha(\alpha + 1)^2}\,l.
+\]
+（\textbf{动量守恒交叉检验}：全过程初末静止，地面摩擦力总冲量为零，故向右阶段与向左阶段总时间应相等：$t_1 + t_2' = \frac{4\alpha}{\alpha+1}\tau$，而 $\Delta t + \frac{v_3}{a_4} = \frac{4}{\alpha+1}\tau + \frac{4(\alpha-1)}{\alpha+1}\tau = \frac{4\alpha}{\alpha+1}\tau$，完全吻合！）
+
+合并四个阶段的位移：
+\[
+s_1 + s_2 = \frac{\alpha - 1}{4\alpha(\alpha + 1)}\bigl[(\alpha + 1) + (\alpha - 1)\bigr]l = \frac{\alpha - 1}{2(\alpha + 1)}\,l,
+\]
+\[
+s_3 + s_4 = \frac{\alpha - 1}{\alpha(\alpha + 1)^2}\bigl[1 + (\alpha - 1)\bigr]l = \frac{\alpha - 1}{(\alpha + 1)^2}\,l.
+\]
+故木板朝右的总位移大小为：
+\[
+s_{\text{右}} = (s_1 + s_2) - (s_3 + s_4) = \frac{\alpha - 1}{2(\alpha + 1)}\,l - \frac{\alpha - 1}{(\alpha + 1)^2}\,l = \boxed{\frac{l}{2}\left(\frac{\alpha - 1}{\alpha + 1}\right)^2}.
+\]
+（\textbf{极限检验}：当 $\alpha \to 1^+$ 时，$s_{\text{右}} \to 0$；当 $\alpha \to \infty$ 时地面摩擦冲量可略，由水平质心守恒得 $s_{\text{右}} = \frac{m}{M+m}(2l) = \frac{l}{2}$，结果完全一致！）
+
+\textbf{（2）木板在地面上朝左的总位移大小 $s_{\text{左}}$：}
+
+回程与去程完全对称，只需将参数 $\alpha$ 替换为 $\alpha'$，即得木板朝左的总位移大小为：
+\[
+\boxed{s_{\text{左}} = \frac{l}{2}\left(\frac{\alpha' - 1}{\alpha' + 1}\right)^2}.
+\]
+
+\textbf{（3）往返一次木板在地面上合成位移的方向和大小 $s$：}
+
+注意到函数 $h(\alpha) = \frac{\alpha - 1}{\alpha + 1} = 1 - \frac{2}{\alpha + 1}$ 在 $\alpha > 1$ 时严格单调递增且为正。因此木板的合成位移大小为：
+\[
+\boxed{s = \frac{l}{2}\left|\left(\frac{\alpha - 1}{\alpha + 1}\right)^2 - \left(\frac{\alpha' - 1}{\alpha' + 1}\right)^2\right|}.
+\]
+合成位移方向为：
+\begin{itemize}
+  \item 若 $\alpha > \alpha'$，则 $s_{\text{右}} > s_{\text{左}}$，合成位移方向\textbf{朝右}；
+  \item 若 $\alpha < \alpha'$，则 $s_{\text{右}} < s_{\text{左}}$，合成位移方向\textbf{朝左}；
+  \item 若 $\alpha = \alpha'$，则 $s = 0$，合成位移为零。
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 2-34}{章末习题 · B 组}
+球状小水滴在静止的雾气中下落, 下落过程中吸附了全部所遇到的水分子. 设水滴始终保持球状, 雾气密度均匀, 略去空气的黏力, 重力加速度 $g$ 视为不变, 试证经过足够长时间后, 水滴下落加速度趋于稳定值, 并求出此值. 已知满足方程
+
+\[
+\frac {\mathrm{d} ^ {2} y}{\mathrm{d} x ^ {2}} + \frac {A}{y} \left(\frac {\mathrm{d} y}{\mathrm{d} x}\right) ^ {2} = B
+\]
+
+的函数 $y(x)$ ，其解为
+
+\[
+y = (C _ {1} x + C _ {2}) ^ {\frac {1}{A + 1}} + \frac {B}{2 (2 A + 1)} x ^ {2},
+\]
+
+其中 $C_1, C_2$ 是两个待定的积分常数.
+\begin{solution}
+设水的密度为 $\rho$，雾气的均匀密度为 $\rho_0$。在时刻 $t$，水滴的下落位移为 $x(t)$、速度为 $v = \frac{\dd x}{\dd t}$、半径为 $r(t)$，则水滴质量为
+\[
+m = \frac{4}{3}\pi\rho r^3.
+\]
+
+\textbf{（1）建立半径 $r$ 与下落位移 $x$ 的关系：}
+
+在极短时间 $\dd t$ 内，水滴下落距离 $\dd x$，扫过的圆柱体积为 $\pi r^2\,\dd x$，吸附的雾气质量为
+\[
+\dd m = \rho_0 \pi r^2\,\dd x.
+\]
+另一方面，对 $m = \frac{4}{3}\pi\rho r^3$ 求微分得 $\dd m = 4\pi\rho r^2\,\dd r$。两式相等：
+\[
+4\pi\rho r^2\,\dd r = \rho_0 \pi r^2\,\dd x \implies \dd r = k\,\dd x, \qquad \text{其中 } k = \frac{\rho_0}{4\rho}.
+\]
+可见水滴半径与下落位移满足线性关系 $r(t) = r_0 + k x(t)$，且速度与加速度满足：
+\[
+v = \frac{\dd x}{\dd t} = \frac{1}{k}\frac{\dd r}{\dd t}, \qquad a = \frac{\dd^2 x}{\dd t^2} = \frac{1}{k}\frac{\dd^2 r}{\dd t^2}.
+\]
+
+\textbf{（2）建立变质量运动微分方程：}
+
+雾气静止（初速为零），故水滴在重力作用下满足变质量方程（取竖直向下为正方向）：
+\[
+mg = \frac{\dd}{\dd t}(mv) = m\frac{\dd v}{\dd t} + v\frac{\dd m}{\dd t}.
+\]
+因 $m \propto r^3$，有 $\frac{1}{m}\frac{\dd m}{\dd t} = \frac{3}{r}\frac{\dd r}{\dd t}$。将上式两边同除以 $m$ 并用 $r$ 及其导数表示：
+\[
+g = \frac{1}{k}\frac{\dd^2 r}{\dd t^2} + \frac{3}{k r}\left(\frac{\dd r}{\dd t}\right)^2.
+\]
+两边同乘 $k$ 整理得：
+\[
+\frac{\dd^2 r}{\dd t^2} + \frac{3}{r}\left(\frac{\dd r}{\dd t}\right)^2 = k g.
+\]
+
+\textbf{（3）求解并证明加速度趋于稳定值：}
+
+对照题给微分方程 $\frac{\dd^2 y}{\dd x^2} + \frac{A}{y}\left(\frac{\dd y}{\dd x}\right)^2 = B$，此处对应 $y = r$、$x = t$、$A = 3$、$B = kg$。直接代入题给解得：
+\[
+r(t) = (C_1 t + C_2)^{1/4} + \frac{kg}{2(2\times 3 + 1)} t^2 = (C_1 t + C_2)^{1/4} + \frac{kg}{14} t^2.
+\]
+对时间 $t$ 求二阶导数并除以 $k$，即得水滴的下落加速度 $a(t)$：
+\[
+a(t) = \frac{1}{k}\frac{\dd^2 r}{\dd t^2} = \frac{g}{7} - \frac{3 C_1^2}{16 k}(C_1 t + C_2)^{-7/4}.
+\]
+（当 $C_1 \ge 0$ 时，$t \to +\infty$ 必有 $(C_1 t + C_2)^{-7/4} \to 0$；实际初始条件 $r(0) = r_0 > 0, \dot{r}(0) = 0$ 亦保证随着时间增长该衰减项趋于零。）
+
+因此，经过足够长时间（$t \to +\infty$）后，水滴下落加速度趋于稳定值：
+\[
+\boxed{a_\infty = \lim_{t\to\infty} a(t) = \frac{g}{7}}.
+\]
+\textbf{直接验证：}若取渐近解 $v = \frac{g}{7}t$、$x = \frac{g}{14}t^2$、$r \approx kx = \frac{kg}{14}t^2$，代入原方程得 $a + \frac{3v}{r}\dot{r} = \frac{g}{7} + \frac{3(gt/7)(kgt/7)}{kgt^2/14} = \frac{g}{7} + \frac{6g}{7} = g$，恒等成立。证毕。
+\end{solution}
+\end{problem}

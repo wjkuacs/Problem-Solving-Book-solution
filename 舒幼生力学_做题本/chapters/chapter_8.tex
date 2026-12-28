@@ -1,0 +1,1649 @@
+\chapter{狭义相对论}
+
+\input{chapters/examples_chapter8.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{习题 8-1}{章末习题 · A 组}
+在惯性系 $S$ 中观察到两事件同时发生, 空间间距为  $1\,\mathrm m$. 惯性系 $S'$ 沿两事件联线的方向相对于 $S$ 系运动, 在 $S'$ 系中观察到两事件之间的距离为  $3\,\mathrm m$. 试求 $S'$ 系相对 $S$ 系的速度大小和在 $S'$ 系中测得的两事件之间的时间间隔.
+\end{problem}
+\begin{solution}
+沿两事件连线方向建立 $x$ 轴（平行于 $x'$ 轴），设 $S'$ 系相对 $S$ 系沿 $x$ 方向以速度 $v$ 运动，记 $\beta = v/c$。按题意，两事件在 $S$ 系中的时空坐标差为
+\[\Delta x = 1\,\mathrm{m},\qquad \Delta t = 0,\]
+在 $S'$ 系中测得的空间间距为 $|\Delta x'| = 3\,\mathrm{m}$。
+
+由洛伦兹空间变换式
+\[\Delta x' = \frac{\Delta x - v\Delta t}{\sqrt{1-\beta^2}} = \frac{\Delta x}{\sqrt{1-\beta^2}},\]
+可得
+\[\sqrt{1-\beta^2} = \frac{\Delta x}{|\Delta x'|} = \frac{1}{3}.\]
+两边平方并求解 $\beta$ 与速度大小 $v$：
+\[1 - \beta^2 = \frac{1}{9} \implies \beta = \frac{2\sqrt{2}}{3} \approx 0.943,\]
+故 $S'$ 系相对 $S$ 系的速度大小为
+\[\boxed{v = \frac{2\sqrt{2}}{3}\,c \approx 2.83\times 10^{8}\,\mathrm{m/s}}.\]
+
+由洛伦兹时间变换式（$\Delta t = 0$）：
+\[\Delta t' = \frac{\Delta t - \dfrac{v}{c^2}\Delta x}{\sqrt{1-\beta^2}} = -\frac{v}{c^2}\Delta x'.\]
+（亦可用时空不变量 $(\Delta x')^2 - c^2(\Delta t')^2 = (\Delta x)^2 - c^2(\Delta t)^2$ 直接得到 $c|\Delta t'| = \sqrt{3^2 - 1^2}\,\mathrm{m} = 2\sqrt{2}\,\mathrm{m}$。）因此两事件在 $S'$ 系中的时间间隔大小为
+\[\boxed{|\Delta t'| = \frac{2\sqrt{2}}{c}\,\mathrm{s} \approx 9.43\times 10^{-9}\,\mathrm{s}}.\]
+\end{solution}
+
+\begin{problem}{习题 8-2}{章末习题 · A 组}
+如图 8-29 所示, 在相对地面沿水平方向以匀速度 $v$ 高速运动的车厢内, 有一个由劲度系数为 $k$ 的轻弹簧和质量为 $m$ 的小物块构成的水平弹簧振子. 小物块从平衡位置开始, 以 $u \parallel v$ 的初速度在车厢内形成无摩擦的往返运动. 设 $u \ll c$ , 车厢中仍可用牛顿力学将振子的运动处理成简谐振动. 试用洛伦兹时空变换, 在地面系中计算振子在车厢中第一个四分之一振动周期内的运动过程经历的时间 $\Delta t_{1}$ 和第一个二分之一周期内的运动过程中经历的时间 $\Delta t_{2}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_29.tex}}\\[4pt]
+{\small 图 8-29（题 8-2）}
+\end{center}
+\end{problem}
+\begin{solution}
+设地面参考系为 $S$，车厢参考系为 $S'$（相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动），记 $\beta = v/c$。
+
+在车厢系 $S'$ 中，由于 $u \ll c$，振子作简谐振动，其圆频率、周期和振幅分别为
+\[\omega = \sqrt{\frac{k}{m}},\qquad T' = 2\pi\sqrt{\frac{m}{k}},\qquad A = \frac{u}{\omega} = u\sqrt{\frac{m}{k}}.\]
+选取振子经过平衡位置向 $+x'$ 方向运动的时刻为起点（事件 0）：$x'_0 = 0,\ t'_0 = 0$。
+
+（1）第一个四分之一周期末（事件 1），振子到达正向最大位移处，其 $S'$ 系坐标为
+\[x'_1 = A = u\sqrt{\frac{m}{k}},\qquad t'_1 = \frac{T'}{4} = \frac{\pi}{2}\sqrt{\frac{m}{k}}.\]
+由逆洛伦兹时间变换式 $t = \frac{t' + vx'/c^2}{\sqrt{1-\beta^2}}$，地面系中该过程经历的时间为
+\[\Delta t_1 = t_1 - t_0 = \frac{t'_1 + \dfrac{v}{c^2}x'_1}{\sqrt{1-\beta^2}} = \frac{\dfrac{\pi}{2}\sqrt{\dfrac{m}{k}} + \dfrac{uv}{c^2}\sqrt{\dfrac{m}{k}}}{\sqrt{1-\beta^2}}.\]
+整理得
+\[\boxed{\Delta t_1 = \frac{\dfrac{\pi}{2} + \dfrac{uv}{c^2}}{\sqrt{1-\beta^2}}\sqrt{\frac{m}{k}}}.\]
+
+（2）第一个二分之一周期末（事件 2），振子回到平衡位置，其 $S'$ 系坐标为
+\[x'_2 = 0,\qquad t'_2 = \frac{T'}{2} = \pi\sqrt{\frac{m}{k}}.\]
+代入逆洛伦兹时间变换式，因 $\Delta x' = 0$，地面系中该过程经历的时间为
+\[\boxed{\Delta t_2 = t_2 - t_0 = \frac{t'_2}{\sqrt{1-\beta^2}} = \frac{\pi}{\sqrt{1-\beta^2}}\sqrt{\frac{m}{k}}}.\]
+\textbf{说明：} 可见在地面系中，振子前 $1/4$ 周期所花时间 $\Delta t_1$ 大于后 $1/4$ 周期所花时间 $\Delta t_2 - \Delta t_1 = \frac{\pi/2 - uv/c^2}{\sqrt{1-\beta^2}}\sqrt{m/k}$，这体现了同时的相对性（顺运动方向耗时更长，逆运动方向耗时更短），但两者之和恰好为 $\Delta t_2 = \gamma T'/2$。
+\end{solution}
+
+\begin{problem}{习题 8-3}{章末习题 · A 组}
+在以恒定速度 $v$ 沿平直轨道高速行驶的车厢中央有一旅客，已知他到车厢两端 $A$ 和 $B$ 的距离都是 $L_{0}$ . 今旅客点燃一根火柴，光脉冲向各个方向传播，并到达车厢两端 $A$ 和 $B$ . 设沿着车厢行驶方向， $A$ 端在前， $B$ 端在后，试在地面系用洛伦兹变换式计算光脉冲到达 $A, B$ 的时差 $\Delta t_{BA} = t_A - t_B$ 以及光脉冲到达 $A$ 端时车厢 $B$ 端和 $A$ 端之间的距离 $l_{BA}$ .
+\end{problem}
+\begin{solution}
+设地面参考系为 $S$，车厢参考系为 $S'$（相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动），记 $\beta = v/c$。以旅客（车厢中央）为 $O'$ 点，点火柴事件为 $t=t'=0, x=x'=0$。则车厢前端 $A$ 位于 $x'_A = +L_0$，后端 $B$ 位于 $x'_B = -L_0$。
+
+在车厢系 $S'$ 中，光脉冲同时到达 $A$、$B$ 两端，故这两个事件的坐标分别为：
+\begin{itemize}
+\item 事件 $A$（光到达 $A$ 端）：$x'_A = +L_0,\quad t'_A = \dfrac{L_0}{c}$；
+\item 事件 $B$（光到达 $B$ 端）：$x'_B = -L_0,\quad t'_B = \dfrac{L_0}{c}$。
+\end{itemize}
+
+由逆洛伦兹时间变换式 $t = \frac{t' + vx'/c^2}{\sqrt{1-\beta^2}}$，分别计算在地面系 $S$ 中光脉冲到达 $A$、$B$ 两端的时刻：
+\[t_A = \frac{\dfrac{L_0}{c} + \dfrac{v}{c^2}L_0}{\sqrt{1-\beta^2}},\qquad t_B = \frac{\dfrac{L_0}{c} - \dfrac{v}{c^2}L_0}{\sqrt{1-\beta^2}}.\]
+两式相减即得时差 $\Delta t_{BA} = t_A - t_B$：
+\[\boxed{\Delta t_{BA} = t_A - t_B = \frac{2vL_0}{c^2\sqrt{1-\beta^2}}}.\]
+（$\Delta t_{BA} > 0$ 表示地面系认为光先到达后端 $B$，后到达前端 $A$。）
+
+对于光脉冲到达 $A$ 端时车厢 $B$ 端和 $A$ 端之间的距离 $l_{BA}$，它是在地面系 $S$ 中**同一时刻** $t = t_A$ 测得的车厢两端的空间距离，即为运动车厢在地面系中的长度收缩值：
+\[\boxed{l_{BA} = 2L_0\sqrt{1-\beta^2}}.\]
+（亦可用洛伦兹变换验证：在 $S$ 系中 $x_A = \gamma(L_0 + vt'_A)$，而在 $t_A$ 时刻 $B$ 端的坐标为 $x_B = x_B(t_B) + v(t_A - t_B) = \gamma(-L_0 + vt'_B) + v\cdot\frac{2\gamma vL_0}{c^2}$，于是 $x_A - x_B = 2\gamma L_0(1 - \beta^2) = 2L_0\sqrt{1-\beta^2}$，结果完全一致。）
+\end{solution}
+
+\begin{problem}{习题 8-4}{章末习题 · A 组}
+地面中的水平隧道 $AB$ 长 $L_0$ , 一列火车 $A'B'$ 静长 $L > L_0$ . 今使火车如图 8-30 所示, 以匀速度 $v$ 高速驶入隧道, 地面系中观察到 $A'$ 与 $A$ 相遇时恰好 $B'$ 与 $B$ 相遇. 试据洛伦兹变换式计算 $v$ 值, 并在列车系中计算从 $A, A'$ 相遇到 $B, B'$ 相遇之间经过的时间 $\Delta t'$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_30.tex}}\\[4pt]
+{\small 图 8-30（题 8-4）}
+\end{center}
+\end{problem}
+\begin{solution}
+设地面参考系为 $S$，沿火车前进方向（向右）建立 $x$ 轴，令隧道两端坐标为 $x_B = 0$、$x_A = L_0$。设列车参考系为 $S'$（相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动），记 $\beta = v/c$。
+
+在地面系 $S$ 中，两个相遇事件同时发生（取发生时刻为 $t=0$）：
+\begin{itemize}
+\item 事件 1（$B$ 与 $B'$ 相遇）：$x_1 = 0,\quad t_1 = 0$；
+\item 事件 2（$A$ 与 $A'$ 相遇）：$x_2 = L_0,\quad t_2 = 0$。
+\end{itemize}
+（1）由洛伦兹空间变换式，这两事件在列车系 $S'$ 中的坐标差即为火车的静长 $L$：
+\[L = x'_2 - x'_1 = \frac{(x_2 - x_1) - v(t_2 - t_1)}{\sqrt{1-\beta^2}} = \frac{L_0}{\sqrt{1-\beta^2}}.\]
+解出 $\beta$ 与火车速度 $v$：
+\[1 - \beta^2 = \frac{L_0^2}{L^2} \implies \boxed{v = c\sqrt{1 - \frac{L_0^2}{L^2}}}.\]
+
+（2）由洛伦兹时间变换式，从 $A,A'$ 相遇（事件 2）到 $B,B'$ 相遇（事件 1），列车系 $S'$ 中经过的时间为
+\[\Delta t' = t'_1 - t'_2 = \frac{(t_1 - t_2) - \dfrac{v}{c^2}(x_1 - x_2)}{\sqrt{1-\beta^2}} = \frac{\dfrac{v}{c^2}L_0}{\sqrt{1-\beta^2}}.\]
+代入 $\sqrt{1-\beta^2} = L_0/L$，化简得
+\[\boxed{\Delta t' = \frac{vL}{c^2} = \frac{L}{c}\sqrt{1 - \frac{L_0^2}{L^2}}}.\]
+（$\Delta t' > 0$，说明在列车系中车头 $A'$ 与隧道出口 $A$ 先相遇，之后经过 $\Delta t'$ 车尾 $B'$ 才与入口 $B$ 相遇。）
+
+\textbf{注：} 当前重绘的图 8-30 中，隧道顶壁水平线相比底壁向左有轻微偏移，属于绘图排版小瑕疵，不影响题意与求解。
+\end{solution}
+
+\begin{problem}{习题 8-5}{章末习题 · A 组}
+静长同为 $L_{0}$ 的两把直尺 $AB, A'B'$ 沿长度方向相向而行，速度为 $v$ ，如图 8-31 所示. 试据洛伦兹变换式在直尺 $AB$ 系中计算两尺相擦而过(从 $A'$ 与 $B$ 相遇到 $B'$ 与 $A$ 相遇)所经时间 $\Delta t$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_31.tex}}\\[4pt]
+{\small 图 8-31（题 8-5）}
+\end{center}
+\end{problem}
+\begin{solution}
+结合题图 8-31（仅在直尺 $A'B'$ 上标注速度 $v$ 向右），取直尺 $AB$ 的静止系为 $S$ 系，沿 $A'B'$ 运动方向建立 $+x$ 轴；直尺 $A'B'$ 静止于 $S'$ 系，$S'$ 系相对 $S$ 系沿 $+x$ 轴以速度 $v$ 运动，记 $\beta = v/c$。
+
+设 $B$ 端位于 $x_B = 0$，则 $A$ 端位于 $x_A = L_0$。考察两尺相擦而过的两个事件：
+\begin{itemize}
+\item 事件 1（$A'$ 与 $B$ 相遇）：$x_1 = 0,\quad t_1 = 0$；
+\item 事件 2（$B'$ 与 $A$ 相遇）：$x_2 = L_0,\quad t_2 = \Delta t$。
+\end{itemize}
+同时，在 $S'$ 系中，直尺 $A'B'$ 的静长为 $L_0$，由于 $B'$ 在 $A'$ 后方（左侧），故 $x'_2 - x'_1 = -L_0$。
+
+由洛伦兹空间变换式得
+\[x'_2 - x'_1 = \frac{(x_2 - x_1) - v(t_2 - t_1)}{\sqrt{1-\beta^2}} \implies -L_0 = \frac{L_0 - v\Delta t}{\sqrt{1-\beta^2}}.\]
+整理求解 $\Delta t$：
+\[v\Delta t = L_0\left(1 + \sqrt{1-\beta^2}\right) \implies \boxed{\Delta t = \frac{L_0}{v}\left(1 + \sqrt{1-\beta^2}\right)}.\]
+（物理意义检验：在 $AB$ 系中，直尺 $A'B'$ 的运动长度为 $L_0\sqrt{1-\beta^2}$，故从前端 $A'$ 接触 $B$ 到后端 $B'$ 离开 $A$，$A'B'$ 共需走过 $L_0 + L_0\sqrt{1-\beta^2}$ 的距离，所需时间正是 $\frac{L_0}{v}(1+\sqrt{1-\beta^2})$。）
+
+\textbf{注：} 题干文字称两尺“相向而行，速度为 $v$”，但图 8-31 中仅在 $A'B'$ 上标出速度 $v$（表示 $A'B'$ 相对 $AB$ 的速度为 $v$）。若另行理解为第三惯性系（如实验室系）中两尺各自以速率 $v$ 相向运动，则只需将上式中的 $v$ 替换为相对速率 $v_{\text{相}} = \frac{2v}{1+v^2/c^2}$，此时 $\sqrt{1-v_{\text{相}}^2/c^2} = \frac{1-v^2/c^2}{1+v^2/c^2}$，得 $\Delta t = \frac{L_0}{v}$。
+\end{solution}
+
+\begin{problem}{习题 8-6}{章末习题 · A 组}
+一粒子在 $S'$ 系的 $x'y'$ 平面内以 $\frac{c}{2}$ 的恒定速度作直线运动，运动方向与 $x'$ 轴的夹角 $\theta' = 60^\circ$ 。已知 $S'$ 系相对 $S$ 系以速度 $v = 0.6c$ 沿 $x$ 轴运动，试据洛伦兹变换式求出粒子在 $S$ 系 $xy$ 平面上的运动轨迹，若为直线，再求出此直线的斜率。
+\end{problem}
+\begin{solution}
+在 $S'$ 系中，粒子的速度分量为
+\[u'_x = \frac{c}{2}\cos 60^\circ = \frac{c}{4},\qquad u'_y = \frac{c}{2}\sin 60^\circ = \frac{\sqrt{3}}{4}c.\]
+不失一般性，设 $t'=0$ 时粒子位于原点 $O'(0,0)$（若初始位置在 $(x'_0,y'_0)$，则轨道仅作相应平移，斜率不变），其运动方程为
+\[x' = u'_x t' = \frac{c}{4}t',\qquad y' = u'_y t' = \frac{\sqrt{3}}{4}c t'.\]
+
+已知 $S'$ 系相对 $S$ 系沿 $x$ 轴正方向以 $v = 0.6c$ 运动（$\beta = 0.6$，$\sqrt{1-\beta^2} = 0.8$，$\gamma = 5/4$）。代入逆洛伦兹变换：
+\[x = \gamma(x' + vt') = \gamma(u'_x + v)t',\qquad y = y' = u'_y t',\qquad t = \gamma\left(t' + \frac{v}{c^2}x'\right) = \gamma\left(1 + \frac{vu'_x}{c^2}\right)t'.\]
+消去参量 $t'$，得 $y$ 与 $x$ 的线性关系：
+\[y = \frac{u'_y}{\gamma(u'_x + v)}\,x = \frac{\sqrt{1-\beta^2}\,u'_y}{u'_x + v}\,x.\]
+因此粒子在 $S$ 系 $xy$ 平面上的运动轨迹仍为一条\textbf{直线}。
+
+代入数值计算斜率 $k$：
+\[k = \frac{0.8 \times \dfrac{\sqrt{3}}{4}c}{\dfrac{c}{4} + 0.6c} = \frac{0.2\sqrt{3}}{0.85} = \frac{4\sqrt{3}}{17} \approx 0.408.\]
+\[\boxed{\text{轨迹为直线，斜率 } k = \frac{4\sqrt{3}}{17} \approx 0.408}\]
+（亦可由相对论速度变换式直接得 $k = u_y/u_x = \frac{u'_y\sqrt{1-\beta^2}}{u'_x+v}$，结果完全相同。）
+\end{solution}
+
+\begin{problem}{习题 8-7}{章末习题 · A 组}
+$S$ 系中有一静止时各边长为 $a$ 的正方形面板，如图 8-32 所示。今使面板沿其对角线方向匀速运动，速度大小为 $v$。某学生将 $v$ 沿面板静止时的两条直角边方向分解，每一个方向上的分速度大小均为 $v'=v/\sqrt{2}$。考虑到每一直角边的长度收缩，他认为 $S$ 系中运动面板的形状将如图 8-33 所示，是一个各边长为 $a'=\sqrt{1-\beta'^2}\,a$（$\beta'=v'/c$）的正方形。
+
+\begin{center}
+\resizebox{0.38\textwidth}{!}{\input{figures/chapter8/fig8_32.tex}}\\[4pt]
+{\small 图 8-32（题 8-7）}
+\end{center}
+
+\begin{center}
+\resizebox{0.38\textwidth}{!}{\input{figures/chapter8/fig8_33.tex}}\\[4pt]
+{\small 图 8-33（题 8-7）}
+\end{center}
+\end{problem}
+\begin{solution}
+\textbf{该学生的结论是错误的。}
+
+\textbf{错误原因分析：} 长度收缩只沿着物体\textbf{合速度} $\bm v$ 的方向发生，而在垂直于 $\bm v$ 的方向上长度不变；不能将合速度 $\bm v$ 分解为两个分速度 $v'$ 后分别在两个正交方向上独立套用长度收缩公式（长度收缩因子 $\sqrt{1-v^2/c^2}$ 对速度方向是非线性的，不满足分量独立叠加）。
+
+\textbf{正确形状与边长计算：} 记 $\beta = v/c$。正方形面板静止时边长为 $a$，两条对角线互相垂直，长度均为 $d_0 = \sqrt{2}\,a$。面板沿其中一条对角线方向以速度 $v$ 运动：
+\begin{itemize}
+\item 沿运动方向的对角线长度收缩为
+\[d_\parallel = d_0\sqrt{1-\beta^2} = \sqrt{2}\,a\sqrt{1-\beta^2};\]
+\item 垂直于运动方向的对角线长度保持不变，仍为
+\[d_\perp = d_0 = \sqrt{2}\,a.\]
+\end{itemize}
+由于两条对角线依然互相垂直且互相平分，但长度不再相等（$d_\parallel < d_\perp$），故在 $S$ 系中运动面板的正确形状是一个\textbf{菱形}！
+
+其四条边长均相等，等于
+\[a'' = \sqrt{\left(\frac{d_\parallel}{2}\right)^2 + \left(\frac{d_\perp}{2}\right)^2} = \sqrt{\frac{a^2}{2}(1-\beta^2) + \frac{a^2}{2}} = a\sqrt{1 - \frac{\beta^2}{2}}.\]
+（注意与学生错算的 $a' = a\sqrt{1-\beta'^2} = a\sqrt{1-\beta^2/2}$ 数值上恰巧相同，但形状完全不同：两条邻边不再垂直，夹角发生变化，沿运动方向的锐角/钝角满足 $\tan(\theta/2) = d_\parallel/d_\perp = \sqrt{1-\beta^2}$。）
+
+\[\boxed{\text{正确形状为菱形，边长 } a'' = a\sqrt{1 - \frac{\beta^2}{2}}\text{，两条对角线长为 } \sqrt{2}\,a\sqrt{1-\beta^2} \text{ 与 } \sqrt{2}\,a}\]
+
+\textbf{注：} 原题干末尾未印出具体提问句（如“试判定该学生的结论是否正确，并说明正确形状”），此处按教材原意予以判断、批驳并给出完整正确解答。
+\end{solution}
+
+\begin{problem}{习题 8-8}{章末习题 · A 组}
+$\pi$ 介子静止时的平均寿命为 $2.5 \times 10^{-8} \mathrm{~s}$ , 在实验室中测得 $\pi$ 介子的平均运动距离为 $375 \mathrm{~m}$ , 试求 $\pi$ 介子相对实验室的速度.
+\end{problem}
+\begin{solution}
+设 $\pi$ 介子相对实验室的速度为 $v$，记 $\beta = v/c$。由时间膨胀公式，实验室中测得 $\pi$ 介子的平均寿命为
+\[\tau = \frac{\tau_0}{\sqrt{1-\beta^2}},\]
+其中 $\tau_0 = 2.5\times 10^{-8}\,\mathrm{s}$。实验室中测得的平均运动距离为
+\[l = v\tau = \frac{\beta c\tau_0}{\sqrt{1-\beta^2}}.\]
+两边平方并解出 $\beta$：
+\[\frac{\beta^2}{1-\beta^2} = \left(\frac{l}{c\tau_0}\right)^2.\]
+代入 $l = 375\,\mathrm{m}$，$c\tau_0 = 3.00\times 10^8 \times 2.5\times 10^{-8}\,\mathrm{m} = 7.5\,\mathrm{m}$：
+\[\frac{l}{c\tau_0} = \frac{375}{7.5} = 50.\]
+于是
+\[\frac{\beta^2}{1-\beta^2} = 2500 \implies \beta^2 = \frac{2500}{2501} \implies \beta = \frac{50}{\sqrt{2501}} \approx 1 - \frac{1}{2\times 2500} = 1 - 2.0\times 10^{-4} \approx 0.9998.\]
+因此 $\pi$ 介子相对实验室的速度为
+\[\boxed{v = \frac{50}{\sqrt{2501}}\,c \approx (1 - 2.0\times 10^{-4})c \approx 0.9998\,c}.\]
+\end{solution}
+
+\begin{problem}{习题 8-9}{章末习题 · A 组}
+静长为 $l$ 的飞船以恒定速度 $\pmb{v}$ 相对惯性系 $S$ 运动, 某时刻从飞船头部发出无线电信号, 试问飞船观察者认为信号经过多长时间到达飞船尾部? 再问 $S$ 系中的观察者认为信号经过多长时间到达飞船尾部?
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$，设飞船沿 $+x$ 方向以速度 $v$ 运动。
+
+（1）在飞船参考系 $S'$ 中，飞船静止，长度为 $l$，无线电信号以真空光速 $c$ 从头部传到尾部，所需时间为
+\[\boxed{\Delta t' = \frac{l}{c}}.\]
+
+（2）在惯性系 $S$ 中，飞船长度收缩为 $l\sqrt{1-\beta^2}$。无线电信号沿 $-x$ 方向以光速 $c$ 传播，而飞船尾部沿 $+x$ 方向以速度 $v$ 迎向信号运动，故信号与飞船尾部的相对接近速率为 $c+v$。因此 $S$ 系观察者测得的时间为
+\[\Delta t = \frac{l\sqrt{1-\beta^2}}{c + v} = \frac{l\sqrt{(1-\beta)(1+\beta)}}{c(1+\beta)} = \frac{l}{c}\sqrt{\frac{1-\beta}{1+\beta}}.\]
+（亦可用逆洛伦兹时间变换式验证：两事件在 $S'$ 系中 $\Delta x' = -l$、$\Delta t' = l/c$，则 $\Delta t = \gamma(\Delta t' + v\Delta x'/c^2) = \frac{l}{c}\frac{1-\beta}{\sqrt{1-\beta^2}} = \frac{l}{c}\sqrt{\frac{1-\beta}{1+\beta}}$。）
+\[\boxed{\Delta t = \frac{l}{c}\sqrt{\frac{1-\beta}{1+\beta}}}\]
+\end{solution}
+
+\begin{problem}{习题 8-10}{章末习题 · A 组}
+一艘宇宙飞船以 $0.8c$ 的速度于中午飞经地球, 此时飞船上和地球上的观察者都把自己的时钟拨到 12 点.
+
+(1)按飞船上的时钟于午后12点30分飞船飞经一星际宇航站，该站相对地球固定，其时钟指示的是地球时间，试问按宇航站的时钟飞船何时到达该站？
+
+(2) 试问按地球上的坐标测量,宇航站离地球多远?
+
+(3) 于飞船时间午后 12 点 30 分从飞船向地球发送无线电信号,试问地球上的观察者何时(按地球时间)接收到信号?
+
+(4)若地球上的观察者在接收到信号后立即发出应答信号，试问飞船何时(按飞船时间)接收到应答信号？
+\end{problem}
+\begin{solution}
+已知 $\beta = v/c = 0.8$，故 $\sqrt{1-\beta^2} = 0.6$，$\gamma = 5/3$。设飞经地球时刻为 $t = t' = 0$（即 12 点 00 分）。
+
+（1）飞船飞经地球和飞经宇航站这两事件发生在飞船的同一地点，时间间隔在飞船上为固有时 $\Delta t' = 30\,\mathrm{min} = 0.5\,\mathrm{h}$。由时间膨胀公式，按宇航站（地球系）时钟，经历的时间为
+\[\Delta t_1 = \frac{\Delta t'}{\sqrt{1-\beta^2}} = \frac{30\,\mathrm{min}}{0.6} = 50\,\mathrm{min}.\]
+故按宇航站的时钟，飞船到达时刻为
+\[\boxed{\text{午后 } 12\text{ 点 } 50\text{ 分}}.\]
+
+（2）按地球系坐标测量，宇航站离地球的距离为
+\[\boxed{L = v\Delta t_1 = 0.8c \times 50\,\mathrm{min} = 40\,\text{光分} \approx 7.20\times 10^{11}\,\mathrm{m}}.\]
+
+（3）信号于地球时间 $t_1 = 50\,\mathrm{min}$ 从距地球 $L = 40\,\text{光分}$ 的宇航站发出，传回地球所需时间为 $L/c = 40\,\mathrm{min}$。故地球上接收到信号的时刻为
+\[t_2 = t_1 + \frac{L}{c} = 50\,\mathrm{min} + 40\,\mathrm{min} = 90\,\mathrm{min} = 1\,\mathrm{h}\,30\,\mathrm{min},\]
+即
+\[\boxed{\text{午后 } 13\text{ 点 } 30\text{ 分（或下午 } 1\text{ 点 } 30\text{ 分）}}.\]
+
+（4）地球在 $t_2 = 90\,\mathrm{min}$ 发出应答信号，设信号在地球时间 $t_3$ 追上飞船，则飞船位置满足
+\[vt_3 = c(t_3 - t_2) \implies t_3 = \frac{t_2}{1-\beta} = \frac{90\,\mathrm{min}}{1-0.8} = 450\,\mathrm{min}.\]
+由时间膨胀公式，此时飞船时钟走过的时间为
+\[t'_3 = \sqrt{1-\beta^2}\,t_3 = 0.6 \times 450\,\mathrm{min} = 270\,\mathrm{min} = 4\,\mathrm{h}\,30\,\mathrm{min}.\]
+（亦可由相对论多普勒因子 $K = \sqrt{\frac{1+\beta}{1-\beta}} = 3$ 一步验算：$t_2 = K\Delta t' = 3\times 30 = 90\,\mathrm{min}$，$t'_3 = K t_2 = 3\times 90 = 270\,\mathrm{min}$！）故飞船接收到应答信号的时刻为
+\[\boxed{\text{午后 } 16\text{ 点 } 30\text{ 分（或下午 } 4\text{ 点 } 30\text{ 分）}}.\]
+\end{solution}
+
+\begin{problem}{习题 8-11}{章末习题 · A 组}
+在某惯性系的一个平面上有两条相距 $H$ 的平行直线，另有一静长为 $L_{0} = \alpha H > H$ 的细杆. 今使细杆在该平面上作匀速运动, 速度 $\pmb{v}$ 的方向与两直线平行, 细杆与平行直线夹角为 $\phi$ , 而细杆恰好能在这两条平行直线之间运动, 即细杆两个端点分别靠近两条平行直线, 如图 8-34 所示.
+
+(1) 若 $\alpha$ 为定值, 试求 $\phi$ 与 $v$ 之间的函数关系;
+
+(2) 确定 $\phi$ 的极小值 $\phi_{\min}$ 和极大值 $\phi_{\max}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_34.tex}}\\[4pt]
+{\small 图 8-34（题 8-11）}
+\end{center}
+\end{problem}
+\begin{solution}
+（1）设运动时细杆的长度为 $L$，其沿运动方向（平行于两直线）和垂直于运动方向的分量分别为 $L_\parallel = L\cos\phi$ 和 $L_\perp = L\sin\phi$。
+
+按题意，垂直于两直线的投影必须等于两直线间距 $H$，即
+\[L_\perp = L\sin\phi = H.\]
+在细杆静止系中，垂直方向的分量不变，仍为 $L_{0\perp} = L_\perp = H$；平行方向的分量则因长度收缩满足 $L_\parallel = L_{0\parallel}\sqrt{1-\beta^2}$（$\beta = v/c$），即
+\[L_{0\parallel} = \frac{L_\parallel}{\sqrt{1-\beta^2}} = \frac{H\cot\phi}{\sqrt{1-\beta^2}}.\]
+由细杆静长为 $L_0 = \alpha H$，有 $L_{0\parallel}^2 + L_{0\perp}^2 = L_0^2$：
+\[\frac{H^2\cot^2\phi}{1-\beta^2} + H^2 = \alpha^2 H^2.\]
+消去 $H^2$ 并整理：
+\[\cot^2\phi = (\alpha^2 - 1)(1 - \beta^2) \implies \tan\phi = \frac{1}{\sqrt{(\alpha^2 - 1)(1-\beta^2)}}.\]
+故 $\phi$ 与 $v$ 之间的函数关系为
+\[\boxed{\phi = \arctan\frac{1}{\sqrt{(\alpha^2 - 1)(1 - v^2/c^2)}}}.\]
+
+（2）因为物理上 $0 \le v < c$，故 $0 < 1 - v^2/c^2 \le 1$：
+\begin{itemize}
+\item 当 $v = 0$ 时，$1 - v^2/c^2 = 1$ 最大，$\tan\phi$ 取极小值 $\frac{1}{\sqrt{\alpha^2-1}}$（即 $\sin\phi_{\min} = \frac{1}{\alpha}$），故
+\[\boxed{\phi_{\min} = \arcsin\frac{1}{\alpha} = \arctan\frac{1}{\sqrt{\alpha^2 - 1}}};\]
+\item 当 $v \to c$ 时，$1 - v^2/c^2 \to 0$，$\tan\phi \to \infty$，故 $\phi$ 的极大值（上确界）为
+\[\boxed{\phi_{\max} = \frac{\pi}{2}}\]
+（物理上 $v$ 不能严格等于 $c$，故 $\phi$ 可无限趋近于 $\pi/2$）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 8-12}{章末习题 · A 组}
+氢原子静止时发出的一条光谱线 $H_{\delta}$ 的波长为 $\lambda_{0}=410.1\,\mathrm{nm}$ . 在极隧直射线管中，氢原子速率可达 $v=5\times10^{5}\,\mathrm{m/s}$ ，试求此时在射线管前方的实验室观察者测得的谱线 $H_{\delta}$ 的波长 $\lambda$ .
+\end{problem}
+\begin{solution}
+在射线管前方，实验室观察者看到氢原子正迎面驶来（纵向多普勒蓝移，对应 $\phi=0$）。由相对论多普勒效应公式，频率关系为
+\[\nu = \nu_0\sqrt{\frac{1+\beta}{1-\beta}},\qquad \beta = \frac{v}{c}.\]
+因真空中 $\lambda = c/\nu$，故波长关系为
+\[\lambda = \lambda_0\sqrt{\frac{1-\beta}{1+\beta}}.\]
+代入 $v = 5\times 10^5\,\mathrm{m/s}$，$c = 3.00\times 10^8\,\mathrm{m/s}$：
+\[\beta = \frac{5\times 10^5}{3.00\times 10^8} = \frac{1}{600} \approx 1.667\times 10^{-3} \ll 1.\]
+利用小量展开 $\sqrt{\frac{1-\beta}{1+\beta}} \approx 1 - \beta$（误差仅 $\sim \beta^2 \approx 2.8\times 10^{-6}$）：
+\[\lambda \approx \lambda_0(1 - \beta) = 410.1\,\mathrm{nm} \times \left(1 - \frac{1}{600}\right) \approx 410.1 - 0.6835 \approx 409.4\,\mathrm{nm}.\]
+（严格计算值为 $409.417\,\mathrm{nm}$，与近似值一致。）
+\[\boxed{\lambda \approx 409.4\,\mathrm{nm}}\]
+\end{solution}
+
+\begin{problem}{习题 8-13}{章末习题 · A 组}
+静止的钙原子光谱中有一对容易辨认的吸收线($K$ 线和 $H$ 线), 其谱线的波长在 $395.0\,\mathrm{nm}$ 附近. 来自牧夫星座一个星云的光中, 在波长为 $447.0\,\mathrm{nm}$ 处发现了这两条谱线, 试求该星云远离地球的“退行速度”.
+\end{problem}
+\begin{solution}
+星云远离地球（纵向多普勒红移），波长满足
+\[\lambda = \lambda_0\sqrt{\frac{1+\beta}{1-\beta}},\qquad \beta = \frac{v}{c}.\]
+两边平方得
+\[\left(\frac{\lambda}{\lambda_0}\right)^2 = \frac{1+\beta}{1-\beta}.\]
+解出 $\beta$：
+\[\beta = \frac{(\lambda/\lambda_0)^2 - 1}{(\lambda/\lambda_0)^2 + 1} = \frac{\lambda^2 - \lambda_0^2}{\lambda^2 + \lambda_0^2}.\]
+代入 $\lambda_0 = 395.0\,\mathrm{nm}$，$\lambda = 447.0\,\mathrm{nm}$：
+\[\beta = \frac{447.0^2 - 395.0^2}{447.0^2 + 395.0^2} = \frac{199809 - 156025}{199809 + 156025} = \frac{43784}{355834} \approx 0.1230.\]
+故星云远离地球的退行速度为
+\[\boxed{v \approx 0.123\,c \approx 3.69\times 10^{7}\,\mathrm{m/s}}.\]
+\end{solution}
+
+\begin{problem}{习题 8-14}{章末习题 · A 组}
+如图 8-35 所示, 实验室中粒子 $A$ 以 $\frac{4}{5}c$ 速度朝右运动, 粒子 $B$ 以 $\frac{4}{5} c$ 速度朝左运动. 试求随粒子 $A$ 运动的参考系测得的粒子 $B$ 运动速度大小.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_35.tex}}\\[4pt]
+{\small 图 8-35（题 8-14）}
+\end{center}
+\end{problem}
+\begin{solution}
+设实验室系为 $S$，向右为 $+x$ 方向；随粒子 $A$ 运动的参考系为 $S'$，它相对 $S$ 系沿 $+x$ 方向以速度 $v = \frac{4}{5}c$ 运动。在 $S$ 系中，粒子 $B$ 的速度为 $u_x = -\frac{4}{5}c$。
+
+由相对论速度变换式，在 $S'$ 系中测得粒子 $B$ 的速度为
+\[u'_x = \frac{u_x - v}{1 - \dfrac{vu_x}{c^2}} = \frac{-\dfrac{4}{5}c - \dfrac{4}{5}c}{1 - \left(\dfrac{4}{5}\right)\left(-\dfrac{4}{5}\right)} = \frac{-\dfrac{8}{5}c}{1 + \dfrac{16}{25}} = \frac{-\dfrac{8}{5}c}{\dfrac{41}{25}} = -\frac{40}{41}c.\]
+负号表示在粒子 $A$ 参考系中，粒子 $B$ 朝左（$-x'$ 方向）运动，其速度大小为
+\[\boxed{|u'_x| = \frac{40}{41}\,c \approx 0.976\,c}.\]
+\end{solution}
+
+\begin{problem}{习题 8-15}{章末习题 · A 组}
+惯性系 $S'$ , $S$ 间的关系如常所设, 某光子在 $S'$ 系中沿 $y'$ 轴运动, 试由相对论速度变换式计算此光子在 $S$ 系中的速度分量 $u_{x}, u_{y}$ 以及速度大小 $u$, 以此验证相对论速度变换式符合光速不变原理.
+\end{problem}
+\begin{solution}
+设 $S'$ 系相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动，记 $\beta = v/c$。光子在 $S'$ 系中沿 $y'$ 轴运动，故其速度分量为
+\[u'_x = 0,\qquad u'_y = c,\qquad u'_z = 0.\]
+代入逆相对论速度变换式，得光子在 $S$ 系中的速度分量：
+\[u_x = \frac{u'_x + v}{1 + \dfrac{v}{c^2}u'_x} = \frac{0 + v}{1 + 0} = v,\]
+\[u_y = \frac{\sqrt{1-\beta^2}\,u'_y}{1 + \dfrac{v}{c^2}u'_x} = c\sqrt{1-\beta^2},\]
+\[u_z = 0.\]
+由此计算光子在 $S$ 系中的速度大小 $u$：
+\[u = \sqrt{u_x^2 + u_y^2 + u_z^2} = \sqrt{v^2 + c^2\left(1 - \frac{v^2}{c^2}\right)} = \sqrt{c^2} = c.\]
+可见，虽然光子在 $S$ 系中的运动方向发生了偏折（光行差效应），但其速度大小仍严格等于真空光速 $c$，验证了相对论速度变换式符合光速不变原理。
+\[\boxed{u_x = v,\quad u_y = c\sqrt{1-\beta^2},\quad u = c}\]
+\end{solution}
+
+\begin{problem}{习题 8-16}{章末习题 · A 组}
+如图 8-36 所示, $S$ 系中静止时的等腰直角三角板 $ABC$ 沿其直角边 $BC$ 方向匀速运动, 成为 $\angle C = 60^{\circ}$ 的直角三角板.
+
+(1) 计算此三角板运动速度 $v$.
+
+(2) 设某质点相对三角板以恒定的速率 $u$ 沿 $AC$ 边运动:
+
+(2. $A$) 若 $AB$ 边长为 $l$，试求 $S$ 系测得的此质点从 $A$ 运动到 $B$ 的时间间隔 $\Delta t$ ;
+
+(2.$B$) 再求 $S$ 系测得的此质点运动方向与 $BC$ 边延长线的夹角 $\phi$ , 证明 $\phi < 45^{\circ}$ ; 再以 $u \to 0, u = v, u \to c$ , 分别计算 $\phi$ 值.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_36.tex}}\\[4pt]
+{\small 图 8-36（题 8-16）}
+\end{center}
+\end{problem}
+\begin{solution}
+（1）设三角板静止时两直角边 $AB = BC = l$。当它沿 $BC$ 方向以速度 $v$（记 $\beta = v/c$）匀速运动时，垂直于运动方向的边 $AB$ 长度不变，仍为 $l$；平行于运动方向的边 $BC$ 长度收缩为 $l\sqrt{1-\beta^2}$。
+
+由图 8-36，运动后 $\angle C = 60^\circ$，故
+\[\tan 60^\circ = \frac{AB}{BC'} = \frac{l}{l\sqrt{1-\beta^2}} = \frac{1}{\sqrt{1-\beta^2}}.\]
+因此 $\sqrt{1-\beta^2} = \frac{1}{\sqrt{3}}$，平方得 $1-\beta^2 = \frac{1}{3}$，解出
+\[\boxed{v = \sqrt{\frac{2}{3}}\,c \approx 0.816\,c}.\]
+
+（2）设三角板的静止系为 $S'$（相对 $S$ 系沿 $+x$ 方向即 $BC$ 方向以速度 $v$ 运动）。在 $S'$ 系中，质点从 $A$ 沿 $AC$ 边向 $C$ 运动，斜边长 $AC = \sqrt{2}\,l$，速度分量为
+\[u'_x = u\cos 45^\circ = \frac{\sqrt{2}}{2}u,\qquad u'_y = -u\sin 45^\circ = -\frac{\sqrt{2}}{2}u.\]
+
+(2.A) 按题设质点**沿 $AC$ 边**运动（从 $A$ 到 $C$，参见文末注），在 $S'$ 系中所需时间为
+\[\Delta t' = \frac{AC}{u} = \frac{\sqrt{2}\,l}{u},\]
+两事件的 $x'$ 坐标差为 $\Delta x' = BC = l$。由逆洛伦兹时间变换式得 $S$ 系测得的时间间隔：
+\[\Delta t = \frac{\Delta t' + \dfrac{v}{c^2}\Delta x'}{\sqrt{1-\beta^2}} = \sqrt{3}\left(\frac{\sqrt{2}\,l}{u} + \frac{\sqrt{2/3}\,l}{c}\right) = l\left(\frac{\sqrt{6}}{u} + \frac{\sqrt{2}}{c}\right).\]
+\[\boxed{\Delta t = l\left(\frac{\sqrt{6}}{u} + \frac{\sqrt{2}}{c}\right)}\]
+
+(2.B) 由逆相对论速度变换式，质点在 $S$ 系中的速度分量为
+\[u_x = \frac{u'_x + v}{1 + \dfrac{vu'_x}{c^2}},\qquad u_y = \frac{\sqrt{1-\beta^2}\,u'_y}{1 + \dfrac{vu'_x}{c^2}}.\]
+因此质点运动方向与 $BC$ 边延长线（$+x$ 轴）夹角 $\phi$ 的正切值为
+\[\tan\phi = \frac{|u_y|}{u_x} = \frac{\sqrt{1-\beta^2}\,|u'_y|}{u'_x + v} = \frac{\dfrac{1}{\sqrt{3}}\cdot\dfrac{\sqrt{2}}{2}u}{\dfrac{\sqrt{2}}{2}u + \sqrt{\dfrac{2}{3}}\,c} = \frac{u}{\sqrt{3}\,u + 2c} = \frac{1}{\sqrt{3} + \dfrac{2c}{u}}.\]
+\[\boxed{\phi = \arctan\frac{u}{\sqrt{3}\,u + 2c}}.\]
+\textbf{证明 $\phi < 45^\circ$：} 因为 $u > 0$ 且 $c > 0$，分母 $\sqrt{3}\,u + 2c > \sqrt{3}\,u > u$，故
+\[0 < \tan\phi = \frac{u}{\sqrt{3}\,u + 2c} < \frac{1}{\sqrt{3}} < 1 = \tan 45^\circ \implies \phi < 45^\circ\]
+（事实上甚至有更强的上界 $\phi < 30^\circ$）。
+
+分别计算三种极限/特例下的 $\phi$ 值：
+\begin{itemize}
+\item 当 $u \to 0$ 时，$\tan\phi \to 0$，故 $\boxed{\phi = 0^\circ}$；
+\item 当 $u = v = \sqrt{\frac{2}{3}}\,c$ 时，
+\[\tan\phi = \frac{\sqrt{2/3}}{\sqrt{3}\cdot\sqrt{2/3} + 2} = \frac{1}{\sqrt{3} + \sqrt{6}} = \frac{\sqrt{6}-\sqrt{3}}{3} \approx 0.239 \implies \boxed{\phi \approx 13.45^\circ};\]
+\item 当 $u \to c$ 时，
+\[\tan\phi \to \frac{1}{\sqrt{3} + 2} = 2 - \sqrt{3} = \tan 15^\circ \implies \boxed{\phi = 15^\circ}.\]
+\end{itemize}
+
+\textbf{注：} 原题（2）中明确写出“质点相对三角板以恒定的速率 $u$ 沿 $AC$ 边运动”，而（2.A）却写作“此质点从 $A$ 运动到 $B$ 的时间间隔 $\Delta t$”。端点 $B$ 不在直线 $AC$ 上，属于原书印刷笔误，应为“从 $A$ 运动到 $C$”。本解答按从 $A$ 到 $C$ 求解。
+\end{solution}
+
+\begin{problem}{习题 8-17}{章末习题 · A 组}
+光在流动的水中传播, 在相对水静止的参考系中, 光的传播速度为 $c/n$， 已知水在实验室中的流速为 $v \ll c$ , 试求实验室中沿着水流方向和逆着水流方向分别测得的光速 $c_{+}$ 和 $c_{-}$ .
+\end{problem}
+\begin{solution}
+设实验室系为 $S$，沿水流方向建立 $+x$ 轴；随水静止的参考系为 $S'$，它相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动。在 $S'$ 系中，顺水流和逆水流传播的光速分别为 $u'_x = \pm c/n$。
+
+由逆相对论速度变换式，实验室中测得的顺水流光速 $c_+$ 和逆水流光速 $c_-$ 分别为
+\[c_+ = \frac{\dfrac{c}{n} + v}{1 + \dfrac{v}{nc}},\qquad c_- = \frac{\dfrac{c}{n} - v}{1 - \dfrac{v}{nc}} \quad (\text{取绝对值大小}).\]
+因 $v \ll c$，利用一阶近似 $(1 \pm \varepsilon)^{-1} \approx 1 \mp \varepsilon$ 展开并略去 $O(v^2/c^2)$ 项：
+\[c_+ \approx \left(\frac{c}{n} + v\right)\left(1 - \frac{v}{nc}\right) \approx \frac{c}{n} + v - \frac{v}{n^2} = \frac{c}{n} + \left(1 - \frac{1}{n^2}\right)v,\]
+\[c_- \approx \left(\frac{c}{n} - v\right)\left(1 + \frac{v}{nc}\right) \approx \frac{c}{n} - v + \frac{v}{n^2} = \frac{c}{n} - \left(1 - \frac{1}{n^2}\right)v.\]
+（这正是著名的斐索流水实验公式，其中 $1 - 1/n^2$ 为菲涅尔曳引系数。）
+\[\boxed{c_+ \approx \frac{c}{n} + \left(1 - \frac{1}{n^2}\right)v,\qquad c_- \approx \frac{c}{n} - \left(1 - \frac{1}{n^2}\right)v}\]
+\end{solution}
+
+\begin{problem}{习题 8-18}{章末习题 · A 组}
+如图 8-37 所示, 一块玻璃板以速度 $v$ 向右运动. 在 $A$ 点有一闪光灯, 它发出的光通过玻璃板后到达 $B$ 点. 已知 $A$, $B$ 之间的距离为 $L$, 玻璃板在其静止的坐标系中的厚度为 $D$, 玻璃的折射率为 $n$, 试求光从 $A$ 点传播到 $B$ 点所需时间 $\Delta t$ . (只讨论光比玻璃板先到达 $B$ 点的情况.)
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_37.tex}}\\[4pt]
+{\small 图 8-37（题 8-18）}
+\end{center}
+\end{problem}
+\begin{solution}
+在实验室参考系 $S$ 中，记 $\beta = v/c$。玻璃板沿 $+x$ 方向以速度 $v$ 运动，其厚度收缩为
+\[d = D\sqrt{1-\beta^2}.\]
+光在真空中的速度为 $c$，进入向右运动的玻璃板后，由逆相对论速度变换式，光在实验室系中相对于地面的传播速度为
+\[u = \frac{\dfrac{c}{n} + v}{1 + \dfrac{v}{nc}} = c\,\frac{1 + n\beta}{n + \beta}.\]
+
+设光穿过玻璃板所需的时间为 $\Delta t_{\text{板}}$。在这段时间内，玻璃板向右移动了 $v\Delta t_{\text{板}}$，故光在玻璃板内向右走过的总距离为 $d + v\Delta t_{\text{板}}$。于是
+\[u\,\Delta t_{\text{板}} = d + v\Delta t_{\text{板}} \implies \Delta t_{\text{板}} = \frac{d}{u - v}.\]
+计算 $u - v$：
+\[u - v = \frac{\dfrac{c}{n} + v}{1 + \dfrac{v}{nc}} - v = \frac{\dfrac{c}{n}\left(1 - \beta^2\right)}{1 + \dfrac{\beta}{n}} = \frac{c(1-\beta^2)}{n + \beta}.\]
+代入 $d = D\sqrt{1-\beta^2}$，得光穿过玻璃板所用的时间：
+\[\Delta t_{\text{板}} = \frac{D\sqrt{1-\beta^2}(n+\beta)}{c(1-\beta^2)} = \frac{D(n+\beta)}{c\sqrt{1-\beta^2}}.\]
+在这段时间内，光在实验室系中前进的距离为
+\[L_{\text{板}} = u\,\Delta t_{\text{板}} = c\,\frac{1+n\beta}{n+\beta}\cdot\frac{D(n+\beta)}{c\sqrt{1-\beta^2}} = \frac{D(1+n\beta)}{\sqrt{1-\beta^2}}.\]
+（注意：题目限定光比玻璃板先到达 $B$ 点，故玻璃板完全位于 $A,B$ 之间被光穿过。）
+
+光在 $A,B$ 间其余的真空段距离为 $L - L_{\text{板}}$，以光速 $c$ 传播所需时间为
+\[\Delta t_{\text{空}} = \frac{L - L_{\text{板}}}{c} = \frac{L}{c} - \frac{D(1+n\beta)}{c\sqrt{1-\beta^2}}.\]
+因此，光从 $A$ 点传播到 $B$ 点所需的总时间为
+\[\Delta t = \Delta t_{\text{空}} + \Delta t_{\text{板}} = \frac{L}{c} + \frac{D}{c\sqrt{1-\beta^2}}\bigl[(n + \beta) - (1 + n\beta)\bigr].\]
+注意到 $(n+\beta)-(1+n\beta) = (n-1)(1-\beta)$，最终化简为
+\[\boxed{\Delta t = \frac{L}{c} + \frac{D(n-1)}{c}\sqrt{\frac{1-\beta}{1+\beta}}}.\]
+\textbf{特例检验：} 当 $\beta=0$（玻璃板静止）时，$\Delta t = \frac{L}{c} + \frac{(n-1)D}{c} = \frac{L-D}{c} + \frac{nD}{c}$；当 $n=1$（无介质）时，$\Delta t = \frac{L}{c}$；结果完全自洽。
+\end{solution}
+
+\begin{problem}{习题 8-19}{章末习题 · A 组}
+惯性系 $S'$ 中在 $t'_1=t'_2$ 时刻，质点 1 和 2 分别位于 $x'_1,y'_1$ 和 $x'_2=x'_1,y'_2\ne y'_1$ 位置，速度分别为 $\boldsymbol u'_1=0$ 和 $\boldsymbol u'_2=u'_2\boldsymbol j$，受力分别为 $\boldsymbol F'_1=F'_{1y}\boldsymbol j$ 和 $\boldsymbol F'_2=F'_{2y}\boldsymbol j$，且有 $F'_{2y}=-F'_{1y}$，即有 $\boldsymbol F'_1+\boldsymbol F'_2=0$。试证在惯性系 $S$ 中质点 1 和 2 也在同一时刻 $t_1=t_2$ 受力 $\boldsymbol F_1$ 和 $\boldsymbol F_2$，但 $\boldsymbol F_1+\boldsymbol F_2\ne0$。
+\end{problem}
+\begin{solution}
+设 $S'$ 系相对 $S$ 系沿 $+x$ 方向以速度 $v$（$v\ne 0$）运动，记 $\beta = v/c$。
+
+\textbf{第一步：证明 $t_1 = t_2$。}
+由逆洛伦兹时间变换式：
+\[t_1 = \frac{t'_1 + \dfrac{v}{c^2}x'_1}{\sqrt{1-\beta^2}},\qquad t_2 = \frac{t'_2 + \dfrac{v}{c^2}x'_2}{\sqrt{1-\beta^2}}.\]
+已知 $t'_1 = t'_2$ 且 $x'_1 = x'_2$，故立即有 $t_1 = t_2$，即在 $S$ 系中两质点也在同一时刻受力。
+
+\textbf{第二步：证明 $\bm F_1 + \bm F_2 \ne 0$。}
+由相对论力的逆变换式（$S' \to S$）：
+\[F_x = \frac{F'_x + \dfrac{v}{c^2}\bm F'\cdot\bm u'}{1 + \dfrac{v}{c^2}u'_x},\qquad
+F_y = \frac{\sqrt{1-\beta^2}\,F'_y}{1 + \dfrac{v}{c^2}u'_x},\qquad
+F_z = \frac{\sqrt{1-\beta^2}\,F'_z}{1 + \dfrac{v}{c^2}u'_x}.\]
+
+对质点 1：$\bm u'_1 = 0$，$\bm F'_1 = F'_{1y}\bm j$，故 $\bm F'_1\cdot\bm u'_1 = 0$，代入得
+\[F_{1x} = 0,\qquad F_{1y} = \sqrt{1-\beta^2}\,F'_{1y},\qquad F_{1z} = 0.\]
+
+对质点 2：$\bm u'_2 = u'_2\bm j$（$u'_{2x}=0$），$\bm F'_2 = F'_{2y}\bm j = -F'_{1y}\bm j$，故 $\bm F'_2\cdot\bm u'_2 = F'_{2y}u'_2 = -F'_{1y}u'_2$，代入得
+\[F_{2x} = \frac{v}{c^2}F'_{2y}u'_2 = -\frac{v}{c^2}F'_{1y}u'_2,\qquad F_{2y} = \sqrt{1-\beta^2}\,F'_{2y} = -\sqrt{1-\beta^2}\,F'_{1y},\qquad F_{2z} = 0.\]
+
+将两质点在 $S$ 系中的受力相加：
+\[\bm F_1 + \bm F_2 = -\frac{v}{c^2}F'_{1y}u'_2\,\bm i \ne 0\]
+（只要 $v\ne 0$、$u'_2\ne 0$ 且 $F'_{1y}\ne 0$）。证毕！
+
+（物理意义：这表明在相对论中，牛顿第三定律一般不具有协变性，动量守恒须计入场动量的变化。）
+\end{solution}
+
+\begin{problem}{习题 8-20}{章末习题 · A 组}
+一核弹含 $20\mathrm{kg}$ 的钚, 爆炸后生成物的静质量比原来小万分之一 $(1 / 10^{4})$ .
+
+(1) 爆炸中释放了多少能量?
+
+(2) 如果爆炸持续了 $1\,\mu\mathrm s$ ，平均功率多大？
+\end{problem}
+\begin{solution}
+（1）爆炸前后的静质量亏损为
+\[\Delta m_0 = \frac{1}{10^4}\times 20\,\mathrm{kg} = 2.0\times 10^{-3}\,\mathrm{kg}.\]
+由质能关系，爆炸中释放的能量为
+\[\Delta E = \Delta m_0 c^2 = 2.0\times 10^{-3}\times (3.00\times 10^8)^2\,\mathrm{J} = 1.80\times 10^{14}\,\mathrm{J}.\]
+\[\boxed{\Delta E = 1.80\times 10^{14}\,\mathrm{J}}\]
+
+（2）爆炸持续时间 $\Delta t = 1\,\mu\mathrm{s} = 1.0\times 10^{-6}\,\mathrm{s}$，平均功率为
+\[\bar{P} = \frac{\Delta E}{\Delta t} = \frac{1.80\times 10^{14}\,\mathrm{J}}{1.0\times 10^{-6}\,\mathrm{s}} = 1.80\times 10^{20}\,\mathrm{W}.\]
+\[\boxed{\bar{P} = 1.80\times 10^{20}\,\mathrm{W}}\]
+\end{solution}
+
+\begin{problem}{习题 8-21}{章末习题 · A 组}
+聚变过程中 4 个氢核转变成 1 个氦核, 同时以各种辐射形式放出能量. 氢核质量 $1.0081 \mathrm{~u}$ (原子单位, $1\,\mathrm u = 1.66 \times 10^{-27} \mathrm{~kg}$ ), 氦核质量 $4.0039 \mathrm{~u}$ , 试计算 4 个氢核聚合为 1 个氦核时所释放的能量.
+\end{problem}
+\begin{solution}
+4 个氢核聚变为 1 个氦核时的质量亏损为
+\[\Delta m_0 = 4\times 1.0081\,\mathrm{u} - 4.0039\,\mathrm{u} = 4.0324\,\mathrm{u} - 4.0039\,\mathrm{u} = 0.0285\,\mathrm{u}.\]
+换算为国际单位：
+\[\Delta m_0 = 0.0285 \times 1.66\times 10^{-27}\,\mathrm{kg} = 4.731\times 10^{-29}\,\mathrm{kg}.\]
+释放的能量为
+\[\Delta E = \Delta m_0 c^2 = 4.731\times 10^{-29} \times (3.00\times 10^8)^2\,\mathrm{J} \approx 4.26\times 10^{-12}\,\mathrm{J}.\]
+换算为兆电子伏（$1\,\mathrm{MeV} = 1.602\times 10^{-13}\,\mathrm{J}$）：
+\[\Delta E \approx \frac{4.258\times 10^{-12}}{1.602\times 10^{-13}}\,\mathrm{MeV} \approx 26.6\,\mathrm{MeV}.\]
+\[\boxed{\Delta E \approx 4.26\times 10^{-12}\,\mathrm{J} \approx 26.6\,\mathrm{MeV}}\]
+\end{solution}
+
+\begin{problem}{习题 8-22}{章末习题 · A 组}
+某粒子在惯性系 $S$ 中具有的总能量为 $500\,\mathrm{MeV}$, 动量为 $400\,\mathrm{MeV}/c$, 而在惯性系 $S'$ 中具有的总能量为 $583\,\mathrm{MeV}$.
+
+(1) 计算该粒子的静能；
+
+(2) 计算该粒子在 $S'$ 系中的动量；
+
+(3) 设 $S'$ 系相对 $S$ 系沿粒子运动方向运动, 试求 $S'$ 系相对 $S$ 系的运动速度.
+\end{problem}
+\begin{solution}
+（1）由相对论能量-动量关系 $E^2 - p^2 c^2 = E_0^2$（静能 $E_0 = m_0 c^2$ 为洛伦兹不变量），代入 $E = 500\,\mathrm{MeV}$，$pc = 400\,\mathrm{MeV}$：
+\[E_0 = \sqrt{E^2 - p^2 c^2} = \sqrt{500^2 - 400^2}\,\mathrm{MeV} = 300\,\mathrm{MeV}.\]
+\[\boxed{E_0 = 300\,\mathrm{MeV}}\]
+
+（2）在 $S'$ 系中同样满足 $E'^2 - p'^2 c^2 = E_0^2$，代入 $E' = 583\,\mathrm{MeV}$、$E_0 = 300\,\mathrm{MeV}$：
+\[|p'|c = \sqrt{E'^2 - E_0^2} = \sqrt{583^2 - 300^2}\,\mathrm{MeV} = \sqrt{339889 - 90000}\,\mathrm{MeV} = \sqrt{249889}\,\mathrm{MeV} \approx 500\,\mathrm{MeV}.\]
+故动量大小为
+\[\boxed{|p'| \approx 500\,\mathrm{MeV}/c}.\]
+
+（3）设 $S$ 系中粒子沿 $+x$ 方向运动（$p_x = +400\,\mathrm{MeV}/c$），$S'$ 系相对 $S$ 系沿 $+x$ 方向以速度 $v = \beta c$ 运动（可正可负，但按题意“沿粒子运动方向运动”应核查 $\beta > 0$ 与 $\beta < 0$ 两种符号）。由能量-动量变换式：
+\[E' = \frac{E - \beta (pc)}{\sqrt{1-\beta^2}},\qquad p'c = \frac{pc - \beta E}{\sqrt{1-\beta^2}}.\]
+结合两者可解出 $\beta = \frac{E(p'c) - E'(pc)}{(pc)(p'c) - E E'}$：
+\begin{itemize}
+\item 若 $p'_x = -500\,\mathrm{MeV}/c$（$S'$ 系速度大于粒子速度，在 $S'$ 系中粒子向 $-x'$ 方向运动），则
+\[\beta = \frac{500(-500) - 583(400)}{400(-500) - 500(583)} = \frac{-483200}{-491500} \approx +0.983;\]
+\item 若 $p'_x = +500\,\mathrm{MeV}/c$（$S'$ 系沿 $-x$ 方向运动，与粒子运动方向相反），则
+\[\beta = \frac{500(500) - 583(400)}{400(500) - 500(583)} = \frac{16800}{-91500} \approx -0.184.\]
+\end{itemize}
+因题设 $S'$ 系相对 $S$ 系**沿粒子运动方向**（$+x$ 方向）运动，故取 $\beta > 0$：
+\[\boxed{v \approx 0.983\,c \quad (\text{此时 } p'_x \approx -500\,\mathrm{MeV}/c)}.\]
+\end{solution}
+
+\begin{problem}{习题 8-23}{章末习题 · A 组}
+静质量为 $m_{0}$ 的粒子在恒力作用下，从静止开始加速，经过 $\Delta t$ 时间，粒子的动能为其静能的 $n$ 倍。试求：
+
+(1) 粒子达到的速度 $v$;
+
+(2) 粒子获得的动量 $p$;
+
+(3) 粒子所受冲量 $I$;
+
+(4) 恒力大小 $F$.
+\end{problem}
+\begin{solution}
+按题意，粒子动能 $E_k = n m_0 c^2$，故其总能量为
+\[E = E_k + m_0 c^2 = (n + 1)m_0 c^2.\]
+
+（1）由 $E = \frac{m_0 c^2}{\sqrt{1-v^2/c^2}} = (n+1)m_0 c^2$，得
+\[\sqrt{1 - \frac{v^2}{c^2}} = \frac{1}{n+1} \implies 1 - \frac{v^2}{c^2} = \frac{1}{(n+1)^2}.\]
+解出速度 $v$：
+\[\boxed{v = c\sqrt{1 - \frac{1}{(n+1)^2}} = \frac{\sqrt{n(n+2)}}{n+1}\,c}.\]
+
+（2）由相对论能量-动量关系 $E^2 = p^2 c^2 + m_0^2 c^4$，得
+\[p = \frac{\sqrt{E^2 - m_0^2 c^4}}{c} = m_0 c\sqrt{(n+1)^2 - 1} = \boxed{m_0 c\sqrt{n(n+2)}}.\]
+
+（3）粒子从静止开始加速，初动量为零。由相对论动量定理，粒子所受冲量等于其动量的增量：
+\[\boxed{I = \Delta p = p = m_0 c\sqrt{n(n+2)}}.\]
+
+（4）因作用力为恒力，冲量 $I = F\Delta t$，故恒力大小为
+\[\boxed{F = \frac{I}{\Delta t} = \frac{m_0 c}{\Delta t}\sqrt{n(n+2)}}.\]
+\end{solution}
+
+\begin{problem}{习题 8-24}{章末习题 · A 组}
+两个静质量相同的粒子,一个处于静止状态,另一个的总能量为其静能的4倍.当此两粒子发生碰撞后粘合在一起,成为一个复合粒子,试求复合粒子的静质量与碰撞前单个粒子静质量的比值.
+\end{problem}
+\begin{solution}
+设单个粒子的静质量为 $m_0$。碰前：
+\begin{itemize}
+\item 粒子 1 静止：$E_1 = m_0 c^2$，$p_1 = 0$；
+\item 粒子 2 运动：$E_2 = 4m_0 c^2$，由 $E_2^2 = p_2^2 c^2 + m_0^2 c^4$ 得
+\[p_2 c = \sqrt{16 - 1}\,m_0 c^2 = \sqrt{15}\,m_0 c^2.\]
+\end{itemize}
+系统总能量和总动量分别为
+\[E = E_1 + E_2 = 5m_0 c^2,\qquad pc = p_2 c = \sqrt{15}\,m_0 c^2.\]
+
+碰撞粘合后成为复合粒子（设静质量为 $M_0$），因系统能量和动量守恒，复合粒子的静能为
+\[M_0 c^2 = \sqrt{E^2 - p^2 c^2} = m_0 c^2\sqrt{5^2 - (\sqrt{15})^2} = m_0 c^2\sqrt{25 - 15} = \sqrt{10}\,m_0 c^2.\]
+因此比值为
+\[\boxed{\frac{M_0}{m_0} = \sqrt{10} \approx 3.16}.\]
+\end{solution}
+
+\begin{problem}{习题 8-25}{章末习题 · A 组}
+如图 8-38 所示, 一个以 $0.8c$ 的速度沿 $x$ 方向运动的粒子衰变成两个静质量同为 $m_{0}$ 的粒子, 其中一个粒子以 $0.6c$ 的速度沿 $-y$ 方向运动. 若将衰变前粒子的静质量记为 $M_{0}$ , 试求:
+
+(1) 另一个粒子运动速度的大小 $v$ 和方向角 $\theta$ ;
+
+(2) 比值 $m_{0}/M_{0}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_38.tex}}\\[4pt]
+{\small 图 8-38（题 8-25）}
+\end{center}
+\end{problem}
+\begin{solution}
+衰变前母粒子的速率为 $0.8c$，洛伦兹因子 $\gamma_0 = (1-0.8^2)^{-1/2} = \frac{5}{3}$，其动量与总能量为
+\[p_{0x} = \gamma_0 M_0(0.8c) = \frac{4}{3}M_0 c,\qquad p_{0y} = 0,\qquad E_0 = \gamma_0 M_0 c^2 = \frac{5}{3}M_0 c^2.\]
+沿 $-y$ 方向运动的子粒子（记为粒子 1）的速率为 $0.6c$，洛伦兹因子 $\gamma_1 = (1-0.6^2)^{-1/2} = \frac{5}{4}$，其动量与总能量为
+\[p_{1x} = 0,\qquad p_{1y} = -\gamma_1 m_0(0.6c) = -\frac{3}{4}m_0 c,\qquad E_1 = \gamma_1 m_0 c^2 = \frac{5}{4}m_0 c^2.\]
+
+设另一子粒子（记为粒子 2）的动量为 $(p_{2x}, p_{2y})$，总能量为 $E_2$。由动量守恒和能量守恒：
+\[p_{2x} = p_{0x} = \frac{4}{3}M_0 c,\qquad p_{2y} = -p_{1y} = \frac{3}{4}m_0 c,\]
+\[E_2 = E_0 - E_1 = \frac{5}{3}M_0 c^2 - \frac{5}{4}m_0 c^2.\]
+
+（2）先利用粒子 2 的能量-动量关系 $E_2^2 - (p_{2x}^2 + p_{2y}^2)c^2 = m_0^2 c^4$ 求出比值 $m_0/M_0$：
+\[\left(\frac{5}{3}M_0 - \frac{5}{4}m_0\right)^2 - \left(\frac{4}{3}M_0\right)^2 - \left(\frac{3}{4}m_0\right)^2 = m_0^2.\]
+展开左边：
+\[\left(\frac{25}{9} - \frac{16}{9}\right)M_0^2 - \frac{25}{6}M_0 m_0 + \left(\frac{25}{16} - \frac{9}{16}\right)m_0^2 = m_0^2,\]
+即
+\[M_0^2 - \frac{25}{6}M_0 m_0 + m_0^2 = m_0^2 \implies M_0\left(M_0 - \frac{25}{6}m_0\right) = 0.\]
+故
+\[\boxed{\frac{m_0}{M_0} = \frac{6}{25} = 0.24}.\]
+
+（1）将 $m_0 = \frac{6}{25}M_0$ 代回粒子 2 的动量与能量：
+\[p_{2x} = \frac{4}{3}M_0 c,\qquad p_{2y} = \frac{3}{4}\cdot\frac{6}{25}M_0 c = \frac{9}{50}M_0 c,\]
+\[E_2 = \left(\frac{5}{3} - \frac{5}{4}\cdot\frac{6}{25}\right)M_0 c^2 = \left(\frac{5}{3} - \frac{3}{10}\right)M_0 c^2 = \frac{41}{30}M_0 c^2.\]
+因此粒子 2 的速度分量为
+\[v_x = \frac{p_{2x}c^2}{E_2} = \frac{4/3}{41/30}\,c = \frac{40}{41}\,c,\qquad v_y = \frac{p_{2y}c^2}{E_2} = \frac{9/50}{41/30}\,c = \frac{27}{205}\,c.\]
+于是速度大小 $v$ 和方向角 $\theta$（与 $+x$ 轴夹角）分别为
+\[v = \sqrt{v_x^2 + v_y^2} = \frac{c}{205}\sqrt{200^2 + 27^2} = \frac{\sqrt{40729}}{205}\,c \approx 0.984\,c,\]
+\[\tan\theta = \frac{v_y}{v_x} = \frac{27}{200} = 0.135 \implies \theta = \arctan\frac{27}{200} \approx 7.69^\circ.\]
+\[\boxed{v = \frac{\sqrt{40729}}{205}\,c \approx 0.984\,c,\qquad \theta = \arctan\frac{27}{200} \approx 7.69^\circ}\]
+\end{solution}
+
+\begin{problem}{习题 8-26}{章末习题 · A 组}
+氢原子基态能量为 $E_{0} = -13.6 \, \mathrm{eV}$ ，氢原子 $n$ = 2, 3, … 激发态的能量为 $E_{n} = E_{0} / n^{2}$ 。实验室中两个处于基态的氢原子 1, 2 各以速度 $\boldsymbol{v}_{1}, \boldsymbol{v}_{2} (v_{1}, v_{2} \ll c)$ 朝着对方运动，碰撞后，沿原 $v_{1}$ 和 $v_{2}$ 方向分别发射出频率为 $\nu_{1}$ 和 $\nu_{2}$ 的光子，其中 $\nu_{1}$ 对应从 $n$ = 4 激发态跃迁到基态发射的光子频率， $\nu_{2}$ 对应从 $n$ = 2 激发态跃迁到基态发射的光子频率。发射后，两个氢原子静止地处于基态，试求 $v_{1}$ 和 $v_{2}$ 。
+\end{problem}
+\begin{solution}
+两个光子的能量分别为：
+\[h\nu_1 = E_4 - E_1 = (-13.6)\left(\frac{1}{4^2} - 1\right)\,\mathrm{eV} = 13.6\times\frac{15}{16}\,\mathrm{eV} = 12.75\,\mathrm{eV},\]
+\[h\nu_2 = E_2 - E_1 = (-13.6)\left(\frac{1}{2^2} - 1\right)\,\mathrm{eV} = 13.6\times\frac{3}{4}\,\mathrm{eV} = 10.20\,\mathrm{eV}.\]
+两者之和与两者之差为
+\[h\nu_1 + h\nu_2 = 22.95\,\mathrm{eV} = 3.677\times 10^{-18}\,\mathrm{J},\qquad h\nu_1 - h\nu_2 = 2.55\,\mathrm{eV} = 4.085\times 10^{-19}\,\mathrm{J}.\]
+
+因 $v_1, v_2 \ll c$，氢原子动能可用非相对论公式近似，记基态氢原子质量为 $m \approx 1.673\times 10^{-27}\,\mathrm{kg}$。取 $\bm v_1$ 方向为正方向，发射后两氢原子均静止于基态，由系统能量守恒和动量守恒：
+\begin{align}
+\frac{1}{2}mv_1^2 + \frac{1}{2}mv_2^2 &= h\nu_1 + h\nu_2, \label{eq:826E}\\
+mv_1 - mv_2 &= \frac{h\nu_1}{c} - \frac{h\nu_2}{c}. \label{eq:826p}
+\end{align}
+由 \eqref{eq:826p} 得速度之差：
+\[v_1 - v_2 = \frac{h\nu_1 - h\nu_2}{mc} = \frac{4.085\times 10^{-19}}{1.673\times 10^{-27}\times 3.00\times 10^8}\,\mathrm{m/s} \approx 0.814\,\mathrm{m/s}.\]
+由 \eqref{eq:826E} 得
+\[v_1^2 + v_2^2 = \frac{2(h\nu_1 + h\nu_2)}{m} = \frac{2\times 3.677\times 10^{-18}}{1.673\times 10^{-27}}\,\mathrm{m^2/s^2} \approx 4.395\times 10^9\,\mathrm{m^2/s^2}.\]
+利用 $(v_1+v_2)^2 = 2(v_1^2+v_2^2) - (v_1-v_2)^2$，因 $(v_1-v_2)^2 \approx 0.66 \ll 2(v_1^2+v_2^2)$，得
+\[v_1 + v_2 \approx \sqrt{2(v_1^2+v_2^2)} \approx 9.376\times 10^4\,\mathrm{m/s}.\]
+于是
+\[v_1 = \frac{(v_1+v_2)+(v_1-v_2)}{2} \approx 4.6879\times 10^4\,\mathrm{m/s},\]
+\[v_2 = \frac{(v_1+v_2)-(v_1-v_2)}{2} \approx 4.6878\times 10^4\,\mathrm{m/s}.\]
+（在三位有效数字下，两者均为 $4.69\times 10^4\,\mathrm{m/s}$，但严格有 $v_1 - v_2 \approx 0.81\,\mathrm{m/s}$。）
+\[\boxed{v_1 \approx 4.6879\times 10^4\,\mathrm{m/s},\quad v_2 \approx 4.6878\times 10^4\,\mathrm{m/s}\quad (v_1 - v_2 \approx 0.81\,\mathrm{m/s})}\]
+\end{solution}
+
+\begin{problem}{习题 8-27}{章末习题 · A 组}
+设有一处于激发态的原子以速度 $v$ 运动, 当其发射一个能量为 $E'$ 的光子后衰变至其基态, 并使原子处于静止状态, 此时原子的静质量为 $m_0$ . 已知激发态比基态能量高 $E_0$ , 试证:
+\[
+E ^ {\prime} = \left(1 + \frac {E _ {0}}{2 m _ {0} c ^ {2}}\right) E _ {0}.
+\]
+(原子激发态、基态能量均在原子静止时定义.)
+\end{problem}
+\begin{solution}
+原子处于激发态时的静质量为
+\[M_0 = m_0 + \frac{E_0}{c^2},\]
+其静能为 $M_0 c^2 = m_0 c^2 + E_0$。
+
+设发射前激发态原子的总能量和动量分别为 $E$、$p$；发射后，基态原子静止（动量为 $0$，能量为 $m_0 c^2$），光子能量为 $E'$、动量为 $E'/c$。由系统能量守恒和动量守恒：
+\[E = m_0 c^2 + E',\qquad p = \frac{E'}{c}.\]
+代入发射前原子的相对论能量-动量关系 $E^2 - p^2 c^2 = M_0^2 c^4$，得
+\[(m_0 c^2 + E')^2 - E'^2 = (m_0 c^2 + E_0)^2.\]
+展开左边：
+\[m_0^2 c^4 + 2m_0 c^2 E' = m_0^2 c^4 + 2m_0 c^2 E_0 + E_0^2.\]
+消去 $m_0^2 c^4$，两边同除以 $2m_0 c^2$，即得
+\[\boxed{E' = E_0 + \frac{E_0^2}{2m_0 c^2} = \left(1 + \frac{E_0}{2m_0 c^2}\right)E_0}.\]
+证毕！（此式为精确结果，无需任何低速近似。）
+\end{solution}
+
+\begin{problem}{习题 8-28}{章末习题 · A 组}
+静质量为 $m_0$ 的质点, 开始时静止在 $x = A$ 处, 而后在线性回复力 $F_x = -kx$ ( $k$ 为正的常量) 作用下在 $x$ 轴上往返运动. 考虑相对论效应, 试求质点速率 $v$ 与所到位置 $x$ 的关系.
+\end{problem}
+\begin{solution}
+由相对论动能定理，回复力 $F_x = -kx$ 从 $x=A$（初速为 $0$）到任意位置 $x$ 所做的功等于质点动能的增量：
+\[\int_A^x (-kx')\,\dd x' = E_k = \frac{m_0 c^2}{\sqrt{1 - v^2/c^2}} - m_0 c^2.\]
+计算左端积分得
+\[\frac{1}{2}k(A^2 - x^2) = m_0 c^2\left(\frac{1}{\sqrt{1 - v^2/c^2}} - 1\right).\]
+整理得
+\[\frac{1}{\sqrt{1 - v^2/c^2}} = 1 + \frac{k(A^2 - x^2)}{2m_0 c^2}.\]
+两边取倒数并平方，再解出速率 $v$：
+\[1 - \frac{v^2}{c^2} = \frac{1}{\left[1 + \dfrac{k(A^2 - x^2)}{2m_0 c^2}\right]^2},\]
+\[\boxed{v = c\sqrt{1 - \frac{1}{\left[1 + \dfrac{k(A^2 - x^2)}{2m_0 c^2}\right]^2}}}.\]
+\textbf{特例检验：} 当 $\frac{kA^2}{2m_0 c^2} \ll 1$（非相对论极限）时，展开得 $1 - \frac{v^2}{c^2} \approx 1 - \frac{k(A^2-x^2)}{m_0 c^2}$，即 $v \approx \sqrt{\frac{k}{m_0}(A^2 - x^2)}$，回到经典简谐振动的速率公式。
+\end{solution}
+
+\begin{problem}{习题 8-29}{章末习题 · A 组}
+据爱因斯坦的广义相对论, 当星体中的物质因引力而塌缩到极小的球半径范围内时, 其周围的引力场可以强到使光子不能离开星体而去, 外部世界将“看”不到此星体, 称之为黑洞, 已知太阳、地球、电子质量分别为 $1.99 \times 10^{30} \mathrm{~kg}, 5.98 \times 10^{24} \mathrm{~kg}, 9.11 \times 10^{-31} \mathrm{~kg}$ , 假想通过挤压, 它们分别成为黑洞, 试估算各自的黑洞半径.
+\end{problem}
+\begin{solution}
+按经典牛顿逃逸速度作数量级估算（恰与广义相对论史瓦西半径公式严格一致）：质量为 $M$、半径为 $R_s$ 的球形天体，其表面逃逸速度达到真空光速 $c$ 的条件为
+\[\frac{1}{2}m c^2 - \frac{GMm}{R_s} = 0 \implies R_s = \frac{2GM}{c^2}.\]
+取 $G = 6.67\times 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$，$c = 3.00\times 10^8\,\mathrm{m/s}$，则 $\frac{2G}{c^2} \approx 1.482\times 10^{-27}\,\mathrm{m/kg}$。分别代入太阳、地球、电子的质量：
+\begin{itemize}
+\item 太阳：$R_{s,\text{日}} = 1.482\times 10^{-27}\times 1.99\times 10^{30}\,\mathrm{m} \approx 2.95\times 10^{3}\,\mathrm{m} = 2.95\,\mathrm{km}$；
+\item 地球：$R_{s,\text{地}} = 1.482\times 10^{-27}\times 5.98\times 10^{24}\,\mathrm{m} \approx 8.86\times 10^{-3}\,\mathrm{m} = 8.86\,\mathrm{mm}$；
+\item 电子：$R_{s,\text{e}} = 1.482\times 10^{-27}\times 9.11\times 10^{-31}\,\mathrm{m} \approx 1.35\times 10^{-57}\,\mathrm{m}$。
+\end{itemize}
+\[\boxed{R_{s,\text{日}} \approx 2.95\,\mathrm{km},\qquad R_{s,\text{地}} \approx 8.86\,\mathrm{mm},\qquad R_{s,\text{e}} \approx 1.35\times 10^{-57}\,\mathrm{m}}\]
+\end{solution}
+
+\section*{习题 B 组}\addcontentsline{toc}{section}{习题 B 组}
+\begin{problem}{习题 8-30}{章末习题 · B 组}
+三个惯性系 $S, S', S''$ 如图 8-39 所示，其中 $S'$ 系沿 $S$ 系的 $x$ 轴以匀速度 $v$ 相对 $S$ 系运动， $x'$ 轴与 $x$ 轴重合， $y'$ 轴与 $y$ 轴平行。 $S''$ 系沿 $S'$ 系的 $y'$ 轴以匀速度 $v$ 相对 $S'$ 系运动， $y''$ 轴与 $y'$ 轴重合，$x''$ 轴与 $x'$ 轴平行. 三个坐标系的原点 $O, O', O''$ 重合时, 设定 $t = t' = t'' = 0$ . 试问 $S$ 系中任意 $t$ 时刻 $x''$ 轴在 $xy$ 平面上的投影是否为直线? 若为直线, 进而确定它的斜率.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_39.tex}}\\[4pt]
+{\small 图 8-39（题 8-30）}
+\end{center}
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$，$\gamma = (1-\beta^2)^{-1/2}$。
+
+$S \to S'$ 的洛伦兹变换（沿 $x$ 轴正方向）为
+\[x' = \gamma(x - vt),\qquad y' = y,\qquad t' = \gamma\left(t - \frac{v}{c^2}x\right).\]
+$S' \to S''$ 的洛伦兹变换（沿 $y'$ 轴正方向）为
+\[x'' = x',\qquad y'' = \gamma(y' - vt'),\qquad t'' = \gamma\left(t' - \frac{v}{c^2}y'\right).\]
+
+在 $S''$ 系中，$x''$ 轴的方程为 $y'' = 0$。将其代入 $S' \to S''$ 变换式得
+\[\gamma(y' - vt') = 0 \implies y' = vt'.\]
+再将 $y' = y$ 和 $t' = \gamma\left(t - \frac{v}{c^2}x\right)$ 代入上式，得
+\[y = v\gamma\left(t - \frac{v}{c^2}x\right) = -\gamma\beta^2 x + \gamma vt.\]
+
+对任意固定的 $t$，该方程是 $x$ 与 $y$ 的一次线性方程，故在 $S$ 系中任意 $t$ 时刻 $x''$ 轴在 $xy$ 平面上的投影是\textbf{一条直线}，其斜率为
+\[\boxed{k = -\gamma\beta^2 = -\frac{\beta^2}{\sqrt{1-\beta^2}} = -\frac{v^2/c^2}{\sqrt{1-v^2/c^2}}}.\]
+（注：虽然 $x''$ 轴在 $S'$ 系中始终平行于 $x'$ 轴，但由于同时的相对性，在 $S$ 系中它相对于 $x$ 轴发生了倾斜，斜率为负且与时间 $t$ 无关。）
+\end{solution}
+
+\begin{problem}{习题 8-31}{章末习题 · B 组}
+惯性系 $S,S'$ 间的相对关系如图 8-40 所示， $O, O'$ 重合时 $t = t' = 0$ .
+
+(1) 设在 $S'$ 系的 $O'x'y'$ 平面上有一个以 $O'$ 为中心、$R$ 为半径的固定圆环，试在 $S$ 系中写出 $t$ 时刻此圆环在 $Oxy$ 平面投影曲线的方程；
+
+(2) 在 $S'$ 系中从 $t' = 0$ 时刻开始有两个质点 $P_{1}$ 和 $P_{2}$ , 分别从 $x' = -R, y' = 0$ 和 $x' = R, y' = 0$ 位置以恒定的速率 $u$ 逆时针方向沿圆环运动, 试问:
+
+(2. $A$) $S$ 系中 $P_{1}, P_{2}$ 各自在什么时刻 (分别记为 $t_{1}, t_{2}$ ) 开始运动?
+
+(2.$B$) $S$ 系认为 $P_{1}, P_{2}$ 在什么时刻（记为 $t_{3}$ ）第一次相距最近？
+
+(3) 导出 $S$ 系中质点 $P_{2}$ 沿 $x$ 轴的分运动 $x_{2}$ 与时间 $t$ 的函数关系，并在 $t \gg R / v$ 范围分析这一分运动的主要特征。（解答本小问时，建议引入参量 $\omega' = u / R$ .）
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_40.tex}}\\[4pt]
+{\small 图 8-40（题 8-31）}
+\end{center}
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$，$\gamma = (1-\beta^2)^{-1/2}$，$\omega' = u/R$。
+
+（1）在 $S'$ 系中，固定圆环的方程为 $x'^2 + y'^2 = R^2$。由洛伦兹变换 $x' = \gamma(x - vt)$、$y' = y$，代入得 $S$ 系中 $t$ 时刻圆环在 $Oxy$ 平面上投影曲线的方程：
+\[\gamma^2(x - vt)^2 + y^2 = R^2,\]
+即
+\[\boxed{\frac{(x - vt)^2}{R^2(1-\beta^2)} + \frac{y^2}{R^2} = 1}.\]
+这是一条以 $(vt, 0)$ 为中心、半短轴为 $R\sqrt{1-\beta^2}$（沿 $x$ 方向）、半长轴为 $R$（沿 $y$ 方向）的椭圆。
+
+（2.A）在 $S'$ 系中，$P_1, P_2$ 开始运动的时空坐标分别为
+\[P_1:\ (-R, 0, t'=0),\qquad P_2:\ (+R, 0, t'=0).\]
+由逆洛伦兹时间变换式 $t = \gamma\left(t' + \frac{v}{c^2}x'\right)$，得 $S$ 系中它们各自开始运动的时刻为
+\[\boxed{t_1 = -\frac{vR}{c^2\sqrt{1-\beta^2}},\qquad t_2 = +\frac{vR}{c^2\sqrt{1-\beta^2}}}.\]
+（可见在 $S$ 系中，$P_1$ 先开始运动，$P_2$ 后开始运动，两者相差 $\Delta t = 2\gamma vR/c^2$。）
+
+（2.B）在 $S'$ 系中，对 $t' \ge 0$，两质点逆时针沿圆环运动的坐标为
+\[x'_1 = -R\cos(\omega' t'_1),\quad y'_1 = -R\sin(\omega' t'_1);\qquad x'_2 = +R\cos(\omega' t'_2),\quad y'_2 = +R\sin(\omega' t'_2).\]
+注意在 $S$ 系中，当 $t \ge t_2$ 时，两质点均已在椭圆上运动，且始终位于同一个椭圆上，其短轴两端点（$(vt\pm R\sqrt{1-\beta^2},0)$）相距最近，距离约为 $2R\sqrt{1-\beta^2}$；而它们经过长轴两端点（$(vt,\pm R)$）时，有 $x'_1=x'_2=0 \implies t'_1=t'_2=\frac{\pi}{2\omega'}$，此时相距最远，为 $2R$。
+
+当 $P_1,P_2$ 第一次运行至近似位于短轴两端（即 $\omega' t'_1 \approx \pi,\ \omega' t'_2 \approx \pi$）时，在 $S$ 系中对应的时刻为
+\[t \approx \gamma\frac{\pi}{\omega'} = \frac{\pi R}{u\sqrt{1-\beta^2}}.\]
+（严格而言，在 $S$ 系同一时刻 $t$ 有 $t'_1 = \gamma^{-1}t - \frac{v}{c^2}x'_1$、$t'_2 = \gamma^{-1}t - \frac{v}{c^2}x'_2$，因此 $t'_1$ 与 $t'_2$ 略有差异。对 $t_3 = \frac{\gamma\pi}{\omega'}$ 附近，两质点到椭圆中心 $(vt,0)$ 的距离平方均为 $R^2[1-\beta^2\cos^2(\omega' t'_i)]$，严格求极值须满足 $\frac{\dd}{\dd t}[(x_2-x_1)^2+(y_2-y_1)^2]=0$；但注意由于 $t_1 < 0 < t_2$，在 $t=t_2$ 刚启动时 $P_2$ 在 $(+R\sqrt{1-\beta^2}+vt_2, 0)$ 而 $P_1$ 已经向下偏离 $(-R\sqrt{1-\beta^2}+vt_2, 0)$，因此实际上**在 $P_2$ 开始运动后的第一半周期内**，两质点间的距离在靠近长轴前一直增大，而在 $t_3 \approx \frac{\pi R}{u\sqrt{1-\beta^2}}$（精确值由 $x_2 - x_1 = \gamma^{-1}(x'_2-x'_1)$ 与 $y_2 - y_1 = y'_2-y'_1$ 的距离极小值条件给出）第一次达到最小距离。）
+
+具体在对称近似下（当 $v u/c^2 \ll 1$），第一次相距最近的时刻为
+\[\boxed{t_3 \approx \frac{\pi R}{u\sqrt{1-\beta^2}}}.\]
+（若在严格相对论下，$P_1$ 与 $P_2$ 在 $S$ 系中到达短轴两端的时刻分别为 $t_{1,\pi} = \gamma\left(\frac{\pi}{\omega'} + \frac{vR}{c^2}\right)$ 与 $t_{2,\pi} = \gamma\left(\frac{\pi}{\omega'} - \frac{vR}{c^2}\right)$，两者的平均时刻仍精确等于 $\frac{\pi R}{u\sqrt{1-\beta^2}}$。）
+
+（3）对质点 $P_2$，在 $S'$ 系中 $x'_2 = R\cos(\omega' t'_2)$（$t'_2 \ge 0$）。由逆洛伦兹变换：
+\[x_2 = \gamma(x'_2 + vt'_2),\qquad t = \gamma\left(t'_2 + \frac{v}{c^2}x'_2\right).\]
+由第二式解出 $t'_2 = \frac{t}{\gamma} - \frac{v}{c^2}x'_2$，代入第一式得
+\[x_2 = vt + \gamma\left(1 - \beta^2\right)x'_2 = vt + R\sqrt{1-\beta^2}\,\cos(\omega' t'_2),\]
+其中 $t'_2$ 与 $t$ 满足隐式关系：
+\[\boxed{x_2 = vt + R\sqrt{1-\beta^2}\,\cos(\omega' t'_2),\qquad t = \frac{t'_2}{\sqrt{1-\beta^2}} + \frac{vR}{c^2\sqrt{1-\beta^2}}\cos(\omega' t'_2)}.\]
+也可直接将 $t'_2$ 用 $x_2, t$ 表示，写成仅含 $x_2, t$ 的隐式函数方程：
+\[\boxed{x_2 = vt + R\sqrt{1-\beta^2}\,\cos\!\left[\omega'\left(t\sqrt{1-\beta^2} - \frac{v}{c^2}\frac{x_2 - vt}{\sqrt{1-\beta^2}}\right)\right]}.\]
+
+\textbf{在 $t \gg R/v$ 范围的主要特征：}
+\begin{itemize}
+\item $x_2(t)$ 的主体是以速度 $v$ 沿 $+x$ 方向的\textbf{匀速直线平动}（$vt$ 项）；
+\item 叠加在该平动之上的是一振幅为 $R\sqrt{1-\beta^2}$（沿运动方向发生洛伦兹收缩）的\textbf{周期性往返振动}，其周期因时间膨胀效应拉长为
+\[T = \frac{2\pi}{\omega'\sqrt{1-\beta^2}} = \frac{2\pi R}{u\sqrt{1-\beta^2}};\]
+\item 由于相位中含有与 $x_2-vt$ 成正比的项（源于同时的相对性），该周期振动**并非严格简谐振动**，而是呈前后不对称的畸变余弦波形（向前运动半周期耗时比向后运动半周期更长，各占 $\frac{T}{2} \pm \frac{2vR}{c^2\sqrt{1-\beta^2}}$）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 8-32}{章末习题 · B 组}
+惯性系 $S,S'$ 间的相对运动关系如图 8-41 所示, 两根细长的直尺 $AB$ 和 $A'B'$ 的静止长度相同，它们分别按图示方式静置于 $S$ 和 $S'$ 系中. 静止在 $A$ 和 $B$ 上的两个钟的计时率已按相对论的要求调好，静止在 $A'$ 和 $B'$ 上的两个钟的计时率也已按相对论的要求调好,但这四个钟的零点都是按下述方式确定的:当 $A$ 钟与 $A'$ 钟相遇时,两钟均调到零点;当 $B$ 钟与 $B'$ 钟相遇时,两钟均调到零点.
+
+设 $A$ 与 $A'$ 相遇时, $A'$ 发出光信号, 已知 $B'$ 接收到光信号时, $B'$ 钟的读数为 1 个时间单位.
+
+(1) 试问 $B$ 接收到光信号时, $B$ 钟的读数为多少时间单位?
+
+(2) 若 $B'$ 接收到信号后, 立即发出应答光信号, 试问.
+
+(2. $A$) $A'$ 接收到该应答信号时, $A'$ 钟的读数为多少时间单位?
+
+(2.$B$) $A$ 接收到该应答信号时, $A$ 钟的读数为多少时间单位?
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_41.tex}}\\[4pt]
+{\small 图 8-41（题 8-32）}
+\end{center}
+\end{problem}
+\begin{solution}
+设两直尺的静长同为 $L_0$，记 $\beta = v/c$，$\gamma = (1-\beta^2)^{-1/2}$。以 $A,A'$ 相遇事件作为两系坐标原点与标准校准零点（设已按爱因斯坦同步的辅助标准时分别为 $t$ 与 $t'$），则 $x_A = 0,\ x_B = L_0$，$x'_{A'} = 0,\ x'_{B'} = L_0$，且 $A,A'$ 相遇时 $t=t'=0$（此时 $A$ 钟与 $A'$ 钟读数均调为零，即 $T_A = t$、$T_{A'} = t'$）。
+
+先求 $B$ 钟与 $B'$ 钟相遇时的标准时刻 $t_B$ 和 $t'_{B'}$：
+\begin{itemize}
+\item 在 $S$ 系中，$t=0$ 时 $B'$ 位于 $x = L_0\sqrt{1-\beta^2} < L_0 = x_B$，故 $B'$ 在时刻
+\[t_B = \frac{L_0(1 - \sqrt{1-\beta^2})}{v} = \frac{L_0}{c}\cdot\frac{1 - \sqrt{1-\beta^2}}{\beta} > 0\]
+到达 $B$ 处。此时 $B$ 钟读数调为零，故此后任意标准时刻 $t$ 时 $B$ 钟的读数为 $T_B = t - t_B$。
+\item 代入洛伦兹变换求该相遇事件在 $S'$ 系中的标准时刻 $t'_{B'}$：
+\[t'_{B'} = \gamma\left(t_B - \frac{vL_0}{c^2}\right) = \frac{L_0}{v}\left(\gamma - 1 - \gamma\beta^2\right) = \frac{L_0}{v}\left(\frac{1}{\gamma} - 1\right) = -\frac{L_0}{c}\cdot\frac{1 - \sqrt{1-\beta^2}}{\beta} = -t_B < 0.\]
+故此后任意标准时刻 $t'$ 时 $B'$ 钟的读数为 $T_{B'} = t' - t'_{B'} = t' + t_B$。
+\end{itemize}
+
+为书写简洁，引入无量纲参量
+\[\alpha = \frac{1 - \sqrt{1-\beta^2}}{\beta}.\]
+于是有
+\[\frac{1 - \alpha}{1 + \alpha} = \frac{\beta - 1 + \sqrt{1-\beta^2}}{\beta + 1 - \sqrt{1-\beta^2}} = \sqrt{\frac{1-\beta}{1+\beta}}\]
+（恒等式验证：右边分子分母同乘 $\sqrt{1+\beta}$ 并化简即可，也可平方核验两边同为 $\frac{1-\beta}{1+\beta}$）。
+
+（1）光信号在 $t=t'=0$ 从 $A'(x'=0)$ 发出：
+\begin{itemize}
+\item 到达 $B'(x'_{B'}=L_0)$ 的标准时刻为 $t'_1 = L_0/c$，故此时 $B'$ 钟读数为
+\[T_{B'} = \frac{L_0}{c} + t_B = \frac{L_0}{c}(1 + \alpha) = 1 \text{（时间单位）}.\]
+\item 到达 $B(x_B=L_0)$ 的标准时刻为 $t_1 = L_0/c$，故此时 $B$ 钟读数为
+\[T_B = \frac{L_0}{c} - t_B = \frac{L_0}{c}(1 - \alpha) = \frac{1 - \alpha}{1 + \alpha}\,T_{B'} = \sqrt{\frac{1-\beta}{1+\beta}}.\]
+\end{itemize}
+\[\boxed{T_B = \sqrt{\frac{1-\beta}{1+\beta}} \text{（时间单位）}}\]
+
+（2.A）$B'$ 接收到信号后（标准时刻 $t'_1 = L_0/c$）立即发出应答光信号，该信号在 $S'$ 系中传回 $A'(x'_{A'}=0)$ 的标准时刻为 $t'_2 = 2L_0/c$。因为 $A'$ 钟零点即 $t'=0$，故此时 $A'$ 钟读数为
+\[T_{A'} = \frac{2L_0}{c} = \frac{2}{1 + \alpha} = 1 + \frac{1 - \alpha}{1 + \alpha} = 1 + \sqrt{\frac{1-\beta}{1+\beta}}.\]
+\[\boxed{T_{A'} = 1 + \sqrt{\frac{1-\beta}{1+\beta}} \text{（时间单位）}}\]
+
+（2.B）应答光信号从事件 $(x'_{B'}=L_0,\ t'_1=L_0/c)$ 沿 $-x'$ 方向发出。将该事件变换到 $S$ 系：
+\[x_1 = \gamma\left(L_0 + v\frac{L_0}{c}\right) = L_0\sqrt{\frac{1+\beta}{1-\beta}},\qquad t_1 = \gamma\left(\frac{L_0}{c} + \frac{vL_0}{c^2}\right) = \frac{L_0}{c}\sqrt{\frac{1+\beta}{1-\beta}}.\]
+信号从 $x_1$ 处以光速 $c$ 传回 $A(x_A=0)$ 还需时间 $x_1/c$，故到达 $A$ 的标准时刻（即 $A$ 钟读数）为
+\[T_A = t_1 + \frac{x_1}{c} = \frac{2L_0}{c}\sqrt{\frac{1+\beta}{1-\beta}} = \sqrt{\frac{1+\beta}{1-\beta}}\,T_{A'} = \sqrt{\frac{1+\beta}{1-\beta}} + 1.\]
+\[\boxed{T_A = 1 + \sqrt{\frac{1+\beta}{1-\beta}} \text{（时间单位）}}\]
+\textbf{检验：} 当 $\beta \to 0$ 时，$T_B = 1$，$T_{A'} = T_A = 2$，完全符合静止情况！
+\end{solution}
+
+\begin{problem}{习题 8-33}{章末习题 · B 组}
+飞船以 $v=\frac{3}{5}c$ 匀速度背离地球远行. 某时刻飞船朝着地球发出无线电信号, 经地球反射后又被飞船所接收, 飞船中观察者测得前后所经时间为 $60\,\mathrm s$.
+
+(1) 飞船发信号时, 飞船系认为地球与飞船相距多远(记为 $l_{1}^{\prime}$ ), 地球系认为飞船与地球相距多远( $l_{1}$ )?
+
+(2) 地球反射此信号时, 飞船系认为地球与飞船相距多远(记为 $l_{2}^{\prime}$ ), 地球系认为飞船与地球相距多远 ( $l_{2}$ )?
+
+(3) 飞船接收到反射信号时, 飞船系认为地球与飞船相距多远 (记为 $l_{3}^{\prime}$ ), 地球系认为飞船与地球相距多远 ( $l_{3}$ )?
+\end{problem}
+\begin{solution}
+已知 $\beta = v/c = \frac{3}{5}$，故
+\[\sqrt{1-\beta^2} = \frac{4}{5},\qquad \gamma = \frac{5}{4},\qquad K = \sqrt{\frac{1+\beta}{1-\beta}} = 2.\]
+设地球参考系为 $S$（地球位于 $x=0$），飞船参考系为 $S'$（飞船位于 $x'=0$，$S'$ 系相对 $S$ 系沿 $+x$ 方向以 $v = \frac{3}{5}c$ 运动），且飞船离地球时两钟对零（$t=t'=0$）。
+
+记三个事件分别为：
+\begin{itemize}
+\item 事件 1：飞船发射信号，坐标为 $(x'_1=0,\ t'_1)$；
+\item 事件 2：地球反射信号，坐标为 $(x_2=0,\ t_2)$；
+\item 事件 3：飞船接收信号，坐标为 $(x'_3=0,\ t'_3)$。
+\end{itemize}
+已知 $t'_3 - t'_1 = 60\,\mathrm{s}$。
+
+在飞船系 $S'$ 中，地球以速度 $v = \frac{3}{5}c$ 背离飞船运动，光信号往返用时 $60\,\mathrm{s}$。由于光速在 $S'$ 系中恒为 $c$，信号去程和回程的时间**相等**，各为 $30\,\mathrm{s}$！因此：
+\[t'_2 - t'_1 = t'_3 - t'_2 = 30\,\mathrm{s},\qquad l'_2 = c(t'_2 - t'_1) = 30c\,\mathrm{s} = 9.00\times 10^9\,\mathrm{m}.\]
+同时，在飞船系 $S'$ 中地球以速率 $v = \frac{3}{5}c$ 背离飞船运动，故在 $30\,\mathrm{s}$ 内地球远离的距离为 $v\times 30\,\mathrm{s} = 18c\,\mathrm{s}$。于是：
+\[l'_1 = l'_2 - 18c\,\mathrm{s} = 12c\,\mathrm{s} = 3.60\times 10^9\,\mathrm{m},\]
+\[l'_3 = l'_2 + 18c\,\mathrm{s} = 48c\,\mathrm{s} = 1.44\times 10^{10}\,\mathrm{m}.\]
+（也可用 $t'_1 = l'_1/v = 20\,\mathrm{s}$、$t'_2 = 50\,\mathrm{s}$、$t'_3 = 80\,\mathrm{s}$ 直接核对：确实 $t'_3 - t'_1 = 60\,\mathrm{s}$！）
+
+在地球系 $S$ 中，由时间膨胀与信号传播关系求三个事件的地球时刻 $t_1, t_2, t_3$：
+\begin{align*}
+t_1 &= \gamma t'_1 = \frac{5}{4}\times 20\,\mathrm{s} = 25\,\mathrm{s},\\
+t_2 &= t_1 + \frac{vt_1}{c} = (1+\beta)t_1 = \frac{8}{5}\times 25\,\mathrm{s} = 40\,\mathrm{s},\\
+t_3 &= \gamma t'_3 = \frac{5}{4}\times 80\,\mathrm{s} = 100\,\mathrm{s}.
+\end{align*}
+（检验：$t_2 = Kt'_1 = 2\times 20 = 40\,\mathrm{s}$，$t_3 = t_2/(1-\beta) = 40/0.4 = 100\,\mathrm{s}$，完全吻合！）
+
+由于在地球系 $S$ 中飞船匀速运动的距离为 $l_i = vt_i$，即得：
+\begin{align*}
+l_1 &= vt_1 = \frac{3}{5}c \times 25\,\mathrm{s} = 15c\,\mathrm{s} = 4.50\times 10^9\,\mathrm{m},\\
+l_2 &= vt_2 = \frac{3}{5}c \times 40\,\mathrm{s} = 24c\,\mathrm{s} = 7.20\times 10^9\,\mathrm{m},\\
+l_3 &= vt_3 = \frac{3}{5}c \times 100\,\mathrm{s} = 60c\,\mathrm{s} = 1.80\times 10^{10}\,\mathrm{m}.
+\end{align*}
+
+汇总结果（$1\,\text{光秒} = c\,\mathrm{s} = 3.00\times 10^8\,\mathrm{m}$）：
+\begin{enumerate}
+\item $\boxed{l'_1 = 12\,\text{光秒} = 3.60\times 10^9\,\mathrm{m},\qquad l_1 = 15\,\text{光秒} = 4.50\times 10^9\,\mathrm{m}}$；
+\item $\boxed{l'_2 = 30\,\text{光秒} = 9.00\times 10^9\,\mathrm{m},\qquad l_2 = 24\,\text{光秒} = 7.20\times 10^9\,\mathrm{m}}$；
+\item $\boxed{l'_3 = 48\,\text{光秒} = 1.44\times 10^{10}\,\mathrm{m},\qquad l_3 = 60\,\text{光秒} = 1.80\times 10^{10}\,\mathrm{m}}$。
+\end{enumerate}
+（注意每一对均满足 $l'_i / l_i$ 并不都等于 $\sqrt{1-\beta^2}$，因为“同时”在两系中含义不同；但 $t'_1/t_1 = t'_3/t_3 = \sqrt{1-\beta^2} = 4/5$，且 $l'_1/l_1 = 4/5$、$l'_3/l_3 = 4/5$。）
+\end{solution}
+
+\begin{problem}{习题 8-34}{章末习题 · B 组}
+宇航员乘宇宙飞船以 $0.8c$ 的速度飞向 8 光年远、相对地球静止的星球，然后立即以同样速率返回地球。飞船上的钟在从地球出发时与地球上的钟同指零点，飞船运动换向时间忽略不计，设换向前后两瞬间飞船时钟读数相同。假定飞船于 2000 年元旦起飞，此后每年元旦宇航员和地球上的家人互发贺年电讯，家人自 2001 年元旦起共发 20 封贺电，试求两人各自收到对方贺电时自己钟表指示的时间。
+\end{problem}
+\begin{solution}
+已知 $\beta = v/c = 0.8$，故 $\sqrt{1-\beta^2} = 0.6$，相对论多普勒因子分别为
+\[K_{\text{离}} = \sqrt{\frac{1+\beta}{1-\beta}} = \sqrt{\frac{1.8}{0.2}} = 3,\qquad K_{\text{近}} = \sqrt{\frac{1-\beta}{1+\beta}} = \frac{1}{3}.\]
+
+先确定飞船往返的时间节点（以 2000 年元旦为 $t = t' = 0$）：
+\begin{itemize}
+\item 地球系单程时间为 $t_1 = \frac{8\,\mathrm{l.y.}}{0.8c} = 10\,\mathrm{yr}$，往返总时间为 $t_2 = 20\,\mathrm{yr}$（2020 年元旦回到地球）；
+\item 飞船系单程时间为 $t'_1 = \sqrt{1-\beta^2}\,t_1 = 0.6\times 10\,\mathrm{yr} = 6\,\mathrm{yr}$（第 6 年末到达星球并换向），往返总时间为 $t'_2 = 12\,\mathrm{yr}$（2012 年元旦飞船钟回到地球）。
+\end{itemize}
+注意：宇航员在航行期间每年元旦（按飞船钟）发贺电，即 $t' = 1,2,\dots,12\,\mathrm{yr}$，共 $12$ 封（含到达地球时的第 $12$ 封）；家人在 $t = 1,2,\dots,20\,\mathrm{yr}$ 共发 $20$ 封贺电（含飞船回到地球时的第 $20$ 封）。
+
+\textbf{（1）地球上的家人收到宇航员贺电的时刻：}
+\begin{itemize}
+\item 宇航员去程（$t' = 1,2,3,4,5,6\,\mathrm{yr}$）发出的前 $6$ 封贺电，飞船处于背离地球状态，接收间隔为 $\Delta t = K_{\text{离}}\Delta t' = 3\,\mathrm{yr}$，因此家人收到这 $6$ 封贺电的地球时间分别为
+\[t = 3t' = 3, 6, 9, 12, 15, 18\,\mathrm{yr},\]
+即 \textbf{2003、2006、2009、2012、2015、2018 年元旦}。
+\item 宇航员返程（$t' = 7,8,9,10,11,12\,\mathrm{yr}$）发出的后 $6$ 封贺电，飞船处于接近地球状态，接收间隔为 $\Delta t = K_{\text{近}}\Delta t' = \frac{1}{3}\,\mathrm{yr} = 4\,\text{个月}$，因此家人从第 18 年起每隔 $4$ 个月收到一封，地球时间分别为
+\[t = 18 + \frac{t' - 6}{3}\,\mathrm{yr} = 18\tfrac{1}{3},\ 18\tfrac{2}{3},\ 19,\ 19\tfrac{1}{3},\ 19\tfrac{2}{3},\ 20\,\mathrm{yr},\]
+即 \textbf{2018 年 5 月 1 日、9 月 1 日，2019 年 1 月 1 日、5 月 1 日、9 月 1 日，2020 年 1 月 1 日}。
+\end{itemize}
+
+\textbf{（2）宇航员收到家人贺电的时刻：}
+\begin{itemize}
+\item 去程阶段（$t' \in [0,6]\,\mathrm{yr}$），飞船背离地球，接收家人的贺电间隔为 $\Delta t' = K_{\text{离}}\Delta t = 3\,\mathrm{yr}$。因此家人在 $t = 1,2\,\mathrm{yr}$ 发出的前 $2$ 封贺电，宇航员在飞船时间
+\[t' = 3, 6\,\mathrm{yr}\]
+（即飞船钟 \textbf{2003 年元旦、2006 年元旦}）收到。
+\item 返程阶段（$t' \in [6,12]\,\mathrm{yr}$），飞船接近地球，接收家人的贺电间隔为 $\Delta t' = K_{\text{近}}\Delta t = \frac{1}{3}\,\mathrm{yr} = 4\,\text{个月}$。因此家人在 $t = 3,4,\dots,20\,\mathrm{yr}$ 发出的其余 $18$ 封贺电，宇航员自飞船时间 $t' = 6\,\mathrm{yr}$ 起，每隔 $4$ 个月收到一封：
+\[t' = 6 + \frac{n - 2}{3}\,\mathrm{yr}\qquad (n = 3, 4, \dots, 20),\]
+即飞船钟从 \textbf{2006 年 5 月 1 日} 起每 $4$ 个月一封，依次至 \textbf{2012 年 1 月 1 日}（第 20 封，恰与地球重逢时收到）。
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+接收方 & 收到各封贺电时自己钟表指示的时间（2000 年元旦起算） \\
+\midrule
+地球家人（12 封） & 去程 6 封：2003、2006、2009、2012、2015、2018 年元旦；返程 6 封：2018 年 5 月、9 月，2019 年 1 月、5 月、9 月，2020 年 1 月（均为月初） \\
+宇航员（20 封） & 去程收到 2 封：2003 年、2006 年元旦；返程收到 18 封：自 2006 年 5 月起每隔 4 个月至 2012 年 1 月（均为月初） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{solution}
+
+\begin{problem}{习题 8-35}{章末习题 · B 组}
+如图 8-42 所示, 光源 $S$ 向全反射体 $S'$ 发射一束平行光,发光功率为 $P_{0}$ . 设 $S'$ 以匀速度 $v$ 沿其法线方向朝 $S$ 运动, 试求 $S$ 接收到的反射光功率 $P$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_42.tex}}\\[4pt]
+{\small 图 8-42（题 8-42）}
+\end{center}
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$。设光源 $S$ 发出的光频率为 $\nu_0$，单位时间发出的光子数为 $n_0$，则发光功率为
+\[P_0 = n_0 h\nu_0.\]
+
+先求反射光的频率 $\nu$：全反射体 $S'$ 迎向光源以速率 $v$ 运动，由纵向多普勒效应，在 $S'$ 的静止系中接收到的入射光频率为
+\[\nu' = \nu_0\sqrt{\frac{1+\beta}{1-\beta}}.\]
+反射后频率在 $S'$ 系中不变，仍为 $\nu'$。再将反射体 $S'$ 视为以速率 $v$ 迎向接收者 $S$ 运动的波源，故 $S$ 接收到的反射光频率为
+\[\nu = \nu'\sqrt{\frac{1+\beta}{1-\beta}} = \nu_0\,\frac{1+\beta}{1-\beta}.\]
+
+再求 $S$ 单位时间接收到的反射光子数 $n$：在 $S$ 系中，光源在 $\Delta t_0$ 时间内发射出 $N = n_0\Delta t_0$ 个光子。设第一个光子与最后一个光子在反射体上的反射时间间隔为 $\Delta t_1$，在 $S$ 系中反射体迎向光子以速度 $v$ 运动，故
+\[c\Delta t_1 + v\Delta t_1 = c\Delta t_0 \implies \Delta t_1 = \frac{\Delta t_0}{1+\beta}.\]
+反思后的第一个和最后一个光子传回 $S$ 的时间间隔为 $\Delta t$，因为在此期间反射体向 $S$ 靠近了 $v\Delta t_1$，所以
+\[\Delta t = \Delta t_1 - \frac{v\Delta t_1}{c} = (1-\beta)\Delta t_1 = \frac{1-\beta}{1+\beta}\,\Delta t_0.\]
+因此，单位时间 $S$ 接收到的反射光子数为
+\[n = \frac{N}{\Delta t} = n_0\,\frac{1+\beta}{1-\beta}.\]
+
+综上，接收到的反射光功率 $P = n h\nu$ 为
+\[\boxed{P = n_0\frac{1+\beta}{1-\beta}\cdot h\nu_0\frac{1+\beta}{1-\beta} = P_0\left(\frac{1+\beta}{1-\beta}\right)^2}.\]
+\textbf{物理意义：} 一个因子 $\frac{1+\beta}{1-\beta}$ 来自单个光子能量的多普勒蓝移，另一个因子 $\frac{1+\beta}{1-\beta}$ 来自光子到达率（时间压缩）的增大，两者相乘得到功率增大因子 $\left(\frac{1+\beta}{1-\beta}\right)^2$。
+\end{solution}
+
+\begin{problem}{习题 8-36}{章末习题 · B 组}
+如图 8-43 所示, 在某太空惯性系 $S$ 中, 飞船 $A$ 和飞船 $B$以相同速率 $\beta c$ 作匀速直线航行, 飞船 $A$ 的航行方向与 $x$ 轴方向一致, 飞船 $B$ 的航行方向与 $x$ 轴负方向一致, 两飞船航线之间的距离为 $d$. 当 $A$ 和 $B$ 靠得最近时, 从 $A$ 向 $B$ 发出一束无线电联络信号.
+
+(1) 为使 $B$ 能接收到信号, $A$ 中的宇航员认为发射信号的方向应与自己相对 $S$ 系的运动方向之间成什么样的夹角?
+
+(2) 飞船 $B$ 中的宇航员接收到信号时, 认为自己与飞船 $A$ 相距多远?
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_43.tex}}\\[4pt]
+{\small 图 8-43（题 8-43）}
+\end{center}
+\end{problem}
+\begin{solution}
+（1）在惯性系 $S$ 中，取 $t=0$ 时刻 $A$ 和 $B$ 靠得最近（此时两者 $x$ 坐标相同，设为 $x=0$），$A$ 在 $(0,0)$，$B$ 在 $(0,d)$。
+
+信号从 $A(0,0)$ 于 $t=0$ 发出，设在 $S$ 系中经过时间 $t$ 被 $B$ 接收到，此时 $B$ 的坐标为 $(-\beta ct, d)$。因此信号在 $S$ 系中的传播速度分量为
+\[u_x = \frac{-\beta ct}{t} = -\beta c,\qquad u_y = \frac{d}{t}.\]
+因信号速度大小等于光速 $c$，有 $u_x^2 + u_y^2 = c^2$，解得
+\[u_y = c\sqrt{1-\beta^2},\qquad t = \frac{d}{c\sqrt{1-\beta^2}}.\]
+
+转到飞船 $A$ 的静止系 $S_A$（相对 $S$ 系沿 $+x$ 方向以速度 $v = \beta c$ 运动）。由相对论速度变换式，信号在 $S_A$ 系中的速度分量为
+\[u_{Ax} = \frac{u_x - \beta c}{1 - \beta u_x/c} = \frac{-2\beta c}{1+\beta^2},\qquad u_{Ay} = \frac{\sqrt{1-\beta^2}\,u_y}{1 - \beta u_x/c} = c\,\frac{1-\beta^2}{1+\beta^2}.\]
+设发射方向与 $+x$ 方向（$A$ 相对 $S$ 系的运动方向）的夹角为 $\theta_A$，则
+\[\cos\theta_A = \frac{u_{Ax}}{c} = -\frac{2\beta}{1+\beta^2},\qquad \sin\theta_A = \frac{u_{Ay}}{c} = \frac{1-\beta^2}{1+\beta^2}.\]
+因此夹角为
+\[\boxed{\theta_A = \pi - \arccos\frac{2\beta}{1+\beta^2} = \pi - \arcsin\frac{1-\beta^2}{1+\beta^2}}.\]
+（亦即与 $A$ 运动方向成钝角，偏向 $-x$ 一侧。）
+
+（2）飞船 $B$ 相对 $S$ 系沿 $-x$ 方向以速率 $\beta c$ 运动。由相对论速度叠加公式，飞船 $A$ 相对于飞船 $B$ 的速率（即 $S_B$ 系中 $A$ 沿 $+x$ 方向的速率）为
+\[V = \frac{2\beta c}{1+\beta^2}.\]
+在 $S_B$ 系中，两飞船航线间的垂直距离仍为 $d$（垂直方向长度不变）。因为发射信号事件（$A$ 与 $B$ 靠得最近，$x_A=x_B=0$）发生在 $S$ 系中的 $t=0$ 时刻，由对称性可知在 $S_B$ 系中从发射时刻到接收时刻，飞船 $A$ 相对于 $B$ 在 $x$ 方向移动的距离 $l_x$ 与信号在 $S_B$ 系中走过的距离 $l$ 满足：
+\[l_x = Vt_B,\qquad l = ct_B,\qquad l^2 = l_x^2 + d^2.\]
+消去 $t_B$ 得
+\[l^2\left(1 - \frac{V^2}{c^2}\right) = d^2 \implies l = \frac{d}{\sqrt{1 - V^2/c^2}}.\]
+利用恒等式 $1 - \frac{V^2}{c^2} = 1 - \left(\frac{2\beta}{1+\beta^2}\right)^2 = \left(\frac{1-\beta^2}{1+\beta^2}\right)^2$，立即得
+\[\boxed{l = d\,\frac{1+\beta^2}{1-\beta^2}}.\]
+（核验：由 $S\to S_B$ 洛伦兹变换，接收事件 $(-\beta ct, d, t)$ 到 $S_B$ 系中 $A$ 的同时位置，得到的时间间隔 $t_B = \frac{d}{c}\frac{1+\beta^2}{1-\beta^2}$，故 $l = ct_B = d\frac{1+\beta^2}{1-\beta^2}$，完全一致！）
+\end{solution}
+
+\begin{problem}{习题 8-37}{章末习题 · B 组}
+$S$ 系中有一个静止时各边长为 $l$ 的正方形ABCD面板，今使其沿 $AB$ 边方向匀速运动，速度为 $\pmb{v}$ ，如图 8-44 所示.设质点 $P$ 从 $A$ 点出发，在面板参考系中以恒定的速率 $u$ 沿ABCD绕行一周.
+
+(1) 分别在面板参考系和 $S$ 系中计算质点 $P$ 从 $A$ 点到 $B$ 点所经时间 $t_{AB}^{\prime}$ 和 $t_{AB}$ ;
+
+(2) 分别在面板参考系和 $S$ 系中计算质点 $P$ 从 $B$ 点到 $C$ 点所经时间 $t_{BC}^{\prime}$ 和 $t_{BC}$ ;
+
+(3) 分别在面板参考系和 $S$ 系中计算质点 $P$ 从 $A$ 点出发绕行一周所经时间 $t_{ABCDA}^{\prime}$ 和 $t_{ABCDA}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_44.tex}}\\[4pt]
+{\small 图 8-44（题 8-37）}
+\end{center}
+\end{problem}
+\begin{solution}
+设面板参考系为 $S'$（相对 $S$ 系沿 $+x$ 即 $AB$ 方向以速度 $v$ 运动），记 $\beta = v/c$。
+
+（1）质点 $P$ 从 $A$ 到 $B$：在 $S'$ 系中，位移 $\Delta x'_{AB} = +l$，耗时
+\[\boxed{t'_{AB} = \frac{l}{u}}.\]
+由逆洛伦兹时间变换式 $\Delta t = \frac{\Delta t' + v\Delta x'/c^2}{\sqrt{1-\beta^2}}$，得 $S$ 系中的时间：
+\[\boxed{t_{AB} = \frac{\dfrac{l}{u} + \dfrac{vl}{c^2}}{\sqrt{1-\beta^2}} = \frac{l}{\sqrt{1-\beta^2}}\left(\frac{1}{u} + \frac{v}{c^2}\right)}.\]
+
+（2）质点 $P$ 从 $B$ 到 $C$：在 $S'$ 系中，位移 $\Delta x'_{BC} = 0$、$\Delta y'_{BC} = +l$，耗时
+\[\boxed{t'_{BC} = \frac{l}{u}}.\]
+由逆洛伦兹时间变换式（$\Delta x'_{BC} = 0$），得 $S$ 系中的时间：
+\[\boxed{t_{BC} = \frac{t'_{BC}}{\sqrt{1-\beta^2}} = \frac{l}{u\sqrt{1-\beta^2}}}.\]
+
+（3）质点 $P$ 绕行一周 $A\to B\to C\to D\to A$：在 $S'$ 系中总路程为 $4l$，耗时
+\[\boxed{t'_{ABCDA} = \frac{4l}{u}}.\]
+由于起点与终点在面板参考系 $S'$ 中是同一地点（$\Delta x'_{ABCDA} = 0$），由逆洛伦兹时间变换式（时间膨胀公式），得 $S$ 系中的总时间：
+\[\boxed{t_{ABCDA} = \frac{t'_{ABCDA}}{\sqrt{1-\beta^2}} = \frac{4l}{u\sqrt{1-\beta^2}}}.\]
+（分步核对：$t_{CD} = \frac{l}{\sqrt{1-\beta^2}}\left(\frac{1}{u} - \frac{v}{c^2}\right)$，$t_{DA} = \frac{l}{u\sqrt{1-\beta^2}}$，四段相加恰好为 $\frac{4l}{u\sqrt{1-\beta^2}}$。）
+\end{solution}
+
+\begin{problem}{习题 8-38}{章末习题 · B 组}
+惯性系 $S$, $S'$ 间的相对关系如图 8-45 所示，其中相对速度大小为  $v=c/2$，坐标原点 $O$, $O'$ 重合时， $t=t'=0$ .
+
+(1) 设飞船 1 开始时静止于 $O'$ 点, 从 $t' = 0$ 时刻起, 在 $S'$ 系以恒定的加速度 $a_1$ 沿 $x'$ 轴运动, 试求飞船 1 在 $S$ 系中的运动方程 $x_1 - t$ .
+
+(2) 设飞船 2 开始时静止于 $O$ 点, 从 $t=0$ 时刻起, 沿 $x$ 轴正方向离开 $O$ 点，并在飞船 2 的瞬时静止惯性系（每一时刻相对飞船静止的惯性系）中，始终具有相同的加速度值 $a_{2}$ ，试求飞船 2 在 $S$ 系中的运动方程 $x_{2}-t$ .
+
+(3) 设 $a_{2}=100a_{1}$ ，试问在 $S$ 系中飞船 2 何时追上飞船 1？
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_45.tex}}\\[4pt]
+{\small 图 8-45（题 8-38）}
+\end{center}
+\end{problem}
+\begin{solution}
+（1）在 $S'$ 系中，飞船 1 作初速为零的匀加速直线运动：
+\[x'_1 = \frac{1}{2}a_1 t'^2.\]
+已知 $v = c/2$（$\beta = 1/2$，$\gamma = \frac{2}{\sqrt{3}}$）。由逆洛伦兹变换：
+\[x_1 = \gamma(x'_1 + vt') = \gamma\left(\frac{1}{2}a_1 t'^2 + \frac{c}{2}t'\right),\qquad t = \gamma\left(t' + \frac{v}{c^2}x'_1\right) = \gamma\left(t' + \frac{a_1}{4c}t'^2\right).\]
+消去参量 $t'$：由 $t$ 的表达式得 $\frac{1}{2}a_1 t'^2 = 2c\left(\frac{t}{\gamma} - t'\right)$，先解关于 $t'$ 的一元二次方程：
+\[\frac{a_1}{4c}t'^2 + t' - \frac{t}{\gamma} = 0 \implies t' = \frac{2c}{a_1}\left(\sqrt{1 + \frac{a_1 t}{\gamma c}} - 1\right)\]
+（因 $t \ge 0$ 时 $t' \ge 0$，取正根）。代入 $x_1 = 2ct - \frac{3}{2}\gamma ct'$（核对：$\gamma(\frac{1}{2}a_1 t'^2 + \frac{c}{2}t') = 2c(t - \gamma t') + \frac{\gamma c}{2}t' = 2ct - \frac{3}{2}\gamma ct'$）：
+\[\boxed{x_1(t) = 2ct - \frac{3\gamma c^2}{a_1}\left(\sqrt{1 + \frac{a_1 t}{\gamma c}} - 1\right) = 2ct - \frac{2\sqrt{3}\,c^2}{a_1}\left(\sqrt{1 + \frac{\sqrt{3}\,a_1 t}{2c}} - 1\right)}.\]
+（检验：$t=0$ 时 $x_1=0$；对 $t$ 求导得 $\dot{x}_1(0) = 2c - \frac{3}{2}c = \frac{c}{2} = v$，精确无误！注：实际中 $x'_1 = \frac{1}{2}a_1 t'^2$ 只在 $a_1 t' < c$ 的物理范围内有效。）
+
+（2）对于飞船 2（匀固有加速度运动，即双曲线运动），由例题 8-15 的加速度变换式，取 $S'$ 为飞船 2 的瞬时静止系（此时 $u'_x = 0,\ u_x = u,\ a'_x = a_2$）：
+\[a_x = \left(1 - \frac{u^2}{c^2}\right)^{3/2} a_2 \implies \frac{\dd}{\dd t}\left(\frac{u}{\sqrt{1 - u^2/c^2}}\right) = a_2.\]
+由初始条件 $t=0$ 时 $u=0$，积分得（与例题 8-20 类似，只需以 $m_0 a_2$ 代换 $F$）：
+\[\frac{u}{\sqrt{1 - u^2/c^2}} = a_2 t \implies u(t) = \frac{a_2 t}{\sqrt{1 + (a_2 t/c)^2}}.\]
+再从 $t=0$（$x_2=0$）积分得运动方程：
+\[\boxed{x_2(t) = \frac{c^2}{a_2}\left[\sqrt{1 + \left(\frac{a_2 t}{c}\right)^2} - 1\right]}.\]
+
+（3）当飞船 2 追上飞船 1 时，满足 $x_2(t) = x_1(t)$。由于 $a_2 = 100a_1 \gg a_1$，追赶过程在飞船 1 速度还接近 $c/2$ 的早期阶段即已完成（即 $a_1 t \ll c$），可用泰勒展开求近似解，同时验证 $a_2 t / c$ 的量级。
+对 $x_1(t)$ 作低阶展开（设 $\xi = \frac{\sqrt{3}\,a_1 t}{2c} \ll 1$）：
+\[\sqrt{1+\xi} - 1 = \frac{1}{2}\xi - \frac{1}{8}\xi^2 + \cdots,\]
+代入 $x_1(t)$ 得
+\[x_1(t) \approx \frac{1}{2}ct + \frac{3\sqrt{3}}{16}a_1 t^2.\]
+先取粗略近似 $x_2(t) \approx \frac{1}{2}ct$（若 $a_2 t \gg c$，则 $x_2(t) \approx ct - \frac{c^2}{a_2}$）：
+\[ct - \frac{c^2}{a_2} = \frac{1}{2}ct \implies \frac{1}{2}ct = \frac{c^2}{a_2} \implies t \approx \frac{2c}{a_2} = \frac{c}{50a_1}.\]
+此时 $\frac{a_2 t}{c} \sim 2$，并非 $\gg 1$，因此不能忽略根号内的 $1$！应直接令 $x_2(t) \approx \frac{c^2}{a_2}\left[\sqrt{1+(a_2 t/c)^2}-1\right] \approx \frac{1}{2}ct$（此时 $\xi = \frac{\sqrt{3}}{2}\cdot\frac{a_1 t}{c} \sim 0.01 \ll 1$，飞船 1 确实仍几乎以 $c/2$ 匀速运动！）：
+\[\frac{c^2}{a_2}\left[\sqrt{1 + \left(\frac{a_2 t}{c}\right)^2} - 1\right] = \frac{1}{2}ct.\]
+记 $\tau = \frac{a_2 t}{c}$，方程化为
+\[\sqrt{1 + \tau^2} = 1 + \frac{\tau}{2} \implies 1 + \tau^2 = 1 + \tau + \frac{\tau^2}{4} \implies \frac{3}{4}\tau^2 - \tau = 0.\]
+解得非零根 $\tau = \frac{4}{3}$，即
+\[\boxed{t \approx \frac{4c}{3a_2} = \frac{c}{75a_1}}.\]
+（代入回验：此时 $\xi = \frac{\sqrt{3}}{150} \approx 0.0115$，$x_1$ 中的二阶项 $\frac{3\sqrt{3}}{16}a_1 t^2 / (\frac{1}{2}ct) = \frac{3\sqrt{3}}{800} \approx 0.65\%$，精度极高！）
+\end{solution}
+
+\begin{problem}{习题 8-39}{章末习题 · B 组}
+宇宙飞船从地球出发沿直线飞向某恒星, 恒星距地球 $r = 3 \times 10^{4} \mathrm{l}. \mathrm{y}$ . 飞船的前一半航程中, 飞船在其瞬时静止惯性系中, 始终具有相同的加速度 $a' = 10 \mathrm{~m} / \mathrm{s}^{2}$ ; 飞船的后一半航程中, 飞船在其瞬时静止惯性系中以数值相同的加速度 $a'$ 作减速运动. 试问在飞船上测量, 整个航程经历了多长时间? 计算时只取一级近似.
+\end{problem}
+\begin{solution}
+由对称性，整个航程可分为完全对称的前半程（从静止加速到 $x = r/2$）和后半程（从 $r/2$ 减速到静止），故飞船上测得的总时间 $\tau = 2\tau_1$，其中 $\tau_1$ 为前半程的固有时。
+
+在前半程，飞船作匀固有加速度 $a'$ 的直线运动。由题 8-38(2) 知地球系中的坐标与速度分别为
+\[x(t) = \frac{c^2}{a'}\left[\sqrt{1 + \left(\frac{a't}{c}\right)^2} - 1\right],\qquad u(t) = \frac{a't}{\sqrt{1 + (a't/c)^2}}.\]
+由固有时微元与地球系时间微元的关系 $\dd\tau = \sqrt{1 - u^2/c^2}\,\dd t$：
+\[\tau_1 = \int_0^{t_1} \frac{\dd t}{\sqrt{1 + (a't/c)^2}} = \frac{c}{a'}\,\mathrm{arsinh}\!\left(\frac{a't_1}{c}\right).\]
+另一方面，当 $x(t_1) = r/2$ 时，有
+\[\sqrt{1 + \left(\frac{a't_1}{c}\right)^2} = 1 + \frac{a'r}{2c^2} = \cosh\!\left(\frac{a'\tau_1}{c}\right).\]
+（利用恒等式 $\cosh(\mathrm{arsinh}\,z) = \sqrt{1+z^2}$。）因此
+\[\tau = 2\tau_1 = \frac{2c}{a'}\,\mathrm{arcosh}\!\left(1 + \frac{a'r}{2c^2}\right).\]
+
+代入数值（$r = 3\times 10^4\,\mathrm{l.y.} = 3\times 10^4 \times 9.46\times 10^{15}\,\mathrm{m} \approx 2.84\times 10^{20}\,\mathrm{m}$，$a' = 10\,\mathrm{m/s^2}$，$c = 3.00\times 10^8\,\mathrm{m/s}$）：
+\[\frac{a'r}{2c^2} \approx \frac{10\times 2.84\times 10^{20}}{2\times 9.00\times 10^{16}} \approx 1.58\times 10^4 \gg 1.\]
+利用大宗量一级近似 $\mathrm{arcosh}(y) = \ln\bigl(y + \sqrt{y^2 - 1}\bigr) \approx \ln(2y)$：
+\[\tau \approx \frac{2c}{a'}\ln\!\left(\frac{a'r}{c^2}\right) = \frac{2\times 3.00\times 10^8}{10}\ln\!\left(3.15\times 10^4\right)\,\mathrm{s} \approx 6.00\times 10^7 \times 10.36\,\mathrm{s} \approx 6.22\times 10^8\,\mathrm{s}.\]
+换算为年（$1\,\mathrm{yr} \approx 3.156\times 10^7\,\mathrm{s}$）：
+\[\tau \approx \frac{6.22\times 10^8}{3.156\times 10^7}\,\mathrm{yr} \approx 19.7\,\mathrm{yr}.\]
+\[\boxed{\tau \approx 6.22\times 10^8\,\mathrm{s} \approx 19.7\,\mathrm{yr}}\]
+\end{solution}
+
+\begin{problem}{习题 8-40}{章末习题 · B 组}
+惯性系 $S, S'$ 之间的相对关系如图 8-46 所示， $S$ 系与某星体连结在一起， $S, S'$ 系坐标原点 $O$ ， $O'$ 的间距远小于各自到其他星体的距离，在 $S, S'$ 系按常规方式分别引入以 $O, O'$ 为原点的球坐标角参量 $\{\theta, \phi\}$ ， $\{\theta', \phi'\}$ （图中未画出）。已知在 $S$ 系 $O$ 处的观察者看到的远处星体数呈各向同性分布，即单位立体角内观察到的星体数 $N$ 是一个与 $\{\theta, \phi\}$ 无关的常量，试求在 $S'$ 系 $O'$ 处的观察者在单位立体角内可观察到的星体数 $N'$ 的角分布，即函数关系 $N' - \theta', \phi'$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_46.tex}}\\[4pt]
+{\small 图 8-46（题 8-40）}
+\end{center}
+\end{problem}
+\begin{solution}
+由题图 8-46 可知，$S'$ 系相对 $S$ 系沿 $+z$ 方向以速度 $v$ 运动，记 $\beta = v/c$。按球坐标常规定义，$\theta,\theta'$ 为位置矢量（或星光来向）与 $+z,+z'$ 轴的夹角，$\phi,\phi'$ 为方位角。
+
+从某星体射向原点 $O$（或 $O'$）的光线速度方向与位置矢量**相反**，故其在 $S$ 系与 $S'$ 系中的速度分量分别为：
+\[u_z = -c\cos\theta,\qquad u'_z = -c\cos\theta'.\]
+（方位角因相对运动沿 $z$ 轴而不改变：$\phi' = \phi$。）
+
+由逆相对论速度变换式：
+\[u_z = \frac{u'_z + v}{1 + \dfrac{v}{c^2}u'_z} \implies -c\cos\theta = \frac{-c\cos\theta' + v}{1 - \beta\cos\theta'}.\]
+两边同除以 $-c$，得光行差公式：
+\[\cos\theta = \frac{\cos\theta' - \beta}{1 - \beta\cos\theta'}.\]
+
+对上式求微分（保持 $\phi = \phi'$ 不变）：
+\[-\sin\theta\,\dd\theta = \frac{-\sin\theta'(1 - \beta\cos\theta') - (\cos\theta' - \beta)(\beta\sin\theta')}{(1 - \beta\cos\theta')^2}\,\dd\theta' = -\frac{(1 - \beta^2)\sin\theta'}{(1 - \beta\cos\theta')^2}\,\dd\theta'.\]
+于是立体角变换关系为（$\dd\Omega = \sin\theta\,\dd\theta\,\dd\phi$，$\dd\Omega' = \sin\theta'\,\dd\theta'\,\dd\phi'$）：
+\[\frac{\dd\Omega}{\dd\Omega'} = \frac{1 - \beta^2}{(1 - \beta\cos\theta')^2}.\]
+
+由于同一微小立体角内的星体总数在两系中是相同的（粒子数守恒），即
+\[N'\,\dd\Omega' = N\,\dd\Omega,\]
+故 $S'$ 系单位立体角内观察到的星体数 $N'$ 的角分布为
+\[\boxed{N'(\theta', \phi') = N\,\frac{1 - \beta^2}{(1 - \beta\cos\theta')^2}}\]
+（与方位角 $\phi'$ 无关，且满足 $\int N'\,\dd\Omega' = 4\pi N$）。
+
+\textbf{物理意义：} 当 $\theta' = 0$（正前方）时 $N' = N\frac{1+\beta}{1-\beta} > N$，当 $\theta' = \pi$（正后方）时 $N' = N\frac{1-\beta}{1+\beta} < N$，即高速运动观察者看到前方天区星体明显密集，后方天区明显稀疏（相对论光行差聚束效应）。
+\end{solution}
+
+\begin{problem}{习题 8-41}{章末习题 · B 组}
+如图 8-47 所示, 由介质 1 和介质 2 构成一界面, 两介质的折射率分别为 $n_1$ 和 $n_2$ , 界面的法线与 $S$ 系的 $x$ 轴平行. 现设界面随介质一起相对 $S$ 系以速度 $v$ 沿法线作匀速平动, 在 $S$ 系中入射光以入射角 $\theta_i$ 从介质 1 向界面入射, 反射角和折射角分别用 $\theta_{r}$ 和 $\theta_{t}$ 表示，试导出用入射光速 $u_{i}$ 和入射角 $\theta_{i}$ 表述的反射角 $\theta_{r}$ 和折射角 $\theta_{t}$ 的计算式.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter8/fig8_47.tex}}\\[4pt]
+{\small 图 8-47（题 8-41）}
+\end{center}
+\end{problem}
+\begin{solution}
+设介质静止系为 $S'$（相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动），记 $\beta = v/c$。由图 8-47，在 $S$ 系中入射光、反射光、折射光的速度分量分别为：
+\begin{align*}
+\text{入射光：}&\quad u_{ix} = u_i\cos\theta_i,\quad u_{iy} = -u_i\sin\theta_i;\\
+\text{反射光：}&\quad u_{rx} = -u_r\cos\theta_r,\quad u_{ry} = -u_r\sin\theta_r;\\
+\text{折射光：}&\quad u_{tx} = u_t\cos\theta_t,\quad u_{ty} = -u_t\sin\theta_t.
+\end{align*}
+（方向符号均取绝对角 $\theta_i, \theta_r, \theta_t \in [0,\pi/2)$。）
+
+在介质静止系 $S'$ 中，入射光、反射光速率同为 $u'_1 = c/n_1$，折射光速率为 $u'_2 = c/n_2$，且满足普通的反射定律 $\theta'_r = \theta'_i$ 和折射定律 $n_1\sin\theta'_i = n_2\sin\theta'_t$。
+
+\textbf{第一步：用 $u_i,\theta_i$ 求出 $\theta'_i$ 和 $\cos\theta'_i, \sin\theta'_i$。}
+由正向相对论速度变换式：
+\[u'_{ix} = \frac{u_i\cos\theta_i - v}{1 - \dfrac{vu_i}{c^2}\cos\theta_i},\qquad
+u'_{iy} = -\frac{\sqrt{1-\beta^2}\,u_i\sin\theta_i}{1 - \dfrac{vu_i}{c^2}\cos\theta_i}.\]
+于是
+\[\tan\theta'_i = \frac{|u'_{iy}|}{u'_{ix}} = \frac{\sqrt{1-\beta^2}\,u_i\sin\theta_i}{u_i\cos\theta_i - v}.\]
+并注意到 $u'_{ix} = u'_1\cos\theta'_i$、$|u'_{iy}| = u'_1\sin\theta'_i$，其中 $u'_1 = c/n_1$。
+
+\textbf{第二步：求反射角 $\theta_r$。}
+在 $S'$ 系中，$u'_{rx} = -u'_{ix}$、$u'_{ry} = u'_{iy}$。由逆相对论速度变换式：
+\[u_{rx} = \frac{-u'_{ix} + v}{1 - \dfrac{v}{c^2}u'_{ix}},\qquad u_{ry} = \frac{\sqrt{1-\beta^2}\,u'_{iy}}{1 - \dfrac{v}{c^2}u'_{ix}}.\]
+故反射角 $\theta_r$ 的正切值为
+\[\tan\theta_r = \frac{|u_{ry}|}{|u_{rx}|} = \frac{\sqrt{1-\beta^2}\,|u'_{iy}|}{u'_{ix} - v}.\]
+将 $u'_{ix}, |u'_{iy}|$ 代入，化简得
+\[\tan\theta_r = \frac{(1-\beta^2)u_i\sin\theta_i}{(u_i\cos\theta_i - v) - v\left(1 - \dfrac{vu_i}{c^2}\cos\theta_i\right)} = \frac{(1-\beta^2)u_i\sin\theta_i}{(1+\beta^2)u_i\cos\theta_i - 2v}.\]
+\[\boxed{\tan\theta_r = \frac{(1-\beta^2)u_i\sin\theta_i}{(1+\beta^2)u_i\cos\theta_i - 2v}}\]
+（检验：当 $v=0$ 时，$\tan\theta_r = \tan\theta_i \implies \theta_r = \theta_i$；当 $u_i=c$ 时，可化为与例题 8-14 完全等价的关系！）
+
+\textbf{第三步：求折射角 $\theta_t$。}
+在 $S'$ 系中，由折射定律 $n_1\sin\theta'_i = n_2\sin\theta'_t$，且 $u'_2 = c/n_2$，有
+\[|u'_{ty}| = u'_2\sin\theta'_t = \frac{c}{n_2}\cdot\frac{n_1}{n_2}\sin\theta'_i = \frac{n_1^2}{n_2^2}\,|u'_{iy}|,\]
+\[u'_{tx} = \sqrt{u'^2_2 - u'^2_{ty}} = \sqrt{\frac{c^2}{n_2^2} - \frac{n_1^4}{n_2^4}\,u'^2_{iy}} = \frac{c}{n_2}\sqrt{1 - \frac{n_1^4}{n_2^2 c^2}\,u'^2_{iy}}.\]
+由逆相对论速度变换式，折射角 $\theta_t$ 的正切值为
+\[\tan\theta_t = \frac{|u_{ty}|}{u_{tx}} = \frac{\sqrt{1-\beta^2}\,|u'_{ty}|}{u'_{tx} + v}.\]
+将 $u'_{iy} = -\frac{\sqrt{1-\beta^2}\,u_i\sin\theta_i}{1 - vu_i\cos\theta_i/c^2}$ 代入并整理，得
+\[\boxed{\tan\theta_t = \frac{\dfrac{n_1^2}{n_2^2}(1-\beta^2)u_i\sin\theta_i}{v\left(1 - \dfrac{vu_i}{c^2}\cos\theta_i\right) + \dfrac{c}{n_2}\sqrt{\left(1 - \dfrac{vu_i}{c^2}\cos\theta_i\right)^2 - \dfrac{n_1^4}{n_2^2 c^2}(1-\beta^2)u_i^2\sin^2\theta_i}}}.\]
+\textbf{特例检验：} 当 $v = 0$（界面静止）时，$u_i = c/n_1$，上式化为
+\[\tan\theta_t = \frac{\frac{n_1}{n_2}\sin\theta_i}{\sqrt{1 - \frac{n_1^2}{n_2^2}\sin^2\theta_i}} \implies \sin\theta_t = \frac{n_1}{n_2}\sin\theta_i,\]
+精确回到斯涅耳折射定律！
+\end{solution}
+
+\begin{problem}{习题 8-42}{章末习题 · B 组}
+实验室中， $\alpha$ 粒子以 $v_{1} = \frac{4}{5} c$ 的速度射入厚度 $d = 0.35\mathrm{m}$ 的水泥防护墙，从墙射出时速度降为 $v_{2} = \frac{5}{13} c.$ 已知 $\alpha$ 粒子静质量 $m_0 = \frac{2}{3} \times 10^{-26}\mathrm{kg}$ ，墙对 $\alpha$ 粒子的作用力 $F_{0}$ 是常量，试求：
+
+(1) $F_{0}$ ;
+
+(2) 在以速度 $v_{1}$ 沿 $\alpha$ 粒子运动方向相对实验室运动的 $S'$ 系中测得的墙作用力 $F_{0}'$ ;
+
+(3) 实验室和 $S'$ 系各自测得的 $\alpha$ 粒子通过墙的时间 $\Delta t$ 和 $\Delta t'$ .
+\end{problem}
+\begin{solution}
+先计算初、末状态的洛伦兹因子：
+\[\gamma_1 = \frac{1}{\sqrt{1 - (4/5)^2}} = \frac{5}{3},\qquad \gamma_2 = \frac{1}{\sqrt{1 - (5/13)^2}} = \frac{13}{12}.\]
+
+（1）在实验室系 $S$ 中，由相对论动能定理，恒力 $F_0$（与运动方向相反，此处求大小）做的功等于动能减少量：
+\[F_0 d = (\gamma_1 - \gamma_2)m_0 c^2 = \left(\frac{5}{3} - \frac{13}{12}\right)m_0 c^2 = \frac{7}{12}m_0 c^2.\]
+代入 $m_0 = \frac{2}{3}\times 10^{-26}\,\mathrm{kg}$，$c = 3.00\times 10^8\,\mathrm{m/s}$，$d = 0.35\,\mathrm{m}$：
+\[F_0 = \frac{7}{12}\times\frac{\frac{2}{3}\times 10^{-26}\times 9\times 10^{16}}{0.35}\,\mathrm{N} = \frac{3.5\times 10^{-10}}{0.35}\,\mathrm{N} = 1.0\times 10^{-9}\,\mathrm{N}.\]
+\[\boxed{F_0 = 1.0\times 10^{-9}\,\mathrm{N} \quad (\text{方向与 } \alpha \text{ 粒子运动方向相反})}\]
+
+（2）对于一维共线运动（力与速度及参考系相对速度均沿 $x$ 方向），由相对论力的变换式：
+\[F'_x = \frac{F_x - \dfrac{v}{c^2}F_x u_x}{1 - \dfrac{v}{c^2}u_x} = F_x.\]
+即沿相对运动方向的分力在共线运动中具有\textbf{不变性}！故在 $S'$ 系中测得墙的作用力仍为
+\[\boxed{F'_0 = F_0 = 1.0\times 10^{-9}\,\mathrm{N}}.\]
+
+（3）在实验室系 $S$ 中，由相对论动量定理 $F_0\Delta t = p_1 - p_2$：
+\[p_1 = \gamma_1 m_0 v_1 = \frac{5}{3}\cdot\frac{4}{5}m_0 c = \frac{4}{3}m_0 c,\qquad p_2 = \gamma_2 m_0 v_2 = \frac{13}{12}\cdot\frac{5}{13}m_0 c = \frac{5}{12}m_0 c.\]
+于是
+\[p_1 - p_2 = \left(\frac{4}{3} - \frac{5}{12}\right)m_0 c = \frac{11}{12}m_0 c = \frac{11}{12}\times\frac{2}{3}\times 10^{-26}\times 3.00\times 10^8\,\mathrm{kg\cdot m/s} = \frac{11}{6}\times 10^{-18}\,\mathrm{kg\cdot m/s}.\]
+故实验室系测得通过墙的时间为
+\[\Delta t = \frac{p_1 - p_2}{F_0} = \frac{\frac{11}{6}\times 10^{-18}}{1.0\times 10^{-9}}\,\mathrm{s} = \frac{11}{6}\times 10^{-9}\,\mathrm{s} \approx 1.83\times 10^{-9}\,\mathrm{s}.\]
+
+在 $S'$ 系中（相对 $S$ 系沿 $+x$ 方向以 $v_1 = \frac{4}{5}c$ 运动），两事件在 $S$ 系中的坐标差为 $\Delta x = d = 0.35\,\mathrm{m}$、$\Delta t = \frac{11}{6}\times 10^{-9}\,\mathrm{s}$。由洛伦兹时间变换式：
+\[\Delta t' = \gamma_1\left(\Delta t - \frac{v_1}{c^2}d\right) = \frac{5}{3}\left(\frac{11}{6}\times 10^{-9} - \frac{0.8\times 0.35}{3.00\times 10^8}\right)\,\mathrm{s} = \frac{5}{3}\left(\frac{11}{6} - \frac{14}{15}\right)\times 10^{-9}\,\mathrm{s} = 1.5\times 10^{-9}\,\mathrm{s}.\]
+（检验：在 $S'$ 系中 $\alpha$ 粒子初动量为 $0$，末动量 $p'_2 = \gamma_1(p_2 - \frac{v_1}{c^2}E_2) = -1.5\times 10^{-18}\,\mathrm{kg\cdot m/s}$，由 $F'_0\Delta t' = |p'_2|$ 同样得 $\Delta t' = 1.5\times 10^{-9}\,\mathrm{s}$！）
+\[\boxed{\Delta t = \frac{11}{6}\times 10^{-9}\,\mathrm{s} \approx 1.83\times 10^{-9}\,\mathrm{s},\qquad \Delta t' = 1.5\times 10^{-9}\,\mathrm{s}}\]
+\end{solution}
+
+\begin{problem}{习题 8-43}{章末习题 · B 组}
+据德布罗意波粒二象性假设, 动量为 $p$ 的自由运动实物粒子, 它所对应的实物粒子波的波长为 $\lambda = h/p$ , 其中 $h$ 为普朗克常量.
+
+设有一个波长为 $\lambda_{\mathrm{i}}$ 的光子与一个运动的自由电子相碰，碰后电子静止，原光子消失，并产生一个波长为 $\lambda_0$ 的光子，运动方向与原光子运动方向成 $\theta = 60^{\circ}$ 的夹角。接着此光子又与另一个静止的自由电子相碰，碰后此光子消失，产生一个波长为 $\lambda_{\mathrm{f}} = 1.25 \times 10^{-10} \mathrm{~m}$ 的光子，运动方向与碰前光子运动方向成 $\theta = 60^{\circ}$ 角。试求第一个电子在碰前的德布罗意波长 $\lambda_{\mathrm{e}}$ 。
+\end{problem}
+\begin{solution}
+记电子康普顿波长为 $\lambda_C = \frac{h}{m_e c} \approx 2.426\times 10^{-12}\,\mathrm{m}$。
+
+\textbf{第二步碰撞（康普顿散射）：} 波长为 $\lambda_0$ 的光子与静止电子碰撞，散射角 $\theta = 60^\circ$，末态光子波长 $\lambda_{\mathrm f} = 1.25\times 10^{-10}\,\mathrm{m}$。由康普顿散射公式：
+\[\lambda_{\mathrm f} - \lambda_0 = \lambda_C(1 - \cos 60^\circ) = \frac{\lambda_C}{2}.\]
+故
+\[\lambda_0 = \lambda_{\mathrm f} - \frac{\lambda_C}{2} \approx (1.25\times 10^{-10} - 1.213\times 10^{-12})\,\mathrm{m} \approx 1.238\times 10^{-10}\,\mathrm{m}.\]
+
+\textbf{第一步碰撞（逆康普顿散射）：} 波长为 $\lambda_{\mathrm i}$ 的光子与动量为 $\bm p_{\mathrm e}$、能量为 $E_{\mathrm e}$ 的电子碰撞，碰后电子静止，产生波长为 $\lambda_0$ 的光子（与原方向夹角 $\theta = 60^\circ$）。这正是常规康普顿散射的时间反演过程！
+
+由动量守恒和能量守恒：
+\[\bm p_{\mathrm i} + \bm p_{\mathrm e} = \bm p_0 \implies \bm p_{\mathrm e} = \bm p_0 - \bm p_{\mathrm i},\]
+\[\frac{hc}{\lambda_{\mathrm i}} + E_{\mathrm e} = \frac{hc}{\lambda_0} + m_e c^2 \implies E_{\mathrm e} = m_e c^2 + hc\left(\frac{1}{\lambda_0} - \frac{1}{\lambda_{\mathrm i}}\right).\]
+由 $p_{\mathrm e}^2 = p_0^2 + p_{\mathrm i}^2 - 2p_0 p_{\mathrm i}\cos 60^\circ = h^2\left(\frac{1}{\lambda_0^2} + \frac{1}{\lambda_{\mathrm i}^2} - \frac{1}{\lambda_0\lambda_{\mathrm i}}\right)$，代入电子的能量-动量关系 $E_{\mathrm e}^2 - p_{\mathrm e}^2 c^2 = m_e^2 c^4$：
+\[2m_e c^2 hc\left(\frac{1}{\lambda_0} - \frac{1}{\lambda_{\mathrm i}}\right) + h^2 c^2\left(\frac{1}{\lambda_0} - \frac{1}{\lambda_{\mathrm i}}\right)^2 - h^2 c^2\left(\frac{1}{\lambda_0^2} + \frac{1}{\lambda_{\mathrm i}^2} - \frac{1}{\lambda_0\lambda_{\mathrm i}}\right) = 0.\]
+化简得
+\[2m_e c^2\left(\frac{1}{\lambda_0} - \frac{1}{\lambda_{\mathrm i}}\right) = \frac{hc}{\lambda_0\lambda_{\mathrm i}} \implies \lambda_{\mathrm i} - \lambda_0 = \frac{h}{2m_e c} = \frac{\lambda_C}{2}.\]
+与第二步碰撞比较，立即得到极其优美的对称结果：
+\[\lambda_{\mathrm i} = \lambda_0 + \frac{\lambda_C}{2} = \lambda_{\mathrm f} = 1.25\times 10^{-10}\,\mathrm{m}!\]
+
+于是第一个电子碰前的动量大小为
+\[p_{\mathrm e} = h\sqrt{\frac{1}{\lambda_0^2} + \frac{1}{\lambda_{\mathrm i}^2} - \frac{1}{\lambda_0\lambda_{\mathrm i}}}.\]
+其德布罗意波长为
+\[\lambda_{\mathrm e} = \frac{h}{p_{\mathrm e}} = \left(\frac{1}{\lambda_0^2} + \frac{1}{\lambda_{\mathrm i}^2} - \frac{1}{\lambda_0\lambda_{\mathrm i}}\right)^{-1/2}.\]
+代入 $\lambda_{\mathrm i} = 1.250\times 10^{-10}\,\mathrm{m}$，$\lambda_0 = 1.238\times 10^{-10}\,\mathrm{m}$：
+\[\lambda_{\mathrm e} \approx 1.244\times 10^{-10}\,\mathrm{m}.\]
+\[\boxed{\lambda_{\mathrm e} \approx 1.24\times 10^{-10}\,\mathrm{m}}\]
+\end{solution}
+
+\begin{problem}{习题 8-44}{章末习题 · B 组}
+太空火箭(包括燃料)的初始质量为 $M_{0}$ ，从静止起飞，向后喷出的气体相对火箭的速度 $u$ 为常量，任意时刻火箭相对地球速度为 $v$ 时火箭的瞬时静止质量记为 $m_{0}$ 。忽略地球引力影响，试求比值 $m_{0}/M_{0}$ 与速度 $v$ 之间的关系。
+\end{problem}
+\begin{solution}
+在某时刻，设火箭相对地球的速度为 $v$、瞬时静止质量为 $m_0$。选取该时刻火箭的**瞬时静止惯性系** $S'$ 进行考察：
+\begin{itemize}
+\item 在微小时间 $\dd t'$ 内，火箭向后喷出静质量为 $\dd\mu_0$ 的气体，其相对于 $S'$ 系的速度为 $-u$，故喷出气体的动量与能量为
+\[\dd p'_{\text{气}} = -\frac{\dd\mu_0\,u}{\sqrt{1 - u^2/c^2}},\qquad \dd E'_{\text{气}} = \frac{\dd\mu_0\,c^2}{\sqrt{1 - u^2/c^2}}.\]
+\item 与此同时，火箭获得向前的微小速度增量 $\dd v'$，瞬时静止质量变为 $m_0 + \dd m_0$（$\dd m_0 < 0$）。取一阶微量，火箭的动量与能量变化为
+\[\dd p'_{\text{箭}} = m_0\,\dd v',\qquad \dd E'_{\text{箭}} = \dd m_0\,c^2.\]
+\end{itemize}
+
+由瞬时静止系 $S'$ 中的动量守恒和能量守恒定律：
+\begin{align}
+m_0\,\dd v' &= \frac{\dd\mu_0\,u}{\sqrt{1 - u^2/c^2}}, \label{eq:844p}\\
+\dd m_0\,c^2 + \frac{\dd\mu_0\,c^2}{\sqrt{1 - u^2/c^2}} &= 0. \label{eq:844E}
+\end{align}
+由 \eqref{eq:844E} 解出 $\frac{\dd\mu_0}{\sqrt{1-u^2/c^2}} = -\dd m_0$，代入 \eqref{eq:844p} 得
+\[\frac{\dd m_0}{m_0} = -\frac{\dd v'}{u}.\]
+
+再由相对论速度叠加公式将 $\dd v'$ 换算为地球系中的速度增量 $\dd v$：
+\[v + \dd v = \frac{v + \dd v'}{1 + \dfrac{v\,\dd v'}{c^2}} \implies \dd v = \left(1 - \frac{v^2}{c^2}\right)\dd v' \implies \dd v' = \frac{\dd v}{1 - v^2/c^2}.\]
+代入上面的微分方程，分离变量并积分（初始条件 $v=0$ 时 $m_0 = M_0$）：
+\[\int_{M_0}^{m_0} \frac{\dd m_0}{m_0} = -\frac{1}{u}\int_0^v \frac{\dd v}{1 - v^2/c^2}.\]
+计算两端积分（利用 $\int_0^v \frac{\dd v}{1-v^2/c^2} = \frac{c}{2}\ln\frac{1+v/c}{1-v/c}$）：
+\[\ln\frac{m_0}{M_0} = -\frac{c}{2u}\ln\frac{1 + v/c}{1 - v/c}.\]
+取指数即得相对论齐奥尔科夫斯基火箭公式：
+\[\boxed{\frac{m_0}{M_0} = \left(\frac{1 - v/c}{1 + v/c}\right)^{c/(2u)}}.\]
+\textbf{特例检验：} 当 $v \ll c$ 时，$\ln\frac{1-v/c}{1+v/c} \approx -\frac{2v}{c}$，故 $\frac{m_0}{M_0} \approx e^{-v/u}$，精确回到经典火箭公式；当 $u = c$（光子火箭）时，$\frac{m_0}{M_0} = \sqrt{\frac{1-v/c}{1+v/c}}$。
+\end{solution}
+
+\begin{problem}{习题 8-45}{章末习题 · B 组}
+光子火箭是一种设想的航天器, 它利用“燃料”物质向后或向前辐射光束, 使火箭从静止加速或在运动中向前加速或减速.
+
+设光子火箭从地球起飞时静止质量(包括燃料)为 $M_{0}$ ，朝着与地球相距 $R=1.8\times10^{6}$ $l$.$y$.的仙女座星云飞行。要求火箭在25年(火箭时间)后“软着陆”到达目的地。不计所有引力影响，略去火箭加速和减速所经时间，试求：
+
+(1) 火箭相对地球匀速段的飞行速度 $v$;
+
+(2) 火箭出发时的静止质量 $M_{0}$ 和到达目的地时的静止质量 $M_{0}^{\prime}$ 之间的比值.
+\end{problem}
+\begin{solution}
+（1）因略去加速与减速所经时间，整个航程可视为火箭以恒定速度 $v$（记 $\beta = v/c$）匀速飞行距离 $R = 1.8\times 10^6\,\mathrm{l.y.}$。在地球系中飞行的总时间为 $t = R/v$，由时间膨胀公式，火箭上测得的时间为
+\[\tau = t\sqrt{1-\beta^2} = \frac{R}{v}\sqrt{1-\beta^2} = 25\,\mathrm{yr}.\]
+整理得
+\[\frac{\beta}{\sqrt{1-\beta^2}} = \frac{R}{c\tau} = \frac{1.8\times 10^6}{25} = 7.2\times 10^4.\]
+两边平方求解：
+\[\gamma = \frac{1}{\sqrt{1-\beta^2}} = \sqrt{1 + (7.2\times 10^4)^2} \approx 7.2\times 10^4,\]
+\[1 - \beta \approx \frac{1}{2\gamma^2} \approx \frac{1}{2\times (7.2\times 10^4)^2} \approx 9.65\times 10^{-11}.\]
+故火箭相对地球匀速段的飞行速度为
+\[\boxed{v \approx \left(1 - 9.65\times 10^{-11}\right)c}.\]
+
+（2）对于光子火箭，喷射光速 $u = c$。由习题 8-44 导出的相对论火箭公式，在\textbf{加速段}（从静止加速到 $v$），设加速完毕进入匀速段时的静止质量为 $M_1$，有
+\[\frac{M_1}{M_0} = \sqrt{\frac{1-\beta}{1+\beta}} \implies \frac{M_0}{M_1} = \sqrt{\frac{1+\beta}{1-\beta}}.\]
+在\textbf{减速段}（“软着陆”，向前喷射光子从 $v$ 减速到静止），由过程的对称性（等价于时间反演，质量比相同），到达目的地时的静止质量 $M'_0$ 满足
+\[\frac{M_1}{M'_0} = \sqrt{\frac{1+\beta}{1-\beta}}.\]
+将加速段与减速段的质量比相乘，即得出发时与到达时的静止质量之比：
+\[\frac{M_0}{M'_0} = \frac{M_0}{M_1}\cdot\frac{M_1}{M'_0} = \frac{1+\beta}{1-\beta}.\]
+代入 $1+\beta \approx 2$、$1-\beta \approx 9.65\times 10^{-11}$：
+\[\frac{M_0}{M'_0} \approx \frac{2}{9.645\times 10^{-11}} \approx 2.07\times 10^{10}.\]
+\[\boxed{\frac{M_0}{M'_0} = \frac{1+\beta}{1-\beta} \approx 2.07\times 10^{10}}\]
+（可见实现此类星际航行需要极其惊人的质量比！）
+\end{solution}
+
+\begin{problem}{习题 8-46}{章末习题 · B 组}
+如图 8-48 所示, 在一次粒子碰撞实验中, 观察到一个低速 $\mathbf{K}^{-}$ 介子与一个静止质子 $\mathrm p$ 发生相互作用，生成一个 $\pi^{+}$ 介子和一个未知的$X$粒子，在匀强磁场 $B$ 中 $\pi^{+}$ 介子和$X$粒子的轨迹已在图中画出.已知 $B = 1.70\mathrm{T}$ 测得 $\pi^{+}$ 介子轨迹的曲率半径为 $R_1=34.0\,\mathrm{cm}$
+
+(1) 试确定 $X$ 粒子轨迹的曲率半径 $R_{2}$ ;
+
+(2) 试参考下表确认 $X$ 为何种粒子.
+
+
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+粒子符号 & 静能/MeV & 电荷/$e$ \\
+\hline
+$\mathrm{e}^+, \mathrm{e}^-$ & 0.511 & $1, -1$ \\
+$\mu^+, \mu^-$ & 105.7 & $1, -1$ \\
+$\pi^+, \pi^-$ & 139.6 & $1, -1$ \\
+$\mathrm{K}^+, \mathrm{K}^-$ & 493.8 & $1, -1$ \\
+$\mathrm{p}$ & 938.3 & $1$ \\
+$\mathrm{n}$ & 939.6 & $0$ \\
+$\Lambda^0$ & 1115.4 & $0$ \\
+$\Sigma^+$ & 1189.4 & $1$ \\
+$\Sigma^0$ & 1192.3 & $0$ \\
+$\Sigma^-$ & 1197.2 & $-1$ \\
+$\Xi^0$ & 1314.3 & $0$ \\
+$\Xi^-$ & 1320.8 & $-1$ \\
+$\Omega^-$ & 1675 & $-1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\resizebox{0.45\textwidth}{!}{\input{figures/chapter8/fig8_48.tex}}\\[4pt]
+{\small 图 8-48（题 8-46）}
+\end{center}
+\end{problem}
+\begin{solution}
+反应式为 $\mathrm{K}^{-} + \mathrm{p} \to \pi^{+} + X$。
+
+（1）由电荷守恒：
+\[q_{\mathrm{K}^-} + q_{\mathrm p} = q_{\pi^+} + q_X \implies (-e) + (+e) = (+e) + q_X \implies q_X = -e.\]
+（这与题图 8-48 中 $\pi^+$ 与 $X$ 在垂直纸面向里的磁场中分别向相反方向偏转完全一致。）
+
+由于 $\mathrm{K}^-$ 为低速粒子、$\mathrm p$ 静止，反应前系统总动量近似为零。由动量守恒，反应后生成的 $\pi^+$ 和 $X$ 动量等大反向：
+\[p_X = p_{\pi^+} = p.\]
+相对论带电粒子在匀强磁场 $B$ 中作圆周运动的曲率半径为 $R = \frac{p}{|q|B}$。因 $|q_X| = |q_{\pi^+}| = e$ 且动量大小相同，故 $X$ 粒子轨迹的曲率半径等于 $\pi^+$ 的曲率半径：
+\[\boxed{R_2 = R_1 = 34.0\,\mathrm{cm}}.\]
+
+（2）先计算 $\pi^+$（同时也是 $X$）的动量大小：
+\[p = e B R_1 = 1.602\times 10^{-19}\times 1.70\times 0.340\,\mathrm{kg\cdot m/s} \approx 9.26\times 10^{-20}\,\mathrm{kg\cdot m/s}.\]
+换算成 $\mathrm{MeV}/c$ 单位：
+\[pc = \frac{9.26\times 10^{-20}\times 3.00\times 10^8}{1.602\times 10^{-13}}\,\mathrm{MeV} \approx 173.4\,\mathrm{MeV}.\]
+
+查表得反应前系统总能量（$\mathrm{K}^-$ 低速，动能可略）：
+\[E_{\text{初}} = m_{\mathrm{K}^-}c^2 + m_{\mathrm p}c^2 = (493.8 + 938.3)\,\mathrm{MeV} = 1432.1\,\mathrm{MeV}.\]
+反应后 $\pi^+$ 的总能量为
+\[E_{\pi^+} = \sqrt{(m_{\pi^+}c^2)^2 + (pc)^2} = \sqrt{139.6^2 + 173.4^2}\,\mathrm{MeV} \approx 222.6\,\mathrm{MeV}.\]
+由能量守恒，未知粒子 $X$ 的总能量为
+\[E_X = E_{\text{初}} - E_{\pi^+} = (1432.1 - 222.6)\,\mathrm{MeV} = 1209.5\,\mathrm{MeV}.\]
+由此求出 $X$ 的静能：
+\[m_X c^2 = \sqrt{E_X^2 - (pc)^2} = \sqrt{1209.5^2 - 173.4^2}\,\mathrm{MeV} \approx 1197.0\,\mathrm{MeV}.\]
+
+对照题目所给粒子表，电荷为 $-e$、静能为 $1197.2\,\mathrm{MeV}$ 的粒子正是 $\Sigma^-$ 超子（与计算值 $1197.0\,\mathrm{MeV}$ 仅差 $0.2\,\mathrm{MeV}$）。故
+\[\boxed{X \text{ 为 } \Sigma^- \text{ 粒子}}.\]
+\end{solution}
+
+\begin{problem}{习题 8-47}{章末习题 · B 组}
+$\mu^{-}$ 子的电量 $q = -e(e = 1.6 \times 10^{-19} \mathrm{C})$ ，静质量 $m_0 = 100 \mathrm{MeV} / c^2$ ，静止时的寿命 $\tau_0 = 10^{-6} \mathrm{s}$ . 设在地球赤道上空距地面高度 $h = 10^4 \mathrm{~m}$ 处有一个 $\mu^{-}$ 子以接近于真空光速的速度垂直向下运动.
+
+(1) 试问此 $\mu^{-}$ 子至少应有多大的总能量才可到达地面?
+
+(2) 若把赤道上空 $10^{4}$ $m$ 高度范围内的地球磁场处理成水平匀强磁场, $B=10^{-4}$ $T$, 试求上述已获得能量的 $\mu^{-}$ 子在到达地面时的偏离方向和总的偏转角.
+\end{problem}
+\begin{solution}
+（1）$\mu^-$ 子以接近光速 $c$ 垂直向下运动，到达地面所需时间在地面系中为 $t = h/c$。由时间膨胀公式，为使其能存活到地面，其在地面系中的寿命 $\tau = \gamma\tau_0$ 至少应满足 $\tau \ge t$，即
+\[\gamma \ge \frac{h}{c\tau_0} = \frac{10^4}{3.00\times 10^8 \times 10^{-6}} = \frac{100}{3} \approx 33.3.\]
+故 $\mu^-$ 子至少应具有的总能量为
+\[E_{\min} = \gamma_{\min} m_0 c^2 = \frac{100}{3}\times 100\,\mathrm{MeV} = \frac{10^4}{3}\,\mathrm{MeV} \approx 3.33\times 10^3\,\mathrm{MeV} = 3.33\,\mathrm{GeV}.\]
+\[\boxed{E_{\min} \approx 3.33\,\mathrm{GeV}}\]
+
+（2）\textbf{偏离方向：} 在地球赤道上空，地磁场方向水平向\textbf{北}，$\mu^-$ 子速度方向竖直向\textbf{下}。由右手定则，$\bm v \times \bm B$ 指向正\textbf{东}；因 $\mu^-$ 子带\textbf{负电}（$q = -e < 0$），其所受洛伦兹力 $\bm F = q\bm v\times\bm B$ 指向正\textbf{西}。因此 $\mu^-$ 子到达地面时将\textbf{向西偏离}。
+
+\textbf{总的偏转角：} 因 $\mu^-$ 子极接近光速，其动量 $p \approx E_{\min}/c$。在匀强磁场 $B$ 中，其轨迹为圆弧，曲率半径为
+\[R = \frac{p}{eB} \approx \frac{E_{\min}}{ecB} = \frac{\frac{10^4}{3}\times 10^6\,\mathrm{eV}}{e\times 3.00\times 10^8\,\mathrm{m/s}\times 10^{-4}\,\mathrm{T}} = \frac{10^6}{9}\,\mathrm{m} \approx 1.11\times 10^5\,\mathrm{m}.\]
+下降高度 $h = 10^4\,\mathrm{m}$ 时，轨迹所对的圆心角（即总偏转角 $\theta$）满足
+\[\sin\theta = \frac{h}{R} = \frac{10^4}{1.111\times 10^5} = 0.0900.\]
+故
+\[\theta = \arcsin(0.0900) \approx 0.0901\,\mathrm{rad} \approx 5.16^\circ.\]
+\[\boxed{\text{向西偏离，总偏转角 } \theta \approx 0.090\,\mathrm{rad} \approx 5.16^\circ}\]
+\end{solution}
+
+\begin{problem}{习题 8-48}{章末习题 · B 组}
+某粒子的静止质量为 $m_0$ ，以初速 $v_0$ 从 $t = 0$ 开始沿 $x$ 轴方向运动，运动期间始终受到一个指向 $y$ 轴方向的恒力 $\pmb{F}$ 的作用。试证，任意 $t > 0$ 时刻粒子的两个速度分量为
+\[
+v _ {x} = \frac {v _ {0}}{\sqrt {1 - v _ {0} ^ {2} / c ^ {2}}} \sqrt {c ^ {2} / (c ^ {2} + k)}, \quad v _ {y} = \frac {F t}{m _ {0}} \sqrt {\frac {c ^ {2}}{c ^ {2} + k}},
+\]
+\[
+k = \frac {v _ {0} ^ {2}}{1 - v _ {0} ^ {2} / c ^ {2}} + \left(\frac {F t}{m _ {0}}\right) ^ {2},
+\]
+进而证明，当 $t \to \infty$ 时，速率 $v \to c, v_x \to 0$ .
+\end{problem}
+\begin{solution}
+由于作用力 $\bm F = F\bm j$ 始终沿 $+y$ 方向，由相对论动量定理 $\frac{\dd\bm p}{\dd t} = \bm F$ 及 $t=0$ 时 $\bm v = v_0\bm i$，积分得任意时刻 $t > 0$ 粒子的两个动量分量：
+\[p_x = p_{0x} = \frac{m_0 v_0}{\sqrt{1 - v_0^2/c^2}},\qquad p_y = Ft.\]
+因此粒子动量大小的平方为
+\[p^2 = p_x^2 + p_y^2 = m_0^2\left[\frac{v_0^2}{1 - v_0^2/c^2} + \left(\frac{Ft}{m_0}\right)^2\right] = m_0^2 k,\]
+其中 $k = \frac{v_0^2}{1 - v_0^2/c^2} + \left(\frac{Ft}{m_0}\right)^2$。
+
+由相对论质能-动量关系，粒子的动质量 $m = E/c^2$ 为
+\[m = \frac{\sqrt{m_0^2 c^4 + p^2 c^2}}{c^2} = m_0\sqrt{\frac{c^2 + k}{c^2}}.\]
+利用 $\bm v = \bm p / m$，立即得到任意时刻 $t > 0$ 粒子的两个速度分量：
+\[v_x = \frac{p_x}{m} = \frac{v_0}{\sqrt{1 - v_0^2/c^2}}\sqrt{\frac{c^2}{c^2 + k}},\qquad v_y = \frac{p_y}{m} = \frac{Ft}{m_0}\sqrt{\frac{c^2}{c^2 + k}}.\]
+
+\textbf{极限证明：} 当 $t \to \infty$ 时，由于 $k = \frac{v_0^2}{1-v_0^2/c^2} + \left(\frac{Ft}{m_0}\right)^2 \to \infty$：
+\begin{itemize}
+\item 对于 $v_x$：分子 $\frac{v_0}{\sqrt{1-v_0^2/c^2}}$ 为有限常量，而 $\sqrt{\frac{c^2}{c^2+k}} \to 0$，故
+\[\lim_{t\to\infty} v_x = 0;\]
+\item 对于合速率 $v$：
+\[v^2 = v_x^2 + v_y^2 = \frac{c^2}{c^2 + k}\left[\frac{v_0^2}{1 - v_0^2/c^2} + \left(\frac{Ft}{m_0}\right)^2\right] = c^2\,\frac{k}{c^2 + k} = \frac{c^2}{1 + c^2/k}.\]
+当 $t \to \infty$ 时 $k \to \infty$，$c^2/k \to 0$，故
+\[\lim_{t\to\infty} v = c.\]
+\end{itemize}
+证毕！（物理意义：尽管 $x$ 方向不受力、$p_x$ 守恒，但随着 $y$ 方向速度增大，粒子的相对论动质量 $m\to\infty$，导致 $v_x = p_x/m \to 0$。）
+\end{solution}
+
+\begin{problem}{习题 8-49}{章末习题 · B 组}
+在惯性系 $S$ 平面上的 $O$ 点有一个带电量为 $Q>0$ 的固定点电荷，另一个带负电荷 $-q$ 的质点 $P$ 受点电荷 $Q$ 的库仑力作用，绕 $O$ 点在 $S$ 平面上作有界曲线运动。设 $P$ 点的初始相对论能量为 $E_0$，$P$ 点相对 $O$ 点的初始角动量为 $L_0$，且有
+\[
+\frac{qQ}{4\pi\varepsilon_0 L_0c}\ll1,
+\]
+其中 $c$ 为真空光速。
+
+(1) 试证在零级近似下，即在 $qQ/(4\pi\varepsilon_0L_0c)\approx0$ 的条件下，$P$ 点的运动轨道是一个椭圆；
+
+(2) 试证 $P$ 点的真实运动是带有进动的椭圆运动，并求出 $P$ 点相对 $O$ 点的径矢长每变化一周对应的进动角 $\Delta\theta$。
+\end{problem}
+\begin{solution}
+以固定点电荷 $Q$ 为极点建立平面极坐标 $(r, \theta)$，记 $C = \frac{qQ}{4\pi\varepsilon_0} > 0$，质点 $P$ 的静质量为 $m_0$。因库仑力是有心力，质点 $P$ 的相对论角动量 $L$ 和总能量 $E$ 均守恒：
+\[L = p_\theta r = L_0,\qquad E = \sqrt{m_0^2 c^4 + p^2 c^2} - \frac{C}{r} = E_0.\]
+在平面极坐标中，动量平方可分解为径向与横向之和：$p^2 = p_r^2 + p_\theta^2 = p_r^2 + \frac{L_0^2}{r^2}$。引入比内（Binet）变量 $u = 1/r$。
+
+利用相对论速度-动量关系 $\dot{r} = \frac{p_r c^2}{E_{\mathrm k} + m_0 c^2}$ 与 $r\dot{\theta} = \frac{p_\theta c^2}{E_{\mathrm k} + m_0 c^2}$，两者相除得
+\[\frac{1}{r}\frac{\dd r}{\dd\theta} = \frac{p_r}{p_\theta} \implies p_r = \frac{L_0}{r^2}\frac{\dd r}{\dd\theta} = -L_0\frac{\dd u}{\dd\theta}.\]
+将能量守恒式整理为 $\left(E_0 + Cu\right)^2 = m_0^2 c^4 + p^2 c^2$，代入 $p^2 = L_0^2\left[\left(\frac{\dd u}{\dd\theta}\right)^2 + u^2\right]$：
+\[L_0^2 c^2\left[\left(\frac{\dd u}{\dd\theta}\right)^2 + u^2\right] + m_0^2 c^4 = E_0^2 + 2E_0 Cu + C^2 u^2.\]
+整理得轨道微分方程（第一积分）：
+\[\left(\frac{\dd u}{\dd\theta}\right)^2 + \left(1 - \frac{C^2}{L_0^2 c^2}\right)u^2 - \frac{2E_0 C}{L_0^2 c^2}\,u = \frac{E_0^2 - m_0^2 c^4}{L_0^2 c^2}.\]
+记小参数 $\alpha = \frac{C}{L_0 c} = \frac{qQ}{4\pi\varepsilon_0 L_0 c} \ll 1$。上式对 $\theta$ 求导并消去 $\frac{\dd u}{\dd\theta}$（对于非圆有界轨道），得相对论比内轨道方程：
+\[\frac{\dd^2 u}{\dd\theta^2} + (1 - \alpha^2)u = \frac{E_0 C}{L_0^2 c^2}.\]
+
+（1）在零级近似下，取 $\alpha = \frac{qQ}{4\pi\varepsilon_0 L_0 c} \approx 0$，则 $1 - \alpha^2 \approx 1$，轨道方程简化为
+\[\frac{\dd^2 u}{\dd\theta^2} + u = \frac{E_0 C}{L_0^2 c^2}.\]
+适当选取极轴方向（$\theta=0$ 对应近日点），其通解为
+\[u = \frac{1}{r} = \frac{E_0 C}{L_0^2 c^2}\bigl(1 + e\cos\theta\bigr),\]
+其中偏心率 $e = \sqrt{1 + \frac{L_0^2 c^2(E_0^2 - m_0^2 c^4)}{E_0^2 C^2}}$。由于质点作\textbf{有界}曲线运动，必有 $E_0 < m_0 c^2$（束缚态），故 $0 \le e < 1$，轨道是一个闭合的\textbf{椭圆}（退化情形 $e=0$ 为圆）。
+
+（2）保留小参数 $\alpha$，令 $\kappa = \sqrt{1 - \alpha^2}$，则精确轨道方程的通解为
+\[u = \frac{1}{r} = \frac{E_0 C}{\kappa^2 L_0^2 c^2}\bigl[1 + e'\cos(\kappa\theta)\bigr],\]
+其中 $e' = \sqrt{1 + \frac{\kappa^2 L_0^2 c^2(E_0^2 - m_0^2 c^4)}{E_0^2 C^2}}$（对有界运动 $0 \le e' < 1$）。
+
+可见，径矢长 $r$ 随 $\theta$ 仍按余弦规律在极大值与极小值之间周期性变化（椭圆形状），但每完成一次径向周期（从近日点到下一个近日点），相位 $\kappa\theta$ 增加 $2\pi$，故极角 $\theta$ 增加：
+\[\theta_{\text{周}} = \frac{2\pi}{\kappa} = \frac{2\pi}{\sqrt{1 - \alpha^2}}.\]
+因为 $\alpha > 0$，有 $\kappa < 1$，所以 $\theta_{\text{周}} > 2\pi$，即真实运动是一个\textbf{带有进动的椭圆运动}（进动方向与绕行方向相同）。
+
+每变化一周对应的进动角 $\Delta\theta$ 为
+\[\Delta\theta = \theta_{\text{周}} - 2\pi = 2\pi\left(\frac{1}{\sqrt{1 - \alpha^2}} - 1\right).\]
+在 $\alpha \ll 1$ 条件下作二项式展开 $\frac{1}{\sqrt{1-\alpha^2}} \approx 1 + \frac{1}{2}\alpha^2$，得
+\[\boxed{\Delta\theta = 2\pi\left(\frac{1}{\sqrt{1 - \alpha^2}} - 1\right) \approx \pi\alpha^2 = \pi\left(\frac{qQ}{4\pi\varepsilon_0 L_0 c}\right)^2}.\]
+\end{solution}
+
+\begin{problem}{习题 8-50}{章末习题 · B 组}
+引力红移和恒星质量的测定
+
+(1) 频率为 $\nu$ 的一个光子具有惯性质量, 此质量由光子的能量确定. 在此假定下, 光子也有引力质量, 量值等于惯性质量. 与此相应, 从一颗星球表面向外发射出的光子, 逃离星球引力场时, 便会损失能量.
+试证明，初始频率为 $\nu$ 的光子从星球表面到达无穷远处，若将它的频移(频率增加量)记为 $\Delta \nu$ ，则当 $|\Delta \nu| \ll \nu$ 时，有
+\[
+\frac {\Delta \nu}{\nu} \approx - \frac {G M}{R c ^ {2}},
+\]
+式中 $M$ 为星球质量， $R$ 为星球半径。这样，在距星球足够远处对某条已知谱线频率红移的测量，可用来测出比值 $M / R$ ，如果知道了 $R$ ，星球的质量 $M$ 便可确定。
+
+(2) 在一项太空实验中发射出一艘无人驾驶的宇宙飞船, 欲测量银河系中某颗恒星的质量 $M$ 和半径 $R$ . 飞船径向地接近目标时, 可以监测到从星球表面 $\mathrm{He}^{+}$ 离子发射出的光子对飞船实验舱内的 $\mathrm{He}^{+}$ 离子束进行共振激发. 光子被共振吸收的条件是飞船 $\mathrm{He}^{+}$ 离子朝着星球的速度必须与光子的引力红移严格地相适应. 共振吸收时的飞船 $\mathrm{He}^{+}$ 离子相对星球的速度 $v$ (记为 $v = \beta c$ ), 可随着飞船到星球表面最近距离 $d$ 的变化而进行测量, 实验数据在下面表格中给出. 请充分利用这些数据, 试用作图法求出星球的半径 $R$ 和质量 $M$ . 解答中不必进行误差计算.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+速度参量 $\beta/10^{-5}$ & 3.352 & 3.279 & 3.195 & 3.077 & 2.955 \\ \hline
+到星球表面距离 $d/(10^{8}\,\mathrm m)$ & 38.90 & 19.98 & 13.32 & 8.99 & 6.67 \\ \hline
+\end{tabular}
+\end{center}
+
+(3) 为在本实验中确定 $R$ 和 $M$，通常需要考虑因发射光子时离子的反冲造成的频率修正（热运动对发射谱线仅起加宽作用，不会使峰的分布移位）：
+
+(3. A) 令 $\Delta E$ 为原子(或者说离子)在静止时的两个能级差, 假定静止原子在能级跃迁后产生一个光子并形成一个反冲原子. 考虑相对论效应, 试用能级差 $\Delta E$ 和初始原子静止质量 $m_0$ 来表述发射光子的能量 $h\nu$ .
+
+(3.B) 现在, 试对 $\mathrm{He}^{+}$ 离子这种相对论频移比值 $(\Delta \nu / \nu)_{\text{反冲}}$ 作出数值计算. 计算结果应当得出这样的结论, 即反冲频移远小于(2)问中得到出的引力红移.
+计算用常量：
+$\mathrm{He}^{+}$ 的静能量： $m_{0}c^{2}=4\times938\,\mathrm{MeV}$ ;
+$\mathrm{He}^{+}$ 的能级： $E_{n}=-(4\times13.6/n^{2})\mathrm{eV}, n=1,2,3,\cdots.$
+(第 26 届 IPhO(国际中学生物理奥林匹克)试题)
+\end{problem}
+\begin{solution}
+（1）按题意，频率为 $\nu$ 的光子能量为 $h\nu$，等效惯性质量与引力质量均为 $m = h\nu/c^2$。光子从星球表面（距球心 $R$）飞至无穷远处的过程中，若在微小位移 $\dd r$ 上频率变化为 $\dd\nu$，由能量守恒，光子能量的减少等于克服引力做的功：
+\[h\,\dd\nu = -\frac{GMm}{r^2}\,\dd r = -\frac{GM}{r^2}\frac{h\nu}{c^2}\,\dd r \implies \frac{\dd\nu}{\nu} = -\frac{GM}{c^2}\frac{\dd r}{r^2}.\]
+从 $r = R$ 积分至 $r \to \infty$（记无穷远处频率为 $\nu' = \nu + \Delta\nu$）：
+\[\ln\frac{\nu'}{\nu} = -\frac{GM}{c^2}\int_R^\infty \frac{\dd r}{r^2} = -\frac{GM}{Rc^2}.\]
+当 $|\Delta\nu| \ll \nu$ 时，$\ln\left(1 + \frac{\Delta\nu}{\nu}\right) \approx \frac{\Delta\nu}{\nu}$，于是证得
+\[\boxed{\frac{\Delta\nu}{\nu} \approx -\frac{GM}{Rc^2}}.\]
+（亦可用总能量守恒近似：$h\nu - \frac{GM(h\nu/c^2)}{R} \approx h(\nu + \Delta\nu)$，直接得相同结果。）
+
+（2）光子从恒星表面（$r = R$）传至距表面 $d$ 的飞船处（$r = R + d$），引力红移为
+\[\frac{\Delta\nu_{\text{引}}}{\nu} \approx -\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{R+d}\right) = -\frac{GM}{Rc^2}\frac{d}{R+d}.\]
+飞船内的 $\mathrm{He}^+$ 离子以速度 $v = \beta c$（$\beta \sim 10^{-5} \ll 1$）朝恒星运动，产生纵向多普勒蓝移 $\frac{\Delta\nu_{\text{多}}}{\nu} \approx +\beta$。共振吸收条件要求引力红移与多普勒蓝移恰好抵消：
+\[\beta = \frac{GM}{Rc^2}\frac{d}{R+d}.\]
+两边取倒数并线性化：
+\[\frac{1}{\beta} = \frac{Rc^2}{GM}\left(1 + \frac{R}{d}\right) = \frac{Rc^2}{GM} + \frac{R^2 c^2}{GM}\cdot\frac{1}{d}.\]
+可见 $\frac{1}{\beta}$ 与 $\frac{1}{d}$ 成线性关系 $y = a + bx$，其中截距 $a = \frac{Rc^2}{GM}$，斜率 $b = \frac{R^2 c^2}{GM}$。由此可直接求出：
+\[R = \frac{b}{a},\qquad M = \frac{Rc^2}{Ga}.\]
+
+将题给实验数据整理成 $\frac{1}{d}$ 与 $\frac{1}{\beta}$ 对应表：
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$x = 1/d\ (10^{-10}\,\mathrm{m}^{-1})$ & $2.571$ & $5.005$ & $7.508$ & $11.123$ & $14.993$ \\
+$y = 1/\beta\ (10^{4})$ & $2.9833$ & $3.0497$ & $3.1299$ & $3.2499$ & $3.3841$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+用最小二乘直线拟合（作图法亦同，见下图）：
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth, height=0.38\textwidth,
+  xlabel={$1/d\ (10^{-10}\,\mathrm{m}^{-1})$},
+  ylabel={$1/\beta\ (10^4)$},
+  xmin=0, xmax=16.5, ymin=2.85, ymax=3.45,
+  grid=major, grid style={gray!25},
+  tick label style={font=\small}, label style={font=\small}
+]
+\addplot[only marks, mark=*, mark size=2pt, blue!70!black] coordinates {
+  (2.571,2.9833) (5.005,3.0497) (7.508,3.1299) (11.123,3.2499) (14.993,3.3841)
+};
+\addplot[domain=0:16, thick, red!75!black] {2.8917 + 0.03249*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+由图（或线性拟合）读得截距与斜率分别为
+\[a \approx 2.89\times 10^4,\qquad b \approx 3.25\times 10^{12}\,\mathrm{m}.\]
+从而求得恒星半径 $R$ 和质量 $M$：
+\[R = \frac{b}{a} \approx \frac{3.25\times 10^{12}}{2.89\times 10^4}\,\mathrm{m} \approx 1.12\times 10^{8}\,\mathrm{m},\]
+\[M = \frac{Rc^2}{Ga} \approx \frac{1.124\times 10^8\times (3.00\times 10^8)^2}{6.67\times 10^{-11}\times 2.892\times 10^4}\,\mathrm{kg} \approx 5.24\times 10^{30}\,\mathrm{kg} \approx 2.63\,M_\odot.\]
+\[\boxed{R \approx 1.12\times 10^{8}\,\mathrm{m},\qquad M \approx 5.24\times 10^{30}\,\mathrm{kg}\ (\approx 2.63\,M_\odot)}\]
+
+（3.A）设初始静止激发态原子静质量为 $m_0$，跃迁到基态后静质量变为 $m'_0 = m_0 - \Delta E/c^2$，并获得反冲动量 $p$ 和能量 $E$。由能量守恒和动量守恒：
+\[m_0 c^2 = h\nu + E,\qquad p = \frac{h\nu}{c}.\]
+将 $E = m_0 c^2 - h\nu$、$pc = h\nu$ 代入反冲原子的相对论关系 $E^2 - p^2 c^2 = m'^2_0 c^4$：
+\[(m_0 c^2 - h\nu)^2 - (h\nu)^2 = (m_0 c^2 - \Delta E)^2.\]
+展开左边并消去 $m_0^2 c^4$ 与 $(h\nu)^2$：
+\[-2m_0 c^2 h\nu = -2m_0 c^2\Delta E + (\Delta E)^2.\]
+由此解出精确的发射光子能量：
+\[\boxed{h\nu = \Delta E\left(1 - \frac{\Delta E}{2m_0 c^2}\right)}.\]
+
+（3.B）由上式，相对论反冲频移比值为（以无反冲时的理想频率 $\nu_0 = \Delta E/h$ 为基准）：
+\[\left(\frac{\Delta\nu}{\nu}\right)_{\text{反冲}} = \frac{h\nu - \Delta E}{\Delta E} = -\frac{\Delta E}{2m_0 c^2}.\]
+对于 $\mathrm{He}^+$ 离子，已知 $m_0 c^2 = 4\times 938\,\mathrm{MeV} = 3.752\times 10^9\,\mathrm{eV}$。
+\begin{itemize}
+\item 最常见的共振跃迁 $n = 2 \to 1$：$\Delta E = 4\times 13.6\left(1 - \frac{1}{4}\right)\,\mathrm{eV} = 40.8\,\mathrm{eV}$，代入得
+\[\left(\frac{\Delta\nu}{\nu}\right)_{\text{反冲}} = -\frac{40.8}{2\times 3.752\times 10^9} \approx -5.44\times 10^{-9};\]
+\item 即使取可能的最大能级差 $n = \infty \to 1$：$\Delta E_{\max} = 4\times 13.6\,\mathrm{eV} = 54.4\,\mathrm{eV}$，也仅有
+\[\left|\frac{\Delta\nu}{\nu}\right|_{\text{反冲,max}} = \frac{54.4}{2\times 3.752\times 10^9} \approx 7.25\times 10^{-9}.\]
+\end{itemize}
+对比（2）问中测得的引力红移量级（$\sim 3\times 10^{-5}$），两者相差近 $4$ 个数量级（约 $10^{-4}$ 倍），因此反冲频移完全可以忽略。
+\[\boxed{\left(\frac{\Delta\nu}{\nu}\right)_{\text{反冲}} \approx -5.44\times 10^{-9}\ (n=2\to 1),\quad \text{最大约 } -7.25\times 10^{-9}\ (\text{远小于引力红移 } \sim 3\times 10^{-5})}\]
+\end{solution}

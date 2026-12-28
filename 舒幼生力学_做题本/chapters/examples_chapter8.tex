@@ -1,0 +1,741 @@
+\section*{正文例题}\addcontentsline{toc}{section}{例题}
+
+\begin{problem}{例题 8-1}{原书第 316 页}
+洛伦兹变换中的时间变换式与 $y,y',z,z'$ 无关，表明时钟零点校准差异只发生在 $S,S'$ 系的 $x,x'$ 轴上，而不会发生在 $y,y'$（或 $z,z'$）轴上。试用光速不变原理予以验证。
+
+\end{problem}
+\begin{solution}
+设惯性系 $S'$ 相对 $S$ 系沿 $x$ 轴正方向以恒定速度 $v$ 运动，两系对应坐标轴彼此平行，原点 $O$ 与 $O'$ 重合时校准 $t=t'=0$。由于相对运动沿 $x$ 方向，空间具有绕 $x$ 轴的旋转对称性，$y$ 与 $z$ 方向完全等价，下面仅以 $y$ 轴为例验证。
+
+在 $S$ 系中，考虑两只分别静止于 $(0,0,0)$ 和 $(0,y,0)$（$y\ne 0$）的时钟，按如下光信号法校准零点：在 $S$ 系中 $t_1=0$ 时刻从 $O(0,0,0)$ 发出一束光信号（事件 1），沿 $y$ 轴传播，在 $t_2=y/c$ 时刻到达点 $(0,y,0)$（事件 2）。这两事件的时空坐标在 $S$ 系中为
+\[(0,0,0,0),\qquad (0,y,0,y/c).\]
+转到 $S'$ 系中考察。由 $O'$ 在 $t'=0$ 时与 $O$ 重合，事件 1 在 $S'$ 系中的坐标为 $(0,0,0,0)$。因垂直于相对运动方向的长度不变，事件 2 在 $S'$ 系中的 $y'$ 坐标为 $y'_2=y$；又因事件 2 发生在 $S$ 系的 $x=0$ 处，而 $O$ 点在 $S'$ 系中沿 $x'$ 轴负方向以速度 $v$ 运动，故事件 2 发生时其 $x'$ 坐标为
+\[x'_2 = -vt'_2.\]
+根据光速不变原理，该光信号在 $S'$ 系中也以真空光速 $c$ 传播，因此
+\[x'^2_2 + y'^2_2 = c^2 t'^2_2.\]
+将 $x'_2=-vt'_2$ 与 $y'_2=y$ 代入上式，得
+\[v^2 t'^2_2 + y^2 = c^2 t'^2_2 \implies t'_2 = \frac{y}{c\sqrt{1-v^2/c^2}} = \frac{t_2}{\sqrt{1-\beta^2}},\qquad \beta=\frac{v}{c}.\]
+
+若在 $S$ 系中同时从 $(0,+y,0)$ 和 $(0,-y,0)$ 两处（均为 $x=0$）发出光信号，它们同时到达原点 $O$（同一事件）。由 $x,t$ 平面关于 $y\to -y$ 的反射对称性，在 $S'$ 系中这两处发信号的过程完全对称，故它们在 $S'$ 系中也必同时发生，即对同一 $x$ 和 $t$，无论 $y$ 取何值（正、负或零），$t'$ 均相同；同理可设一束光在 $t=0$ 从 $(0,y_0,0)$ 射向 $(0,y,0)$，亦得到相同的结论：对 $S$ 系中任意两事件，只要它们发生在 $x_1=x_2$ 且 $t_1=t_2$（仅 $y$ 或 $z$ 不同），它们在 $S'$ 系中的时间坐标就必满足 $t'_1=t'_2$：
+\[t' = \frac{t - \dfrac{v}{c^2}x}{\sqrt{1-\beta^2}}.\]
+因此，洛伦兹变换中的时间变换式与 $y,y',z,z'$ 无关，时钟零点校准差异只发生在沿相对运动方向的 $x,x'$ 轴上，证毕。
+\end{solution}
+
+\begin{problem}{例题 8-2}{原书第 317 页}
+在惯性系 $S$ 中观察到两事件发生在同一地点，时间先后差 $2\,\mathrm{s}$。在另一相对于 $S$ 系运动的惯性系 $S'$ 中观察到两事件之间的时间间隔为 $3\,\mathrm{s}$。试求 $S'$ 系相对于 $S$ 系的速度大小 $v$ 和在 $S'$ 系中测得的两事件之间的距离 $d$。
+
+\end{problem}
+\begin{solution}
+设两事件在 $S$ 系中的时空坐标差为 $\Delta x = 0$、$\Delta t = 2\,\mathrm{s}$；在 $S'$ 系中测得的时间间隔为 $\Delta t' = 3\,\mathrm{s}$。不失一般性，取 $S'$ 系相对 $S$ 系沿 $x$ 轴方向以速率 $v$ 运动。
+
+由洛伦兹时间变换式
+\[\Delta t' = \frac{\Delta t - \dfrac{v}{c^2}\Delta x}{\sqrt{1-\beta^2}} = \frac{\Delta t}{\sqrt{1-\beta^2}},\qquad \beta=\frac{v}{c},\]
+可得
+\[\sqrt{1-\beta^2} = \frac{\Delta t}{\Delta t'} = \frac{2}{3}.\]
+两边平方并解出 $\beta$ 与 $v$：
+\[1-\beta^2 = \frac{4}{9} \implies \beta = \frac{\sqrt{5}}{3} \approx 0.745,\]
+故 $S'$ 系相对 $S$ 系的速度大小为
+\[\boxed{v = \frac{\sqrt{5}}{3}c \approx 2.24\times 10^{8}\,\mathrm{m/s}}.\]
+
+由洛伦兹空间变换式（$\Delta x = 0$）得
+\[\Delta x' = \frac{\Delta x - v\Delta t}{\sqrt{1-\beta^2}} = -v\frac{\Delta t}{\sqrt{1-\beta^2}} = -v\Delta t'.\]
+（也可由时空不变量 $c^2(\Delta t')^2 - (\Delta x')^2 = c^2(\Delta t)^2$ 直接得到 $d = c\sqrt{(\Delta t')^2-(\Delta t)^2}$。）代入数值计算：
+\[d = |\Delta x'| = c\sqrt{3^2 - 2^2}\,\mathrm{s} = \sqrt{5}\,c\,\mathrm{s} \approx 2.236 \times 3.00\times 10^8\,\mathrm{m} \approx 6.71\times 10^8\,\mathrm{m}.\]
+因此
+\[\boxed{d = \sqrt{5}\,c\,\mathrm{s} \approx 6.71\times 10^8\,\mathrm{m}}.\]
+\end{solution}
+
+\begin{problem}{例题 8-3}{原书第 317 页}
+竞走运动中规定双足不能同时离开地面，如果要求能让任何一个惯性系中的观察者都确认地面上的运动员没有违反这一规定，试在相对论运动学意义下给出竞走者相对地面平均速度的上限。
+
+\end{problem}
+\begin{solution}
+在地面参考系 $S$ 中，设运动员沿 $x$ 轴正方向竞走。考察运动员迈出一步过程中的两个关键事件：
+\begin{itemize}
+\item 事件 1：前脚着地，坐标为 $(x_1, t_1)$；
+\item 事件 2：后脚离地，坐标为 $(x_2, t_2)$。
+\end{itemize}
+不违背“双足不能同时离地”的规定，意味着前脚着地（事件 1）应不晚于后脚离地（事件 2），即在地面系 $S$ 中有
+\[\Delta t = t_2 - t_1 \ge 0,\]
+且此时两脚在地面上的间距为
+\[\Delta x = x_1 - x_2 = l > 0\]
+（$l$ 为一步的步长）。
+
+在任意相对于地面系沿 $x$ 轴以速度 $v$（$|v|<c$）运动的惯性系 $S'$ 中，由洛伦兹时间变换式得
+\[\Delta t' = t'_2 - t'_1 = \frac{(t_2 - t_1) - \dfrac{v}{c^2}(x_2 - x_1)}{\sqrt{1-v^2/c^2}} = \frac{\Delta t + \dfrac{v}{c^2}l}{\sqrt{1-v^2/c^2}}.\]
+要使**任何一个**惯性系（即所有满足 $|v|<c$ 的 $v$，特别是 $v \to -c$ 的参考系）中的观察者都确认 $\Delta t' \ge 0$，必须有
+\[\Delta t + \frac{v}{c^2}l \ge 0 \quad (\forall\, |v|<c),\]
+即
+\[\Delta t \ge \frac{l}{c}.\]
+从物理上看，这等价于要求事件 1 与事件 2 之间的间隔为类时或类空间隔的边界——即类时或类光间隔，使得它们的先后顺序具有绝对性。
+
+进一步考察迈出完整一步所用的总时间 $T$：双足同时着地的时间 $\Delta t$ 只是这一步总时间 $T$ 的一部分（其余时间是单足支撑时间 $\Delta t_{\text{单}}\ge 0$），故
+\[T = \Delta t + \Delta t_{\text{单}} \ge \Delta t \ge \frac{l}{c}.\]
+因此竞走者相对地面的平均速度 $\bar{u}$ 满足
+\[\bar{u} = \frac{l}{T} \le \frac{l}{l/c} = c.\]
+\textbf{结论}：在相对论运动学意义下，竞走者相对地面平均速度的上限为真空光速
+\[\boxed{\bar{u}_{\max} = c}.\]
+\textbf{注：} 若考虑任意方向运动的惯性系观察者，上述条件仍是必要且充分的（因为沿两脚连线方向的洛伦兹变换给出最严格的时间顺序限制），上限仍为 $c$。
+\end{solution}
+
+\begin{problem}{例题 8-4}{原书第 318 页}
+图8-10所示的三个惯性系 $S,S',S''$，其中 $S'$ 系沿 $S$ 系的 $x$ 轴以匀速度 $v$ 相对 $S$ 系运动，$S''$ 系沿 $S'$ 系的 $y'$ 轴以匀速度 $v$ 相对 $S'$ 系运动。三个坐标系的原点 $O,O',O''$ 重合时，设定 $t=t'=t''=0$。在 $S''$ 系的 $x''y''$ 平面上有一个以 $O''$ 为圆心、$R$ 为半径的静止圆环，试判定 $S$ 系中在 $t=0$ 时刻此环在 $xy$ 平面上的投影是什么曲线？
+\begin{center}\input{figures/chapter8/fig_ex_8_4.tex}\end{center}
+{\small 数学参考知识：二次曲线方程可记为 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$。引入
+\[\Delta=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix},\qquad \delta=B^2-4AC,\]
+则有：
+\begin{center}\begin{tabular}{lll}\toprule
+条件&进一步条件&曲线\\\midrule
+$\Delta=0,\delta<0$&&一点\\
+$\Delta=0,\delta>0$&&相交的两直线\\
+$\Delta=0,\delta=0$&$D^2+E^2-4(A+C)F<0$&无轨迹\\
+$\Delta=0,\delta=0$&$D^2+E^2-4(A+C)F>0$&平行的两直线\\
+$\Delta=0,\delta=0$&$D^2+E^2-4(A+C)F=0$&一直线\\
+$\Delta\ne0,\delta<0$&$(A+C)\Delta<0$&椭圆\\
+$\Delta\ne0,\delta<0$&$(A+C)\Delta>0$&无轨迹\\
+$\Delta\ne0,\delta>0$&&双曲线\\
+$\Delta\ne0,\delta=0$&&抛物线\\\bottomrule
+\end{tabular}\end{center}}
+
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$，$\gamma = (1-\beta^2)^{-1/2}$。
+
+首先写出 $S \to S'$ 的洛伦兹变换（$S'$ 相对 $S$ 沿 $x$ 轴正方向以速度 $v$ 运动）：
+\[x' = \gamma(x - vt),\qquad y' = y,\qquad t' = \gamma\left(t - \frac{v}{c^2}x\right).\]
+再写出 $S' \to S''$ 的洛伦兹变换（$S''$ 相对 $S'$ 沿 $y'$ 轴正方向以速度 $v$ 运动）：
+\[x'' = x',\qquad y'' = \gamma(y' - vt'),\qquad t'' = \gamma\left(t' - \frac{v}{c^2}y'\right).\]
+
+在 $S''$ 系中，静止圆环的方程为
+\[x''^2 + y''^2 = R^2.\]
+在 $S$ 系中考察 $t=0$ 时刻圆环的投影，将 $t=0$ 代入 $S\to S'$ 变换得
+\[x' = \gamma x,\qquad y' = y,\qquad t' = -\gamma\frac{v}{c^2}x.\]
+再代入 $x'', y''$ 的表达式：
+\[x'' = \gamma x,\qquad y'' = \gamma\left(y + \gamma\frac{v^2}{c^2}x\right) = \gamma^2\beta^2 x + \gamma y.\]
+将 $x'', y''$ 代入圆环方程 $x''^2 + y''^2 = R^2$，整理得
+\[\gamma^2(1 + \gamma^2\beta^4)x^2 + 2\gamma^3\beta^2 xy + \gamma^2 y^2 - R^2 = 0.\]
+
+对照二次曲线的一般形式 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$，各系数为
+\[A = \gamma^2(1+\gamma^2\beta^4),\quad B = 2\gamma^3\beta^2,\quad C = \gamma^2,\quad D = E = 0,\quad F = -R^2.\]
+计算判别量 $\delta$ 与 $\Delta$：
+\[\delta = B^2 - 4AC = 4\gamma^6\beta^4 - 4\gamma^4(1+\gamma^2\beta^4) = -4\gamma^4 < 0.\]
+\[\Delta = \begin{vmatrix}2A&B&0\\B&2C&0\\0&0&2F\end{vmatrix} = 2F(4AC - B^2) = -2R^2(4\gamma^4) = -8\gamma^4 R^2 < 0.\]
+可见 $\Delta \ne 0$、$\delta < 0$，且因为 $A>0$、$C>0$，有
+\[(A+C)\Delta < 0.\]
+查题给判别表可知，在 $S$ 系中 $t=0$ 时刻此圆环在 $xy$ 平面上的投影是一条\textbf{椭圆}（且因 $B=2\gamma^3\beta^2\ne 0$，椭圆的长、短轴相对于 $x,y$ 坐标轴发生了旋转）。
+
+\[\boxed{\text{椭圆（长短轴相对于 } x,y \text{ 轴发生旋转）}}\]
+\end{solution}
+
+\begin{problem}{例题 8-5}{原书第 320 页}
+因果律。
+
+常谓“因先、果后”，其中先、后均指事件发生的先后，而不是指事件被检测到的先后。参考图8-11，$S$ 系中凶手开枪为“因”事件，受害者中弹为“果”事件，必须是“因”先发生，“果”后发生。但是事件被检测到的顺序与检测手段有关，有可能会使检测到的顺序颠倒。例如：
+
+（1）听觉检测手段：若子弹速度 $u$ 大于声波传播速度，图中的警察将先听到受害者中弹后的尖叫声，后听到凶手射击声。
+
+（2）视觉检测手段：若子弹速度 $u$ 大于光速 $c$，警察会先“看到受害者中弹”，后“看到凶手射击”。
+
+所谓因果律，是指时间度量的定义必须保证在任一参考系中“因”发生的时刻 $t_1$（或 $t'_1$）小于“果”发生的时刻 $t_2$（或 $t'_2$）。试证：为使狭义相对论定义的时间度量能符合因果律的要求，任一惯性系中物体的运动速度不可超过真空光速。
+
+\begin{center}\input{figures/chapter8/fig_ex_8_5.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+设在惯性系 $S$ 中，“因”事件（开枪）发生于 $(x_1, t_1)$，“果”事件（中弹）发生于 $(x_2, t_2)$。不失一般性，设 $x$ 轴沿子弹运动方向，于是子弹速度（或信号传递速度）为
+\[u = \frac{x_2 - x_1}{t_2 - t_1} = \frac{\Delta x}{\Delta t}.\]
+在 $S$ 系中“因先、果后”，故 $\Delta t = t_2 - t_1 > 0$。
+
+考虑任意另一个沿 $x$ 轴方向以速度 $v$（$|v|<c$）相对 $S$ 系运动的惯性系 $S'$。由洛伦兹时间变换式，两事件在 $S'$ 系中的时间间隔为
+\[\Delta t' = t'_2 - t'_1 = \frac{\Delta t - \dfrac{v}{c^2}\Delta x}{\sqrt{1-v^2/c^2}} = \frac{\Delta t}{\sqrt{1-v^2/c^2}}\left(1 - \frac{vu}{c^2}\right).\]
+由于 $\Delta t > 0$ 且 $\sqrt{1-v^2/c^2} > 0$，要使 $S'$ 系中也满足因果律 $\Delta t' > 0$，必须要求
+\[1 - \frac{vu}{c^2} > 0.\]
+
+用反证法讨论：假设在 $S$ 系中存在超光速信号或物体，即 $|u| > c$。不失一般性，设 $u > c$（若 $u < -c$，可反向选取 $x$ 轴或取负的 $v$）。此时只要选取一个沿 $+x$ 方向运动且速率满足
+\[\frac{c^2}{u} < v < c\]
+的惯性系 $S'$（因为 $u>c$，必有 $0 < c^2/u < c$，这样的物理惯性系一定存在），则有
+\[1 - \frac{vu}{c^2} < 0 \implies \Delta t' < 0,\]
+即在 $S'$ 系中“果”事件（受害者中弹）比“因”事件（凶手开枪）**先**发生！这直接违背了因果律。
+
+同理，若在某个惯性系中 $u < -c$，则选取 $-c < v < c^2/u$ 的惯性系即可得到 $\Delta t' < 0$。
+
+因此，为了保证狭义相对论的时间度量在所有惯性系中都符合因果律（即对所有 $|v|<c$ 均有 $\Delta t' > 0$），必须有
+\[1 - \frac{vu}{c^2} > 0 \quad (\forall\, |v|<c) \implies |u| \le c.\]
+即在任一惯性系中，物体（或因果信号）的运动速度不可超过真空光速 $c$。证毕。
+\end{solution}
+
+\begin{problem}{例题 8-6}{原书第 322 页}
+静止时为等边三角形的三角板，以匀速度 $v$ 作高速运动，$\bm v$ 与板面平行。已知运动使三角板成为等腰直角三角形，试求 $v$。
+
+\end{problem}
+\begin{solution}
+设静止时等边三角形的边长为 $a$，则其高为 $h_0 = \frac{\sqrt{3}}{2}a$。由于运动时三角板成为等腰直角三角形，由对称性可知，速度 $\bm v$ 的方向必与某一条高平行（即垂直于某一边），或者与某一边平行。下面分两种情况检验（记 $\beta = v/c$）：
+
+\textbf{情况一：$\bm v$ 与三角形的某一条边平行。}
+
+此时该底边长度收缩为 $b = \sqrt{1-\beta^2}\,a$，而垂直于底边的高保持不变，仍为 $h = \frac{\sqrt{3}}{2}a$。若该三角形为等腰直角三角形，由于其两腰相等，底边必为斜边，从而应有 $b = 2h$，即
+\[\sqrt{1-\beta^2}\,a = \sqrt{3}\,a \implies \sqrt{1-\beta^2} = \sqrt{3} > 1,\]
+这是不可能的，故排除此情况。
+
+\textbf{情况二：$\bm v$ 与三角形的某一条高平行（即垂直于某一边）。}
+
+此时底边长度不变，仍为 $b = a$；高沿运动方向收缩为
+\[h = \sqrt{1-\beta^2}\,h_0 = \frac{\sqrt{3}}{2}\sqrt{1-\beta^2}\,a.\]
+运动后三角形仍以 $b$ 为底边、以其余两边为两腰（等腰三角形）。若它成为等腰直角三角形，则底边为斜边，顶角为直角，此时斜边上的高等于斜边的一半：
+\[h = \frac{1}{2}b = \frac{1}{2}a.\]
+代入 $h$ 的表达式得
+\[\frac{\sqrt{3}}{2}\sqrt{1-\beta^2}\,a = \frac{1}{2}a \implies \sqrt{1-\beta^2} = \frac{1}{\sqrt{3}}.\]
+两边平方求解：
+\[1 - \beta^2 = \frac{1}{3} \implies \beta^2 = \frac{2}{3} \implies \beta = \sqrt{\frac{2}{3}}.\]
+因此三角板的运动速度大小为
+\[\boxed{v = \sqrt{\frac{2}{3}}\,c \approx 0.816\,c},\]
+方向平行于三角形的一条高（垂直于其对应的边）。
+\end{solution}
+
+\begin{problem}{例题 8-7}{原书第 322 页}
+已测得 $\pi^+$ 介子静止时的平均寿命为 $\tau_0=2.5\times10^{-8}\,\mathrm{s}$，实验室获得的某 $\pi^+$ 介子速度为 $(1-5\times10^{-5})c$，试求它可通过的平均距离 $l$。
+
+\end{problem}
+\begin{solution}
+在实验室参考系中，由于时间膨胀效应，$\pi^+$ 介子的平均寿命延长为
+\[\tau = \frac{\tau_0}{\sqrt{1-\beta^2}},\qquad \beta = \frac{v}{c} = 1 - 5\times 10^{-5}.\]
+因 $1-\beta = 5\times 10^{-5} \ll 1$，可作高精度近似：
+\[1 - \beta^2 = (1-\beta)(1+\beta) \approx 2(1-\beta) = 2\times 5\times 10^{-5} = 1.0\times 10^{-4}.\]
+开方得
+\[\sqrt{1-\beta^2} \approx 1.0\times 10^{-2},\]
+故洛伦兹因子为 $\gamma = (1-\beta^2)^{-1/2} \approx 100$。
+
+由此得实验室系中 $\pi^+$ 介子的平均寿命为
+\[\tau \approx 100 \times 2.5\times 10^{-8}\,\mathrm{s} = 2.5\times 10^{-6}\,\mathrm{s}.\]
+它可通过的平均距离为（取 $c = 3.00\times 10^8\,\mathrm{m/s}$，$v\approx c$）：
+\[l = v\tau \approx c\tau = 3.00\times 10^8 \times 2.5\times 10^{-6}\,\mathrm{m} = 750\,\mathrm{m}.\]
+\[\boxed{l \approx 750\,\mathrm{m}}\]
+（注：作为对比，若忽略相对论时间膨胀效应，经典计算仅得 $l_{\text{经典}} = v\tau_0 \approx 7.5\,\mathrm{m}$，与实验值相差百倍。）
+\end{solution}
+
+\begin{problem}{例题 8-8}{原书第 322 页}
+惯性系 $S$ 中三艘已处于匀速直线运动状态的飞船1、2、3，各自的速度大小同为 $v$，航向已在图8-15中示出。某时刻三艘飞船“相聚”（彼此靠近，但不相碰）于 $S$ 系的 $O$ 点，此时各自时钟都校准在零点。飞船1到达图中与 $O$ 点相距 $l$ 的 $P$ 处时，发出两细束无线电信号，而后分别被飞船2、3接收到。
+
+（1）在飞船1中确定发射信号的时刻 $t_1$；
+
+（2）在飞船2中确定接收信号的时刻 $t_2$；
+
+（3）在飞船3中确定接收信号的时刻 $t_3$。
+
+\begin{center}\input{figures/chapter8/fig_ex_8_8.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+按原书物理设定（参见文末注），在 $S$ 系中三艘飞船在 $t=0$ 时刻同时经过原点 $O$，各自速度大小为 $v$：飞船1沿 $+y$ 方向运动，飞船2沿 $-y$ 方向运动，飞船3沿 $+x$ 方向运动。记 $\beta = v/c$。由于三艘飞船相对 $S$ 系的速率均为 $v$，它们各自时钟走时的快慢均满足时间膨胀关系 $t_i = \sqrt{1-\beta^2}\,\tilde{t}_i$（$\tilde{t}_i$ 为相应事件在 $S$ 系中的时刻）。
+
+（1）在 $S$ 系中，飞船1到达 $P(0,l)$ 处的时刻为
+\[\tilde{t}_1 = \frac{l}{v}.\]
+因飞船1经过 $O$ 点和到达 $P$ 点这两事件发生在飞船1的同一地点，故由时间膨胀公式得飞船1时钟的读数：
+\[\boxed{t_1 = \sqrt{1-\beta^2}\,\tilde{t}_1 = \frac{l}{v}\sqrt{1-\beta^2}}.\]
+
+（2）在 $S$ 系中，信号于 $\tilde{t}_1 = l/v$ 从 $P(0,l)$ 沿 $-y$ 方向以光速 $c$ 发出。设信号被飞船2接收时在 $S$ 系中的时刻为 $\tilde{t}_2$，此时飞船2的坐标为 $(0,-v\tilde{t}_2)$。信号传播的路程满足
+\[l + v\tilde{t}_2 = c(\tilde{t}_2 - \tilde{t}_1) = c\left(\tilde{t}_2 - \frac{l}{v}\right).\]
+整理求解 $\tilde{t}_2$：
+\[(c - v)\tilde{t}_2 = l\left(1 + \frac{c}{v}\right) = \frac{l(c+v)}{v} \implies \tilde{t}_2 = \frac{l}{v}\frac{1+\beta}{1-\beta}.\]
+由时间膨胀公式得飞船2时钟的读数：
+\[t_2 = \sqrt{1-\beta^2}\,\tilde{t}_2 = \frac{l}{v}\sqrt{(1-\beta)(1+\beta)}\cdot\frac{1+\beta}{1-\beta} = \frac{l}{v}(1+\beta)\sqrt{\frac{1+\beta}{1-\beta}}.\]
+\[\boxed{t_2 = \frac{l}{v}(1+\beta)\sqrt{\frac{1+\beta}{1-\beta}} = \frac{l}{v}\frac{(1+\beta)^{3/2}}{(1-\beta)^{1/2}}}.\]
+
+（3）设信号被飞船3接收时在 $S$ 系中的时刻为 $\tilde{t}_3$，此时飞船3的坐标为 $(v\tilde{t}_3,0)$。信号由 $P(0,l)$ 直线传至 $(v\tilde{t}_3,0)$，满足
+\[c^2(\tilde{t}_3 - \tilde{t}_1)^2 = l^2 + (v\tilde{t}_3)^2.\]
+将 $\tilde{t}_1 = l/v$ 代入并展开：
+\[c^2\tilde{t}_3^2 - \frac{2c^2 l}{v}\tilde{t}_3 + \frac{c^2 l^2}{v^2} = l^2 + v^2\tilde{t}_3^2 \implies (c^2 - v^2)\tilde{t}_3^2 - \frac{2c^2 l}{v}\tilde{t}_3 + l^2\frac{c^2 - v^2}{v^2} = 0.\]
+两边同除以 $c^2 - v^2 = c^2(1-\beta^2)$，得
+\[\tilde{t}_3^2 - \frac{2l}{v(1-\beta^2)}\tilde{t}_3 + \frac{l^2}{v^2} = 0.\]
+解此一元二次方程：
+\[\tilde{t}_3 = \frac{l}{v(1-\beta^2)}\left(1 \pm \sqrt{1 - (1-\beta^2)^2}\right) = \frac{l}{v}\frac{1 \pm \beta\sqrt{2-\beta^2}}{1-\beta^2}.\]
+因接收必在发射之后（$\tilde{t}_3 > l/v$），而取负号时 $\tilde{t}_3 < l/v$（不符物理），故舍去负号，取正号：
+\[\tilde{t}_3 = \frac{l}{v}\frac{1 + \beta\sqrt{2-\beta^2}}{1-\beta^2}.\]
+由时间膨胀公式得飞船3时钟的读数：
+\[\boxed{t_3 = \sqrt{1-\beta^2}\,\tilde{t}_3 = \frac{l}{v}\frac{1 + \beta\sqrt{2-\beta^2}}{\sqrt{1-\beta^2}}}.\]
+
+\textbf{检验：} 当 $\beta \to 0$ 时，$t_1, t_2, t_3$ 均趋于 $l/v$（光信号瞬间到达），结果合理。
+
+\textbf{注：} 当前重绘的图 8-15 中，飞船 2 的速度箭头画成竖直向上（与飞船 1 同向），这会导致飞船 1、2 同速同向运动而无法分开（不符合原题意图）；原书图 8-15 中飞船 2 应沿 $-y$ 方向（向下）运动。本解答按飞船 2 沿 $-y$ 方向运动求解。
+\end{solution}
+
+\begin{problem}{例题 8-9}{原书第 323 页}
+关于双生子佯谬。
+
+图8-17中的 $S$ 系为地球参考系（略去地球自转与公转），弟弟与地球位于 $x=0$ 处，星球 $P$ 位于 $x_\text{星}=8\,\mathrm{l.y.}$（光年）处。$S'$ 系为飞船参考系，哥哥与飞船位于 $x'=0$ 处，$S'$ 系相对 $S$ 系沿 $x$ 轴以 $v=0.8c$ 匀速运动。$S''$ 系为哥哥的替身参考系，替身位于特定的 $x''_\text{替}$ 位置，$S''$ 系相对 $S$ 系沿 $x$ 轴负方向以 $v=0.8c$ 匀速运动。设哥哥飞离地球时，$S''$ 系的坐标原点 $O''$ 恰好与 $O,O'$ 重合，此时有 $t=t'=t''=0$。再设 $S''$ 系中的替身两手各持一个构造相同的时钟，确保两者计时率相同，右手时钟已经启动，且已在 $S''$ 系中校准过零点，左手时钟尚未启动。
+
+（1）设哥哥飞船到达星球 $P$ 处时，替身恰好也到达 $P$ 处，此时替身启动左手时钟，并将该读数改成与哥哥时钟读数相同，试求此时星球 $P$ 处时钟读数 $t_1$、替身所在位置的坐标 $x''_\text{替}$ 和左手、右手时钟读数 $t''_{\text{左}1},t''_{\text{右}1}$；
+
+（2）而后替身与弟弟相遇时，再求弟弟时钟读数 $t_2$ 和替身左、右手时钟读数 $t''_{\text{左}2},t''_{\text{右}2}$，并检查是否有下述关系：
+\[t''_{\text{左}2}=\sqrt{1-\beta^2}\,t_2,\qquad
+t_2=\sqrt{1-\beta^2}\,t''_{\text{右}2},\qquad \beta=\frac vc.\]
+
+\begin{center}\input{figures/chapter8/fig_ex_8_9.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+已知 $\beta = v/c = 0.8$，故
+\[\sqrt{1-\beta^2} = \sqrt{1-0.64} = 0.6,\qquad \gamma = \frac{1}{\sqrt{1-\beta^2}} = \frac{5}{3}.\]
+$S''$ 系相对 $S$ 系沿 $x$ 轴负方向以速率 $v=0.8c$ 运动，因此 $S \to S''$ 的洛伦兹变换为（以 $-v$ 代替通常公式中的 $v$）：
+\[x'' = \gamma(x + vt),\qquad t'' = \gamma\left(t + \frac{v}{c^2}x\right).\]
+
+（1）哥哥到达星球 $P$（$x_\text{星} = 8\,\mathrm{l.y.}$）时，星球 $P$ 处时钟读数为
+\[t_1 = \frac{x_\text{星}}{v} = \frac{8\,\mathrm{l.y.}}{0.8c} = 10\,\mathrm{yr}.\]
+由时间膨胀关系，此时哥哥飞船上的时钟读数为
+\[t'_1 = \sqrt{1-\beta^2}\,t_1 = 0.6 \times 10\,\mathrm{yr} = 6\,\mathrm{yr}.\]
+按题意，替身在此时启动左手时钟并调至与哥哥时钟相同，故
+\[t''_{\text{左}1} = t'_1 = 6\,\mathrm{yr}.\]
+将事件 1（$x = x_\text{星} = 8\,\mathrm{l.y.}$，$t = t_1 = 10\,\mathrm{yr}$）代入 $S\to S''$ 的洛伦兹变换，得替身在 $S''$ 系中的位置坐标及右手时钟读数：
+\[x''_\text{替} = \gamma(x_\text{星} + vt_1) = \frac{5}{3}(8 + 0.8\times 10)\,\mathrm{l.y.} = \frac{80}{3}\,\mathrm{l.y.} \approx 26.7\,\mathrm{l.y.},\]
+\[t''_{\text{右}1} = \gamma\left(t_1 + \frac{v}{c^2}x_\text{星}\right) = \frac{5}{3}(10 + 0.8\times 8)\,\mathrm{yr} = \frac{82}{3}\,\mathrm{yr} \approx 27.3\,\mathrm{yr}.\]
+本问结果为
+\[\boxed{t_1 = 10\,\mathrm{yr},\quad x''_\text{替} = \frac{80}{3}\,\mathrm{l.y.},\quad t''_{\text{左}1} = 6\,\mathrm{yr},\quad t''_{\text{右}1} = \frac{82}{3}\,\mathrm{yr}}.\]
+
+（2）替身从星球 $P$ 返回地球（$x=0$）所需的时间在 $S$ 系中为 $t_2 - t_1 = x_\text{星}/v = 10\,\mathrm{yr}$，故替身与弟弟相遇时弟弟时钟的读数为
+\[t_2 = 2t_1 = 20\,\mathrm{yr}.\]
+在回程过程中，替身两只时钟的走时快慢相同，均为相对于地球系 $S$ 运动的时钟，故回程中它们各自走过的时间间隔为
+\[\Delta t'' = \sqrt{1-\beta^2}\,(t_2 - t_1) = 0.6 \times 10\,\mathrm{yr} = 6\,\mathrm{yr}.\]
+因此相遇时左、右手时钟的读数分别为
+\[t''_{\text{左}2} = t''_{\text{左}1} + \Delta t'' = 6 + 6 = 12\,\mathrm{yr},\]
+\[t''_{\text{右}2} = t''_{\text{右}1} + \Delta t'' = \frac{82}{3} + 6 = \frac{100}{3}\,\mathrm{yr} \approx 33.3\,\mathrm{yr}.\]
+检验题给的两个关系：
+\[\sqrt{1-\beta^2}\,t_2 = 0.6 \times 20\,\mathrm{yr} = 12\,\mathrm{yr} = t''_{\text{左}2},\]
+\[\sqrt{1-\beta^2}\,t''_{\text{右}2} = 0.6 \times \frac{100}{3}\,\mathrm{yr} = 20\,\mathrm{yr} = t_2.\]
+两个关系\textbf{均成立}！前者表明地球系中弟弟（一直静止于惯性系 $S$）的时钟读数大于替身左手钟（模拟哥哥“去程+返程”累积的固有时）读数；后者则体现了惯性系 $S''$ 中对弟弟时钟的时间膨胀观测（右手钟在 $S''$ 系中始终与 $O''$ 的钟同步，且在 $t=t''=0$ 时 $O$ 与 $O''$ 重合）。
+\[\boxed{t_2 = 20\,\mathrm{yr},\quad t''_{\text{左}2} = 12\,\mathrm{yr},\quad t''_{\text{右}2} = \frac{100}{3}\,\mathrm{yr}}\]
+\end{solution}
+
+\begin{problem}{例题 8-10}{原书第 326 页}
+关于隧道问题。
+
+已知隧道 $A_1B_1$ 的长度为 $L_1$，火车 $A_2B_2$ 的静长为 $L_2>L_1$。
+
+（1）如图8-18所示，设火车以匀速度 $v$ 驶进隧道，使得地面系 $S_1$ 中的观察者发现 $A_2$ 与 $A_1$ 相遇时，$B_2$ 与 $B_1$ 也相遇，试求 $v$ 值。
+
+（2）引入随火车一起运动的惯性系 $S_2$，在 $S_2$ 系中的观察者必定认为 $A_1$ 与 $A_2$ 先相遇，而后 $B_1$ 与 $B_2$ 相遇，试求其间的时间间隔 $\Delta t_2$。
+
+（3）设隧道 $A_1$ 端封闭，$B_1$ 端有一大门。$S_1$ 系中的观察者既然认定 $A_2$ 与 $A_1$ 相遇时 $B_2$ 与 $B_1$ 也相遇，便可在这一时刻把 $B_1$ 端的大门关闭，将火车 $A_2B_2$ 装入隧道。设 $S_2$ 系不会因火车运动变更而成减速，即 $S_2$ 始终是一个惯性系。$S_2$ 系的观察者认为 $A_1$ 与 $A_2$ 相遇后，需经 $\Delta t_2$ 时间，$B_1$ 才与 $B_2$ 相遇，但又必须承认火车会被装入隧道这一事实。为此，$S_2$ 系的观察者提出一种可能的物理模型来进行解释。
+
+为简化，设隧道 $A_1$ 封闭端足够结实，形变可略，当 $A_1$ 封闭端与火车的 $A_2$ 端相遇时，即会带动 $A_2$ 端以 $v$ 速度朝着图8-19的右方运动。如果 $A_2$ 被带动的瞬间，火车的所有部位（包括 $B_2$ 端）都被以 $v$ 速率朝右带动，即若火车具有经典的刚性结构，则隧道不可能将火车关入。现在假设被带动事件在火车中以一定的有限速度 $u$ 从 $A_2$ 端传递到 $B_2$ 端，使有可能在 $B_2$ 端被带动之前或被带动之时，$B_1$ 已到达 $B_2$ 位置，则 $B_1$ 端的大门可将火车关入。
+
+试先根据上述模型，确定 $u$ 的可取值，再假设 $u$ 是一个独立于 $v$ 和 $L_2$ 的火车内部结构参量，试证明 $u\leq c$。
+
+\begin{center}\input{figures/chapter8/fig_ex_8_10.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+（1）在地面系 $S_1$ 中，火车以速率 $v$ 运动，由长度收缩公式，运动火车的长度为 $L_2\sqrt{1-\beta^2}$（$\beta=v/c$）。按题意，火车恰好完全容入长度为 $L_1$ 的隧道，即
+\[L_2\sqrt{1-\beta^2} = L_1.\]
+两边平方求解：
+\[1 - \beta^2 = \left(\frac{L_1}{L_2}\right)^2 \implies \beta = \sqrt{1 - \frac{L_1^2}{L_2^2}},\]
+故
+\[\boxed{v = c\sqrt{1 - \left(\frac{L_1}{L_2}\right)^2}}.\]
+
+（2）设 $S_1$ 系的 $x_1$ 轴向右，$S_2$ 系相对 $S_1$ 系沿 $x_1$ 负方向以速度 $v$ 运动。在 $S_1$ 系中，事件 1（$A_1$ 与 $A_2$ 相遇）与事件 2（$B_1$ 与 $B_2$ 相遇）同时发生，时空坐标差为
+\[\Delta x_1 = x_{1,B} - x_{1,A} = L_1,\qquad \Delta t_1 = 0.\]
+由 $S_1 \to S_2$ 的洛伦兹时间变换式（将标准公式中的 $v$ 换为 $-v$）得
+\[\Delta t_2 = \frac{\Delta t_1 + \dfrac{v}{c^2}\Delta x_1}{\sqrt{1-\beta^2}} = \frac{v L_1}{c^2\sqrt{1-\beta^2}}.\]
+利用（1）中结果 $L_1 = L_2\sqrt{1-\beta^2}$，化简得
+\[\boxed{\Delta t_2 = \frac{v L_2}{c^2}}.\]
+（物理意义检验：在 $S_2$ 系中隧道长度收缩为 $L_1\sqrt{1-\beta^2} = L_2(1-\beta^2)$，故 $A_1$ 撞到 $A_2$ 后，$B_1$ 端还需继续向右移动 $L_2 - L_2(1-\beta^2) = L_2\beta^2$ 的距离才能到达 $B_2$ 端，所需时间正是 $L_2\beta^2/v = vL_2/c^2$。）
+
+（3）在 $S_2$ 系中，$A_1$ 与 $A_2$ 相遇后，“$A_2$ 被带动”的信号以速度 $u$ 从 $A_2$ 端传至 $B_2$ 端所需时间为
+\[t_{\text{传}} = \frac{L_2}{u}.\]
+按题意，必须在 $B_2$ 端被带动之前或之时，$B_1$ 已到达 $B_2$ 位置，因此要求
+\[t_{\text{传}} \ge \Delta t_2,\]
+即
+\[\frac{L_2}{u} \ge \frac{v L_2}{c^2} \implies \boxed{u \le \frac{c^2}{v}}.\]
+（注意此处 $v < c$，故 $c^2/v > c$。）
+
+进一步，由于要求在任意符合（1）的火车速度 $v$（满足 $0 < v < c$，对应任意 $L_1/L_2$）下，火车都能被关入隧道，且 $u$ 是独立于 $v$ 和 $L_2$ 的内部结构参量，因此不等式 $u \le c^2/v$ 必须对所有 $v \in (0,c)$ 成立。取 $v \to c$ 的极限，即得
+\[\boxed{u \le c}.\]
+这表明相对论中不存在刚体，任何力学作用在物体内部的传递速度都不能超过真空光速 $c$。
+\end{solution}
+
+\begin{problem}{例题 8-11}{原书第 327 页}
+关于真空中光波的多普勒效应。
+
+如图8-20所示，在接收者 $B$ 的参考系中，某时刻光波波源 $S$ 的速度方向可用图中所示的方向角 $\phi$ 表示，速度大小记为 $v_S$。已知此时波源发出的一小段光波的振动频率为 $\nu_0$。这一小段光波被 $B$ 接收时，试求接收频率 $\nu$。
+
+\begin{center}\input{figures/chapter8/fig_ex_8_11.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+在波源 $S$ 的静止参考系中，这一小段光波的固有周期为 $T_0 = 1/\nu_0$，即波源在发出相邻两个波峰（同一相位）之间经过的固有时为 $T_0$。
+
+转到接收者 $B$ 的参考系中考察。由时间膨胀公式，波源发出相邻两个波峰的时间间隔为
+\[T_1 = \frac{T_0}{\sqrt{1-\beta^2}},\qquad \beta = \frac{v_S}{c}.\]
+在这段微小时间 $T_1$ 内，波源沿速度方向移动的距离为 $v_S T_1$，其在波源与接收者连线 $SB$ 方向上的投影为 $v_S T_1 \cos\phi$（如题图 8-20 所示，$\phi$ 为 $\bm v_S$ 与指向 $B$ 的连线之间的夹角，当 $0\le\phi<\pi/2$ 时波源朝 $B$ 靠近）。因此，第二个波峰传播到 $B$ 的距离比第一个波峰缩短了 $v_S T_1 \cos\phi$，传播时间缩短了 $\frac{v_S\cos\phi}{c}T_1$。
+
+故接收者 $B$ 接收到相邻两个波峰的时间间隔（即接收周期 $T$）为
+\[T = T_1 - \frac{v_S\cos\phi}{c}T_1 = T_1(1 - \beta\cos\phi) = \frac{1-\beta\cos\phi}{\sqrt{1-\beta^2}}\,T_0.\]
+因为频率 $\nu = 1/T$、$\nu_0 = 1/T_0$，所以接收频率为
+\[\boxed{\nu = \nu_0\frac{\sqrt{1-\beta^2}}{1-\beta\cos\phi},\qquad \beta = \frac{v_S}{c}}.\]
+
+\textbf{特例检验：}
+\begin{itemize}
+\item 当 $\phi = 0$（波源正对接收者驶来）时，$\nu = \nu_0\sqrt{\frac{1+\beta}{1-\beta}} > \nu_0$（蓝移）；
+\item 当 $\phi = \pi$（波源背离接收者驶去）时，$\nu = \nu_0\sqrt{\frac{1-\beta}{1+\beta}} < \nu_0$（红移）；
+\item 当 $\phi = \pi/2$（波源横向运动）时，$\nu = \nu_0\sqrt{1-\beta^2} < \nu_0$（纯相对论效应的横向多普勒红移）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{例题 8-12}{原书第 329 页}
+惯性系 $S',S$ 间的关系如图8-22所示。静长为 $l$ 的直尺 $AB$ 静止于 $x'y'$ 平面，且与 $x'$ 轴夹角为 $45^\circ$，质点 $P$ 沿杆运动，相对于杆的速率为 $u$ 常量，试在 $S',S$ 系分别计算 $P$ 从杆的 $A$ 端到 $B$ 端所经时间 $T',T$。
+
+\begin{center}\input{figures/chapter8/fig_ex_8_12.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+在 $S'$ 系中，直尺 $AB$ 静止，长度为 $l$，质点 $P$ 以恒定速率 $u$ 沿直尺从 $A$ 端运动到 $B$ 端，所需时间为
+\[\boxed{T' = \frac{l}{u}}.\]
+
+考察“$P$ 离开 $A$ 端”（事件 1）和“$P$ 到达 $B$ 端”（事件 2）这两个事件。由题图 8-22 可知，杆 $AB$ 与 $x'$ 轴正方向夹角为 $45^\circ$，故两事件在 $S'$ 系中的时空坐标差为
+\[\Delta x' = l\cos 45^\circ = \frac{\sqrt{2}}{2}l,\qquad \Delta y' = l\sin 45^\circ = \frac{\sqrt{2}}{2}l,\qquad \Delta t' = T' = \frac{l}{u}.\]
+$S'$ 系相对 $S$ 系沿 $x$ 轴正方向以速度 $v$ 运动，由逆洛伦兹时间变换式得 $S$ 系中测得的时间间隔 $T = \Delta t$：
+\[T = \frac{\Delta t' + \dfrac{v}{c^2}\Delta x'}{\sqrt{1-\beta^2}} = \frac{\dfrac{l}{u} + \dfrac{v}{c^2}\dfrac{\sqrt{2}}{2}l}{\sqrt{1-\beta^2}},\qquad \beta = \frac{v}{c}.\]
+整理即得
+\[\boxed{T = \frac{l}{\sqrt{1-\beta^2}}\left(\frac{1}{u} + \frac{\sqrt{2}\,v}{2c^2}\right)}.\]
+\textbf{特例检验：} 当 $v=0$ 时，$T = l/u = T'$；当 $u$ 沿 $-x'$ 方向（从 $B$ 到 $A$）时，$\Delta x'$ 变号，对应 $T_{BA} = \frac{l}{\sqrt{1-\beta^2}}\left(\frac{1}{u} - \frac{\sqrt{2}\,v}{2c^2}\right)$，可见 $T_{AB} > T_{BA}$，体现了同时的相对性。
+\end{solution}
+
+\begin{problem}{例题 8-13}{原书第 330 页}
+惯性系 $S'$ 的 $x'$ 轴与惯性系 $S$ 的 $x$ 轴平行，$S'$ 系沿着 $x$ 轴相对 $S$ 系运动，速度为 $v$。开始时质点 $P_1$ 在后、质点 $P_2$ 在前，静止于 $x'$ 轴上，相距 $l_0$，如图8-23所示。令 $P_1,P_2$ 在 $S'$ 系中同时获得沿 $x'$ 轴相同的加速度，经过一段时间，速度同达到 $v'$，一起停止加速。试问再经过足够长的时间后，$S$ 系测得 $P_1,P_2$ 间距 $l$ 为何值？
+
+\begin{center}\input{figures/chapter8/fig_ex_8_13.tex}\end{center}
+
+\end{problem}
+\begin{solution}
+在 $S'$ 系中，质点 $P_1$ 和 $P_2$ 初始静止，相距 $l_0$，随后**同时**获得**相同**的加速度，并同时停止加速达到相同的末速度 $v'$。因此，在 $S'$ 系中任意时刻，两质点 $P_1,P_2$ 的运动轨迹完全只是空间平移了 $l_0$，它们在 $S'$ 系中始终保持间距为
+\[l' = l_0.\]
+
+停止加速后，两质点均以恒定速度 $v'$ 沿 $x'$ 轴运动。引入随两质点一起匀速运动的惯性系 $S''$（它相对 $S'$ 系沿 $x'$ 轴正方向以速度 $v'$ 运动），则 $P_1,P_2$ 在 $S''$ 系中均处于静止状态，它们在 $S''$ 系中的静止间距记为 $l''$。由 $S''$ 系相对 $S'$ 系的长度收缩关系，有
+\[l' = l''\sqrt{1 - \frac{v'^2}{c^2}} \implies l'' = \frac{l_0}{\sqrt{1 - v'^2/c^2}}.\]
+
+另一方面，由相对论速度叠加公式，两质点（即 $S''$ 系）相对于 $S$ 系的恒定速度为
+\[V = \frac{v + v'}{1 + \dfrac{vv'}{c^2}}.\]
+因此，在 $S$ 系中测得两质点 $P_1,P_2$ 的间距 $l$ 为
+\[l = l''\sqrt{1 - \frac{V^2}{c^2}} = l_0\frac{\sqrt{1 - V^2/c^2}}{\sqrt{1 - v'^2/c^2}}.\]
+利用恒等式计算 $1 - V^2/c^2$：
+\[1 - \frac{V^2}{c^2} = 1 - \frac{(v/c + v'/c)^2}{(1 + vv'/c^2)^2} = \frac{(1 - v^2/c^2)(1 - v'^2/c^2)}{(1 + vv'/c^2)^2}.\]
+开方后代入 $l$ 的表达式，消去 $\sqrt{1 - v'^2/c^2}$，最终得
+\[\boxed{l = l_0\frac{\sqrt{1 - v^2/c^2}}{1 + \dfrac{vv'}{c^2}}}.\]
+\textbf{讨论：} 若 $v'=0$，则 $l = l_0\sqrt{1-v^2/c^2}$，回到初始长度收缩值；若 $v$ 与 $v'$ 同向（$vv'>0$），则 $l < l_0\sqrt{1-v^2/c^2}$，即间距比初始在 $S$ 系中测得的长度进一步缩短。
+\end{solution}
+
+\begin{problem}{例题 8-14}{原书第 331 页}
+光在高速运动镜面上的反射。
+
+第7章例27中，根据惠更斯原理导出了光在高速运动镜面上的反射公式，今试用相对论速度变换关系导出相应的反射公式。
+
+平面镜沿其法线方向以速度 $v$ 匀速运动，真空中的入射光、反射光在实验室系与法线的夹角分别记为 $\theta_i,\theta_r$。
+
+\end{problem}
+\begin{solution}
+在实验室系 $S$ 中，取 $x$ 轴沿平面镜法线方向，设平面镜沿 $+x$ 方向以速度 $v$ 匀速运动（记 $\beta = v/c$），入射光线位于 $xy$ 平面内。入射光与反射光在 $S$ 系中的速度分量分别为
+\[u_{ix} = c\cos\theta_i,\quad u_{iy} = c\sin\theta_i;\qquad u_{rx} = -c\cos\theta_r,\quad u_{ry} = c\sin\theta_r.\]
+引入随平面镜静止的惯性系 $S'$（相对 $S$ 系沿 $+x$ 方向以速度 $v$ 运动）。在 $S'$ 系中，平面镜静止，光的反射满足通常的反射定律 $\theta'_r = \theta'_i$，因此
+\[u'_{rx} = -u'_{ix},\qquad u'_{ry} = u'_{iy}.\]
+
+由相对论速度变换公式，入射光与反射光在 $S'$ 系中的 $x'$ 分量为
+\[u'_{ix} = \frac{u_{ix} - v}{1 - \dfrac{v}{c^2}u_{ix}} = c\frac{\cos\theta_i - \beta}{1 - \beta\cos\theta_i},\qquad
+u'_{rx} = \frac{u_{rx} - v}{1 - \dfrac{v}{c^2}u_{rx}} = -c\frac{\cos\theta_r + \beta}{1 + \beta\cos\theta_r}.\]
+代入 $u'_{rx} = -u'_{ix}$，得
+\[\frac{\cos\theta_r + \beta}{1 + \beta\cos\theta_r} = \frac{\cos\theta_i - \beta}{1 - \beta\cos\theta_i}.\]
+交叉相乘并展开：
+\[(\cos\theta_r + \beta)(1 - \beta\cos\theta_i) = (\cos\theta_i - \beta)(1 + \beta\cos\theta_r),\]
+\[\cos\theta_r - \beta\cos\theta_i\cos\theta_r + \beta - \beta^2\cos\theta_i = \cos\theta_i + \beta\cos\theta_i\cos\theta_r - \beta - \beta^2\cos\theta_r.\]
+移项合并同类项，得
+\[\boxed{(1+\beta^2)(\cos\theta_i - \cos\theta_r) = 2\beta(1 - \cos\theta_i\cos\theta_r)},\]
+也可等价写成半角正切形式（利用 $\cos\theta' = \frac{1-\tan^2(\theta'/2)}{1+\tan^2(\theta'/2)}$ 化简）：
+\[\boxed{\frac{\tan(\theta_r/2)}{\tan(\theta_i/2)} = \frac{1+\beta}{1-\beta}}.\]
+\textbf{特例检验：} 当 $\beta=0$（镜面静止）时，$\theta_r = \theta_i$；当 $\beta>0$（镜面远离光源运动）时，$\theta_r > \theta_i$；当 $\cos\theta_i = \beta$ 时，$\cos\theta_r = -\beta$（即 $\theta_r = \pi - \theta_i$），与 $S'$ 系中入射光垂直于法线方向（$\theta'_i = \pi/2$）一致。
+\end{solution}
+
+\begin{problem}{例题 8-15}{原书第 333 页}
+惯性系 $S'$ 相对 $S$ 沿 $x$ 方向以速度 $v$ 匀速运动，记 $\beta=v/c$，质点在两系中的速度、加速度分量分别为 $u_x,a_x$ 与 $u'_x,a'_x$。试导出 $x$ 方向加速度的下述变换式：
+\[a_x=\left(\frac{1-\dfrac{v}{c^2}u_x}{\sqrt{1-\beta^2}}\right)^3a'_x
+\quad\text{或}\quad
+a_x=\frac{(1-\beta^2)^{3/2}}{\left(1+\dfrac{v}{c^2}u'_x\right)^3}a'_x,\]
+其中第一个变换式与 $u_x$ 有关，第二个变换式与 $u'_x$ 有关。
+
+\end{problem}
+\begin{solution}
+由逆洛伦兹变换中的时间微分关系与速度变换式，有
+\[\dd t = \frac{\dd t' + \dfrac{v}{c^2}\dd x'}{\sqrt{1-\beta^2}} = \frac{1 + \dfrac{v}{c^2}u'_x}{\sqrt{1-\beta^2}}\,\dd t',\]
+\[u_x = \frac{u'_x + v}{1 + \dfrac{v}{c^2}u'_x}.\]
+对 $u_x$ 求微分：
+\[\dd u_x = \frac{\left(1 + \dfrac{v}{c^2}u'_x\right)\dd u'_x - (u'_x + v)\dfrac{v}{c^2}\dd u'_x}{\left(1 + \dfrac{v}{c^2}u'_x\right)^2} = \frac{1-\beta^2}{\left(1 + \dfrac{v}{c^2}u'_x\right)^2}\,\dd u'_x.\]
+用 $\dd u_x$ 除以 $\dd t$，并注意到 $a_x = \dd u_x/\dd t$、$a'_x = \dd u'_x/\dd t'$，即得第二种形式：
+\[a_x = \frac{\dd u_x}{\dd t} = \frac{1-\beta^2}{\left(1 + \dfrac{v}{c^2}u'_x\right)^2}\cdot\frac{\sqrt{1-\beta^2}}{1 + \dfrac{v}{c^2}u'_x}\,\frac{\dd u'_x}{\dd t'} = \frac{(1-\beta^2)^{3/2}}{\left(1 + \dfrac{v}{c^2}u'_x\right)^3}\,a'_x.\]
+
+为得到第一种形式，利用正向速度变换式 $u'_x = \frac{u_x - v}{1 - \frac{v}{c^2}u_x}$ 计算分母因子：
+\[1 + \frac{v}{c^2}u'_x = 1 + \frac{\dfrac{v}{c^2}u_x - \beta^2}{1 - \dfrac{v}{c^2}u_x} = \frac{1-\beta^2}{1 - \dfrac{v}{c^2}u_x}.\]
+代入第二种形式，得
+\[a_x = (1-\beta^2)^{3/2}\left(\frac{1 - \dfrac{v}{c^2}u_x}{1-\beta^2}\right)^3 a'_x = \left(\frac{1 - \dfrac{v}{c^2}u_x}{\sqrt{1-\beta^2}}\right)^3 a'_x.\]
+两式均已证得：
+\[\boxed{a_x = \left(\frac{1-\dfrac{v}{c^2}u_x}{\sqrt{1-\beta^2}}\right)^3 a'_x = \frac{(1-\beta^2)^{3/2}}{\left(1+\dfrac{v}{c^2}u'_x\right)^3}a'_x}.\]
+\end{solution}
+
+\begin{problem}{例题 8-16}{原书第 337 页}
+$\bm E,\bm B$ 变换式。
+
+试由麦克斯韦方程中的
+\[\bm\nabla\cdot\bm B=0,\qquad \bm\nabla\times\bm E=-\frac{\partial\bm B}{\partial t},\]
+导出 $\bm E,\bm B$ 的惯性系变换式。设 $S'$ 系沿 $S$ 系的 $x$ 方向以速度 $v$ 匀速运动，各坐标轴彼此平行。
+
+\end{problem}
+\begin{solution}
+记 $\beta = v/c$，$\gamma = (1-\beta^2)^{-1/2}$。由洛伦兹变换 $x=\gamma(x'+vt')$、$y=y'$、$z=z'$、$t=\gamma(t'+vx'/c^2)$，利用链式求导法则得偏导算符的变换关系：
+\[\frac{\partial}{\partial x'} = \gamma\left(\frac{\partial}{\partial x} + \frac{v}{c^2}\frac{\partial}{\partial t}\right),\qquad \frac{\partial}{\partial y'} = \frac{\partial}{\partial y},\qquad \frac{\partial}{\partial z'} = \frac{\partial}{\partial z},\qquad \frac{\partial}{\partial t'} = \gamma\left(\frac{\partial}{\partial t} + v\frac{\partial}{\partial x}\right).\]
+在 $S$ 系中，题给麦克斯韦方程的分量形式为
+\begin{align}
+\frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} &= 0, \label{eq:divB}\\
+\frac{\partial E_z}{\partial y} - \frac{\partial E_y}{\partial z} &= -\frac{\partial B_x}{\partial t}, \label{eq:rotEx}\\
+\frac{\partial E_x}{\partial z} - \frac{\partial E_z}{\partial x} &= -\frac{\partial B_y}{\partial t}, \label{eq:rotEy}\\
+\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y} &= -\frac{\partial B_z}{\partial t}. \label{eq:rotEz}
+\end{align}
+按相对性原理，在 $S'$ 系中应具有完全相同的形式。
+
+\textbf{第一步：由 $x$ 分量方程确定 $B'_x$。}
+将偏导算符变换代入 $S'$ 系中的法拉第定律 $x'$ 分量 $\frac{\partial E'_z}{\partial y'} - \frac{\partial E'_y}{\partial z'} = -\frac{\partial B'_x}{\partial t'}$ 不便直接比较，反过来将 $S$ 系的 \eqref{eq:rotEx} 用 $S'$ 系导数表示：由反向导数关系 $\frac{\partial}{\partial t} = \gamma\left(\frac{\partial}{\partial t'} - v\frac{\partial}{\partial x'}\right)$ 及 $\frac{\partial}{\partial y}=\frac{\partial}{\partial y'}$、$\frac{\partial}{\partial z}=\frac{\partial}{\partial z'}$，得
+\[\frac{\partial E_z}{\partial y'} - \frac{\partial E_y}{\partial z'} = -\gamma\left(\frac{\partial B_x}{\partial t'} - v\frac{\partial B_x}{\partial x'}\right).\]
+再将 $S$ 系中的 \eqref{eq:divB} 用 $S'$ 系导数表示：
+\[\gamma\left(\frac{\partial B_x}{\partial x'} - \frac{v}{c^2}\frac{\partial B_x}{\partial t'}\right) + \frac{\partial B_y}{\partial y'} + \frac{\partial B_z}{\partial z'} = 0.\]
+此外，对 \eqref{eq:rotEy} 和 \eqref{eq:rotEz} 用 $\frac{\partial}{\partial x}=\gamma\left(\frac{\partial}{\partial x'}-\frac{v}{c^2}\frac{\partial}{\partial t'}\right)$ 与 $\frac{\partial}{\partial t}=\gamma\left(\frac{\partial}{\partial t'}-v\frac{\partial}{\partial x'}\right)$ 变换：
+\begin{align*}
+\frac{\partial E_x}{\partial z'} - \gamma\left(\frac{\partial E_z}{\partial x'} - \frac{v}{c^2}\frac{\partial E_z}{\partial t'}\right) &= -\gamma\left(\frac{\partial B_y}{\partial t'} - v\frac{\partial B_y}{\partial x'}\right),\\
+\gamma\left(\frac{\partial E_y}{\partial x'} - \frac{v}{c^2}\frac{\partial E_y}{\partial t'}\right) - \frac{\partial E_x}{\partial y'} &= -\gamma\left(\frac{\partial B_z}{\partial t'} - v\frac{\partial B_z}{\partial x'}\right).
+\end{align*}
+将以上两式按 $\frac{\partial}{\partial x'}$、$\frac{\partial}{\partial y'}$、$\frac{\partial}{\partial z'}$、$\frac{\partial}{\partial t'}$ 重新整理：
+\begin{align}
+\frac{\partial E_x}{\partial z'} - \frac{\partial}{\partial x'}\bigl[\gamma(E_z + vB_y)\bigr] &= -\frac{\partial}{\partial t'}\left[\gamma\left(B_y + \frac{v}{c^2}E_z\right)\right], \label{eq:rotEy2}\\
+\frac{\partial}{\partial x'}\bigl[\gamma(E_y - vB_z)\bigr] - \frac{\partial E_x}{\partial y'} &= -\frac{\partial}{\partial t'}\left[\gamma\left(B_z - \frac{v}{c^2}E_y\right)\right]. \label{eq:rotEz2}
+\end{align}
+将 \eqref{eq:rotEy2} 与 \eqref{eq:rotEz2} 同 $S'$ 系中的法拉第定律 $y',z'$ 分量
+\[\frac{\partial E'_x}{\partial z'} - \frac{\partial E'_z}{\partial x'} = -\frac{\partial B'_y}{\partial t'},\qquad
+\frac{\partial E'_y}{\partial x'} - \frac{\partial E'_x}{\partial y'} = -\frac{\partial B'_z}{\partial t'}\]
+对比，直接读出（并由 $v=0$ 时退化为恒等变换确定比例系数为 $1$）：
+\[E'_x = E_x,\qquad E'_y = \gamma(E_y - vB_z),\qquad E'_z = \gamma(E_z + vB_y),\]
+\[B'_y = \gamma\left(B_y + \frac{v}{c^2}E_z\right),\qquad B'_z = \gamma\left(B_z - \frac{v}{c^2}E_y\right).\]
+
+\textbf{第二步：验证并确定 $B'_x$。}
+将上述 $B'_y,B'_z$ 代入 $S'$ 系的 $\bm\nabla'\cdot\bm B'=0$：
+\[\frac{\partial B'_x}{\partial x'} + \gamma\frac{\partial B_y}{\partial y'} + \gamma\frac{v}{c^2}\frac{\partial E_z}{\partial y'} + \gamma\frac{\partial B_z}{\partial z'} - \gamma\frac{v}{c^2}\frac{\partial E_y}{\partial z'} = 0.\]
+由 \eqref{eq:rotEx} 知 $\frac{\partial E_z}{\partial y'} - \frac{\partial E_y}{\partial z'} = -\frac{\partial B_x}{\partial t}$，代入上式并结合 \eqref{eq:divB}：
+\[\frac{\partial B'_x}{\partial x'} - \gamma\left(\frac{\partial B_x}{\partial x} + \frac{v}{c^2}\frac{\partial B_x}{\partial t}\right) = 0 \implies \frac{\partial B'_x}{\partial x'} = \frac{\partial B_x}{\partial x'}.\]
+再检查 $S'$ 系的法拉第定律 $x'$ 分量：
+\[\frac{\partial E'_z}{\partial y'} - \frac{\partial E'_y}{\partial z'} = \gamma\left(\frac{\partial E_z}{\partial y} - \frac{\partial E_y}{\partial z}\right) + \gamma v\left(\frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}\right) = -\gamma\left(\frac{\partial B_x}{\partial t} + v\frac{\partial B_x}{\partial x}\right) = -\frac{\partial B_x}{\partial t'}.\]
+因此 $B'_x = B_x$（由 $v=0$ 时退化为恒等变换，常数项为零）。
+
+综上，电磁场的洛伦兹变换式为：
+\[\boxed{\begin{aligned}
+E'_x &= E_x, & E'_y &= \frac{E_y - vB_z}{\sqrt{1-\beta^2}}, & E'_z &= \frac{E_z + vB_y}{\sqrt{1-\beta^2}},\\
+B'_x &= B_x, & B'_y &= \frac{B_y + \dfrac{v}{c^2}E_z}{\sqrt{1-\beta^2}}, & B'_z &= \frac{B_z - \dfrac{v}{c^2}E_y}{\sqrt{1-\beta^2}}.
+\end{aligned}}\]
+\end{solution}
+
+\begin{problem}{例题 8-17}{原书第 343 页}
+试证动力学量关系式
+\[\bm p=m\bm u,\qquad E=mc^2,\qquad m=\frac{m_0}{\sqrt{1-u^2/c^2}}\]
+与动量、能量变换式
+\[p'_x=\frac{p_x-\dfrac{v}{c^2}E}{\sqrt{1-\beta^2}}+C_1,\qquad
+E'=\frac{E-vp_x}{\sqrt{1-\beta^2}}+C_2,\qquad \beta=\frac vc\]
+中的积分常量 $C_1$ 和 $C_2$ 同取为零之间的关系是自洽的。
+
+\end{problem}
+\begin{solution}
+将 $\bm p = m\bm u$、$E = mc^2$、$m = m_0/\sqrt{1-u^2/c^2}$ 代入 $p'_x$ 和 $E'$ 的变换式，并取 $C_1=C_2=0$，需验证以下两式恒成立：
+\[m'u'_x = \frac{mu_x - vm}{\sqrt{1-\beta^2}},\qquad m'c^2 = \frac{mc^2 - vmu_x}{\sqrt{1-\beta^2}},\]
+其中 $m' = m_0/\sqrt{1-u'^2/c^2}$。
+
+下面利用相对论速度变换关系直接计算 $\sqrt{1-u'^2/c^2}$ 与 $\sqrt{1-u^2/c^2}$ 的比值。已知
+\[u'_x = \frac{u_x - v}{1 - \dfrac{v}{c^2}u_x},\qquad u'_y = \frac{\sqrt{1-\beta^2}\,u_y}{1 - \dfrac{v}{c^2}u_x},\qquad u'_z = \frac{\sqrt{1-\beta^2}\,u_z}{1 - \dfrac{v}{c^2}u_x}.\]
+计算 $1 - u'^2/c^2$：
+\begin{align*}
+1 - \frac{u'^2}{c^2} &= 1 - \frac{(u_x - v)^2 + (1-\beta^2)(u_y^2 + u_z^2)}{c^2\left(1 - \dfrac{v}{c^2}u_x\right)^2}\\
+&= \frac{c^2\left(1 - \dfrac{2v}{c^2}u_x + \dfrac{v^2}{c^4}u_x^2\right) - (u_x^2 - 2vu_x + v^2) - (1-\beta^2)(u_y^2 + u_z^2)}{c^2\left(1 - \dfrac{v}{c^2}u_x\right)^2}\\
+&= \frac{(1-\beta^2)(c^2 - u_x^2 - u_y^2 - u_z^2)}{c^2\left(1 - \dfrac{v}{c^2}u_x\right)^2} = \frac{(1-\beta^2)(1 - u^2/c^2)}{\left(1 - \dfrac{v}{c^2}u_x\right)^2}.
+\end{align*}
+取正平方根，立即得到动质量的变换关系：
+\[m' = \frac{m_0}{\sqrt{1-u'^2/c^2}} = \frac{m_0}{\sqrt{1-u^2/c^2}}\cdot\frac{1 - \dfrac{v}{c^2}u_x}{\sqrt{1-\beta^2}} = \frac{m\left(1 - \dfrac{v}{c^2}u_x\right)}{\sqrt{1-\beta^2}}.\]
+
+（1）两边同乘 $c^2$，得
+\[E' = m'c^2 = \frac{mc^2 - vmu_x}{\sqrt{1-\beta^2}} = \frac{E - vp_x}{\sqrt{1-\beta^2}},\]
+与 $E'$ 的变换式在 $C_2=0$ 时完全一致。
+
+（2）将 $m'$ 与 $u'_x$ 相乘，得
+\[p'_x = m'u'_x = \frac{m\left(1 - \dfrac{v}{c^2}u_x\right)}{\sqrt{1-\beta^2}}\cdot\frac{u_x - v}{1 - \dfrac{v}{c^2}u_x} = \frac{mu_x - vm}{\sqrt{1-\beta^2}} = \frac{p_x - \dfrac{v}{c^2}E}{\sqrt{1-\beta^2}},\]
+与 $p'_x$ 的变换式在 $C_1=0$ 时完全一致。
+
+（同时还可顺便看到 $p'_y = m'u'_y = mu_y = p_y$，$p'_z = m'u'_z = mu_z = p_z$。）因此，题给动力学量关系式与动量、能量变换式中取 $C_1=C_2=0$ 是完全自洽的。证毕。
+\end{solution}
+
+\begin{problem}{例题 8-18}{原书第 343 页}
+狭义相对论动质量公式和质能关系式的微积分导出。
+
+（1）设牛顿第二定律的原始形式具有惯性系不变性，即有
+\[\bm F=\frac{\mathrm d(m\bm u)}{\mathrm dt},\qquad
+\bm F'=\frac{\mathrm d(m'\bm u')}{\mathrm dt'},\]
+再设同一质点在任一惯性系中的静质量同为 $m_0$。试由 $x$ 方向力、加速度变换式
+\[F_x=\frac{F'_x+\dfrac{v}{c^2}\bm F'\cdot\bm u'}{1+\dfrac{v}{c^2}u'_x},\qquad
+a_x=\left(\frac{1-\dfrac{v}{c^2}u_x}{\sqrt{1-\beta^2}}\right)^3a'_x\]
+（后一变换式参见本章例15）导出质点动质量公式
+\[m=\frac{m_0}{\sqrt{1-u^2/c^2}}.\]
+（2）在狭义相对论中，假设质点动能定理 $\bm F\cdot\mathrm d\bm l=\mathrm dE_k$ 仍然成立，试由质点动质量公式导出质点的质能关系式 $E=mc^2$。
+
+\end{problem}
+\begin{solution}
+（1）考虑一维沿 $x$ 轴方向的运动（$\bm u = u_x\bm i$）。此时选取 $S'$ 系为质点在某时刻的**瞬时静止参考系**，即 $v = u_x$，从而在该瞬间 $u'_x = 0$，且 $m' = m_0$（动质量在瞬时静止系中退化为静质量）。
+
+将 $u'_x = 0$ 代入题给力的变换式，得
+\[F_x = F'_x = \left.\frac{\dd(m'u'_x)}{\dd t'}\right|_{u'_x=0} = m_0 a'_x.\]
+（因在 $u'=0$ 时 $\dd m'/\dd u' = 0$ 或直接由 $m'=m'(u')$ 的对称性 $\dd m'/\dd t' = (\dd m'/\dd u')(\dd u'/\dd t')$ 乘以 $u'_x=0$ 为零。）
+
+再将 $v = u_x$（记 $u = |u_x|$）代入题给加速度变换式，得
+\[a_x = \left(\frac{1 - u^2/c^2}{\sqrt{1 - u^2/c^2}}\right)^3 a'_x = \left(1 - \frac{u^2}{c^2}\right)^{3/2} a'_x.\]
+由 $F_x = m_0 a'_x$ 与上式消去 $a'_x$，得
+\[F_x = \frac{m_0}{(1 - u^2/c^2)^{3/2}}\,a_x = \frac{m_0}{(1 - u^2/c^2)^{3/2}}\,\frac{\dd u}{\dd t}.\]
+另一方面，按牛顿第二定律原始形式 $F_x = \frac{\dd(mu)}{\dd t}$。比较两式并积分（初始条件 $u=0$ 时 $mu = 0$）：
+\[mu = \int_0^u \frac{m_0}{(1 - u^2/c^2)^{3/2}}\,\dd u.\]
+作三角代换 $u = c\sin\varphi$，则 $\dd u = c\cos\varphi\,\dd\varphi$，$(1-u^2/c^2)^{3/2} = \cos^3\varphi$：
+\[\int_0^u \frac{m_0}{(1 - u^2/c^2)^{3/2}}\,\dd u = m_0 c \int_0^\varphi \frac{\dd\varphi}{\cos^2\varphi} = m_0 c \tan\varphi = \frac{m_0 u}{\sqrt{1 - u^2/c^2}}.\]
+两边同除以 $u$，即得动质量公式
+\[\boxed{m = \frac{m_0}{\sqrt{1 - u^2/c^2}}}.\]
+（由空间各向同性，此式对任意方向的运动速度 $\bm u$ 均成立。）
+
+（2）由动能定理 $\dd E_k = \bm F\cdot\dd\bm l = \frac{\dd(m\bm u)}{\dd t}\cdot\bm u\,\dd t = \bm u\cdot\dd(m\bm u)$，展开得
+\[\dd E_k = \bm u\cdot(m\,\dd\bm u + \bm u\,\dd m) = \frac{1}{2}m\,\dd(u^2) + u^2\,\dd m.\]
+将动质量公式两边平方并整理：
+\[m^2(c^2 - u^2) = m_0^2 c^2.\]
+对此恒等式求微分：
+\[2m(c^2 - u^2)\,\dd m - m^2\,\dd(u^2) = 0 \implies \frac{1}{2}m\,\dd(u^2) = (c^2 - u^2)\,\dd m.\]
+代入 $\dd E_k$ 的表达式，得
+\[\dd E_k = (c^2 - u^2)\,\dd m + u^2\,\dd m = c^2\,\dd m.\]
+从 $u=0$（此时 $E_k=0$，$m=m_0$）积分至一般速度 $u$，得相对论动能：
+\[E_k = \int_{m_0}^m c^2\,\dd m = mc^2 - m_0 c^2.\]
+定义质点总能量 $E$ 为动能与静能 $E_0 = m_0 c^2$ 之和，即得质能关系式：
+\[\boxed{E = E_k + m_0 c^2 = mc^2}.\]
+\end{solution}
+
+\begin{problem}{例题 8-19}{原书第 345 页}
+两个全同粒子完全非弹性正碰撞中，假设系统质量和动量分别守恒，试据此导出质点的动质量公式。
+
+\end{problem}
+\begin{solution}
+设两个静质量同为 $m_0$ 的全同粒子发生完全非弹性正碰撞，碰后粘合在一起形成一个复合粒子。记动质量是速率的函数 $m = m(u)$。
+
+先在**质心系**（或对称系）$S'$ 中观察：碰前两粒子等速相向运动，速度分别为 $+u'$ 和 $-u'$；碰后复合粒子静止于 $S'$ 系中。
+
+再转到随其中一个粒子（比如碰前速度为 $-u'$ 的粒子 2）一起运动的惯性系 $S$ 中观察。$S'$ 系相对 $S$ 系沿 $+x$ 方向以速度 $v = u'$ 运动。在 $S$ 系中：
+\begin{itemize}
+\item 粒子 2 碰前静止（速度为 $0$），质量为 $m_0$；
+\item 粒子 1 碰前的速度由相对论速度叠加公式给出：
+\[u = \frac{u' + v}{1 + \dfrac{u'v}{c^2}} = \frac{2u'}{1 + u'^2/c^2},\]
+质量为 $m(u)$；
+\item 碰后复合粒子静止于 $S'$ 系，故在 $S$ 系中以速度 $v = u'$ 运动，记其质量为 $M$。
+\end{itemize}
+
+在 $S$ 系中分别应用质量守恒和动量守恒定律：
+\begin{align*}
+m(u) + m_0 &= M,\\
+m(u)\,u + 0 &= M u'.
+\end{align*}
+消去 $M$，得
+\[m(u)\,u = [m(u) + m_0]u' \implies m(u)(u - u') = m_0 u',\]
+即
+\[\frac{m(u)}{m_0} = \frac{u'}{u - u'}.\]
+由 $u = \frac{2u'}{1 + u'^2/c^2}$ 反解出 $u'$（注意到 $u'<c$）：
+\[\frac{u}{c^2}u'^2 - 2u' + u = 0 \implies u' = \frac{c^2}{u}\left(1 - \sqrt{1 - \frac{u^2}{c^2}}\right).\]
+另一方面，计算 $u - u'$：
+\[u - u' = u - \frac{c^2}{u}\left(1 - \sqrt{1-\frac{u^2}{c^2}}\right) = \frac{c^2}{u}\left(\frac{u^2}{c^2} - 1 + \sqrt{1-\frac{u^2}{c^2}}\right) = \frac{c^2}{u}\sqrt{1-\frac{u^2}{c^2}}\left(1 - \sqrt{1-\frac{u^2}{c^2}}\right).\]
+将 $u'$ 与 $u - u'$ 代入 $\frac{m(u)}{m_0} = \frac{u'}{u - u'}$，公因子 $\frac{c^2}{u}\left(1-\sqrt{1-u^2/c^2}\right)$ 恰好约去，即得质点的动质量公式：
+\[\boxed{m(u) = \frac{m_0}{\sqrt{1 - u^2/c^2}}}.\]
+\end{solution}
+
+\begin{problem}{例题 8-20}{原书第 346 页}
+静质量为 $m_0$ 的质点静止于 $x=0$ 点，$t=0$ 开始在一个沿 $x$ 轴方向的恒力 $F$ 作用下运动。试求：
+
+（1）质点速度 $u$ 和加速度 $a$ 随所到位置 $x$ 的变化关系；
+
+（2）质点速度 $u$ 和加速度 $a$ 及位置 $x$ 随时间 $t$ 的变化关系。
+
+\end{problem}
+\begin{solution}
+（1）由相对论动能定理，恒力 $F$ 做的功等于质点动能的增量：
+\[Fx = E_k = mc^2 - m_0 c^2 = \frac{m_0 c^2}{\sqrt{1 - u^2/c^2}} - m_0 c^2.\]
+整理得
+\[\frac{1}{\sqrt{1 - u^2/c^2}} = 1 + \frac{Fx}{m_0 c^2} \implies 1 - \frac{u^2}{c^2} = \frac{1}{\left(1 + \dfrac{Fx}{m_0 c^2}\right)^2}.\]
+由此解出速度 $u(x)$：
+\[\boxed{u(x) = c\sqrt{1 - \frac{1}{\left(1 + \dfrac{Fx}{m_0 c^2}\right)^2}} = \frac{c\sqrt{\dfrac{2Fx}{m_0 c^2} + \left(\dfrac{Fx}{m_0 c^2}\right)^2}}{1 + \dfrac{Fx}{m_0 c^2}}}.\]
+
+由相对论动力学方程 $F = \frac{\dd}{\dd t}\left(\frac{m_0 u}{\sqrt{1-u^2/c^2}}\right) = \frac{m_0}{(1-u^2/c^2)^{3/2}}\,a$，得加速度
+\[a = \frac{F}{m_0}\left(1 - \frac{u^2}{c^2}\right)^{3/2}.\]
+代入上面的 $1 - u^2/c^2$，即得加速度 $a(x)$：
+\[\boxed{a(x) = \frac{F}{m_0}\left(1 + \frac{Fx}{m_0 c^2}\right)^{-3}}.\]
+
+（2）由相对论动量定理 $F = \frac{\dd p}{\dd t}$ 及初始条件 $t=0$ 时 $p=0$，得
+\[p = \frac{m_0 u}{\sqrt{1 - u^2/c^2}} = Ft.\]
+两边平方整理：
+\[\frac{u^2}{1 - u^2/c^2} = \left(\frac{Ft}{m_0}\right)^2 \implies u^2\left[1 + \left(\frac{Ft}{m_0 c}\right)^2\right] = \left(\frac{Ft}{m_0}\right)^2.\]
+解出速度 $u(t)$：
+\[\boxed{u(t) = \frac{\dfrac{Ft}{m_0}}{\sqrt{1 + \left(\dfrac{Ft}{m_0 c}\right)^2}} = \frac{c}{\sqrt{1 + \left(\dfrac{m_0 c}{Ft}\right)^2}}}.\]
+
+对 $u(t)$ 关于 $t$ 求导（或将 $1-u^2/c^2 = \left[1+\left(\frac{Ft}{m_0 c}\right)^2\right]^{-1}$ 代入 $a = \frac{F}{m_0}(1-u^2/c^2)^{3/2}$），得加速度 $a(t)$：
+\[\boxed{a(t) = \frac{F}{m_0}\left[1 + \left(\frac{Ft}{m_0 c}\right)^2\right]^{-3/2}}.\]
+
+对 $u(t)$ 从 $0$ 到 $t$ 积分（$t=0$ 时 $x=0$）：
+\[x(t) = \int_0^t \frac{Ft'/m_0}{\sqrt{1 + \left(\frac{Ft'}{m_0 c}\right)^2}}\,\dd t' = \frac{m_0 c^2}{F}\left.\sqrt{1 + \left(\frac{Ft'}{m_0 c}\right)^2}\right|_0^t.\]
+于是得到位置 $x(t)$：
+\[\boxed{x(t) = \frac{m_0 c^2}{F}\left[\sqrt{1 + \left(\frac{Ft}{m_0 c}\right)^2} - 1\right]}.\]
+
+\textbf{特例检验：} 当 $Ft \ll m_0 c$（低速极限）时，展开根号得 $u \approx \frac{F}{m_0}t$，$a \approx \frac{F}{m_0}$，$x \approx \frac{F}{2m_0}t^2$，回到牛顿力学匀加速直线运动公式；当 $t\to\infty$ 时，$u\to c$，$a\to 0$。
+\end{solution}
+
+\begin{problem}{例题 8-21}{原书第 347 页}
+质点 $A,B$ 静质量同为 $m_0$，今使 $B$ 静置于惯性系 $S$ 中，$A$ 则以 $\frac35c$ 的速度对准 $B$ 运动。若 $A,B$ 碰撞过程中无任何形式能量释放，且碰后粘连在一起，试求碰后相对 $S$ 系的运动速度 $v$ 及系统动能减少量 $-\Delta E_k$。
+
+\end{problem}
+\begin{solution}
+碰前粒子 $A$ 的速率为 $u_A = \frac{3}{5}c$，故洛伦兹因子为
+\[\gamma_A = \frac{1}{\sqrt{1 - (3/5)^2}} = \frac{5}{4}.\]
+碰前系统的总动量与总能量分别为
+\[p = \gamma_A m_0 u_A = \frac{5}{4}m_0\cdot\frac{3}{5}c = \frac{3}{4}m_0 c,\]
+\[E = \gamma_A m_0 c^2 + m_0 c^2 = \left(\frac{5}{4} + 1\right)m_0 c^2 = \frac{9}{4}m_0 c^2.\]
+
+由于碰撞过程中无任何形式的能量释放，系统总动量和总能量均守恒。由相对论关系 $p = \frac{E}{c^2}v$，立即得到碰后复合粒子的速度：
+\[\boxed{v = \frac{pc^2}{E} = \frac{\frac{3}{4}m_0 c^3}{\frac{9}{4}m_0 c^2} = \frac{1}{3}c}.\]
+
+由质能-动量关系 $E^2 = M_0^2 c^4 + p^2 c^2$，求得碰后复合粒子的静质量 $M_0$：
+\[M_0 c^2 = \sqrt{E^2 - p^2 c^2} = m_0 c^2\sqrt{\left(\frac{9}{4}\right)^2 - \left(\frac{3}{4}\right)^2} = m_0 c^2\sqrt{\frac{72}{16}} = \frac{3\sqrt{2}}{2}m_0 c^2.\]
+因为总能量守恒，系统动能的减少量等于系统静能的增加量：
+\[-\Delta E_k = \Delta E_0 = (M_0 - 2m_0)c^2 = \left(\frac{3\sqrt{2}}{2} - 2\right)m_0 c^2 \approx 0.121\,m_0 c^2.\]
+（亦可直接计算：碰前动能 $E_{k1} = (\gamma_A - 1)m_0 c^2 = \frac{1}{4}m_0 c^2$，碰后动能 $E_{k2} = E - M_0 c^2 = \left(\frac{9}{4}-\frac{3\sqrt{2}}{2}\right)m_0 c^2$，两者之差同样为 $\left(\frac{3\sqrt{2}}{2}-2\right)m_0 c^2$。）
+\[\boxed{-\Delta E_k = \left(\frac{3\sqrt{2}}{2} - 2\right)m_0 c^2 \approx 0.121\,m_0 c^2}\]
+\end{solution}
+
+\begin{problem}{例题 8-22}{原书第 348 页}
+频率为 $\nu$ 的光子，其能量和动量分别为 $h\nu$ 和 $h\nu/c$，其中 $h$ 为普朗克常量。设实验室中频率为 $\nu_0$ 的光子与静止的自由电子弹性碰撞，碰后光子的行进方向相对原入射方向偏转 $\theta$ 角。已知静止电子的质量为 $m_0$，试求碰后光子的频率 $\nu$。
+
+\end{problem}
+\begin{solution}
+在实验室参考系中，设碰前光子的动量为 $\bm p_0$（大小为 $h\nu_0/c$），碰后光子的动量为 $\bm p$（大小为 $h\nu/c$），两者夹角为 $\theta$；碰前电子静止，碰后反冲电子的动量为 $\bm p_e$、总能量为 $E_e$。
+
+由动量守恒和能量守恒定律，有
+\[\bm p_0 = \bm p + \bm p_e \implies \bm p_e = \bm p_0 - \bm p,\]
+\[h\nu_0 + m_0 c^2 = h\nu + E_e \implies E_e = m_0 c^2 + h(\nu_0 - \nu).\]
+
+将动量守恒式两边平方：
+\[p_e^2 = p_0^2 + p^2 - 2p_0 p\cos\theta = \frac{h^2}{c^2}\left(\nu_0^2 + \nu^2 - 2\nu_0\nu\cos\theta\right).\]
+将能量守恒式两边平方：
+\[E_e^2 = m_0^2 c^4 + 2m_0 c^2 h(\nu_0 - \nu) + h^2(\nu_0 - \nu)^2.\]
+代入电子的相对论能量-动量关系 $E_e^2 - p_e^2 c^2 = m_0^2 c^4$，得
+\[2m_0 c^2 h(\nu_0 - \nu) + h^2(\nu_0^2 - 2\nu_0\nu + \nu^2) - h^2(\nu_0^2 + \nu^2 - 2\nu_0\nu\cos\theta) = 0.\]
+消去 $m_0^2 c^4$ 及 $h^2(\nu_0^2 + \nu^2)$，整理得
+\[2m_0 c^2 h(\nu_0 - \nu) = 2h^2\nu_0\nu(1 - \cos\theta).\]
+两边同除以 $2h\nu_0\nu m_0 c^2$，得
+\[\frac{1}{\nu} - \frac{1}{\nu_0} = \frac{h}{m_0 c^2}(1 - \cos\theta).\]
+由此解出碰后光子的频率 $\nu$：
+\[\boxed{\nu = \frac{\nu_0}{1 + \dfrac{h\nu_0}{m_0 c^2}(1 - \cos\theta)}}.\]
+\textbf{讨论：} 由于 $1-\cos\theta \ge 0$，总有 $\nu \le \nu_0$（光子将部分能量传递给反冲电子，发生频率降低的康普顿散射）；当 $\theta=0$ 时 $\nu=\nu_0$，当 $\theta=\pi$（背散射）时频率降低最多。
+\end{solution}

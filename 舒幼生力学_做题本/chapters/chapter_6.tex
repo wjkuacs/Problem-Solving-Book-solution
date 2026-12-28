@@ -1,0 +1,1019 @@
+\chapter{流体}
+
+\input{chapters/examples_chapter6.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{习题 6-1}{章末习题 · A 组}
+两端开口、向上直立的 $U$ 型试管内盛有水银. 今从试管右端缓慢注入 $13.6\,\mathrm{cm}$ 高的水柱, 左管水银未外溢, 试求左管水银面上升的高度 $h$.
+\begin{solution}
+设水银密度为 $\rho_{\text{Hg}} = 13.6\times10^3\,\mathrm{kg/m^3}$，水密度为 $\rho_{\text{水}} = 1.0\times10^3\,\mathrm{kg/m^3}$，水柱高度为 $h_{\text{水}} = 13.6\,\mathrm{cm}$。
+
+由于 $U$ 型管粗细均匀（题目未说明两端截面积不同，按等截面处理），注入水柱后右管水银面下降的高度等于左管水银面上升的高度 $h$，因此两管中水银面的总高度差为 $2h$。
+
+以右管水与水银的交界面为等压面（其下方连通同一静止水银），两端开口处均受大气压强 $p_0$。由流体静力学平衡条件得
+\[
+p_0 + \rho_{\text{水}} g h_{\text{水}} = p_0 + \rho_{\text{Hg}} g (2h).
+\]
+消去 $p_0$ 与 $g$，解得
+\[
+h = \frac{\rho_{\text{水}} h_{\text{水}}}{2\rho_{\text{Hg}}} = \frac{1.0\times10^3 \times 13.6\,\mathrm{cm}}{2\times 13.6\times10^3} = 0.50\,\mathrm{cm}.
+\]
+\[
+\boxed{h = 0.50\,\mathrm{cm}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-2}{章末习题 · A 组}
+西藏布达拉宫的海拔高度为 $3756.5\,\mathrm m$, 不计大气温度随高度的变化, 试求该处大气压强 $p$.
+\begin{solution}
+由例题 6-1 导出的等温大气压强公式：
+\[
+p(z) = p_0 \exp\!\left(-\frac{Mgz}{RT}\right),
+\]
+其中海平面标准大气压 $p_0 = 1.013\times10^5\,\mathrm{Pa}$，空气摩尔质量 $M = 2.90\times10^{-2}\,\mathrm{kg/mol}$，$g = 9.80\,\mathrm{m/s^2}$，$R = 8.314\,\mathrm{J/(mol\cdot K)}$，$z = 3756.5\,\mathrm m$。
+
+题目未给定大气温度 $T$，通常按标准冰点温度 $T = 273.15\,\mathrm K$（即 $0\,{}^\circ\mathrm C$）估算，指数项为
+\[
+\frac{Mgz}{RT} = \frac{2.90\times10^{-2}\times 9.80\times 3756.5}{8.314\times 273.15} \approx 0.4700.
+\]
+代入气压公式得
+\[
+p = 1.013\times10^5 \times e^{-0.4700}\,\mathrm{Pa} \approx 6.33\times10^4\,\mathrm{Pa} \approx 0.625\,\mathrm{atm}\;(475\,\mathrm{mmHg}).
+\]
+\[
+\boxed{p \approx 6.33\times10^4\,\mathrm{Pa}\quad(\text{取 }T=273.15\,\mathrm K)}
+\]
+\textbf{注：}若按常温 $T = 293.15\,\mathrm K$（$20\,{}^\circ\mathrm C$）计算，则 $\frac{Mgz}{RT}\approx 0.438$，$p \approx 6.54\times10^4\,\mathrm{Pa} \approx 0.645\,\mathrm{atm}$；若按国际标准大气海平面温度 $T = 288.15\,\mathrm K$（$15\,{}^\circ\mathrm C$）计算，则 $p \approx 6.49\times10^4\,\mathrm{Pa}$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-3}{章末习题 · A 组}
+长和宽同为 $L$ 的长方容器中盛有密度为 $\rho$ 、高也为 $L$ 的液体，开始时静止在水平地面上。今使容器以恒定的加速度 $a = g / \sqrt{3}$ 水平朝右运动，如图 6-48 所示。大气压强记作 $p_{0}$ ，容器中液体稳定静止后，试求液体中压强的最大值 $p_{\max}$ 。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter6/fig6_48.tex}}\\[4pt]
+{\small 图 6-48（题 6-3）}
+\end{center}
+\begin{solution}
+选取随容器一起以加速度 $\bm a = a\,\hat{\bm i}$（水平向右）运动的非惯性系。稳定后液体相对容器静止。
+
+在非惯性系中，液体微元除受重力 $-\rho g\,\hat{\bm j}$ 外，还受水平向左的惯性力 $-\rho a\,\hat{\bm i}$。设坐标系原点 $O$ 在容器底面左端，$x$ 轴水平向右，$y$ 轴竖直向上。等效体力密度为
+\[
+\bm f = (-\rho a,\; -\rho g),
+\]
+对应的等效势能密度为
+\[
+\varepsilon_p(x,y) = \rho a x + \rho g y.
+\]
+由例题 6-2 的结论，静止流体满足 $p(x,y) + \rho a x + \rho g y = C$。
+
+自由液面为等压面 $p(x,y) = p_0$，其方程为
+\[
+a x + g y = \text{常量} \implies y(x) = y_0 - \frac{a}{g}x = y_0 - \frac{1}{\sqrt{3}}x,
+\]
+是一组倾角为 $\theta = \arctan\frac{a}{g} = \arctan\frac{1}{\sqrt{3}} = 30^\circ$ 的倾斜平面（左高右低）。
+
+由于液体体积不变且容器为底面水平的长方体（假定容器侧壁足够高，液体不溢出），液面必绕原来高度 $y=L$ 的中线 $x = L/2$ 旋转，即自由液面通过点 $\left(\frac{L}{2}, L\right)$：
+\[
+y(x) = L - \frac{1}{\sqrt{3}}\left(x - \frac{L}{2}\right).
+\]
+检验两端高度：
+\begin{itemize}
+\item 左壁（$x=0$）：$y(0) = L + \frac{L}{2\sqrt{3}} \approx 1.289L$；
+\item 右壁（$x=L$）：$y(L) = L - \frac{L}{2\sqrt{3}} \approx 0.711L > 0$（未露出底面）。
+\end{itemize}
+在等压面上的任意一点压强均为 $p_0$，因此压强最大值必然出现在势能密度 $\varepsilon_p(x,y) = \rho(ax+gy)$ 最小的点，即容器左下角 $(x=0,\,y=0)$ 处。由 $p(0,0) + \varepsilon_p(0,0) = p_0 + \varepsilon_p(0,\,y(0))$ 得
+\[
+p_{\max} = p_0 + \rho g y(0) = p_0 + \rho g L\left(1 + \frac{1}{2\sqrt{3}}\right) = p_0 + \left(1 + \frac{\sqrt{3}}{6}\right)\rho g L.
+\]
+\[
+\boxed{p_{\max} = p_0 + \left(1 + \frac{\sqrt{3}}{6}\right)\rho g L \approx p_0 + 1.289\,\rho g L}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-4}{章末习题 · A 组}
+将两个半径同为 $R=20\,\mathrm{cm}$ 的半球壳，合成“马德堡球”，估算两侧各需施加多大的力方可将球拉成两半？
+\begin{solution}
+假设半球壳内部抽成真空，外部为标准大气压 $p_0 = 1.013\times10^5\,\mathrm{Pa}$。
+
+对其中任一半球壳（例如右半球壳）进行受力分析。取水平向右为 $x$ 轴正方向（即拉力方向）。半球壳表面上面积元 $\dd S$ 所受的大气压力为 $\dd\bm F = -p_0\,\dd\bm S$（方向指向球心）。由球对称性，垂直于 $x$ 轴的分力相互抵消，沿 $x$ 轴方向的分力为
+\[
+\dd F_x = -p_0\,\dd S\cos\theta = -p_0\,\dd S_\perp,
+\]
+其中 $\dd S_\perp$ 是面积元 $\dd S$ 在垂直于 $x$ 轴的赤道平面上的投影面积。对整个半球面求积分，投影面积之和恰好等于圆盘面积 $\pi R^2$，因此大气压力的合力大小为
+\[
+F = p_0 \int \dd S_\perp = p_0 \pi R^2.
+\]
+（也可直接由平衡态思考：若半球壳内填充压强为 $p_0$ 的空气，则壳体不受净力，而球内空气对赤道截面的压力正是 $p_0\pi R^2$。）
+
+代入数值 $R = 0.20\,\mathrm m$、$p_0 = 1.013\times10^5\,\mathrm{Pa}$：
+\[
+F = 1.013\times10^5 \times \pi \times (0.20)^2\,\mathrm N \approx 1.27\times10^4\,\mathrm N.
+\]
+因此两侧各需施加约 $1.27\times10^4\,\mathrm N$ 的拉力。
+\[
+\boxed{F = p_0\pi R^2 \approx 1.27\times10^4\,\mathrm N}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-5}{章末习题 · A 组}
+一根横截面积 $S_{1} = 5.00\,\mathrm{cm}^{2}$ 的细管连接在一个容器上，容器的横截面积 $S_{2} = 100\,\mathrm{cm}^{2}$ ，高度 $h_2 = 5.00\,\mathrm{cm}$ . 今将水注入，使水相对容器底部的高度 $h_1 + h_2 = 100\,\mathrm{cm}$ ，如图 6-49 所示.
+
+(1) 计算水对容器底部的压力值和容器内水的重力；
+
+(2) 解释这两个值为何不同.
+
+\begin{center}
+\resizebox{0.44\textwidth}{!}{\input{figures/chapter6/fig6_49.tex}}\\[4pt]
+{\small 图 6-49（题 6-5）}
+\end{center}
+\begin{solution}
+已知 $S_1 = 5.00\times10^{-4}\,\mathrm{m^2}$，$S_2 = 100\times10^{-4}\,\mathrm{m^2} = 1.00\times10^{-2}\,\mathrm{m^2}$，$h_2 = 5.00\times10^{-2}\,\mathrm m$，$h_1 + h_2 = 1.00\,\mathrm m$，故 $h_1 = 0.950\,\mathrm m$。取 $\rho = 1.00\times10^3\,\mathrm{kg/m^3}$，$g = 9.80\,\mathrm{m/s^2}$。
+
+（1）忽略大气压强对底面内外相互抵消的影响，水对容器底部产生的压强（表压）仅取决于液面总深度 $h_1 + h_2$：
+\[
+p_{\text{底}} = \rho g (h_1 + h_2) = 1.00\times10^3 \times 9.80 \times 1.00\,\mathrm{Pa} = 9.80\times10^3\,\mathrm{Pa}.
+\]
+因此水对容器底部的压力为
+\[
+F_{\text{底}} = p_{\text{底}} S_2 = 9.80\times10^3 \times 1.00\times10^{-2}\,\mathrm N = 98.0\,\mathrm N.
+\]
+容器与细管中水的总体积为 $V = S_1 h_1 + S_2 h_2$，因此水的总重力为
+\[
+G = \rho g (S_1 h_1 + S_2 h_2) = 1.00\times10^3 \times 9.80 \times \bigl(5.00\times10^{-4}\times 0.950 + 1.00\times10^{-2}\times 0.0500\bigr)\,\mathrm N = 9.56\,\mathrm N.
+\]
+（精确值 $G = 9.80\times 0.975 = 9.555\,\mathrm N$。）
+
+（2）两者相差悬殊（$F_{\text{底}}$ 约为 $G$ 的 $10.3$ 倍），这是因为容器上壁（横截面积为 $S_2 - S_1$ 的环形水平顶壁）对水施加了向下的压力。由流体静力学公式，该环形顶壁处的压强为 $p_{\text{顶}} = \rho g h_1$，故顶壁对水的向下压力为
+\[
+F_{\text{顶}} = \rho g h_1 (S_2 - S_1) = 1.00\times10^3 \times 9.80 \times 0.950 \times 9.50\times10^{-3}\,\mathrm N = 88.445\,\mathrm N.
+\]
+以全部水为研究对象，竖直方向平衡方程为
+\[
+F_{\text{底}}' = G + F_{\text{顶}} = 9.555 + 88.445 = 98.0\,\mathrm N,
+\]
+其中 $F_{\text{底}}'$ 为容器底面对水的支持力，与水对底部的压力 $F_{\text{底}}$ 大小相等。这就是著名的\textbf{流体静力学佯谬}（帕斯卡裂桶实验的原理）。
+\[
+\boxed{(1)\;F_{\text{底}} = 98.0\,\mathrm N,\quad G \approx 9.56\,\mathrm N\qquad (2)\;\text{因容器环形顶壁对水有向下的压力 }F_{\text{顶}} = \rho g h_1(S_2-S_1)}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-6}{章末习题 · A 组}
+冰的密度记为 $\rho_{1}$ , 海水密度记为 $\rho_{2}$ , 有 $\rho_{1} < \rho_{2}$ . 金字塔形 (正四棱锥) 的冰山漂浮在海水中, 平衡时塔顶离水面高度为 $h$ , 试求冰山自身高度 $H$ .
+\begin{solution}
+正四棱锥形冰山漂浮在海水中，设其总高度为 $H$，水上部分也是与整个冰山相似的正四棱锥，其高度为 $h$。由相似立体体积之比等于对应线性尺度之比的立方，有
+\[
+\frac{V_{\text{上}}}{V} = \left(\frac{h}{H}\right)^3,
+\]
+其中 $V$ 为冰山总体积，$V_{\text{上}}$ 为水上部分体积。因此水下浸没部分的体积为
+\[
+V_{\text{下}} = V - V_{\text{上}} = V\left[1 - \left(\frac{h}{H}\right)^3\right].
+\]
+冰山漂浮平衡时，重力与浮力相等：
+\[
+\rho_1 g V = \rho_2 g V_{\text{下}} = \rho_2 g V\left[1 - \left(\frac{h}{H}\right)^3\right].
+\]
+约去 $gV$，得
+\[
+\frac{\rho_1}{\rho_2} = 1 - \left(\frac{h}{H}\right)^3 \implies \left(\frac{h}{H}\right)^3 = 1 - \frac{\rho_1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_2}.
+\]
+开立方解出 $H$：
+\[
+\boxed{H = h\left(\frac{\rho_2}{\rho_2 - \rho_1}\right)^{1/3}}
+\]
+\textbf{特例检查}：当 $\rho_1 \to 0$（极轻冰山）时 $H \to h$（全部露出水面）；当 $\rho_1 \to \rho_2$ 时 $H \to \infty$（几乎全部浸没），物理图像合理。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-7}{章末习题 · A 组}
+一根长为 $l$、密度为 $\rho$ 的匀质细杆，浮在密度为 $\rho_{0}$ 的液体里。杆的一端由一竖直细绳悬挂着，使该端高出液面的距离为 $d$，如图 6-50 所示。
+
+(1) 计算杆与液面的夹角 $\theta$ ;
+
+(2) 设杆的截面积为 $S$, 计算绳中的张力 $T$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter6/fig6_50.tex}}\\[4pt]
+{\small 图 6-50（题 6-7）}
+\end{center}
+\begin{solution}
+（1）设细杆浸入液体中的长度为 $l_1$，由图 6-50 的几何关系，杆高出液面的长度为 $l_2 = l - l_1 = \frac{d}{\sin\theta}$，因此
+\[
+l_1 = l - \frac{d}{\sin\theta}.
+\]
+杆的重力 $G = \rho g S l$ 作用于杆的中点，距悬点（上端）的距离为 $\frac{l}{2}$；浸入液体部分所受的浮力 $F_{\text{浮}} = \rho_0 g S l_1$ 作用于浸入部分的中点，距悬点的距离为 $l_2 + \frac{l_1}{2} = l - \frac{l_1}{2}$。
+
+以悬点为转轴，重力与浮力均沿竖直方向，其力臂均正比于各自作用点到悬点的距离（因子 $\cos\theta$ 可约去）。由力矩平衡条件得
+\[
+G \cdot \frac{l}{2}\cos\theta = F_{\text{浮}} \cdot \left(l - \frac{l_1}{2}\right)\cos\theta.
+\]
+代入 $G = \rho g S l$、$F_{\text{浮}} = \rho_0 g S l_1$，并假定 $\cos\theta \neq 0$（即杆未竖直悬挂）：
+\[
+\frac{1}{2}\rho l^2 = \rho_0 l_1\left(l - \frac{l_1}{2}\right).
+\]
+整理为关于 $l_1$ 的一元二次方程：
+\[
+l_1^2 - 2l\,l_1 + \frac{\rho}{\rho_0}l^2 = 0 \implies \left(\frac{l_1}{l} - 1\right)^2 = 1 - \frac{\rho}{\rho_0}.
+\]
+由于 $0 \le l_1 \le l$，必须取负号根（且须满足 $\rho \le \rho_0$）：
+\[
+\frac{l_1}{l} = 1 - \sqrt{1 - \frac{\rho}{\rho_0}} \implies l_2 = l - l_1 = l\sqrt{1 - \frac{\rho}{\rho_0}}.
+\]
+再由 $\sin\theta = \frac{d}{l_2}$ 得
+\[
+\sin\theta = \frac{d}{l\sqrt{1 - \rho/\rho_0}} \implies \theta = \arcsin\frac{d}{l\sqrt{1 - \rho/\rho_0}}.
+\]
+（要求 $d \le l\sqrt{1 - \rho/\rho_0}$ 才能倾斜漂浮。）
+
+（2）由竖直方向的力平衡 $T + F_{\text{浮}} = G$ 得绳中张力
+\[
+T = G - F_{\text{浮}} = \rho g S l - \rho_0 g S l_1.
+\]
+将 $l_1 = l\left(1 - \sqrt{1 - \rho/\rho_0}\right)$ 代入化简：
+\[
+T = g S l\left[\rho - \rho_0\left(1 - \sqrt{1 - \frac{\rho}{\rho_0}}\right)\right] = g S l\left(\rho - \rho_0 + \sqrt{\rho_0(\rho_0 - \rho)}\right).
+\]
+\[
+\boxed{(1)\;\theta = \arcsin\frac{d}{l\sqrt{1-\rho/\rho_0}}\qquad (2)\;T = gSl\left(\rho - \rho_0 + \sqrt{\rho_0(\rho_0 - \rho)}\right)}
+\]
+\textbf{特例检查}：当 $\rho = \rho_0$（杆密度等于液体密度）时，$T = 0$（悬浮在水中无需拉住）；当 $\rho = 0$ 时，$T = 0$，逻辑自洽。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-8}{章末习题 · A 组}
+在一截面积为 $50\,\mathrm{cm}^{2}$ 的水管上接有一段弯管，使管轴偏转 $75^{\circ}$ ，如图 6-51 所示。设管中水的流速为 $3.0\,\mathrm{m/s}$ ，试求水流作用在弯管上力的方向和大小 $F$。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter6/fig6_51.tex}}\\[4pt]
+{\small 图 6-51（题 6-8）}
+\end{center}
+\begin{solution}
+如图 6-51，建立直角坐标系：$x$ 轴沿入口管轴水平向右，$y$ 轴竖直向上。已知 $S = 50\,\mathrm{cm^2} = 5.0\times10^{-3}\,\mathrm{m^2}$，$v = 3.0\,\mathrm{m/s}$，$\rho = 1.00\times10^3\,\mathrm{kg/m^3}$，偏转角 $\alpha = 75^\circ$。
+
+忽略重力及端面外流体压力，在时间 $\dd t$ 内流进与流出弯管的水的质量均为 $\dd m = \rho S v\,\dd t$。入口与出口速度分别为
+\[
+\bm v_1 = (v,\; 0),\qquad \bm v_2 = (v\cos 75^\circ,\; -v\sin 75^\circ).
+\]
+由动量定理，弯管内壁对水的作用力 $\bm F'$ 满足
+\[
+\bm F' = \frac{\dd m}{\dd t}(\bm v_2 - \bm v_1) = \rho S v^2\bigl(\cos 75^\circ - 1,\; -\sin 75^\circ\bigr).
+\]
+由牛顿第三定律，水流作用在弯管上的力为 $\bm F = -\bm F'$：
+\[
+F_x = \rho S v^2(1 - \cos 75^\circ) = 2\rho S v^2\sin^2 37.5^\circ,\qquad
+F_y = \rho S v^2\sin 75^\circ = 2\rho S v^2\sin 37.5^\circ\cos 37.5^\circ.
+\]
+因此力 $\bm F$ 的大小为
+\[
+F = \sqrt{F_x^2 + F_y^2} = 2\rho S v^2\sin 37.5^\circ = 2\times 1.00\times10^3\times 5.0\times10^{-3}\times 3.0^2\times\sin 37.5^\circ\,\mathrm N \approx 54.8\,\mathrm N.
+\]
+力 $\bm F$ 与 $+x$ 轴（入口水流方向）的夹角 $\phi$ 满足
+\[
+\tan\phi = \frac{F_y}{F_x} = \frac{\cos 37.5^\circ}{\sin 37.5^\circ} = \tan(90^\circ - 37.5^\circ) = \tan 52.5^\circ.
+\]
+因为 $F_x > 0$、$F_y > 0$，故 $\bm F$ 位于第一象限，即与水平向右的入口方向成 $52.5^\circ$ 斜向右上方。
+\[
+\boxed{F \approx 54.8\,\mathrm N\text{，方向斜向右上方，与入口流速方向成 }52.5^\circ}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-9}{章末习题 · A 组}
+图 6-52 所示的直立容器盛水高度 $H$，图中 $A$, $B$ 两处容器截面积分别为 $S_{A}, S_{B}$ . 将下端 $C$ 处活塞打开后，水的流动近似处理成定常流动. 试问各在什么样的条件下，$A$, $B$ 两处压强 $p_{A}, p_{B}$ 间分别满足
+\[
+p _ {A} = p _ {B}, \quad p _ {A} <   p _ {B}, \quad p _ {A} > p _ {B}.
+\]
+
+\begin{center}
+\resizebox{0.42\textwidth}{!}{\input{figures/chapter6/fig6_52.tex}}\\[4pt]
+{\small 图 6-52（题 6-9）}
+\end{center}
+\begin{solution}
+设出口 $C$ 的截面积为 $S_C$，如图 6-52 所示，$A,B$ 两处高度分别为 $h_A,h_B$（$h_A > h_B$），水面高度为 $H$（均从出口 $C$ 量起）。
+
+将流动视为理想流体的定常流动，对容器顶端自由液面与出口 $C$ 应用伯努利方程（设顶端截面积远大于 $S_C$，顶端流速近似为零；两端压强均为 $p_0$）：
+\[
+p_0 + \rho g H = p_0 + \frac{1}{2}\rho v_C^2 \implies v_C^2 = 2gH.
+\]
+由连续性方程 $S_A v_A = S_B v_B = S_C v_C$，得
+\[
+v_A^2 = \left(\frac{S_C}{S_A}\right)^2 v_C^2 = 2gH\left(\frac{S_C}{S_A}\right)^2,\qquad
+v_B^2 = 2gH\left(\frac{S_C}{S_B}\right)^2.
+\]
+再对 $A, B$ 两截面应用伯努利方程：
+\[
+p_A + \rho g h_A + \frac{1}{2}\rho v_A^2 = p_B + \rho g h_B + \frac{1}{2}\rho v_B^2.
+\]
+移项整理得压强差：
+\[
+p_B - p_A = \rho g(h_A - h_B) + \frac{1}{2}\rho(v_A^2 - v_B^2) = \rho g\left[(h_A - h_B) + H S_C^2\left(\frac{1}{S_A^2} - \frac{1}{S_B^2}\right)\right].
+\]
+由于图 6-52 中 $S_A > S_B$，有 $\frac{1}{S_A^2} - \frac{1}{S_B^2} < 0$，即上式第二项为负，第一项为正。由此立即得到三种情形的充要条件：
+\begin{itemize}
+\item 当 $(h_A - h_B) = H S_C^2\left(\frac{1}{S_B^2} - \frac{1}{S_A^2}\right)$ 时，$p_A = p_B$；
+\item 当 $(h_A - h_B) > H S_C^2\left(\frac{1}{S_B^2} - \frac{1}{S_A^2}\right)$ 时，$p_A < p_B$；
+\item 当 $(h_A - h_B) < H S_C^2\left(\frac{1}{S_B^2} - \frac{1}{S_A^2}\right)$ 时，$p_A > p_B$。
+\end{itemize}
+\[
+\boxed{
+\begin{aligned}
+p_A = p_B &\iff h_A - h_B = H S_C^2\!\left(\tfrac{1}{S_B^2}-\tfrac{1}{S_A^2}\right),\\
+p_A < p_B &\iff h_A - h_B > H S_C^2\!\left(\tfrac{1}{S_B^2}-\tfrac{1}{S_A^2}\right),\\
+p_A > p_B &\iff h_A - h_B < H S_C^2\!\left(\tfrac{1}{S_B^2}-\tfrac{1}{S_A^2}\right).
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-10}{章末习题 · A 组}
+圆桶形油箱内盛有水和石油, 水的厚度为 $1\,\mathrm m$, 油的厚度为 $4\,\mathrm m$, 石油密度为 $0.9 \times 10^{3}\,\mathrm{kg/m^{3}}$ , 试求水从箱底小孔流出时的速度 $v$.
+\begin{solution}
+设水的密度为 $\rho_1 = 1.0\times10^3\,\mathrm{kg/m^3}$，厚度 $h_1 = 1\,\mathrm m$；石油密度为 $\rho_2 = 0.9\times10^3\,\mathrm{kg/m^3}$，厚度 $h_2 = 4\,\mathrm m$。箱顶与小孔外均为大气压强 $p_0$。
+
+油桶截面积远大于小孔面积，油水交界面处水的流速近似为零。由油层的静力学平衡，油水交界面处的压强为
+\[
+p_i = p_0 + \rho_2 g h_2.
+\]
+在水层中，从油水交界面（高度 $h_1$，压强 $p_i$，流速近似 $0$）到箱底小孔出口（高度 $0$，压强 $p_0$，流速 $v$）应用伯努利方程：
+\[
+p_i + \rho_1 g h_1 = p_0 + \frac{1}{2}\rho_1 v^2.
+\]
+将 $p_i = p_0 + \rho_2 g h_2$ 代入并消去 $p_0$：
+\[
+\rho_2 g h_2 + \rho_1 g h_1 = \frac{1}{2}\rho_1 v^2 \implies v = \sqrt{2g\!\left(h_1 + \frac{\rho_2}{\rho_1}h_2\right)}.
+\]
+代入数值（$g = 9.8\,\mathrm{m/s^2}$）：
+\[
+v = \sqrt{2\times 9.8\times(1 + 0.9\times 4)}\,\mathrm{m/s} = \sqrt{90.16}\,\mathrm{m/s} \approx 9.50\,\mathrm{m/s}.
+\]
+\[
+\boxed{v = \sqrt{2g\!\left(h_1 + \frac{\rho_2}{\rho_1}h_2\right)} \approx 9.50\,\mathrm{m/s}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-11}{章末习题 · A 组}
+桶的底部有一洞,水面距桶底 $30\,\mathrm{cm}$. 当桶以 $120\,\mathrm{m/s^{2}}$ 的加速度上升时,水从洞漏出的速度多大?
+\begin{solution}
+选取随桶一起以加速度 $a = 120\,\mathrm{m/s^2}$ 竖直向上运动的非惯性系。在该参考系中，水除受重力外还受竖直向下的惯性力，两者合并为等效重力场，等效重力加速度为
+\[
+g_{\text{效}} = g + a = 9.8 + 120 = 129.8\,\mathrm{m/s^2}.
+\]
+设水面距桶底 $h = 30\,\mathrm{cm} = 0.30\,\mathrm m$。在桶的参考系中，直接应用托里拆利公式（等效重力下的伯努利方程），得水从洞口相对于桶漏出的速度为
+\[
+v = \sqrt{2 g_{\text{效}} h} = \sqrt{2(g + a)h} = \sqrt{2\times 129.8\times 0.30}\,\mathrm{m/s} = \sqrt{77.88}\,\mathrm{m/s} \approx 8.82\,\mathrm{m/s}.
+\]
+\[
+\boxed{v = \sqrt{2(g+a)h} \approx 8.82\,\mathrm{m/s}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-12}{章末习题 · A 组}
+为了避免火车停下来加水, 可在铁轨旁设置长水槽, 从火车上垂挂一根弯水管于水槽中, 使水沿管上升流入火车的水箱, 如图 6-53 所示. 如果水箱与水槽的高度差为 $h = 3.5 \mathrm{~m}$ , 那么火车的速度至少达多大才能使水流入箱中? 若火车走了 $L = 1.00 \mathrm{~km}$ 的路程要使水箱得到体积为 $V=3.00\,\mathrm{m}^{3}$ 的水，已知水管直径 $d=10\,\mathrm{cm}$，试问火车速度为多大？
+
+\begin{center}
+\resizebox{0.46\textwidth}{!}{\input{figures/chapter6/fig6_53.tex}}\\[4pt]
+{\small 图 6-53（题 6-12）}
+\end{center}
+\begin{solution}
+选取随火车一起匀速直线运动的参考系（惯性系）。在此参考系中，水槽中的水以与火车速度 $v$ 大小相等的速率水平流向弯管入口（截面 $1$，高度 $0$，压强 $p_0$）；弯管出口（截面 $2$，高度 $h = 3.5\,\mathrm m$，压强 $p_0$）处水的流速记为 $v_2$。
+
+（1）忽略流体黏性摩擦，在火车参考系中对截面 $1$ 和截面 $2$ 应用伯努利方程：
+\[
+p_0 + \frac{1}{2}\rho v^2 = p_0 + \rho g h + \frac{1}{2}\rho v_2^2 \implies v^2 = v_2^2 + 2gh.
+\]
+水能流入水箱的临界条件是 $v_2 \ge 0$，因此火车的最小速度为
+\[
+v_{\min} = \sqrt{2gh} = \sqrt{2\times 9.8\times 3.5}\,\mathrm{m/s} = \sqrt{68.6}\,\mathrm{m/s} \approx 8.28\,\mathrm{m/s}\;(29.8\,\mathrm{km/h}).
+\]
+
+（2）火车走过 $L = 1.00\times10^3\,\mathrm m$ 所需时间为 $t = \frac{L}{v}$。已知水管截面积为
+\[
+S = \frac{\pi d^2}{4} = \frac{\pi\times(0.10)^2}{4}\,\mathrm{m^2} \approx 7.854\times10^{-3}\,\mathrm{m^2}.
+\]
+在时间 $t$ 内流出的水的体积为 $V = S v_2 t = S v_2 \frac{L}{v}$，故
+\[
+v_2 = \frac{V}{SL}v.
+\]
+代入伯努利方程 $v^2 = v_2^2 + 2gh$：
+\[
+v^2\left[1 - \left(\frac{V}{SL}\right)^2\right] = 2gh \implies v = \sqrt{\frac{2gh}{1 - \left(\frac{V}{SL}\right)^2}}.
+\]
+计算比值 $\frac{V}{SL} = \frac{3.00}{7.854\times10^{-3}\times 1000} \approx 0.3820$，代入得
+\[
+v = \frac{8.2825}{\sqrt{1 - 0.3820^2}}\,\mathrm{m/s} \approx 8.96\,\mathrm{m/s}\;(32.3\,\mathrm{km/h}).
+\]
+\[
+\boxed{(1)\;v_{\min} \approx 8.28\,\mathrm{m/s}\qquad (2)\;v \approx 8.96\,\mathrm{m/s}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-13}{章末习题 · A 组}
+匀速地将水注入大水盆内, 注入的流量 $Q_{V}=150\,\mathrm{cm^{3}/s}$ , 盆底有一小孔, 面积为 $0.50\,\mathrm{cm}^{2}$ , 求稳定时水面将在盆中保持的高度 $h$.
+\begin{solution}
+稳定时，盆中水面高度 $h$ 保持不变，故注入的体积流量 $Q_V$ 必等于从盆底小孔流出的体积流量：
+\[
+Q_V = S v.
+\]
+其中小孔面积 $S = 0.50\,\mathrm{cm^2} = 5.0\times10^{-5}\,\mathrm{m^2}$，$Q_V = 150\,\mathrm{cm^3/s} = 1.50\times10^{-4}\,\mathrm{m^3/s}$。因此小孔处流出速率为
+\[
+v = \frac{Q_V}{S} = \frac{1.50\times10^{-4}}{5.0\times10^{-5}}\,\mathrm{m/s} = 3.00\,\mathrm{m/s}.
+\]
+因水盆较大，忽略水面下降速度，由托里拆利公式 $v = \sqrt{2gh}$ 解出水面高度：
+\[
+h = \frac{v^2}{2g} = \frac{3.00^2}{2\times 9.80}\,\mathrm m \approx 0.459\,\mathrm m = 45.9\,\mathrm{cm}.
+\]
+\[
+\boxed{h = \frac{Q_V^2}{2gS^2} \approx 45.9\,\mathrm{cm}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-14}{章末习题 · A 组}
+在一直径很大的圆柱形水桶壁的近底部处有一直径为 $0.04\,\mathrm m$ 的小孔，桶内水的深度为 $1.60\,\mathrm m$. 求：
+
+(1) 此时从小孔中流出的体积流量 $Q_{1}$ ;
+
+(2) 若小孔为薄壁圆孔, 收缩系数为 61\%, 实际的体积流量 $Q_{2}$ .
+\begin{solution}
+已知小孔直径 $d = 0.04\,\mathrm m$，水深 $h = 1.60\,\mathrm m$。小孔截面积为
+\[
+S = \frac{\pi d^2}{4} = \frac{\pi\times(0.04)^2}{4}\,\mathrm{m^2} = 4\pi\times10^{-4}\,\mathrm{m^2} \approx 1.257\times10^{-3}\,\mathrm{m^2}.
+\]
+
+（1）由于水桶直径很大，桶内水面流速近似为零。由托里拆利公式得小孔处理论流速：
+\[
+v = \sqrt{2gh} = \sqrt{2\times 9.80\times 1.60}\,\mathrm{m/s} = \sqrt{31.36}\,\mathrm{m/s} = 5.60\,\mathrm{m/s}.
+\]
+因此理论体积流量为
+\[
+Q_1 = S v = 1.257\times10^{-3}\times 5.60\,\mathrm{m^3/s} \approx 7.04\times10^{-3}\,\mathrm{m^3/s}\;(7.04\,\mathrm{L/s}).
+\]
+
+（2）对于薄壁圆孔，由于流束收缩效应，实际最小过流截面面积为 $S' = 0.61\,S$。假设收缩截面处流速仍为 $v = \sqrt{2gh}$，则实际体积流量为
+\[
+Q_2 = 0.61\,Q_1 = 0.61\times 7.037\times10^{-3}\,\mathrm{m^3/s} \approx 4.29\times10^{-3}\,\mathrm{m^3/s}\;(4.29\,\mathrm{L/s}).
+\]
+\[
+\boxed{(1)\;Q_1 \approx 7.04\times10^{-3}\,\mathrm{m^3/s}\qquad (2)\;Q_2 \approx 4.29\times10^{-3}\,\mathrm{m^3/s}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-15}{章末习题 · A 组}
+一倒立的圆锥形容器, 高为 $H$, 底面半径为 $R$. 容器内装满水, 下方锥顶角处有一面积为 $S$ 的小孔, 水从小孔中流出, 试求水面下降到 $H/2$ 高度时所需的时间 $t$.
+\begin{solution}
+设某时刻 $t'$ 容器内水面的高度为 $y$（从锥顶小孔量起），水面半径为 $r$。由相似三角形关系有
+\[
+\frac{r}{y} = \frac{R}{H} \implies r = \frac{R}{H}y.
+\]
+此时水面的横截面积为 $A(y) = \pi r^2 = \frac{\pi R^2}{H^2}y^2$。
+
+假设小孔面积 $S \ll A(y)$（准定常近似），由托里拆利公式，小孔处流出速度为 $v = \sqrt{2gy}$。在微小时间 $\dd t'$ 内，流出水的体积等于水面下降减少的体积：
+\[
+S\sqrt{2gy}\,\dd t' = -A(y)\,\dd y = -\frac{\pi R^2}{H^2}y^2\,\dd y.
+\]
+分离变量得
+\[
+\dd t' = -\frac{\pi R^2}{S H^2 \sqrt{2g}}\,y^{3/2}\,\dd y.
+\]
+从初始时刻 $t'=0$（$y=H$）积分到时刻 $t$（$y=H/2$）：
+\[
+t = -\frac{\pi R^2}{S H^2 \sqrt{2g}}\int_{H}^{H/2} y^{3/2}\,\dd y
+  = \frac{\pi R^2}{S H^2 \sqrt{2g}}\cdot\frac{2}{5}\left[y^{5/2}\right]_{H/2}^{H}
+  = \frac{2\pi R^2}{5 S H^2 \sqrt{2g}}\,H^{5/2}\left(1 - \frac{1}{2^{5/2}}\right).
+\]
+化简得
+\[
+t = \frac{\pi R^2}{5 S}\sqrt{\frac{2H}{g}}\left(1 - \frac{1}{4\sqrt{2}}\right) = \frac{\pi R^2}{20 S}\sqrt{\frac{2H}{g}}\left(4 - \frac{\sqrt{2}}{2}\right) = \frac{\pi R^2}{20 S}\sqrt{\frac{H}{g}}\bigl(4\sqrt{2} - 1\bigr).
+\]
+\[
+\boxed{t = \frac{\pi R^2}{5S}\sqrt{\frac{2H}{g}}\left(1 - \frac{1}{4\sqrt{2}}\right) = \frac{(4\sqrt{2}-1)\pi R^2}{20S}\sqrt{\frac{H}{g}}}
+\]
+\textbf{量纲检查}：$\left[\frac{R^2}{S}\sqrt{\frac{H}{g}}\right] = 1\cdot\sqrt{\frac{\mathrm m}{\mathrm{m/s^2}}} = \mathrm s$，正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-16}{章末习题 · A 组}
+图 6-54 中的水平圆柱形桶内盛水高度 $h_1 = 50\,\mathrm{cm}$ , 插入的细弯管称为虹吸管, 下端 $C$ 在桶底下方 $h_2 = 40\,\mathrm{cm}$ 处, 虹吸管侧面与另一开口的细弯管连通. 开始时虹吸管内已充满水, 而后将 $C$ 处小活塞打开, 设很短时间内右侧弯管水面 $Q_0$ 降落到某一个近似稳定的位置 $Q$ . 先求 $C$ 处水流速度 $v_C$ , 再确定 $Q$ 与 $C$ 之间的高度差 $h_{QC}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter6/fig6_54.tex}}\\[4pt]
+{\small 图 6-54（题 6-16）}
+\end{center}
+\begin{solution}
+设桶内自由水面高度为 $h_1 + h_2$（以出口 $C$ 所在水平面为高度零点），其中 $h_1 = 50\,\mathrm{cm} = 0.50\,\mathrm m$，$h_2 = 40\,\mathrm{cm} = 0.40\,\mathrm m$。
+
+（1）由于桶的截面积远大于虹吸管截面积，短时间内水面下降速度近似为零。从桶内自由水面（压强 $p_0$，高 $h_1+h_2$）到虹吸管出口 $C$（压强 $p_0$，高 $0$，流速 $v_C$）应用伯努利方程：
+\[
+p_0 + \rho g(h_1 + h_2) = p_0 + \frac{1}{2}\rho v_C^2.
+\]
+解得 $C$ 处水流速度：
+\[
+v_C = \sqrt{2g(h_1 + h_2)} = \sqrt{2\times 9.80\times(0.50 + 0.40)}\,\mathrm{m/s} = \sqrt{17.64}\,\mathrm{m/s} = 4.20\,\mathrm{m/s}.
+\]
+
+（2）假设虹吸主管截面积均匀，则分叉点 $B$ 处流速与出口 $C$ 处相等：$v_B = v_C$。以 $C$ 所在平面为高度零点，记 $B$ 处高度为 $h_B$，对主管中 $B$ 到 $C$ 应用伯努利方程：
+\[
+p_B + \rho g h_B + \frac{1}{2}\rho v_B^2 = p_0 + 0 + \frac{1}{2}\rho v_C^2.
+\]
+因为 $v_B = v_C$，动压项相互抵消，得
+\[
+p_B = p_0 - \rho g h_B.
+\]
+另一方面，稳定后右侧开口细弯管中的水静止，管内水面 $Q$（高度记为 $h_Q$）处受大气压 $p_0$。由流体静力学方程：
+\[
+p_B + \rho g(h_B - h_Q) = p_0 \implies p_B = p_0 - \rho g(h_B - h_Q).
+\]
+比较以上两式得 $h_B - h_Q = h_B \implies h_Q = 0$，即水面 $Q$ 与出口 $C$ 在同一水平面上：
+\[
+h_{QC} = 0.
+\]
+\[
+\boxed{v_C = \sqrt{2g(h_1+h_2)} = 4.20\,\mathrm{m/s},\qquad h_{QC} = 0}
+\]
+\textbf{物理说明}：此时 $B$ 处压强低于大气压（为负表压 $-\rho g h_B$），但右侧支管中液柱顶端 $Q$ 与出口 $C$ 等高时，正好满足静力平衡，不会倒吸空气进入主管（若 $B$ 处与 $C$ 处高度差不大且未发生汽化）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-17}{章末习题 · A 组}
+将犬的一根大动脉中流动的血液接到一支两直管型文丘里流量计上. 流量计宽段面积 $S_{1}=0.08\,\mathrm{cm}^{2}$ ，它等于这根动脉的横截面积，细段面积 $S_{2}=0.04\,\mathrm{cm}^{2}$ ，流量计中显示的压强差为 $25\,\mathrm{Pa}$. 已知血液密度 $\rho=1060\,\mathrm{kg/m^{3}}$ ，试求动脉血液的体积流量 $Q_{V}$ .
+\begin{solution}
+设宽段和细段处血液流速分别为 $v_1, v_2$，压强分别为 $p_1, p_2$（已知 $\Delta p = p_1 - p_2 = 25\,\mathrm{Pa}$）。将文丘里流量计水平放置，由连续性方程与伯努利方程：
+\[
+S_1 v_1 = S_2 v_2 = Q_V,\qquad p_1 + \frac{1}{2}\rho v_1^2 = p_2 + \frac{1}{2}\rho v_2^2.
+\]
+由伯努利方程得
+\[
+\Delta p = \frac{1}{2}\rho(v_2^2 - v_1^2) = \frac{1}{2}\rho Q_V^2\left(\frac{1}{S_2^2} - \frac{1}{S_1^2}\right) = \frac{\rho Q_V^2(S_1^2 - S_2^2)}{2 S_1^2 S_2^2}.
+\]
+解出体积流量 $Q_V$：
+\[
+Q_V = S_1 S_2\sqrt{\frac{2\Delta p}{\rho(S_1^2 - S_2^2)}}.
+\]
+代入数据：$S_1 = 8.0\times10^{-6}\,\mathrm{m^2}$，$S_2 = 4.0\times10^{-6}\,\mathrm{m^2}$（注意 $S_1 = 2S_2$，所以 $S_1^2 - S_2^2 = 3S_2^2$），$\Delta p = 25\,\mathrm{Pa}$，$\rho = 1060\,\mathrm{kg/m^3}$：
+\[
+Q_V = S_1\sqrt{\frac{2\Delta p}{3\rho}} = 8.0\times10^{-6}\times\sqrt{\frac{2\times 25}{3\times 1060}}\,\mathrm{m^3/s} \approx 1.00\times10^{-6}\,\mathrm{m^3/s} = 1.00\,\mathrm{cm^3/s}.
+\]
+\[
+\boxed{Q_V \approx 1.00\times10^{-6}\,\mathrm{m^3/s}\;(1.00\,\mathrm{cm^3/s})}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-18}{章末习题 · A 组}
+一喷泉竖直喷出高 $H$ 的水流, 喷泉的喷嘴具有上细下粗的截锥形状, 上截面的直径为 $d$, 下截面的直径为 $D$, 喷嘴高为 $h$. 设大气压强为 $p_{0}$ , 试求:
+
+(1) 水的体积流量 $Q_{v}$ ;
+
+(2) 喷嘴下截面处水的压强 $p_{D}$ .
+\begin{solution}
+（1）水流从喷嘴上截面（直径 $d$，面积 $S_d = \frac{\pi d^2}{4}$）竖直喷出，达到最大高度 $H$（相对喷嘴上口）。忽略空气阻力，由机械能守恒（或抛体公式）得上截面处水的流速为
+\[
+v_d = \sqrt{2gH}.
+\]
+因此水的体积流量为
+\[
+Q_v = S_d v_d = \frac{\pi d^2}{4}\sqrt{2gH}.
+\]
+
+（2）设喷嘴下截面面积为 $S_D = \frac{\pi D^2}{4}$，流速为 $v_D$。由连续性方程得
+\[
+v_D = \frac{S_d}{S_D}v_d = \left(\frac{d}{D}\right)^2 v_d.
+\]
+对喷嘴下截面（高度 $0$，压强 $p_D$）与上截面（高度 $h$，压强 $p_0$）应用伯努利方程：
+\[
+p_D + \frac{1}{2}\rho v_D^2 = p_0 + \rho g h + \frac{1}{2}\rho v_d^2.
+\]
+移项并代入 $\frac{1}{2}\rho v_d^2 = \rho g H$ 与 $v_D^2 = (d/D)^4 v_d^2$：
+\[
+p_D = p_0 + \rho g h + \frac{1}{2}\rho v_d^2\left[1 - \left(\frac{d}{D}\right)^4\right] = p_0 + \rho g h + \rho g H\left[1 - \left(\frac{d}{D}\right)^4\right].
+\]
+\[
+\boxed{(1)\;Q_v = \frac{\pi d^2}{4}\sqrt{2gH}\qquad (2)\;p_D = p_0 + \rho g\left\{h + H\left[1 - \left(\frac{d}{D}\right)^4\right]\right\}}
+\]
+\textbf{特例检查}：当 $D \gg d$ 时，下截面处几乎静止，$p_D \approx p_0 + \rho g(h+H)$，即静压支持水柱高 $h+H$；当 $D = d$ 时，管径均匀，$p_D = p_0 + \rho g h$，与伯努利方程吻合。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-19}{章末习题 · A 组}
+在直径为 $305\,\mathrm{mm}$ 的输油管内, 安装了一个开口面积为原面积 $1/5$ 的隔片, 管中的石油体积流量为 $70 \times 10^{-3}\,\mathrm{m^{3}/s}$ , 其运动黏度 $\eta/\rho = 1.0 \times 10^{-4}\,\mathrm{m^{2}/s}$ . 试问石油经过隔片时, 是否变为湍流?
+\begin{solution}
+已知原管内径 $D = 305\,\mathrm{mm} = 0.305\,\mathrm m$，体积流量 $Q_V = 70\times10^{-3}\,\mathrm{m^3/s}$，运动黏度 $\nu = \eta/\rho = 1.0\times10^{-4}\,\mathrm{m^2/s}$。
+
+假设隔片开口为圆孔，其截面积 $S' = \frac{1}{5}S$，故开口直径为
+\[
+d' = \frac{D}{\sqrt{5}} = \frac{0.305}{\sqrt{5}}\,\mathrm m \approx 0.1364\,\mathrm m.
+\]
+开口处的平均流速为
+\[
+v' = \frac{Q_V}{S'} = \frac{4 Q_V}{\pi d'^2} = \frac{5\times 4\times 70\times10^{-3}}{\pi\times 0.305^2}\,\mathrm{m/s} \approx 4.79\,\mathrm{m/s}.
+\]
+计算石油经过隔片开口处的雷诺数：
+\[
+Re' = \frac{\rho v' d'}{\eta} = \frac{v' d'}{\nu} = \frac{4.7905\times 0.1364}{1.0\times10^{-4}} \approx 6.53\times10^3.
+\]
+（作为对比，原管内未经过隔片前的雷诺数为 $Re = \frac{4Q_V}{\pi D \nu} \approx 2.92\times10^3$。）
+
+由于圆管/孔口流动的临界雷诺数一般约为 $Re_c \approx 2000\text{--}2300$，而 $Re' \approx 6.53\times10^3 > 4000$，因此石油经过隔片时\textbf{会变为湍流}。
+\[
+\boxed{Re' \approx 6.53\times10^3 > 2300\text{，变为湍流}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-20}{章末习题 · A 组}
+血液密度与水的密度相近, 黏度 $\eta=4.0\times10^{-3}\,\mathrm{Pa\cdot s}$. 犬的一根大动脉内半径 $r=4\,\mathrm{mm}$, 平均血液流速 $\bar v=40\,\mathrm{m/s}$, 试问其内的血液流动是层流还是湍流？
+\begin{solution}
+取血液密度 $\rho \approx 1.00\times10^3\,\mathrm{kg/m^3}$，动脉内径 $d = 2r = 8\,\mathrm{mm} = 8.0\times10^{-3}\,\mathrm m$，黏度 $\eta = 4.0\times10^{-3}\,\mathrm{Pa\cdot s}$。按题面给定流速 $\bar v = 40\,\mathrm{m/s}$ 计算雷诺数：
+\[
+Re = \frac{\rho \bar v d}{\eta} = \frac{1.00\times10^3 \times 40 \times 8.0\times10^{-3}}{4.0\times10^{-3}} = 8.0\times10^4.
+\]
+由于 $Re = 8.0\times10^4 \gg 2000\text{--}2300$，按题面数据计算的结果表明血液流动是\textbf{湍流}。
+\[
+\boxed{Re = 8.0\times10^4\text{，流动为湍流}}
+\]
+\textbf{注：}从生理学实际看，犬的大动脉平均血流速度通常约为 $0.40\,\mathrm{m/s}$（即 $40\,\mathrm{cm/s}$），远小于 $40\,\mathrm{m/s}$；原题“$\bar v = 40\,\mathrm{m/s}$”疑为原书将“$40\,\mathrm{cm/s}$”误印所致。若按 $\bar v = 0.40\,\mathrm{m/s}$ 计算，则 $Re = 800 < 2000$，流动应为\textbf{层流}。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-21}{章末习题 · A 组}
+油泵将黏度 $\eta=0.30\,\mathrm{Pa\cdot s}$ 的油，经过半径 $R=0.10\,\mathrm m$ 的水平钢管运送到 $l=100\,\mathrm m$ 的远处。已知体积流量 $Q_{V}=0.05\,\mathrm{m^{3}/s}$ ，试求油泵显示的管道两端间压强差 $\Delta p$ 和油泵消耗的功率 $P$。
+\begin{solution}
+假设管内为定常层流（一般原油密度 $\rho \approx 0.9\times10^3\,\mathrm{kg/m^3}$，可估算 $Re = \frac{2\rho Q_V}{\pi R\eta} \approx \frac{2\times900\times0.05}{\pi\times0.10\times0.30} \approx 955 < 2000$，确为层流），适用泊肃叶公式：
+\[
+Q_V = \frac{\pi R^4 \Delta p}{8\eta l}.
+\]
+解出管道两端的压强差：
+\[
+\Delta p = \frac{8\eta l Q_V}{\pi R^4} = \frac{8\times 0.30\times 100\times 0.05}{\pi\times (0.10)^4}\,\mathrm{Pa} = \frac{1.2\times10^5}{\pi}\,\mathrm{Pa} \approx 3.82\times10^4\,\mathrm{Pa}\;(38.2\,\mathrm{kPa}).
+\]
+油泵消耗的功率（不计油泵自身机械损耗）为
+\[
+P = \Delta p\cdot Q_V = 3.8197\times10^4 \times 0.05\,\mathrm W \approx 1.91\times10^3\,\mathrm W\;(1.91\,\mathrm{kW}).
+\]
+\[
+\boxed{\Delta p \approx 3.82\times10^4\,\mathrm{Pa},\qquad P \approx 1.91\times10^3\,\mathrm W}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-22}{章末习题 · A 组}
+密度为 $\rho$ 的黏性液体, 因重力作用在半径为 $R$ 的竖直圆管道内向下作定常流动. 已测得管道的体积流量为 $Q_{v}$ , 试求液体的黏度 $\eta$ .
+\begin{solution}
+液体仅因重力作用在竖直圆管内作定常层流（即上下两端压强相等，无外加压强差）。在管内取一与管同轴、半径为 $r$（$0 < r < R$）、长为 $l$ 的圆柱形液柱作为研究对象。
+
+该液柱在竖直方向受两个力：向下的重力 $G = \pi r^2 l \rho g$，以及外围液体通过圆柱侧面施加的向上的黏滞阻力 $F_{\eta} = -\eta\cdot 2\pi r l \frac{\dd v}{\dd r}$（因速度随 $r$ 增大而减小，$\frac{\dd v}{\dd r} < 0$，故 $F_\eta > 0$）。由定常流动的力平衡条件得
+\[
+\pi r^2 l \rho g + 2\pi r l \eta \frac{\dd v}{\dd r} = 0 \implies \frac{\dd v}{\dd r} = -\frac{\rho g}{2\eta}r.
+\]
+对 $r$ 积分，并利用管壁处无滑移边界条件 $v(R) = 0$：
+\[
+\int_{v(r)}^{0}\dd v' = -\frac{\rho g}{2\eta}\int_{r}^{R} r'\,\dd r' \implies v(r) = \frac{\rho g}{4\eta}(R^2 - r^2).
+\]
+这正是抛物线型速度分布。对整个横截面求积分得到体积流量 $Q_v$：
+\[
+Q_v = \int_{0}^{R} 2\pi r\,v(r)\,\dd r = \frac{\pi \rho g}{2\eta}\int_{0}^{R}(R^2 r - r^3)\,\dd r = \frac{\pi \rho g}{2\eta}\left(\frac{R^4}{2} - \frac{R^4}{4}\right) = \frac{\pi \rho g R^4}{8\eta}.
+\]
+由此解出液体的黏度：
+\[
+\boxed{\eta = \frac{\pi \rho g R^4}{8 Q_v}}
+\]
+\textbf{物理检查}：上式与泊肃叶公式 $\Delta p/l = \frac{8\eta Q_v}{\pi R^4}$ 形式完全一致，只是以重力单位长度等效压降 $\rho g$ 替代了 $\Delta p/l$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-23}{章末习题 · A 组}
+已知空气的密度 $\rho_{A}=1.3\,\mathrm{kg/m^{3}}$ ，黏度 $\eta=1.81\times10^{-5}\,\mathrm{Pa\cdot s}$ ，试分别计算半径 $r_{1}=1.0\times10^{-3}\,\mathrm{mm}$ 和 $r_{2}=5.0\times10^{-2}\,\mathrm{mm}$ 的雨滴下落的终极速度 $v_{e1}$ 和 $v_{e2}$ .
+\begin{solution}
+小雨滴在空气中下落时，受到向下的重力 $mg = \frac{4}{3}\pi r^3 \rho g$（水的密度 $\rho = 1.00\times10^3\,\mathrm{kg/m^3}$）、向上的空气浮力 $F_{\text{浮}} = \frac{4}{3}\pi r^3 \rho_A g$ 以及向上的斯托克斯黏滞阻力 $F_\eta = 6\pi\eta r v$。达到终极速度 $v_e$ 时三力平衡：
+\[
+\frac{4}{3}\pi r^3(\rho - \rho_A)g = 6\pi\eta r v_e \implies v_e = \frac{2r^2(\rho - \rho_A)g}{9\eta}.
+\]
+（1）当 $r_1 = 1.0\times10^{-3}\,\mathrm{mm} = 1.0\times10^{-6}\,\mathrm m$ 时：
+\[
+v_{e1} = \frac{2\times(1.0\times10^{-6})^2\times(1000 - 1.3)\times 9.80}{9\times 1.81\times10^{-5}}\,\mathrm{m/s} \approx 1.20\times10^{-4}\,\mathrm{m/s}.
+\]
+检验雷诺数：$Re_1 = \frac{\rho_A v_{e1}(2r_1)}{\eta} \approx 1.7\times10^{-5} \ll 1$，斯托克斯公式严格适用。
+
+（2）当 $r_2 = 5.0\times10^{-2}\,\mathrm{mm} = 5.0\times10^{-5}\,\mathrm m$ 时，因为 $v_e \propto r^2$，有
+\[
+v_{e2} = v_{e1}\left(\frac{r_2}{r_1}\right)^2 = 1.2016\times10^{-4}\times 50^2\,\mathrm{m/s} \approx 0.300\,\mathrm{m/s}.
+\]
+\[
+\boxed{v_{e1} \approx 1.20\times10^{-4}\,\mathrm{m/s},\qquad v_{e2} \approx 0.300\,\mathrm{m/s}}
+\]
+\textbf{注：}对 $r_2 = 5.0\times10^{-5}\,\mathrm m$，按上述速度算得雷诺数 $Re_2 = \frac{\rho_A v_{e2}(2r_2)}{\eta} \approx 2.16$，已略超出斯托克斯公式严格适用的范围（$Re \ll 1$），因此 $v_{e2}\approx 0.300\,\mathrm{m/s}$ 是忽略惯性项后的近似值（实际终极速度略小，约 $0.25\,\mathrm{m/s}$）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-24}{章末习题 · A 组}
+密度为 $2.56 \mathrm{~g} / \mathrm{cm}^{3}$ 、半径为 $3.0 \mathrm{~mm}$ 的玻璃球，在一盛甘油的筒中从静止下落。已知甘油密度为 $1.26 \mathrm{~g} / \mathrm{cm}^{3}$ ，测得玻璃球最终恒定的速度为 $3.1 \mathrm{~cm} / \mathrm{s}$ ，试求甘油黏度 $\eta$ 和小球下落过程中加速度恰为 $g / 2$ 时的速度 $v$ 。
+\begin{solution}
+已知玻璃球密度 $\rho = 2.56\times10^3\,\mathrm{kg/m^3}$，甘油密度 $\rho_0 = 1.26\times10^3\,\mathrm{kg/m^3}$，半径 $r = 3.0\times10^{-3}\,\mathrm m$，终极速度 $v_e = 3.1\times10^{-2}\,\mathrm{m/s}$。
+
+（1）达到终极速度时，重力与浮力、斯托克斯阻力平衡：
+\[
+\frac{4}{3}\pi r^3(\rho - \rho_0)g = 6\pi\eta r v_e.
+\]
+解出甘油黏度 $\eta$：
+\[
+\eta = \frac{2r^2(\rho - \rho_0)g}{9v_e} = \frac{2\times(3.0\times10^{-3})^2\times(2.56 - 1.26)\times10^3\times 9.80}{9\times 3.1\times10^{-2}}\,\mathrm{Pa\cdot s} \approx 0.822\,\mathrm{Pa\cdot s}.
+\]
+
+（2）设玻璃球加速度为 $a = g/2$ 时速度为 $v$，由牛顿第二定律（取向下为正方向）：
+\[
+mg - F_{\text{浮}} - 6\pi\eta r v = ma = \frac{1}{2}mg.
+\]
+整理得
+\[
+6\pi\eta r v = \frac{1}{2}mg - F_{\text{浮}} = \frac{4}{3}\pi r^3\left(\frac{\rho}{2} - \rho_0\right)g.
+\]
+将此式与终极速度方程 $6\pi\eta r v_e = \frac{4}{3}\pi r^3(\rho - \rho_0)g$ 相除：
+\[
+\frac{v}{v_e} = \frac{\frac{\rho}{2} - \rho_0}{\rho - \rho_0} = \frac{1.28 - 1.26}{2.56 - 1.26} = \frac{0.02}{1.30} = \frac{1}{65}.
+\]
+因此
+\[
+v = \frac{v_e}{65} = \frac{3.1}{65}\,\mathrm{cm/s} \approx 4.77\times10^{-2}\,\mathrm{cm/s} = 4.77\times10^{-4}\,\mathrm{m/s}.
+\]
+\[
+\boxed{\eta \approx 0.822\,\mathrm{Pa\cdot s},\qquad v \approx 4.77\times10^{-2}\,\mathrm{cm/s}\;(4.77\times10^{-4}\,\mathrm{m/s})}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-25}{章末习题 · A 组}
+半径为 $0.10\,\mathrm{cm}$ 的小空气泡在密度为 $0.72 \times 10^{3}\,\mathrm{kg/m^{3}}$ 、黏度为 $0.11\,\mathrm{Pa\cdot s}$ 的液体中上升，求其上升的终极速度.
+\begin{solution}
+已知小气泡半径 $r = 0.10\,\mathrm{cm} = 1.0\times10^{-3}\,\mathrm m$，液体密度 $\rho_0 = 0.72\times10^3\,\mathrm{kg/m^3}$，黏度 $\eta = 0.11\,\mathrm{Pa\cdot s}$。因空气密度远小于液体密度（$\rho_{\text{气}} \ll \rho_0$），可忽略气泡自身重力。
+
+气泡匀速上升达到终极速度 $v_e$ 时，向上的浮力与向下的斯托克斯黏滞阻力平衡：
+\[
+\frac{4}{3}\pi r^3 \rho_0 g = 6\pi\eta r v_e.
+\]
+解出终极速度：
+\[
+v_e = \frac{2 r^2 \rho_0 g}{9\eta} = \frac{2\times(1.0\times10^{-3})^2\times 0.72\times10^3\times 9.80}{9\times 0.11}\,\mathrm{m/s} \approx 1.43\times10^{-2}\,\mathrm{m/s} = 1.43\,\mathrm{cm/s}.
+\]
+\[
+\boxed{v_e \approx 1.43\,\mathrm{cm/s}\;(1.43\times10^{-2}\,\mathrm{m/s})}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-26}{章末习题 · A 组}
+半径 $r = 0.01 \mathrm{~mm}$ 的水滴，在速度为 $v_{0} = 2 \mathrm{~cm} / \mathrm{s}$ 的上升气流中是否会朝地面回落？已知空气的黏度 $\eta = 1.8 \times 10^{-5} \mathrm{~Pa} \cdot \mathrm{s}$ .
+\begin{solution}
+水滴相对于空气的终极沉降速率 $v_e$ 可由斯托克斯公式求出（忽略空气浮力，水密度 $\rho = 1.00\times10^3\,\mathrm{kg/m^3}$，$r = 0.01\,\mathrm{mm} = 1.0\times10^{-5}\,\mathrm m$）：
+\[
+v_e = \frac{2 r^2 \rho g}{9\eta} = \frac{2\times(1.0\times10^{-5})^2\times 1.00\times10^3\times 9.80}{9\times 1.8\times10^{-5}}\,\mathrm{m/s} \approx 1.21\times10^{-2}\,\mathrm{m/s} = 1.21\,\mathrm{cm/s}.
+\]
+将水滴相对于地面的最终速度记为 $v_{\text{地}}$。因上升气流速度 $v_0 = 2\,\mathrm{cm/s}$ 大于水滴相对于空气的终极下落速率 $v_e = 1.21\,\mathrm{cm/s}$，水滴相对地面的最终速度为
+\[
+v_{\text{地}} = v_0 - v_e = 2 - 1.21 = 0.79\,\mathrm{cm/s}\quad\text{（竖直向上）}.
+\]
+因此，该水滴\textbf{不会}朝地面回落，反而会随上升气流缓慢上升。
+\[
+\boxed{v_e \approx 1.21\,\mathrm{cm/s} < v_0 = 2\,\mathrm{cm/s}\text{，水滴不会回落}}
+\]
+\end{solution}
+\end{problem}
+
+\section*{习题 B 组}\addcontentsline{toc}{section}{习题 B 组}
+
+\begin{problem}{习题 6-27}{章末习题 · B 组}
+已知流体的二维速度场分布为
+\[
+v _ {x} = \frac {- c y}{x ^ {2} + y ^ {2}}, \quad v _ {y} = \frac {c x}{x ^ {2} + y ^ {2}}.
+\]
+
+(1) 导出流体的二维加速度场分布；
+
+(2) 画出二维流线；
+
+(3) 画出流体质元的二维迹线, 据此导出质元在 $(x, y)$ 处的加速度分量 $a_x, a_y$ .
+\begin{solution}
+（1）该速度场不显含时间 $t$，故为\textbf{定常流动}（$\frac{\partial \bm v}{\partial t} = \bm 0$）。由欧拉加速度公式：
+\[
+a_x = v_x\frac{\partial v_x}{\partial x} + v_y\frac{\partial v_x}{\partial y},\qquad
+a_y = v_x\frac{\partial v_y}{\partial x} + v_y\frac{\partial v_y}{\partial y}.
+\]
+先计算各偏导数：
+\begin{align*}
+\frac{\partial v_x}{\partial x} &= \frac{2cxy}{(x^2+y^2)^2}, &
+\frac{\partial v_x}{\partial y} &= \frac{-c(x^2+y^2)+2cy^2}{(x^2+y^2)^2} = \frac{c(y^2-x^2)}{(x^2+y^2)^2},\\
+\frac{\partial v_y}{\partial x} &= \frac{c(x^2+y^2)-2cx^2}{(x^2+y^2)^2} = \frac{c(y^2-x^2)}{(x^2+y^2)^2}, &
+\frac{\partial v_y}{\partial y} &= \frac{-2cxy}{(x^2+y^2)^2}.
+\end{align*}
+代入加速度公式得
+\begin{align*}
+a_x &= \frac{-cy}{x^2+y^2}\cdot\frac{2cxy}{(x^2+y^2)^2} + \frac{cx}{x^2+y^2}\cdot\frac{c(y^2-x^2)}{(x^2+y^2)^2}
+     = \frac{c^2 x(-2y^2+y^2-x^2)}{(x^2+y^2)^3} = -\frac{c^2 x}{(x^2+y^2)^2},\\
+a_y &= \frac{-cy}{x^2+y^2}\cdot\frac{c(y^2-x^2)}{(x^2+y^2)^2} + \frac{cx}{x^2+y^2}\cdot\frac{-2cxy}{(x^2+y^2)^2}
+     = \frac{c^2 y(-y^2+x^2-2x^2)}{(x^2+y^2)^3} = -\frac{c^2 y}{(x^2+y^2)^2}.
+\end{align*}
+即
+\[
+\boxed{a_x = -\frac{c^2 x}{(x^2+y^2)^2},\qquad a_y = -\frac{c^2 y}{(x^2+y^2)^2}}
+\]
+
+（2）流线满足微分方程
+\[
+\frac{\dd x}{v_x} = \frac{\dd y}{v_y} \implies \frac{\dd x}{-y} = \frac{\dd y}{x} \implies x\,\dd x + y\,\dd y = 0.
+\]
+积分得流线方程：
+\[
+\boxed{x^2 + y^2 = r^2\text{（以原点为圆心的同心圆簇）}}
+\]
+当 $c > 0$ 时，绕原点逆时针方向流动（点涡流动）。流线示意图如下：
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.85,font=\small]
+\draw[->] (-2.4,0)--(2.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,2.4) node[above]{$y$};
+\foreach \r in {0.6,1.15,1.7}{
+  \draw[blue!70!black,postaction={decorate},decoration={markings,mark=at position 0.12 with {\arrow{>}},mark=at position 0.62 with {\arrow{>}}}] (0,0) circle(\r);
+}
+\fill[white] (0,0) circle(2pt);
+\draw (0,0) circle(2pt);
+\node[below right] at (0.05,-0.05) {$O$};
+\end{tikzpicture}
+\end{center}
+
+（3）由于流动是定常的，流体质元的\textbf{迹线与流线完全重合}，也是以原点 $O$ 为圆心的同心圆（图形同（2））。对于半径为 $r = \sqrt{x^2+y^2}$ 的圆轨道上运动的质元，其切向速率大小为
+\[
+v = \sqrt{v_x^2 + v_y^2} = \frac{|c|}{\sqrt{x^2+y^2}} = \frac{|c|}{r} = \text{常量}.
+\]
+因此质元作\textbf{匀速圆周运动}，无切向加速度，只有指向圆心 $O$ 的向心加速度，其大小为
+\[
+a = \frac{v^2}{r} = \frac{c^2}{r^3}.
+\]
+将指向原点的向心加速度矢量 $\bm a = -a\frac{\bm r}{r} = -\frac{c^2}{r^4}(x\,\hat{\bm i} + y\,\hat{\bm j})$ 分解到 $x, y$ 轴上，得
+\[
+a_x = -\frac{c^2 x}{r^4} = -\frac{c^2 x}{(x^2+y^2)^2},\qquad
+a_y = -\frac{c^2 y}{r^4} = -\frac{c^2 y}{(x^2+y^2)^2},
+\]
+与（1）中用欧拉公式所得结果完全一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-28}{章末习题 · B 组}
+灭火器唧筒向上喷水, 喷口截面 $1.5 \mathrm{~cm}^{2}$ , 喷水的体积流量为 $1 \mathrm{dm}^{3} / \mathrm{s}$ . 有同学估算水柱在 $2 \mathrm{~m}$ 高处的截面积为 $4.35 \mathrm{~cm}^{2}$ , 你认为他是怎样得到这一结果的? 你对他的估算方法有何评论?
+\begin{solution}
+（1）\textbf{该同学的估算方法}：已知喷口面积 $S_0 = 1.5\,\mathrm{cm^2} = 1.5\times10^{-4}\,\mathrm{m^2}$，体积流量 $Q_V = 1\,\mathrm{dm^3/s} = 1.0\times10^{-3}\,\mathrm{m^3/s}$。他首先假设水柱作理想定常流动，忽略空气阻力、黏性与表面张力，并假定水柱各处截面内的流速均匀。于是喷口处流速为
+\[
+v_0 = \frac{Q_V}{S_0} = \frac{1.0\times10^{-3}}{1.5\times10^{-4}}\,\mathrm{m/s} = \frac{20}{3}\,\mathrm{m/s} \approx 6.67\,\mathrm{m/s}.
+\]
+再由机械能守恒（或伯努利方程，因喷口与 $h=2\,\mathrm m$ 处均处于大气压 $p_0$ 下）得 $h = 2\,\mathrm m$ 高处的流速：
+\[
+v = \sqrt{v_0^2 - 2gh} = \sqrt{\left(\frac{20}{3}\right)^2 - 2\times 9.8\times 2}\,\mathrm{m/s} = \sqrt{44.44 - 39.2}\,\mathrm{m/s} \approx 2.29\,\mathrm{m/s}.
+\]
+最后由连续性方程 $Q_V = S v$ 估算 $2\,\mathrm m$ 高处的截面积：
+\[
+S = \frac{Q_V}{v} = \frac{1.0\times10^{-3}}{2.290}\,\mathrm{m^2} \approx 4.37\times10^{-4}\,\mathrm{m^2} = 4.37\,\mathrm{cm^2}.
+\]
+（若取 $g = 9.81\,\mathrm{m/s^2}$ 或中间舍入到 $v \approx 2.3\,\mathrm{m/s}$，则得到 $S = 10/2.3 \approx 4.35\,\mathrm{cm^2}$。）
+
+（2）\textbf{评论}：该估算在理想连续射流模型下是正确的，但在实际中存在明显局限：
+\begin{itemize}
+\item 实际水柱在空气中上升时受\textbf{空气阻力}作用，速度衰减比理想情况更快，且在射流边缘产生湍流卷吸；
+\item 在接近最高点（$H_{\max} = \frac{v_0^2}{2g} \approx 2.27\,\mathrm m$，而 $2\,\mathrm m$ 已经很接近顶点）时，水柱会因为表面张力不稳定性（瑞利-普拉托不稳定性）和空气扰动而\textbf{破裂飞散成水滴}，不再保持连续光滑的整股水柱，因此用连续性方程算得的截面积失去准确几何意义；
+\item 水柱内部存在\textbf{空气阻力导致的剪切}和\textbf{重力减速导致的径向扩散}，水滴下落与上升相互碰撞，实际截面积会远大于理论估算且边界模糊。
+\end{itemize}
+\boxed{\text{方法：}S = Q_V/\sqrt{(Q_V/S_0)^2 - 2gh} \approx 4.35\,\mathrm{cm^2}\text{；局限：未计空气阻力与水柱近顶点飞散破裂。}}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-29}{章末习题 · B 组}
+一个有旋转对称表面的水壶,其对称轴沿竖直方向,在正中间的壶底开一个半径为 $r_{0}$ 的小孔，为使液体从底部小孔流出的过程中壶中液面下降的速率保持不变，试求壶的表面形状。（古代用此漏壶计时。）
+\begin{solution}
+建立圆柱坐标系：原点 $O$ 设在壶底小孔处，$y$ 轴沿对称轴竖直向上，设液面高度 $y$ 处水壶内壁的旋转半径为 $x$（即曲面母线方程为 $y = y(x)$）。
+
+要求液面下降速率为一常量，记为
+\[
+-\frac{\dd y}{\dd t} = v_0 = \text{常量}\quad (v_0 > 0).
+\]
+在液面高度为 $y$ 的瞬时，水面横截面积为 $S(y) = \pi x^2$，小孔面积为 $S_0 = \pi r_0^2$。由托里拆利公式（假设 $S(y) \gg S_0$），小孔流出速率为
+\[
+v = \sqrt{2gy}.
+\]
+由连续性方程，单位时间内水面下降扫过的体积等于小孔流出的体积：
+\[
+\pi x^2 v_0 = \pi r_0^2 \sqrt{2gy}.
+\]
+消去 $\pi$ 并两边平方，解出 $y$ 与 $x$ 的关系：
+\[
+y = \frac{v_0^2}{2g r_0^4}\,x^4.
+\]
+记常量 $k = \frac{v_0^2}{2g r_0^4}$，则水壶内表面的旋转母线方程为四次抛物线：
+\[
+\boxed{y = k x^4\qquad\left(k = \frac{v_0^2}{2gr_0^4}\text{ 为正恒量}\right)}
+\]
+即水壶是由四次曲线 $y = \frac{v_0^2}{2gr_0^4}x^4$ 绕 $y$ 轴旋转一周所形成的旋转体。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-30}{章末习题 · B 组}
+宽度同为 $L$ 的两块无穷大平行平板相距 $2H$，黏度为 $\eta$ 的流体在板间从左端 1 向右端 2 作定常流动，两端的外加压强分别为 $p_{1}, p_{2}$ . 设流体与板接触处流速为零，以两板间的中央位置为原点设置图 6-55 所示的 $x$ 轴，略去流体重力影响，试求流速分布 $v = v(x)$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter6/fig6_55.tex}}\\[4pt]
+{\small 图 6-55（题 6-30）}
+\end{center}
+\begin{solution}
+设流动沿水平向右方向，在两板间取一以中央平面 $x=0$ 为对称面、厚为 $2x$（$0 < x < H$）、沿流动方向长为 $L$、垂直纸面方向单位宽度（记为 $b$）的长方体流体层作为研究对象。
+
+因定常流动且略去重力，该流体层在水平方向受力平衡：
+\begin{itemize}
+\item 两端面压强差产生的向右推动力：$(p_1 - p_2)\cdot 2x b$；
+\item 上、下两表面由外侧较慢流体施加的向左黏滞阻力：$2\cdot \eta b L\left(-\frac{\dd v}{\dd x}\right)$（在 $x > 0$ 区域，流速随 $x$ 增大而减小，故 $\frac{\dd v}{\dd x} < 0$）。
+\end{itemize}
+由平衡条件得
+\[
+(p_1 - p_2)\cdot 2x b = -2\eta b L\frac{\dd v}{\dd x} \implies \frac{\dd v}{\dd x} = -\frac{p_1 - p_2}{\eta L}\,x.
+\]
+对 $x$ 积分，并利用壁面无滑移边界条件 $v(H) = 0$：
+\[
+\int_{v(x)}^{0}\dd v' = -\frac{p_1 - p_2}{\eta L}\int_{x}^{H} x'\,\dd x' \implies v(x) = \frac{p_1 - p_2}{2\eta L}(H^2 - x^2).
+\]
+由对称性，上式对 $-H \le x \le H$ 均成立（偶函数，且 $v(-H) = 0$）。故板间流速分布为
+\[
+\boxed{v(x) = \frac{p_1 - p_2}{2\eta L}(H^2 - x^2)\qquad (-H \le x \le H)}
+\]
+\textbf{物理检查}：流速在板间呈抛物线分布，两板处 $v(\pm H) = 0$，中央平面 $x=0$ 处达到最大流速 $v_{\max} = \frac{p_1-p_2}{2\eta L}H^2$；量纲 $\left[\frac{\mathrm{Pa}\cdot\mathrm{m^2}}{(\mathrm{Pa\cdot s})\cdot\mathrm m}\right] = \mathrm{m/s}$，正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 6-31}{章末习题 · B 组}
+半径分别为 $R_{1}, R_{2} > R_{1}$ 的长圆柱形薄筒竖直同轴放置，两筒间充满密度为 $\rho$ 常量的液体。今使内筒以恒定的角速度 $\omega_{0}$ 绕轴旋转，外筒静止，因液体的黏性，与内筒接触的液体部位均随内筒一起旋转，与外筒接触的液体部位均随外筒一起静止。设液体黏度处处相同，流体已形成稳定的层流结构，密度 $\rho$ 不变，不计重力影响。
+
+(1) 试求流体绕轴旋转角速度 $\omega$ 随径矢 $r$ 的分布函数；
+
+(2) 已知流体中 $r = R_{1}$ 处的压强为 $p_{0}$ ，试求液体压强 $p$ 随 $r$ 的分布函数.
+\begin{solution}
+（1）在稳定层流中，液体各同轴圆柱薄层均以各自的恒定角速度 $\omega(r)$ 绕轴转动。此时相邻液层间的黏滞切应力并非正比于线速度梯度 $\frac{\dd v}{\dd r} = \omega + r\frac{\dd\omega}{\dd r}$，而是正比于\textbf{角速度梯度引起的相对滑动速率}，即
+\[
+\tau(r) = \eta r \frac{\dd\omega}{\dd r}.
+\]
+（因为刚体转动 $\omega = \text{常量}$ 时液层间无相对滑动，切应力必为零。）
+
+考虑半径为 $r$、长度为 $l$ 的圆柱面，其侧面积为 $2\pi r l$，外侧液体通过该圆柱面对内侧液体施加的黏滞力矩大小为
+\[
+M(r) = \tau(r)\cdot(2\pi r l)\cdot r = 2\pi l \eta r^3\frac{\dd\omega}{\dd r}.
+\]
+取两半径 $r$ 与 $r+\dd r$ 之间的同轴薄圆筒液壳为研究对象。因液壳作定常转动，角加速度为零，其内、外表面所受的黏滞力矩必大小相等、方向相反，即 $M(r)$ 与 $r$ 无关，为一常量 $C_1$：
+\[
+2\pi l \eta r^3\frac{\dd\omega}{\dd r} = C_1 \implies \frac{\dd\omega}{\dd r} = \frac{A}{r^3},
+\]
+其中 $A = \frac{C_1}{2\pi l \eta}$ 为待定常数。积分得
+\[
+\omega(r) = -\frac{A}{2r^2} + B.
+\]
+代入无滑移边界条件 $\omega(R_1) = \omega_0$ 和 $\omega(R_2) = 0$：
+\[
+\begin{cases}
+-\dfrac{A}{2R_1^2} + B = \omega_0,\\[8pt]
+-\dfrac{A}{2R_2^2} + B = 0.
+\end{cases}
+\]
+两式相减得
+\[
+\frac{A}{2}\left(\frac{1}{R_2^2} - \frac{1}{R_1^2}\right) = \omega_0 \implies -\frac{A}{2} = \frac{\omega_0 R_1^2 R_2^2}{R_2^2 - R_1^2}.
+\]
+再由第二式得 $B = \frac{A}{2R_2^2} = -\frac{\omega_0 R_1^2}{R_2^2 - R_1^2}$。代回 $\omega(r)$ 得
+\[
+\omega(r) = \omega_0 \frac{R_1^2}{R_2^2 - R_1^2}\left(\frac{R_2^2}{r^2} - 1\right).
+\]
+（2）不计重力影响时，液体微元仅在径向压强梯度提供的向心力作用下绕轴作圆周运动。取半径 $r$ 到 $r+\dd r$、轴向长 $\dd z$、张角 $\dd\varphi$ 的流体微元，径向牛顿第二定律给出
+\[
+\frac{\dd p}{\dd r} = \rho r \omega^2(r).
+\]
+将（1）中的 $\omega(r)$ 代入，从 $r = R_1$（$p = p_0$）积分到任意 $r$（压强 $p(r)$）：
+\begin{align*}
+p(r) - p_0 &= \rho \omega_0^2 \frac{R_1^4}{(R_2^2 - R_1^2)^2}\int_{R_1}^{r} r'\left(\frac{R_2^4}{r'^4} - \frac{2R_2^2}{r'^2} + 1\right)\dd r' \\
+           &= \rho \omega_0^2 \frac{R_1^4}{(R_2^2 - R_1^2)^2}\int_{R_1}^{r}\left(\frac{R_2^4}{r'^3} - \frac{2R_2^2}{r'} + r'\right)\dd r' \\
+           &= \rho \omega_0^2 \frac{R_1^4}{(R_2^2 - R_1^2)^2}\left[-\frac{R_2^4}{2r'^2} - 2R_2^2\ln r' + \frac{r'^2}{2}\right]_{R_1}^{r}.
+\end{align*}
+整理得
+\[
+p(r) = p_0 + \frac{\rho \omega_0^2 R_1^4}{(R_2^2 - R_1^2)^2}\left[\frac{R_2^4}{2}\left(\frac{1}{R_1^2} - \frac{1}{r^2}\right) - 2R_2^2\ln\frac{r}{R_1} + \frac{r^2 - R_1^2}{2}\right].
+\]
+\[
+\boxed{
+\begin{aligned}
+(1)\;&\omega(r) = \omega_0\frac{R_1^2}{R_2^2 - R_1^2}\left(\frac{R_2^2}{r^2} - 1\right),\\[4pt]
+(2)\;&p(r) = p_0 + \frac{\rho\omega_0^2 R_1^4}{(R_2^2 - R_1^2)^2}\left[\frac{R_2^4}{2}\left(\frac{1}{R_1^2} - \frac{1}{r^2}\right) - 2R_2^2\ln\frac{r}{R_1} + \frac{r^2 - R_1^2}{2}\right].
+\end{aligned}
+}
+\]
+\textbf{特例检查}：在 $r = R_1$ 时，$\omega(R_1) = \omega_0$、$p(R_1) = p_0$；在 $r = R_2$ 时，$\omega(R_2) = 0$；当 $R_2 \to \infty$ 时，$\omega(r) \to \omega_0\frac{R_1^2}{r^2}$，正是二维点涡的速度分布规律。
+\end{solution}
+\end{problem}

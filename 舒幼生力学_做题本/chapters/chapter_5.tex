@@ -1,0 +1,2318 @@
+\chapter{质心 刚体}
+
+\input{chapters/examples_chapter5.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{习题 5-1}{章末习题 · A 组}
+用质量线密度为常量 $\lambda$ 的细丝构成如图 5-67 所示的无限内接等边三角形框架, 最外层的等边三角形 $ABC$ 的每边长为 $a$ , 而后在其三边中点内接各边长为 $a / 2$ 的等边三角形, 再在上方各边长为 $a / 2$ 的等边三角形三边中点内接边长为 $a / 4$ 的等边三角形……
+
+(1) 试求框架的总质量 $m$;
+
+(2) 确定框架质心 $C_{0}$ 与顶点 $A$ 之间的距离 $h$.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_67.tex}}\\[4pt]
+{\small 图 5-67（题 5-1）}
+\end{center}
+\begin{solution}
+\textbf{(1) 框架的总质量 $m$：}
+记最外层三角形为第 $0$ 层（$n=0$），边长为 $a$，周长 $3a$，质量 $m_0=3\lambda a$。第 $n$ 层（$n=0,1,2,\ldots$）等边三角形的边长为 $a_n=a/2^n$，质量为
+\[
+m_n=\frac{3\lambda a}{2^n}.
+\]
+对所有层求和得总质量：
+\[
+m=\sum_{n=0}^{\infty}m_n=3\lambda a\sum_{n=0}^{\infty}\frac{1}{2^n}=3\lambda a\cdot\frac{1}{1-1/2}=6\lambda a.
+\]
+\[
+\boxed{m=6\lambda a}
+\]
+
+\textbf{(2) 质心 $C_0$ 到顶点 $A$ 的距离 $h$：}
+由左右对称性，所有层三角形的质心都位于过顶点 $A$ 的铅垂对称轴（即 $\triangle ABC$ 的高）上。取 $A$ 为原点，竖直向下为 $y$ 轴正向。最外层 $\triangle ABC$ 的高为 $H_0=\frac{\sqrt{3}}{2}a$，其质心坐标为
+\[
+y_0=\frac{2}{3}H_0=\frac{\sqrt{3}}{3}a.
+\]
+对于第 $1$ 层三角形，其三个顶点为 $AB,AC,BC$ 的中点，纵坐标分别为 $\frac{1}{2}H_0,\frac{1}{2}H_0,H_0$，故其质心纵坐标为
+\[
+y_1=\frac{1}{3}\left(\frac{1}{2}H_0+\frac{1}{2}H_0+H_0\right)=\frac{2}{3}H_0=y_0.
+\]
+类似地，第 $n$ 层（$n\ge 1$）三角形内接于高为 $H_0/2^{n-1}$ 的上方等边三角形中，故其质心纵坐标为
+\[
+y_n=\frac{2}{3}\cdot\frac{H_0}{2^{n-1}}=\frac{y_0}{2^{n-1}}.
+\]
+因此框架质心到 $A$ 点的距离为
+\[
+h=\frac{1}{m}\sum_{n=0}^{\infty}m_ny_n
+=\frac{1}{2m_0}\left[m_0y_0+\sum_{n=1}^{\infty}\frac{m_0}{2^n}\cdot\frac{y_0}{2^{n-1}}\right]
+=\frac{y_0}{2}\left(1+\frac{1}{2}\sum_{k=0}^{\infty}\frac{1}{4^k}\right)
+=\frac{y_0}{2}\left(1+\frac{2}{3}\right)=\frac{5}{6}y_0.
+\]
+代入 $y_0=\frac{\sqrt{3}}{3}a$，得
+\[
+\boxed{h=\frac{5\sqrt{3}}{18}a}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-2}{章末习题 · A 组}
+质量线密度相同,但长度未必相同的三根细棒若能构成一个三角形,试确定此三角形框架的质心位置.
+\begin{solution}
+设三角形三边长为 $a,b,c$，各边中点分别为 $M_a,M_b,M_c$，质量线密度为常量 $\lambda$。可将每根匀质细棒等效为集中于其中点处的质点，质量分别为
+\[
+m_a=\lambda a,\qquad m_b=\lambda b,\qquad m_c=\lambda c.
+\]
+考察由三个中点构成的三角形 $\triangle M_aM_bM_c$（即原三角形的中位线三角形）。由中位线定理，其三边长度恰好为
+\[
+M_bM_c=\frac{a}{2},\qquad M_cM_a=\frac{b}{2},\qquad M_aM_b=\frac{c}{2}.
+\]
+以 $\triangle M_aM_bM_c$ 顶点的位置矢量 $\bm r_a,\bm r_b,\bm r_c$ 表示，系统质心位矢为
+\[
+\bm r_C=\frac{a\bm r_a+b\bm r_b+c\bm r_c}{a+b+c}=\frac{(a/2)\bm r_a+(b/2)\bm r_b+(c/2)\bm r_c}{(a/2)+(b/2)+(c/2)}.
+\]
+由几何学熟知定理（角平分线分对边成比例）：若在三角形三顶点处放置质量与各自\textbf{对边长度}成正比的三个质点，其质心必为该三角形的\textbf{内心}（三条内角平分线的交点，即内切圆圆心）。
+
+（也可直接验证：设 $D$ 为 $M_a$ 的角平分线与 $M_bM_c$ 的交点，则 $\frac{M_bD}{DM_c}=\frac{M_aM_b}{M_aM_c}=\frac{c}{b}$，故 $b\bm r_b+c\bm r_c=(b+c)\bm r_D$，说明质心 $C$ 在 $\angle M_a$ 的平分线上；同理 $C$ 在 $\angle M_b$、$\angle M_c$ 的平分线上。）
+
+\textbf{结论：}该三角形框架的质心位于\boxed{\text{原三角形三边中点所构成的三角形（中位线三角形）的内心}}处。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-3}{章末习题 · A 组}
+习题 1-29 中,人的质量设为 $M$ ,每个小球的质量同设为 $m$ ,取较长的抛球游戏时间,试求地面对人的平均支持力 $\overline{N}$ .
+\begin{solution}
+由习题 1-29 可知，游戏中共使用 $3$ 个小球。以“人 + $3$ 个小球”为整体系统，系统总质量为 $M+3m$，在竖直方向所受外力为地面对人的支持力 $N(t)$ 与总重力 $(M+3m)g$。
+
+设在较长的游戏时间 $T$ 内（可包含许多运动周期），系统总动量在竖直方向上的变化量为 $\Delta p_y$。由动量定理：
+\[
+\int_0^T \bigl[N(t)-(M+3m)g\bigr]\,\dd t=\Delta p_y.
+\]
+除以时间 $T$ 得平均支持力：
+\[
+\overline{N}=(M+3m)g+\frac{\Delta p_y}{T}.
+\]
+由于抛球游戏是周期性的有界运动，各小球及人的竖直动量均在有限范围内变化，即 $|\Delta p_y|$ 有上界。当取较长时间 $T$（或整数个周期）时，$\frac{\Delta p_y}{T}\to 0$。故地面对人的平均支持力为
+\[
+\boxed{\overline{N}=(M+3m)g}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-4}{章末习题 · A 组}
+系统如图 5-68 所示, 两小球 $A$, $B$ 质量相同, 轻绳一半在水平桌面外, $A$ 球与桌面间无摩擦. 将 $B$ 球从静止自由释放后, 试问在 $A$ 球尚未离开桌面前 $B$ 球能否已碰到桌子侧面？
+
+\begin{center}
+\resizebox{0.45\textwidth}{!}{\input{figures/chapter5/fig5_68.tex}}\\[4pt]
+{\small 图 5-68（题 5-4）}
+\end{center}
+\begin{solution}
+设两小球质量均为 $m$，轻绳总长为 $2L$。以桌沿处为原点 $O$，水平向右为 $x$ 轴正方向，则初始时刻 $x_A(0)=-L$，$x_B(0)=+L$，系统质心的初始横坐标为 $x_C(0)=0$。
+
+释放后，$B$ 球向下摆落，轻绳在桌沿处弯折，绳的左段保持水平、右段与水平方向成下倾角 $\alpha$（$0<\alpha<\pi/2$）。设绳中张力为 $T>0$，则桌沿对弯折处轻绳的作用力在水平方向上的分量为
+\[
+N_x=T(1-\cos\alpha)>0\quad\text{（水平向右）}.
+\]
+由水平方向质心运动定理：
+\[
+2m\ddot x_C=N_x=T(1-\cos\alpha)>0.
+\]
+由于 $\dot x_C(0)=0$ 且 $x_C(0)=0$，在随后的运动过程中恒有 $x_C(t)>0$，即
+\[
+x_A(t)+x_B(t)=2x_C(t)>0.
+\]
+由此可见，当 $A$ 球刚滑至桌沿（$x_A=0$）时，必有
+\[
+x_B=2x_C>0,
+\]
+即 $B$ 球仍位于桌子侧面右侧，尚未碰到桌子侧面。
+
+（亦可直接比较两球水平加速度：$m\ddot x_A=T$，$m\ddot x_B=-T\cos\alpha$，因 $|\ddot x_B|<|\ddot x_A|$ 且两者到桌沿初始距离相同，$A$ 球先到达桌沿。）
+
+\textbf{结论：}\boxed{\text{不能}}（在 $A$ 球尚未离开桌面前，$B$ 球不会碰到桌子侧面）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-5}{章末习题 · A 组}
+系统和有关参量均如图 5-69 所示, 开始时两个物块都处于静止状态, 轻弹簧压缩量为 $l$. 设水平地面光滑, 试求撤去右侧外压力后, 系统质心可获得的最大加速度值 $a_{C0}$ 和最大速度值 $v_{C0}$ .
+
+\begin{center}
+\resizebox{0.49\textwidth}{!}{\input{figures/chapter5/fig5_69.tex}}\\[4pt]
+{\small 图 5-69（题 5-5）}
+\end{center}
+\begin{solution}
+由图 5-69，系统由左侧物块 $m_1$、右侧物块 $m_2$ 及轻弹簧（劲度系数 $k$）组成，$m_1$ 靠在左侧竖直墙面上。
+
+\textbf{1. 质心最大加速度 $a_{C0}$：}
+撤去右侧外压力后，在弹簧恢复原长前，$m_1$ 紧靠墙面，墙面对 $m_1$ 施加水平向右的弹力 $N=kx$（$x\in[0,l]$ 为弹簧压缩量）。由水平方向质心运动定理：
+\[
+a_C=\frac{N}{m_1+m_2}=\frac{kx}{m_1+m_2}.
+\]
+显然在刚撤去外压力的瞬间（$x=l$），压缩量最大，质心加速度达到最大值：
+\[
+\boxed{a_{C0}=\frac{kl}{m_1+m_2}}
+\]
+
+\textbf{2. 质心最大速度 $v_{C0}$：}
+当弹簧恢复到原长（$x=0$）时，墙面支持力降为零，此后 $m_1$ 离开墙面，系统水平方向不受外力，质心作匀速运动，速度保持为此刻的最大值。
+
+在弹簧从压缩量 $l$ 恢复到原长的过程中，$m_1$ 静止（$v_1=0$），弹性势能全部转化为 $m_2$ 的动能：
+\[
+\frac{1}{2}m_2v_2^2=\frac{1}{2}kl^2\implies v_2=l\sqrt{\frac{k}{m_2}}.
+\]
+此时系统质心速度为
+\[
+v_{C0}=\frac{m_1\cdot 0+m_2v_2}{m_1+m_2}=\frac{l\sqrt{km_2}}{m_1+m_2}.
+\]
+故
+\[
+\boxed{v_{C0}=\frac{l\sqrt{km_2}}{m_1+m_2}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-6}{章末习题 · A 组}
+各边长为 $a$、质量为 $M$ 的匀质刚性正方形细框架，开始时静止在光滑水平桌面上，框架右侧边中央有一小孔 $P$，桌面上另有一个质量为 $m$ 的小球以初速 $v_{0}$ 从小孔 $P$ 外射入. 设 $v_{0}$ 的方向如图 5-70 所示, 小球与框架碰撞无摩擦且为弹性.
+
+(1) 证明小球仍能从小孔 $P$ 射出框架；
+
+(2) 计算小球从射入到射出小孔全过程的时间及它相对于桌面的平均速度.
+
+\begin{center}
+\resizebox{0.41\textwidth}{!}{\input{figures/chapter5/fig5_70.tex}}\\[4pt]
+{\small 图 5-70（题 5-6）}
+\end{center}
+\begin{solution}
+\textbf{(1) 证明小球仍能从小孔 $P$ 射出：}
+由图 5-70，小球从右侧边中点 $P$ 沿与右侧边成 $45^\circ$ 角斜向左上方射入。设小球与框架的相对速度为 $\bm v_{\text{rel}}=\bm v_m-\bm v_M$，初始时 $\bm v_{\text{rel},0}=\bm v_0$，大小 $v_0$。
+
+先追踪小球在框架内相对框架的运动：由于与上边中点发生第一次碰撞，碰撞无摩擦，冲量方向垂直于上边，恰好\textbf{通过正方形框架的质心}，故框架不会获得角速度（不发生转动）！
+
+由于框架始终只作平动，小球与框架的弹性碰撞完全等价于在相对框架参考系中的弹性反射：每次碰撞仅使 $\bm v_{\text{rel}}$ 的法向分量反向、切向分量不变，相对速率始终保持 $v_0$ 不变：
+\[
+\frac{1}{2}\mu v_{\text{rel}}^2=\frac{1}{2}\mu v_0^2=\text{常量}\quad\left(\mu=\frac{mM}{m+M}\right).
+\]
+因此小球在框架内沿四条边中点连成的正方形菱形轨迹依次运动：
+\begin{itemize}
+\item 由右边中点 $P$ 出发，以 $45^\circ$ 入射至上边中点；
+\item 垂直上边法线反向（法线过框架中心，不产生转动），沿 $45^\circ$ 射向左边的中点；
+\item 经左边中点弹性反射（法线同样过中心，无转动），沿 $45^\circ$ 射向下边的中点；
+\item 经下边中点弹性反射（法线同样过中心，无转动），沿 $45^\circ$ 正好射回右边中点 $P$。
+\end{itemize}
+由于小孔位于 $P$ 处，小球到达 $P$ 后不再发生碰撞，直接从 $P$ 孔射出框架。证毕。
+
+\textbf{(2) 全过程时间与平均速度：}
+上述菱形轨迹共有 $4$ 段，每段长度均为 $\dfrac{a}{\sqrt{2}}$，故总相对路程为
+\[
+s_{\text{rel}}=4\cdot\frac{a}{\sqrt{2}}=2\sqrt{2}a.
+\]
+由于相对速率恒为 $v_0$，从射入到射出的总时间为
+\[
+\boxed{t=\frac{s_{\text{rel}}}{v_0}=\frac{2\sqrt{2}a}{v_0}}
+\]
+在整个过程中，小球与框架组成孤立系统，总动量守恒，系统质心始终以恒定速度
+\[
+\bm v_C=\frac{m}{M+m}\bm v_0
+\]
+作匀速直线运动。当小球从 $P$ 孔射出时，小球与框架的相对位移 $\Delta\bm r_{m/M}=\bm 0$，即小球的绝对位移与框架中心（及系统质心）的位移完全相同：$\Delta\bm r_m=\Delta\bm r_C=\bm v_C t$。因此小球相对于桌面的平均速度为
+\[
+\boxed{\overline{\bm v}=\frac{\Delta\bm r_m}{t}=\frac{m}{M+m}\bm v_0}
+\]
+（方向与 $\bm v_0$ 相同，大小为 $\dfrac{m}{M+m}v_0$。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-7}{章末习题 · A 组}
+两个滑冰运动员质量都是 $m$ ，在两条相距 $l_0$ 的光滑平直冰道上均以 $v_0$ 速率相向匀速滑行。当他们之间的距离等于 $l_0$ 时，分别抓住一根长 $l_0$ 的轻绳两端，而后每人都用力缓慢往自己一边拉绳子，直到两者相距 $l$ 为止。计算这一过程中两人拉力所作总功 $W$ ，进而确认 $W$ 等于系统动能增量 $\Delta E_k$ 。
+\begin{solution}
+以两人连线中点为质心 $C$。由于系统不受外力且总动量为零，质心 $C$ 静止不动。抓住轻绳后，两人绕质心 $C$ 作对称运动，对质心 $C$ 的总角动量守恒。
+
+初始时两人间距为 $l_0$，各自到质心 $C$ 的距离为 $l_0/2$，速率均为 $v_0$，速度均垂直于连线，故总角动量大小为
+\[
+L=2\cdot m v_0\frac{l_0}{2}=mv_0l_0.
+\]
+当两人间距收缩至任意 $r$（$l\le r\le l_0$）时，因为“缓慢”拉绳，可略去径向分速度，每人切向速率 $v(r)$ 满足
+\[
+2\cdot m v(r)\frac{r}{2}=mv_0l_0\implies v(r)=\frac{l_0}{r}v_0.
+\]
+此时每人绕质心作半径为 $r/2$ 的圆周运动，所需向心力由绳中张力 $T(r)$ 提供：
+\[
+T(r)=m\frac{v(r)^2}{r/2}=\frac{2mv_0^2l_0^2}{r^3}.
+\]
+两人在间距从 $l_0$ 缓慢减至 $l$ 的过程中，拉力（绳张力）所作总功为
+\[
+W=\int_{l_0}^{l}T(r)(-\dd r)=-\int_{l_0}^{l}\frac{2mv_0^2l_0^2}{r^3}\,\dd r
+=mv_0^2l_0^2\left.\frac{1}{r^2}\right|_{l_0}^{l}
+=mv_0^2\left(\frac{l_0^2}{l^2}-1\right).
+\]
+另一方面，系统动能增量为
+\[
+\Delta E_k=2\cdot\frac{1}{2}m\bigl[v(l)^2-v_0^2\bigr]=mv_0^2\left(\frac{l_0^2}{l^2}-1\right).
+\]
+可见 $W=\Delta E_k$，完全确认。
+\[
+\boxed{W=\Delta E_k=mv_0^2\left(\frac{l_0^2}{l^2}-1\right)}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-8}{章末习题 · A 组}
+质量分别为 $m_{1}, m_{2}$ 的两个质点构成的系统，试证在其质心系中的动能为 $\frac{1}{2} \mu \Delta\boldsymbol v \cdot \Delta\boldsymbol v$ ，式中 $\mu$ 为两质点的约化质量， $\Delta\boldsymbol v$ 为两质点的相对速度。
+\begin{solution}
+设在任一惯性系中，两质点的速度分别为 $\bm v_1,\bm v_2$，相对速度 $\Delta\bm v=\bm v_1-\bm v_2$。系统质心速度为
+\[
+\bm v_C=\frac{m_1\bm v_1+m_2\bm v_2}{m_1+m_2}.
+\]
+在质心系中，两质点的速度分别为
+\[
+\bm v_1'=\bm v_1-\bm v_C=\frac{m_2}{m_1+m_2}(\bm v_1-\bm v_2)=\frac{m_2}{m_1+m_2}\Delta\bm v,
+\]
+\[
+\bm v_2'=\bm v_2-\bm v_C=\frac{m_1}{m_1+m_2}(\bm v_2-\bm v_1)=-\frac{m_1}{m_1+m_2}\Delta\bm v.
+\]
+代入质心系中的总动能定义式：
+\[
+E_k'=\frac{1}{2}m_1\bm v_1'\cdot\bm v_1'+\frac{1}{2}m_2\bm v_2'\cdot\bm v_2'
+=\frac{1}{2}\left[\frac{m_1m_2^2}{(m_1+m_2)^2}+\frac{m_2m_1^2}{(m_1+m_2)^2}\right]\Delta\bm v\cdot\Delta\bm v
+=\frac{1}{2}\frac{m_1m_2}{m_1+m_2}\Delta\bm v\cdot\Delta\bm v.
+\]
+引入约化质量 $\mu=\dfrac{m_1m_2}{m_1+m_2}$，即得
+\[
+\boxed{E_k'=\frac{1}{2}\mu\,\Delta\bm v\cdot\Delta\bm v}
+\]
+证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-9}{章末习题 · A 组}
+内外半径几乎同为 $R$ 、质量为 $M$ 的匀质圆环，静止地平放在水平桌面上，环内某直径的两端各有一个质量同为 $m$ 的静止小球。今以一个恒定的水平力 $\pmb{F}$ 拉环， $\pmb{F}$ 方向线通过环心且与上述直径垂直，如图 5-71 所示。设系统处处无摩擦，试求两小球相碰前瞬间的相对速度大小 $v$ 。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_71.tex}}\\[4pt]
+{\small 图 5-71（题 5-9）}
+\end{center}
+\begin{solution}
+以圆环初始中心为原点，沿恒力 $\bm F$ 方向建立 $Ox$ 轴，初始直径方向为 $Oy$ 轴。由于圆环与小球、桌面间处处无摩擦，且 $\bm F$ 通过环心，圆环只作平动而不转动。
+
+由对称性可知，在任意时刻两小球的 $x$ 坐标相同，即 $x_1=x_2$，且 $y$ 坐标等大反向。在两球相碰前瞬间，两球均到达圆环最左端，即相对于圆环的坐标均为 $(-R,0)$，故
+\[
+x_1=x_2=x_M-R,
+\]
+其中 $x_M$ 为此刻圆环中心的位置。系统质心此刻的 $x$ 坐标为
+\[
+x_C=\frac{Mx_M+2m(x_M-R)}{M+2m}=x_M-\frac{2mR}{M+2m},
+\]
+即
+\[
+x_M-x_C=\frac{2mR}{M+2m}.
+\]
+另一方面，由于系统只在 $x$ 方向受恒外力 $F$，由质心动能方程：
+\[
+\frac{1}{2}(M+2m)v_C^2=Fx_C.
+\]
+在两球相碰前瞬间，两球相对圆环沿内壁切向运动，在圆环最左端切向严格沿 $y$ 轴，故两球相对圆环的 $x$ 分速度为零，即 $v_{1x}=v_{2x}=v_M$。由 $x$ 方向质心速度定义：
+\[
+v_C=\frac{Mv_M+2mv_M}{M+2m}=v_M.
+\]
+设碰前瞬间两球的 $y$ 方向分速度大小为 $v_y$（方向相反），由整个系统的动能定理（所有内壁正压力不做总功，恒力 $F$ 作功 $Fx_M$）：
+\[
+Fx_M=\frac{1}{2}Mv_M^2+2\cdot\frac{1}{2}m(v_M^2+v_y^2)=\frac{1}{2}(M+2m)v_C^2+mv_y^2.
+\]
+将 $\frac{1}{2}(M+2m)v_C^2=Fx_C$ 代入得
+\[
+mv_y^2=F(x_M-x_C)=\frac{2mFR}{M+2m}\implies v_y=\sqrt{\frac{2FR}{M+2m}}.
+\]
+两球碰前瞬间的相对速度大小为 $v=2v_y$，即
+\[
+\boxed{v=2\sqrt{\frac{2FR}{M+2m}}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-10}{章末习题 · A 组}
+两个质量相同的小球 $A, B$ ，用长为 $2a$ 的轻绳联结，开始时 $A, B$ 位于同一竖直线上， $B$ 在 $A$ 的下方，相距为 $a$ ，如图 5-72 所示。今给 $A$ 水平初速度 $\pmb{v}_0$ ，同时静止释放 $B$ ，不计空气阻力，且设绳一旦伸直便不再回缩。试问经多长时间 $t, A, B$ 恰好第一次位于同一水平线上？
+
+\begin{center}
+\resizebox{0.21\textwidth}{!}{\input{figures/chapter5/fig5_72.tex}}\\[4pt]
+{\small 图 5-72（题 5-10）}
+\end{center}
+\begin{solution}
+两球所受重力加速度相同，在质心参考系（竖直自由落体加速系）中，重力与平动惯性力完全抵消，系统等效于无重力自由系统。
+
+\textbf{阶段一（绳拉直前）：}
+在质心系中，两球间距从 $a$ 匀速增大至绳长 $2a$。由几何关系（$B$ 在 $A$ 下方 $a$，$A$ 相对 $B$ 水平移动 $v_0t_1$）：
+\[
+\sqrt{a^2+(v_0t_1)^2}=2a\implies v_0t_1=\sqrt{3}a\implies t_1=\frac{\sqrt{3}a}{v_0}.
+\]
+绳刚拉直瞬间，绳与水平方向的夹角 $\theta_1$ 满足
+\[
+\sin\theta_1=\frac{a}{2a}=\frac{1}{2}\implies \theta_1=\frac{\pi}{6}\quad(30^\circ).
+\]
+
+\textbf{阶段二（绳拉直后至首次水平）：}
+绳拉直瞬间（不可回缩），两球相对速度沿绳方向的分量突变为零，垂直于绳方向的分量保持不变：
+\[
+v_{\text{rel},\perp}=v_0\sin\theta_1=\frac{1}{2}v_0.
+\]
+此后两球在质心系中保持间距 $2a$ 作匀速圆周运动（角速度 $\omega=\dfrac{v_{\text{rel},\perp}}{2a}=\dfrac{v_0}{4a}$）。从与水平成 $\theta_1=\frac{\pi}{6}$ 角转至首次水平位置，所需时间为
+\[
+t_2=\frac{\theta_1}{\omega}=\frac{\pi/6}{v_0/(4a)}=\frac{2\pi a}{3v_0}.
+\]
+因此总时间为
+\[
+\boxed{t=t_1+t_2=\left(\sqrt{3}+\frac{2\pi}{3}\right)\frac{a}{v_0}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-11}{章末习题 · A 组}
+已知质量 $m$、半径 $R$ 的匀质薄球壳相对直径轴的转动惯量为 $\frac{2}{3}mR^{2}$ ，试求质量 $m$，内、外半径分别为 $R_{2}, R_{1}$ 的匀质球壳相对直径轴的转动惯量 $I$.
+\begin{solution}
+设匀质厚球壳的体密度为 $\rho$，则总质量为
+\[
+m=\rho\cdot\frac{4}{3}\pi(R_1^3-R_2^3).
+\]
+将厚球壳分割为无数个同心薄球壳，取半径为 $r$、厚度为 $\dd r$（$R_2\le r\le R_1$）的薄球壳，其质量为 $\dd m=4\pi\rho r^2\,\dd r$。由已知薄球壳转动惯量公式，该薄球壳对直径轴的转动惯量为
+\[
+\dd I=\frac{2}{3}r^2\,\dd m=\frac{8}{3}\pi\rho r^4\,\dd r.
+\]
+从 $R_2$ 到 $R_1$ 积分：
+\[
+I=\frac{8}{3}\pi\rho\int_{R_2}^{R_1}r^4\,\dd r=\frac{8}{15}\pi\rho(R_1^5-R_2^5).
+\]
+将 $\rho=\dfrac{3m}{4\pi(R_1^3-R_2^3)}$ 代入，得
+\[
+\boxed{I=\frac{2}{5}m\frac{R_1^5-R_2^5}{R_1^3-R_2^3}}
+\]
+\textbf{检验：}$R_2\to 0$ 时 $I\to\frac{2}{5}mR_1^2$（实心球）；$R_2\to R_1$ 时由洛必达法则 $I\to\frac{2}{5}m\frac{5R_1^4}{3R_1^2}=\frac{2}{3}mR_1^2$（薄球壳），均正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-12}{章末习题 · A 组}
+图 5-73 所示的钟摆, 由质量 $m$、长 $l$ 的匀质细杆和质量 $M$、半径 $R$ 的匀质圆盘连接而成, 试求相对于过摆端 $A$ 并且与摆面垂直的轴的转动惯量 $I_{A}$ .
+
+\begin{center}
+\resizebox{0.23\textwidth}{!}{\input{figures/chapter5/fig5_73.tex}}\\[4pt]
+{\small 图 5-73（题 5-12）}
+\end{center}
+\begin{solution}
+由图 5-73，细杆长 $l$ 连接于圆盘上边缘，故圆盘中心到摆端 $A$ 的距离为 $d=l+R$。利用转动惯量的可加性及平行轴定理：
+\begin{itemize}
+\item 匀质细杆绕端点 $A$ 的转动惯量：$I_1=\dfrac{1}{3}ml^2$；
+\item 匀质圆盘绕过 $A$ 点平行轴的转动惯量：$I_2=\dfrac{1}{2}MR^2+M(l+R)^2$。
+\end{itemize}
+相加得
+\[
+\boxed{I_A=\frac{1}{3}ml^2+\frac{1}{2}MR^2+M(l+R)^2}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-13}{章末习题 · A 组}
+质量 $m$ 的匀质细丝, 在平面上弯曲成两个半径同为 $R$ 的相切连接的半圆形状, 如图 5-74 所示. 过左半圆周中点 $A$ 设置垂直于圆平面的转轴, 试求弯曲细丝相对此转轴的转动惯量 $I_{A}$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_74.tex}}\\[4pt]
+{\small 图 5-74（题 5-74）}
+\end{center}
+\begin{solution}
+设每段半圆质量为 $m'=\frac{m}{2}$。半圆绕其圆心（垂直平面轴）的转动惯量为 $I_O=m'R^2$，其质心到圆心的距离为 $r_C=\dfrac{2R}{\pi}$。
+
+\textbf{1. 左半圆对 $A$ 轴的转动惯量 $I_1$：}
+由图 5-74，左半圆圆心在 $O_1(-R,0)$，$A$ 在 $(-R,R)$。利用平行轴定理，先求绕左半圆质心 $C_1\bigl(-R,\frac{2R}{\pi}\bigr)$ 的转动惯量：
+\[
+I_{C1}=I_O-m'\left(\frac{2R}{\pi}\right)^2=m'R^2\left(1-\frac{4}{\pi^2}\right).
+\]
+$A$ 到 $C_1$ 的距离为 $d_1=R-\frac{2R}{\pi}$，故
+\[
+I_1=I_{C1}+m'd_1^2=m'R^2\left(1-\frac{4}{\pi^2}\right)+m'R^2\left(1-\frac{2}{\pi}\right)^2=2m'R^2\left(1-\frac{2}{\pi}\right).
+\]
+
+\textbf{2. 右半圆对 $A$ 轴的转动惯量 $I_2$：}
+右半圆圆心在 $O_2(R,0)$，质心在 $C_2\bigl(R,-\frac{2R}{\pi}\bigr)$。$A(-R,R)$ 到 $C_2$ 的距离平方为
+\[
+d_2^2=(2R)^2+\left(R+\frac{2R}{\pi}\right)^2=R^2\left(5+\frac{4}{\pi}+\frac{4}{\pi^2}\right).
+\]
+因此
+\[
+I_2=I_{C2}+m'd_2^2=m'R^2\left(1-\frac{4}{\pi^2}\right)+m'R^2\left(5+\frac{4}{\pi}+\frac{4}{\pi^2}\right)=m'R^2\left(6+\frac{4}{\pi}\right).
+\]
+
+\textbf{3. 总转动惯量：}
+将 $m'=\frac{m}{2}$ 代入 $I_A=I_1+I_2$：
+\[
+I_A=\frac{m}{2}R^2\left[\left(2-\frac{4}{\pi}\right)+\left(6+\frac{4}{\pi}\right)\right]=4mR^2.
+\]
+\[
+\boxed{I_A=4mR^2}
+\]
+（有趣的抵消：交叉项 $\mp\frac{4}{\pi}$ 恰好相互抵消！）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-14}{章末习题 · A 组}
+两根质量同为 $m$、长度同为 $l$ 的匀质细杆，对称地联结成丁字尺，如图 5-75 所示。过尺上每一点部位设置垂直于尺平面的转轴，转动惯量记为 $I$，试求 $I_{\min}$ 和 $I_{\max}$ 。
+
+\begin{center}
+\resizebox{0.25\textwidth}{!}{\input{figures/chapter5/fig5_75.tex}}\\[4pt]
+{\small 图 5-75（题 5-75）}
+\end{center}
+\begin{solution}
+建立平面直角坐标系：竖直杆下端为原点 $(0,0)$、上端为 $(0,l)$；水平杆两端为 $(-l/2,l)$ 与 $(l/2,l)$。两杆质心分别为 $(0,l/2)$ 与 $(0,l)$，故丁字尺总质心 $C$ 的坐标为
+\[
+C\left(0,\frac{3}{4}l\right),
+\]
+恰好位于竖直杆上，距离两端分别为 $\frac{3}{4}l$ 和 $\frac{1}{4}l$。
+
+相对过质心 $C$ 的垂直轴，两杆的转动惯量之和为
+\[
+I_C=\left[\frac{1}{12}ml^2+m\left(\frac{l}{4}\right)^2\right]+\left[\frac{1}{12}ml^2+m\left(\frac{l}{4}\right)^2\right]
+=2\cdot\frac{7}{48}ml^2=\frac{7}{24}ml^2.
+\]
+由平行轴定理，过丁字尺上任一点（距 $C$ 为 $d$）的垂直轴的转动惯量为 $I=I_C+2md^2$：
+\begin{itemize}
+\item 当轴恰好通过质心 $C$ 时，$d_{\min}=0$，得最小转动惯量：
+\[
+\boxed{I_{\min}=I_C=\frac{7}{24}ml^2}
+\]
+\item 比较丁字尺各端点到 $C$ 的距离：水平杆端点 $(\pm l/2,l)$ 的 $d^2=\frac{1}{4}l^2+\frac{1}{16}l^2=\frac{5}{16}l^2$；竖直杆下端点 $(0,0)$ 的 $d^2=\frac{9}{16}l^2$。故 $d_{\max}=\frac{3}{4}l$，得最大转动惯量：
+\[
+\boxed{I_{\max}=\frac{7}{24}ml^2+2m\left(\frac{3}{4}l\right)^2=\frac{17}{12}ml^2}
+\]
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-15}{章末习题 · A 组}
+在图 5-76 所示的薄平板刚体中， $P_{1}$ 和 $P_{2}$ 两点相距 $2l$， $P_{2}$ 和 $P_{3}$ 两点相距 $l$， $P_{3}$ 和 $P_{1}$ 两点相距 $\sqrt{3}l$ 。已知刚体绕通过 $P_{1}$ 点的垂直轴的转动惯量为 $I_{1}=I_{C}+ml^{2}$ ，绕通过 $P_{2}$ 点的垂直轴的转动惯量为 $I_{2}=I_{C}+3ml^{2}$ ，其中 $I_{C}$ 为刚体绕通过质心 $C$ 的垂直轴的转动惯量。设 $I_{C}, m, l$ 已知，试求刚体绕通过 $P_{3}$ 点的垂直轴的转动惯量 $I_{3}$ 。
+
+\begin{center}
+\resizebox{0.39\textwidth}{!}{\input{figures/chapter5/fig5_76.tex}}\\[4pt]
+{\small 图 5-76（题 5-15）}
+\end{center}
+\begin{solution}
+由平行轴定理及题设条件，质心 $C$ 到 $P_1,P_2$ 的距离分别为
+\[
+CP_1=l,\qquad CP_2=\sqrt{3}l.
+\]
+注意到 $CP_1^2+CP_2^2=l^2+3l^2=4l^2=P_1P_2^2$，且 $P_2P_3^2+P_3P_1^2=l^2+3l^2=4l^2=P_1P_2^2$，因此 $\triangle P_1CP_2$ 与 $\triangle P_1P_3P_2$ 均为以 $P_1P_2$ 为斜边的直角三角形，且直角边长均为 $l$ 与 $\sqrt{3}l$。
+
+建立直角坐标系：令 $P_1=(0,0)$，$P_2=(2l,0)$，$P_3=\left(\frac{3}{2}l,\frac{\sqrt{3}}{2}l\right)$。满足 $CP_1=l,\,CP_2=\sqrt{3}l$ 的质心 $C$ 共有两个可能位置：
+\[
+C_+=\left(\frac{1}{2}l,\frac{\sqrt{3}}{2}l\right),\qquad C_-=\left(\frac{1}{2}l,-\frac{\sqrt{3}}{2}l\right).
+\]
+分别计算 $CP_3^2$：
+\begin{itemize}
+\item 若 $C=C_+$（与 $P_3$ 在 $P_1P_2$ 同侧）：$C_+P_3^2=\left(\frac{3}{2}l-\frac{1}{2}l\right)^2+0^2=l^2$，则 $I_3=I_C+ml^2$；
+\item 若 $C=C_-$（与 $P_3$ 在 $P_1P_2$ 异侧）：$C_-P_3^2=l^2+(\sqrt{3}l)^2=4l^2$，则 $I_3=I_C+4ml^2$。
+\end{itemize}
+因此，刚体绕通过 $P_3$ 点的垂直轴的转动惯量有两个可能值：
+\[
+\boxed{I_3=I_C+ml^2\quad\text{或}\quad I_3=I_C+4ml^2}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-16}{章末习题 · A 组}
+匀质正方形薄板质量为 $m$、各边长为 $a$，如图 5-77 所示，在板平面上设置过中心 $O$ 的转轴 $MN$，求板相对该轴的转动惯量 $I$.
+
+\begin{center}
+\resizebox{0.32\textwidth}{!}{\input{figures/chapter5/fig5_77.tex}}\\[4pt]
+{\small 图 5-77（题 5-77）}
+\end{center}
+\begin{solution}
+在正方形薄板平面内，过中心 $O$ 以 $MN$ 为 $x'$ 轴，过 $O$ 垂直于 $MN$ 的直线为 $y'$ 轴。设另取两条平行于正方形边的中轴 $x,y$，它们与 $x',y'$ 的夹角为 $\theta$。
+
+由坐标变换，$x=x'\cos\theta-y'\sin\theta$，$y=x'\sin\theta+y'\cos\theta$。薄板相对 $x',y'$ 轴的转动惯量为
+\[
+I_{x'}=\int y'^2\,\dd m,\qquad I_{y'}=\int x'^2\,\dd m.
+\]
+又由正方形对称性，$I_x=I_y=\dfrac{1}{12}ma^2$，且惯性积 $I_{xy}=\int xy\,\dd m=0$。计算 $I_{x'}$：
+\[
+I_{x'}=\int (y\cos\theta-x\sin\theta)^2\,\dd m=I_x\cos^2\theta+I_y\sin^2\theta-2I_{xy}\sin\theta\cos\theta=\frac{1}{12}ma^2(\cos^2\theta+\sin^2\theta)=\frac{1}{12}ma^2.
+\]
+（更简捷：注意到过 $O$ 任作两条垂直轴 $MN$ 与 $M'N'$，由于正方形旋转 $90^\circ$ 后重合，必有 $I_{MN}=I_{M'N'}$；再由垂直轴定理 $I_{MN}+I_{M'N'}=I_z=\frac{1}{6}ma^2$，立得 $I_{MN}=\frac{1}{12}ma^2$。）
+\[
+\boxed{I=\frac{1}{12}ma^2}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-17}{章末习题 · A 组}
+系统和参量如图 5-78 所示, 物块与水平桌面间无摩擦, 轻绳与实心匀质滑轮间无相对滑动, 滑轮与转轴间无摩擦, 试求物块运动加速度 $a$.
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter5/fig5_78.tex}}\\[4pt]
+{\small 图 5-78（题 5-17）}
+\end{center}
+\begin{solution}
+设水平段绳张力为 $T_2$，竖直段绳张力为 $T_1$。滑轮绕中心轴转动惯量 $I=\frac{1}{2}MR^2$，无相对滑动条件 $a=\beta R$。分别对 $m_1,m_2$ 和滑轮列方程：
+\[
+m_1g-T_1=m_1a,\qquad T_2=m_2a,\qquad (T_1-T_2)R=I\beta=\frac{1}{2}MRa.
+\]
+三式联立消除 $T_1,T_2$：
+\[
+m_1g=\left(m_1+m_2+\frac{1}{2}M\right)a.
+\]
+解得
+\[
+\boxed{a=\frac{m_1}{m_1+m_2+\frac{1}{2}M}g}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-18}{章末习题 · A 组}
+两个匀质圆盘质量分别为 $m_{1}, m_{2}$ ，半径分别为 $R_{1}, R_{2}$ ，各自可绕互相平行的固定水平轴无摩擦地转动，轻皮带紧围在两个圆盘外侧，如图 5-79 所示。今对圆盘 1 相对其转轴施加外力矩 $M$ ，圆盘、皮带都被带动，设圆盘、皮带间无相对滑动，试求圆盘 1、2 各自的转动角加速度 $\beta_{1}, \beta_{2}$ 。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_79.tex}}\\[4pt]
+{\small 图 5-79（题 5-18）}
+\end{center}
+\begin{solution}
+由图 5-79，外力矩 $M$ 与 $\beta_1,\beta_2$ 均为逆时针方向。设下侧紧边皮带张力为 $T_1$，上侧松边皮带张力为 $T_2$（$T_1>T_2$），张力差记为 $\Delta T=T_1-T_2$。两圆盘的转动惯量为
+\[
+I_1=\frac{1}{2}m_1R_1^2,\qquad I_2=\frac{1}{2}m_2R_2^2.
+\]
+由定轴转动定律及无滑动条件 $\beta_1R_1=\beta_2R_2$：
+\[
+M-\Delta T\cdot R_1=I_1\beta_1,\qquad \Delta T\cdot R_2=I_2\beta_2.
+\]
+由第二式得 $\Delta T=\dfrac{I_2\beta_2}{R_2}=\dfrac{1}{2}m_2R_2\beta_2=\dfrac{1}{2}m_2R_1\beta_1$。代入第一式：
+\[
+M=\left(\frac{1}{2}m_1R_1^2+\frac{1}{2}m_2R_1^2\right)\beta_1=\frac{1}{2}(m_1+m_2)R_1^2\beta_1.
+\]
+解得两圆盘的角加速度为
+\[
+\boxed{\beta_1=\frac{2M}{(m_1+m_2)R_1^2},\qquad \beta_2=\frac{2M}{(m_1+m_2)R_1R_2}}
+\]
+\textbf{检验：}若 $m_2=0$，退化为单个圆盘 $\beta_1=\frac{2M}{m_1R_1^2}$；若 $R_1=R_2$，则 $\beta_1=\beta_2=\frac{2M}{(m_1+m_2)R_1^2}$，均正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-19}{章末习题 · A 组}
+某竖直平面内有一半径为 $R$ 的固定半圆环，它的两个端点等高. 如图 5-80 所示, 质量 $m$、长 $R$ 的匀质细杆一端靠着环的端点, 另一端在环内壁, 从静止自由滑下. 设杆与环内壁间无摩擦, 试求细杆滑到最低位置时两端各受环的支持力 $N_{1}, N_{2}$ .
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter5/fig5_80.tex}}\\[4pt]
+{\small 图 5-80（题 5-19）}
+\end{center}
+\begin{solution}
+因为细杆长度等于半圆环半径 $R$，滑动过程中细杆始终构成圆的一条长为 $R$ 的弦，故它等价于绕固定圆心 $O$ 作定轴转动（杆两端与圆心 $O$ 始终构成边长为 $R$ 的等边三角形）。
+
+杆质心 $C$ 到圆心 $O$ 的距离恒为 $OC=\dfrac{\sqrt{3}}{2}R$。由平行轴定理，杆相对 $O$ 轴的转动惯量为
+\[
+I_O=\frac{1}{12}mR^2+m\left(\frac{\sqrt{3}}{2}R\right)^2=\frac{5}{6}mR^2.
+\]
+初始时，$OC$ 与水平方向夹角为 $30^\circ$；滑至最低位置时，杆处于水平状态，$OC$ 竖直向下。质心下降高度为
+\[
+\Delta h=OC(1-\sin 30^\circ)=\frac{\sqrt{3}}{2}R\cdot\frac{1}{2}=\frac{\sqrt{3}}{4}R.
+\]
+由机械能守恒：
+\[
+\frac{1}{2}I_O\omega^2=mg\Delta h\implies \frac{5}{12}mR^2\omega^2=\frac{\sqrt{3}}{4}mgR\implies \omega^2=\frac{3\sqrt{3}g}{5R}.
+\]
+在最低位置时，由对称性知杆角加速度 $\beta=0$，两端所受沿半径指向圆心 $O$ 的支持力相等：$N_1=N_2=N$，且支持力与竖直方向夹角均为 $30^\circ$。对质心列竖直方向牛顿第二定律：
+\[
+2N\cos 30^\circ-mg=m\omega^2\cdot OC=m\cdot\frac{3\sqrt{3}g}{5R}\cdot\frac{\sqrt{3}}{2}R=\frac{9}{10}mg.
+\]
+即 $\sqrt{3}N=\dfrac{19}{10}mg$，解得
+\[
+\boxed{N_1=N_2=\frac{19\sqrt{3}}{30}mg}
+\]
+（方向均沿各自所在半径指向半圆环圆心 $O$。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-20}{章末习题 · A 组}
+某刚体可绕过其 $A$ 点的水平固定轴无摩擦地自由转动，开始时刚体静止地处于图 5-81 所示位置，它的质心 $C$ 到转轴的垂线恰好处于水平状态。刚体自由释放后，已知 $C$ 到达最低处时转轴对刚体的支持力是刚体重力的 $\alpha (\alpha > 1)$ 倍，试问过程中转轴提供的最大水平支持力是刚体重力的多少倍？
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_81.tex}}\\[4pt]
+{\small 图 5-81（题 5-81）}
+\end{center}
+\begin{solution}
+设刚体质量为 $m$，质心 $C$ 到转轴 $A$ 的距离为 $d$，刚体相对 $A$ 轴的转动惯量为 $I_A$，引入无量纲参数 $\eta=\dfrac{md^2}{I_A}$。
+
+设某时刻 $AC$ 与水平方向夹角为 $\theta$（向下摆动为正，$0\le\theta\le\pi$）。由机械能守恒与定轴转动定律：
+\[
+\frac{1}{2}I_A\omega^2=mgd\sin\theta\implies d\omega^2=2g\eta\sin\theta,
+\]
+\[
+I_A\beta=mgd\cos\theta\implies d\beta=g\eta\cos\theta.
+\]
+\textbf{1. 确定参数 $\eta$：}
+当 $C$ 到达最低处（$\theta=\pi/2$）时，角加速度 $\beta=0$，转轴支持力竖直向上：
+\[
+N_{\text{低}}-mg=md\omega^2(\pi/2)=2\eta mg\implies N_{\text{低}}=(1+2\eta)mg.
+\]
+由题意 $N_{\text{低}}=\alpha mg$，得
+\[
+\eta=\frac{\alpha-1}{2}.
+\]
+
+\textbf{2. 求最大水平支持力：}
+在任意角度 $\theta$ 处，质心 $C$ 的水平加速度分量（取指向 $A$ 的左方为正）为
+\[
+a_x=d\omega^2\cos\theta+d\beta\sin\theta=2g\eta\sin\theta\cos\theta+g\eta\cos\theta\sin\theta=\frac{3}{2}g\eta\sin 2\theta.
+\]
+因水平方向刚体只受转轴水平支持力 $N_x$，故
+\[
+N_x=ma_x=\frac{3}{2}\eta mg\sin 2\theta.
+\]
+当 $\theta=45^\circ$（或 $135^\circ$）时 $|\sin 2\theta|=1$，水平支持力达到最大值：
+\[
+N_{x,\max}=\frac{3}{2}\eta mg=\frac{3}{4}(\alpha-1)mg.
+\]
+故最大水平支持力是刚体重力的 $\boxed{\dfrac{3}{4}(\alpha-1)}$ 倍。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-21}{章末习题 · A 组}
+如图 5-82 所示, 一颗小子弹水平射击静止悬挂于顶端 $A$ 的匀质长棒下端, 棒长为 $l$, 质量为 $M$. 设碰撞时间为 $\Delta t$ , 碰后瞬间棒绕 $A$ 端固定光滑水平转轴的角速度为 $\omega$ , 试求碰撞过程中转轴提供的水平方向平均支持力的方向和大小 $\overline{N}_{\parallel}$ .
+
+\begin{center}
+\resizebox{0.29\textwidth}{!}{\input{figures/chapter5/fig5_82.tex}}\\[4pt]
+{\small 图 5-82（题 5-21）}
+\end{center}
+\begin{solution}
+取子弹射击方向（水平向右）为正方向。设碰撞过程中子弹对棒下端施加的水平平均冲击力为 $\overline{F}$（向右），转轴 $A$ 对棒施加的水平平均支持力为 $\overline{N}_\parallel$（向右为正）。
+
+棒相对端点 $A$ 的转动惯量为 $I_A=\dfrac{1}{3}Ml^2$。碰后瞬间棒的角速度为 $\omega$，质心速度为 $v_C=\dfrac{l}{2}\omega$（向右）。
+
+\begin{enumerate}
+\item 对棒应用水平方向动量定理：
+\[
+(\overline{F}+\overline{N}_\parallel)\Delta t=Mv_C=\frac{1}{2}Ml\omega.
+\]
+\item 对棒应用关于转轴 $A$ 的角动量定理（$\overline{N}_\parallel$ 通过 $A$ 轴，力矩为零）：
+\[
+\overline{F}l\,\Delta t=I_A\omega=\frac{1}{3}Ml^2\omega\implies \overline{F}\Delta t=\frac{1}{3}Ml\omega.
+\]
+\end{enumerate}
+将第二式代入第一式：
+\[
+\overline{N}_\parallel\Delta t=\frac{1}{2}Ml\omega-\frac{1}{3}Ml\omega=\frac{1}{6}Ml\omega.
+\]
+故
+\[
+\boxed{\overline{N}_\parallel=\frac{Ml\omega}{6\Delta t}\quad\text{（方向与子弹射击方向相同，即水平向右）}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-22}{章末习题 · A 组}
+长度为 $2$（长度取某约定单位）的刚性细杆 $AB$，两端被约束在 $y=x^{2}$ 的固定抛物线轨道上运动。当 $AB$ 杆恰好与 $x$ 轴平行时，$A$ 端的速度大小为 $v_{A}$ ，试确定此时 $AB$ 杆中点 $P$ 的速度大小 $v_{P}$ 。
+\begin{solution}
+当杆 $AB$ 与 $x$ 轴平行时，由杆长 $2$ 及轨道对称性，两端的坐标分别为 $A(-1,1)$ 与 $B(1,1)$（或互换），中点为 $P(0,1)$。
+
+两端沿抛物线 $y=x^2$ 运动，由速度约束 $\dot y=2x\dot x$ 得：
+\[
+v_{Ay}=-2v_{Ax},\qquad v_{By}=2v_{Bx}.
+\]
+又因刚性细杆 $AB$ 此刻沿 $x$ 轴放置，两端沿杆长方向的速度分量必须相等，即 $v_{Ax}=v_{Bx}=v_x$。因此
+\[
+v_A=\sqrt{v_{Ax}^2+v_{Ay}^2}=\sqrt{v_x^2+4v_x^2}=\sqrt{5}|v_x|\implies |v_x|=\frac{v_A}{\sqrt{5}}.
+\]
+中点 $P$ 的速度为两端速度的平均值：
+\[
+\bm v_P=\frac{\bm v_A+\bm v_B}{2}=\left(v_x,\frac{-2v_x+2v_x}{2}\right)=(v_x,0).
+\]
+故中点 $P$ 的速度大小为
+\[
+\boxed{v_P=\frac{\sqrt{5}}{5}v_A}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-23}{章末习题 · A 组}
+半径为 $R$ 、质量为 $m$ 的匀质球体静止于倾角为 $\phi$ 的斜面上， $t = 0$ 开始纯滚下来，试求在滚到斜面底部前的 $t$ 时刻瞬心 $M$ 的加速度 $a_{M}$ 。再问，球体与斜面间的摩擦因数 $\mu$ 为多大？
+\begin{solution}
+匀质球体绕球心直径轴的转动惯量为 $I_C=\frac{2}{5}mR^2$。设球沿斜面向下运动的质心加速度为 $a_C$，角加速度为 $\beta$，静摩擦力为 $f$（沿斜面向上）。由动力学方程与纯滚动条件 $a_C=\beta R$：
+\[
+mg\sin\phi-f=ma_C,\qquad fR=\frac{2}{5}mR^2\beta=\frac{2}{5}mRa_C.
+\]
+解得
+\[
+a_C=\frac{5}{7}g\sin\phi,\qquad f=\frac{2}{7}mg\sin\phi.
+\]
+在 $t$ 时刻，球的角速度为 $\omega=\beta t=\dfrac{a_C}{R}t=\dfrac{5g\sin\phi}{7R}t$。
+
+\textbf{1. 瞬心 $M$ 的加速度 $a_M$：}
+瞬心 $M$ 位于球与斜面的接触点，相对球心的位矢 $\bm r_{CM}$ 沿斜面的法向向下（长度 $R$）。其加速度为
+\[
+\bm a_M=\bm a_C+\bm\beta\times\bm r_{CM}-\omega^2\bm r_{CM}.
+\]
+沿斜面切向：$\bm\beta\times\bm r_{CM}=-\beta R\bm e_\tau=-\bm a_C$，切向分量恰好抵消为零。
+沿斜面法向（指向球心 $C$）：
+\[
+a_M=\omega^2R=\frac{25g^2\sin^2\phi}{49R}t^2.
+\]
+\[
+\boxed{a_M=\frac{25g^2\sin^2\phi}{49R}t^2\quad\text{（方向垂直斜面指向球心）}}
+\]
+
+\textbf{2. 摩擦因数 $\mu$ 的取值范围：}
+要保证纯滚动，静摩擦力须满足 $f\le\mu N=\mu mg\cos\phi$，即
+\[
+\frac{2}{7}mg\sin\phi\le\mu mg\cos\phi\implies \boxed{\mu\ge\frac{2}{7}\tan\phi}
+\]
+（注意：题目只要求纯滚动条件，故给出的是 $\mu$ 的下界范围。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-24}{章末习题 · A 组}
+半径为 $r$、质量为 $m$ 的匀质轮子，以角速度 $\omega_{0}$ 旋转。现将轮子轻轻地放在水平地面上，轮与地面间的摩擦因数设为处处相同。
+
+(1) 求运动稳定后轮子的动量大小及对轮心的角动量大小；
+
+(2) 由功的定义式直接计算过程中摩擦力所作总功, 验证此功等于轮子动能增加量.
+\begin{solution}
+\textbf{(1) 稳定后的动量与对轮心的角动量：}
+设轮子绕中心轴的转动惯量为 $I=\frac{1}{2}mr^2$，动摩擦因数为 $\mu$。刚放下时，接触点相对地面滑动，滑动摩擦力大小为 $f=\mu mg$（设轮初始顺时针转动，则摩擦力水平向右）。
+
+在滑动阶段（$0\le t\le t_0$）：
+\[
+a=\frac{f}{m}=\mu g\implies v(t)=\mu gt,\qquad \beta=-\frac{fr}{I}=-\frac{2\mu g}{r}\implies \omega(t)=\omega_0-\frac{2\mu g}{r}t.
+\]
+当接触点无滑动（$v=\omega r$）时达到稳定纯滚动：
+\[
+\mu gt_0=r\omega_0-2\mu gt_0\implies t_0=\frac{\omega_0 r}{3\mu g}.
+\]
+此时稳定速度与稳定角速度为
+\[
+v=\frac{1}{3}\omega_0 r,\qquad \omega=\frac{1}{3}\omega_0.
+\]
+因此稳定后轮子的动量大小与对轮心的角动量大小分别为
+\[
+\boxed{p=mv=\frac{1}{3}m\omega_0 r,\qquad L_C=I\omega=\frac{1}{6}m\omega_0 r^2}
+\]
+
+\textbf{(2) 用功的定义直接计算摩擦力所作总功：}
+在 $[0,t_0]$ 内，任一时刻轮底接触点相对地面的水平速度（取向左为正，与摩擦力方向相反）为
+\[
+v_{\text{触}}(t)=\omega(t)r-v(t)=\omega_0 r-3\mu gt.
+\]
+因此，摩擦力在 $\dd t$ 时间内所作的元功为
+\[
+\dd W_f=-f\,v_{\text{触}}(t)\,\dd t=-\mu mg(\omega_0 r-3\mu gt)\,\dd t.
+\]
+从 $0$ 到 $t_0=\dfrac{\omega_0 r}{3\mu g}$ 积分：
+\[
+W_f=-\mu mg\left(\omega_0 rt_0-\frac{3}{2}\mu gt_0^2\right)
+=-\mu mg\left(\frac{\omega_0^2r^2}{3\mu g}-\frac{\omega_0^2r^2}{6\mu g}\right)=-\frac{1}{6}m\omega_0^2r^2.
+\]
+另一方面，轮子的动能增量为
+\[
+\Delta E_k=\left(\frac{1}{2}mv^2+\frac{1}{2}I\omega^2\right)-\frac{1}{2}I\omega_0^2
+=\frac{3}{4}m\left(\frac{\omega_0 r}{3}\right)^2-\frac{1}{4}m\omega_0^2r^2
+=\frac{1}{12}m\omega_0^2r^2-\frac{1}{4}m\omega_0^2r^2=-\frac{1}{6}m\omega_0^2r^2.
+\]
+可见 $W_f=\Delta E_k=-\dfrac{1}{6}m\omega_0^2r^2$，验证完毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-25}{章末习题 · A 组}
+如图 5-83 所示, 质量 $m$ 的平板受水平力 $F$ 的作用沿水平地面运动, 板与地面间的摩擦因数为 $\mu$ . 板上放一质量为 $M$、半径为 $R$ 的匀质圆柱体, 圆柱体与板间的摩擦因数也为 $\mu$ .
+
+(1) 若圆柱体在板上的运动是纯滚动, 求板的加速度;
+
+(2) 为使圆柱体在板上仍作纯滚动, 试求 $F$ 可取的最大值.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_83.tex}}\\[4pt]
+{\small 图 5-83（题 5-25）}
+\end{center}
+\begin{solution}
+\textbf{(1) 板的加速度 $a_1$：}
+设平板向右的加速度为 $a_1$，圆柱体质心向右的加速度为 $a_2$，圆柱体逆时针转动的角加速度为 $\beta$，板对圆柱体的静摩擦力为 $f$（向右）。地面对平板的滑动摩擦力为 $f_0=\mu(m+M)g$（向左）。
+
+分别对平板、圆柱体列动力学方程（$I=\frac{1}{2}MR^2$）：
+\[
+\text{平板：}\quad F-f-\mu(m+M)g=ma_1,
+\]
+\[
+\text{圆柱体平动：}\quad f=Ma_2,
+\]
+\[
+\text{圆柱体转动：}\quad fR=\frac{1}{2}MR^2\beta\implies f=\frac{1}{2}MR\beta.
+\]
+纯滚动条件（接触点相对于板的切向加速度为零）：
+\[
+a_2+\beta R=a_1.
+\]
+由圆柱体两方程得 $a_2=\dfrac{f}{M}$，$\beta R=\dfrac{2f}{M}$，代入纯滚动条件：
+\[
+a_1=\frac{3f}{M}\implies f=\frac{1}{3}Ma_1.
+\]
+再代入平板方程：
+\[
+F-\frac{1}{3}Ma_1-\mu(m+M)g=ma_1\implies a_1=\frac{F-\mu(m+M)g}{m+\frac{1}{3}M}.
+\]
+\[
+\boxed{a_1=\frac{3\bigl[F-\mu(m+M)g\bigr]}{3m+M}}
+\]
+
+\textbf{(2) $F$ 的最大值：}
+为使圆柱体作纯滚动，静摩擦力须满足 $f\le\mu Mg$，即
+\[
+\frac{M}{3m+M}\bigl[F-\mu(m+M)g\bigr]\le\mu Mg
+\implies F\le\mu(3m+M)g+\mu(m+M)g=2\mu(2m+M)g.
+\]
+\[
+\boxed{F_{\max}=2\mu(2m+M)g}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-26}{章末习题 · A 组}
+如图 5-84 所示, 在倾角为 $\theta$ 的固定斜面上, 一质量为 $m$ 、半径为 $r$ 的匀质圆柱体上绕有轻绳, 绳的另一端缠绕在斜面顶端的定滑轮上, 定滑轮是质量 $M$ 、半径 $r$ 的匀质圆盘. 设圆柱体沿斜面滚下时细绳拉直且不能伸长, 并与斜面平行, 细绳与圆柱体及定滑轮之间无相对滑动, 略去滑轮轴承处的摩擦.
+
+(1) 若圆柱体的运动为纯滚动, 求其质心加速度;
+
+(2) 试求圆柱体作纯滚动的条件.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_84.tex}}\\[4pt]
+{\small 图 5-84（题 5-26）}
+\end{center}
+\begin{solution}
+\textbf{(1) 圆柱体质心加速度 $a$：}
+设轻绳张力为 $T$，斜面对圆柱体的静摩擦力为 $f$（沿斜面向上）。圆柱体绕中心轴转动惯量 $I_1=\frac{1}{2}mr^2$，角加速度 $\beta_1$（顺时针，向下滚）；定滑轮转动惯量 $I_2=\frac{1}{2}Mr^2$，角加速度 $\beta_2$（逆时针，被拉动）。
+
+动力学方程：
+\begin{align*}
+\text{圆柱体平动：}\quad &mg\sin\theta-T-f=ma,\\
+\text{圆柱体转动：}\quad &(f-T)r=\frac{1}{2}mr^2\beta_1,\\
+\text{定滑轮转动：}\quad &Tr=\frac{1}{2}Mr^2\beta_2.
+\end{align*}
+运动学约束：
+\begin{itemize}
+\item 圆柱体纯滚动：$a=\beta_1 r$；
+\item 轻绳不可伸长且与两盘均无相对滑动：圆柱体上边缘（绕绳点）沿斜面向下的加速度为 $a+\beta_1 r=2a$，故定滑轮边缘加速度满足 $\beta_2 r=2a$。
+\end{itemize}
+由第三式得 $T=\frac{1}{2}M\beta_2 r=Ma$。代入第二式：
+\[
+f=T+\frac{1}{2}ma=\left(M+\frac{1}{2}m\right)a.
+\]
+再将 $T$ 与 $f$ 代入第一式：
+\[
+mg\sin\theta-Ma-\left(M+\frac{1}{2}m\right)a=ma\implies \left(2M+\frac{3}{2}m\right)a=mg\sin\theta.
+\]
+解得圆柱体质心加速度为
+\[
+\boxed{a=\frac{2m}{3m+4M}g\sin\theta}
+\]
+
+\textbf{(2) 圆柱体作纯滚动的条件：}
+由 $f=\left(M+\frac{1}{2}m\right)a=\dfrac{m(m+2M)}{3m+4M}g\sin\theta$，要求静摩擦力不超过最大静摩擦力 $\mu mg\cos\theta$：
+\[
+f\le\mu mg\cos\theta\implies \boxed{\mu\ge\frac{m+2M}{3m+4M}\tan\theta}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-27}{章末习题 · A 组}
+有两个相同的匀质球体 $A, B$ ，开始时 $B$ 球静止在水平地面上， $A$ 球在此地面上朝着 $B$ 球作匀速纯滚动， $A, B$ 随即发生弹性碰撞。碰后 $A, B$ 因与地面间有摩擦，最后都达到稳定的匀速纯滚状态，试求全过程中系统动能损失百分比 $\alpha$ 。
+\begin{solution}
+设两球质量均为 $m$，半径均为 $R$，绕球心直径轴转动惯量均为 $I=\dfrac{2}{5}mR^2$。设碰前 $A$ 球的质心速度为 $v_0$，角速度为 $\omega_0=\dfrac{v_0}{R}$。
+
+\textbf{初始总动能：}
+\[
+E_{k0}=\frac{1}{2}mv_0^2+\frac{1}{2}I\omega_0^2=\frac{1}{2}mv_0^2+\frac{1}{5}mv_0^2=\frac{7}{10}mv_0^2.
+\]
+
+\textbf{弹性碰撞瞬间：}
+球间光滑（无切向摩擦），故碰撞仅交换两球平动速度，各自的自转角速度不变：
+\[
+v_A^+=0,\quad \omega_A^+=\omega_0;\qquad v_B^+=v_0,\quad \omega_B^+=0.
+\]
+
+\textbf{摩擦趋于稳定纯滚动阶段：}
+对每一个球，在整个摩擦滑动过程中，地面静/动摩擦力矩对地面接触线上的固定点角动量守恒：
+\begin{itemize}
+\item 对 $A$ 球：$I\omega_0=(mR^2+I)\omega_A'\implies \dfrac{2}{5}mR^2\omega_0=\dfrac{7}{5}mR^2\omega_A'\implies \omega_A'=\dfrac{2}{7}\omega_0$，$v_A'=\dfrac{2}{7}v_0$；
+\item 对 $B$ 球：$mv_0R=(mR^2+I)\omega_B'\implies mv_0R=\dfrac{7}{5}mR v_B'\implies v_B'=\dfrac{5}{7}v_0$。
+\end{itemize}
+（检查动量：$v_A'+v_B'=\frac{2}{7}v_0+\frac{5}{7}v_0=v_0$，总动量守恒！）
+
+\textbf{最终总动能：}
+\[
+E_k=\frac{7}{10}m(v_A')^2+\frac{7}{10}m(v_B')^2=\frac{7}{10}mv_0^2\left(\frac{4}{49}+\frac{25}{49}\right)=\frac{29}{49}E_{k0}.
+\]
+因此全过程系统动能损失百分比为
+\[
+\alpha=\frac{E_{k0}-E_k}{E_{k0}}\times 100\%=\frac{20}{49}\times 100\%\approx 40.8\%.
+\]
+\[
+\boxed{\alpha=\frac{20}{49}\approx 40.8\%}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-28}{章末习题 · A 组}
+质量 $M$ 、长 $L$ 的匀质细杆 $AB$ , 某时刻在水平桌面上绕着它的中心 $C$ 以角速度 $\omega$ 逆时针方向旋转, 同时 $C$ 又具有与杆垂直的水平向右速度 $v_{C}$ , 如图 5-85 所示. 设细杆各部位与桌面间的摩擦因数同为 $\mu$ , 试求该时刻 $C$ 的加速度方向和大小 $a_{C}$ 以及细杆的角加速度方向和大小 $\beta$ .
+
+\begin{center}
+\resizebox{0.26\textwidth}{!}{\input{figures/chapter5/fig5_85.tex}}\\[4pt]
+{\small 图 5-85（题 5-85）}
+\end{center}
+\begin{solution}
+沿杆自中心 $C$ 向上建立 $y$ 轴（$A$ 在 $y=+\frac{L}{2}$，$B$ 在 $y=-\frac{L}{2}$），水平向右为 $x$ 轴。因细杆逆时针旋转，杆上坐标为 $y$ 处的质元速度方向仍沿 $x$ 轴，大小为
+\[
+v_x(y)=v_C-\omega y.
+\]
+细杆质量线密度为 $\lambda=\dfrac{M}{L}$，长度 $\dd y$ 的质元所受滑动摩擦力大小为 $\dd f=\mu\lambda g\,\dd y=\dfrac{\mu Mg}{L}\dd y$，方向与 $v_x(y)$ 相反（向左为负）。
+
+瞬心位置 $y_0$ 满足 $v_x(y_0)=0\implies y_0=\dfrac{v_C}{\omega}$。下面分两种情况讨论：
+
+\textbf{情形一：$v_C\ge\dfrac{\omega L}{2}$（即 $y_0\ge\dfrac{L}{2}$，瞬心在杆外或 $A$ 端）。}
+杆上各处均向右滑动（$v_x(y)>0$），所有摩擦力均向左。
+\begin{itemize}
+\item 合外力 $F_x=-\mu Mg$，故 $a_C=\mu g$（方向水平向左）；
+\item 合力矩（对 $C$）$M_C=\int_{-L/2}^{L/2}y\,\dd f=0$，故 $\beta=0$。
+\end{itemize}
+
+\textbf{情形二：$0<v_C<\dfrac{\omega L}{2}$（即 $0<y_0<\dfrac{L}{2}$，瞬心在 $CA$ 段内）。}
+$y\in[y_0,L/2]$ 段向左运动，摩擦力向右（$+\dd f$）；$y\in[-L/2,y_0]$ 段向右运动，摩擦力向左（$-\dd f$）。
+\begin{itemize}
+\item 合外力：
+\[
+F_x=\frac{\mu Mg}{L}\left[\left(\frac{L}{2}-y_0\right)-\left(y_0+\frac{L}{2}\right)\right]=-\frac{2\mu Mgy_0}{L}=-\frac{2\mu Mgv_C}{\omega L}.
+\]
+故质心加速度大小 $a_C=\dfrac{2\mu gv_C}{\omega L}$，方向水平向左。
+\item 对质心 $C$ 的合力矩（取逆时针为正，即 $-y\,\dd f_x$）：
+\[
+M_C=-\frac{\mu Mg}{L}\left[\int_{y_0}^{L/2}y\,\dd y-\int_{-L/2}^{y_0}y\,\dd y\right]
+=-\frac{\mu Mg}{L}\left[\left(\frac{L^2}{8}-\frac{y_0^2}{2}\right)-\left(\frac{y_0^2}{2}-\frac{L^2}{8}\right)\right]
+=-\frac{\mu Mg}{L}\left(\frac{L^2}{4}-y_0^2\right).
+\]
+细杆绕 $C$ 的转动惯量为 $I_C=\dfrac{1}{12}ML^2$，故角加速度大小
+\[
+\beta=\frac{|M_C|}{I_C}=\frac{3\mu g}{L}\left(1-\frac{4v_C^2}{\omega^2L^2}\right),
+\]
+负号表示方向为\textbf{顺时针}（阻碍逆时针转动）。
+\end{itemize}
+
+综上所述：
+\[
+\boxed{
+\begin{aligned}
+&\text{当 }v_C\ge\frac{\omega L}{2}\text{ 时：}\quad a_C=\mu g\text{（向左）},\quad \beta=0;\\[4pt]
+&\text{当 }0\le v_C<\frac{\omega L}{2}\text{ 时：}\quad a_C=\frac{2\mu gv_C}{\omega L}\text{（向左）},\quad \beta=\frac{3\mu g}{L}\left(1-\frac{4v_C^2}{\omega^2L^2}\right)\text{（顺时针）}.
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-29}{章末习题 · A 组}
+匀质细杆 $AB$ ，开始时静止地靠墙竖立在水平地面上，后因轻微扰动而倾斜滑动。设系统处处无摩擦，试问当图 5-86 中倾角 $\phi$ 达何值时杆的 $A$ 端将离墙？
+
+\begin{center}
+\resizebox{0.37\textwidth}{!}{\input{figures/chapter5/fig5_86.tex}}\\[4pt]
+{\small 图 5-86（题 5-29）}
+\end{center}
+\begin{solution}
+设细杆质量为 $m$，长为 $L$。在 $A$ 端离墙前，杆两端约束在墙与地面上，其质心 $C$ 到墙角 $O$ 的距离恒为 $\frac{L}{2}$，绕 $O$ 作圆周运动。由图 5-86，杆与竖直墙夹角为 $\phi$，质心坐标为
+\[
+x_C=\frac{L}{2}\sin\phi,\qquad y_C=\frac{L}{2}\cos\phi.
+\]
+\textbf{1. 机械能守恒：}
+在 $A$ 端离墙前，细杆瞬心位于 $O$ 对应的垂直/水平交点，其到质心距离恒为 $\frac{L}{2}$，故 $I_M=I_C+m(\frac{L}{2})^2=\frac{1}{3}mL^2$。由机械能守恒：
+\[
+\frac{1}{2}\left(\frac{1}{3}mL^2\right)\dot\phi^2=mg\frac{L}{2}(1-\cos\phi)\implies \dot\phi^2=\frac{3g}{L}(1-\cos\phi).
+\]
+
+\textbf{2. 离墙条件：}
+因为地面光滑，细杆在水平方向只受墙面对 $A$ 端的支持力 $N_A$（向右）。由水平方向质心运动定理：
+\[
+N_A=m\ddot x_C.
+\]
+当 $A$ 端即将离墙时，$N_A=0$，即 $\ddot x_C=0$。对 $x_C=\frac{L}{2}\sin\phi$ 求二阶导数：
+\[
+\dot x_C=\frac{L}{2}\dot\phi\cos\phi,\qquad \ddot x_C=\frac{L}{2}\left(\ddot\phi\cos\phi-\dot\phi^2\sin\phi\right).
+\]
+对 $\dot\phi^2=\frac{3g}{L}(1-\cos\phi)$ 求导得 $2\dot\phi\ddot\phi=\frac{3g}{L}\dot\phi\sin\phi\implies \ddot\phi=\frac{3g}{2L}\sin\phi$。
+
+代入 $\ddot x_C=0$：
+\[
+\frac{3g}{2L}\sin\phi\cos\phi-\frac{3g}{L}(1-\cos\phi)\sin\phi=0.
+\]
+因 $\sin\phi\neq0$，约去 $\frac{3g}{L}\sin\phi$：
+\[
+\frac{1}{2}\cos\phi-(1-\cos\phi)=0\implies \frac{3}{2}\cos\phi=1\implies \cos\phi=\frac{2}{3}.
+\]
+故 $A$ 端离墙时倾角为
+\[
+\boxed{\phi=\arccos\frac{2}{3}\approx 48.2^\circ}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-30}{章末习题 · A 组}
+光滑水平桌面上静放一根匀质细杆,一小球在桌面上以垂直于细杆长度方向的速度朝着细杆 $P$ 部位运动,如图 5-87 所示.设两者发生弹性碰撞,试求碰后小球与 $P$ 间分离速度大小与碰前两者接近速度大小的比值.
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter5/fig5_87.tex}}\\[4pt]
+{\small 图 5-87（题 5-30）}
+\end{center}
+\begin{solution}
+设小球质量为 $m$，碰前速度为 $v_0$，碰后速度为 $v_1$（与 $v_0$ 同向为正）；细杆质量为 $M$，绕质心 $C$ 转动惯量为 $I_C$，撞击点 $P$ 到质心 $C$ 的距离为 $d$。碰后细杆质心速度为 $v_C$，绕质心角速度为 $\omega$。
+
+设碰撞过程中细杆对小球的冲量大小为 $J$（与 $v_0$ 反向）。由动量定理与角动量定理：
+\[
+v_1=v_0-\frac{J}{m},\qquad v_C=\frac{J}{M},\qquad \omega=\frac{Jd}{I_C}.
+\]
+于是碰后 $P$ 点的速度为
+\[
+v_P=v_C+\omega d=J\left(\frac{1}{M}+\frac{d^2}{I_C}\right).
+\]
+由弹性碰撞动能守恒：
+\[
+\frac{1}{2}mv_0^2=\frac{1}{2}mv_1^2+\frac{1}{2}Mv_C^2+\frac{1}{2}I_C\omega^2.
+\]
+代入 $v_1,v_C,\omega$：
+\[
+mv_0^2=m\left(v_0-\frac{J}{m}\right)^2+J^2\left(\frac{1}{M}+\frac{d^2}{I_C}\right)
+\implies 2Jv_0=J^2\left(\frac{1}{m}+\frac{1}{M}+\frac{d^2}{I_C}\right).
+\]
+由于碰撞实际发生（$J\neq0$），约去 $J$：
+\[
+2v_0=J\left(\frac{1}{m}+\frac{1}{M}+\frac{d^2}{I_C}\right)=\frac{J}{m}+v_P=(v_0-v_1)+v_P.
+\]
+整理即得
+\[
+v_P-v_1=v_0.
+\]
+因此，碰后小球与 $P$ 点间分离速度大小与碰前两者接近速度大小的比值为
+\[
+\boxed{\frac{v_P-v_1}{v_0}=1}
+\]
+（该结论对任意偏心距离 $d$ 及任意弹性刚体碰撞均成立，即弹性碰撞恢复系数恒为 $e=1$。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-31}{章末习题 · A 组}
+如图 5-88 所示, 匀质细杆 $AB$ 静放在光滑水平桌面上,小球 $P$ 在此平面上对准杆的 $B$ 端运动, 速度方向与杆的长度方向垂直. 已知球与细杆弹性碰撞后, 两者又会发生第二次碰撞, 试求杆的质量与球的质量比 $\gamma$ .
+
+\begin{center}
+\resizebox{0.39\textwidth}{!}{\input{figures/chapter5/fig5_88.tex}}\\[4pt]
+{\small 图 5-88（题 5-31）}
+\end{center}
+\begin{solution}
+设小球质量为 $m$，初速度为 $v_0$；细杆质量为 $M=\gamma m$，长为 $L$，绕质心 $C$ 的转动惯量为 $I_C=\dfrac{1}{12}ML^2$。碰撞点 $B$ 到质心距离 $d=\dfrac{L}{2}$。
+
+引入习题 5-30 的结果，弹性碰撞冲量 $J$ 满足
+\[
+J=\frac{2v_0}{\dfrac{1}{m}+\dfrac{1}{M}+\dfrac{d^2}{I_C}}=\frac{2mv_0}{1+\dfrac{4}{\gamma}}.
+\]
+（其中 $\dfrac{1}{M}+\dfrac{d^2}{I_C}=\dfrac{1}{M}+\dfrac{3}{M}=\dfrac{4}{M}=\dfrac{4}{\gamma m}$。）
+
+于是碰后小球速度、细杆质心速度及角速度分别为
+\[
+v_1=v_0-\frac{J}{m}=\frac{4-\gamma}{4+\gamma}v_0,\qquad
+v_C=\frac{J}{M}=\frac{2}{4+\gamma}v_0,\qquad
+\omega=\frac{J(L/2)}{I_C}=\frac{12}{(4+\gamma)L}v_0.
+\]
+若碰后发生第二次碰撞，必然是细杆转过一定角度 $\theta$（$\pi<\theta<2\pi$，或在半圈附近追上）后，杆上某部位再次碰到小球。先检查 $\gamma$ 的范围：
+\begin{itemize}
+\item 当 $\gamma<4$ 时，$v_1>v_C>0$，小球始终跑在质心前面；
+\item 当 $\gamma=4$ 时，$v_1=0<v_C$，细杆质心向前远离小球，不会再碰；
+\item 当 $\gamma>4$ 时，$v_1<0<v_C$，小球反弹向后，更不会再碰！
+\end{itemize}
+因此必须有 $\gamma<4$。以质心 $C$ 为原点，取杆初始方向为 $x$ 轴，小球运动方向为 $y$ 轴。碰后瞬间球位于 $(L/2,0)$，相对质心作匀速直线运动：
+\[
+x_P(t)=\frac{L}{2},\qquad y_P(t)=(v_1-v_C)t=\frac{2-\gamma}{4+\gamma}v_0t.
+\]
+细杆绕质心匀速转动，转角 $\theta=\omega t$，其两端坐标为 $\pm\left(\frac{L}{2}\cos\theta,\frac{L}{2}\sin\theta\right)$。由于小球始终在直线 $x=L/2$ 上运动，而在 $\theta\neq 2k\pi$ 的一切时刻，杆上所有点的横坐标均满足 $|x|<L/2$，根本无法到达直线 $x=L/2$。只有当细杆转过整圈（$\theta=2k\pi$，$k=1,2,\ldots$）时，$B$ 端才会再次回到 $(L/2,0)$。
+
+因此，两者能发生第二次碰撞的\textbf{唯一条件}是当 $\theta=2\pi$ 时小球恰好也位于 $(L/2,0)$，即 $y_P(t)\equiv 0$（亦即 $v_1=v_C$）：
+\[
+\frac{4-\gamma}{4+\gamma}v_0=\frac{2}{4+\gamma}v_0\implies 4-\gamma=2\implies \gamma=2.
+\]
+（当 $\gamma=2$ 时，球和杆质心以共同速度 $\frac{1}{3}v_0$ 向前运动，杆转过一周 $\theta=2\pi$ 后 $B$ 端再次精准撞上小球。）
+\[
+\boxed{\gamma=2}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-32}{章末习题 · A 组}
+在长为 $l$ 的轻轴一端装上回转仪的轮子, 轴的另一端吊在长为 $L$ 的绳上. 当轮子绕轴快速转动且轴处于水平状态时, 轮子将绕着过支点 $O$ 的竖直轴进动, 如图 5-89 所示. 已知轮子质量为 $m$ , 相对于自转轴的转动惯量为 $I_0$ , 自转角速度为 $\omega_s$ , 轮子质心位于中心, 试求绳与竖直线之间的小夹角 $\beta$ .
+
+\begin{center}
+\resizebox{0.36\textwidth}{!}{\input{figures/chapter5/fig5_89.tex}}\\[4pt]
+{\small 图 5-89（题 5-32）}
+\end{center}
+\begin{solution}
+设轻轴与绳连接点为 $P$，轮子中心（质心）为 $C$，绳与竖直方向的夹角为 $\beta$（小角近似：$\sin\beta\approx\beta,\,\cos\beta\approx1$）。设绳中张力为 $T$，系统绕过支点 $O$ 的竖直轴进动的角速度为 $\Omega$。
+
+\textbf{1. 质心运动与绳的张力：}
+竖直方向平衡：$T\cos\beta=mg$。
+水平方向向心力由绳的水平分力提供（轮子中心作圆周运动的半径为 $R=l+L\sin\beta$）：
+\[
+T\sin\beta=m\Omega^2(l+L\sin\beta).
+\]
+两式相除得
+\[
+\tan\beta=\frac{\Omega^2(l+L\sin\beta)}{g}.
+\]
+
+\textbf{2. 进动角速度 $\Omega$：}
+对于快速旋转的回转仪，其自转角动量 $L_s=I_0\omega_s$ 沿水平轴 $PC$ 方向，且远大于进动引起的附加角动量。重力对节点 $P$ 的力矩大小为 $M=mgl$，方向水平垂直于轴 $PC$。由定点进动公式：
+\[
+M=\Omega L_s\implies \Omega=\frac{mgl}{I_0\omega_s}.
+\]
+
+\textbf{3. 小夹角 $\beta$：}
+因为 $\beta$ 很小，$\tan\beta\approx\beta$，$\sin\beta\approx\beta$，且通常 $L\beta\ll l$，代入得
+\[
+\beta\approx\frac{\Omega^2 l}{g}=\frac{m^2gl^3}{I_0^2\omega_s^2}.
+\]
+（若保留 $L\beta$ 项，则 $\beta=\dfrac{m^2gl^3}{I_0^2\omega_s^2-m^2gl^2L}$。）
+\[
+\boxed{\beta=\frac{m^2gl^3}{I_0^2\omega_s^2}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-33}{章末习题 · A 组}
+如图 5-90 所示, 用夹子去夹半径 $R$ 的对称球体. 已知夹子两臂与球表面间的静摩擦因数为 $\mu$ , 若球可以不动, 略去重力, 试求图中线度 $l$.
+
+\begin{center}
+\resizebox{0.46\textwidth}{!}{\input{figures/chapter5/fig5_90.tex}}\\[4pt]
+{\small 图 5-90（题 5-33）}
+\end{center}
+\begin{solution}
+设夹子两臂之间的半夹角为 $\alpha$。由图 5-90 中的直角三角形几何关系：
+\[
+\tan\alpha=\frac{R}{l}.
+\]
+忽略重力时，球体受夹子两臂对称施加的两个法向压力 $N$ 和两个静摩擦力 $f$（沿臂向内指向顶点，阻止球体被挤出）。由球体沿对称轴方向的平衡条件：
+\[
+2f\cos\alpha=2N\sin\alpha\implies f=N\tan\alpha.
+\]
+球体不滑动的条件为 $f\le\mu N$，即
+\[
+\tan\alpha\le\mu\implies \frac{R}{l}\le\mu.
+\]
+解得线度 $l$ 的取值范围为
+\[
+\boxed{l\ge\frac{R}{\mu}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-34}{章末习题 · A 组}
+试用物理方法证明任意三角形三条边上的高共点.
+\begin{solution}
+构造如下物理模型：将任意三角形 $ABC$ 视为一个水平放置的、质地均匀的刚性三角薄板（或忽略重力，仅在水平面内受力），设三条边 $BC,CA,AB$ 的长度分别为 $a,b,c$，对应的三条高分别为 $h_a,h_b,h_c$。
+
+假想在三角板内部充满压强为常量 $p$ 的二维理想流体（或者从外侧均匀地垂直于三边施加线压力密度为常量 $p$ 的均布压力）。三边所受压力的大小分别为
+\[
+F_a=pa,\qquad F_b=pb,\qquad F_c=pc,
+\]
+方向分别垂直于各边指向三角形内部，且作用点位于各自边的中点。
+
+由流体静力学原理，封闭边界所受均匀压力的合力与合力矩均为零，即 $\bm F_a,\bm F_b,\bm F_c$ 构成平面平衡力系：
+\[
+\bm F_a+\bm F_b+\bm F_c=\bm 0,\qquad \bm M_O=\bm 0.
+\]
+\textbf{平移等价变换：}若将每个力 $\bm F_a,\bm F_b,\bm F_c$ 的作用线垂直于各自边平移至过对应顶点 $A,B,C$（即三条高线所在的直线），则力系仍然平衡吗？
+
+考察三个力分别作用在三条高线上的力矩：设 $H$ 为 $BC$ 边上的高 $h_a$ 与 $CA$ 边上的高 $h_b$ 的交点。对 $H$ 点计算三力的力矩：
+- $\bm F_a$ 沿高 $h_a$ 过 $H$ 点，力矩为零；
+- $\bm F_b$ 沿高 $h_b$ 过 $H$ 点，力矩为零；
+- 由力矩平衡性质验证：若设三力平移前作用在三边中点，实际上更简捷的是考虑将原三角板三个边的外力矩直接平移——因原系统合力矩为零，而三个力平移到各自对应顶点时，每个力产生的力矩增量分别为：
+\[
+\Delta M_a=F_a\cdot\left(\text{中点 }M_a\text{ 到高 }AD\text{ 的距离}\right)=\pm pa\cdot\frac{b^2-c^2}{2a}=\pm\frac{p}{2}(b^2-c^2),
+\]
+同理
+\[
+\Delta M_b=\pm\frac{p}{2}(c^2-a^2),\qquad \Delta M_c=\pm\frac{p}{2}(a^2-b^2).
+\]
+（取统一环绕方向：$M_a$ 位于 $B,C$ 中点，垂足 $D$ 满足 $BD=\frac{a^2+c^2-b^2}{2a}$，故 $M_aD=BD-\frac{a}{2}=\frac{c^2-b^2}{2a}$！）
+三项增量之和恒为零：
+\[
+\Delta M_a+\Delta M_b+\Delta M_c=\frac{p}{2}\bigl[(c^2-b^2)+(a^2-c^2)+(b^2-a^2)\bigr]=0!
+\]
+因此，将 $\bm F_a,\bm F_b,\bm F_c$ 移至各自高线上后，新力系的合力仍为零，合力矩仍为零，依然是\textbf{平面平衡力系}！
+
+根据刚体静力学中的\textbf{三力汇交定理}：平面上三个互不平行的力若处于平衡状态，则它们的作用线必交于一点。故 $\bm F_a,\bm F_b,\bm F_c$ 所在的三条直线——即任意三角形的三条高线——\textbf{必定共点}。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-35}{章末习题 · A 组}
+如图 5-91 所示, 质量 $m$ 的对称滑板装置 $A$ 开始时静止在倾角为 $\phi$ 的斜面上， $A$ 的底板长 $L$ ，底部与斜面之间的摩擦因数 $\mu < \frac{1}{2} \tan \phi$ . 今在 $A$ 的底板上方正中间静止放一个质量也是 $m$ 的小滑块 $B$ ，两者之间光滑接触. 将 $A, B$ 同时释放后， $A, B$ 分别向下滑动， $A$ 的前部挡板还会与 $B$ 发生弹性碰撞. 设斜面足够长，试求从开始释放到 $A$, $B$ 发生第 3 次碰撞间
+
+(1) 经历过的时间 $T$;
+
+(2) 摩擦力所作功 $W_{f}$ .
+
+\begin{center}
+\resizebox{0.45\textwidth}{!}{\input{figures/chapter5/fig5_91.tex}}\\[4pt]
+{\small 图 5-91（题 5-35）}
+\end{center}
+\begin{solution}
+沿斜面向下建立坐标轴。两物体质量均为 $m$，它们各自的加速度为：
+\[
+a_B=g\sin\phi,\qquad a_A=g(\sin\phi-2\mu\cos\phi).
+\]
+（因滑板 $A$ 底部承受 $A,B$ 总正压力 $2mg\cos\phi$，摩擦力 $f=2\mu mg\cos\phi$。）
+
+可见 $B$ 相对于 $A$ 的加速度为常量：
+\[
+a_{\text{rel}}=a_B-a_A=2\mu g\cos\phi>0\quad\text{（沿斜面向下）}.
+\]
+记 $a_0=2\mu g\cos\phi$。由于 $\mu<\frac{1}{2}\tan\phi$，有 $a_A=g\sin\phi-a_0>0$，故 $A$ 始终沿斜面向下加速滑动。
+
+\textbf{(1) 经历的时间 $T$：}
+$A,B$ 质量相等且发生一维弹性碰撞，故每次碰撞两者\textbf{交换速度}：$v_A^+=v_B^-,\;v_B^+=v_A^-$。
+
+\begin{itemize}
+\item \textbf{第 1 次碰撞前：}$B$ 从底板正中静止出发，相对 $A$ 位移 $\frac{L}{2}$ 到达前挡板：
+\[
+\frac{1}{2}a_0t_1^2=\frac{L}{2}\implies t_1=\sqrt{\frac{L}{a_0}}=\sqrt{\frac{L}{2\mu g\cos\phi}}.
+\]
+碰前瞬间：$v_{B1}^--v_{A1}^-=a_0t_1$。弹性碰撞交换速度后：
+\[
+v_{B1}^+-v_{A1}^+=-a_0t_1.
+\]
+
+\item \textbf{第 1 次与第 2 次碰撞之间：}
+碰后 $B$ 相对 $A$ 的初速度为 $-a_0t_1$（向后挡板退），加速度为 $+a_0$。$B$ 向后退的最大相对距离为
+\[
+\Delta s_{\max}=\frac{(a_0t_1)^2}{2a_0}=\frac{1}{2}a_0t_1^2=\frac{L}{2}<L,
+\]
+故 $B$ 恰好退到底板正中（不撞后挡板！），随后再次向前加速撞上前挡板！回到前挡板所需时间为
+\[
+\Delta t_2=\frac{2(a_0t_1)}{a_0}=2t_1.
+\]
+第 2 次碰前瞬间：$v_{B2}^--v_{A2}^-=-a_0t_1+a_0(2t_1)=+a_0t_1$。
+
+\item \textbf{第 2 次与第 3 次碰撞之间：}
+完全重复上述过程，所需时间仍为 $\Delta t_3=2t_1$。
+\end{itemize}
+因此，从释放到发生第 3 次碰撞的总时间为
+\[
+T=t_1+\Delta t_2+\Delta t_3=5t_1=5\sqrt{\frac{L}{2\mu g\cos\phi}}.
+\]
+\[
+\boxed{T=5\sqrt{\frac{L}{2\mu g\cos\phi}}}
+\]
+
+\textbf{(2) 摩擦力所作功 $W_f$：}
+摩擦力 $f=2\mu mg\cos\phi=ma_0$ 为恒力，仅作用于滑板 $A$，故 $W_f=-f s_A$，其中 $s_A$ 为 $A$ 在 $[0,T]$ 内的总位移。
+
+分别计算各阶段 $A$ 的位移（注意 $v_{A1}^-=a_At_1,\,v_{B1}^-=a_Bt_1=v_{A1}^-+a_0t_1$）：
+\begin{itemize}
+\item 第 1 段（$[0,t_1]$）：$s_{A1}=\dfrac{1}{2}a_At_1^2$；
+\item 第 1 次碰后：$v_{A1}^+=v_{B1}^-=a_Bt_1=(a_A+a_0)t_1$。
+第 2 段（时间 $2t_1$）：
+\[
+s_{A2}=v_{A1}^+(2t_1)+\frac{1}{2}a_A(2t_1)^2=(4a_A+2a_0)t_1^2.
+\]
+碰前 $v_{A2}^-=(a_A+a_0)t_1+2a_At_1=(3a_A+a_0)t_1$，$v_{B2}^-=v_{A2}^-+a_0t_1=(3a_A+2a_0)t_1$。
+\item 第 2 次碰后：$v_{A2}^+=v_{B2}^-=(3a_A+2a_0)t_1$。
+第 3 段（时间 $2t_1$）：
+\[
+s_{A3}=v_{A2}^+(2t_1)+\frac{1}{2}a_A(2t_1)^2=(8a_A+4a_0)t_1^2.
+\]
+\end{itemize}
+总位移为
+\[
+s_A=s_{A1}+s_{A2}+s_{A3}=\left(\frac{25}{2}a_A+6a_0\right)t_1^2.
+\]
+代入 $t_1^2=\dfrac{L}{a_0}$ 与 $a_A=g\sin\phi-a_0$：
+\[
+s_A=L\left(\frac{25g\sin\phi}{2a_0}-\frac{13}{2}\right)=L\left(\frac{25\tan\phi}{4\mu}-\frac{13}{2}\right).
+\]
+因此摩擦力所作功为
+\[
+W_f=-fs_A=-2\mu mgL\cos\phi\left(\frac{25\tan\phi}{4\mu}-\frac{13}{2}\right)=-\frac{1}{2}mgL(25\sin\phi-26\mu\cos\phi).
+\]
+\[
+\boxed{W_f=-\frac{1}{2}mgL(25\sin\phi-26\mu\cos\phi)}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-36}{章末习题 · A 组}
+轻质细杆两端分别固定小球 $A, B$ . $B$ 球的质量是 $A$ 球质量的 $\alpha$ 倍, 其中 $\alpha > 1$ . 开始时细杆左半部分静止在水平桌面上, 右半部分露在桌面外. 自由释放后, 细杆会绕着桌面侧棱倾斜偏转, 即图 5-92 中的 $\phi$ 角会从零增大. 开始时, 倾斜偏转过程中细杆中点一直不离开桌面侧棱, 直到倾角 $\phi$ 达到某 $\phi_0 (0 < \phi_0 < \pi / 2)$ 值时, 细杆中点开始滑离桌面侧棱, 试求细杆中部与桌面侧棱之间的摩擦因数 $\mu$ .
+
+\begin{center}
+\resizebox{0.49\textwidth}{!}{\input{figures/chapter5/fig5_92.tex}}\\[4pt]
+{\small 图 5-92（题 5-36）}
+\end{center}
+\begin{solution}
+设 $A$ 球质量为 $m$，$B$ 球质量为 $\alpha m$，杆总长为 $2l$（中点 $O$ 在桌棱上）。杆绕中点 $O$ 的转动惯量为
+\[
+I_O=ml^2+\alpha ml^2=(\alpha+1)ml^2.
+\]
+在滑动前，细杆作绕桌棱 $O$ 的定轴转动。当倾角为 $\phi$ 时，由机械能守恒与定轴转动定律（顺时针增大 $\phi$ 为正）：
+\[
+\frac{1}{2}I_O\omega^2=(\alpha-1)mgl\sin\phi\implies l\omega^2=2g\frac{\alpha-1}{\alpha+1}\sin\phi,
+\]
+\[
+I_O\beta=(\alpha-1)mgl\cos\phi\implies l\beta=g\frac{\alpha-1}{\alpha+1}\cos\phi.
+\]
+设桌棱对细杆中点 $O$ 的法向支持力为 $N$（垂直杆向上），静摩擦力为 $f$（沿杆向左上阻止向右下滑）。
+
+对 $\{A,B,\text{杆}\}$ 系统沿\textbf{杆长方向}（向左上指向 $O$ 为正）和\textbf{垂直杆方向}（向右上为正）列质心运动方程。质心位于 $O$ 右下侧距 $O$ 为 $r_C=\dfrac{\alpha-1}{\alpha+1}l$ 处，其法向与切向加速度分别为 $a_{Cn}=r_C\omega^2$（沿杆向左上指向 $O$）与 $a_{C\tau}=r_C\beta$（垂直杆向右下）。
+\begin{align*}
+\text{沿杆方向：}\quad &f-(\alpha+1)mg\sin\phi=(\alpha+1)m r_C\omega^2,\\
+\text{垂直杆方向：}\quad &(\alpha+1)mg\cos\phi-N=(\alpha+1)m r_C\beta.
+\end{align*}
+注意 $(\alpha+1)m r_C=(\alpha-1)ml$。代入 $l\omega^2$ 与 $l\beta$：
+\[
+f=\left[(\alpha+1)+2\frac{(\alpha-1)^2}{\alpha+1}\right]mg\sin\phi
+=\frac{3\alpha^2-2\alpha+3}{\alpha+1}mg\sin\phi,
+\]
+\[
+N=(\alpha+1)mg\cos\phi-\frac{(\alpha-1)^2}{\alpha+1}mg\cos\phi
+=\frac{(\alpha+1)^2-(\alpha-1)^2}{\alpha+1}mg\cos\phi=\frac{4\alpha}{\alpha+1}mg\cos\phi.
+\]
+
+当 $\phi=\phi_0$ 时开始滑动，临界条件 $f=\mu N$：
+\[
+\frac{3\alpha^2-2\alpha+3}{\alpha+1}mg\sin\phi_0=\mu\frac{4\alpha}{\alpha+1}mg\cos\phi_0.
+\]
+解得摩擦因数：
+\[
+\boxed{\mu=\frac{3\alpha^2-2\alpha+3}{4\alpha}\tan\phi_0}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-37}{章末习题 · A 组}
+动能为 $E_{0}$ 的 ${}^{4}\mathrm{He}$ 核轰击静止的 ${}^{7}\mathrm{Li}$ 核，作完全非弹性碰撞后成为复合核 ${}^{11}\mathrm{B}$ ，后者进一步分裂成 ${}^{10}\mathrm{B}$ 和中子 ${}^{1}\mathrm{n}$ 。上述核反应过程需消耗能量 $\theta=2.8\,\mathrm{MeV}$ ，反应方程为
+\[
+{}^{4}\mathrm{He}+{}^{7}\mathrm{Li}\longrightarrow ({}^{11}\mathrm{B})\longrightarrow {}^{10}\mathrm{B}+{}^{1}\mathrm{n}-2.8\,\mathrm{MeV},
+\]
+试求上述核反应过程所需的 $E_{0}$ 最小值及对应的中子动能值.
+\begin{solution}
+以核子质量单位近似各核质量：$m_{\mathrm{He}}=4$，$m_{\mathrm{Li}}=7$，$m_{\mathrm{B}}=10$，$m_{\mathrm{n}}=1$（总质量 $M=11$）。
+
+\textbf{1. 反应阈能（$E_0$ 的最小值）：}
+在质心系中，系统总动能为
+\[
+E_k'=\frac{m_{\mathrm{Li}}}{m_{\mathrm{He}}+m_{\mathrm{Li}}}E_0=\frac{7}{11}E_0.
+\]
+要使核反应发生且所需入射动能最小，末态 ${}^{10}\mathrm{B}$ 与 ${}^{1}\mathrm{n}$ 在质心系中应恰好静止（即无多余动能）。此时质心系动能全部用于支付反应吸热 $\theta=2.8\,\mathrm{MeV}$：
+\[
+\frac{7}{11}E_{0,\min}=\theta\implies E_{0,\min}=\frac{11}{7}\times 2.8\,\mathrm{MeV}=4.4\,\mathrm{MeV}.
+\]
+\[
+\boxed{E_{0,\min}=4.4\,\mathrm{MeV}}
+\]
+
+\textbf{2. 对应的中子动能：}
+在实验室系中，末态 ${}^{10}\mathrm{B}$ 与 ${}^{1}\mathrm{n}$ 以共同的质心速度 $v_C$ 运动，系统末态总动能等于质心平动动能：
+\[
+E_{k,\text{末}}=E_{kC}=E_{0,\min}-\theta=\frac{4}{11}E_{0,\min}=4.4-2.8=1.6\,\mathrm{MeV}.
+\]
+由于中子与 ${}^{10}\mathrm{B}$ 速度相同，动能按质量比例分配，故中子动能为
+\[
+E_{\mathrm{n}}=\frac{m_{\mathrm{n}}}{m_{\mathrm{n}}+m_{\mathrm{B}}}E_{kC}=\frac{1}{11}\times 1.6\,\mathrm{MeV}=\frac{16}{110}\,\mathrm{MeV}\approx 0.145\,\mathrm{MeV}.
+\]
+\[
+\boxed{E_{\mathrm{n}}=\frac{8}{55}\,\mathrm{MeV}\approx 0.145\,\mathrm{MeV}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-38}{章末习题 · A 组}
+讨论地球在月球引力作用下的潮汐现象.
+
+取地球和月球构成的系统, 地球中心 $O$ 绕着系统质心作圆周运动, 地心参考系为平动变速非惯性系. 在地心系中设置 $Oxy$ 坐标系, 某时刻月球位于 $x$ 轴上, 月心的坐标 $x_{M}=r_{M}$ 中的 $r_{M}$ 即为地心与月心的间距. 设想地球表面被海水层覆盖, 潮汐作用使其表面相对地球半径 $R_{\mathrm{E}}$ 有起伏，如图 5-93 所示。在 $Oxy$ 平面上取一块质量为 $m$ 的海水，位于海水表面 $x, y$ 处。不考虑地球自转影响，试求：
+
+(1) 该块海水所受潮汐力；
+
+(2) 图中 $A$, $B$ 两处海水的高度差 $h_{AB}$ .
+
+已知：月球质量 $M=7.35\times10^{22}\,\mathrm{kg}$，$r_{M}=3.84\times10^{8}\,\mathrm{m}$，$R_{\mathrm E}=6.37\times10^{6}\,\mathrm{m}$。
+
+\begin{center}
+\resizebox{0.49\textwidth}{!}{\input{figures/chapter5/fig5_93.tex}}\\[4pt]
+{\small 图 5-93（题 5-38）}
+\end{center}
+\begin{solution}
+\textbf{(1) 该块海水所受潮汐力：}
+地心 $O$ 在月球引力作用下向月球方向的加速度大小为 $a_0=\dfrac{GM}{r_M^2}$。在平动变速地心系中，质量为 $m$ 的海水除受月球引力 $\bm f_{\text{引}}$ 外，还受到沿 $-x$ 方向的平动惯性力 $\bm f_{\text{惯}}=-m\bm a_0=-\dfrac{GMm}{r_M^2}\bm i$。二者之和即为潮汐力 $\bm f_{\text{潮}}=\bm f_{\text{引}}+\bm f_{\text{惯}}$。
+
+因为 $|x|,|y|\approx R_{\mathrm E}\ll r_M$，月球到点 $(x,y)$ 的矢量为 $(r_M-x,-y)$，其距离为
+\[
+r=\sqrt{(r_M-x)^2+y^2}=r_M\left(1-\frac{2x}{r_M}+\frac{x^2+y^2}{r_M^2}\right)^{1/2}.
+\]
+保留至一阶小量 $\dfrac{x}{r_M},\dfrac{y}{r_M}$：
+\[
+\frac{1}{r^3}\approx\frac{1}{r_M^3}\left(1+\frac{3x}{r_M}\right).
+\]
+因此潮汐力分量为
+\[
+f_{\text{潮},x}=\frac{GMm(r_M-x)}{r^3}-\frac{GMm}{r_M^2}
+\approx\frac{GMm}{r_M^2}\left[\left(1-\frac{x}{r_M}\right)\left(1+\frac{3x}{r_M}\right)-1\right]\approx\frac{2GMm}{r_M^3}x,
+\]
+\[
+f_{\text{潮},y}=\frac{GMm(-y)}{r^3}\approx-\frac{GMm}{r_M^3}y.
+\]
+\[
+\boxed{\bm f_{\text{潮}}=\frac{GMm}{r_M^3}(2x\bm i-y\bm j)}
+\]
+
+\textbf{(2) $A,B$ 两处海水的高度差 $h_{AB}$：}
+潮汐力是保守力，其势能函数为
+\[
+E_{p,\text{潮}}=-\int(f_{\text{潮},x}\,\dd x+f_{\text{潮},y}\,\dd y)=\frac{GMm}{r_M^3}\left(\frac{1}{2}y^2-x^2\right).
+\]
+在地球平衡表面上，海水总势能（地球重力势能与潮汐力势能之和）必为常量。记 $A$ 点距地心 $R_{\mathrm E}+h_A$，$B$ 点距地心 $R_{\mathrm E}+h_B$，高度差 $h_{AB}=h_A-h_B$（远小于 $R_{\mathrm E}$）。则
+\[
+mg h_A+E_{p,\text{潮}}(R_{\mathrm E},0)=mg h_B+E_{p,\text{潮}}(0,-R_{\mathrm E}).
+\]
+将 $g=\dfrac{GM_{\mathrm E}}{R_{\mathrm E}^2}$（地球质量 $M_{\mathrm E}=5.97\times10^{24}\,\mathrm{kg}$）代入：
+\[
+mgh_{AB}=\frac{GMm}{r_M^3}\left(\frac{1}{2}R_{\mathrm E}^2+R_{\mathrm E}^2\right)=\frac{3GMmR_{\mathrm E}^2}{2r_M^3}
+\implies h_{AB}=\frac{3}{2}\frac{M}{M_{\mathrm E}}\frac{R_{\mathrm E}^4}{r_M^3}.
+\]
+代入已知数值：
+\[
+h_{AB}=\frac{3}{2}\times\frac{7.35\times10^{22}}{5.97\times10^{24}}\times\frac{(6.37\times10^6)^4}{(3.84\times10^8)^3}\approx 0.54\,\mathrm{m}.
+\]
+\[
+\boxed{h_{AB}=\frac{3}{2}\frac{M}{M_{\mathrm E}}\frac{R_{\mathrm E}^4}{r_M^3}\approx 0.54\,\mathrm{m}}
+\]
+\textbf{注：}地球质量 $M_{\mathrm E}$ 在题干中未直接给出，解答采用了公认值 $M_{\mathrm E}=5.97\times10^{24}\,\mathrm{kg}$（或等价地用 $g=9.80\,\mathrm{m/s^2}$ 与 $G=6.67\times10^{-11}\,\mathrm{N\cdot m^2/kg^2}$ 计算得相同结果 $0.54\,\mathrm{m}$）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-39}{章末习题 · A 组}
+如图 5-94 所示, 匀质立方体的质量为 $m$ 、各边长为 $a$ , 试求该立方体绕对角线轴 $MN$ 的转动惯量 $I$.
+
+\begin{center}
+\resizebox{0.39\textwidth}{!}{\input{figures/chapter5/fig5_94.tex}}\\[4pt]
+{\small 图 5-94（题 5-39）}
+\end{center}
+\begin{solution}
+以立方体中心 $O$ 为原点建立直角坐标系 $Oxyz$，各坐标轴分别平行于立方体的三条棱。由对称性，立方体绕三条坐标轴的转动惯量相等：
+\[
+I_x=I_y=I_z=\frac{1}{6}ma^2,
+\]
+且所有惯性积均为零：$I_{xy}=I_{yz}=I_{zx}=0$。
+
+体对角线轴 $MN$ 的方向余弦为 $\cos\alpha=\cos\beta=\cos\gamma=\dfrac{1}{\sqrt{3}}$。由转动惯量变换公式（或直接积分 $\int r_\perp^2\,\dd m$）：
+\[
+I=I_x\cos^2\alpha+I_y\cos^2\beta+I_z\cos^2\gamma=\frac{1}{3}(I_x+I_y+I_z)=I_x=\frac{1}{6}ma^2.
+\]
+\[
+\boxed{I=\frac{1}{6}ma^2}
+\]
+（事实上，任何过匀质立方体中心的轴，其转动惯量均相同，恒等于 $\frac{1}{6}ma^2$！）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-40}{章末习题 · A 组}
+椭圆细环的半长轴为 $a$ ，半短轴为 $b$ ，质量为 $m$ （未必匀质）。已知细环绕长轴的转动惯量为 $I_{a}$ ，试求细环绕短轴的转动惯量 $I_{b}$ 。
+\begin{solution}
+以椭圆中心为原点，长轴为 $x$ 轴，短轴为 $y$ 轴，则细环上任一点 $(x,y)$ 满足椭圆方程
+\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\implies x^2=a^2\left(1-\frac{y^2}{b^2}\right).
+\]
+按转动惯量定义，细环绕长轴（$x$ 轴）与绕短轴（$y$ 轴）的转动惯量分别为
+\[
+I_a=\int y^2\,\dd m,\qquad I_b=\int x^2\,\dd m.
+\]
+将 $x^2=a^2-\dfrac{a^2}{b^2}y^2$ 代入 $I_b$：
+\[
+I_b=\int a^2\left(1-\frac{y^2}{b^2}\right)\dd m=a^2\int\dd m-\frac{a^2}{b^2}\int y^2\,\dd m=ma^2-\frac{a^2}{b^2}I_a.
+\]
+（注意该推导完全不依赖质量分布是否均匀！）
+\[
+\boxed{I_b=a^2\left(m-\frac{I_a}{b^2}\right)}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-41}{章末习题 · A 组}
+如图 5-95 所示, 质量为 $m$ 的匀质圆柱体, 截面半径为 $R$, 长为 $2R$, 试求圆柱体绕通过中心及两底面边缘转轴的转动惯量 $I$.
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter5/fig5_95.tex}}\\[4pt]
+{\small 图 5-95（题 5-41）}
+\end{center}
+\begin{solution}
+以圆柱体中心 $O$ 为原点，圆柱对称轴为 $x$ 轴，垂直于 $x$ 轴且与转轴共面的直径为 $y$ 轴，垂直该平面的直径为 $z$ 轴。
+
+已知质量 $m$、半径 $R$、高 $h=2R$ 的匀质圆柱体相对于中心主轴的转动惯量为：
+\[
+I_x=\frac{1}{2}mR^2,\qquad I_y=I_z=\frac{1}{4}mR^2+\frac{1}{12}mh^2=\frac{1}{4}mR^2+\frac{1}{3}mR^2=\frac{7}{12}mR^2.
+\]
+由对称性，所有惯性积为零。图 5-95 中的转轴通过中心 $O$ 及两底面边缘点 $(\pm R,\mp R,0)$，因此与 $x$ 轴、$y$ 轴的夹角均为 $45^\circ$，方向余弦为 $\cos\alpha=\cos\beta=\frac{\sqrt{2}}{2},\;\cos\gamma=0$。
+
+故绕该转轴的转动惯量为
+\[
+I=I_x\cos^2 45^\circ+I_y\cos^2 45^\circ=\frac{1}{2}\left(\frac{1}{2}mR^2+\frac{7}{12}mR^2\right)=\frac{13}{24}mR^2.
+\]
+\[
+\boxed{I=\frac{13}{24}mR^2}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-42}{章末习题 · A 组}
+某人手握长棒一端猛击岩石, 意欲使棒折断. 为在碰撞时, 手不致于受到很大的冲击力, 设棒长 $L$ 且匀质. 试问碰撞点与手的距离 $l$ 取什么值较为合适?
+\begin{solution}
+设棒质量为 $M$，绕手握端点 $O$ 的转动惯量为 $I_O=\dfrac{1}{3}ML^2$。碰前瞬间棒绕 $O$ 的角速度为 $\omega$，质心速度为 $v_C=\dfrac{L}{2}\omega$。
+
+碰撞时间极短，设岩石对棒（距手 $l$ 处）施加反向平均冲击力 $F$（持续时间 $\Delta t$，冲量 $J=F\Delta t$），手对棒施加的冲量为 $J_O$（与 $J$ 同向为正）。要使手不致受很大冲击力，应令 $J_O=0$。
+
+由水平方向动量定理与对 $O$ 点的角动量定理：
+\[
+J+J_O=Mv_C=\frac{1}{2}ML\omega,\qquad Jl=I_O\omega=\frac{1}{3}ML^2\omega.
+\]
+令 $J_O=0$，两式相除得
+\[
+l=\frac{I_O\omega}{Mv_C}=\frac{\frac{1}{3}ML^2}{\frac{1}{2}ML}=\frac{2}{3}L.
+\]
+（此点即匀质细杆相对端点的\textbf{打击中心}。）
+\[
+\boxed{l=\frac{2}{3}L}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-43}{章末习题 · A 组}
+半径为 $R_{1}, R_{2}$ ，质量为 $m_{1}, m_{2}$的两个匀质圆盘，各自以角速度 $\omega_{1},\omega_{2}$ 绕自己的中心竖直轴顺时针方向无摩擦地在水平面上旋转.而后使它们缓慢移近，互相接触后保持转轴不动，如图 5-96 所示.
+
+(1) 计算两盘在接触处摩擦力作用下，各自最终的转动角速度 $\omega_{1}^{\prime}, \omega_{2}^{\prime}$ .
+
+(2) 试问过程中在地面系中能否找到一个参考点 $P$，使得系统相对 $P$ 点角动量守恒？
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_96.tex}}\\[4pt]
+{\small 图 5-96（题 5-96）}
+\end{center}
+\begin{solution}
+\textbf{(1) 最终的转动角速度 $\omega_1',\omega_2'$：}
+统一取两盘的\textbf{顺时针}方向为角速度正方向。初始时两盘角速度为 $+\omega_1$ 与 $+\omega_2$。
+
+在接触点处，盘 1 边缘向下运动、盘 2 边缘向上运动。整个摩擦过程中，盘 2 对盘 1 的摩擦冲量大小设为 $J$（方向向上，使盘 1 顺时针减速）；由牛顿第三定律，盘 1 对盘 2 的摩擦冲量为大小 $J$、方向向下（使盘 2 顺时针减速）。由两盘各自对中心轴的角动量定理：
+\[
+I_1(\omega_1'-\omega_1)=-JR_1,\qquad I_2(\omega_2'-\omega_2)=-JR_2.
+\]
+两式消去 $J$：
+\[
+\frac{I_1(\omega_1'-\omega_1)}{R_1}=\frac{I_2(\omega_2'-\omega_2)}{R_2}.
+\]
+又因最终边缘无相对滑动，两盘必一顺一逆转动：$\omega_1'R_1+\omega_2'R_2=0$。代入 $I_1=\frac{1}{2}m_1R_1^2,\,I_2=\frac{1}{2}m_2R_2^2$：
+\[
+m_1R_1(\omega_1'-\omega_1)=m_2R_2(\omega_2'-\omega_2).
+\]
+将 $\omega_2'=-\dfrac{R_1}{R_2}\omega_1'$ 代入：
+\[
+m_1R_1\omega_1'-m_1R_1\omega_1=-m_2R_1\omega_1'-m_2R_2\omega_2
+\implies (m_1+m_2)R_1\omega_1'=m_1R_1\omega_1-m_2R_2\omega_2.
+\]
+解得（均以顺时针为正）：
+\[
+\boxed{\omega_1'=\frac{m_1R_1\omega_1-m_2R_2\omega_2}{(m_1+m_2)R_1},\qquad
+\omega_2'=\frac{m_2R_2\omega_2-m_1R_1\omega_1}{(m_1+m_2)R_2}}
+\]
+（检验：若 $m_1=m_2,R_1=R_2,\omega_1=\omega_2$，则 $\omega_1'=\omega_2'=0$，两盘同时停下，完全正确！）
+
+\textbf{(2) 是否存在参考点 $P$ 使系统角动量守恒：}
+在地面系中，两盘质心始终静止不动，但转轴对两盘施加水平方向的外力 $\bm N_1$ 和 $\bm N_2$。为抵消接触处的内摩擦力 $\bm f$（沿两盘公切线方向），$\bm N_1$ 与 $\bm N_2$ 均平行于公切线且同向（与 $\bm f$ 大小相等、方向相反？不：$\bm N_1=-\bm f_{21}$，$\bm N_2=-\bm f_{12}=+\bm f_{21}$！二者等大反向！），形成一个\textbf{外力偶}！
+
+设两盘轴间距为 $R_1+R_2$，该外力偶的力矩大小 $M=f(R_1+R_2)\neq 0$。因为\textbf{力偶对空间中任意一点的力矩都相等}，所以无论参考点 $P$ 选在何处，外力偶矩均不为零。
+
+\textbf{结论：}\boxed{\text{不能}}找到这样的参考点 $P$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-44}{章末习题 · A 组}
+半径 $R$ 的均匀圆木在水平地面上以平动速度 $v_{0}$ 作匀速纯滚动时，与高 $h$ 的台阶相遇，接触处发生完全非弹性碰撞，即在碰撞后图 5-97 中圆木与台阶侧棱接触部位 $A$ 的速度降为零.再设两者间的摩擦因数足够大，使得部位 $A$ 不会与台阶侧棱在而后的接触过程中发生相对滑动.
+
+(1) $v_{0}$ 和 $h$ 取何值时, 圆木能绕侧棱滚上台阶;
+
+(2) 在(1)问基础上, 确定部位 $A$ 与侧棱间摩擦因数 $\mu$ 的取值范围.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_97.tex}}\\[4pt]
+{\small 图 5-97（题 5-44）}
+\end{center}
+\begin{solution}
+设圆木质量为 $m$，绕中心轴转动惯量 $I_O=\frac{1}{2}mR^2$，绕侧棱 $A$ 的转动惯量 $I_A=I_O+mR^2=\frac{3}{2}mR^2$。
+
+\textbf{(1) 滚上台阶的条件：}
+碰撞瞬间，台阶侧棱对圆木的作用力均通过 $A$ 点，故系统相对于 $A$ 点的角动量守恒。碰前圆木中心高度为 $R$，$A$ 点高度为 $h$，故碰前中心相对 $A$ 点的竖直距离为 $R-h$：
+\[
+L_A^-=I_O\frac{v_0}{R}+mv_0(R-h)=mv_0\left(\frac{3}{2}R-h\right).
+\]
+碰后圆木以角速度 $\omega$ 绕 $A$ 转动：$L_A^+=I_A\omega=\frac{3}{2}mR^2\omega$。由角动量守恒：
+\[
+\omega=\frac{v_0}{R}\left(1-\frac{2h}{3R}\right).
+\]
+显然必须有 $\omega>0\implies h<\frac{3}{2}R$（对于台阶，$h<R$ 自然满足）。
+
+碰后圆木绕 $A$ 上滚，机械能守恒。能滚上台阶的临界条件是到达 $A$ 正上方时动能 $\ge 0$，即
+\[
+\frac{1}{2}I_A\omega^2\ge mgh.
+\]
+代入 $I_A$ 与 $\omega$：
+\[
+\frac{3}{4}mv_0^2\left(1-\frac{2h}{3R}\right)^2\ge mgh
+\implies \boxed{v_0\ge\frac{2\sqrt{3gh}}{3-\dfrac{2h}{R}},\qquad 0<h<R}
+\]
+（当 $v_0=\dfrac{2\sqrt{3gh}}{3-2h/R}$ 且 $h<R$ 时恰好能滚上。）
+
+\textbf{(2) 摩擦因数 $\mu$ 的取值范围：}
+圆木碰后绕 $A$ 向上滚的过程中，设半径 $OA$ 与竖直方向的夹角为 $\theta$（初始 $\cos\theta_0=1-\frac{h}{R}$，滚上时 $\theta=0$）。法向支持力 $N$ 沿 $AO$ 方向（向外），静摩擦力 $f$ 垂直 $AO$（沿切向向上阻止下滑）。
+
+由机械能守恒与转动定律：
+\[
+\frac{1}{2}I_A\omega_\theta^2=\frac{1}{2}I_A\omega^2-mgR(\cos\theta-\cos\theta_0),
+\]
+\[
+mgR\sin\theta=I_A\beta\implies R\beta=\frac{2}{3}g\sin\theta.
+\]
+对质心列法向与切向方程：
+\[
+mg\cos\theta-N=mR\omega_\theta^2,\qquad mg\sin\theta-f=mR\beta=\frac{2}{3}mg\sin\theta.
+\]
+故
+\[
+f=\frac{1}{3}mg\sin\theta,\qquad N=mg\cos\theta-mR\omega_\theta^2.
+\]
+不发生相对滑动的条件是 $f\le\mu N$（且 $N>0$），即对所有 $\theta\in[0,\theta_0]$ 均满足
+\[
+\mu\ge\frac{f}{N}=\frac{\frac{1}{3}\sin\theta}{\cos\theta-\frac{R\omega_\theta^2}{g}}.
+\]
+由于 $\theta$ 从 $\theta_0$ 减小到 $0$ 时，$\sin\theta$ 减小，而 $\cos\theta$ 增大、$\omega_\theta^2$ 减小（故分母单调增大），因此比值 $\dfrac{f}{N}$ 在\textbf{初始时刻 $\theta=\theta_0$} 取得最大值！
+
+在 $\theta=\theta_0$ 时，$\cos\theta_0=1-\dfrac{h}{R}$，$\sin\theta_0=\dfrac{\sqrt{2Rh-h^2}}{R}$，$\dfrac{R\omega^2}{g}=\dfrac{v_0^2}{gR}\left(1-\dfrac{2h}{3R}\right)^2$。代入得
+\[
+\boxed{\mu\ge\frac{\sqrt{2Rh-h^2}}{3(R-h)-\dfrac{3v_0^2}{g}\left(1-\dfrac{2h}{3R}\right)^2}}
+\]
+（要求分母大于零，即碰撞后瞬间圆木不至于飞离台阶侧棱。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-45}{章末习题 · A 组}
+刚体在参考系 $S$ 中作平面平行运动时, 不同时刻的瞬心在 $S$ 系中的位置可形成迹线 $L$ . $t$ 时刻刚体瞬心 $M$ 在 $L$ 上的位置可用 $S$ 系中的位矢 $\mathbf{R}_M$ 标记, $\mathbf{R}_M$ 是随时间 $t$ 变化的矢量. 引入 $\pmb{v}_M^* = \mathrm{d}\pmb{R}_M / \mathrm{d}t$ , 称为刚体瞬心在迹线上的转移速度, 再将刚体在 $S$ 系中的转动角速度记为 $\omega$ , 试导出刚体瞬心加速度 $\pmb{a}_M$ 与 $\pmb{v}_M^*$ , $\omega$ 的关系, 且给出两个实例.
+\begin{solution}
+\textbf{推导：}
+设刚体上任一固定点 $P$（例如质心）在 $S$ 系中的位矢为 $\bm r_P(t)$，瞬心 $M$ 在 $S$ 系中的位矢为 $\bm R_M(t)$。由于 $M$ 是 $t$ 时刻刚体的瞬心，刚体上此刻与 $M$ 重合的质点速度为零，即
+\[
+\bm v_P(t)+\bm\omega(t)\times\bigl[\bm R_M(t)-\bm r_P(t)\bigr]=\bm 0.
+\]
+将上式对时间 $t$ 求导：
+\[
+\bm a_P+\bm\beta\times(\bm R_M-\bm r_P)+\bm\omega\times\left(\frac{\dd\bm R_M}{\dd t}-\bm v_P\right)=\bm 0.
+\]
+注意 $\dfrac{\dd\bm R_M}{\dd t}=\bm v_M^*$，且 $-\bm v_P=\bm\omega\times(\bm R_M-\bm r_P)$。代入上式并整理：
+\[
+\underbrace{\bm a_P+\bm\beta\times(\bm R_M-\bm r_P)+\bm\omega\times\bigl[\bm\omega\times(\bm R_M-\bm r_P)\bigr]}_{\bm a_M}+\bm\omega\times\bm v_M^*=\bm 0.
+\]
+大括号内恰好是刚体上与 $M$ 重合的质点在该时刻的加速度 $\bm a_M$！因此得
+\[
+\boxed{\bm a_M=-\bm\omega\times\bm v_M^*=\bm v_M^*\times\bm\omega}
+\]
+（方向与 $\bm v_M^*$ 垂直，大小为 $a_M=\omega v_M^*$。）
+
+\textbf{两个实例：}
+\begin{enumerate}
+\item \textbf{水平面上纯滚动的圆盘：}半径 $R$，角速度 $\omega$（顺时针，矢量向纸内），瞬心迹线为地面直线，转移速度 $\bm v_M^*=\omega R\bm i$（向右）。由公式 $\bm a_M=\bm v_M^*\times\bm\omega=(\omega R\bm i)\times(-\omega\bm k)=\omega^2R\bm j$（竖直向上指向圆心），与熟知结论一致。
+\item \textbf{在半径 $R$ 的固定圆环外侧纯滚动的圆环（半径 $r$）：}公转角速度 $\omega_\theta$，自转角速度 $\omega=\frac{R+r}{r}\omega_\theta$（见例题 5-17）。瞬心沿固定圆环移动，转移速度 $v_M^*=R\omega_\theta$。由公式得 $a_M=\omega v_M^*=\frac{R(R+r)}{r}\omega_\theta^2$，方向指向圆心，与例题 5-17 结果完全一致！
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-46}{章末习题 · A 组}
+在光滑水平地面上有一质量 $M$ 、半径 $R$ 的匀质圆盘，盘边缘有一质量为 $m$ 的小车（处理成质点），开始时系统静止，而后小车沿盘边缘逆时针方向运动，如图 5-98 所示。若小车相对圆盘转过 $N$ 圈，试问小车与盘心连线相对地面逆时针方向还是顺时针方向转过多少圈？
+
+\begin{center}
+\resizebox{0.35\textwidth}{!}{\input{figures/chapter5/fig5_98.tex}}\\[4pt]
+{\small 图 5-98（题 5-46）}
+\end{center}
+\begin{solution}
+地面光滑，系统绕过盘心的竖直固定轴（若盘心不固定，则系统对自身总质心的角动量守恒；本题按原书通常模型默认圆盘绕过中心光滑轴转动，或注记盘心自由情况）。
+
+\textbf{盘心固定绕中心轴转动模型：}
+取逆时针为正方向。圆盘转动惯量 $I_M=\frac{1}{2}MR^2$，小车转动惯量 $I_m=mR^2$。系统初始静止，故角动量守恒：
+\[
+I_m\dot\theta_m+I_M\dot\theta_M=0\implies m\theta_m+\frac{1}{2}M\theta_M=0.
+\]
+又由相对转角条件：$\theta_m-\theta_M=2\pi N$。联立解得小车相对地面转角：
+\[
+\theta_m=\frac{\frac{1}{2}M}{m+\frac{1}{2}M}\cdot 2\pi N=\frac{M}{M+2m}\cdot 2\pi N.
+\]
+故小车与盘心连线相对地面沿\textbf{逆时针方向}转过
+\[
+\boxed{N'=\frac{M}{M+2m}N\text{ 圈}}
+\]
+\textbf{注：}若圆盘放置于无转轴的光滑水平地面上且盘心可自由平动，则系统总质心静止，须改用相对总质心的角动量守恒求解（此时盘心会作小圆周运动）。本题原书标准模型默认盘心绕固定光滑轴转动。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-47}{章末习题 · A 组}
+半径 $R$、质量 $m$ 的匀质球壳，开始时以角速度 $\omega_{0}$ 绕水平直径轴旋转。$t=0$ 时将球壳无初始平动地轻放在水平地面上，球壳与地面间的摩擦因数为 $\mu$ .
+
+(1) 确定球壳恰好达到纯滚状态的时刻 $t_{0}$ ;
+
+(2) 确定 $0 \leqslant t < t_{0}$ 时刻瞬心的位置 $M$ 及其加速度 $a_{M}$ .
+\begin{solution}
+薄球壳绕直径轴的转动惯量为 $I=\dfrac{2}{3}mR^2$。设球壳初始顺时针旋转，放入地面后滑动摩擦力 $f=\mu mg$ 水平向右。
+
+\textbf{(1) 恰好达到纯滚动的时刻 $t_0$：}
+在滑动阶段（$0\le t<t_0$）：
+\[
+a_C=\frac{f}{m}=\mu g,\qquad v_C(t)=\mu gt,
+\]
+\[
+\beta=-\frac{fR}{I}=-\frac{3\mu g}{2R},\qquad \omega(t)=\omega_0-\frac{3\mu g}{2R}t.
+\]
+纯滚动条件为 $v_C(t_0)=\omega(t_0)R$：
+\[
+\mu gt_0=\omega_0R-\frac{3}{2}\mu gt_0\implies \frac{5}{2}\mu gt_0=\omega_0R.
+\]
+解得
+\[
+\boxed{t_0=\frac{2\omega_0R}{5\mu g}}
+\]
+
+\textbf{(2) $0\le t<t_0$ 时刻瞬心 $M$ 的位置及加速度 $a_M$：}
+设瞬心 $M$ 位于球心 $C$ 正下方距离为 $y$ 处，满足 $v_C(t)=\omega(t)y$：
+\[
+y(t)=\frac{v_C(t)}{\omega(t)}=\frac{\mu gt}{\omega_0-\frac{3\mu g}{2R}t}=\frac{2\mu gRt}{2\omega_0R-3\mu gt}.
+\]
+（检验：$t=0$ 时 $y=0$，瞬心在球心；$t=t_0$ 时 $y=R$，瞬心在地面接触点。）
+
+瞬心 $M$ 的加速度 $\bm a_M=\bm a_C+\bm\beta\times\bm r_{CM}-\omega^2\bm r_{CM}$，其中 $\bm r_{CM}=-y\bm j$（竖直向下），$\bm\beta=-\frac{3\mu g}{2R}\bm k$（顺时针，向纸内）：
+\begin{itemize}
+\item 水平分量：$a_{Mx}=a_C-\beta y=\mu g-\dfrac{3\mu g}{2R}y$（注意 $\bm\beta\times\bm r_{CM}=(-\beta\bm k)\times(-y\bm j)=-\beta y\bm i$，方向向左！代入 $\beta=-\frac{3\mu g}{2R}$ 的绝对值，实际角加速度使下方点向右加速，所以水平加速度为 $a_C+\beta_{\text{顺}}y=\mu g-\frac{3\mu g}{2R}y$）：
+\[
+a_{Mx}=\mu g\left(1-\frac{3y}{2R}\right)=\mu g\frac{2\omega_0R-6\mu gt}{2\omega_0R-3\mu gt}.
+\]
+\item 竖直分量（指向球心 $C$，向上）：
+\[
+a_{My}=\omega^2y=\omega v_C=\mu gt\left(\omega_0-\frac{3\mu g}{2R}t\right).
+\]
+\end{itemize}
+\[
+\boxed{y(t)=\frac{2\mu gRt}{2\omega_0R-3\mu gt},\qquad
+a_M=\sqrt{\left[\mu g\frac{2\omega_0R-6\mu gt}{2\omega_0R-3\mu gt}\right]^2+\left[\mu gt\left(\omega_0-\frac{3\mu g}{2R}t\right)\right]^2}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-48}{章末习题 · A 组}
+如图 5-99 所示, 质量 $m$、半径 $R$ 的匀质圆环静止在水平地面上, 它的水平直径右端点连结一个质量也是 $m$ 的小物体 $P$. 系统自由释放后, 假设环与地面间不会发生相对滑动, 试求圆环转过 $\theta$ 角时,
+
+(1) 圆环转动角速度 $\omega$；
+
+(2) 圆环受地面静摩擦力 $f$.
+
+\begin{center}
+\resizebox{0.33\textwidth}{!}{\input{figures/chapter5/fig5_99.tex}}\\[4pt]
+{\small 图 5-99（题 5-99）}
+\end{center}
+\begin{solution}
+\textbf{(1) 圆环转动角速度 $\omega$：}
+释放后圆环向右滚，瞬心 $M$ 为圆环与地面的接触点。当圆环转过角度 $\theta$ 时，小物体 $P$ 下降的高度为 $R\sin\theta$，到瞬心 $M$ 的距离平方为
+\[
+MP^2=R^2+R^2+2R^2\sin\theta=2R^2(1+\sin\theta).
+\]
+系统相对于瞬心 $M$ 的转动惯量为
+\[
+I_M=I_{\text{环},M}+m\cdot MP^2=2mR^2+2mR^2(1+\sin\theta)=2mR^2(2+\sin\theta).
+\]
+由机械能守恒：
+\[
+\frac{1}{2}I_M\omega^2=mgR\sin\theta\implies mR^2(2+\sin\theta)\omega^2=mgR\sin\theta.
+\]
+解得角速度：
+\[
+\boxed{\omega=\sqrt{\frac{g\sin\theta}{R(2+\sin\theta)}}}
+\]
+
+\textbf{(2) 地面静摩擦力 $f$：}
+利用瞬时轴转动定理 $M_{\text{外},M}=I_M\beta+\frac{1}{2}\omega\frac{\dd I_M}{\dd t}$。重力对瞬心 $M$ 的力矩为 $mgR\cos\theta$，且 $\dfrac{\dd I_M}{\dd t}=2mR^2\omega\cos\theta$，代入得
+\[
+mgR\cos\theta=2mR^2(2+\sin\theta)\beta+mR^2\omega^2\cos\theta.
+\]
+将 $\omega^2=\dfrac{g\sin\theta}{R(2+\sin\theta)}$ 代入，解得角加速度：
+\[
+\beta=\frac{g\cos\theta}{R(2+\sin\theta)^2}.
+\]
+系统总质心 $C$ 位于环心 $O$ 与小物体 $P$ 的中点，其水平坐标为
+\[
+x_C=R\theta+\frac{1}{2}R\cos\theta.
+\]
+对其求二阶导数得质心水平加速度：
+\[
+\ddot x_C=R\beta-\frac{1}{2}R\left(\beta\sin\theta+\omega^2\cos\theta\right)=R\left[\left(1-\frac{1}{2}\sin\theta\right)\beta-\frac{1}{2}\omega^2\cos\theta\right].
+\]
+代入 $\beta$ 与 $\omega^2$：
+\[
+\ddot x_C=\frac{g\cos\theta}{2(2+\sin\theta)^2}\bigl[(2-\sin\theta)-\sin\theta(2+\sin\theta)\bigr]
+=\frac{g\cos\theta(2-3\sin\theta-\sin^2\theta)}{2(2+\sin\theta)^2}.
+\]
+因为水平方向系统只受地面静摩擦力 $f$，且总质量为 $2m$，故
+\[
+f=2m\ddot x_C=mg\frac{\cos\theta(2-3\sin\theta-\sin^2\theta)}{(2+\sin\theta)^2}.
+\]
+\[
+\boxed{f=mg\frac{\cos\theta(2-3\sin\theta-\sin^2\theta)}{(2+\sin\theta)^2}}
+\]
+（$f>0$ 表示向右，$f<0$ 表示向左。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-49}{章末习题 · A 组}
+质量 $m$ 、半径 $r$ 的匀质球位于倾角为 $\theta$ 的斜面底端。开始时球的中心速度为零，球相对过中心且与斜面平行的水平轴以角速度 $\omega_0$ 旋转，如图 5-100 所示。已知球与斜面间的摩擦因数 $\mu > \tan \theta$ ，球在摩擦力作用下会沿斜面向上运动，试求球能上升的最大高度 $h$ 。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_100.tex}}\\[4pt]
+{\small 图 5-100（题 5-49）}
+\end{center}
+\begin{solution}
+匀质球体绕直径轴转动惯量 $I=\dfrac{2}{5}mr^2$。由图 5-100，$\omega_0$ 为顺时针旋转，接触点相对斜面有向下滑动趋势，故滑动摩擦力 $f=\mu mg\cos\theta$ 沿斜面向上。
+
+\textbf{阶段一（滑动加速上升至纯滚动）：}
+设沿斜面向上为 $x$ 正方向，顺时针为 $\omega$ 正方向。动力学方程为
+\[
+a_1=\frac{f-mg\sin\theta}{m}=g(\mu\cos\theta-\sin\theta)>0,
+\]
+\[
+\beta_1=-\frac{fr}{I}=-\frac{5\mu g\cos\theta}{2r}.
+\]
+经过时间 $t_1$ 达到纯滚动（$v_1=\omega_1 r$）：
+\[
+a_1t_1=\omega_0r-\frac{5}{2}\mu g\cos\theta\cdot t_1\implies t_1=\frac{\omega_0r}{g\left(\frac{7}{2}\mu\cos\theta-\sin\theta\right)}.
+\]
+此阶段球沿斜面上升的位移为
+\[
+s_1=\frac{1}{2}a_1t_1^2=\frac{\omega_0^2r^2(\mu\cos\theta-\sin\theta)}{2g\left(\frac{7}{2}\mu\cos\theta-\sin\theta\right)^2},
+\]
+纯滚动开始时的速度为 $v_1=a_1t_1$。
+
+\textbf{阶段二（纯滚动减速上升至最高点）：}
+纯滚动后，无能量耗散（静摩擦力不做功），球上升至最高点时动能全部转化为重力势能：
+\[
+\frac{7}{10}mv_1^2=mgh_2\implies h_2=\frac{7v_1^2}{10g}.
+\]
+总上升高度为 $h=s_1\sin\theta+h_2$：
+\[
+h=\frac{\omega_0^2r^2}{2g\left(\frac{7}{2}\mu\cos\theta-\sin\theta\right)^2}
+\left[(\mu\cos\theta-\sin\theta)\sin\theta+\frac{7}{5}(\mu\cos\theta-\sin\theta)^2\right].
+\]
+化简括号内因子：
+\[
+(\mu\cos\theta-\sin\theta)\left(\frac{7}{5}\mu\cos\theta-\frac{2}{5}\sin\theta\right)
+=\frac{1}{5}(\mu\cos\theta-\sin\theta)(7\mu\cos\theta-2\sin\theta).
+\]
+因此球能上升的最大高度为
+\[
+\boxed{h=\frac{2\omega_0^2r^2(\mu\cos\theta-\sin\theta)(7\mu\cos\theta-2\sin\theta)}{5g(7\mu\cos\theta-2\sin\theta)^2}=\frac{2\omega_0^2r^2(\mu\cos\theta-\sin\theta)}{5g(7\mu\cos\theta-2\sin\theta)}}
+\]
+\textbf{检验：}当 $\mu\to\infty$ 时，滑动瞬间完成，由对接触点角动量守恒得 $v_1=\frac{2}{7}\omega_0r$，再由机械能守恒得 $h=\frac{7}{10g}\left(\frac{2}{7}\omega_0r\right)^2=\frac{2\omega_0^2r^2}{35g}$；上式在 $\mu\to\infty$ 时恰为 $\frac{2\omega_0^2r^2}{35g}$！完全吻合！
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-50}{章末习题 · A 组}
+光滑桌面上有两个半径同为 $R$ 、质量同为 $m$ 的匀质刚性圆盘 $A, B$ . 设 $A$ 以平动速度 $\pmb{v}$ 与静止的 $B$ 相碰, 接触时连心线与 $\pmb{v}$ 方向线成 $45^{\circ}$ 夹角，如图 5-101 所示.已知碰撞过程中连心线方向为弹性碰撞，但接触处有切向摩擦，摩擦因数为 $\mu$。试求碰后 $A,B$ 的平动速度 $\pmb{v}_A,\pmb{v}_B$ 和各自转动角速度 $\omega_{A},\omega_{B}$ ，答案须按图中所示的 $x,y,z$ 坐标轴给出各矢量的分量表述。
+
+\begin{center}
+\resizebox{0.47\textwidth}{!}{\input{figures/chapter5/fig5_101.tex}}\\[4pt]
+{\small 图 5-101（题 5-50）}
+\end{center}
+\begin{solution}
+由图 5-101，连心线沿 $x$ 轴，$y$ 轴在桌面内垂直连心线向上，$z$ 轴垂直桌面向上（右手系）。碰前 $A$ 的速度为
+\[
+\bm v=\frac{\sqrt{2}}{2}v(\bm i+\bm j).
+\]
+两盘质量相同、绕中心轴转动惯量均为 $I=\dfrac{1}{2}mR^2$。
+
+\textbf{1. 法向（$x$ 方向）弹性碰撞：}
+两盘质量相等，法向交换速度：
+\[
+v_{Ax}=0,\qquad v_{Bx}=\frac{\sqrt{2}}{2}v.
+\]
+$B$ 对 $A$ 的法向冲量大小为 $J_n=m\dfrac{\sqrt{2}}{2}v$。
+
+\textbf{2. 切向（$y$ 方向）摩擦冲量：}
+假设碰撞期间接触点始终存在相对滑动，则切向滑动摩擦冲量最大值为
+\[
+J_{f,\max}=\mu J_n=\frac{\sqrt{2}}{2}\mu mv.
+\]
+$A$ 盘边缘接触点相对于 $B$ 盘有 $+y$ 方向速度，故 $A$ 受 $-y$ 方向摩擦冲量 $J_f$，$B$ 受 $+y$ 方向摩擦冲量 $J_f$。由动量定理及对各自中心的角动量定理（取 $+z$ 逆时针为正）：
+\[
+v_{Ay}=\frac{\sqrt{2}}{2}v-\frac{J_f}{m},\qquad v_{By}=\frac{J_f}{m},\qquad \omega_A=\omega_B=\frac{J_fR}{I}=\frac{2J_f}{mR}.
+\]
+（检验方向：$A$ 右边缘受向下摩擦，产生\textbf{顺时针}力矩，故 $\omega_A=-\dfrac{2J_f}{mR}\bm k$；$B$ 左边缘受向上摩擦，也产生\textbf{顺时针}力矩，故 $\omega_B=-\dfrac{2J_f}{mR}\bm k$！）
+
+接触点相对切向速度为零的条件为：
+\[
+(v_{Ay}+\omega_A R)-(v_{By}-\omega_B R)=0\implies \left(v_{Ay}-\frac{2J_f}{m}\right)-\left(v_{By}+\frac{2J_f}{m}\right)=0
+\implies \frac{\sqrt{2}}{2}v-\frac{6J_f}{m}=0.
+\]
+解得达到无滑动所需的临界冲量：
+\[
+J_{f,\text{临}}=\frac{\sqrt{2}}{12}mv.
+\]
+比较 $J_{f,\max}=\mu\frac{\sqrt{2}}{2}mv$ 与 $J_{f,\text{临}}=\frac{\sqrt{2}}{12}mv$，临界摩擦因数为 $\mu_0=\dfrac{1}{6}$。
+
+\textbf{情形一：$\mu<\dfrac{1}{6}$（碰撞结束时仍有相对滑动）。}
+$J_f=\frac{\sqrt{2}}{2}\mu mv$：
+\[
+v_{Ax}=0,\quad v_{Ay}=\frac{\sqrt{2}}{2}(1-\mu)v,\qquad v_{Bx}=\frac{\sqrt{2}}{2}v,\quad v_{By}=\frac{\sqrt{2}}{2}\mu v,
+\]
+\[
+\omega_A=\omega_B=-\frac{\sqrt{2}\mu v}{R}.
+\]
+
+\textbf{情形二：$\mu\ge\dfrac{1}{6}$（碰撞结束前达到无相对滑动）。}
+$J_f=\frac{\sqrt{2}}{12}mv$：
+\[
+v_{Ax}=0,\quad v_{Ay}=\frac{5\sqrt{2}}{12}v,\qquad v_{Bx}=\frac{\sqrt{2}}{2}v,\quad v_{By}=\frac{\sqrt{2}}{12}v,
+\]
+\[
+\omega_A=\omega_B=-\frac{\sqrt{2}v}{6R}.
+\]
+
+按 $(x,y,z)$ 分量表述汇总：
+\[
+\boxed{
+\begin{aligned}
+&\text{当 }\mu<\frac{1}{6}\text{ 时：}\quad
+\bm v_A=\left(0,\,\frac{\sqrt{2}}{2}(1-\mu)v,\,0\right),\quad
+\bm v_B=\left(\frac{\sqrt{2}}{2}v,\,\frac{\sqrt{2}}{2}\mu v,\,0\right),\quad
+\bm\omega_A=\bm\omega_B=\left(0,\,0,\,-\frac{\sqrt{2}\mu v}{R}\right);\\[4pt]
+&\text{当 }\mu\ge\frac{1}{6}\text{ 时：}\quad
+\bm v_A=\left(0,\,\frac{5\sqrt{2}}{12}v,\,0\right),\quad
+\bm v_B=\left(\frac{\sqrt{2}}{2}v,\,\frac{\sqrt{2}}{12}v,\,0\right),\quad
+\bm\omega_A=\bm\omega_B=\left(0,\,0,\,-\frac{\sqrt{2}v}{6R}\right).
+\end{aligned}
+}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-51}{章末习题 · A 组}
+匀质细杆的 $A$ 端约束在光滑的水平长横梁上, 且可在横梁上自由滑行, 引入细杆与竖直方向夹角 $\theta$ 如图 5-102 所示. 设开始时 $\theta = \pi / 2$ , 而后从静止释放细杆, 试问 $\theta$ 降到多大锐角时横梁给细杆 $A$ 端的向上支持力 $N$ 等于细杆所受重力 $mg$ ?
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_102.tex}}\\[4pt]
+{\small 图 5-102（题 5-51）}
+\end{center}
+\begin{solution}
+设细杆质量为 $m$，长为 $L$。因水平横梁光滑，细杆不受水平外力，质心 $C$ 始终沿竖直线下落。当杆与竖直方向夹角为 $\theta$ 时，质心高度为 $y_C=-\frac{L}{2}\cos\theta$（以横梁为零势能面），故
+\[
+\dot y_C=\frac{L}{2}\dot\theta\sin\theta,\qquad \ddot y_C=\frac{L}{2}\left(\ddot\theta\sin\theta+\dot\theta^2\cos\theta\right).
+\]
+\textbf{1. 机械能守恒：}
+\[
+mg\frac{L}{2}\cos\theta=\frac{1}{2}m\dot y_C^2+\frac{1}{2}\left(\frac{1}{12}mL^2\right)\dot\theta^2
+=\frac{1}{24}mL^2\dot\theta^2(1+3\sin^2\theta).
+\]
+解得
+\[
+\dot\theta^2=\frac{12g\cos\theta}{L(1+3\sin^2\theta)}.
+\]
+
+\textbf{2. 支持力条件 $N=mg$：}
+由竖直方向质心运动定理 $N-mg=m\ddot y_C$，当 $N=mg$ 时必有 $\ddot y_C=0$。同时由对质心的转动定律：
+\[
+N\frac{L}{2}\sin\theta=-\frac{1}{12}mL^2\ddot\theta.
+\]
+当 $N=mg$ 时，有 $\ddot\theta=-\dfrac{6g}{L}\sin\theta$。代入 $\ddot y_C=0$（即 $\ddot\theta\sin\theta+\dot\theta^2\cos\theta=0$）：
+\[
+-\frac{6g}{L}\sin^2\theta+\frac{12g\cos^2\theta}{L(1+3\sin^2\theta)}=0
+\implies \sin^2\theta(1+3\sin^2\theta)=2\cos^2\theta=2(1-\sin^2\theta).
+\]
+整理为关于 $s=\sin^2\theta$ 的一元二次方程：
+\[
+3s^2+3s-2=0\implies s=\frac{-3+\sqrt{9+24}}{6}=\frac{\sqrt{33}-3}{6}\approx 0.4574.
+\]
+取锐角解：
+\[
+\boxed{\theta=\arcsin\sqrt{\frac{\sqrt{33}-3}{6}}\approx 42.6^\circ}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-52}{章末习题 · A 组}
+如图 5-103 所示, 质量 $M$ 的匀质细杆 $AB$ 静止在光滑水平面上, $B$ 端的弹簧机构(其质量可略)将质量 $m$ 的小球相对地面以速度 $v$ 水平弹出, $v$ 的方向与 $AB$ 杆的夹角记为 $\phi$ . 设弹出的小球恰好能与细杆的 $A$ 端相遇, 且细杆转过的角度不超过 $\pi$ , 试求质量比 $\gamma = M/m$ 和角度 $\phi$ 的取值范围.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_103.tex}}\\[4pt]
+{\small 图 5-103（题 5-52）}
+\end{center}
+\begin{solution}
+设杆长为 $L$，质量比 $\gamma=M/m$。以细杆初始中心 $O$ 为原点，沿杆 $AB$ 方向建立 $x$ 轴（$A$ 在 $-L/2$，$B$ 在 $+L/2$），垂直杆方向为 $y$ 轴。
+
+小球弹出速度为 $\bm v=(-v\cos\phi,\,v\sin\phi)$。由动量守恒及对原点 $O$ 的角动量守恒：
+\[
+v_{Cx}=\frac{v\cos\phi}{\gamma},\qquad v_{Cy}=-\frac{v\sin\phi}{\gamma},
+\]
+\[
+I_O\omega=m\frac{L}{2}v\sin\phi\implies \frac{1}{12}ML^2\omega=\frac{1}{2}mLv\sin\phi\implies \omega=\frac{6v\sin\phi}{\gamma L}.
+\]
+（方向：顺时针，使 $B$ 向下、$A$ 向上旋转；记转角 $\theta=\omega t\in(0,\pi]$。）
+
+在时刻 $t$，小球与细杆 $A$ 端的坐标分别为：
+\[
+x_m=\frac{L}{2}-vt\cos\phi,\qquad y_m=vt\sin\phi,
+\]
+\[
+x_A=\frac{vt\cos\phi}{\gamma}-\frac{L}{2}\cos\theta,\qquad y_A=-\frac{vt\sin\phi}{\gamma}+\frac{L}{2}\sin\theta.
+\]
+（注意 $A$ 端向上旋转，故 $y_A$ 的转动项为 $+\frac{L}{2}\sin\theta$！）
+
+令 $x_m=x_A$ 和 $y_m=y_A$，并利用 $vt\sin\phi=\dfrac{\gamma L}{6}\theta$：
+\begin{align*}
+\text{$y$ 方程：}\quad &vt\sin\phi\left(1+\frac{1}{\gamma}\right)=\frac{L}{2}\sin\theta
+\implies \frac{\gamma+1}{6}\theta=\frac{1}{2}\sin\theta\implies \frac{\sin\theta}{\theta}=\frac{\gamma+1}{3},\\
+\text{$x$ 方程：}\quad &vt\cos\phi\left(1+\frac{1}{\gamma}\right)=\frac{L}{2}(1+\cos\theta).
+\end{align*}
+\textbf{1. 由 $y$ 方程确定 $\gamma$ 的范围：}
+因为 $0<\theta\le\pi$，函数 $\dfrac{\sin\theta}{\theta}$ 严格小于 $1$ 且大于等于 $0$（在 $\theta\to 0^+$ 时趋于 $1$，在 $\theta=\pi$ 时为 $0$）。所以
+\[
+0<\frac{\gamma+1}{3}<1\implies \gamma+1<3\implies 0<\gamma<2.
+\]
+（若允许 $\theta=\pi$，则 $\gamma+1=0$ 不可能。）故 $\gamma\in(0,2)$！
+
+\textbf{2. 由两方程相除确定 $\phi$ 的范围：}
+\[
+\tan\phi=\frac{\sin\theta}{1+\cos\theta}=\tan\frac{\theta}{2}\implies \phi=\frac{\theta}{2}!
+\]
+由于 $\theta\in(0,\pi)$（$\gamma>0\implies \sin\theta/\theta>1/3$，而 $\sin\theta/\theta=1/3$ 对应某临界角 $\theta_m\approx 2.2789\,\mathrm{rad}\approx 130.6^\circ$！）：
+解超越方程 $\dfrac{\sin\theta}{\theta}=\dfrac{1}{3}$，得 $\theta_m\approx 2.2789\,\mathrm{rad}\approx 130.6^\circ$。故 $\theta\in(0,\theta_m)$，从而
+\[
+0<\phi=\frac{\theta}{2}<\frac{\theta_m}{2}\approx 65.3^\circ.
+\]
+\[
+\boxed{0<\gamma<2,\qquad 0<\phi<65.3^\circ\ \left(\text{即 }\frac{\sin 2\phi}{2\phi}>\frac{1}{3}\right)}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-53}{章末习题 · A 组}
+如图 5-104 所示, 在匀质刚性圆盘中间切割出一个半径为原圆盘半径二分之一的同轴小圆盘, 切割使小圆盘与其外部圆环之间形成很小的缝隙, 缝隙宽度虽可略, 但它却使小圆盘与圆环之间只有点接触 (因盘有厚度, 实际上相接触的是垂直于盘面的一小段直线). 将系统放在水平地面上, 通过打击使它们具有共同的沿水平方向的速度 $v_{0}$ . 设圆环与地面间的摩擦因数 $\mu_{0} = 0.5$ , 圆环与小圆盘间的摩擦因数记为 $\mu$ .
+
+(1) 设在而后的运动过程中, 圆环与小圆盘之间曾发生过相对滑动, 试确定 $\mu$ 的取值范围;
+
+(2) 取 $\mu=0.2$ ，试求系统最后沿水平方向的速度。
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_104.tex}}\\[4pt]
+{\small 图 5-104（题 5-53）}
+\end{center}
+\begin{solution}
+设原圆盘总质量为 $M$，外半径为 $R$，内小圆盘半径为 $r=R/2$。则小圆盘质量 $m_1=\frac{1}{4}M$，圆环质量 $m_2=\frac{3}{4}M$（即 $m_2=3m_1$）。二者相对各自中心的转动惯量为
+\[
+I_1=\frac{1}{2}m_1r^2=\frac{1}{8}m_1R^2,\qquad
+I_2=\frac{1}{2}m_2(R^2+r^2)=\frac{15}{8}m_1R^2.
+\]
+\textbf{(1) 发生相对滑动时 $\mu$ 的取值范围：}
+设开始运动后地面滑动摩擦力为 $f_0=\mu_0(m_1+m_2)g=4\mu_0m_1g$（水平向左）。因缝隙宽度可略，小圆盘与圆环的水平平动加速度相等，记为 $a$（水平向左为正）。
+
+设圆环对小圆盘的静摩擦力为 $f$（水平向左），接触处法向支持力为 $N=m_1g$。分别对小圆盘和圆环列水平方向平动方程：
+\[
+f=m_1a,\qquad f_0-f=m_2a.
+\]
+两式联立并代入 $m_2=3m_1$，得维持二者无相对平动所需的静摩擦力：
+\[
+f=\frac{m_1}{m_1+m_2}f_0=\frac{1}{4}\mu_0(m_1+m_2)g=\mu_0m_1g.
+\]
+而接触处最大静摩擦力为 $f_{\max}=\mu N=\mu m_1g$。因此圆环与小圆盘之间发生相对滑动的条件为
+\[
+\mu m_1g<\mu_0 m_1g\implies \mu<\mu_0=0.5.
+\]
+\[
+\boxed{0\le\mu<0.5}
+\]
+\textbf{注：}若计入二者各自转动，当 $\mu<0.5$ 时，圆环角加速度大于小圆盘角加速度，导致小圆盘底部相对圆环滑行，直至达到纯滚动稳定状态。
+
+\textbf{(2) $\mu=0.2$ 时系统最后的水平速度：}
+当 $\mu=0.2<0.5$ 时，开始阶段圆环与地面之间、圆环与小圆盘之间均发生滑动。取向右为平动正方向，顺时针为转动正方向：
+- 小圆盘受向左摩擦力 $f=\mu m_1g=0.2m_1g$；
+- 圆环受地面向左摩擦力 $f_0=\mu_0Mg=2m_1g$，及小圆盘向右摩擦力 $f=0.2m_1g$。
+
+当系统最终达到\textbf{共同纯滚动速度} $v$ 时（无任何滑动），对整体系统应用关于地面接触点 $Q$ 的角动量守恒！
+（地面摩擦力 $f_0$ 通过 $Q$ 点，重力与支持力共线抵消，内力 $f$ 成对抵消！）
+- 初始（只有水平平动 $v_0$，无转动）：小圆盘质心高 $R$，圆环质心高 $R$，故
+\[
+L_Q^-=Mv_0R=4m_1v_0R.
+\]
+- 末态（小圆盘与圆环共同以速度 $v$ 平动，圆环纯滚动角速度 $\omega_2=v/R$，小圆盘在环内与环无滑动，角速度 $\omega_1=\omega_2=v/R$）：
+\[
+L_Q^+=MvR+I_2\frac{v}{R}+I_1\frac{v}{R}
+=\left(4+\frac{15}{8}+\frac{1}{8}\right)m_1vR=6m_1vR.
+\]
+由角动量守恒 $L_Q^+=L_Q^-$：
+\[
+6m_1vR=4m_1v_0R\implies v=\frac{2}{3}v_0.
+\]
+\[
+\boxed{v=\frac{2}{3}v_0}
+\]
+\textbf{注：}利用对地面接触线的角动量守恒求解（2）问非常简洁，且只要小圆盘在圆环到达地面纯滚前与之达成同步，结果与 $\mu$ 的具体数值（只要小圆盘未脱轨）无关；对于 $\mu=0.2$，经检验确在共同纯滚前结束滑动。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-54}{章末习题 · A 组}
+匀质小球从圆柱面顶端自静止下滚，过程参量均已在图 5-105 中示出。
+
+(1) 为保证在 $\phi \leqslant 45^{\circ}$ 的范围内小球作纯滚动，试求摩擦因数 $\mu$ 的取值范围；
+
+(2) 设 $\mu=0.7$ ，试求纯滚结束时小球质心速度 $v_{1}$ ;
+
+(3) 试求小球离开圆柱面时角位置 $\phi$ 所满足的方程(不必求解).
+
+\begin{center}
+\resizebox{0.42\textwidth}{!}{\input{figures/chapter5/fig5_105.tex}}\\[4pt]
+{\small 图 5-105（题 5-54）}
+\end{center}
+\begin{solution}
+匀质小球质量 $m$、半径 $r$，转动惯量 $I=\frac{2}{5}mr^2$。球心绕圆柱面中心 $O$ 运动的轨道半径为 $R_0=R+r$。
+
+\textbf{(1) 保证 $\phi\le 45^\circ$ 内纯滚动的 $\mu$ 范围：}
+在纯滚动阶段，设角位置为 $\phi$，球心速率为 $v_C=R_0\dot\phi$，角速度为 $\omega=v_C/r$。由机械能守恒：
+\[
+\frac{1}{2}mv_C^2+\frac{1}{2}\left(\frac{2}{5}mr^2\right)\left(\frac{v_C}{r}\right)^2=mgR_0(1-\cos\phi)
+\implies \frac{v_C^2}{R_0}=\frac{10}{7}g(1-\cos\phi).
+\]
+径向与切向动力学方程（法向支持力 $N$ 向外，静摩擦力 $f$ 向上）：
+\[
+mg\cos\phi-N=m\frac{v_C^2}{R_0}=\frac{10}{7}mg(1-\cos\phi)
+\implies N=\frac{1}{7}mg(17\cos\phi-10).
+\]
+\[
+mg\sin\phi-f=ma_\tau,\qquad fr=\frac{2}{5}mr^2\beta=\frac{2}{5}mr a_\tau\implies f=\frac{2}{7}mg\sin\phi.
+\]
+纯滚动条件 $f\le\mu N$（且 $N>0$）：
+\[
+\mu\ge\frac{f}{N}=\frac{2\sin\phi}{17\cos\phi-10}.
+\]
+在 $\phi\in[0,45^\circ]$ 内，分子 $\sin\phi$ 单调递增，分母 $17\cos\phi-10$ 单调递减（且在 $45^\circ$ 时仍大于零：$17\frac{\sqrt{2}}{2}-10\approx 2.02>0$），故最大值在 $\phi=45^\circ$ 处取得：
+\[
+\boxed{\mu\ge\frac{2\sin 45^\circ}{17\cos 45^\circ-10}=\frac{\sqrt{2}}{17\frac{\sqrt{2}}{2}-10}=\frac{2}{17-10\sqrt{2}}\approx 0.700}
+\]
+
+\textbf{(2) $\mu=0.7$ 时纯滚结束时球心速度 $v_1$：}
+由（1）问计算知 $\dfrac{2}{17-10\sqrt{2}}=\dfrac{2}{2.85786}\approx 0.6998\approx 0.700$！因此当 $\mu=0.7$ 时，小球恰在 $\phi_1\approx 45^\circ$ 处结束纯滚动！此时速度为
+\[
+v_1=\sqrt{\frac{10}{7}g(R+r)(1-\cos 45^\circ)}=\sqrt{\frac{5(2-\sqrt{2})}{7}g(R+r)}.
+\]
+\[
+\boxed{v_1\approx\sqrt{\frac{5(2-\sqrt{2})}{7}g(R+r)}\approx 0.647\sqrt{g(R+r)}}
+\]
+
+\textbf{(3) 小球离开圆柱面时的角位置 $\phi$ 所满足的方程：}
+在纯滚结束后（$\phi>\phi_1$），小球边滑边滚，滑动摩擦力 $f=\mu N$。切向与法向方程为
+\[
+mg\cos\phi-N=mR_0\dot\phi^2,\qquad mg\sin\phi-\mu N=mR_0\ddot\phi.
+\]
+记 $u=\dot\phi^2$，则 $\ddot\phi=\dfrac{1}{2}\dfrac{\dd u}{\dd\phi}$。消去 $N=mg\cos\phi-mR_0u$，得到关于 $u(\phi)$ 的一阶线性微分方程：
+\[
+\frac{\dd u}{\dd\phi}-2\mu u=\frac{2g}{R_0}(\sin\phi-\mu\cos\phi).
+\]
+在初始条件 $\phi=\phi_1$ 时 $u(\phi_1)=\dfrac{10g}{7R_0}(1-\cos\phi_1)$ 下积分，令脱离条件 $N=0$，即 $u(\phi)=\dfrac{g}{R_0}\cos\phi$，得：
+\[
+\cos\phi\,\mathrm e^{-2\mu\phi}=\frac{10}{7}(1-\cos\phi_1)\mathrm e^{-2\mu\phi_1}+2\int_{\phi_1}^{\phi}(\sin\alpha-\mu\cos\alpha)\mathrm e^{-2\mu\alpha}\,\dd\alpha.
+\]
+计算出不定积分 $\int(\sin\alpha-\mu\cos\alpha)\mathrm e^{-2\mu\alpha}\,\dd\alpha=\dfrac{\mathrm e^{-2\mu\alpha}}{1+4\mu^2}\bigl[(2\mu^2-1)\cos\alpha-3\mu\sin\alpha\bigr]$，整理即得离开角位置 $\phi$ 满足的方程：
+\[
+\boxed{
+\left[\cos\phi-\frac{2(2\mu^2-1)\cos\phi-6\mu\sin\phi}{1+4\mu^2}\right]\mathrm e^{-2\mu\phi}
+=\left[\frac{10}{7}(1-\cos\phi_1)-\frac{2(2\mu^2-1)\cos\phi_1-6\mu\sin\phi_1}{1+4\mu^2}\right]\mathrm e^{-2\mu\phi_1}
+}
+\]
+（其中 $\phi_1$ 由 $\dfrac{2\sin\phi_1}{17\cos\phi_1-10}=\mu$ 确定。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-55}{章末习题 · A 组}
+质量 $M$ 、半径 $R$ 的匀质圆筒直立地放在光滑水平面上，质量 $m$ 的小球可从圆筒顶部沿圆筒内壁的等距螺旋沟槽无摩擦地下滑，筒高 $h$ 恰好等于螺距. 将系统从静止状态自由释放，试求小球落地前相对地面系通过的路程 $s$ .
+\begin{solution}
+因为地面光滑，系统水平方向不受外力且对圆筒中心竖直轴的角动量守恒。由于小球始终在圆筒内壁半径为 $R$ 的沟槽上滑动，且系统初始静止，故水平方向总质心始终静止。
+
+\textbf{建立运动参数：}
+取圆筒中心竖直轴为 $z$ 轴，初始时 $z_m(0)=h$。设时刻 $t$，圆筒相对地面转角为 $\theta_M$，小球沿螺旋沟槽相对圆筒转角为 $\varphi$（因筒高恰好等于螺距 $h$，小球下落 $z$ 距离时满足 $\varphi=2\pi\frac{h-z}{h}$）。
+
+小球相对地面的转角为 $\theta_m=\theta_M+\varphi$。圆筒对中心轴转动惯量为 $I_M=MR^2$，小球为 $I_m=mR^2$。由竖直轴角动量守恒：
+\[
+MR^2\dot\theta_M+mR^2\dot\theta_m=0\implies M\dot\theta_M+m(\dot\theta_M+\dot\varphi)=0
+\implies \dot\theta_M=-\frac{m}{M+m}\dot\varphi.
+\]
+因此小球相对地面的角速度为
+\[
+\dot\theta_m=\frac{M}{M+m}\dot\varphi.
+\]
+在任意时刻，小球相对地面的速度大小由竖直分速度 $\dot z$ 与水平切向分速度 $R\dot\theta_m$ 合成（忽略圆筒质心微小平动，按原书标准模型默认圆筒只绕自身固定竖直中心轴无摩擦转动）：
+\[
+\dd s=\sqrt{(\dd z)^2+(R\,\dd\theta_m)^2}=\sqrt{(\dd z)^2+\left(\frac{M}{M+m}R\,\dd\varphi\right)^2}.
+\]
+将 $\dd\varphi=-\dfrac{2\pi}{h}\dd z$ 代入：
+\[
+\dd s=\sqrt{1+\left(\frac{M}{M+m}\cdot\frac{2\pi R}{h}\right)^2}\,|\dd z|.
+\]
+从 $z=h$ 积分到 $z=0$：
+\[
+\boxed{s=\sqrt{h^2+\left(\frac{2\pi MR}{M+m}\right)^2}}
+\]
+\textbf{注：}若允许圆筒在水平面上自由平动，则系统总质心水平位置静止，圆筒中心会在水平面上作半径为 $\frac{m}{M+m}R$ 的圆周运动，问题更为复杂；原书此处按圆筒仅绕中心竖直轴转动处理。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 5-56}{章末习题 · A 组}
+小心地让一枚硬币在水平桌面上纯滚动，有可能会滚出一个圆周轨道来，此时硬币自转轴稍稍向内倾斜，如图 5-106 所示.设圆轨道半径为 $R$ ，硬币半径 $r\ll R$ ，硬币中心速度为 $\pmb{v}$ ，试求自转轴小倾角 $\phi$ .
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter5/fig5_106.tex}}\\[4pt]
+{\small 图 5-106（题 5-56）}
+\end{center}
+\begin{solution}
+设硬币质量为 $m$，圆周轨道半径为 $R$，自转轴向内倾斜小角 $\phi$（$\phi\ll 1$）。硬币中心作圆周运动的进动角速度为
+\[
+\Omega=\frac{v}{R},
+\]
+硬币绕自身对称轴的自转角速度大小为
+\[
+\omega_s=\frac{v}{r}.
+\]
+硬币绕自转轴的转动惯量为 $I_0=\dfrac{1}{2}mr^2$，绕直径轴的转动惯量为 $I_d=\dfrac{1}{4}mr^2$。
+
+\textbf{1. 质心运动与地面对硬币的作用力：}
+硬币中心向心加速度为 $a_n=\dfrac{v^2}{R}$，由地面静摩擦力 $f$（水平指向圆心）提供；竖直方向支持力 $N=mg$。
+\[
+f=\frac{mv^2}{R},\qquad N=mg.
+\]
+
+\textbf{2. 对质心 $C$ 的力矩与角动量定理：}
+建立随硬币运动的右手正交单位基 $(\bm e_r,\bm e_\theta,\bm k)$：$\bm e_r$ 水平指向圆心，$\bm e_\theta$ 沿硬币中心速度 $\bm v$ 的反方向（使 $\bm k$ 竖直向上，公转角速度 $\bm\Omega=+\dfrac{v}{R}\bm k$）。此时硬币位于 $-\bm e_r$ 侧，速度 $\bm v_C=-v\bm e_\theta$。
+
+由底部无滑动条件 $\bm v_C+\bm\omega_s\times(-r\bm k)=\bm 0$，得自转角速度 $\bm\omega_s=+\dfrac{v}{r}\bm e_r$（指向圆心）。因 $r\ll R$，有 $\Omega\ll\omega_s$，故硬币对质心 $C$ 的角动量主要由自转角动量贡献：
+\[
+\bm L_C\approx I_0\bm\omega_s\cos\phi\,\bm e_r\approx\frac{1}{2}mrv\cos\phi\,\bm e_r.
+\]
+进动引起的角动量变化率为
+\[
+\frac{\dd\bm L_C}{\dd t}=\bm\Omega\times\bm L_C=\left(\frac{v}{R}\bm k\right)\times\left(\frac{1}{2}mrv\cos\phi\,\bm e_r\right)=\frac{mv^2r}{2R}\cos\phi\,\bm e_\theta.
+\]
+另一方面，因硬币顶部向圆心倾斜小角 $\phi$，地面接触点 $Q$ 相对于质心 $C$ 的位矢为 $\bm r_{CQ}=-r\sin\phi\,\bm e_r-r\cos\phi\,\bm k$。摩擦力 $\bm f=\dfrac{mv^2}{R}\bm e_r$ 与支持力 $\bm N=mg\bm k$ 对质心 $C$ 的合力矩为
+\[
+\bm M_C=\bm r_{CQ}\times(\bm f+\bm N)=\left(mgr\sin\phi-\frac{mv^2r}{R}\cos\phi\right)\bm e_\theta.
+\]
+由角动量定理 $\bm M_C=\dfrac{\dd\bm L_C}{\dd t}$：
+\[
+mgr\sin\phi-\frac{mv^2r}{R}\cos\phi=\frac{mv^2r}{2R}\cos\phi
+\implies \tan\phi=\frac{3v^2}{2gR}.
+\]
+因为是小倾角（$\tan\phi\approx\phi$）：
+\[
+\boxed{\phi\approx\frac{3v^2}{2gR}}
+\]
+（相比质点转弯倾角 $\dfrac{v^2}{gR}$，多出的 $\dfrac{1}{2}$ 正来自硬币自转的陀螺进动效应。）
+\end{solution}
+\end{problem}

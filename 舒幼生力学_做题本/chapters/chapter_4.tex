@@ -1,0 +1,1710 @@
+\chapter{角动量定理 天体运动}
+
+\input{chapters/examples_chapter4.tex}
+
+\section*{习题 A 组}\addcontentsline{toc}{section}{习题 A 组}
+
+\begin{problem}{习题 4-1}{章末习题 · A 组}
+如图 4-46 所示, 质量 $m$ 的小球某时刻具有水平朝右的速度 $v$, 小球相对图示长方形中 $A$, $B$, $C$ 三个顶点的距离分别是 $d_{1}$ , $d_{2}$ , $d_{3}$ , 且有 $d_{2}^{2}=d_{1}^{2}+d_{3}^{2}$ . 试求:
+
+(1) 小球所受重力相对 $A$, $B$, $C$ 的力矩；
+
+(2) 小球相对 $A$, $B$, $C$ 的角动量.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter4/fig4_46.tex}}\\[4pt]
+{\small 图 4-46（题 4-1）}
+\end{center}
+\begin{solution}
+由图 4-46 可知，长方形四个顶点为 $A$（左上）、$B$（左下）、$C$（右下）、小球位置 $D$（右上），其中 $AD = d_1$，$BD = d_2$，$CD = d_3$，且 $d_2^2 = d_1^2 + d_3^2$。取水平向右为 $x$ 轴正方向，竖直向上为 $y$ 轴正方向，垂直纸面向外为 $z$ 轴正方向（单位矢量 $\bm e_z$，逆时针转动为正，顺时针转动为负）。
+
+小球所受重力为 $m\bm g = -mg\,\bm e_y$，动量为 $\bm p = mv\,\bm e_x$。三个参考点相对小球的反位矢（即从参考点指向小球的位矢 $\bm r$）分别为：
+\[
+\bm r_A = d_1\,\bm e_x,\qquad \bm r_B = d_1\,\bm e_x + d_3\,\bm e_y,\qquad \bm r_C = d_3\,\bm e_y.
+\]
+
+\textbf{（1）重力相对 $A$、$B$、$C$ 的力矩}
+
+由力矩定义 $\bm M = \bm r \times (m\bm g)$ 及 $\bm e_x \times (-\bm e_y) = -\bm e_z$、$\bm e_y \times (-\bm e_y) = \bm 0$：
+\begin{align*}
+\bm M_A &= (d_1\,\bm e_x) \times (-mg\,\bm e_y) = -mgd_1\,\bm e_z\quad\text{（大小 }mgd_1\text{，垂直纸面向里，即顺时针）}, \\
+\bm M_B &= (d_1\,\bm e_x + d_3\,\bm e_y) \times (-mg\,\bm e_y) = -mgd_1\,\bm e_z\quad\text{（大小 }mgd_1\text{，垂直纸面向里，即顺时针）}, \\
+\bm M_C &= (d_3\,\bm e_y) \times (-mg\,\bm e_y) = \bm 0.
+\end{align*}
+可见因为 $A$、$B$ 在重力作用线左侧同一竖直线上，重力对 $A$、$B$ 的力臂均为 $d_1$；$C$ 点恰好位于重力作用线上，力矩为零。
+\[
+\boxed{M_A = M_B = mgd_1\text{（垂直纸面向里）},\qquad M_C = 0.}
+\]
+
+\textbf{（2）小球相对 $A$、$B$、$C$ 的角动量}
+
+由角动量定义 $\bm L = \bm r \times (m\bm v)$ 及 $\bm e_x \times \bm e_x = \bm 0$、$\bm e_y \times \bm e_x = -\bm e_z$：
+\begin{align*}
+\bm L_A &= (d_1\,\bm e_x) \times (mv\,\bm e_x) = \bm 0, \\
+\bm L_B &= (d_1\,\bm e_x + d_3\,\bm e_y) \times (mv\,\bm e_x) = -mvd_3\,\bm e_z\quad\text{（大小 }mvd_3\text{，垂直纸面向里，即顺时针）}, \\
+\bm L_C &= (d_3\,\bm e_y) \times (mv\,\bm e_x) = -mvd_3\,\bm e_z\quad\text{（大小 }mvd_3\text{，垂直纸面向里，即顺时针）}.
+\end{align*}
+可见 $A$ 点位于速度方向线上，故角动量为零；$B$、$C$ 到速度方向线的垂直距离均为 $d_3$，故角动量相同。
+\[
+\boxed{L_A = 0,\qquad L_B = L_C = mvd_3\text{（垂直纸面向里）}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-2}{章末习题 · A 组}
+质量 $m_{0}$ 的质点固定不动，在它的万有引力作用下，质量 $m$ 的质点作半径为 $R$ 的圆轨道运动。取圆周上 $P$ 点为参考点，如图 4-47 所示，试求：
+
+(1) 质点 $m$ 在图中点 1 处所受引力的力矩 $M_{1}$ 和质点 $m$ 的角动量 $L_{1}$ ;
+
+(2) 质点 $m$ 在图中点 2 处所受引力的力矩 $M_{2}$ 和质点 $m$ 的角动量 $L_{2}$ .
+
+\begin{center}
+\resizebox{0.41\textwidth}{!}{\input{figures/chapter4/fig4_47.tex}}\\[4pt]
+{\small 图 4-47（题 4-2）}
+\end{center}
+\begin{solution}
+首先由万有引力提供圆周运动向心力，求质点 $m$ 的轨道速率 $v$：
+\[
+\frac{Gm_0 m}{R^2} = \frac{mv^2}{R} \implies v = \sqrt{\frac{Gm_0}{R}}.
+\]
+建立以圆心 $m_0$ 为原点的直角坐标系：$x$ 轴向右，$y$ 轴向上，$z$ 轴垂直纸面向外（单位矢量 $\bm e_z$）。由图 4-47 知，参考点 $P$ 位于 $(-R,0)$，点 1 位于 $(R,0)$，点 2 位于 $(0,R)$。设质点 $m$ 绕圆心逆时针运动（若沿顺时针运动，所有矢量方向反向，大小不变）。
+
+\textbf{（1）质点 $m$ 在点 1 处}
+
+从 $P$ 指向点 1 的位矢为 $\bm r_1 = 2R\,\bm e_x$。点 1 处万有引力指向圆心 $m_0$：
+\[
+\bm F_1 = -\frac{Gm_0 m}{R^2}\,\bm e_x.
+\]
+因 $\bm r_1$ 与 $\bm F_1$ 反向共线，力矩为零：
+\[
+\bm M_1 = \bm r_1 \times \bm F_1 = \bm 0 \implies M_1 = 0.
+\]
+点 1 处速度沿圆周切线方向 $\bm v_1 = v\,\bm e_y = \sqrt{\dfrac{Gm_0}{R}}\,\bm e_y$，故角动量为
+\[
+\bm L_1 = \bm r_1 \times (m\bm v_1) = (2R\,\bm e_x) \times (mv\,\bm e_y) = 2mRv\,\bm e_z = 2m\sqrt{Gm_0 R}\,\bm e_z.
+\]
+\[
+\boxed{M_1 = 0,\qquad L_1 = 2m\sqrt{Gm_0 R}\text{（方向垂直纸面，与绕圆心角动量同向）}.}
+\]
+
+\textbf{（2）质点 $m$ 在点 2 处}
+
+从 $P$ 指向点 2 的位矢为 $\bm r_2 = R\,\bm e_x + R\,\bm e_y$（长度 $\sqrt{2}R$）。点 2 处万有引力指向圆心 $m_0$：
+\[
+\bm F_2 = -\frac{Gm_0 m}{R^2}\,\bm e_y.
+\]
+引力相对 $P$ 点的力矩为
+\[
+\bm M_2 = \bm r_2 \times \bm F_2 = (R\,\bm e_x + R\,\bm e_y) \times \left(-\frac{Gm_0 m}{R^2}\,\bm e_y\right)
+= -\frac{Gm_0 m}{R}\,\bm e_z.
+\]
+点 2 处速度沿圆周切线方向 $\bm v_2 = -v\,\bm e_x$（逆时针），故角动量为
+\[
+\bm L_2 = \bm r_2 \times (m\bm v_2) = (R\,\bm e_x + R\,\bm e_y) \times (-mv\,\bm e_x)
+= mRv\,\bm e_z = m\sqrt{Gm_0 R}\,\bm e_z.
+\]
+（检验：无论逆时针或顺时针，点 2 处引力作用线到 $P$ 的垂直距离为 $R$，速度方向线到 $P$ 的垂直距离也为 $R$，故大小恒为 $M_2 = \dfrac{Gm_0 m}{R}$ 和 $L_2 = m\sqrt{Gm_0 R}$；且 $\bm M_2$ 与 $\bm L_2$ 方向相反，表示角动量大小正从 $L_1$ 减小。）
+\[
+\boxed{M_2 = \frac{Gm_0 m}{R}\text{（垂直纸面，与 }\bm L_2\text{ 反向）},\qquad L_2 = m\sqrt{Gm_0 R}\text{（垂直纸面，与 }\bm L_1\text{ 同向）}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-3}{章末习题 · A 组}
+运动中的某质点, 在惯性系 $S_{1}$ 中相对于任一参考点的角动量都守恒. 试问该质点在惯性系 $S_{2}$ 中, 是否相对于任一参考点的角动量也都守恒? 为什么?
+\begin{solution}
+\textbf{答：}\boxed{\text{是。}}
+
+\textbf{证明与理由：}
+
+在惯性系 $S_1$ 中，设质点质量为 $m$，所受合外力为 $\bm F$。质点相对任一固定参考点 $Q$ 的角动量都守恒，意味着对\textbf{任意}位矢 $\bm r$，都有
+\[
+\frac{\dd\bm L_Q}{\dd t} = \bm r \times \bm F = \bm 0.
+\]
+由于 $\bm r$ 是任意的（可取不平行于 $\bm F$ 的方向），这当且仅当质点所受合外力为零：
+\[
+\bm F = \bm 0,
+\]
+即质点在惯性系 $S_1$ 中做\textbf{匀速直线运动}（或静止）。
+
+现考虑另一惯性系 $S_2$，它相对 $S_1$ 以恒定速度 $\bm u$ 做匀速直线运动。由伽利略速度变换，该质点在 $S_2$ 中的速度为
+\[
+\bm v' = \bm v - \bm u = \text{常矢量},
+\]
+即质点在 $S_2$ 中同样不受外力（$\bm F' = \bm F = \bm 0$），同样做匀速直线运动（或静止）。因此，在 $S_2$ 中相对任一固定参考点 $Q'$ 的力矩 $\bm M'_{Q'} = \bm r' \times \bm F' = \bm 0$，由角动量定理
+\[
+\frac{\dd\bm L'_{Q'}}{\dd t} = \bm M'_{Q'} = \bm 0,
+\]
+故质点在惯性系 $S_2$ 中相对于任一参考点的角动量也都守恒。
+
+（也可直接用角动量变换验证：若 $Q'$ 在 $S_2$ 中静止，则 $t$ 时刻相对 $Q'$ 的角动量满足 $\bm L'_{Q'} = \bm r'_0 \times (m\bm v') = \text{常矢量}$，因为 $\bm r'(t) = \bm r'_0 + \bm v' t$，而 $\bm v' t \times (m\bm v') = \bm 0$。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-4}{章末习题 · A 组}
+氢原子中的核近似处理为不动, 波尔假设电子绕核作圆轨道运动时, 相对于核的角动量大小必定是 $\hbar = \frac{h}{2\pi}$ ( $h$ 为普朗克常量) 的整数倍. 将电子质量记作 $m$ , 试导出电子可取的圆轨道半径 $r$ .
+\begin{solution}
+设电子电荷量大小为 $e$，核（质子）带电荷量为 $+e$。电子绕核做半径为 $r$、速率为 $v$ 的匀速圆周运动时，库仑引力提供向心力（采用国际单位制 SI）：
+\[
+\frac{mv^2}{r} = \frac{e^2}{4\pi\varepsilon_0 r^2} \implies mv^2 r = \frac{e^2}{4\pi\varepsilon_0}.
+\]
+根据玻尔量子化假设，电子相对原子核的角动量大小为
+\[
+L = mvr = n\hbar, \qquad n = 1, 2, 3, \cdots
+\]
+（其中 $\hbar = \dfrac{h}{2\pi}$）。将上式平方后除以向心力方程：
+\[
+\frac{(mvr)^2}{mv^2 r} = \frac{n^2\hbar^2}{e^2/(4\pi\varepsilon_0)} \implies mr = \frac{4\pi\varepsilon_0 n^2\hbar^2}{e^2}.
+\]
+因此，电子可取的圆轨道半径为
+\[
+\boxed{r_n = \frac{4\pi\varepsilon_0 \hbar^2}{me^2}\,n^2 = n^2 a_0,\qquad n = 1, 2, 3, \cdots}
+\]
+其中 $a_0 = \dfrac{4\pi\varepsilon_0\hbar^2}{me^2} = \dfrac{\varepsilon_0 h^2}{\pi me^2} \approx 5.29\times 10^{-11}\,\mathrm{m}$ 为玻尔半径。
+
+（注：若在高斯单位制下，去掉因子 $4\pi\varepsilon_0$，即得 $r_n = \dfrac{\hbar^2}{me^2}n^2$。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-5}{章末习题 · A 组}
+半径 $R$ 的圆环固定在水平桌面上, 不可伸长的柔软轻细绳全部缠绕在环外侧, 绳末端系一质量 $m$ 的小球, 开始时小球紧贴圆环. $t = 0$ 时刻使小球获得背离环心的水平速度 $\pmb{v}$ , 于是细绳从环外侧打开. 设打开过程中细绳始终处于伸直状态, 且与环间无相对滑动, 小球与桌面间无摩擦.
+
+(1) 计算 $t>0$ 时刻小球相对环心的角动量 $L$;
+
+(2) 利用小球的运动, 验证质点角动量定理.
+\begin{solution}
+\textbf{（1）计算 $t > 0$ 时刻小球相对环心的角动量 $L$}
+
+在细绳从固定圆环外侧无滑动打开的过程中，细绳处于拉紧状态，小球在任一时刻的速度方向都与伸直的细绳段（即圆环切线）垂直！因为绳的张力始终垂直于小球速度，故\textbf{张力不对小球做功}，小球速率始终保持恒定，等于初速率 $v$。
+
+设 $t$ 时刻已从圆环上展开的细绳长度为 $s(t)$（即圆环上对应的展开圆心角为 $\theta(t)$，有 $s = R\theta$）。此时伸直的细绳段长 $s$ 与圆环相切于切点 $P$，小球位于 $Q$ 点，$OP = R$，$PQ = s = R\theta$，且 $OP \perp PQ$。
+
+小球的瞬时运动是以切点 $P$ 为瞬时圆心、半径为 $s$ 的圆周运动，因此小球的瞬时速度 $\bm v(t)$ 垂直于 $PQ$（即\textbf{平行于} $OP$！），其方向由 $O$ 指向 $P$ 外侧（或与 $OP$ 同向，与小球展开方向一致）。
+
+于是，小球速度方向线到圆心 $O$ 的垂直距离恰等于 $PQ = s$！故小球相对圆心 $O$ 的角动量大小为
+\[
+L = mvs.
+\]
+又因瞬时角速度 $\dot{\theta} = \dfrac{v}{s} = \dfrac{v}{R\theta}$，分离变量并在 $[0,t]$ 上积分（$\theta(0) = 0$）：
+\[
+\int_0^\theta R\theta'\,\dd\theta' = \int_0^t v\,\dd t'
+\implies \frac{1}{2}R\theta^2 = vt
+\implies s = R\theta = \sqrt{2Rvt}.
+\]
+代入 $L = mvs$，得 $t > 0$ 时刻小球相对环心 $O$ 的角动量大小为
+\[
+\boxed{L = mv\sqrt{2Rvt}.}
+\]
+其方向垂直于桌面（若细绳顺时针展开，则小球绕 $O$ 逆时针运动，$\bm L$ 垂直桌面向上；反之向下）。
+
+\textbf{（2）验证质点角动量定理}
+
+首先对角动量求时间导数：
+\[
+\frac{\dd L}{\dd t} = mv\frac{\dd s}{\dd t} = mv\frac{Rv}{\sqrt{2Rvt}} = mv^2\sqrt{\frac{R}{2vt}} = \frac{mv^2 R}{s}.
+\]
+另一方面，计算细绳张力 $\bm T$ 对圆心 $O$ 的力矩。小球以瞬时圆心 $P$、瞬时曲率半径 $s$、恒定速率 $v$ 做曲线运动，其法向加速度大小为 $a_n = \dfrac{v^2}{s}$，由牛顿第二定律知绳中张力大小为
+\[
+T = ma_n = \frac{mv^2}{s}.
+\]
+由于伸直的细绳段 $PQ$ 与圆环相切于 $P$ 点，张力作用线到圆心 $O$ 的垂直距离（力臂）恰等于圆环半径 $R$！且力矩方向与角动量 $\bm L$ 方向相同（拉动小球使绕 $O$ 的角动量增大）。因此，张力相对圆心 $O$ 的力矩大小为
+\[
+M = TR = \frac{mv^2 R}{s}.
+\]
+比较二者：
+\[
+\frac{\dd L}{\dd t} = \frac{mv^2 R}{s} = M,
+\]
+方向也完全一致，故质点角动量定理得以验证。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-6}{章末习题 · A 组}
+如图 4-48 所示, 在半顶角为 $\phi$ 的倒立固定圆锥面光滑内壁上, 一小球在距锥顶 $h_{0}$ 高度处作水平圆周运动.
+
+(1) 试求圆运动速率 $v_{0}$ ;
+
+(2) 若在某时刻, 小球的速度不改变方向地从 $v_{0}$ 增为 $\sqrt{1 + \alpha} v_{0}$ , 其中 $\alpha > 0$ , 小球随即离开原轨道但不会离开锥面内壁, 试问小球是否会在距离锥顶某个 $h$ 高度处作水平圆周运动?
+
+(3) 接(2)问, 小球若不再作圆周运动, 试求运动过程中相对锥顶能达到的最大高度 $h_{\max}$ 和最低高度 $h_{\min}$ .
+
+\begin{center}
+\resizebox{0.41\textwidth}{!}{\input{figures/chapter4/fig4_48.tex}}\\[4pt]
+{\small 图 4-48（题 4-6）}
+\end{center}
+\begin{solution}
+设小球质量为 $m$，圆锥面轴线为竖直 $z$ 轴，锥顶为原点。高度为 $h$ 处圆截面的半径为 $r = h\tan\phi$。
+
+\textbf{（1）圆运动速率 $v_0$}
+
+小球在高度 $h_0$ 处做半径为 $r_0 = h_0\tan\phi$ 的水平匀速圆周运动，受重力 $mg$ 和锥面支持力 $N$：
+\[
+N\sin\phi = mg, \qquad N\cos\phi = \frac{mv_0^2}{r_0}.
+\]
+两式相除得
+\[
+\frac{v_0^2}{r_0} = g\cot\phi \implies v_0^2 = gr_0\cot\phi = g(h_0\tan\phi)\cot\phi = gh_0.
+\]
+故圆运动速率为（与半顶角 $\phi$ 无关！）：
+\[
+\boxed{v_0 = \sqrt{gh_0}.}
+\]
+
+\textbf{（2）速度增大后是否会做新的水平圆周运动？}
+
+速度瞬间增为 $v = \sqrt{1+\alpha}\,v_0$（方向仍水平切向）后，小球相对锥轴 $z$ 的角动量 $L_z$ 和总机械能 $E$ 均守恒（支持力始终过 $z$ 轴且不做功）。
+
+初始（增大的瞬间）位于 $h = h_0$ 处，其竖直方向受力：由于瞬时所需向心力增大，锥面支持力增大，故 $N\sin\phi > mg$，小球有\textbf{向上}（$h$ 增大）的加速度，立即离开 $h_0$ 高度。
+
+判断是否可能在某个高度 $h$ 处做新的水平圆周运动：由守恒量
+\[
+L_z = mvr_0 = m\sqrt{1+\alpha}\,v_0 r_0 = \sqrt{1+\alpha}\,m\sqrt{gh_0^3}\tan\phi,
+\]
+\[
+E = \frac{1}{2}mv^2 + mgh_0 = \frac{1}{2}m(1+\alpha)gh_0 + mgh_0 = \left(\frac{3}{2}+\frac{\alpha}{2}\right)mgh_0.
+\]
+任一高度 $h$ 处对应的有效势能（将动能中的环向部分 $\dfrac{L_z^2}{2mr^2}$ 并入势能）为
+\[
+U_{\mathrm{eff}}(h) = mgh + \frac{L_z^2}{2mh^2\tan^2\phi} = mgh_0\left(\frac{h}{h_0} + \frac{1+\alpha}{2}\frac{h_0^2}{h^2}\right).
+\]
+记无量纲高度 $x = \dfrac{h}{h_0}$，则总能量对应 $E/(mgh_0) = \dfrac{3+\alpha}{2}$，有效势能为 $u(x) = x + \dfrac{1+\alpha}{2x^2}$。
+有效势能极小值（唯一圆周运动平衡高度）满足 $u'(x_*) = 1 - \dfrac{1+\alpha}{x_*^3} = 0$，即 $x_* = (1+\alpha)^{1/3}$。
+此时极小值为
+\[
+u(x_*) = \frac{3}{2}(1+\alpha)^{1/3}.
+\]
+比较总能量 $u_0 = \dfrac{3+\alpha}{2} = u(1)$ 与 $u(x_*)$：因为 $u(x)$ 在 $x = x_*$ 处取得严格最小值，且 $\alpha > 0 \implies x_* = (1+\alpha)^{1/3} > 1$，所以必然有
+\[
+u_0 = u(1) > u(x_*).
+\]
+因此，小球在 $h_{\min}$ 与 $h_{\max}$ 之间来回升降振动，\textbf{不会}在某个高度 $h$ 处作水平圆周运动。
+\[
+\boxed{\text{不会。小球将在最小高度 }h_{\min}\text{ 与最大高度 }h_{\max}\text{ 之间做往复升降运动。}}
+\]
+
+\textbf{（3）最大高度 $h_{\max}$ 和最低高度 $h_{\min}$}
+
+在最低点与最高点处，小球相对锥面的径向（沿母线）速度为零，总能量等于有效势能 $u(x) = u(1)$，即：
+\[
+x + \frac{1+\alpha}{2x^2} = \frac{3+\alpha}{2}
+\implies 2x^3 - (3+\alpha)x^2 + (1+\alpha) = 0.
+\]
+显然 $x = 1$（即初始高度 $h = h_0$）是该三次方程的一个根！因式分解：
+\[
+(x - 1)\bigl[2x^2 - (1+\alpha)x - (1+\alpha)\bigr] = 0.
+\]
+由二次因子 $2x^2 - (1+\alpha)x - (1+\alpha) = 0$ 求正根（另一根为负，舍去）：
+\[
+x_2 = \frac{1+\alpha + \sqrt{(1+\alpha)^2 + 8(1+\alpha)}}{4}
+= \frac{1+\alpha + \sqrt{(1+\alpha)(9+\alpha)}}{4}.
+\]
+因 $\alpha > 0$，显然 $x_2 > \dfrac{1 + 3}{4} = 1$。故最低高度就是初始高度 $h_0$，最大高度为 $x_2 h_0$：
+\[
+\boxed{h_{\min} = h_0,\qquad h_{\max} = \frac{1+\alpha + \sqrt{(1+\alpha)(9+\alpha)}}{4}\,h_0.}
+\]
+\textbf{特例检查：} 当 $\alpha \to 0^+$ 时，$h_{\max} \to \dfrac{1+3}{4}h_0 = h_0 = h_{\min}$，回到原圆周运动轨道。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-7}{章末习题 · A 组}
+半径 $R$，用轻辐条支撑的匀质圆环，可绕中央水平轴无摩擦地转动，开始时旋转角速度为 $\omega_{0}$ ，如图 4-49 所示。而后，将转轴向下移动，直到圆环重力全部都由水平地面支持力抵消为止，并将转轴固定。已知环与地面间的摩擦因数为 $\mu$ ，试问经多长时间停止转动？
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter4/fig4_49.tex}}\\[4pt]
+{\small 图 4-49（题 4-7）}
+\end{center}
+\begin{solution}
+设圆环质量为 $m$。将转轴固定在圆环重力全部由水平地面支持力抵消的位置时，地面支持力为 $N = mg$，环与地面接触点处受到滑动摩擦力作用：
+\[
+f = \mu N = \mu mg.
+\]
+取中央水平转轴 $O$ 为参考点，则圆环重力与地面支持力的作用线均通过 $O$ 点，对 $O$ 点的力矩为零；转轴对圆环的反作用力也通过 $O$ 点，力矩为零。只有滑动摩擦力 $f$ 提供阻力矩，其大小为
+\[
+M = fR = \mu mgR,
+\]
+方向与圆环角速度 $\omega$ 相反。
+
+匀质圆环绕中央轴 $O$ 的角动量为
+\[
+L = mR^2\omega.
+\]
+由角动量定理 $\dfrac{\dd L}{\dd t} = -M$，得
+\[
+mR^2\frac{\dd\omega}{\dd t} = -\mu mgR \implies \frac{\dd\omega}{\dd t} = -\frac{\mu g}{R}.
+\]
+圆环做匀减速转动，经时间 $t$ 停止（$\omega(t) = 0$）：
+\[
+0 - \omega_0 = -\frac{\mu g}{R}t \implies \boxed{t = \frac{R\omega_0}{\mu g}.}
+\]
+\textbf{量纲检查：} $[R\omega_0/(\mu g)] = (\mathrm{m}\cdot\mathrm{s}^{-1})/(\mathrm{m}\cdot\mathrm{s}^{-2}) = \mathrm{s}$，量纲正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-8}{章末习题 · A 组}
+设想全世界所有的人都在赤道上自西向东，以接近百米世界记录的速度跑步,试估算地球日长将增长还是缩短多少秒?已知质量 $m$、半径 $R$ 的匀质球绕其直径以角速度 $\omega$ 旋转时,相对球心的角动量为 $\frac{2}{5}mR^{2}\omega$ .
+\begin{solution}
+将地球与全世界所有的人视为孤立系统，取地轴为参考轴，自西向东旋转（对应地球自转方向）为正方向。
+
+\textbf{1. 定性判断日长变化}
+
+系统绕地轴的总角动量守恒：
+\[
+L = L_{\text{地}} + L_{\text{人}} = \text{常量}.
+\]
+当全世界所有人在赤道上\textbf{自西向东}奔跑时，人相对地球获得正向角动量（$L_{\text{人}} > 0$）。为保持总角动量不变，地球的角动量必须减小，即地球自转角速度 $\omega$ 减小，因此地球日长（自转周期 $T = \dfrac{2\pi}{\omega}$）将\textbf{增长}。
+
+\textbf{2. 数量级估算}
+
+取以下典型数据：
+\begin{itemize}
+\item 地球质量 $M \approx 5.97\times 10^{24}\,\mathrm{kg}$，地球半径 $R \approx 6.37\times 10^{6}\,\mathrm{m}$；
+\item 地球自转周期 $T = 86400\,\mathrm{s}$，角速度 $\omega = \dfrac{2\pi}{T}$；
+\item 全球总人口 $N \approx 7\times 10^{9}$（取 $6\times 10^9\sim 8\times 10^9$ 同量级），人均质量 $\bar{m} \approx 60\,\mathrm{kg}$，故总质量 $m = N\bar{m} \approx 4.2\times 10^{11}\,\mathrm{kg}$；
+\item 接近百米世界纪录的速度 $v \approx 10\,\mathrm{m/s}$。
+\end{itemize}
+地球转动惯量（匀质球近似）为 $I = \dfrac{2}{5}MR^2$。由角动量守恒，地球角动量的减少量等于所有人获得的正向角动量（因 $m \ll M$ 且 $v \ll \omega R$，忽略微小高阶修正）：
+\[
+I\,|\Delta\omega| \approx mvR \implies \frac{|\Delta\omega|}{\omega} = \frac{mvR}{\frac{2}{5}MR^2\omega} = \frac{5mv}{2MR\omega} = \frac{5mvT}{4\pi MR}.
+\]
+因为 $T = \dfrac{2\pi}{\omega}$，小变化量满足 $\dfrac{\Delta T}{T} \approx -\dfrac{\Delta\omega}{\omega} = \dfrac{|\Delta\omega|}{\omega} > 0$，故日长增加量为：
+\[
+\Delta T \approx T\frac{|\Delta\omega|}{\omega} = \frac{5mvT^2}{4\pi MR}.
+\]
+代入数值计算：
+\[
+\Delta T \approx \frac{5\times (4.2\times 10^{11})\times 10\times 86400^2}{4\pi\times (5.97\times 10^{24})\times (6.37\times 10^{6})}\,\mathrm{s}
+\approx 3.3\times 10^{-10}\,\mathrm{s}.
+\]
+（若取人口 $6\times 10^9$，则 $\Delta T \approx 2.8\times 10^{-10}\,\mathrm{s}$；取 $8\times 10^9$，则 $\Delta T \approx 3.7\times 10^{-10}\,\mathrm{s}$；均在 $10^{-10}\,\mathrm{s}$ 量级。）
+\[
+\boxed{\text{地球日长将增长约 }3\times 10^{-10}\,\mathrm{s}\text{（即 }10^{-10}\,\mathrm{s}\text{ 量级）}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-9}{章末习题 · A 组}
+如图 4-50 所示, 光滑的水平大台面绕着过中央 $O$ 点的竖直固定轴逆时针方向匀速旋转, 角速度为 $\omega$ . 台面上的一个固定点 $P$ 与 $O$ 相距 $b$, 在 $P$ 点连接长 $l$ 的轻线, 线的另一端系一小球 $Q$, $Q$ 的稳定平衡位置在 $O$ 与 $P$ 连线上. 设轻线始终处于伸直状态, 小球在台面上作圆弧运动, 引入从平衡位置逆时针方向取正的转角 $\theta$ , 试求角加速度 $\beta$ 与角 $\theta$ 之间的关系.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter4/fig4_50.tex}}\\[4pt]
+{\small 图 4-50（题 4-9）}
+\end{center}
+\begin{solution}
+在与水平大台面固连的\textbf{旋转参考系}中研究小球 $Q$（质量记为 $m$）的运动，取固定点 $P$ 为参考点，垂直台面向上（逆时针转动为正）为 $z$ 轴正方向。
+
+\textbf{1. 受力分析（转系）}
+
+在台面平面内，小球 $Q$ 受到以下力：
+\begin{enumerate}
+\item 轻线拉力 $\bm T$：沿 $QP$ 方向指向 $P$ 点；
+\item 惯性离心力 $\bm F_{\mathrm{cf}} = m\omega^2\bm r$：其中 $\bm r = \overrightarrow{OQ} = \bm b + \bm l$（$\bm b = \overrightarrow{OP}$，$\bm l = \overrightarrow{PQ}$）；
+\item 科里奥利力 $\bm F_{\mathrm{cor}} = -2m\bm\omega \times \bm v_{\mathrm{rel}}$：因为小球相对台面做半径为 $l$ 的圆弧运动，相对速度 $\bm v_{\mathrm{rel}}$ 垂直于轻线 $PQ$（沿切向），故科里奥利力 $\bm F_{\mathrm{cor}}$ 沿\textbf{轻线径向}（$PQ$ 方向）！
+\end{enumerate}
+
+\textbf{2. 计算相对 $P$ 点的力矩}
+
+轻线拉力 $\bm T$ 和科里奥利力 $\bm F_{\mathrm{cor}}$ 的作用线均通过参考点 $P$，因此它们对 $P$ 点的力矩均为零！
+
+唯一对 $P$ 点产生力矩的力是惯性离心力 $\bm F_{\mathrm{cf}} = m\omega^2(\bm b + \bm l)$：
+\[
+\bm M_P = \bm l \times \bm F_{\mathrm{cf}} = \bm l \times \bigl(m\omega^2(\bm b + \bm l)\bigr) = m\omega^2(\bm l \times \bm b).
+\]
+由于 $\theta$ 是从 $\bm b$ 方向逆时针量至 $\bm l$ 方向的夹角，故 $\bm l \times \bm b = -lb\sin\theta\,\bm e_z$，因此力矩的 $z$ 分量为
+\[
+M_P = -m\omega^2 bl\sin\theta.
+\]
+
+\textbf{3. 应用角动量定理}
+
+在转系中，小球相对 $P$ 点的角动量为 $L_P = ml^2\dot{\theta}$。由角动量定理 $\dfrac{\dd L_P}{\dd t} = M_P$：
+\[
+ml^2\beta = -m\omega^2 bl\sin\theta,
+\]
+其中 $\beta = \ddot{\theta}$ 为小球相对台面的角加速度。化简得
+\[
+\boxed{\beta = -\frac{b}{l}\omega^2\sin\theta.}
+\]
+\textbf{特例检查：} 小角度摆动时（$|\theta| \ll 1$），$\beta \approx -\dfrac{b}{l}\omega^2\theta$，为简谐振动，角频率 $\Omega = \omega\sqrt{b/l}$，与单摆（将 $g$ 替换为离心加速度 $b\omega^2$）完全类似！
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-10}{章末习题 · A 组}
+质量同为 $m$ 的两个小球系于一轻弹簧两端后，放在光滑水平桌面上，弹簧处于自由长度状态，长为 $a$ ，它的劲度系数为 $k$ 。今使两球同时受水平冲量作用，各获得与连线垂直的等值反向初速度，如图 4-51 所示. 若在以后运动过程中弹簧可达的最大长度 $b=2a$，试求两球初速度大小 $v_{0}$ .
+
+\begin{center}
+\resizebox{0.39\textwidth}{!}{\input{figures/chapter4/fig4_51.tex}}\\[4pt]
+{\small 图 4-51（题 4-51）}
+\end{center}
+\begin{solution}
+由对称性及水平方向合外力为零可知，系统质心 $O$（弹簧中点）始终静止。取 $O$ 为参考点，任一时刻两球到 $O$ 点的距离均为 $r$（弹簧长度为 $2r$）。
+
+\textbf{1. 守恒定律}
+
+系统不受外力矩作用，相对质心 $O$ 的角动量守恒；桌面光滑且弹簧力为保守力，系统机械能守恒：
+\begin{align*}
+L &= 2mr^2\omega = 2m\left(\frac{a}{2}\right)v_0 = mav_0, \\
+E &= 2\cdot\frac{1}{2}m\bigl(\dot{r}^2 + r^2\omega^2\bigr) + \frac{1}{2}k(2r - a)^2 = 2\cdot\frac{1}{2}mv_0^2 = mv_0^2.
+\end{align*}
+
+\textbf{2. 弹簧达到最大长度时的条件}
+
+当弹簧达到最大长度 $b = 2a$ 时，两球半径为 $r_{\max} = \dfrac{b}{2} = a$，且径向速度为零（$\dot{r} = 0$）。此时由角动量守恒，两球的切向速度 $v_1 = r_{\max}\omega_1$ 满足：
+\[
+2ma v_1 = mav_0 \implies v_1 = \frac{1}{2}v_0.
+\]
+代入机械能守恒方程：
+\[
+mv_1^2 + \frac{1}{2}k(2a - a)^2 = mv_0^2.
+\]
+将 $v_1 = \dfrac{1}{2}v_0$ 代入：
+\[
+\frac{1}{4}mv_0^2 + \frac{1}{2}ka^2 = mv_0^2 \implies \frac{3}{4}mv_0^2 = \frac{1}{2}ka^2 \implies v_0^2 = \frac{2ka^2}{3m}.
+\]
+故两球初速度大小为
+\[
+\boxed{v_0 = a\sqrt{\frac{2k}{3m}}.}
+\]
+\textbf{量纲检查：} $\left[a\sqrt{k/m}\right] = \mathrm{m}\cdot\mathrm{s}^{-1}$，量纲正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-11}{章末习题 · A 组}
+光滑水平桌面上有一轻质细杆,杆可绕着过中心 $O$ 点的竖直轴无摩擦地转动.有四个质量相同的小球,其中两个分别固定在细杆两端 $A_{1}$ 和 $A_{2}$ 处,另外两个穿在细杆上可沿杆无摩擦自由滑动,它们的初始位置分别在 $OA_{1}$ 和 $OA_{2}$ 的中点.今使系统在极短时间内获得绕 $O$ 轴转动角速度,而后让其自由运动,可动小球将沿杆朝固定小球撞去,试求动球相对细杆初始径向加速度与最后和固定球碰前瞬间径向加速度的比值.
+\begin{solution}
+设每球质量为 $m$，细杆半长 $OA_1 = OA_2 = l$。由对称性，任一时刻两个可动小球到转轴 $O$ 的距离均相等，记为 $r(t)$，细杆转角速度记为 $\omega(t)$。
+
+\textbf{1. 角动量守恒}
+
+系统在水平面内不受外力矩作用，相对 $O$ 轴的角动量守恒：
+\[
+L = \bigl(2ml^2 + 2mr^2\bigr)\omega = 2m(l^2 + r^2)\omega = \text{常量}.
+\]
+初始时刻 $r_0 = \dfrac{l}{2}$，角速度记为 $\omega_0$，则
+\[
+L = 2m\left(l^2 + \frac{l^2}{4}\right)\omega_0 = \frac{5}{2}ml^2\omega_0.
+\]
+末态（碰前瞬间）$r_1 = l$，角速度记为 $\omega_1$，则
+\[
+L = 2m(l^2 + l^2)\omega_1 = 4ml^2\omega_1.
+\]
+由角动量守恒得
+\[
+\frac{\omega_1}{\omega_0} = \frac{5}{8}.
+\]
+
+\textbf{2. 径向运动方程（求相对细杆的径向加速度）}
+
+可动小球穿在光滑细杆上，水平方向仅受细杆垂直于杆方向的弹力（角向力），\textbf{径向不受力}！因此在惯性系极坐标下，动球的径向动力学方程为：
+\[
+m(\ddot{r} - r\omega^2) = 0 \implies \ddot{r} = r\omega^2.
+\]
+（或在随细杆转动的非惯性系中，科里奥利力沿角向，仅惯性离心力 $m\omega^2 r$ 沿径向向外，同样得 $a_r = \ddot{r} = r\omega^2$。）
+
+因此，初始时刻与碰前瞬间的径向加速度分别为：
+\[
+a_{r0} = r_0\omega_0^2 = \frac{l}{2}\omega_0^2, \qquad a_{r1} = r_1\omega_1^2 = l\left(\frac{5}{8}\omega_0\right)^2 = \frac{25}{64}l\omega_0^2.
+\]
+二者的比值为
+\[
+\frac{a_{r0}}{a_{r1}} = \frac{1/2}{25/64} = \frac{32}{25} = 1.28.
+\]
+\[
+\boxed{\frac{a_{r0}}{a_{r1}} = \frac{32}{25} = 1.28.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-12}{章末习题 · A 组}
+(1) 若一个静止地处于平衡状态的物体所受 $N \geqslant 3$ 个外力中, 有 $N - 1$ 个是共点力, 试证这全部 $N$ 个力是共点力.
+
+(2) 半径 $R$ 的光滑圆环固定在某竖直平面内，三边长分别为 $R, \sqrt{3}R, 2R$ 的匀质三角板放在环内，静止地处于平衡状态，如图 4-52 所示，试求三角板 $2R$ 长边与圆环水平直径间的夹角 $\theta$ .
+
+\begin{center}
+\resizebox{0.40\textwidth}{!}{\input{figures/chapter4/fig4_52.tex}}\\[4pt]
+{\small 图 4-52（题 4-12）}
+\end{center}
+\begin{solution}
+\textbf{（1）共点力平衡定理的证明}
+
+设物体所受 $N$ 个外力为 $\bm F_1, \bm F_2, \cdots, \bm F_N$，其中前 $N-1$ 个力 $\bm F_1, \cdots, \bm F_{N-1}$ 的作用线均通过同一点 $O$。
+
+因物体处于静止平衡状态，所受合外力为零，且相对任意参考点的合外力矩为零。取共点 $O$ 为参考点，则前 $N-1$ 个力对 $O$ 点的力矩均为零，故合外力矩方程为
+\[
+\bm M_O = \sum_{i=1}^{N} \bm r_i \times \bm F_i = \bm r_N \times \bm F_N = \bm 0.
+\]
+若第 $N$ 个力 $\bm F_N \ne \bm 0$，则由 $\bm r_N \times \bm F_N = \bm 0$ 知 $\bm F_N$ 的作用线也必须通过点 $O$（若 $\bm F_N = \bm 0$，则其余 $N-1$ 个力本身共点）。因此，这全部 $N$ 个力的作用线必交于同一点 $O$，即它们是共点力。证毕。
+
+\textbf{（2）求夹角 $\theta$}
+
+三角板三边长分别为 $R$、$\sqrt{3}R$、$2R$，满足 $R^2 + (\sqrt{3}R)^2 = (2R)^2$，故它是\textbf{直角三角形}！其斜边长为 $2R$，恰等于光滑圆环的直径，因此三角板放于环内时，\textbf{斜边必为圆环的一条直径}，圆心 $O$ 恰好是斜边 $AB$ 的中点，三个顶点 $A$、$B$、$C$ 均落在圆周上。
+
+三角板静止平衡时，共受四个外力：
+\begin{itemize}
+\item 圆环在三个顶点 $A$、$B$、$C$ 处施加的三个支持力 $\bm N_A$、$\bm N_B$、$\bm N_C$：因圆环光滑，这三个力均沿半径方向指向圆心 $O$，是\textbf{共点力}（交于圆心 $O$）；
+\item 三角板所受的重力 $m\bm g$：作用于三角板的重心 $G$，方向竖直向下。
+\end{itemize}
+由第（1）问的结论，这四个力必须共点于圆心 $O$！即\textbf{重力作用线必须通过圆心 $O$}，换言之，重心 $G$ 必须位于过圆心 $O$ 的竖直线上（且处于最低稳定平衡位置，即 $G$ 在 $O$ 点正下方）。
+
+利用三角形重心的几何性质：设直角顶点为 $C$，斜边 $AB$ 中点为 $O$，则 $CO$ 是斜边上的中线，长度 $CO = R$，重心 $G$ 在中线 $CO$ 上且距 $O$ 点为 $\dfrac{1}{3}CO$。所以，平衡时\textbf{中线 $CO$ 必须竖直向下}！
+
+如图 4-52 所示，$OA = OC = R$，且弦 $AC = R$，故 $\triangle OAC$ 为等边三角形，$\angle AOC = 60^\circ$。平衡时 $OC$ 竖直向下（与水平直径夹角为 $90^\circ$），因此斜边 $OA$（即 $2R$ 长边）与水平直径的夹角 $\theta$ 为：
+\[
+\theta = 90^\circ - \angle AOC = 90^\circ - 60^\circ = 30^\circ.
+\]
+\[
+\boxed{\theta = 30^\circ.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-13}{章末习题 · A 组}
+无动力航天器从远处以初速 $\pmb{v}_0$ 朝质量 $M$ 、半径 $R$ 的行星飞去，行星中心 $O$ 到 $\pmb{v}_0$ 方向线的距离称为瞄准距离，记为 $b$ . $b \leqslant R$ 时，航天器可落到行星表面，即被行星俘获. $b > R$ 时由于万有引力作用，航天器也可能如图 4-53 所示，落在行星表面，被行星俘获.
+
+(1) 计算航天器可被行星俘获的瞄准距离最大可取值 $b_{0}$ ;
+
+(2) 初速率为 $v_{0}$ 的航天器, 在远处只要瞄准正前方以行星中心 $O$ 为心, $b_{0}$ 为半径的几何靶上任何一点飞去,都会被行星俘获,故称 $S=\pi b_{0}^{2}$ 为行星的俘获截面,试求 $S$.
+
+\begin{center}
+\resizebox{0.42\textwidth}{!}{\input{figures/chapter4/fig4_53.tex}}\\[4pt]
+{\small 图 4-53（题 4-13）}
+\end{center}
+\begin{solution}
+\textbf{（1）最大瞄准距离 $b_0$}
+
+设航天器质量为 $m$。万有引力为有心力，故航天器相对行星中心 $O$ 的角动量和机械能均守恒。
+
+当瞄准距离取最大值 $b_0$ 时，航天器的双曲线轨道恰好与行星表面\textbf{相切}（即最近距离 $r_{\min} = R$）。在切点处，速度 $\bm v$ 沿行星表面切线方向，与矢径垂直。由角动量守恒与机械能守恒：
+\begin{align*}
+mv_0 b_0 &= mvR \implies v = \frac{b_0}{R}v_0, \\
+\frac{1}{2}mv_0^2 &= \frac{1}{2}mv^2 - \frac{GMm}{R}.
+\end{align*}
+将 $v = \dfrac{b_0}{R}v_0$ 代入能量方程：
+\[
+\frac{1}{2}v_0^2 = \frac{1}{2}\frac{b_0^2}{R^2}v_0^2 - \frac{GM}{R}
+\implies \frac{b_0^2}{R^2} = 1 + \frac{2GM}{Rv_0^2}.
+\]
+故最大瞄准距离为
+\[
+\boxed{b_0 = R\sqrt{1 + \frac{2GM}{Rv_0^2}}.}
+\]
+（若引入行星表面的逃逸速度 $v_{\mathrm{esc}} = \sqrt{\dfrac{2GM}{R}}$，也可写作 $b_0 = R\sqrt{1 + \dfrac{v_{\mathrm{esc}}^2}{v_0^2}}$。）
+
+\textbf{（2）行星的俘获截面 $S$}
+
+直接代入 $S = \pi b_0^2$：
+\[
+\boxed{S = \pi R^2\left(1 + \frac{2GM}{Rv_0^2}\right).}
+\]
+\textbf{物理讨论：} 当 $v_0 \to \infty$ 时，引力偏转可忽略，$b_0 \to R$，$S \to \pi R^2$（几何截面）；当 $v_0$ 较小时，引力聚焦效应显著，俘获截面远大于几何截面。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-14}{章末习题 · A 组}
+从地球表面以第一宇宙速度朝着与竖直方向成 $\alpha$ 角的方向发射一物体, 忽略空气阻力和地球转动的影响, 试问物体能上升多高?
+\begin{solution}
+设地球质量为 $M$，半径为 $R$，物体质量为 $m$。第一宇宙速度为 $v_1 = \sqrt{\dfrac{GM}{R}}$。
+
+物体发射后仅受地球万有引力作用，相对地心 $O$ 的角动量和机械能均守恒。设物体所能达到的最高点（远地点）距地心距离为 $r_{\max} = R + h_{\max}$，在该点处径向速度为零，速度 $\bm v$ 与矢径垂直。
+
+\textbf{1. 角动量守恒}
+
+发射瞬间物体速度与竖直方向（径向）夹角为 $\alpha$，故
+\[
+mRv_1\sin\alpha = mr_{\max} v \implies v = v_1\frac{R}{r_{\max}}\sin\alpha.
+\]
+
+\textbf{2. 机械能守恒}
+
+\[
+\frac{1}{2}mv_1^2 - \frac{GMm}{R} = \frac{1}{2}mv^2 - \frac{GMm}{r_{\max}}.
+\]
+利用 $v_1^2 = \dfrac{GM}{R}$，上式左端为 $-\dfrac{GMm}{2R}$。将 $v = v_1\dfrac{R}{r_{\max}}\sin\alpha$ 代入：
+\[
+-\frac{GM}{2R} = \frac{1}{2}\frac{GM}{R}\frac{R^2}{r_{\max}^2}\sin^2\alpha - \frac{GM}{r_{\max}}.
+\]
+两边同乘 $-\dfrac{2r_{\max}^2}{GM}$ 并整理：
+\[
+\frac{r_{\max}^2}{R} - 2r_{\max} + R\sin^2\alpha = 0
+\implies \left(\frac{r_{\max}}{R}\right)^2 - 2\left(\frac{r_{\max}}{R}\right) + \sin^2\alpha = 0.
+\]
+解此一元二次方程：
+\[
+\frac{r_{\max}}{R} = 1 \pm \sqrt{1 - \sin^2\alpha} = 1 \pm \cos\alpha.
+\]
+因 $r_{\max} \ge R$，取正号（当 $\alpha \in [0,\pi/2]$ 时 $\cos\alpha \ge 0$；对一般发射角 $\alpha \in [0,\pi]$ 取 $|\cos\alpha|$）：
+\[
+r_{\max} = R(1 + |\cos\alpha|).
+\]
+因此，物体能上升的最大高度 $h_{\max} = r_{\max} - R$ 为
+\[
+\boxed{h_{\max} = R|\cos\alpha|\quad\text{（对 }\alpha\in[0,\pi/2]\text{ 为 }R\cos\alpha\text{）}.}
+\]
+\textbf{特例检查：}
+\begin{itemize}
+\item 当 $\alpha = 0$（竖直上抛）时，$h_{\max} = R$（与能量守恒 $\frac{1}{2}mv_1^2 = \frac{GMm}{R} - \frac{GMm}{2R}$ 一致）；
+\item 当 $\alpha = \pi/2$（水平发射）时，$h_{\max} = 0$（恰做贴地圆周运动）。
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-15}{章末习题 · A 组}
+小行星 1 和 2 的质量相同, 小行星 1 绕太阳的轨道是一个圆. 小行星 2 绕太阳的轨道是一个非圆的椭圆. 已知圆半径恰好等于椭圆半长轴, 试比较两者轨道能量的大小.
+\begin{solution}
+\textbf{结论：}\boxed{\text{两者轨道能量相等，即 }E_1 = E_2.}
+
+\textbf{证明：} 设太阳质量为 $M$，两小行星质量均为 $m$，圆轨道半径和椭圆半长轴均为 $A$。
+
+\textbf{1. 小行星 1（圆轨道）}
+
+万有引力提供向心力：$\dfrac{mv_1^2}{A} = \dfrac{GMm}{A^2} \implies \dfrac{1}{2}mv_1^2 = \dfrac{GMm}{2A}$。故其轨道总能量为
+\[
+E_1 = \frac{1}{2}mv_1^2 - \frac{GMm}{A} = -\frac{GMm}{2A}.
+\]
+
+\textbf{2. 小行星 2（椭圆轨道）}
+
+设椭圆轨道半焦距为 $C$，则近日点距离 $r_p = A - C$，远日点距离 $r_a = A + C$。由角动量守恒与能量守恒（参见例题 4-14）：
+\begin{align*}
+mv_p(A - C) &= mv_a(A + C), \\
+E_2 = \frac{1}{2}mv_p^2 - \frac{GMm}{A - C} &= \frac{1}{2}mv_a^2 - \frac{GMm}{A + C}.
+\end{align*}
+消去 $v_a$ 解得 $v_p^2 = \dfrac{GM}{A}\dfrac{A+C}{A-C}$，代入 $E_2$：
+\[
+E_2 = \frac{GMm}{2A}\frac{A+C}{A-C} - \frac{GMm}{A-C} = \frac{GMm}{2A}\frac{A+C-2A}{A-C} = -\frac{GMm}{2A}.
+\]
+比较可得 $E_1 = E_2 = -\dfrac{GMm}{2A}$。即在万有引力场中，束缚轨道的总能量\textbf{仅取决于轨道半长轴 $A$，与偏心率无关}。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-16}{章末习题 · A 组}
+小行星抛物线轨道方程可表述成 $y^{2}=2px$ ，太阳位于焦点 $x=p/2$, $y=0$ 处。将太阳质量记为 $M$，试求小行星在抛物线顶点处的速度 $v_{0}$ 。
+\begin{solution}
+设小行星质量为 $m$。抛物线轨道对应总机械能为零的逃逸轨道，即 $E = 0$。
+
+由抛物线方程 $y^2 = 2px$ 知：
+\begin{itemize}
+\item 抛物线顶点位于原点 $(0,0)$；
+\item 太阳位于焦点 $(p/2,0)$ 处。
+\end{itemize}
+因此，小行星在抛物线顶点处到太阳的距离为
+\[
+r_0 = \frac{p}{2}.
+\]
+由机械能守恒（$E = 0$）：
+\[
+\frac{1}{2}mv_0^2 - \frac{GMm}{r_0} = 0 \implies v_0 = \sqrt{\frac{2GM}{r_0}} = \sqrt{\frac{2GM}{p/2}} = 2\sqrt{\frac{GM}{p}}.
+\]
+故小行星在抛物线顶点处的速度为
+\[
+\boxed{v_0 = 2\sqrt{\frac{GM}{p}}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-17}{章末习题 · A 组}
+某彗星受其他星体引力干扰后进入双曲线轨道，已知双曲线参量 $a$, $b$，彗星和太阳质量分别记为 $m$ 和 $M$，试求彗星近日点速度 $v_{D}$ 和轨道能量 $E$.
+\begin{solution}
+在双曲线轨道 $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ 中，半焦距为 $c = \sqrt{a^2 + b^2}$，太阳位于其中一个焦点（靠近彗星所在分支的焦点）。
+
+彗星在近日点 $D$ 处到太阳的距离为
+\[
+r_D = c - a.
+\]
+另一方面，双曲线的焦准/半通径为 $p = \dfrac{b^2}{a}$，在有心力万有引力场中，轨道半通径与角动量 $L$ 满足
+\[
+p = \frac{L^2}{GMm^2} \implies L = m\sqrt{GMp} = mb\sqrt{\frac{GM}{a}}.
+\]
+在近日点 $D$ 处，速度 $\bm v_D$ 与矢径垂直，故角动量为 $L = mv_D r_D = mv_D(c - a)$。由此立得近日点速度：
+\[
+v_D = \frac{L}{m(c - a)} = \frac{b}{c - a}\sqrt{\frac{GM}{a}}
+= \sqrt{\frac{GM}{a}\frac{b^2}{(c-a)^2}}.
+\]
+利用 $b^2 = c^2 - a^2 = (c - a)(c + a)$，上式化简为优美的对称形式：
+\[
+\boxed{v_D = \sqrt{\frac{GM}{a}\frac{c+a}{c-a}} = \sqrt{\frac{GM}{a}\frac{\sqrt{a^2+b^2}+a}{\sqrt{a^2+b^2}-a}}.}
+\]
+（检验：也可写成 $v_D = \sqrt{GM\left(\dfrac{2}{r_D} + \dfrac{1}{a}\right)}$。）
+
+再由能量守恒求轨道总能量 $E$：
+\[
+E = \frac{1}{2}mv_D^2 - \frac{GMm}{r_D}
+= \frac{GMm}{2a}\frac{c+a}{c-a} - \frac{GMm}{c-a}
+= \frac{GMm}{2a}\frac{c+a-2a}{c-a}
+= \frac{GMm}{2a}.
+\]
+故双曲线轨道能量为（正值，表示非束缚轨道）：
+\[
+\boxed{E = \frac{GMm}{2a}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-18}{章末习题 · A 组}
+1994年7月16日20时15分，哈勃望远镜观察到了休梅克-列维9号彗星的第一块碎片与木星相撞，而后其他碎片相继与木星相撞，直至7月22日8时12分才告结束.
+
+在这之前彗星早已开始绕木星作椭圆运动,据天文测量数据绘制的轨道如图 4-54 所示,请估算彗星碎片刚进入木星大气层时相对木星的速度大小.
+
+\begin{center}
+\resizebox{0.62\textwidth}{!}{\input{figures/chapter4/fig4_54.tex}}\\[4pt]
+{\small 图 4-54（题 4-18）}
+\end{center}
+\begin{solution}
+从图 4-54 所示轨道及比例尺读取轨道参量：
+\begin{itemize}
+\item 比例尺上 $0\sim 30\times 10^6\,\mathrm{km}$ 对应图中横坐标跨度 $85 - (-20) = 105$ 个绘图单位，即每个绘图单位约代表 $\dfrac{30}{105}\times 10^6\,\mathrm{km} \approx 2.86\times 10^5\,\mathrm{km}$；
+\item 木星中心在 $(1,2)$ 处，椭圆远木点附近位于 $(139,92)$ 一带，二者距离约为 $\sqrt{(139-1)^2 + (92-2)^2} \approx 164.7$ 个绘图单位，故远木点距木星中心距离约为
+\[
+r_{\max} \approx 164.7 \times 2.86\times 10^5\,\mathrm{km} \approx 4.7\times 10^7\,\mathrm{km}.
+\]
+\item 木星半径 $R_{\mathrm J} \approx 7.15\times 10^4\,\mathrm{km}$，木星质量 $M_{\mathrm J} \approx 1.90\times 10^{27}\,\mathrm{kg}$。
+\end{itemize}
+可见彗星轨道是一个极为狭长的椭圆（$r_{\min} = R_{\mathrm J} \ll r_{\max}$），其半长轴为
+\[
+A = \frac{r_{\max} + R_{\mathrm J}}{2} \approx \frac{r_{\max}}{2} \approx 2.35\times 10^7\,\mathrm{km}.
+\]
+根据能量守恒（活力公式），彗星碎片刚进入木星大气层（$r \approx R_{\mathrm J}$）时相对木星的速度 $v$ 满足：
+\[
+\frac{1}{2}mv^2 - \frac{GM_{\mathrm J}m}{R_{\mathrm J}} = -\frac{GM_{\mathrm J}m}{2A}
+\implies v = \sqrt{GM_{\mathrm J}\left(\frac{2}{R_{\mathrm J}} - \frac{1}{A}\right)}.
+\]
+因为 $A \approx 330 R_{\mathrm J} \gg R_{\mathrm J}$，$\dfrac{1}{A}$ 项相对 $\dfrac{2}{R_{\mathrm J}}$ 项几乎可以忽略，彗星撞击速度极其接近木星表面的\textbf{逃逸速度}：
+\[
+v \approx \sqrt{\frac{2GM_{\mathrm J}}{R_{\mathrm J}}}
+= \sqrt{\frac{2\times 6.674\times 10^{-11}\times 1.90\times 10^{27}}{7.15\times 10^{7}}}\,\mathrm{m/s}
+\approx 59.6\,\mathrm{km/s}.
+\]
+考虑有限半长轴修正项后，得 $v \approx 59.5\,\mathrm{km/s}$。
+\[
+\boxed{v \approx 60\,\mathrm{km/s}\text{（精确计算约 }59.5\,\mathrm{km/s}\text{）}.}
+\]
+\textbf{注：} 若直接查木星赤道逃逸速度 $59.5\sim 60.2\,\mathrm{km/s}$ 亦可得到同样约 $60\,\mathrm{km/s}$ 的估算值（本题旨在说明即使读图估算半长轴存在百分之几的误差，由于 $r_{\max} \gg R_{\mathrm J}$，结果对半长轴极不敏感）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-19}{章末习题 · A 组}
+质量分别为 $m_{1}, m_{2}$ 的两个质点相距 $l$ ，开始时均处于静止状态，其间仅有万有引力相互作用。
+
+(1) 假设 $m_{1}$ 固定不动, $m_{2}$ 将经多长时间后与 $m_{1}$ 相碰?
+
+(2) 假设 $m_{1}$ 也可动, 两者将经多长时间后相碰?
+\begin{solution}
+\textbf{（1）$m_1$ 固定不动时}
+
+\textbf{方法一：利用开普勒第三定律（最巧妙）}
+
+将两质点从静止沿直线相互吸引直至相碰的过程，视为一个半长轴 $A = \dfrac{l}{2}$、偏心率 $e \to 1$ 的极端退化椭圆轨道的\textbf{半个周期}！其中 $m_1$ 位于椭圆的一个焦点上，$m_2$ 从远日点 $r_{\max} = l$ 无初速出发，沿直线落至近日点 $r_{\min} = 0$（相碰）。
+
+由开普勒第三定律 $\dfrac{A^3}{T^2} = \dfrac{Gm_1}{4\pi^2}$，得完整周期 $T = \dfrac{2\pi}{\sqrt{Gm_1}}A^{3/2}$。故相碰时间为半个周期：
+\[
+t_1 = \frac{T}{2} = \frac{\pi}{\sqrt{Gm_1}}\left(\frac{l}{2}\right)^{3/2} = \frac{\pi}{2\sqrt{2Gm_1}}\,l^{3/2}.
+\]
+\textbf{方法二：直接积分验证}
+
+由能量守恒 $\dfrac{1}{2}m_2\dot{r}^2 - \dfrac{Gm_1 m_2}{r} = -\dfrac{Gm_1 m_2}{l}$，得
+\[
+\frac{\dd r}{\dd t} = -\sqrt{2Gm_1\left(\frac{1}{r} - \frac{1}{l}\right)}.
+\]
+分离变量积分（从 $r = l$ 到 $r = 0$），作代换 $r = l\cos^2\theta$（$\theta: 0 \to \pi/2$）：
+\[
+t_1 = \int_0^l \frac{\dd r}{\sqrt{2Gm_1\left(\frac{1}{r} - \frac{1}{l}\right)}}
+= \frac{l^{3/2}}{\sqrt{2Gm_1}}\int_0^{\pi/2} 2\cos^2\theta\,\dd\theta
+= \frac{l^{3/2}}{\sqrt{2Gm_1}}\cdot\frac{\pi}{2}
+= \frac{\pi}{2\sqrt{2Gm_1}}\,l^{3/2}.
+\]
+\[
+\boxed{t_1 = \frac{\pi}{2}\sqrt{\frac{l^3}{2Gm_1}}.}
+\]
+
+\textbf{（2）$m_1$ 也可动时}
+
+由两体问题的约化质量方法（参见例题 4-18），两质点相对运动方程为
+\[
+\mu\ddot{\bm r} = -\frac{Gm_1 m_2}{r^2}\frac{\bm r}{r} = -\frac{G(m_1 + m_2)\mu}{r^2}\frac{\bm r}{r},
+\]
+其中 $\bm r = \bm r_2 - \bm r_1$ 为相对位矢，初始 $|\bm r| = l$、$\dot{\bm r} = \bm 0$。这与第（1）问中质量为 $\mu$ 的质点绕质量为 $M = m_1 + m_2$ 的固定质点运动完全等价！因此只需将第（1）问结果中的 $m_1$ 替换为 $m_1 + m_2$，即得：
+\[
+\boxed{t_2 = \frac{\pi}{2}\sqrt{\frac{l^3}{2G(m_1 + m_2)}}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-20}{章末习题 · A 组}
+一陨石在地表上方高为 $h = 4.2 \times 10^{3} \mathrm{~km}$ 的圆形轨道上绕地球运动, 它突然与另一质量小得多的小陨石发生正碰, 碰后损失掉 $2\%$ 的动能. 假定碰撞不改变大陨石的运动方向和质量, 试求大陨石在碰撞后最接近地心的距离. 地球半径取为 $R = 6.4 \times 10^{3} \mathrm{~km}$ .
+\begin{solution}
+设地球质量为 $M$，大陨石质量为 $m$。碰撞前圆轨道半径为
+\[
+r_0 = R + h = 6.4\times 10^3 + 4.2\times 10^3 = 10.6\times 10^3\,\mathrm{km} = 1.06\times 10^7\,\mathrm{m}.
+\]
+碰撞前圆轨道速率为 $v_0$，满足 $\dfrac{mv_0^2}{r_0} = \dfrac{GMm}{r_0^2}$，故碰前动能为
+\[
+E_{k0} = \frac{1}{2}mv_0^2 = \frac{GMm}{2r_0}.
+\]
+碰后大陨石速度方向和质量不变，损失了 $2\%$ 的动能，即碰后动能为
+\[
+E_{k1} = 0.98\,E_{k0} = 0.98\cdot\frac{GMm}{2r_0}.
+\]
+此时速度 $v_1 < v_0$，且速度方向仍垂直于矢径，因此碰撞点成为新椭圆轨道的\textbf{远地点}（$r_a = r_0$）！
+
+\textbf{1. 新轨道半长轴 $a$}
+
+碰后总机械能为
+\[
+E_1 = E_{k1} - \frac{GMm}{r_0} = \frac{0.98}{2}\frac{GMm}{r_0} - \frac{GMm}{r_0} = -1.02\,\frac{GMm}{2r_0}.
+\]
+由椭圆轨道能量公式 $E_1 = -\dfrac{GMm}{2a}$，立得新轨道半长轴：
+\[
+a = \frac{r_0}{1.02}.
+\]
+
+\textbf{2. 最接近地心的距离 $r_{\min}$}
+
+因为碰撞点是新椭圆轨道的远地点（$r_a = r_0$），近地点距地心的距离 $r_{\min}$ 满足 $r_{\min} + r_a = 2a$：
+\[
+r_{\min} = 2a - r_0 = \left(\frac{2}{1.02} - 1\right)r_0 = \frac{0.98}{1.02}\,r_0.
+\]
+代入 $r_0 = 1.06\times 10^4\,\mathrm{km}$：
+\[
+r_{\min} = \frac{0.98}{1.02}\times 1.06\times 10^4\,\mathrm{km} \approx 1.018\times 10^4\,\mathrm{km} = 1.02\times 10^4\,\mathrm{km}.
+\]
+（因 $r_{\min} > R = 6.4\times 10^3\,\mathrm{km}$，陨石不会撞击地球。）
+\[
+\boxed{r_{\min} = \frac{0.98}{1.02}(R + h) \approx 1.02\times 10^4\,\mathrm{km}\text{（即 }10184\,\mathrm{km}\text{）}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-21}{章末习题 · A 组}
+行星绕着恒星 $S$ 作圆周运动, 设 $S$ 在很短时间内发生爆炸, 通过强辐射流使其质量减少为原质量 $\gamma$ 倍, 行星随即进入椭圆轨道绕 $S$ 运行, 试求椭圆偏心率 $e$.
+\begin{solution}
+设恒星原质量为 $M$，行星质量为 $m$，原圆轨道半径为 $r_0$，速率为 $v_0$。由圆周运动条件：
+\[
+\frac{mv_0^2}{r_0} = \frac{GMm}{r_0^2} \implies v_0^2 = \frac{GM}{r_0}.
+\]
+爆炸时间极短，行星的位置 $r_0$ 与速度 $\bm v_0$ 来不及改变。恒星质量突然变为 $M' = \gamma M$（为使行星仍进入\textbf{椭圆轨道}，须满足新总能量 $E' < 0$，即 $\gamma > \dfrac{1}{2}$）。
+
+新轨道在爆炸瞬间的角动量为 $L = mr_0 v_0$，半通径为：
+\[
+p = \frac{L^2}{GM'm^2} = \frac{r_0^2 v_0^2}{\gamma GM} = \frac{r_0^2 (GM/r_0)}{\gamma GM} = \frac{r_0}{\gamma}.
+\]
+又因爆炸处行星速度仍与矢径垂直，故爆炸点为新椭圆轨道的\textbf{近星点}（因引力骤减，行星将向外飞出）。在极坐标轨道方程 $\dfrac{p}{r} = 1 + e\cos\theta$ 中，近星点（$\theta = 0$，$r = r_0$）满足：
+\[
+\frac{p}{r_0} = 1 + e \implies \frac{1}{\gamma} = 1 + e \implies \boxed{e = \frac{1}{\gamma} - 1 = \frac{1 - \gamma}{\gamma}\quad\left(\frac{1}{2} < \gamma < 1\right).}
+\]
+\textbf{特例检查：}
+\begin{itemize}
+\item 当 $\gamma = 1$（无质量损失）时，$e = 0$，仍为圆轨道；
+\item 当 $\gamma \to \dfrac{1}{2}^+$（损失一半质量）时，$e \to 1$，轨道临界变为抛物线（逃逸）。
+\end{itemize}
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-22}{章末习题 · A 组}
+宇宙飞船在距火星表面 $H$ 高度处作匀速圆周运动, 火星半径记为 $R$. 设飞船在极短时间内向外侧点火喷气, 使其获得一径向速度, 大小为原速度 $\alpha$ 倍, $\alpha$ 很小, 飞船新轨道不会与火星表面交会.飞船喷气质量可略.
+
+(1) 计算飞船新轨道近火星点高度 $h_{1}$ 和远火星点高度 $h_{2}$ ;
+
+(2) 设飞船原来的运行速度大小为 $v_{0}$ ，计算新轨道运行周期 $T$.
+\begin{solution}
+记飞船原圆轨道半径为 $r_0 = R + H$，火星质量为 $M$。原圆轨道速率满足 $v_0^2 = \dfrac{GM}{r_0}$。
+
+飞船在极短时间内向外侧喷气，仅获得径向速度增量 $v_r = \alpha v_0$（此处喷气极短、质量可略，题目已说明“使其获得一径向速度，大小为原速度 $\alpha$ 倍”，即新速度为 $\bm v = \alpha v_0\,\bm e_r + v_0\,\bm e_\theta$）。
+
+\textbf{（1）近火星点高度 $h_1$ 和远火星点高度 $h_2$}
+
+因切向速度仍为 $v_0$，角动量守恒（与原圆轨道相同）：
+\[
+L = mr_0 v_0.
+\]
+新轨道的总能量为
+\[
+E = \frac{1}{2}m\bigl(v_0^2 + \alpha^2 v_0^2\bigr) - \frac{GMm}{r_0}
+= \frac{1+\alpha^2}{2}\frac{GMm}{r_0} - \frac{GMm}{r_0}
+= -(1 - \alpha^2)\frac{GMm}{2r_0}.
+\]
+（$\alpha < 1$ 时 $E < 0$，仍为椭圆轨道。）
+
+设新轨道半长轴为 $a$、半通径为 $p$、偏心率为 $e$：
+\begin{align*}
+E &= -\frac{GMm}{2a} \implies a = \frac{r_0}{1 - \alpha^2}, \\
+p &= \frac{L^2}{GMm^2} = \frac{r_0^2 v_0^2}{GM} = r_0, \\
+e &= \sqrt{1 - \frac{p}{a}} = \sqrt{1 - (1 - \alpha^2)} = \alpha.
+\end{align*}
+由此得到近火星点距火星中心距离 $r_1$ 和远火星点距火星中心距离 $r_2$：
+\begin{align*}
+r_1 &= a(1 - e) = \frac{r_0}{1 - \alpha^2}(1 - \alpha) = \frac{r_0}{1 + \alpha}, \\
+r_2 &= a(1 + e) = \frac{r_0}{1 - \alpha^2}(1 + \alpha) = \frac{r_0}{1 - \alpha}.
+\end{align*}
+故近火星点高度 $h_1 = r_1 - R$ 与远火星点高度 $h_2 = r_2 - R$ 为：
+\[
+\boxed{h_1 = \frac{R + H}{1 + \alpha} - R = \frac{H - \alpha R}{1 + \alpha},\qquad h_2 = \frac{R + H}{1 - \alpha} - R = \frac{H + \alpha R}{1 - \alpha}.}
+\]
+（因为 $\alpha$ 很小，也可近似写作 $h_1 \approx H - \alpha(R+H)$，$h_2 \approx H + \alpha(R+H)$；上述表达式为精确解。）
+
+\textbf{（2）新轨道运行周期 $T$}
+
+原圆轨道周期为 $T_0 = \dfrac{2\pi r_0}{v_0}$。由开普勒第三定律，新椭圆轨道周期与原圆轨道周期之比为
+\[
+\frac{T}{T_0} = \left(\frac{a}{r_0}\right)^{3/2} = (1 - \alpha^2)^{-3/2}.
+\]
+因此，新轨道运行周期为
+\[
+\boxed{T = \frac{2\pi(R + H)}{v_0(1 - \alpha^2)^{3/2}}.}
+\]
+\end{solution}
+\end{problem}
+
+\section*{习题 B 组}\addcontentsline{toc}{section}{习题 B 组}
+
+\begin{problem}{习题 4-23}{章末习题 · B 组}
+以圆锥摆摆球为讨论对象,取悬挂点为参考点,验证质点角动量定理.
+\begin{solution}
+沿用\textbf{例题 4-1}的坐标系与结果：取悬挂点 $O$ 为原点，竖直向上为 $z$ 轴正方向（单位矢量 $\bm e_z$）。设摆线长为 $l$，辐角为 $\theta$，摆球质量为 $m$，圆周运动半径为 $r = l\sin\theta$，角速度为 $\omega = \sqrt{\dfrac{g}{l\cos\theta}}$。
+
+在随摆球一起转动的柱坐标正交基 $(\bm e_r, \bm e_\varphi, \bm e_z)$ 中（从上往下看逆时针转动，角速度矢量 $\bm\omega = \omega\,\bm e_z$），径向和切向基矢随时间的变化率为：
+\[
+\frac{\dd\bm e_r}{\dd t} = \omega\,\bm e_\varphi,\qquad \frac{\dd\bm e_\varphi}{\dd t} = -\omega\,\bm e_r,\qquad \frac{\dd\bm e_z}{\dd t} = \bm 0.
+\]
+
+\textbf{1. 计算角动量的时间变化率 $\dfrac{\dd\bm L}{\dd t}$}
+
+由例题 4-1 已求得摆球相对 $O$ 点的角动量为
+\[
+\bm L = m\omega l^2\sin\theta\,(\cos\theta\,\bm e_r + \sin\theta\,\bm e_z).
+\]
+因 $\theta$ 和 $\omega$ 均为常量，对时间求导：
+\[
+\frac{\dd\bm L}{\dd t} = m\omega l^2\sin\theta\cos\theta\,\frac{\dd\bm e_r}{\dd t}
+= m\omega^2 l^2\sin\theta\cos\theta\,\bm e_\varphi.
+\]
+代入 $\omega^2 = \dfrac{g}{l\cos\theta}$：
+\[
+\frac{\dd\bm L}{\dd t} = m\left(\frac{g}{l\cos\theta}\right)l^2\sin\theta\cos\theta\,\bm e_\varphi = mgl\sin\theta\,\bm e_\varphi.
+\]
+
+\textbf{2. 计算合外力矩 $\bm M$}
+
+由例题 4-1 已求得摆线拉力对 $O$ 点的力矩为零，重力对 $O$ 点的力矩为
+\[
+\bm M = \bm r \times (m\bm g) = mgl\sin\theta\,\bm e_\varphi.
+\]
+
+\textbf{3. 比较验证}
+
+\[
+\boxed{\frac{\dd\bm L}{\dd t} = mgl\sin\theta\,\bm e_\varphi = \bm M.}
+\]
+二者大小相等、方向完全一致，质点角动量定理得以验证。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-24}{章末习题 · B 组}
+质量均为 $m$ 的小球 1,2 用长 $4a$ 的柔软轻细线相连，同以速度 $v$ 沿着与线垂直的方向在光滑水平面上运动，线处于伸直状态。在运动过程中，线上距离小球 1 为 $a$ 的一点与固定在水平面上的竖直光滑细钉相遇，如图 4-55 所示。设在以后的运动过程中两球不相碰，试求：
+
+(1) 小球 1 与钉的最大距离(给出 4 位有效数字);
+
+(2) 线中的最小张力.
+
+\begin{center}
+\resizebox{0.46\textwidth}{!}{\input{figures/chapter4/fig4_55.tex}}\\[4pt]
+{\small 图 4-55（题 4-24）}
+\end{center}
+\begin{solution}
+将竖直光滑细钉所在位置取为原点 $O$。绳与细钉接触后，因为细钉光滑，细绳可沿钉自由滑动，且细绳各处张力大小 $T$ 相等！
+
+记小球 1、2 到细钉 $O$ 的距离分别为 $r_1$ 和 $r_2$，极角分别为 $\theta_1$ 和 $\theta_2$。细绳总长不变：
+\[
+r_1 + r_2 = 4a \implies \dot{r}_2 = -\dot{r}_1,\qquad \ddot{r}_2 = -\ddot{r}_1.
+\]
+由于细绳拉紧且方向始终指向细钉 $O$，两个小球各自受到的力都是指向 $O$ 点的\textbf{有心力}（大小均为 $T$），因此两个小球相对 $O$ 点的\textbf{角动量各自守恒}！
+
+相遇瞬间：$r_{10} = a$，$r_{20} = 3a$，两球速度均为 $v$ 且垂直于绳，故：
+\[
+L_1 = mr_1^2\dot{\theta}_1 = mva,\qquad L_2 = mr_2^2\dot{\theta}_2 = 3mva.
+\]
+同时，系统机械能守恒（细钉光滑不动，不做功；绳不可伸长，张力对系统总功为零）：
+\[
+E = \frac{1}{2}m\bigl(\dot{r}_1^2 + r_1^2\dot{\theta}_1^2\bigr) + \frac{1}{2}m\bigl(\dot{r}_2^2 + r_2^2\dot{\theta}_2^2\bigr) = \frac{1}{2}mv^2 + \frac{1}{2}mv^2 = mv^2.
+\]
+
+\textbf{（1）小球 1 与钉的最大距离 $r_{1\max}$}
+
+将 $\dot{r}_2 = -\dot{r}_1$ 以及 $r_1\dot{\theta}_1 = \dfrac{va}{r_1}$、$r_2\dot{\theta}_2 = \dfrac{3va}{r_2}$ 代入能量守恒方程：
+\[
+m\dot{r}_1^2 + \frac{mv^2 a^2}{2r_1^2} + \frac{9mv^2 a^2}{2(4a - r_1)^2} = mv^2.
+\]
+当小球 1 达到最大距离时，$\dot{r}_1 = 0$。令无量纲距离 $x = \dfrac{r_1}{a}$，则方程化为：
+\[
+\frac{1}{x^2} + \frac{9}{(4 - x)^2} = 2.
+\]
+初始位置 $x = 1$ 满足该方程（$1 + 9/9 = 2$）。在区间 $(1, 4)$ 内，令 $f(x) = \dfrac{1}{x^2} + \dfrac{9}{(4-x)^2} - 2$，其值先减后增（在 $x = 1$ 处 $f'(1) = -2 + 18/27 = -4/3 < 0$，故 $r_1$ 先增大；当 $x \to 4^-$ 时 $f(x) \to +\infty$），因此在 $(1, 4)$ 内有唯一根。
+
+用数值逼近求解（例如二分法或牛顿迭代法）：
+\begin{itemize}
+\item $x = 1.65$ 时：$\dfrac{1}{1.65^2} + \dfrac{9}{2.35^2} \approx 0.3673 + 1.6297 = 1.9970 < 2$；
+\item $x = 1.66$ 时：$\dfrac{1}{1.66^2} + \dfrac{9}{2.34^2} \approx 0.3629 + 1.6437 = 2.0066 > 2$；
+\item 进一步迭代得 $x_{\max} \approx 1.6532$。
+\end{itemize}
+故小球 1 与钉的最大距离为
+\[
+\boxed{r_{1\max} \approx 1.653\,a.}
+\]
+
+\textbf{（2）线中的最小张力 $T_{\min}$}
+
+对两个小球分别写径向牛顿第二定律：
+\begin{align*}
+m(\ddot{r}_1 - r_1\dot{\theta}_1^2) &= -T, \\
+m(\ddot{r}_2 - r_2\dot{\theta}_2^2) &= -T.
+\end{align*}
+两式相加并利用约束条件 $\ddot{r}_1 + \ddot{r}_2 = 0$，立即消去径向加速度，得到张力随 $r_1$ 的函数表达式：
+\[
+2T = m\bigl(r_1\dot{\theta}_1^2 + r_2\dot{\theta}_2^2\bigr) = mv^2 a^2\left(\frac{1}{r_1^3} + \frac{9}{(4a - r_1)^3}\right),
+\]
+即
+\[
+T(x) = \frac{mv^2}{2a}\left(\frac{1}{x^3} + \frac{9}{(4 - x)^3}\right).
+\]
+对 $x$ 求导寻找极小值点：
+\[
+\frac{\dd T}{\dd x} = \frac{mv^2}{2a}\left(-\frac{3}{x^4} + \frac{27}{(4 - x)^4}\right) = 0
+\implies \left(\frac{4 - x}{x}\right)^4 = 9
+\implies \frac{4 - x}{x} = \sqrt{3}.
+\]
+解得极小值点为
+\[
+x_* = \frac{4}{1 + \sqrt{3}} = 2(\sqrt{3} - 1) \approx 1.464.
+\]
+因为 $1 < x_* < 1.653$，$x_*$ 确实位于小球 1 的运动区间 $[1, x_{\max}]$ 内！将 $4 - x_* = \sqrt{3}\,x_*$ 代入 $T(x)$：
+\[
+T_{\min} = \frac{mv^2}{2a}\frac{1}{x_*^3}\left(1 + \frac{9}{3\sqrt{3}}\right)
+= \frac{mv^2}{2a}\frac{(1 + \sqrt{3})^3}{64}(1 + \sqrt{3})
+= \frac{mv^2}{128a}(1 + \sqrt{3})^4.
+\]
+计算数值：$(1+\sqrt{3})^4 = (4+2\sqrt{3})^2 = 28 + 16\sqrt{3} \approx 55.7128$，故
+\[
+T_{\min} = \frac{7 + 4\sqrt{3}}{32}\frac{mv^2}{a} \approx 0.4353\,\frac{mv^2}{a}.
+\]
+\[
+\boxed{T_{\min} = \frac{7 + 4\sqrt{3}}{32}\,\frac{mv^2}{a} \approx 0.4353\,\frac{mv^2}{a}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-25}{章末习题 · B 组}
+光滑水平面上有一小孔, 轻细线穿过小孔, 两者间无摩擦. 细线一端连接质量 $m_{1}$ 的小球, 另一端在水平面下方连接质量 $m_{2}$ 的小球, $m_{1}$ 绕小孔作半径 $r_{0}$ 的圆周运动时, $m_{2}$ 恰好处于静止状态, 如图 4-56 所示.
+
+(1) 试求 $m_{1}$ 圆运动角速度 $\omega_{0}$ .
+
+(2) 假设 $m_{1}$ 有径向小扰动, $m_{2}$ 有相应的竖直方向小扰动, 此时可将 $m_{1}$ 与孔的距离表述成 $r(t)=r_{0}+\delta(t)$ , 其中 $\delta(t)$ 是随时间变化的小量. 试证 $\delta$ 随 $t$ 的变化是简谐振动, 并导出振动角频率 $\omega_{\delta}$ 与 $\omega_{0}$ 间的比值.
+
+\begin{center}
+\resizebox{0.47\textwidth}{!}{\input{figures/chapter4/fig4_56.tex}}\\[4pt]
+{\small 图 4-56（题 4-25）}
+\end{center}
+\begin{solution}
+\textbf{（1）圆运动角速度 $\omega_0$}
+
+当 $m_2$ 静止时，细线张力 $T = m_2 g$，它提供 $m_1$ 做匀速圆周运动的向心力：
+\[
+m_1\omega_0^2 r_0 = m_2 g \implies \boxed{\omega_0 = \sqrt{\frac{m_2 g}{m_1 r_0}}.}
+\]
+
+\textbf{（2）径向小扰动下的简谐振动及频率比}
+
+在径向小扰动过程中，细绳拉力始终通过小孔 $O$，因此 $m_1$ 相对小孔的角动量守恒：
+\[
+L = m_1 r^2\dot{\theta} = m_1 r_0^2\omega_0 \implies \dot{\theta} = \frac{r_0^2\omega_0}{r^2}.
+\]
+设细绳总长为 $l$，则 $m_2$ 距水平面下方的深度为 $z = l - r$，从而 $\ddot{z} = -\ddot{r}$。
+
+分别对 $m_1$（径向）和 $m_2$（竖直向下为正）写牛顿第二定律：
+\begin{align*}
+m_1(\ddot{r} - r\dot{\theta}^2) &= -T, \\
+m_2 g - T &= m_2\ddot{z} = -m_2\ddot{r}.
+\end{align*}
+消去张力 $T$ 并代入 $\dot{\theta} = \dfrac{r_0^2\omega_0}{r^2}$：
+\[
+(m_1 + m_2)\ddot{r} = m_1\frac{r_0^4\omega_0^2}{r^3} - m_2 g.
+\]
+代入 $r(t) = r_0 + \delta(t)$（$|\delta| \ll r_0$）及 $m_2 g = m_1 r_0\omega_0^2$：
+\[
+(m_1 + m_2)\ddot{\delta} = m_1 r_0\omega_0^2\left[\left(1 + \frac{\delta}{r_0}\right)^{-3} - 1\right].
+\]
+利用二项式近似 $\left(1 + \dfrac{\delta}{r_0}\right)^{-3} \approx 1 - \dfrac{3\delta}{r_0}$，得
+\[
+(m_1 + m_2)\ddot{\delta} \approx -3m_1\omega_0^2\delta
+\implies \ddot{\delta} + \frac{3m_1}{m_1 + m_2}\omega_0^2\delta = 0.
+\]
+这是一个标准的\textbf{简谐振动方程}！因此 $\delta$ 随时间 $t$ 的变化是简谐振动，其振动角频率为
+\[
+\omega_\delta = \omega_0\sqrt{\frac{3m_1}{m_1 + m_2}},
+\]
+与 $\omega_0$ 的比值为
+\[
+\boxed{\frac{\omega_\delta}{\omega_0} = \sqrt{\frac{3m_1}{m_1 + m_2}}.}
+\]
+\textbf{特例检查：} 当 $m_2 \to 0$（但保持 $\omega_0$ 有限，即近似为平动无重阻力球）时，$\omega_\delta \to \sqrt{3}\omega_0$（与常数有心力 $F = \text{const}$ 下轨道进动频率比 $\sqrt{3}$ 一致）。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-26}{章末习题 · B 组}
+约束在某参考系 $xy$ 平面上运动的质点系, 任一时刻动量记作 $\pmb{p}$ . 试证:
+
+(1) 若 $\boldsymbol p=\boldsymbol 0$，则该时刻质点系相对 $xy$ 平面上所有参考点的角动量相同；
+
+(2) 若 $\boldsymbol p \neq \boldsymbol 0$，则在 $xy$ 平面上必有一条相应的瞬时直线，使得该时刻质点系相对此直线上任何一点的角动量都是零。
+\begin{solution}
+取 $xy$ 平面上任意固定原点 $O$，设质点系中第 $i$ 个质点相对 $O$ 点的位矢为 $\bm r_i$，动量为 $\bm p_i$。质点系总动量为 $\bm p = \sum_i \bm p_i$，相对 $O$ 点的总角动量为 $\bm L_O = \sum_i \bm r_i \times \bm p_i$。
+
+任取 $xy$ 平面上另一参考点 $Q$，设 $\overrightarrow{OQ} = \bm R$。则第 $i$ 个质点相对 $Q$ 点的位矢为 $\bm r_i' = \bm r_i - \bm R$。因此，质点系相对 $Q$ 点的总角动量为：
+\[
+\bm L_Q = \sum_i (\bm r_i - \bm R) \times \bm p_i
+= \sum_i \bm r_i \times \bm p_i - \bm R \times \sum_i \bm p_i
+= \bm L_O - \bm R \times \bm p.
+\]
+
+\textbf{（1）当 $\bm p = \bm 0$ 时}
+
+由上式立即得到
+\[
+\bm L_Q = \bm L_O
+\]
+对 $xy$ 平面上\textbf{所有}参考点 $Q$ 均成立。即该时刻质点系相对 $xy$ 平面上所有参考点的角动量相同。证毕。
+
+\textbf{（2）当 $\bm p \ne \bm 0$ 时}
+
+因所有质点均在 $xy$ 平面内运动，所有 $\bm r_i$ 与 $\bm p_i$ 均在 $xy$ 平面内，故总角动量 $\bm L_O$ 必垂直于 $xy$ 平面，可记为 $\bm L_O = L_z\,\bm e_z$（$\bm e_z$ 为垂直 $xy$ 平面向上的单位矢量）。
+
+我们寻找满足 $\bm L_Q = \bm 0$ 的点 $Q$ 的位矢 $\bm R = (x,y,0)$，即要求：
+\[
+\bm R \times \bm p = \bm L_O = L_z\,\bm e_z.
+\]
+在 $xy$ 平面内将总动量写成 $\bm p = (p_x, p_y, 0)$（其中 $p_x^2 + p_y^2 = p^2 \ne 0$），则上式的 $z$ 分量方程为：
+\[
+x p_y - y p_x = L_z.
+\]
+因为 $p_x$ 与 $p_y$ 不同时为零，这是一个关于 $(x,y)$ 的非退化\textbf{一次线性方程}，它在 $xy$ 平面上恰表示一条\textbf{直线}（方向矢量平行于总动量 $\bm p$，到原点 $O$ 的垂直距离为 $d = \dfrac{|L_z|}{p}$）。
+
+对于此直线上任意一点 $Q$，均有 $\bm L_Q = \bm 0$。证毕。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-27}{章末习题 · B 组}
+如图 4-57 所示, 在光滑的水平面上有一个固定的光滑大圆环, 一个小的发射装置 $P$ 紧贴在圆环的内侧, 开始时处于静止状态, 且头部朝右, 尾部朝左. $P$ 内存有许多微小的光滑珠子, 其总质量与空的发射装置质量相同. 某时刻起, $P$ 从其尾部不断向后发射小珠子, 因珠子微小, 发射可以认为是连续进行的. 设珠子射出时相对 $P$ 的速率为常量, 单位时间发射的珠子质量也是常量; 再设当 $P$ 的头部与前方运动过来的第一个珠子相遇时, $P$ 刚好将其中的珠子全部发射完毕.
+
+(1) 试求 $P$ 在发射珠子的全过程中, $P$ 相对圆环转过的总角度 $\theta$ (精确到 $1^{\circ}$ );
+
+(2) 若 $P$ 的头部遇到前方运动过来的珠子时, 能将珠子吞入其中且不再发射, 试确定 $P$ 相对圆环的最终运动速率 $v_{e}$ .
+
+\begin{center}
+\resizebox{0.32\textwidth}{!}{\input{figures/chapter4/fig4_57.tex}}\\[4pt]
+{\small 图 4-57（题 4-57）}
+\end{center}
+\begin{solution}
+设大圆环半径为 $R$，空的发射装置质量为 $m$，则初始时全部珠子的总质量也为 $m$，系统总质量为 $2m$。设单位时间发射的珠子质量为 $k$（常量），珠子射出时相对 $P$ 的速率为 $u$（常量）。发射总时间为 $t_0$，则 $kt_0 = m$。
+
+\textbf{（1）$P$ 转过的总角度 $\theta$}
+
+沿圆环切向（向右即顺时针为正）建立弧长坐标 $s$。由于水平面和圆环均光滑，发射装置在切向不受外力，系统满足变质量动力学方程（火箭方程）。设 $t$ 时刻 $P$ 及剩余珠子的总质量为 $M(t) = 2m - kt$，速度为 $v(t)$，则射出珠子相对圆环的速度为 $v(t) - u$。由切向动量定理：
+\[
+\bigl(M - \dd m_b\bigr)(v + \dd v) + \dd m_b(v - u) = Mv
+\implies M\,\dd v = u\,\dd m_b = ku\,\dd t.
+\]
+分离变量积分（初态 $t=0$ 时 $v=0$）：
+\[
+v(t) = \int_0^t \frac{ku}{2m - kt'}\,\dd t' = u\ln\frac{2m}{2m - kt}.
+\]
+发射全过程（$0 \le t \le t_0 = m/k$）中，发射装置 $P$ 沿圆环向前（顺时针）走过的弧长为：
+\[
+s_P = \int_0^{t_0} v(t)\,\dd t = u\int_0^{m/k} \ln\frac{2m}{2m - kt}\,\dd t.
+\]
+作代换 $z = \dfrac{2m - kt}{2m}$，则 $\dd t = -\dfrac{2m}{k}\dd z$，当 $t$ 从 $0$ 增至 $t_0 = m/k$ 时，$z$ 从 $1$ 降至 $\dfrac{1}{2}$：
+\[
+s_P = \frac{2mu}{k}\int_{1/2}^{1} (-\ln z)\,\dd z
+= \frac{2mu}{k}\bigl[z - z\ln z\bigr]_{1/2}^{1}
+= \frac{2mu}{k}\left[1 - \left(\frac{1}{2} + \frac{1}{2}\ln 2\right)\right]
+= ut_0(1 - \ln 2).
+\]
+另一方面，在 $t=0$ 时刻发射出的第一个珠子速度为 $-u$（逆时针匀速运动），经时间 $t_0$ 后向后走过的弧长大小为：
+\[
+s_1 = ut_0.
+\]
+当 $P$ 的头部与第一个珠子相遇时，二者沿圆环相对走过的总弧长恰为圆环周长 $2\pi R$：
+\[
+s_P + s_1 = 2\pi R \implies ut_0(1 - \ln 2) + ut_0 = 2\pi R \implies ut_0 = \frac{2\pi R}{2 - \ln 2}.
+\]
+因此，$P$ 转过的总角度 $\theta = \dfrac{s_P}{R}$ 为：
+\[
+\theta = 2\pi\frac{1 - \ln 2}{2 - \ln 2}\,\mathrm{rad} = 360^\circ \times \frac{1 - \ln 2}{2 - \ln 2}.
+\]
+代入 $\ln 2 \approx 0.69315$：
+\[
+\theta = 360^\circ \times \frac{0.30685}{1.30685} \approx 84.53^\circ \approx 85^\circ.
+\]
+\[
+\boxed{\theta = 360^\circ\frac{1 - \ln 2}{2 - \ln 2} \approx 85^\circ.}
+\]
+
+\textbf{（2）吞入所有珠子后 $P$ 的最终运动速率 $v_e$}
+
+将发射装置 $P$ 和\textbf{全部珠子}视为一个整体系统，取圆环中心 $O$ 为参考点。因为水平面与圆环光滑，圆环对 $P$ 和珠子的弹力始终指向圆心 $O$，系统相对 $O$ 点的合外力矩恒为零，故系统\textbf{总角动量守恒}！
+
+初始时刻全部静止，总角动量为零：$L = 0$。
+
+当 $P$ 将全部珠子重新吞入其中后，所有物质又结合成一体（总质量 $2m$），以同一速率 $v_e$ 沿圆环运动。由总角动量守恒：
+\[
+2mRv_e = L = 0 \implies \boxed{v_e = 0.}
+\]
+即最终发射装置 $P$ 必然静止在圆环内侧某处！
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-28}{章末习题 · B 组}
+质量相同的两个小球 $A_{1}$ 和 $A_{2}$ 固连在一根轻杆两端，轻杆中点 $O$ 固连在一水平轻轴上，轻杆与轻轴夹一锐角. 以 $O$ 为原点建立 $Oxyz$ 坐标系, 其中 $x$ 轴位于轻轴的中央轴线上, 轻轴夹在两个固定的光滑水平轴承内, 可无摩擦地绕 $x$ 轴旋转. 今使 $A_{1}, A_{2}$ 分别在图 4-58 所示两个平行的竖直平面内作匀速圆周运动, 试问由 $A_{1}, A_{2}$ , 轻杆和轻轴构成的系统相对 $O$ 点的角动量是否守恒? 若不守恒, 定性说明相对 $O$ 点提供非零力矩的是哪些力?
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter4/fig4_58.tex}}\\[4pt]
+{\small 图 4-58（题 4-58）}
+\end{center}
+\begin{solution}
+\textbf{答：}\boxed{\text{系统相对 }O\text{ 点的角动量不守恒。}}
+
+\textbf{定性分析：}
+
+\textbf{1. 为什么角动量不守恒？}
+
+设轻杆半长为 $l$，与 $x$ 轴夹锐角 $\alpha$（$0 < \alpha < \pi/2$），两球质量均为 $m$，绕 $x$ 轴的角速度为 $\bm\omega = \omega\,\bm e_x$（常量）。任一时刻两球相对 $O$ 点的位矢满足 $\bm r_2 = -\bm r_1$，速度满足 $\bm v_2 = -\bm v_1$。
+
+每个小球的角动量为 $\bm L_1 = \bm r_1 \times (m\bm v_1)$，它\textbf{垂直于轻杆}（位于由 $x$ 轴和轻杆组成的平面内），与 $x$ 轴夹角为 $\dfrac{\pi}{2} - \alpha \ne 0$！系统总角动量为
+\[
+\bm L = \bm L_1 + \bm L_2 = 2\bm r_1 \times (m\bm v_1).
+\]
+可将 $\bm L$ 分解为：
+\begin{itemize}
+\item 沿转轴的分量 $L_x = 2ml^2\omega\sin^2\alpha = \text{常量}$；
+\item 垂直于转轴的分量 $L_\perp = 2ml^2\omega\sin\alpha\cos\alpha \ne 0$。
+\end{itemize}
+随着系统以角速度 $\omega$ 绕 $x$ 轴旋转，$L_\perp$ 也在 $yz$ 平面内以角速度 $\omega$ 不断旋转！因此，虽然角动量的\textbf{大小}和 $x$ 分量不变，但总角动量矢量 $\bm L$ 的\textbf{方向在不断变化}，即 $\dfrac{\dd\bm L}{\dd t} = \bm\omega \times \bm L \ne \bm 0$。
+
+由角动量定理 $\dfrac{\dd\bm L}{\dd t} = \bm M_O$，可知系统必受非零合外力矩作用，故角动量\textbf{不守恒}。
+
+\textbf{2. 提供非零力矩的外力是什么？}
+
+系统所受外力包括两小球的重力（关于 $O$ 对称，合重力矩为零）和两个固定水平轴承对轻轴的\textbf{约束反力（径向支持力/弹力）}。
+
+在图示瞬时（$A_1$ 在下方、$A_2$ 在上方），为提供两球随轴旋转的垂直于 $x$ 轴方向的力矩，左、右两个轴承对轻轴分别施加方向相反的径向反力（形成一个\textbf{动态旋转的力偶}，大小相等、方向相反、随系统绕 $x$ 轴同步旋转）。
+
+因此，相对 $O$ 点提供非零力矩的是\boxed{\text{两个固定轴承对轻轴的动态约束反力（组成的力偶）}}。
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-29}{章末习题 · B 组}
+五根相同的匀质细杆,用质量与线度均可忽略的光滑铰链两两首尾相接连成一个五边形,将其一个顶点悬挂在天花板下,试求平衡时此五边形的五个顶角（精确到 $0.1^\circ$）。
+
+又若在最下边的细杆中点再悬挂一重物,能否使五根细杆构成一个等腰三角形?
+\begin{solution}
+设每根细杆长为 $l$、质量为 $m$。将悬挂点记为 $O(0,0)$，建立竖直向下的平面直角坐标系（$y$ 轴向上）。
+
+\textbf{1. 平衡时五边形的五个顶角}
+
+由对称性，平衡时五边形关于过 $O$ 点的竖直线左右对称，最底边保持水平。设：
+\begin{itemize}
+\item 上方两根细杆与竖直方向的夹角均为 $\theta_1$；
+\item 中间两侧两根细杆与竖直方向的夹角均为 $\theta_2$（从竖直向下方向向外偏为正，向内偏为负）。
+\end{itemize}
+因为底边水平且长为 $l$，半宽为 $l/2$，故几何约束条件为：
+\[
+l\sin\theta_1 + l\sin\theta_2 = \frac{l}{2} \implies \sin\theta_1 + \sin\theta_2 = \frac{1}{2}.
+\]
+计算系统总重力势能 $U$（取 $O$ 点所在水平面为零势能面）：
+\begin{itemize}
+\item 上方两根细杆（总质量 $2m$）：质心高度 $y_1 = -\dfrac{1}{2}l\cos\theta_1$；
+\item 两侧两根细杆（总质量 $2m$）：质心高度 $y_2 = -l\cos\theta_1 - \dfrac{1}{2}l\cos\theta_2$；
+\item 底部一根细杆（质量 $m$）：质心高度 $y_3 = -l\cos\theta_1 - l\cos\theta_2$。
+\end{itemize}
+因此，总重力势能为：
+\[
+U(\theta_1,\theta_2) = -mgl\bigl(4\cos\theta_1 + 2\cos\theta_2\bigr).
+\]
+系统处于稳定平衡时，总重力势能取极小值（即 $4\cos\theta_1 + 2\cos\theta_2$ 取极大值）。在约束条件 $\sin\theta_1 + \sin\theta_2 = \dfrac{1}{2}$ 下，两边微分得：
+\[
+\cos\theta_1\,\dd\theta_1 + \cos\theta_2\,\dd\theta_2 = 0 \implies \frac{\dd\theta_2}{\dd\theta_1} = -\frac{\cos\theta_1}{\cos\theta_2}.
+\]
+令 $\dd U = 0$：
+\[
+4\sin\theta_1\,\dd\theta_1 + 2\sin\theta_2\,\dd\theta_2 = 0
+\implies 4\sin\theta_1 - 2\sin\theta_2\frac{\cos\theta_1}{\cos\theta_2} = 0
+\implies \tan\theta_2 = 2\tan\theta_1.
+\]
+联立方程组
+\[
+\begin{cases}
+\sin\theta_1 + \sin\theta_2 = 0.5, \\
+\tan\theta_2 = 2\tan\theta_1,
+\end{cases}
+\]
+数值求解得：
+\[
+\theta_1 \approx 9.87^\circ,\qquad \theta_2 \approx 19.18^\circ.
+\]
+（检验：$\sin 9.87^\circ + \sin 19.18^\circ = 0.1714 + 0.3285 = 0.4999 \approx 0.5$；$\tan 19.18^\circ / \tan 9.87^\circ = 0.3478 / 0.1740 \approx 2.00$。）
+
+由此得到五个内角：
+\begin{itemize}
+\item 顶角：$\alpha = 2\theta_1 \approx 19.7^\circ$；
+\item 两侧中腰内角（因 $\theta_2 > \theta_1$，腰部略微向内凹）：$\beta = 180^\circ + (\theta_2 - \theta_1) \approx 189.3^\circ$（其外角/锐侧夹角为 $170.7^\circ$）；
+\item 底角：$\gamma = 90^\circ - \theta_2 \approx 70.8^\circ$。
+\end{itemize}
+（内角和检验：$19.74^\circ + 2\times 189.31^\circ + 2\times 70.82^\circ = 540.00^\circ$。）
+\[
+\boxed{\text{顶角 }19.7^\circ,\quad\text{两腰角各 }189.3^\circ\text{（内凹）},\quad\text{两底角各 }70.8^\circ.}
+\]
+
+\textbf{2. 在底边中点悬挂重物能否形成等腰三角形？}
+
+若在底边中点再悬挂一质量为 $M$ 的重物，其高度为 $y_3 = -l\cos\theta_1 - l\cos\theta_2$。总重力势能变为：
+\[
+U = -gl\bigl[(4m + M)\cos\theta_1 + (2m + M)\cos\theta_2\bigr].
+\]
+同理，由极值条件 $\dd U = 0$ 得新的平衡条件：
+\[
+\frac{\tan\theta_2}{\tan\theta_1} = \frac{4m + M}{2m + M} = 1 + \frac{2m}{2m + M}.
+\]
+若五根细杆能构成一个\textbf{等腰三角形}（上方与两侧四根细杆两两共线构成两腰，底边长为 $l$），则必须满足 $\theta_1 = \theta_2$（此时 $\sin\theta_1 = 1/4$），即 $\dfrac{\tan\theta_2}{\tan\theta_1} = 1$。
+
+然而，对于任意有限质量的重物 $M > 0$（因杆重 $m > 0$），恒有 $\dfrac{4m+M}{2m+M} > 1$，故必有 $\theta_2 > \theta_1$。
+\[
+\boxed{\text{不能。只能在 }M \to \infty\text{ 时无限趋近于等腰三角形，但任何有限重物都无法严格构成。}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-30}{章末习题 · B 组}
+在行星的轨道运动中引入隆格–楞茨（Runge–Lenz）矢量
+\[
+\boldsymbol {B} = \boldsymbol {v} \times \boldsymbol {L} - G M m \frac {\boldsymbol {r}}{r},
+\]
+其中 $M$ 是太阳质量，$m$、$\boldsymbol r$、$\boldsymbol v$、$\boldsymbol L$ 分别是行星的质量、相对于太阳的径矢、速度和角动量.
+
+(1) 试证 $\boldsymbol B$ 是个守恒量，即必有 $\frac{\mathrm{d}\boldsymbol B}{\mathrm{d}t}=\boldsymbol 0$ ;
+
+(2) 试证 $B^{2} = G^{2}M^{2}m^{2} + \frac{2EL^{2}}{m}$ ;
+
+(3) 试证 $\boldsymbol r \cdot \boldsymbol B = \frac{L^{2}}{m} - GMmr$ ;
+
+(4) 导出极坐标系中的行星轨道方程.
+\begin{solution}
+\textbf{（1）证明 $\bm B$ 守恒}
+
+在万有引力作用下，行星角动量守恒（$\dfrac{\dd\bm L}{\dd t} = \bm 0$），加速度为 $\dfrac{\dd\bm v}{\dd t} = -\dfrac{GM}{r^3}\bm r$。对 $\bm B$ 求时间导数：
+\[
+\frac{\dd\bm B}{\dd t} = \frac{\dd\bm v}{\dd t} \times \bm L - GMm\frac{\dd}{\dd t}\left(\frac{\bm r}{r}\right).
+\]
+第一项代入 $\dfrac{\dd\bm v}{\dd t} = -\dfrac{GM}{r^3}\bm r$ 和 $\bm L = m(\bm r \times \bm v)$，利用矢量三重积 $\bm a\times(\bm b\times\bm c) = \bm b(\bm a\cdot\bm c) - \bm c(\bm a\cdot\bm b)$：
+\[
+\frac{\dd\bm v}{\dd t} \times \bm L
+= -\frac{GMm}{r^3}\,\bm r \times (\bm r \times \bm v)
+= -\frac{GMm}{r^3}\bigl[\bm r(\bm r\cdot\bm v) - \bm v(\bm r\cdot\bm r)\bigr]
+= GMm\left(\frac{\bm v}{r} - \frac{\bm r\cdot\bm v}{r^3}\bm r\right).
+\]
+第二项直接求导，利用 $\dot{r} = \dfrac{\bm r\cdot\bm v}{r}$：
+\[
+GMm\frac{\dd}{\dd t}\left(\frac{\bm r}{r}\right)
+= GMm\left(\frac{\bm v}{r} - \frac{\dot{r}}{r^2}\bm r\right)
+= GMm\left(\frac{\bm v}{r} - \frac{\bm r\cdot\bm v}{r^3}\bm r\right).
+\]
+两项完全相等，相减得：
+\[
+\boxed{\frac{\dd\bm B}{\dd t} = \bm 0.}
+\]
+证毕。
+
+\textbf{（2）证明 $B^2 = G^2 M^2 m^2 + \dfrac{2EL^2}{m}$}
+
+直接计算 $B^2 = \bm B \cdot \bm B$：
+\[
+B^2 = (\bm v \times \bm L)^2 + G^2 M^2 m^2\left(\frac{\bm r}{r}\right)^2 - 2GMm\frac{\bm r}{r}\cdot(\bm v \times \bm L).
+\]
+分别化简各项：
+\begin{itemize}
+\item 因 $\bm v \perp \bm L$，故 $(\bm v \times \bm L)^2 = v^2 L^2$；
+\item $\left(\dfrac{\bm r}{r}\right)^2 = 1$；
+\item 利用标量三重积循环性质 $\bm r\cdot(\bm v \times \bm L) = (\bm r \times \bm v)\cdot\bm L = \dfrac{\bm L}{m}\cdot\bm L = \dfrac{L^2}{m}$。
+\end{itemize}
+代入得：
+\[
+B^2 = G^2 M^2 m^2 + v^2 L^2 - \frac{2GM}{r}L^2
+= G^2 M^2 m^2 + \frac{2L^2}{m}\left(\frac{1}{2}mv^2 - \frac{GMm}{r}\right).
+\]
+识别出括号内正是总机械能 $E = \dfrac{1}{2}mv^2 - \dfrac{GMm}{r}$，即得：
+\[
+\boxed{B^2 = G^2 M^2 m^2 + \frac{2EL^2}{m}.}
+\]
+证毕。
+
+\textbf{（3）证明 $\bm r \cdot \bm B = \dfrac{L^2}{m} - GMmr$}
+
+直接点乘：
+\[
+\bm r \cdot \bm B = \bm r \cdot (\bm v \times \bm L) - GMm\frac{\bm r\cdot\bm r}{r}.
+\]
+再次利用 $\bm r\cdot(\bm v \times \bm L) = (\bm r \times \bm v)\cdot\bm L = \dfrac{L^2}{m}$ 及 $\bm r\cdot\bm r = r^2$，立得：
+\[
+\boxed{\bm r \cdot \bm B = \frac{L^2}{m} - GMmr.}
+\]
+证毕。
+
+\textbf{（4）导出极坐标系中的行星轨道方程}
+
+因为 $\bm B$ 为常矢量且 $\bm B \cdot \bm L = 0$，所以 $\bm B$ 位于轨道平面内，可选取常矢量 $\bm B$ 的方向作为极轴（$\theta = 0$）。于是 $\bm r \cdot \bm B = rB\cos\theta$。
+
+代入第（3）问结果：
+\[
+rB\cos\theta = \frac{L^2}{m} - GMmr \implies r(GMm + B\cos\theta) = \frac{L^2}{m}.
+\]
+两边同除以 $GMm$ 并整理，得到极坐标下的圆锥曲线轨道方程：
+\[
+\boxed{\frac{p}{r} = 1 + e\cos\theta,}
+\]
+其中半通径 $p$ 和偏心率 $e$ 分别为：
+\[
+p = \frac{L^2}{GMm^2},\qquad e = \frac{B}{GMm} = \sqrt{1 + \frac{2EL^2}{G^2 M^2 m^3}}.
+\]
+（当 $E < 0$ 时 $e < 1$ 为椭圆；$E = 0$ 时 $e = 1$ 为抛物线；$E > 0$ 时 $e > 1$ 为双曲线。）
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-31}{章末习题 · B 组}
+质量为 $M$ 的宇航站和质量为 $m$ 的飞船对接后，一起沿半径为 $nR$ 的圆形轨道绕地球运动，这里的 $n = 1.25, R$ 为地球的半径。而后飞船又从宇航站沿运动方向发射出去，并沿某椭圆轨道飞行，其最远点到地心的距离为 $8nR$ ，宇航站的飞行轨道也变成一椭圆。如果飞船绕地球运行一周后恰好与宇航站相遇，则质量比 $m / M$ 应为何值？
+\begin{solution}
+记原圆轨道半径为 $r_0 = nR = 1.25R$，原圆轨道速率为 $v_0 = \sqrt{\dfrac{GM_{\mathrm E}}{r_0}}$，原圆轨道周期为 $T_0$。
+
+\textbf{1. 分离瞬间速度分析}
+
+飞船沿原运动方向发射，设分离后飞船速率为 $v_m$，宇航站速率为 $v_M$。由切向动量守恒：
+\[
+(M + m)v_0 = mv_m + Mv_M \implies \frac{m}{M} = \frac{v_0 - v_M}{v_m - v_0}.
+\]
+
+\textbf{2. 飞船的新椭圆轨道}
+
+发射点为飞船椭圆轨道的近地点 $r_p = r_0$，远地点为 $r_a = 8r_0$。因此飞船椭圆轨道的半长轴为：
+\[
+a_m = \frac{r_0 + 8r_0}{2} = 4.5\,r_0 = \frac{9}{2}r_0.
+\]
+由活力公式求飞船分离后的速度 $v_m$：
+\[
+v_m^2 = GM_{\mathrm E}\left(\frac{2}{r_0} - \frac{1}{a_m}\right) = v_0^2\left(2 - \frac{2}{9}\right) = \frac{16}{9}v_0^2
+\implies v_m = \frac{4}{3}v_0.
+\]
+由开普勒第三定律，飞船周期 $T_m$ 为：
+\[
+T_m = T_0\left(\frac{a_m}{r_0}\right)^{3/2} = 4.5^{3/2} T_0 \approx 9.546\,T_0.
+\]
+
+\textbf{3. 再次相遇条件与宇航站轨道限制}
+
+发射后飞船加速进入大椭圆轨道（$v_m > v_0$），故宇航站因反冲减速（$v_M < v_0$），发射点成为宇航站椭圆轨道的\textbf{远地点}，其半长轴 $a_M < r_0$，周期 $T_M < T_0$。
+
+两者要在发射点相遇，且飞船恰好绕地球运行一周（$T_m$），则宇航站必须恰好绕地球运行整数 $k$ 周：
+\[
+T_m = k T_M \implies T_M = \frac{T_m}{k} = \frac{4.5^{3/2}}{k}T_0.
+\]
+宇航站轨道有两个物理限制条件：
+\begin{enumerate}
+\item $T_M < T_0 \implies k > 4.5^{3/2} \approx 9.546 \implies k \ge 10$；
+\item 宇航站不能撞击地球，即其近地点距离 $r_{pM} \ge R = \dfrac{r_0}{1.25} = 0.8\,r_0$，故半长轴满足：
+\[
+a_M = \frac{r_0 + r_{pM}}{2} \ge \frac{r_0 + 0.8r_0}{2} = 0.9\,r_0.
+\]
+\end{enumerate}
+结合开普勒第三定律 $T_M = T_0\left(\dfrac{a_M}{r_0}\right)^{3/2} \ge 0.9^{3/2}T_0$，得 $k$ 的上限：
+\[
+k = \frac{T_m}{T_M} \le \left(\frac{4.5}{0.9}\right)^{3/2} = 5^{3/2} \approx 11.180 \implies k \le 11.
+\]
+因此，正整数 $k$ 有且仅有两种可能值：\textbf{$k = 10$ 或 $k = 11$}！
+
+\textbf{4. 计算两种情况的质量比 $m/M$}
+
+由 $a_M = r_0\left(\dfrac{4.5^{3/2}}{k}\right)^{2/3} = \dfrac{4.5}{k^{2/3}}r_0$ 和活力公式 $v_M = v_0\sqrt{2 - \dfrac{r_0}{a_M}}$，代入 $\dfrac{m}{M} = \dfrac{v_0 - v_M}{v_m - v_0} = 3\left(1 - \dfrac{v_M}{v_0}\right)$：
+
+\begin{itemize}
+\item 当 $k = 10$ 时：
+\[
+\frac{a_M}{r_0} = \frac{4.5}{10^{2/3}} \approx 0.9695,\qquad
+\frac{v_M}{v_0} = \sqrt{2 - \frac{1}{0.9695}} \approx 0.9841,
+\]
+\[
+\frac{m}{M} = 3(1 - 0.9841) \approx 0.0476.
+\]
+（检验近地点：$r_{pM} = (2\times 0.9695 - 1)r_0 \approx 0.939\,r_0 \approx 1.17R > R$，可行！）
+
+\item 当 $k = 11$ 时：
+\[
+\frac{a_M}{r_0} = \frac{4.5}{11^{2/3}} \approx 0.9098,\qquad
+\frac{v_M}{v_0} = \sqrt{2 - \frac{1}{0.9098}} \approx 0.9491,
+\]
+\[
+\frac{m}{M} = 3(1 - 0.9491) \approx 0.153.
+\]
+（检验近地点：$r_{pM} = (2\times 0.9098 - 1)r_0 \approx 0.820\,r_0 \approx 1.02R > R$，可行！）
+\end{itemize}
+\[
+\boxed{\frac{m}{M} \approx 0.0476\text{（}k=10\text{）}\quad\text{或}\quad \frac{m}{M} \approx 0.153\text{（}k=11\text{）}.}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-32}{章末习题 · B 组}
+如图 4-59 所示, 质量 $m=1.20 \times 10^{4}\,\mathrm{kg}$ 的飞船在距月球表面高度 $h=100\,\mathrm{km}$ 处绕月球作圆运动. 飞船采用两种登月方式:
+
+(1) 在 $A$ 点向前短时间喷气, 使飞船与月球相切地到达月球上的 $B$ 点; (2) 在 $A$ 点向外侧沿月球半径短时间喷气, 使飞船与月球相切地到达月球上的 $C$ 点. 设喷气相对原飞船的速度为 $u = 1.00 \times 10^{4}\,\mathrm{m/s}$ . 已知月球半径 $R=1700\,\mathrm{km}$, 月球表面重力加速度 $g = 1.700\,\mathrm{m/s^{2}}$ . 试求两种登月方式各需要的燃料质量.
+
+\begin{center}
+\resizebox{0.50\textwidth}{!}{\input{figures/chapter4/fig4_59.tex}}\\[4pt]
+{\small 图 4-59（题 4-32）}
+\end{center}
+\begin{solution}
+首先计算原圆轨道参量。轨道半径 $r_0 = R + h = 1800\,\mathrm{km} = 1.80\times 10^6\,\mathrm{m}$，月球引力常量 $GM = gR^2$。原圆轨道速率为：
+\[
+v_0 = \sqrt{\frac{GM}{r_0}} = R\sqrt{\frac{g}{r_0}} = 1.70\times 10^6\sqrt{\frac{1.700}{1.80\times 10^6}}\,\mathrm{m/s} \approx 1652.1\,\mathrm{m/s}.
+\]
+
+\textbf{（1）方式 1：在 $A$ 点向前喷气，沿霍曼转移椭圆切月面于 $B$ 点}
+
+转移椭圆以月心 $O$ 为焦点，$A$ 为远月点（$r_a = r_0$），$B$ 为近月点（$r_p = R$），半长轴为：
+\[
+a_1 = \frac{r_0 + R}{2} = 1750\,\mathrm{km}.
+\]
+由活力公式求飞船喷气后在 $A$ 点的速度 $v_{A1}$：
+\[
+v_{A1} = \sqrt{GM\left(\frac{2}{r_0} - \frac{1}{a_1}\right)} = v_0\sqrt{2 - \frac{r_0}{a_1}} = v_0\sqrt{\frac{2R}{r_0 + R}} = 1652.1\sqrt{\frac{3400}{3500}}\,\mathrm{m/s} \approx 1628.3\,\mathrm{m/s}.
+\]
+故飞船所需的速度减小量为：
+\[
+\Delta v_1 = v_0 - v_{A1} \approx 23.77\,\mathrm{m/s}.
+\]
+设喷出的燃料质量为 $\Delta m_1$。因喷气相对\textbf{原飞船}速度为 $u$（向前，故绝对速度为 $v_0 + u$），由切向动量守恒：
+\[
+mv_0 = (m - \Delta m_1)(v_0 - \Delta v_1) + \Delta m_1(v_0 + u)
+\implies \Delta m_1(u + \Delta v_1) = m\Delta v_1.
+\]
+解得所需燃料质量为：
+\[
+\Delta m_1 = \frac{m\Delta v_1}{u + \Delta v_1}
+= \frac{1.20\times 10^4 \times 23.77}{1.00\times 10^4 + 23.77}\,\mathrm{kg}
+\approx 28.5\,\mathrm{kg}.
+\]
+（注：由于 $\Delta v_1 \ll u$，使用齐奥尔科夫斯基公式 $\Delta m_1 = m(1 - e^{-\Delta v_1/u}) \approx 28.5\,\mathrm{kg}$ 或近似式 $m\Delta v_1/u \approx 28.5\,\mathrm{kg}$ 结果完全相同。）
+\[
+\boxed{\Delta m_1 \approx 28.5\,\mathrm{kg}.}
+\]
+
+\textbf{（2）方式 2：在 $A$ 点向外侧径向喷气，切月面于 $C$ 点}
+
+在 $A$ 点沿月球半径向外喷气，飞船获得指向月心 $O$ 的径向速度分量 $v_r$，而切向速度仍为 $v_0$（忽略喷气对切向动量的微小影响），故角动量仍为 $L = mr_0 v_0$，转移椭圆的半通径为：
+\[
+p_2 = \frac{L^2}{GMm^2} = \frac{r_0^2 v_0^2}{GM} = r_0.
+\]
+以近月点 $C$ 方向为极轴（$\theta = 0$），椭圆方程为 $\dfrac{p_2}{r} = 1 + e_2\cos\theta$。由图 4-59 知 $\angle AOC = 90^\circ$，故 $C$ 点满足 $\theta = 0, r = R$：
+\[
+\frac{r_0}{R} = 1 + e_2 \implies e_2 = \frac{r_0}{R} - 1 = \frac{h}{R} = \frac{100}{1700} = \frac{1}{17}.
+\]
+在 $A$ 点（$\theta = \pi/2$，$r = r_0 = p_2$），由轨道方程对 $\theta$ 求导：
+\[
+-\frac{p_2}{r^2}\frac{\dd r}{\dd\theta} = -e_2\sin\theta \implies \left|\frac{\dd r}{\dd\theta}\right|_A = \frac{r_0^2}{p_2}e_2 = r_0 e_2.
+\]
+因此，飞船在 $A$ 点所需的径向速度增量大小为：
+\[
+\Delta v_2 = v_r = \left|\frac{\dd r}{\dd\theta}\right|_A \dot{\theta}_A = (r_0 e_2)\left(\frac{v_0}{r_0}\right) = e_2 v_0 = \frac{h}{R}v_0 = \frac{1}{17}\times 1652.1\,\mathrm{m/s} \approx 97.18\,\mathrm{m/s}.
+\]
+设所需燃料质量为 $\Delta m_2$。由径向动量守恒（喷气相对原飞船径向速度为 $u$）：
+\[
+0 = (m - \Delta m_2)(-\Delta v_2) + \Delta m_2 u \implies \Delta m_2 = \frac{m\Delta v_2}{u + \Delta v_2}.
+\]
+代入数值：
+\[
+\Delta m_2 = \frac{1.20\times 10^4 \times 97.18}{1.00\times 10^4 + 97.18}\,\mathrm{kg}
+\approx 115.5\,\mathrm{kg} \approx 116\,\mathrm{kg}.
+\]
+（若直接用 $\Delta m_2 \approx m\Delta v_2/u$ 得 $116.6\,\mathrm{kg}$。）
+\[
+\boxed{\Delta m_2 \approx 116\,\mathrm{kg}\text{（精确值 }115.5\,\mathrm{kg}\text{）}.}
+\]
+可见方式 1（霍曼转移切向减速）比方式 2（径向喷气）节省燃料约 $4$ 倍！
+\end{solution}
+\end{problem}
+
+\begin{problem}{习题 4-33}{章末习题 · B 组}
+一质量为 $m$ 的行星绕质量为 $M$ 的恒星运动, 设在以恒星为球心的球形大空间范围内均匀地分布着稀薄的宇宙尘埃, 尘埃的密度 $\rho$ 很小, 可以略去行星与尘埃之间的直接碰撞作用.
+
+(1) 试问, 对于角动量为 $L$ 的圆形行星轨道, 其半径 $r_{0}$ 应满足什么方程(列出方程即可, 不必求解)?
+
+(2) 考虑对上述圆轨道稍有偏离的另一轨道, 试解释它是一条作进动的椭圆轨道, 进动方向与行星运行方向相反, 并求出进动角速度 (用 $r_0$ 表述).
+\begin{solution}
+\textbf{（1）圆轨道半径 $r_0$ 满足的方程}
+
+根据球壳定理，行星在半径为 $r$ 处所受的万有引力仅由半径小于 $r$ 的球内总质量决定，即恒星质量 $M$ 加上球内宇宙尘埃质量 $M_{\text{尘}}(r) = \dfrac{4}{3}\pi\rho r^3$。因此，行星所受的径向有心力为：
+\[
+F(r) = -\frac{Gm\left(M + \frac{4}{3}\pi\rho r^3\right)}{r^2} = -\frac{GMm}{r^2} - \frac{4}{3}\pi G\rho mr.
+\]
+当行星在半径 $r_0$ 处做圆周运动时，角动量为 $L = mr_0^2\omega_0$，向心力大小 $\dfrac{L^2}{mr_0^3}$ 等于引力大小：
+\[
+\frac{L^2}{mr_0^3} = \frac{GMm}{r_0^2} + \frac{4}{3}\pi G\rho mr_0.
+\]
+整理为关于 $r_0$ 的方程：
+\[
+\boxed{\frac{4}{3}\pi G\rho m^2 r_0^4 + GMm^2 r_0 - L^2 = 0.}
+\]
+
+\textbf{（2）微偏离轨道的进动方向与进动角速度}
+
+考虑行星相对圆轨道 $r_0$ 作径向微小偏离，令 $r(t) = r_0 + \delta(t)$（$|\delta| \ll r_0$）。由有心力场中的径向运动方程：
+\[
+m\ddot{r} = \frac{L^2}{mr^3} + F(r) = \frac{L^2}{mr^3} - \frac{GMm}{r^2} - \frac{4}{3}\pi G\rho mr.
+\]
+将 $r = r_0 + \delta$ 代入，并利用圆轨道平衡方程 $\dfrac{L^2}{mr_0^3} = \dfrac{GMm}{r_0^2} + \dfrac{4}{3}\pi G\rho mr_0$ 对 $\delta$ 作一阶泰勒展开：
+\[
+m\ddot{\delta} \approx \left(-\frac{3L^2}{mr_0^4} + \frac{2GMm}{r_0^3} - \frac{4}{3}\pi G\rho m\right)\delta.
+\]
+用圆轨道方程消去 $\dfrac{L^2}{mr_0^4} = \dfrac{GMm}{r_0^3} + \dfrac{4}{3}\pi G\rho m$，得：
+\[
+m\ddot{\delta} \approx \left(-\frac{GMm}{r_0^3} - \frac{16}{3}\pi G\rho m\right)\delta
+\implies \ddot{\delta} + \omega_r^2\delta = 0,
+\]
+其中径向微小振动的角频率 $\omega_r$ 满足：
+\[
+\omega_r^2 = \frac{GM}{r_0^3} + \frac{16}{3}\pi G\rho.
+\]
+另一方面，行星绕恒星公转的角频率 $\omega_\theta$ 满足：
+\[
+\omega_\theta^2 = \frac{L^2}{m^2 r_0^4} = \frac{GM}{r_0^3} + \frac{4}{3}\pi G\rho.
+\]
+\textbf{进动方向的解释：}
+比较 $\omega_r$ 与 $\omega_\theta$ 可见：
+\[
+\omega_r^2 - \omega_\theta^2 = 4\pi G\rho > 0 \implies \omega_r > \omega_\theta!
+\]
+这表明行星完成一次径向周期（从近日点再回到近日点，历时 $T_r = \dfrac{2\pi}{\omega_r}$）所转过的极角为
+\[
+\Delta\theta = \omega_\theta T_r = 2\pi\frac{\omega_\theta}{\omega_r} < 2\pi.
+\]
+也就是说，行星还\textbf{未}转满一周（$2\pi$），就已经提前到达下一个近日点！因此，近似椭圆轨道的长轴（近日点）在不断向后退移，即\textbf{进动方向与行星运行方向相反}（称为逆行进动）。
+
+\textbf{进动角速度：}
+每个径向周期 $T_r$ 内，近日点退移的微小角度为 $\delta\theta = \Delta\theta - 2\pi = 2\pi\left(\dfrac{\omega_\theta}{\omega_r} - 1\right) < 0$。故进动角速度大小为：
+\[
+\Omega_{\text{进}} = \frac{|\delta\theta|}{T_r} = \omega_r - \omega_\theta.
+\]
+因为宇宙尘埃密度 $\rho$ 很小（$\dfrac{4}{3}\pi\rho r_0^3 \ll M$），利用 $\sqrt{a + b} - \sqrt{a + c} \approx \dfrac{b - c}{2\sqrt{a}}$：
+\[
+\Omega_{\text{进}} = \omega_r - \omega_\theta = \frac{\omega_r^2 - \omega_\theta^2}{\omega_r + \omega_\theta}
+\approx \frac{4\pi G\rho}{2\omega_\theta}
+= \frac{2\pi G\rho}{\sqrt{\dfrac{GM}{r_0^3} + \dfrac{4}{3}\pi G\rho}}
+\approx 2\pi\rho\sqrt{\frac{Gr_0^3}{M}}.
+\]
+\[
+\boxed{\Omega_{\text{进}} = 2\pi\rho\sqrt{\frac{Gr_0^3}{M}}\quad\text{（方向与行星运行方向相反）}.}
+\]
+\end{solution}
+\end{problem}

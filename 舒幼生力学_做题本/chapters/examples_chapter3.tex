@@ -1,0 +1,641 @@
+\section*{正文例题}\addcontentsline{toc}{section}{例题}
+
+\begin{problem}{例题 3-1}{原书第 82 页}
+系统如图 3-6 所示，很小的定滑轮与轻绳间无摩擦，绳的 $A$ 端由变力 $\bm{F}$ 拉动，使 $A$ 始终具有水平匀速度 $\bm{v}_0$。系统的其他参量均已在图中示出，试求 $\bm{F}$ 的功率 $P$。
+\begin{center}\input{figures/chapter3/fig_ex_3_1.tex}\\[3pt]{\small 图 3-6}\end{center}
+\begin{solution}
+\textbf{物理分析与运动学关系：}
+设某时刻定滑轮到 $A$ 端的绳长为 $l$，该段绳与水平方向的夹角为 $\theta$，$A$ 端到滑轮正下方的水平距离为 $x$，则有几何关系：
+\[
+x = \sqrt{l^2 - h^2}, \qquad \cos\theta = \frac{x}{l} = \frac{\sqrt{l^2 - h^2}}{l}, \qquad \sin\theta = \frac{h}{l}.
+\]
+绳端 $A$ 沿水平方向匀速运动，即 $\dot{x} = v_0$。对 $l^2 = x^2 + h^2$ 两边关于时间 $t$ 求导，可得重物 $m$ 上升的速率 $v_m$：
+\[
+2l\dot{l} = 2x\dot{x} \implies v_m = \dot{l} = \frac{x}{l}v_0 = v_0\cos\theta = v_0\frac{\sqrt{l^2 - h^2}}{l}.
+\]
+再对 $v_m = v_0\sqrt{1 - \frac{h^2}{l^2}}$ 求导，得重物 $m$ 向上的加速度 $a_m$：
+\[
+a_m = \frac{\mathrm{d}v_m}{\mathrm{d}t} = v_0 \cdot \frac{1}{2\sqrt{1 - h^2/l^2}} \cdot \left(\frac{2h^2}{l^3}\dot{l}\right) = \frac{v_0 h^2}{l^2\sqrt{l^2 - h^2}}\left(v_0\frac{\sqrt{l^2 - h^2}}{l}\right) = \frac{v_0^2 h^2}{l^3}.
+\]
+
+\textbf{动力学方程与功率计算：}
+取竖直向上为正方向，对重物 $m$ 应用牛顿第二定律，绳中张力为：
+\[
+T - mg = ma_m \implies T = m\left(g + \frac{v_0^2 h^2}{l^3}\right).
+\]
+由于定滑轮很小且轻绳与滑轮间无摩擦，绳中各处张力相等，故变力 $\bm{F}$ 的大小 $F = T$，方向沿绳斜向右下，与 $\bm{v}_0$ 的夹角为 $\theta$。因此 $\bm{F}$ 的瞬时功率为：
+\[
+P = \bm{F}\cdot\bm{v}_0 = Fv_0\cos\theta = \boxed{mv_0\frac{\sqrt{l^2 - h^2}}{l}\left(g + \frac{v_0^2 h^2}{l^3}\right)}.
+\]
+
+\textbf{交叉检验：}
+由功能原理，系统机械能的增加率等于外力功率：
+\[
+P = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}mv_m^2 + mgy_m\right) = mv_m a_m + mgv_m = mv_m(g + a_m),
+\]
+结果完全一致。在极限情况 $l \to h$ 时，$v_m \to 0$，$P \to 0$；当 $h \to 0$ 时，$a_m \to 0$，$v_m \to v_0$，$P \to mgv_0$，均符合实际物理图景。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-2}{原书第 83 页}
+如图 3-8 所示，长 $L$、质量 $M$ 的平板静放在光滑水平面上，质量 $m$ 的小木块以水平初速 $v_0$ 滑入平板上表面，两者间摩擦因数为 $\mu$，试求小木块恰好未能滑离平板上表面的条件。
+\begin{center}\input{figures/chapter3/fig_ex_3_2.tex}\\[3pt]{\small 图 3-8}\end{center}
+\begin{solution}
+\textbf{物理建模与守恒律：}
+取小木块和平板组成的系统为研究对象。水平方向上系统不受外力，因此水平动量守恒。设小木块与平板达到相对静止时的共同速度为 $v$，则：
+\[
+mv_0 = (m + M)v \implies v = \frac{m}{m + M}v_0.
+\]
+
+\textbf{功能原理：}
+滑动摩擦力大小为 $f = \mu mg$。设小木块相对平板滑行的距离为 $s_{\text{rel}}$，则摩擦力这一对内力对系统所作总功为 $W_f = -fs_{\text{rel}} = -\mu mg s_{\text{rel}}$。由动能定理：
+\[
+-\mu mg s_{\text{rel}} = \frac{1}{2}(m + M)v^2 - \frac{1}{2}mv_0^2.
+\]
+将 $v = \frac{m}{m+M}v_0$ 代入右端：
+\[
+\frac{1}{2}(m + M)\frac{m^2}{(m+M)^2}v_0^2 - \frac{1}{2}mv_0^2 = -\frac{mM}{2(m+M)}v_0^2.
+\]
+由此解得相对滑行距离：
+\[
+s_{\text{rel}} = \frac{Mv_0^2}{2\mu(m + M)g}.
+\]
+
+\textbf{临界条件：}
+小木块恰好未能滑离平板上表面，即相对滑行距离恰等于平板长度 $L$：
+\[
+\boxed{\frac{Mv_0^2}{2\mu(m + M)g} = L \quad \text{或} \quad v_0 = \sqrt{2\mu gL\left(1 + \frac{m}{M}\right)}}.
+\]
+若不滑离，则要求 $v_0 \leqslant \sqrt{2\mu gL\left(1 + \frac{m}{M}\right)}$。
+
+\textbf{讨论与量纲检查：}
+当 $M \to \infty$（平板固定不动）时，条件退化为 $v_0 = \sqrt{2\mu gL}$，与单个木块在固定粗糙面上滑行距离 $L$ 的结果一致；量纲 $[\mu g L] = \mathrm{m^2/s^2} = [v_0^2]$，正确无误。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-3}{原书第 83 页}
+某惯性系 $S$ 中，质量分别为 $m_A,m_B$ 的两个质点 $A,B$ 开始时相距 $l$，而后在它们之间的万有引力作用下，各自从静止开始运动。试求 $A,B$ 相距 $l/2$ 时相对速度值 $u$。
+\begin{solution}
+\textbf{方法一（动量守恒与机械能守恒）：}
+系统不受外力，动量守恒且总动量为零；万有引力为保守内力，系统机械能守恒。设两质点相距 $l/2$ 时在 $S$ 系中的速率分别为 $v_A$ 和 $v_B$（方向相反），则相对速度大小 $u = v_A + v_B$。
+由动量守恒：
+\[
+m_A v_A = m_B v_B \implies v_A = \frac{m_B}{m_A + m_B}u, \qquad v_B = \frac{m_A}{m_A + m_B}u.
+\]
+此时系统总动能为：
+\[
+E_k = \frac{1}{2}m_A v_A^2 + \frac{1}{2}m_B v_B^2 = \frac{1}{2}\frac{m_A m_B}{m_A + m_B}u^2.
+\]
+取无穷远为引力势能零点，由机械能守恒：
+\[
+E_k - G\frac{m_A m_B}{l/2} = 0 - G\frac{m_A m_B}{l}.
+\]
+整理得：
+\[
+\frac{1}{2}\frac{m_A m_B}{m_A + m_B}u^2 = G\frac{m_A m_B}{l} \implies u = \boxed{\sqrt{\frac{2G(m_A + m_B)}{l}}}.
+\]
+
+\textbf{方法二（约化质量法）：}
+引入约化质量 $\mu = \frac{m_A m_B}{m_A + m_B}$，二体系统在质心系中的机械能守恒可直接写作 $\frac{1}{2}\mu u^2 - G\frac{m_A m_B}{l/2} = -G\frac{m_A m_B}{l}$，立即得到相同结果。
+
+\textbf{量纲与特例检查：}
+$[G(m_A+m_B)/l] = \mathrm{m^3\cdot kg^{-1}\cdot s^{-2}\cdot kg\cdot m^{-1}} = \mathrm{m^2/s^2}$；若 $m_B \gg m_A$，则 $u \approx \sqrt{2Gm_B/l}$，与质量为 $m_A$ 的质点在固定引力源 $m_B$ 场中从 $l$ 落至 $l/2$ 的速率一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-4}{原书第 89 页}
+取一根劲度系数为 $k$、自由长度为 $L$、质量为 $m$ 的匀均柱形弹性体。
+
+（1）将其放在光滑水平面上，一端固定，另一端施以外力，使弹性体缓慢伸长 $\Delta L_1$，试求其内含弹性势能 $E_{p1}$；
+
+（2）将其竖直悬挂，平衡后计算弹性体伸长量 $\Delta L_2$ 和内含弹性势能 $E_{p2}$。
+\begin{solution}
+\textbf{（1）水平缓慢拉长：}
+由于弹性体缓慢伸长，内部各处张力处处相等，等于外力大小 $F = kx$（$x$ 为总伸长量）。由功能原理，外力对弹性体所作的功全部转化为弹性势能：
+\[
+E_{p1} = \int_0^{\Delta L_1} kx\,\mathrm{d}x = \boxed{\frac{1}{2}k(\Delta L_1)^2}.
+\]
+
+\textbf{（2）竖直悬挂平衡：}
+沿弹性体自固定上端向下建立坐标 $x \in [0, L]$（$x$ 表示自然状态下的位置）。取 $x$ 到 $x + \mathrm{d}x$ 的微元，它所承受的下方弹性体自重即为其内部张力：
+\[
+T(x) = \frac{m}{L}(L - x)g = mg\left(1 - \frac{x}{L}\right).
+\]
+由于劲度系数与原长成反比，该微元（原长 $\mathrm{d}x$）的劲度系数为：
+\[
+k_{\text{el}} = k\frac{L}{\mathrm{d}x}.
+\]
+微元的伸长量为：
+\[
+\mathrm{d}(\Delta x) = \frac{T(x)}{k_{\text{el}}} = \frac{mg}{kL}\left(1 - \frac{x}{L}\right)\mathrm{d}x.
+\]
+对整个弹性体从 $x=0$ 到 $x=L$ 积分，得总伸长量：
+\[
+\Delta L_2 = \int_0^L \frac{mg}{kL}\left(1 - \frac{x}{L}\right)\mathrm{d}x = \frac{mg}{kL}\left[x - \frac{x^2}{2L}\right]_0^L = \boxed{\frac{mg}{2k}}.
+\]
+该微元内储存的弹性势能为：
+\[
+\mathrm{d}E_{p2} = \frac{1}{2}k_{\text{el}}\left[\mathrm{d}(\Delta x)\right]^2 = \frac{T(x)^2}{2k_{\text{el}}} = \frac{m^2 g^2}{2kL}\left(1 - \frac{x}{L}\right)^2\mathrm{d}x.
+\]
+沿全长积分，得系统内含弹性势能：
+\[
+E_{p2} = \frac{m^2 g^2}{2kL}\int_0^L \left(1 - \frac{x}{L}\right)^2\mathrm{d}x = \frac{m^2 g^2}{2kL}\cdot\frac{L}{3} = \boxed{\frac{m^2 g^2}{6k}}.
+\]
+
+\textbf{物理讨论：}
+注意在竖直悬挂时，弹性体各段受力不均匀，故 $E_{p2} = \frac{m^2 g^2}{6k} \neq \frac{1}{2}k(\Delta L_2)^2 = \frac{m^2 g^2}{8k}$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-5}{原书第 91 页}
+$N$ 个一价正离子与 $N$ 个一价负离子静止地在一直线上等间距交错排列，相邻间距为 $a$，图 3-15 中字符 $e$ 代表电子电量绝对值。当 $N$ 足够大时，试求系统电势能 $E_p$。
+\begin{center}\input{figures/chapter3/fig_ex_3_5.tex}\\[3pt]{\small 图 3-15}\end{center}
+\begin{solution}
+\textbf{物理分析：}
+由于 $N$ 足够大，绝大多数离子位于链条内部，端部少数离子的边缘效应可忽略不计。任选一个位于内部的正离子（选负离子结果完全相同），在其左、右两侧对称分布着间距为 $a, 2a, 3a, \cdots$ 的异号、同号交错离子。
+
+\textbf{单个离子的相互作用势能：}
+取无穷远为电势能零点。在国际单位制（SI）下，该离子与所有其他离子的静电相互作用势能为：
+\[
+u = 2\sum_{n=1}^{\infty} \frac{(-1)^n e^2}{4\pi\varepsilon_0 n a} = -\frac{e^2}{2\pi\varepsilon_0 a}\left(1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots\right).
+\]
+利用麦克劳林展开式 $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots$（收敛域包含 $x = 1$），有：
+\[
+1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots = \ln 2.
+\]
+因此，每个内部离子与其余所有离子的相互作用势能为：
+\[
+u = -\frac{e^2\ln 2}{2\pi\varepsilon_0 a}.
+\]
+
+\textbf{系统总电势能：}
+系统中共有 $2N$ 个离子。将每个离子的 $u$ 相加时，每对离子间的相互作用势能被重复计算了两次，因此需乘以 $\frac{1}{2}$：
+\[
+E_p = \frac{1}{2}(2N)u = Nu = \boxed{-\frac{Ne^2\ln 2}{2\pi\varepsilon_0 a}}.
+\]
+
+\textbf{注：}
+这里结果中的因子 $2\ln 2$ 即为一维离子晶体的马德隆常数（Madelung constant）。若采用高斯单位制（CGS），结果形式为 $E_p = -\frac{Ne^2\ln 2}{a}$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-6}{原书第 93--94 页}
+某惯性系中质量各为 $m,M$ 的质点 $A,B$，开始时相距 $l_0$。$A$ 静止，$B$ 具有沿 $A,B$ 连线延伸方向速度 $\bm{v}_0$。为抵消 $B$ 受 $A$ 的万有引力，可如图 3-16 所示对 $B$ 施加一个与 $\bm{v}_0$ 同方向的变力 $\bm{F}$，使 $B$ 从此作匀速直线运动。
+
+（1）试求 $A,B$ 间距可达到的最大值 $l_{\max}$；
+
+（2）计算从开始时刻到 $A,B$ 间距达最大的过程中，变力 $\bm{F}$ 所作总功 $W$。
+\begin{center}\input{figures/chapter3/fig_ex_3_6.tex}\\[3pt]{\small 图 3-16}\end{center}
+\begin{solution}
+\textbf{（1）求最大间距 $l_{\max}$：}
+由于质点 $B$ 始终作匀速直线运动，故固定在 $B$ 上的参考系 $S'$ 为惯性系。在 $S'$ 系中，$B$ 始终静止，不受其他外力（变力 $\bm{F}$ 与 $A$ 对 $B$ 的引力抵消）；$A$ 只受 $B$ 的保守万有引力作用，其初速度大小为 $v_0$，方向背离 $B$。
+
+当 $A, B$ 间距达到最大值 $l_{\max}$ 时，$A$ 相对 $B$ 瞬时静止（即在 $S'$ 系中速度为零）。在 $S'$ 系中对 $A$ 应用机械能守恒定律（取无穷远为势能零点）：
+\[
+\frac{1}{2}mv_0^2 - \frac{GmM}{l_0} = 0 - \frac{GmM}{l_{\max}}.
+\]
+解得：
+\[
+\frac{1}{l_{\max}} = \frac{1}{l_0} - \frac{v_0^2}{2GM} \implies l_{\max} = \boxed{\frac{2GMl_0}{2GM - v_0^2 l_0}} \quad \left(v_0 < \sqrt{\frac{2GM}{l_0}}\right).
+\]
+若 $v_0 \geqslant \sqrt{\frac{2GM}{l_0}}$，则 $A$ 将相对 $B$ 无限远离，$l_{\max} \to \infty$。
+
+\textbf{（2）求变力 $\bm{F}$ 所作总功 $W$：}
+回到原惯性系。在 $A, B$ 间距达到最大的瞬时，$A$ 与 $B$ 具有相同的速度 $\bm{v}_0$。对 $A, B$ 组成的系统应用功能原理，外力 $\bm{F}$ 所作的总功等于系统机械能（动能与引力势能之和）的增量：
+\[
+W = \left[\frac{1}{2}(m + M)v_0^2 - \frac{GmM}{l_{\max}}\right] - \left[\frac{1}{2}Mv_0^2 - \frac{GmM}{l_0}\right] = \frac{1}{2}mv_0^2 + \left(\frac{GmM}{l_0} - \frac{GmM}{l_{\max}}\right).
+\]
+由第（1）问的能量方程知 $\frac{GmM}{l_0} - \frac{GmM}{l_{\max}} = \frac{1}{2}mv_0^2$，代入上式得：
+\[
+W = \frac{1}{2}mv_0^2 + \frac{1}{2}mv_0^2 = \boxed{mv_0^2}.
+\]
+
+\textbf{交叉检验（冲量法）：}
+由于 $B$ 匀速运动，变力 $F$ 在任一时刻都等于 $A$ 与 $B$ 间的万有引力 $F_{\text{grav}}$。因此：
+\[
+W = \int_0^t Fv_0\,\mathrm{d}t = v_0\int_0^t F_{\text{grav}}\,\mathrm{d}t = v_0 \Delta p_A = v_0(mv_0 - 0) = mv_0^2,
+\]
+与功能原理的结果完全一致。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-7}{原书第 94--95 页}
+半径 $R$ 的匀质圆环形光滑细管道放在光滑的水平面上，管内有两个相同的小球 $A_1$ 和 $A_2$，它们位于一条直径的两端，管道质量是每个小球质量的 $\gamma$ 倍。开始时管道静止，$A_1$ 和 $A_2$ 沿切线方向有相同的初速度，而后将通过管道的两个对称缺口 $P_1$ 和 $P_2$ 穿出，$P_1,P_2$ 的位置已在图 3-17 中用方位角 $\phi$ 标定。$A_1,A_2$ 从缺口穿出后，将在水平面上某处相碰。试求：
+
+（1）相碰时两球与管道中心 $O$ 之间的距离 $l$；
+
+（2）从小球穿出缺口直到小球相碰的过程中，管道在水平面上经过的路程 $s$。
+\begin{center}\input{figures/chapter3/fig_ex_3_7.tex}\\[3pt]{\small 图 3-17}\end{center}
+\begin{solution}
+\textbf{对称性与守恒律：}
+设每个小球质量为 $m$，管道质量为 $\gamma m$，初速度大小均为 $v_0$（水平向右，取为 $+x$ 方向）。由几何对称性可知，在运动过程中两小球始终关于过圆心 $O$ 的水平轴（$x$ 轴）对称，管道对圆心 $O$ 所受力矩之和为零，故管道不发生转动，仅沿 $+x$ 方向作平动。
+
+\textbf{（1）求相碰时两球与管道中心 $O$ 的距离 $l$：}
+设两球刚穿出缺口 $P_1, P_2$ 的瞬时，管道速度为 $u$（沿 $+x$ 方向），小球相对管道的速率为 $v$（方向沿缺口处圆环的切线）。则两球对地的速度分量为：
+\[
+v_x = u + v\cos\phi, \qquad v_y = \mp v\sin\phi \quad (\text{上、下球分别取负、正}).
+\]
+穿出缺口后，管道与两小球均不受水平外力，各自作匀速直线运动。因此从穿出到相碰所需时间为：
+\[
+t = \frac{R\cos\phi}{|v_y|} = \frac{R\cos\phi}{v\sin\phi} = \frac{R\cot\phi}{v}.
+\]
+在此时间内，两球沿 $x$ 方向相对管道中心 $O$ 前进的距离为：
+\[
+\Delta x_{\text{rel}} = (v_x - u)t = (v\cos\phi)\cdot\frac{R\cos\phi}{v\sin\phi} = R\frac{\cos^2\phi}{\sin\phi}.
+\]
+因此，相碰时（两球都在管道中心所在的 $x$ 轴上）两球与管道中心 $O$ 之间的距离为：
+\[
+l = R\sin\phi + \Delta x_{\text{rel}} = R\sin\phi + R\frac{\cos^2\phi}{\sin\phi} = \boxed{\frac{R}{\sin\phi}}.
+\]
+（几何解释：在穿出瞬间与管道共动的惯性系中，两球沿缺口处切线方向飞出，两条切线的交点与圆心 $O$ 的距离恰为 $R/\sin\phi$。）
+
+\textbf{（2）求管道在水平面上经过的路程 $s$：}
+在两球穿出前，系统水平动量守恒、机械能守恒：
+\[
+\gamma m u + 2m(u + v\cos\phi) = 2mv_0 \implies \frac{v_0}{v} = \frac{\gamma + 2}{2}k + \cos\phi,
+\]
+\[
+\frac{1}{2}\gamma m u^2 + m\left[(u + v\cos\phi)^2 + (v\sin\phi)^2\right] = mv_0^2 \implies \frac{\gamma + 2}{2}k^2 + 2k\cos\phi + 1 = \left(\frac{v_0}{v}\right)^2,
+\]
+其中已令 $k = u/v$。将第一式代入第二式并整理：
+\[
+\frac{\gamma(\gamma + 2)}{4}k^2 + \gamma k\cos\phi - \sin^2\phi = 0,
+\]
+即 $\gamma(\gamma + 2)k^2 + 4\gamma k\cos\phi - 4\sin^2\phi = 0$。解此一元二次方程并取非负根（因为 $u \geqslant 0, v > 0$，且当 $\phi = 0$ 时 $u = 0 \implies k = 0$）：
+\[
+k = \frac{u}{v} = \frac{2}{\gamma + 2}\left(\sqrt{1 + \frac{2}{\gamma}\sin^2\phi} - \cos\phi\right).
+\]
+因此，从穿出缺口到两球相碰，管道经过的路程为：
+\[
+s = ut = \frac{u}{v}R\cot\phi = \boxed{\frac{2R\cot\phi}{\gamma + 2}\left(\sqrt{1 + \frac{2}{\gamma}\sin^2\phi} - \cos\phi\right)}.
+\]
+
+\textbf{极限检查：}
+当 $\gamma \to \infty$（管道质量极大、近似静止）时，$k \to 0$，$s \to 0$；当 $\phi \to 0$ 时，$\sqrt{1+\frac{2}{\gamma}\sin^2\phi}-\cos\phi \approx \frac{\gamma+2}{2\gamma}\phi^2$，$s \approx \frac{R\phi}{\gamma} \to 0$，均符合实际物理图景。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-8}{原书第 95 页}
+图 3-19 所在平面为一竖直平面，长 $2l$ 的轻杆无摩擦地靠在其上。轻杆两端用轻铰链连接两个质量相同的小球 $A$ 和 $B$。$A$ 嵌在竖直光滑细轨道内，$B$ 在水平光滑轨道上。初始位置由图中 $\theta_0$ 角给出，$\theta_0$ 是小角度，$A$ 和 $B$ 静止。系统释放后，$A$ 将上下滑动，$B$ 将水平滑动，形成周期性摆动，试求周期 $T$。
+\begin{center}\input{figures/chapter3/fig_ex_3_8.tex}\\[3pt]{\small 图 3-19}\end{center}
+\begin{solution}
+\textbf{广义坐标与运动学：}
+以水平轨道为 $x$ 轴、竖直轨道为 $y$ 轴（向上为正），交点为原点 $O$。取轻杆与竖直方向的夹角 $\theta$ 为广义坐标，则 $A$、$B$ 两球的坐标分别为：
+\[
+y_A = -2l\cos\theta, \qquad x_B = 2l\sin\theta.
+\]
+分别对时间 $t$ 求导，得两球的速度分量：
+\[
+v_A = \dot{y}_A = 2l\sin\theta\,\dot{\theta}, \qquad v_B = \dot{x}_B = 2l\cos\theta\,\dot{\theta}.
+\]
+
+\textbf{机械能守恒：}
+所有轨道均光滑，轻杆质量忽略不计，系统机械能守恒。取 $y = 0$ 为重力势能零点，则系统总机械能为：
+\[
+E = \frac{1}{2}m(v_A^2 + v_B^2) + mgy_A = \frac{1}{2}m\left(4l^2\sin^2\theta + 4l^2\cos^2\theta\right)\dot{\theta}^2 - 2mgl\cos\theta = 2ml^2\dot{\theta}^2 - 2mgl\cos\theta.
+\]
+
+\textbf{微振动近似与周期：}
+由于 $\theta_0$ 为小角度，运动过程中 $\theta$ 始终很小，利用近似 $\cos\theta \approx 1 - \frac{1}{2}\theta^2$，得：
+\[
+E \approx 2ml^2\dot{\theta}^2 + mgl\theta^2 - 2mgl = \text{常量}.
+\]
+两边对时间 $t$ 求导：
+\[
+4ml^2\dot{\theta}\ddot{\theta} + 2mgl\theta\dot{\theta} = 0 \implies \ddot{\theta} + \frac{g}{2l}\theta = 0.
+\]
+这是角频率为 $\omega = \sqrt{\frac{g}{2l}}$ 的简谐振动方程，故摆动周期为：
+\[
+T = \frac{2\pi}{\omega} = \boxed{2\pi\sqrt{\frac{2l}{g}}}.
+\]
+
+\textbf{物理讨论：}
+该系统的总动能与势能表达式在形式上与摆长为 $2l$ 的单摆完全相同，因此周期亦相同。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-9}{原书第 96 页}
+长 $L$ 的匀质软绳绝大部分沿长度方向直放在光滑水平桌面上，仅有很少一部分悬挂在桌面外，如图 3-22（a）所示。而后绳将从静止开始下滑，问绳能否滑到图 3-22（b）所示状态？若不能，再问绳滑下的长度 $l$ 为多大时，绳会甩离桌面棱边？
+\begin{center}\input{figures/chapter3/fig_ex_3_9.tex}\\[3pt]{\small 图 3-22}\end{center}
+\begin{solution}
+\textbf{机械能守恒求速率与加速度：}
+设软绳的线密度为 $\lambda$。当绳滑下桌面的长度为 $l$（桌面上剩余长度为 $L - l$）时，假设绳仍紧贴桌面棱边，整根绳具有相同的速率 $v$。取桌面为重力势能零点，由于初始悬垂部分极短，初始机械能近似为零，由机械能守恒：
+\[
+\frac{1}{2}\lambda Lv^2 - \lambda lg\cdot\frac{l}{2} = 0 \implies v^2 = \frac{gl^2}{L}, \qquad v = l\sqrt{\frac{g}{L}}.
+\]
+由此可得绳的加速度大小：
+\[
+a = \frac{\mathrm{d}v}{\mathrm{d}t} = v\frac{\mathrm{d}v}{\mathrm{d}l} = \frac{gl}{L}.
+\]
+
+\textbf{水平方向动力学分析：}
+取整根绳为系统，设向右（指向桌面棱边）为 $+x$ 方向。只要绳紧贴桌面棱边，垂下段绳的水平速度为零，故系统总水平动量全部集中在桌面上的水平段：
+\[
+p_x = \lambda(L - l)v = \lambda\sqrt{\frac{g}{L}}\,l(L - l).
+\]
+系统在水平方向上受到的唯一外力是桌面棱边对绳拐弯处的作用力的水平分量 $N_x$（因桌面光滑，桌面对水平段无摩擦力）。由于棱边只能向外推绳而不能拉绳，绳保持紧贴棱边的条件为 $N_x \geqslant 0$。由质点系动量定理：
+\[
+N_x = \frac{\mathrm{d}p_x}{\mathrm{d}t} = \frac{\mathrm{d}p_x}{\mathrm{d}l}\dot{l} = \lambda\sqrt{\frac{g}{L}}(L - 2l)\cdot l\sqrt{\frac{g}{L}} = \frac{\lambda g}{L}l(L - 2l).
+\]
+
+\textbf{结论：}
+当 $0 < l < \frac{L}{2}$ 时，$N_x > 0$，棱边向右推绳，绳紧贴棱边下滑；当 $l = \frac{L}{2}$ 时，$N_x = 0$；若 $l > \frac{L}{2}$，则要求 $N_x < 0$（棱边拉住绳），这是不可能的。因此，绳\textbf{不能}滑到图 3-22（b）所示状态，而是在滑下长度达到
+\[
+l = \boxed{\frac{L}{2}}
+\]
+时甩离桌面棱边。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-10}{原书第 97 页}
+如图 3-24 所示，半径 $R$ 的水平凹形圆槽绕着圆周上的 $A$ 点匀速旋转，在直径 $AOB$ 的 $B$ 处放一小球，小球与槽的侧壁光滑接触，与图中 $AC_1B$ 半圆槽底部也光滑接触，与 $BC_2A$ 半圆槽底部有摩擦，摩擦因数处处相同。开始时小球相对圆槽有切向初速 $v_0$。小球经过 $BC_2A$ 半圆以近似为零的相对速度通过 $A$ 点，继而再绕过四分之三圆周到达 $C_2$ 点时速度恰好降为零。
+
+（1）试求圆槽绕 $A$ 点旋转角速度 $\omega$ 和小球与 $BC_2A$ 半圆槽底部间的摩擦因数 $\mu$；
+
+（2）判定小球到达 $C_2$ 点后能否停留在该处，若不能，小球将朝哪一个方向运动？
+\begin{center}\input{figures/chapter3/fig_ex_3_10.tex}\\[3pt]{\small 图 3-24}\end{center}
+\begin{solution}
+\textbf{（1）在随圆槽旋转的非惯性系中应用动能定理：}
+在随圆槽以角速度 $\omega$ 绕 $A$ 点匀速转动的参考系中，小球受到重力、槽底支持力、侧壁支持力、摩擦力以及惯性离心力和科里奥利力。
+\begin{itemize}
+\item 重力与槽底竖直支持力平衡，故槽底正压力处处为 $N = mg$，滑动摩擦力大小为常量 $f = \mu mg$（科里奥利力与侧壁支持力均在水平面内，不影响槽底正压力）。
+\item 侧壁支持力和科里奥利力始终与小球相对速度垂直，不作功。
+\item 惯性离心力是保守力，其势能为 $E_{p,\text{cf}}(r) = -\frac{1}{2}m\omega^2 r^2$，其中 $r$ 为小球到转轴 $A$ 的距离。各关键点到 $A$ 的距离为：$r_A = 0$，$r_B = 2R$，$r_{C_2} = \sqrt{2}R$。
+\end{itemize}
+
+第一阶段，小球从 $B$ 经粗糙半圆弧 $BC_2A$（路程 $\pi R$）到达 $A$ 点（相对速度近似为零）：
+\[
+-\mu mg(\pi R) = \left(0 - \frac{1}{2}m\omega^2 r_A^2\right) - \left(\frac{1}{2}mv_0^2 - \frac{1}{2}m\omega^2 r_B^2\right) \implies \mu\pi gR = \frac{1}{2}v_0^2 - 2\omega^2 R^2.
+\]
+第二阶段，小球从 $A$ 经光滑半圆弧 $AC_1B$ 再经粗糙四分之一圆弧 $BC_2$（粗糙路程 $\frac{\pi R}{2}$）到达 $C_2$ 点（相对速度为零）：
+\[
+-\mu mg\left(\frac{\pi R}{2}\right) = \left(0 - \frac{1}{2}m\omega^2 r_{C_2}^2\right) - \left(0 - \frac{1}{2}m\omega^2 r_A^2\right) \implies \frac{1}{2}\mu\pi gR = \omega^2 R^2.
+\]
+联立以上两式，消去 $\mu\pi gR$：
+\[
+2\omega^2 R^2 = \frac{1}{2}v_0^2 - 2\omega^2 R^2 \implies \omega^2 R^2 = \frac{v_0^2}{8}.
+\]
+由此解得：
+\[
+\omega = \boxed{\frac{\sqrt{2}v_0}{4R}}, \qquad \mu = \frac{2\omega^2 R}{\pi g} = \boxed{\frac{v_0^2}{4\pi gR}}.
+\]
+
+\textbf{（2）判定小球在 $C_2$ 点能否停留：}
+小球静止在 $C_2$ 点时，科里奥利力为零。惯性离心力大小为：
+\[
+F_{\text{cf}} = m\omega^2 r_{C_2} = \sqrt{2}m\omega^2 R,
+\]
+方向沿 $AC_2$ 向外，与 $C_2$ 处圆槽切线的夹角为 $45^\circ$。故惯性离心力沿切线方向的分量（指向 $B$ 点）为：
+\[
+F_{\text{cf},\tau} = F_{\text{cf}}\cos 45^\circ = m\omega^2 R.
+\]
+另一方面，最大静摩擦力（取近似 $f_{\max} \approx \mu mg$）为：
+\[
+f_{\max} = \mu mg = \frac{2}{\pi}m\omega^2 R \approx 0.637\,m\omega^2 R < F_{\text{cf},\tau}.
+\]
+由于 $\frac{2}{\pi} < 1$，最大静摩擦力不足以平衡离心力的切向分量。因此，小球\textbf{不能}停留在 $C_2$ 点，它将沿着圆弧\textbf{朝 $B$ 点方向（顺时针）}运动。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-11}{原书第 100 页}
+采用第 2 章例 7 所取的二体约化质量方法，计算二体正碰撞过程中系统动能损失量。
+\begin{solution}
+\textbf{物理建模与约化质量分解：}
+设两物体质量分别为 $m_1, m_2$，正碰撞前的速度分别为 $v_{10}, v_{20}$，碰撞后的速度分别为 $v_1, v_2$，恢复系数为 $e$。
+
+引入质心速度 $v_c$、相对速度 $u$ 及约化质量 $\mu$：
+\[
+v_c = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}, \qquad u = v_1 - v_2, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}.
+\]
+利用恒等式，两物体的总动能可分解为质心动能与相对运动动能之和：
+\[
+E_k = \frac{1}{2}m_1 v_1^2 + \frac{1}{2}m_2 v_2^2 = \frac{1}{2}(m_1 + m_2)v_c^2 + \frac{1}{2}\mu u^2.
+\]
+在正碰撞过程中，系统动量守恒，故质心速度 $v_c$ 保持不变，质心动能亦不变。因此，系统动能的损失量完全来自相对运动动能的变化：
+\[
+\Delta E_k = E_{k0} - E_k = \frac{1}{2}\mu u_0^2 - \frac{1}{2}\mu u^2,
+\]
+其中碰前相对速度 $u_0 = v_{10} - v_{20}$，碰后相对速度 $u = v_1 - v_2$。
+
+\textbf{引入恢复系数：}
+由恢复系数定义 $e = \frac{v_2 - v_1}{v_{10} - v_{20}} = -\frac{u}{u_0}$，得 $u = -eu_0$。代入上式即得：
+\[
+\Delta E_k = \frac{1}{2}\mu(1 - e^2)u_0^2 = \boxed{\frac{m_1 m_2}{2(m_1 + m_2)}(1 - e^2)(v_{10} - v_{20})^2}.
+\]
+
+\textbf{讨论：}
+当 $e = 1$（完全弹性正碰撞）时，$\Delta E_k = 0$；当 $e = 0$（完全非弹性正碰撞）时，动能损失达到最大值 $\Delta E_{k,\max} = \frac{m_1 m_2}{2(m_1 + m_2)}(v_{10} - v_{20})^2$。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-12}{原书第 101 页}
+宇宙飞船在陨石碎块粒子流中，以匀速度 $v$ 迎着粒子流运行。后来飞船转过头，以匀速度 $v$ 顺着粒子流方向运行，此时发动机牵引力为原来的四分之一。将飞船处理成两端平面的圆柱形，粒子与飞船的碰撞是弹性的，试求陨石粒子流速度 $u$。
+\begin{solution}
+\textbf{阻力公式推导：}
+设每个陨石粒子的质量为 $m$，粒子数密度为 $n$，飞船圆柱端面截面积为 $S$。飞船匀速运行时，发动机牵引力等于粒子流碰撞对飞船的阻力。
+
+当飞船以速率 $v$ 迎着粒子流（速率 $u$）飞行时，粒子相对飞船前端面的速度大小为 $u + v$。在时间 $\mathrm{d}t$ 内与前端面相撞的粒子数为：
+\[
+\mathrm{d}N_1 = nS(u + v)\,\mathrm{d}t.
+\]
+由于碰撞为弹性碰撞，在飞船参考系中，每个粒子撞击后以相反的速度反弹，其动量变化量大小为 $2m(u + v)$。由动量定理，飞船受到的阻力（即所需牵引力）为：
+\[
+F_1 = \frac{\mathrm{d}N_1 \cdot 2m(u + v)}{\mathrm{d}t} = 2mnS(u + v)^2.
+\]
+
+\textbf{顺流运行情况：}
+飞船转过头顺着粒子流方向以速率 $v$ 匀速飞行。若要粒子流继续阻碍飞船前进（需要发动机提供同向正牵引力 $F_2 = \frac{1}{4}F_1$），则必有 $v > u$（飞船追撞前方粒子流），此时粒子相对飞船前端面的速度大小为 $v - u$。同理可得所需牵引力为：
+\[
+F_2 = 2mnS(v - u)^2.
+\]
+
+\textbf{求解 $u$：}
+由题意 $F_2 = \frac{1}{4}F_1$，即：
+\[
+(v - u)^2 = \frac{1}{4}(u + v)^2 \implies v - u = \frac{1}{2}(u + v) \implies \frac{3}{2}u = \frac{1}{2}v.
+\]
+解得陨石粒子流速率为：
+\[
+u = \boxed{\frac{1}{3}v}.
+\]
+
+\textbf{注：}
+代数方程 $(v - u)^2 = \frac{1}{4}(u + v)^2$ 另一解为 $u = 3v$；但在 $u > v$ 时粒子流将撞击飞船尾部并对飞船产生同向推力（而非阻力），若发动机仍提供向前牵引力则与匀速条件矛盾，故舍去。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-13}{原书第 101 页}
+光滑水平桌面上有一匀质圆环，环上有一小缺口 $P_0$。开始时环静止，桌面上另有一小球以某速度从缺口射入，如图 3-30 所示。设小球与环内壁发生 $n$ 次弹性碰撞后，又从 $P_0$ 穿出。已知环内壁光滑，从小球射入小孔到它又从小孔射出，圆环中心到小球的连线相对圆环转过 $360^\circ$，试求图 3-30 中小球初速度的方位角 $\phi$。
+\begin{center}\input{figures/chapter3/fig_ex_3_13.tex}\\[3pt]{\small 图 3-30}\end{center}
+\begin{solution}
+\textbf{物理建模与相对运动分析：}
+设小球质量为 $m$，圆环质量为 $M$、半径为 $R$。由于环内壁光滑，碰撞冲量总沿圆环半径方向通过圆心 $O$，故对圆环中心力矩为零，圆环始终不发生转动，只作平动。
+
+考虑小球相对于圆环中心 $O$ 的运动，相对位置矢量 $\bm{r} = \bm{r}_{\text{球}} - \bm{r}_{\text{环}}$，相对速度 $\bm{v}_{\text{rel}} = \bm{v}_{\text{球}} - \bm{v}_{\text{环}}$。
+\begin{itemize}
+\item 在两次碰撞之间，小球与圆环均不受水平外力，各自作匀速直线运动，故 $\bm{v}_{\text{rel}}$ 为常矢量，小球相对圆环沿直线（圆环的弦）运动。
+\item 在每次弹性碰撞瞬间，法向冲量沿半径方向，切向冲量为零；结合系统动量守恒和机械能守恒，约化质量系统 $\frac{1}{2}\mu v_{\text{rel}}^2$ 守恒，因此碰撞后 $\bm{v}_{\text{rel}}$ 的切向分量保持不变，径向分量大小不变而方向反向，即严格遵循“反射定律”（入射角等于反射角）。
+\end{itemize}
+此外，由于开始时圆环静止，射入瞬间小球相对圆环的初速度方向与对地初速度方向相同，均与半径成 $\phi$ 角。
+
+\textbf{几何关系求解 $\phi$：}
+因每次反射角等于入射角且弦长相等，小球在圆环内壁共碰撞 $n$ 次后回到 $P_0$，其相对轨迹将圆周等分为 $n + 1$ 段圆弧。题目要求矢径 $\bm{r}$ 相对圆环总共转过 $360^\circ$（即绕行一周），故每段弦所对的圆心角为：
+\[
+\alpha = \frac{360^\circ}{n + 1} = \frac{2\pi}{n + 1}.
+\]
+在以相邻两碰撞点和圆心 $O$ 构成的等腰三角形中，底角即为 $\phi$，因此：
+\[
+2\phi + \alpha = \pi \implies \phi = \frac{\pi - \alpha}{2} = \frac{\pi}{2} - \frac{\pi}{n + 1} = \boxed{\frac{n - 1}{2(n + 1)}\pi} \quad \left(\text{或 }\frac{n - 1}{n + 1}\cdot 90^\circ\right).
+\]
+
+\textbf{特例验证：}
+当 $n = 1$（正对圆心射入、碰撞一次原路返回）时，$\phi = 0$；当 $n = 2$（轨迹为内接等边三角形）时，$\phi = 30^\circ$；当 $n = 3$（轨迹为内接正方形）时，$\phi = 45^\circ$，均与几何直观完全一致。该结果与 $m$、$M$ 的具体数值无关。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-14}{原书第 102 页}
+一袋面粉沿着倾角 $\phi=60^\circ$ 的光滑斜板，从高 $H$ 处无初速地滑落到水平地板后不会向上跳起。已知袋与地板间摩擦因数 $\mu=0.7$，试问袋停在何处？如果 $H=2\,\mathrm{m}$，$\phi=45^\circ$，$\mu=0.5$，袋又将停在何处？
+\begin{solution}
+\textbf{第一阶段（沿光滑斜板下滑）：}
+由机械能守恒，面粉袋到达斜板底端时的速率为：
+\[
+v_0 = \sqrt{2gH}.
+\]
+其水平与竖直分速度大小分别为：
+\[
+v_{x0} = v_0\cos\phi, \qquad v_{y0} = v_0\sin\phi.
+\]
+
+\textbf{第二阶段（与水平地板的碰撞）：}
+面粉袋落地后不向上跳起，说明在极短的碰撞时间 $\Delta t$ 内，竖直分速度降为零。由竖直方向动量定理，地板对袋的竖直正压力冲量大小为：
+\[
+J_N = \int_0^{\Delta t} N\,\mathrm{d}t = mv_{y0} = mv_0\sin\phi.
+\]
+在此极短时间内，只要面粉袋相对地板有向右滑动趋势，摩擦力提供的向左冲量最大可达：
+\[
+J_{f,\max} = \int_0^{\Delta t} \mu N\,\mathrm{d}t = \mu J_N = \mu mv_0\sin\phi.
+\]
+
+\textbf{情形一（$\phi = 60^\circ, \mu = 0.7$）：}
+比较水平动量 $mv_{x0} = mv_0\cos\phi$ 与最大摩擦冲量 $J_{f,\max} = \mu mv_0\sin\phi$：
+\[
+\cos 60^\circ = 0.5, \qquad \mu\sin 60^\circ = 0.7 \times \frac{\sqrt{3}}{2} \approx 0.606.
+\]
+由于 $\mu\sin 60^\circ > \cos 60^\circ$，摩擦力冲量足以在碰撞瞬间将水平动量完全抵消。因此面粉袋\textbf{直接停在斜板底端}（滑行距离 $s = 0$）。
+
+\textbf{情形二（$H = 2\,\mathrm{m}, \phi = 45^\circ, \mu = 0.5$）：}
+此时 $\cos 45^\circ = \frac{\sqrt{2}}{2} > \mu\sin 45^\circ = \frac{\sqrt{2}}{4}$，故碰撞结束瞬间面粉袋仍具有向右的水平速度：
+\[
+v_x = v_{x0} - \frac{J_{f,\max}}{m} = v_0(\cos\phi - \mu\sin\phi).
+\]
+随后袋在水平地板上受滑动摩擦力 $\mu mg$ 作用匀减速滑行至静止。由动能定理：
+\[
+-\mu mgs = 0 - \frac{1}{2}mv_x^2 \implies s = \frac{v_0^2(\cos\phi - \mu\sin\phi)^2}{2\mu g} = \frac{H(\cos\phi - \mu\sin\phi)^2}{\mu}.
+\]
+代入 $H = 2\,\mathrm{m}, \phi = 45^\circ, \mu = 0.5$：
+\[
+s = \frac{2 \times \left(\frac{\sqrt{2}}{2} - 0.5\times\frac{\sqrt{2}}{2}\right)^2}{0.5} = \frac{2 \times \frac{1}{8}}{0.5} = \boxed{0.5\,\mathrm{m}}.
+\]
+即面粉袋停在斜板底端前方 $0.5\,\mathrm{m}$ 处。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-15}{原书第 103 页}
+正方形台球桌的四角有四个小洞，桌上摆有两个相同的匀质小球 $A$ 和 $B$，桌面无摩擦，$A$ 和 $B$ 间的碰撞是无摩擦的弹性斜碰。球很小，略去它的转动，但球也不是几何点，$A$ 球可以朝着 $B$ 球心，也可朝着 $B$ 球某个边缘部位打去。只要求 $A$ 击中 $B$ 后两球不与桌壁相碰，各自直接落入两个球洞，试问 $A$ 与 $B$ 分别可放在桌面上哪些位置？
+\begin{solution}
+\textbf{两等质量光滑小球弹性斜碰的几何性质：}
+设碰撞前 $A$ 的速度为 $\bm{v}_0$，$B$ 静止；碰撞后两球速度分别为 $\bm{v}_A$ 和 $\bm{v}_B$。由动量守恒和机械能守恒（两球质量相同）：
+\[
+\bm{v}_0 = \bm{v}_A + \bm{v}_B, \qquad v_0^2 = v_A^2 + v_B^2.
+\]
+将第一式平方并与第二式比较，可得：
+\[
+\bm{v}_A \cdot \bm{v}_B = 0.
+\]
+由于题目要求两球碰后各自直接落入两个球洞，即 $\bm{v}_A \neq 0$ 且 $\bm{v}_B \neq 0$，因此两球碰后的运动方向必须互相垂直：
+\[
+\bm{v}_A \perp \bm{v}_B.
+\]
+
+\textbf{确定球 $B$ 的可放置位置：}
+要使两球自碰撞点（近似视为 $B$ 的位置）出发，沿着互相垂直的两条直线分别直接落入两个球洞 $P_1, P_2$，则 $P_1, P_2$ 对 $B$ 的张角必须为直角（$\angle P_1 B P_2 = 90^\circ$）。
+\begin{itemize}
+\item 若选取正方形的一对对角球洞，满足 $\angle P_1 B P_2 = 90^\circ$ 的点集是以对角线为直径的圆（即正方形的外接圆），该圆除四个顶点外全部位于桌面以外，无可行位置。
+\item 若选取正方形任意一边的两个相邻球洞，满足 $\angle P_1 B P_2 = 90^\circ$ 的点集是以该边为直径且位于桌面内的\textbf{半圆弧}（不含端点球洞）。
+\end{itemize}
+因此，\textbf{球 $B$ 可放在以正方形任意一条边为直径、位于桌面内的四个半圆弧上的任意位置}（不含四个顶点）。
+
+\textbf{确定球 $A$ 的可放置位置：}
+选定 $B$ 在某个半圆弧上（对应相邻两球洞 $P_1, P_2$）后，碰后两球的速度 $\bm{v}_A$ 和 $\bm{v}_B$ 必然分别沿着射线 $\overrightarrow{BP_1}$ 和 $\overrightarrow{BP_2}$ 的方向（两者可互换）。由于 $\bm{v}_0 = \bm{v}_A + \bm{v}_B$，碰前 $A$ 的运动方向 $\bm{v}_0$ 必然夹在射线 $\overrightarrow{BP_1}$ 与 $\overrightarrow{BP_2}$ 所张的 $90^\circ$ 扇形区域内。
+
+因为 $A$ 是从其初始位置朝 $B$ 击出，故 \textbf{球 $A$ 必须放在射线 $\overrightarrow{P_1 B}$ 与 $\overrightarrow{P_2 B}$ 的反向延长线（过 $B$ 点向桌面另一侧延伸）所夹的直角区域内}（位于正方形桌面内部，不含边界射线本身，因边界对应 $\bm{v}_A = 0$ 或 $\bm{v}_B = 0$ 的正碰或擦边极限情况）。
+
+\textbf{注：}
+最终可总结为：$\boxed{B\text{ 位于以任意一边为直径的内接半圆弧上；}A\text{ 位于 }P_1 B\text{ 与 }P_2 B\text{ 反向延长线所夹桌面内的直角区域内。}}$
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 3-16}{原书第 103 页}
+质量相同的两个小球 $A$ 和 $B$ 用长 $L$ 的轻绳连接后放在光滑的水平桌面上，开始时 $A$ 与 $B$ 间距为 $\frac{\sqrt{2}}{2}L$，$B$ 静止，$A$ 朝着与 $A,B$ 连线垂直的方向运动，如图 3-35 所示。假设绳是不可伸长且不损耗机械能，试分析地画出而后 $A,B$ 的运动轨迹。
+\begin{center}\input{figures/chapter3/fig_ex_3_16.tex}\\[3pt]{\small 图 3-35}\end{center}
+\begin{solution}
+\textbf{建立质心系并分析运动：}
+设两球质量均为 $m$，$A$ 的初速度为 $v_0$（向右，取为 $+x$ 方向），初始连线 $BA$ 沿 $+y$ 方向，初始质心 $C$ 为原点。则初始坐标为：
+\[
+A:\ \left(0,\ \frac{\sqrt{2}}{4}L\right), \qquad B:\ \left(0,\ -\frac{\sqrt{2}}{4}L\right).
+\]
+系统在水平方向不受外力，质心 $C$ 始终沿 $+x$ 方向作匀速直线运动，速度为：
+\[
+v_{cx} = \frac{v_0}{2}, \qquad v_{cy} = 0.
+\]
+
+在质心参考系（惯性系）中，初始时刻 $A, B$ 的速度分别为 $\left(+\frac{v_0}{2}, 0\right)$ 和 $\left(-\frac{v_0}{2}, 0\right)$，绳处于松弛状态，两球均作匀速直线运动。当 $A, B$ 间距达到 $L$（即各距质心 $\frac{L}{2}$）时绳第一次绷紧，设此时刻为 $t_1$：
+\[
+\left(\frac{v_0}{2}t_1\right)^2 + \left(\frac{\sqrt{2}}{4}L\right)^2 = \left(\frac{L}{2}\right)^2 \implies x_1 = \frac{v_0}{2}t_1 = \frac{\sqrt{2}}{4}L, \qquad t_1 = \frac{\sqrt{2}L}{2v_0}.
+\]
+此时在质心系中，$A$ 位于 $\left(\frac{\sqrt{2}}{4}L,\ \frac{\sqrt{2}}{4}L\right)$，$B$ 位于 $\left(-\frac{\sqrt{2}}{4}L,\ -\frac{\sqrt{2}}{4}L\right)$，绳与 $x$ 轴成 $45^\circ$ 角。
+
+\textbf{第一次绷紧（无机械能损耗）：}
+将 $t_1$ 时刻质心系中 $A$ 的速度 $\left(\frac{v_0}{2}, 0\right)$ 沿绳（径向）与垂直绳（切向）分解，两者大小相等，均为 $\frac{\sqrt{2}}{4}v_0$。因绳的冲量沿径向且不损耗机械能，碰后切向分量不变、径向分量反向，故 $A$ 的速度变为 $\left(0,\ -\frac{v_0}{2}\right)$（沿 $-y$ 方向），对称地 $B$ 的速度变为 $\left(0,\ +\frac{v_0}{2}\right)$（沿 $+y$ 方向）。由于速度指向圆内，绳立即重新松弛！
+
+此后在质心系中，每经过时间 $2t_1 = \frac{\sqrt{2}L}{v_0}$，两球各沿边长为 $2a = \frac{\sqrt{2}}{2}L$ 的正方形的一条边运动到下一顶点，并在顶点处再次绷紧、直角转弯。因此在\textbf{质心系}中，$A$ 与 $B$ 的运动轨迹重合为一个边长为 $\frac{\sqrt{2}}{2}L$ 的正方形，两球始终位于正方形对角两端，顺时针循环运动，周期为 $T = 8t_1 = \frac{4\sqrt{2}L}{v_0}$。
+
+\textbf{变换回桌面参考系（实验室系）：}
+将质心系速度与质心速度 $\left(\frac{v_0}{2}, 0\right)$ 叠加，令 $a = \frac{\sqrt{2}}{4}L$（$t_1 = \frac{2a}{v_0}$）。初始时刻 $A$ 在 $(0, a)$，$B$ 在 $(0, -a)$：
+\begin{enumerate}
+\item $0 \to t_1$：$\bm{v}_A = (v_0, 0)$，$A$ 沿水平向右移至 $(2a, a)$；$\bm{v}_B = (0, 0)$，$B$ 静止于 $(0, -a)$；
+\item $t_1 \to 3t_1$：$\bm{v}_A = \left(\frac{v_0}{2}, -\frac{v_0}{2}\right)$，$A$ 沿 $-45^\circ$ 移至 $(4a, -a)$；$\bm{v}_B = \left(\frac{v_0}{2}, +\frac{v_0}{2}\right)$，$B$ 沿 $+45^\circ$ 移至 $(2a, a)$；
+\item $3t_1 \to 5t_1$：$\bm{v}_A = (0, 0)$，$A$ 静止于 $(4a, -a)$；$\bm{v}_B = (v_0, 0)$，$B$ 沿水平向右移至 $(6a, a)$；
+\item $5t_1 \to 7t_1$：$\bm{v}_A = \left(\frac{v_0}{2}, +\frac{v_0}{2}\right)$，$A$ 沿 $+45^\circ$ 移至 $(6a, a)$；$\bm{v}_B = \left(\frac{v_0}{2}, -\frac{v_0}{2}\right)$，$B$ 沿 $-45^\circ$ 移至 $(8a, -a)$；
+\item $7t_1 \to 9t_1$：$\bm{v}_A = (v_0, 0)$，$A$ 沿水平向右移至 $(10a, a)$；$\bm{v}_B = (0, 0)$，$B$ 静止于 $(8a, -a)$。
+\end{enumerate}
+此后运动以时间周期 $T = 8t_1 = \frac{4\sqrt{2}L}{v_0}$、空间周期 $\Delta x = 8a = 2\sqrt{2}L$ 周期性重复。等比例轨迹如下图所示（实线为球 $A$，虚线为球 $B$，横纵坐标单位均为 $a = \frac{\sqrt{2}}{4}L$）：
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.82]
+  \draw[->,thin,gray] (-0.5,0)--(11.0,0) node[right,black] {$x$};
+  \draw[->,thin,gray] (0,-1.8)--(0,1.9) node[above,black] {$y$};
+  % A trajectory (solid)
+  \draw[very thick,blue!75!black] (0,1)--(2,1)--(4,-1)--(6,1)--(10,1);
+  \foreach \x/\y in {0/1,2/1,4/-1,6/1,10/1}
+    \fill[blue!75!black] (\x,\y) circle (1.8pt);
+  \node[above left,blue!75!black] at (0,1) {$A$};
+  \node[above,blue!75!black] at (2,1.08) {$t_1$};
+  \node[below,blue!75!black] at (4,-1.08) {$3t_1\text{--}5t_1$};
+  \node[above,blue!75!black] at (6,1.08) {$7t_1$};
+  \node[above,blue!75!black] at (10,1.08) {$9t_1$};
+  % B trajectory (dashed)
+  \draw[very thick,dashed,red!75!black] (0,-1)--(2,1)--(6,1)--(8,-1);
+  \foreach \x/\y in {0/-1,2/1,6/1,8/-1}
+    \fill[red!75!black] (\x,\y) circle (1.8pt);
+  \node[below left,red!75!black] at (0,-1) {$B$};
+  \node[below,red!75!black] at (0.7,-1.08) {$0\text{--}t_1$};
+  \node[below,red!75!black] at (8,-1.08) {$7t_1\text{--}9t_1$};
+  % Period marker
+  \draw[<->,thin] (0,-1.65)--(8,-1.65) node[midway,fill=white,inner sep=2pt] {$2\sqrt{2}L$};
+\end{tikzpicture}
+\end{center}
+\textbf{注：}
+每段斜线均与 $x$ 轴严格成 $\pm 45^\circ$ 角；每个球每走过水平段 $4a = \sqrt{2}L$ 后便在下一个转折处静止等待 $2t_1$ 的时间，待另一球完成水平移动并再次绷紧轻绳后继续运动。
+\end{solution}
+\end{problem}

@@ -1,0 +1,451 @@
+\section*{正文例题}\addcontentsline{toc}{section}{例题}
+
+\begin{problem}{例题 6-1}{原书第 204 页}
+设大气温度 $T$ 处处相同，海平面处大气压强记为 $p_0$，从海平面竖直向上设置 $z$ 轴，试导出大气压强 $p$ 随高度 $z$ 的分布。
+\begin{solution}
+在高度 $z$ 处取一底面积为 $S$、厚度为 $\dd z$ 的水平薄层空气作为研究对象。该薄层处于静止平衡状态，竖直方向受到三个力的作用：下表面向上的压力 $p(z)S$、上表面向下的压力 $p(z+\dd z)S$ 以及向下的重力 $\rho(z)gS\,\dd z$。由静力平衡条件得
+\[
+p(z)S - p(z+\dd z)S - \rho(z)gS\,\dd z = 0,
+\]
+化简得流体静力学基本方程
+\[
+\frac{\dd p}{\dd z} = -\rho g.
+\]
+将空气近似视为理想气体，由理想气体状态方程 $pV = \frac{m}{M}RT$ 可得空气密度与压强的关系
+\[
+\rho = \frac{M}{RT}p,
+\]
+其中 $M$ 为空气的摩尔质量（约 $2.9\times10^{-2}\,\mathrm{kg/mol}$），$R$ 为摩尔气体常量，$T$ 为热力学温度。将 $\rho$ 代入静力学方程，分离变量得
+\[
+\frac{\dd p}{p} = -\frac{Mg}{RT}\,\dd z.
+\]
+因温度 $T$ 处处相同（且忽略重力加速度 $g$ 随高度的微小变化），从海平面 $z=0$（$p=p_0$）积分到任意高度 $z$（压强为 $p$）：
+\[
+\int_{p_0}^{p}\frac{\dd p'}{p'} = -\int_{0}^{z}\frac{Mg}{RT}\,\dd z' \implies \ln\frac{p}{p_0} = -\frac{Mg}{RT}z.
+\]
+两边取指数，得到等温大气的压强分布公式（气压公式）：
+\[
+\boxed{p(z) = p_0 \exp\!\left(-\frac{Mgz}{RT}\right)}
+\]
+\textbf{量纲与特例检查}：指数部分 $\frac{Mgz}{RT} = \frac{(M/N_{\mathrm A})gz}{k_{\mathrm B}T}$ 是分子重力势能与热运动能量之比，无量纲；当 $z=0$ 时 $p(0)=p_0$；当 $z\to\infty$ 时 $p\to 0$，均符合实际。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-2}{原书第 204 页}
+在某参考系（惯性系或非惯性系）中处于静止状态的流体，密度处处相同，且仅受保守性的体分布力，试导出 $\bm r$ 处压强 $p(\bm r)$ 与势能密度（单位体积内含的势能）$\varepsilon_p(\bm r)$ 间的关系，并给出一个算例。
+\begin{solution}
+设流体处于静止状态，密度 $\rho$ 为常量。取 $\bm r$ 处一微小体积元 $\dd V$，其所受的体分布力为 $\bm f(\bm r)\,\dd V$，其中 $\bm f(\bm r)$ 为力密度（单位体积受力）。因为该体分布力是保守力，它与势能密度 $\varepsilon_p(\bm r)$ 之间满足
+\[
+\bm f(\bm r) = -\nabla \varepsilon_p(\bm r),
+\]
+即直角坐标分量形式为
+\[
+f_x = -\frac{\partial \varepsilon_p}{\partial x},\qquad f_y = -\frac{\partial \varepsilon_p}{\partial y},\qquad f_z = -\frac{\partial \varepsilon_p}{\partial z}.
+\]
+另一方面，静止流体微元 $\dd V = \dd x\,\dd y\,\dd z$ 在周围流体压力作用下所受的合表面压力为
+\[
+\dd\bm F_{\text{压}} = -\nabla p(\bm r)\,\dd V.
+\]
+例如在 $x$ 方向，左、右两面压力合力为 $[p(x)-p(x+\dd x)]\,\dd y\,\dd z = -\frac{\partial p}{\partial x}\,\dd V$。由流体微元的静力平衡条件 $\dd\bm F_{\text{压}} + \bm f\,\dd V = \bm 0$，得欧拉静力学方程
+\[
+-\nabla p(\bm r) + \bm f(\bm r) = \bm 0 \implies \nabla p(\bm r) = \bm f(\bm r).
+\]
+将 $\bm f = -\nabla \varepsilon_p$ 代入，有
+\[
+\nabla\bigl[p(\bm r) + \varepsilon_p(\bm r)\bigr] = \bm 0.
+\]
+因此，在静止、均质、仅受保守体力的流体内部各处，压强与势能密度之和为一常量：
+\[
+\boxed{p(\bm r) + \varepsilon_p(\bm r) = C\text{（常量）}}
+\]
+若在参考点 $\bm r_0$ 处压强为 $p(\bm r_0)$、势能密度为 $\varepsilon_p(\bm r_0)$，也可写成
+\[
+p(\bm r) - p(\bm r_0) = -\bigl[\varepsilon_p(\bm r) - \varepsilon_p(\bm r_0)\bigr].
+\]
+\textbf{算例}：考虑一以恒定角速度 $\omega$ 绕竖直 $z$ 轴旋转的圆柱形容器内的静止液体（密度 $\rho$ 为常量，液面与大气接触，压强为 $p_0$）。在随容器共转的非惯性系中，液体微元除受重力外还受惯性离心力，二者均为保守力：
+\begin{itemize}
+\item 重力势能密度：$\varepsilon_{p1}(z) = \rho g z$（取 $z=0$ 为零势面）；
+\item 惯性离心力密度 $\bm f_c = \rho\omega^2 r\,\hat{\bm e}_r$，对应的势能密度 $\varepsilon_{p2}(r) = -\int_0^r \rho\omega^2 r'\,\dd r' = -\frac{1}{2}\rho\omega^2 r^2$。
+\end{itemize}
+故总势能密度为 $\varepsilon_p(r,z) = \rho g z - \frac{1}{2}\rho\omega^2 r^2$。代入上述结论得
+\[
+p(r,z) + \rho g z - \frac{1}{2}\rho\omega^2 r^2 = C.
+\]
+设转动轴 $r=0$ 处自由液面高度为 $z_0$，则该处 $p(0,z_0)=p_0$，定出 $C = p_0 + \rho g z_0$。于是
+\[
+p(r,z) = p_0 + \rho g(z_0 - z) + \frac{1}{2}\rho\omega^2 r^2.
+\]
+特别地，自由液面是等压面 $p(r,z)=p_0$，其方程为 $z(r) = z_0 + \frac{\omega^2}{2g}r^2$，呈旋转抛物面。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-3}{原书第 206 页}
+密度为 $\rho_0$ 的液体在容器的下部，密度为 $\rho_0/3$ 的液体在容器的上部，两种流体互不溶合。高 $H$、密度为 $\rho_0/2$ 的长方固体静止在液体中，如图 6-13 所示，试求图中两个高度量 $h_1$ 与 $h_2$。
+\begin{center}
+\input{figures/chapter6/fig_ex_6_3.tex}
+\par\small 图 6-13
+\end{center}
+\begin{solution}
+设长方固体的底面积为 $S$。由图 6-13 可知，长方固体完全浸没在两种液体中，其中浸入下部液体（密度 $\rho_0$）的高度为 $h_1$，浸入上部液体（密度 $\rho_0/3$）的高度为 $h_2$，因此有几何关系
+\[
+h_1 + h_2 = H.
+\]
+设两液体分界面处的压强为 $p_i$。固体静止时，竖直方向受重力、上表面液体向下的压力和下表面液体向上的压力（侧面压力水平对称抵消）。由液体压强公式：
+\begin{itemize}
+\item 上表面压强：$p_{\text{上}} = p_i - \frac{\rho_0}{3}g h_2$；
+\item 下表面压强：$p_{\text{下}} = p_i + \rho_0 g h_1$。
+\end{itemize}
+所以固体所受的总浮力为
+\[
+F_{\text{浮}} = (p_{\text{下}} - p_{\text{上}})S = \rho_0 g h_1 S + \frac{\rho_0}{3} g h_2 S.
+\]
+（这正等于固体排开的下层液体重力与上层液体重力之和。）固体重力为 $G = \frac{\rho_0}{2} g H S$。由静力平衡 $F_{\text{浮}} = G$ 得
+\[
+\rho_0 g h_1 S + \frac{\rho_0}{3} g h_2 S = \frac{\rho_0}{2} g H S \implies h_1 + \frac{1}{3}h_2 = \frac{1}{2}H.
+\]
+将 $h_2 = H - h_1$ 代入上式：
+\[
+h_1 + \frac{1}{3}(H - h_1) = \frac{1}{2}H \implies \frac{2}{3}h_1 = \frac{1}{6}H \implies h_1 = \frac{1}{4}H.
+\]
+从而
+\[
+h_2 = H - h_1 = \frac{3}{4}H.
+\]
+故所求高度为
+\[
+\boxed{h_1 = \frac{H}{4},\qquad h_2 = \frac{3H}{4}}
+\]
+\textbf{物理检查}：固体密度 $\rho_0/2$ 更接近上层液体密度 $\rho_0/3$（差值 $\rho_0/6$）而距下层液体密度 $\rho_0$ 较远（差值 $\rho_0/2$），因此浸在上层中的高度 $h_2$ 应是下层高度 $h_1$ 的 $3$ 倍，结果完全吻合。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-4}{原书第 208 页}
+某流体的拉格朗日表述中的二维运动方程为
+\[
+ x=\frac{x_0}{\sqrt{x_0^2+y_0^2}}\sqrt{2kt},\qquad
+ y=\frac{y_0}{\sqrt{x_0^2+y_0^2}}\sqrt{2kt}.
+\]
+（1）导出拉格朗日表述中质元的二维速度公式和加速度公式；
+
+（2）导出欧拉表述中的二维速度场分布和加速度场分布；
+
+（3）画出速度场中的流线。
+\begin{solution}
+记初始位置到原点的距离为 $r_0 = \sqrt{x_0^2+y_0^2}$，于是运动方程简写为
+\[
+x = \frac{x_0}{r_0}\sqrt{2kt},\qquad y = \frac{y_0}{r_0}\sqrt{2kt}.
+\]
+注意两式平方相加得
+\[
+x^2 + y^2 = 2kt \implies r = \sqrt{x^2+y^2} = \sqrt{2kt}.
+\]
+
+（1）在拉格朗日表述中，保持质元标记 $(x_0, y_0)$ 不变，对时间 $t$ 求导得速度分量：
+\[
+v_x = \frac{\partial x}{\partial t} = \frac{x_0}{\sqrt{x_0^2+y_0^2}}\frac{k}{\sqrt{2kt}},\qquad
+v_y = \frac{\partial y}{\partial t} = \frac{y_0}{\sqrt{x_0^2+y_0^2}}\frac{k}{\sqrt{2kt}}.
+\]
+再对时间 $t$ 求导得加速度分量：
+\[
+a_x = \frac{\partial^2 x}{\partial t^2} = -\frac{x_0}{\sqrt{x_0^2+y_0^2}}\frac{k^2}{(2kt)^{3/2}},\qquad
+a_y = \frac{\partial^2 y}{\partial t^2} = -\frac{y_0}{\sqrt{x_0^2+y_0^2}}\frac{k^2}{(2kt)^{3/2}}.
+\]
+即
+\[
+\boxed{
+v_x = \frac{x_0}{\sqrt{x_0^2+y_0^2}}\sqrt{\frac{k}{2t}},\quad v_y = \frac{y_0}{\sqrt{x_0^2+y_0^2}}\sqrt{\frac{k}{2t}};\qquad
+a_x = -\frac{x_0}{\sqrt{x_0^2+y_0^2}}\frac{k^2}{(2kt)^{3/2}},\quad a_y = -\frac{y_0}{\sqrt{x_0^2+y_0^2}}\frac{k^2}{(2kt)^{3/2}}
+}
+\]
+
+（2）要化为欧拉表述，需用空间坐标 $(x,y)$ 消去 $(x_0,y_0)$ 和 $t$。由运动方程得
+\[
+\frac{x_0}{r_0} = \frac{x}{\sqrt{2kt}},\qquad \frac{y_0}{r_0} = \frac{y}{\sqrt{2kt}},\qquad 2kt = x^2+y^2.
+\]
+代入速度分量表达式得
+\[
+v_x = \frac{x}{\sqrt{2kt}}\cdot\frac{k}{\sqrt{2kt}} = \frac{kx}{2kt} = \frac{kx}{x^2+y^2},\qquad
+v_y = \frac{ky}{2kt} = \frac{ky}{x^2+y^2}.
+\]
+该速度场显含 $t$ 为零，故为\textbf{定常流动}（$\partial \bm v/\partial t = \bm 0$）。同样将上述关系代入加速度分量得
+\[
+a_x = -\frac{x}{\sqrt{2kt}}\cdot\frac{k^2}{(2kt)^{3/2}} = -\frac{k^2 x}{(x^2+y^2)^2},\qquad
+a_y = -\frac{k^2 y}{(x^2+y^2)^2}.
+\]
+\textbf{交叉验证}：直接用欧拉加速度公式 $\bm a = \frac{\partial \bm v}{\partial t} + (\bm v\cdot\nabla)\bm v$ 验算 $a_x$：
+\begin{align*}
+a_x &= v_x\frac{\partial v_x}{\partial x} + v_y\frac{\partial v_x}{\partial y} \\
+    &= \frac{kx}{x^2+y^2}\cdot\frac{k(y^2-x^2)}{(x^2+y^2)^2} + \frac{ky}{x^2+y^2}\cdot\frac{-2kxy}{(x^2+y^2)^2}
+     = \frac{k^2 x(y^2-x^2-2y^2)}{(x^2+y^2)^3} = -\frac{k^2 x}{(x^2+y^2)^2},
+\end{align*}
+结果完全一致。故欧拉表述下的速度场与加速度场为
+\[
+\boxed{
+v_x = \frac{kx}{x^2+y^2},\quad v_y = \frac{ky}{x^2+y^2};\qquad
+a_x = -\frac{k^2 x}{(x^2+y^2)^2},\quad a_y = -\frac{k^2 y}{(x^2+y^2)^2}
+}
+\]
+
+（3）流线满足微分方程
+\[
+\frac{\dd x}{v_x} = \frac{\dd y}{v_y} \implies \frac{\dd x}{x} = \frac{\dd y}{y}.
+\]
+积分得 $\ln|y| = \ln|x| + C_1$，即
+\[
+\boxed{y = Cx\quad\text{（或 }x=0\text{）}}
+\]
+可见流线是从坐标原点 $O$ 向四周径向发散的直线簇（假设 $k>0$，这是一个二维点源流动；若 $k<0$ 则指向原点，为点汇流动）。流线示意图如下（以 $k>0$ 为例）：
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.85,font=\small]
+\draw[->] (-2.4,0)--(2.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,2.4) node[above]{$y$};
+\foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}{
+  \draw[blue!70!black,->] (\ang:0.3)--(\ang:2.0);
+}
+\fill[white] (0,0) circle(2.2pt);
+\draw (0,0) circle(2.2pt);
+\node[below right] at (0.05,-0.05) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-5}{原书第 211 页}
+图 6-19 所示的参考系 $S'$ 相对参考系 $S$ 沿 $x$ 轴运动，速度大小为 $u$ 常量。$t=0$ 时，$O$ 与 $O'$ 重合。某流体在 $S$ 系中作定常流动，二维速度场分布如例题 6-4 中所述流动的欧拉表述，即
+\[
+v_x=\frac{kx}{x^2+y^2},\qquad v_y=\frac{ky}{x^2+y^2}.
+\]
+试求流体在 $S'$ 系中的二维速度场分布。
+\begin{center}
+\input{figures/chapter6/fig_ex_6_5.tex}
+\par\small 图 6-19
+\end{center}
+\begin{solution}
+参考系 $S'$ 相对于 $S$ 系沿 $x$ 轴正方向以恒定速度 $u$ 作匀速直线运动，且 $t=0$ 时原点重合。两参考系间的伽利略坐标变换与速度变换关系为：
+\[
+\begin{cases}
+x = x' + ut,\\
+y = y',
+\end{cases}
+\qquad
+\begin{cases}
+v'_x = v_x - u,\\
+v'_y = v_y.
+\end{cases}
+\]
+将 $S$ 系中的速度场分布代入速度变换式，并用 $S'$ 系坐标 $(x',y')$ 与时间 $t$ 替换 $(x,y)$，得
+\[
+v'_x(x',y',t) = \frac{k(x'+ut)}{(x'+ut)^2+y'^2} - u,\qquad
+v'_y(x',y',t) = \frac{ky'}{(x'+ut)^2+y'^2}.
+\]
+即
+\[
+\boxed{v'_x = \frac{k(x'+ut)}{(x'+ut)^2+y'^2} - u,\qquad v'_y = \frac{ky'}{(x'+ut)^2+y'^2}}
+\]
+\textbf{讨论}：虽然流动在 $S$ 系中是定常的（不显含 $t$），但经过伽利略变换后，在 $S'$ 系中速度场显含时间 $t$，因此流动在 $S'$ 系中变为\textbf{非定常流动}。可见流动的定常性依赖于参考系的选择。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-6}{原书第 213 页}
+不计重力，略去端面外流体压力，试求密度为 $\rho$、流速为 $v$ 的流体在图 6-21 中截面 $S$ 均匀的 $90^\circ$ 弯管处给管的作用力 $F$ 的大小。
+\begin{center}
+\input{figures/chapter6/fig_ex_6_6.tex}
+\par\small 图 6-21
+\end{center}
+\begin{solution}
+建立直角坐标系：$x$ 轴水平向右，$y$ 轴竖直向上。取弯管内的全部流体作为研究对象（控制体）。
+
+在微小时间 $\dd t$ 内，流入弯管入口截面的流体质量与流出出口截面的流体质量相等（由连续性方程，截面均匀则出口速率也为 $v$），均为
+\[
+\dd m = \rho S v\,\dd t.
+\]
+入口流速为 $\bm v_1 = v\,\hat{\bm i}$，出口流速为 $\bm v_2 = -v\,\hat{\bm j}$。在 $\dd t$ 时间内，控制体内流体的总动量变化量为
+\[
+\dd\bm P = \dd m\,(\bm v_2 - \bm v_1) = \rho S v\,\dd t\,(-v\,\hat{\bm j} - v\,\hat{\bm i}) = -\rho S v^2(\hat{\bm i} + \hat{\bm j})\,\dd t.
+\]
+因不计重力并略去端面外流体压力，控制体所受的外力仅为弯管内壁对流体的作用力 $\bm F'$。由动量定理 $\bm F'\,\dd t = \dd\bm P$ 得
+\[
+\bm F' = -\rho S v^2(\hat{\bm i} + \hat{\bm j}).
+\]
+由牛顿第三定律，流体给弯管的作用力为 $\bm F = -\bm F'$，即
+\[
+\bm F = \rho S v^2(\hat{\bm i} + \hat{\bm j}).
+\]
+其方向沿右上 $45^\circ$（与图 6-21 中所示 $\bm F$ 方向一致），大小为
+\[
+\boxed{F = \sqrt{2}\,\rho S v^2}
+\]
+\textbf{量纲检查}：$[\rho S v^2] = (\mathrm{kg/m^3})(\mathrm{m^2})(\mathrm{m^2/s^2}) = \mathrm{kg\cdot m/s^2} = \mathrm{N}$，量纲正确。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-7}{原书第 216 页}
+当水塔中水面不够高时，会出现这样的现象：楼下用户不放水时，楼上用户可以放出水来；楼下用户放水时，楼上用户就放不出水来，试给以解释。
+\begin{solution}
+设水塔中水面高度为 $H$，楼上用户水龙头高度为 $h_2$（假设 $h_2 < H$），楼下用户水龙头高度为 $h_1$（$h_1 < h_2$），输水主干管的横截面积为 $S$。
+
+\begin{enumerate}
+\item \textbf{楼下用户不放水时}：主管中楼下分叉处（高度记为 $h_B$）的水是静止的，由流体静力学方程，该处的静压强为
+\[
+p_B = p_0 + \rho g(H - h_B).
+\]
+由于 $H > h_2$，此压强足以支持水柱上升到高度 $H$，高于楼上水龙头 $h_2$，因此打开楼上水龙头时，水能顺利流出。
+
+\item \textbf{楼下用户放水时}：主管中有水流以速度 $v$ 流动。若近似忽略黏性摩擦，由伯努利方程（从水塔水面到楼下分叉处 $B$）：
+\[
+p_0 + \rho g H = p_B' + \rho g h_B + \frac{1}{2}\rho v^2 \implies p_B' = p_0 + \rho g(H - h_B) - \frac{1}{2}\rho v^2.
+\]
+可见，流动使主管内压强降低了动压 $\frac{1}{2}\rho v^2$（同时，在实际输水管中，水流克服管壁黏性阻力还会产生额外的压强降 $\Delta p_{\text{损}}$，进一步降低 $p_B'$）。因此，楼下分叉处的实际压强为
+\[
+p_B' = p_0 + \rho g\left(H - h_B - \frac{v^2}{2g} - \frac{\Delta p_{\text{损}}}{\rho g}\right).
+\]
+它等效于将“水压水头”由 $H$ 降低到
+\[
+H_{\text{效}} = H - \frac{v^2}{2g} - \frac{\Delta p_{\text{损}}}{\rho g}.
+\]
+当水塔水面本来不够高（即 $H$ 仅略高于 $h_2$）时，楼下放水后往往出现 $H_{\text{效}} \le h_2$，此时楼上水龙头处管内水压不超过大气压强 $p_0$，故楼上用户就放不出水来（甚至可能倒吸空气）。
+\end{enumerate}
+
+\boxed{\text{本质原因：楼下放水时动压 }\tfrac{1}{2}\rho v^2\text{ 及黏性阻耗使管内压强下降，有效水头低于楼上龙头高度。}}
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-8}{原书第 217 页}
+半径 $R$ 的圆柱形水桶，以恒定的角速度 $\omega$ 绕中央轴转动。稳定时桶的侧壁小孔在桶中水面最低处的下方 $h$ 处，如图 6-32 所示，试求小孔流速 $v$。
+\begin{center}
+\input{figures/chapter6/fig_ex_6_8.tex}
+\par\small 图 6-32
+\end{center}
+\begin{solution}
+以与水桶一起以角速度 $\omega$ 旋转的非惯性系作为参考系。稳定时，桶内液体相对该参考系静止（小孔很小，流出的水流对桶内液体静压分布影响可略）。
+
+在共转参考系中，流体微元除受重力外还受惯性离心力，二者都是保守力。取桶内自由液面最低点 $O$ 为高度零点（$r=0,\,z=0$），则任意位置 $(r,z)$ 处的势能密度为
+\[
+\varepsilon_p(r,z) = \rho g z - \frac{1}{2}\rho\omega^2 r^2.
+\]
+利用例题 6-2 的结论，静止流体各处满足 $p(r,z) + \varepsilon_p(r,z) = C$。在液面最低点 $(0,0)$ 处 $p = p_0$、$\varepsilon_p = 0$，故 $C = p_0$。因此在桶内侧壁小孔处（$r=R,\,z=-h$）的内部压强为
+\[
+p_{\text{内}} = p_0 - \rho g(-h) + \frac{1}{2}\rho\omega^2 R^2 = p_0 + \rho g h + \frac{1}{2}\rho\omega^2 R^2.
+\]
+小孔外为大气，压强为 $p_0$。对流经小孔的极短流管应用共转系下的伯努利方程（从孔内侧到孔外侧，高度不变、半径均为 $R$，势能密度抵消，孔内侧流速近似为零）：
+\[
+p_{\text{内}} + 0 = p_0 + \frac{1}{2}\rho v^2 \implies \frac{1}{2}\rho v^2 = p_{\text{内}} - p_0 = \rho g h + \frac{1}{2}\rho\omega^2 R^2.
+\]
+解得小孔相对于桶壁的流出速度 $v$ 为
+\[
+\boxed{v = \sqrt{2gh + \omega^2 R^2}}
+\]
+\textbf{特例检查}：当 $\omega = 0$（水桶静止）时，上式退化为托里拆利公式 $v = \sqrt{2gh}$；另外，由于自由液面呈抛物面 $z(r) = \frac{\omega^2 r^2}{2g}$，侧壁处的液面高度为 $z(R) = \frac{\omega^2 R^2}{2g}$，故小孔在侧壁液面下方 $H_{\text{壁}} = h + \frac{\omega^2 R^2}{2g}$ 处，于是 $v = \sqrt{2gH_{\text{壁}}} = \sqrt{2gh + \omega^2 R^2}$，物理意义十分清晰。
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-9}{原书第 219--220 页}
+抽水机通过半径 $r=5\times10^{-2}\,\mathrm m$ 的水平光滑管子，将 $20\,{}^\circ\mathrm C$ 的水从一容器中抽出。若测得抽出水的体积流量 $Q_V=4.1\times10^{-3}\,\mathrm{m^3/s}$，试问管中水的流动是层流还是湍流？
+
+（$20\,{}^\circ\mathrm C$ 水的黏度为 $1.00\times10^{-3}\,\mathrm{Pa\cdot s}$，水的密度取 $1.00\times10^3\,\mathrm{kg/m^3}$。）
+\begin{solution}
+判断圆管中流体流动状态需计算雷诺数：
+\[
+Re = \frac{\rho \bar v d}{\eta},
+\]
+其中 $d = 2r$ 为圆管内径，$\bar v$ 为管内截面平均流速。由体积流量 $Q_V = \pi r^2 \bar v$ 得
+\[
+\bar v = \frac{Q_V}{\pi r^2} = \frac{4.1\times10^{-3}}{\pi\times(5\times10^{-2})^2}\,\mathrm{m/s} \approx 0.522\,\mathrm{m/s}.
+\]
+代入雷诺数定义式（注意 $d = 2r = 0.10\,\mathrm m$）：
+\[
+Re = \frac{\rho \bar v (2r)}{\eta} = \frac{2\rho Q_V}{\pi r \eta} = \frac{2\times(1.00\times10^3)\times(4.1\times10^{-3})}{\pi\times(5\times10^{-2})\times(1.00\times10^{-3})} \approx 5.22\times10^4.
+\]
+圆管流动的临界雷诺数一般取 $Re_c \approx 2000\text{--}2300$（当 $Re > 4000$ 时肯定为完全湍流）。由于
+\[
+Re \approx 5.22\times10^4 \gg 2300,
+\]
+故管中水的流动是\textbf{湍流}。
+\[
+\boxed{Re \approx 5.22\times10^4\text{，流动为湍流}}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-10}{原书第 220--221 页}
+犬的一根大动脉的内半径为 $4\,\mathrm{mm}$，血液的体积流量为 $1\,\mathrm{cm^3/s}$。已知血液黏度为 $2.084\times10^{-3}\,\mathrm{Pa\cdot s}$，取一段长为 $0.1\,\mathrm m$ 的大动脉，试求：
+
+（1）两端压强差 $\Delta p$；
+
+（2）维持此段血管中血液流动所需要的功率 $P$。
+\begin{solution}
+已知 $r = 4\,\mathrm{mm} = 4\times10^{-3}\,\mathrm m$，$Q_V = 1\,\mathrm{cm^3/s} = 1\times10^{-6}\,\mathrm{m^3/s}$，$\eta = 2.084\times10^{-3}\,\mathrm{Pa\cdot s}$，$l = 0.1\,\mathrm m$。
+
+（1）先估算流动是否为层流（血液密度近似取 $\rho \approx 1.05\times10^3\,\mathrm{kg/m^3}$）：
+\[
+Re = \frac{2\rho Q_V}{\pi r \eta} \approx \frac{2\times1.05\times10^3\times10^{-6}}{\pi\times4\times10^{-3}\times2.084\times10^{-3}} \approx 80 \ll 2000,
+\]
+故血管内血液流动为典型的\textbf{层流}，适用泊肃叶公式：
+\[
+Q_V = \frac{\pi r^4 \Delta p}{8\eta l}.
+\]
+解出两端压强差：
+\[
+\Delta p = \frac{8\eta l Q_V}{\pi r^4} = \frac{8\times2.084\times10^{-3}\times0.1\times1\times10^{-6}}{\pi\times(4\times10^{-3})^4}\,\mathrm{Pa} \approx 2.07\,\mathrm{Pa}.
+\]
+
+（2）维持此段血管中定常流动所需的功率等于单位时间内压强差对血液所做的功：
+\[
+P = \Delta p\cdot Q_V = 2.073\,\mathrm{Pa}\times 1\times10^{-6}\,\mathrm{m^3/s} \approx 2.07\times10^{-6}\,\mathrm W.
+\]
+\[
+\boxed{(1)\;\Delta p \approx 2.07\,\mathrm{Pa}\qquad (2)\;P \approx 2.07\times10^{-6}\,\mathrm W}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{例题 6-11}{原书第 222 页}
+黏性流体类伯努利方程演示装置如图 6-38 所示，其中参量 $h_1,h_4,l_1,l_2,l_3,l_4$ 均为已测得的量。略去大容器内流体机械能损耗，且设 $h_1$ 足够高。
+
+（1）试证三个竖直细管内静止流体的液面与水平细管开口端在同一直线上；
+
+（2）计算水平细管开口端流速 $v$。
+\begin{center}
+\resizebox{0.65\textwidth}{!}{\input{figures/chapter6/fig_ex_6_11.tex}}
+\par\small 图 6-38
+\end{center}
+\begin{solution}
+（1）设水平细管为均匀圆管（内半径为 $r$），管内流体作定常层流。由连续性方程，细管中各截面的平均流速 $v$（以及各处速度分布）处处相等。
+
+取水平细管轴线为参考水平面（$z=0$），记管内截面 $2,3,4$ 处的压强分别为 $p_2,p_3,p_4$，开口端（记为截面 $5$）处压强为大气压 $p_0$。因为三根竖直细管内的流体静止，由静力学公式有
+\[
+p_2 = p_0 + \rho g h_2,\qquad p_3 = p_0 + \rho g h_3,\qquad p_4 = p_0 + \rho g h_4.
+\]
+根据泊肃叶公式，均匀圆管内单位长度的压强降 $\frac{|\dd p|}{\dd x} = \frac{8\eta Q_V}{\pi r^4}$ 为一常量（记为 $\kappa$）。因此，水平细管内任意位置 $x$ 处的压强（以及对应的静压水头 $h(x) = \frac{p(x)-p_0}{\rho g}$）是 $x$ 的线性函数：
+\[
+\frac{p_2 - p_3}{l_2} = \frac{p_3 - p_4}{l_3} = \frac{p_4 - p_0}{l_4} = \kappa.
+\]
+代入 $p_i - p_0 = \rho g h_i$ 并约去 $\rho g$，得到
+\[
+\frac{h_2 - h_3}{l_2} = \frac{h_3 - h_4}{l_3} = \frac{h_4 - 0}{l_4}.
+\]
+这表明，以水平细管开口端为 $(x_5, 0)$，三个竖直细管液面顶点 $(x_2, h_2)$、$(x_3, h_3)$、$(x_4, h_4)$ 与开口端 $(x_5, 0)$ 相邻连线的斜率完全相等，故它们必在同一直线上。$\square$
+
+（2）由于大容器截面积远大于细管截面积，大容器水面处流速近似为零，且忽略大容器内的机械能损耗。从大容器自由液面（高 $h_1$，压强 $p_0$）到水平细管入口截面 $1$（高 $0$，流速 $v$，压强 $p_1$），应用理想流体伯努利方程：
+\[
+p_0 + \rho g h_1 = p_1 + \frac{1}{2}\rho v^2.
+\]
+在水平细管内，从截面 $1$ 到开口端（总长 $l = l_1+l_2+l_3+l_4$），由（1）的线性压强降关系可知总压强降为
+\[
+p_1 - p_0 = \frac{p_4 - p_0}{l_4}(l_1+l_2+l_3+l_4) = \rho g h_4\frac{l_1+l_2+l_3+l_4}{l_4}.
+\]
+将 $p_1 - p_0$ 代入伯努利方程：
+\[
+\rho g h_1 = \rho g h_4\frac{l_1+l_2+l_3+l_4}{l_4} + \frac{1}{2}\rho v^2.
+\]
+整理得
+\[
+\frac{1}{2}v^2 = g\left(h_1 - h_4\frac{l_1+l_2+l_3+l_4}{l_4}\right).
+\]
+故水平细管开口端流速为
+\[
+\boxed{v = \sqrt{2g\!\left(h_1 - \frac{l_1+l_2+l_3+l_4}{l_4}\,h_4\right)}}
+\]
+\textbf{物理检查}：式中的 $\frac{l_1+l_2+l_3+l_4}{l_4}h_4$ 正是三管液面连线延长到截面 $1$ 处的高度 $h_{1,\text{延}}$。它与容器真实液面高度 $h_1$ 之差全部转化为动能水头 $\frac{v^2}{2g}$；若不计黏性（$h_4\to 0$），则上式退化为托里拆利公式 $v=\sqrt{2gh_1}$。
+\end{solution}
+\end{problem}
