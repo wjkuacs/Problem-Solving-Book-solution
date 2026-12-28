@@ -1,0 +1,1539 @@
+\chapter{哈密顿正则方程}
+\section{正文例题}
+
+% 原书PDF第241页
+\begin{problem}{例题 13-1}{ex-13-1}
+考虑二元函数 $L=\frac12m_1(v^1)^2+\frac12m_2(v^2)^2$，其中 $m_1m_2\ne0$。分析其黑塞矩阵，并求关于主动变量 $v^1$、$v^2$ 的勒让德变换。
+\end{problem}
+\begin{solution}
+1. \textbf{广义动量与黑塞矩阵}：对主动变量 $v^1$、$v^2$ 求一阶偏导数，得到新变量（广义动量）
+\[
+p_1=\frac{\partial L}{\partial v^1}=m_1v^1,\qquad p_2=\frac{\partial L}{\partial v^2}=m_2v^2.
+\]
+再求二阶偏导数，得到 $L$ 关于 $\{v^1,v^2\}$ 的黑塞矩阵（Hessian 矩阵）：
+\[
+W_{ij}=\frac{\partial^2 L}{\partial v^i\partial v^j},\qquad
+W=\begin{pmatrix}
+m_1 & 0\\
+0 & m_2
+\end{pmatrix}.
+\]
+其行列式为
+\[
+\det W=m_1m_2\ne 0.
+\]
+由于黑塞矩阵非奇异（满秩），上述变量变换是全局可逆的，函数 $L$ 关于 $v^1$、$v^2$ 是\textbf{正规（非奇异）}的。
+
+2. \textbf{勒让德变换}：由 $p_1$、$p_2$ 反解主动变量 $v^1$、$v^2$，得
+\[
+v^1=\frac{p_1}{m_1},\qquad v^2=\frac{p_2}{m_2}.
+\]
+按照勒让德变换的定义 $H(p_1,p_2)=p_1v^1+p_2v^2-L(v^1,v^2)$，代入得
+\[
+H(p_1,p_2)=p_1\left(\frac{p_1}{m_1}\right)+p_2\left(\frac{p_2}{m_2}\right)-\left[\frac12m_1\left(\frac{p_1}{m_1}\right)^2+\frac12m_2\left(\frac{p_2}{m_2}\right)^2\right]
+=\frac{p_1^2}{2m_1}+\frac{p_2^2}{2m_2}.
+\]
+
+最终结果为：黑塞矩阵 $\boxed{W=\begin{pmatrix}m_1 & 0\\ 0 & m_2\end{pmatrix}}$（$\det W=m_1m_2\ne 0$，非奇异），勒让德变换为
+\[
+\boxed{H(p_1,p_2)=\frac{p_1^2}{2m_1}+\frac{p_2^2}{2m_2}.}
+\]
+\end{solution}
+
+% 原书PDF第241页
+\begin{problem}{例题 13-2}{ex-13-2}
+考虑二元函数 $L=\frac12m(v^1-v^2)^2$。分析其黑塞矩阵，并讨论关于 $v^1$、$v^2$ 的勒让德变换以及新变量之间的约束。
+\end{problem}
+\begin{solution}
+1. \textbf{广义动量与黑塞矩阵}：对主动变量 $v^1$、$v^2$ 求一阶偏导数，得到
+\[
+p_1=\frac{\partial L}{\partial v^1}=m(v^1-v^2),\qquad
+p_2=\frac{\partial L}{\partial v^2}=-m(v^1-v^2).
+\]
+进一步求二阶偏导数，得到黑塞矩阵：
+\[
+W=\begin{pmatrix}
+\dfrac{\partial^2 L}{\partial (v^1)^2} & \dfrac{\partial^2 L}{\partial v^1\partial v^2}\\[8pt]
+\dfrac{\partial^2 L}{\partial v^2\partial v^1} & \dfrac{\partial^2 L}{\partial (v^2)^2}
+\end{pmatrix}
+=\begin{pmatrix}
+m & -m\\
+-m & m
+\end{pmatrix}.
+\]
+其行列式为
+\[
+\det W=m^2-(-m)^2=0.
+\]
+因此黑塞矩阵奇异，函数 $L$ 是\textbf{奇异（退化）}的，无法由 $p_1$、$p_2$ 唯一反解出 $v^1$ 和 $v^2$。
+
+2. \textbf{新变量之间的约束}：
+\begin{itemize}
+\item 当 $m\ne 0$ 时，$\operatorname{rank}(W)=1$，存在 $2-1=1$ 个独立约束。由 $p_1$、$p_2$ 的表达式直接消去 $v^1-v^2$，得初级约束：
+\[
+\phi(p_1,p_2)=p_1+p_2=0.
+\]
+\item 当 $m=0$ 时（平凡情况），$L\equiv 0$，$\operatorname{rank}(W)=0$，约束为 $p_1=0$、$p_2=0$。
+\end{itemize}
+
+3. \textbf{勒让德变换}：在 $m\ne 0$ 的情形下，尽管 $v^1$、$v^2$ 不能唯一反解，但勒让德变换
+\[
+H=p_1v^1+p_2v^2-L
+=m(v^1-v^2)v^1-m(v^1-v^2)v^2-\frac12m(v^1-v^2)^2
+=\frac12m(v^1-v^2)^2
+\]
+仍可通过约束 $p_1+p_2=0$ 完全用 $\{p_1,p_2\}$ 表示出来（仅在约束面上有意义）：
+\[
+H_c(p_1,p_2)=\frac{p_1^2}{2m}=\frac{p_2^2}{2m}=\frac{p_1^2+p_2^2}{4m}.
+\]
+按照狄拉克约束理论，若要将哈密顿量延拓到整个 $(p_1,p_2)$ 空间，需引入拉格朗日乘子 $u$（对应不可解的速度组合），得到总哈密顿量
+\[
+H_T(p_1,p_2)=H_c(p_1,p_2)+u(p_1+p_2).
+\]
+（注意在物理上，$L$ 仅依赖于相对速度 $v^1-v^2$，具有平移规范对称性 $v^1\to v^1+c$、$v^2\to v^2+c$，这正是 $p_1+p_2=0$ 约束的根源。）
+
+最终结果为：黑塞矩阵 $\boxed{W=\begin{pmatrix}m & -m\\ -m & m\end{pmatrix}}$（$\det W=0$，奇异）；当 $m\ne 0$ 时存在初级约束 $\boxed{p_1+p_2=0}$，约束面上的正则哈密顿量为 $\boxed{H_c=\frac{p_1^2}{2m}}$（或 $\frac{p_2^2}{2m}$、$\frac{p_1^2+p_2^2}{4m}$），总哈密顿量为 $\boxed{H_T=\frac{p_1^2}{2m}+u(p_1+p_2)}$。
+\end{solution}
+
+% 原书PDF第243页
+\begin{problem}{例题 13-3}{ex-13-3}
+考虑函数 $L(v)=v^2$，用曲线上每一点处切线的斜率 $p$ 描述此曲线。求勒让德变换 $H(p)$，并说明其与相应切线在竖轴上截距的关系。
+\end{problem}
+\begin{solution}
+1. \textbf{斜率与勒让德变换}：曲线 $L(v)=v^2$ 上任一点 $(v,L(v))$ 处切线的斜率为
+\[
+p=\frac{\dd L}{\dd v}=2v.
+\]
+因为 $\dd^2L/\dd v^2=2>0$，函数 $L(v)$ 严格凸，变换 $v\mapsto p$ 全局可逆，反解得
+\[
+v=\frac{p}{2}.
+\]
+对 $L(v)$ 作关于 $v$ 的勒让德变换，得到
+\[
+H(p)=pv-L(v)=p\left(\frac{p}{2}\right)-\left(\frac{p}{2}\right)^2=\frac{p^2}{4}.
+\]
+
+2. \textbf{几何意义（与竖轴截距的关系）}：过曲线上一点 $(v_0,L(v_0))$ 且斜率为 $p=2v_0$ 的切线方程为
+\[
+y-L(v_0)=p(v-v_0),
+\]
+整理为斜截式：
+\[
+y=pv-\bigl(pv_0-L(v_0)\bigr)=pv-H(p).
+\]
+令 $v=0$，得到该切线在竖轴（$L$ 轴）上的截距为
+\[
+b(p)=y\big|_{v=0}=-H(p)=-\frac{p^2}{4}.
+\]
+即 $H(p)$ 等于斜率为 $p$ 的切线在竖轴上截距的相反数。反过来，曲线 $L(v)=v^2$ 也可以看作一族直线 $y=pv-H(p)$ 的包络线。
+
+最终结果为：$\boxed{H(p)=\frac{p^2}{4}}$，切线在竖轴上的截距为 $\boxed{-H(p)=-\frac{p^2}{4}}$。
+\end{solution}
+
+% 原书PDF第245页
+\begin{problem}{例题 13-4}{ex-13-4}
+一维谐振子的拉格朗日量为 $L=\frac12m\dot q^2-\frac12m\omega^2q^2$。求哈密顿量和哈密顿正则方程，并验证与拉格朗日方程等价。
+\end{problem}
+\begin{solution}
+1. \textbf{广义动量与哈密顿量}：广义动量为
+\[
+p=\frac{\partial L}{\partial\dot q}=m\dot q.
+\]
+由于 $\partial^2L/\partial\dot q^2=m\ne 0$，可反解出 $\dot q=p/m$。哈密顿量为
+\[
+H(q,p)=p\dot q-L=p\left(\frac{p}{m}\right)-\left[\frac12m\left(\frac{p}{m}\right)^2-\frac12m\omega^2q^2\right]=\frac{p^2}{2m}+\frac12m\omega^2q^2.
+\]
+该量恰好等于谐振子的总机械能 $T+V$。
+
+2. \textbf{哈密顿正则方程}：
+\[
+\dot q=\frac{\partial H}{\partial p}=\frac{p}{m},\qquad
+\dot p=-\frac{\partial H}{\partial q}=-m\omega^2q.
+\]
+
+3. \textbf{与拉格朗日方程的等价性}：
+\begin{itemize}
+\item 由正则方程出发：对第一式求时间导数得 $\ddot q=\dot p/m$，代入第二式得
+\[
+m\ddot q=-m\omega^2q\implies \ddot q+\omega^2q=0.
+\]
+\item 由拉格朗日方程出发：
+\[
+\frac{\dd}{\dd t}\left(\frac{\partial L}{\partial\dot q}\right)-\frac{\partial L}{\partial q}=m\ddot q+m\omega^2q=0\implies \ddot q+\omega^2q=0.
+\]
+反之，若已知 $m\ddot q+m\omega^2q=0$，定义 $p=m\dot q$，立即得到 $\dot q=p/m$ 和 $\dot p=-m\omega^2q$。
+\end{itemize}
+因此，一阶哈密顿正则方程组与二阶拉格朗日方程完全等价。
+
+最终结果为：$\boxed{H(q,p)=\frac{p^2}{2m}+\frac12m\omega^2q^2}$，正则方程为 $\boxed{\dot q=\frac{p}{m},\ \dot p=-m\omega^2q}$。
+\end{solution}
+
+% 原书PDF第246页
+\begin{problem}{例题 13-5}{ex-13-5}
+闵氏时空中质量 $m$ 的自由粒子的拉格朗日量为
+\[L=-mc^2\sqrt{1-\frac{\vec v^{\,2}}{c^2}}.\]
+求粒子的哈密顿量与哈密顿正则方程，并分析其运动。
+\end{problem}
+\begin{solution}
+1. \textbf{广义动量与速度反解}：取三维位置矢量 $\vec x$ 为广义坐标，$\vec v=\dot{\vec x}$。广义动量为
+\[
+\vec p=\frac{\partial L}{\partial\vec v}=\frac{m\vec v}{\sqrt{1-\vec v^{\,2}/c^2}}.
+\]
+对两边取模的平方，得
+\[
+\vec p^{\,2}=\frac{m^2\vec v^{\,2}}{1-\vec v^{\,2}/c^2}\implies
+\vec p^{\,2}\left(1-\frac{\vec v^{\,2}}{c^2}\right)=m^2c^2\frac{\vec v^{\,2}}{c^2}\implies
+\frac{\vec v^{\,2}}{c^2}=\frac{\vec p^{\,2}}{\vec p^{\,2}+m^2c^2}.
+\]
+由此可得相对论因子
+\[
+\sqrt{1-\frac{\vec v^{\,2}}{c^2}}=\frac{mc}{\sqrt{\vec p^{\,2}+m^2c^2}},
+\]
+从而反解出速度
+\[
+\vec v=\frac{c\vec p}{\sqrt{\vec p^{\,2}+m^2c^2}}.
+\]
+
+2. \textbf{哈密顿量}：作勒让德变换
+\[
+H(\vec p)=\vec p\cdot\vec v-L
+=\frac{c\vec p^{\,2}}{\sqrt{\vec p^{\,2}+m^2c^2}}+\frac{m^2c^3}{\sqrt{\vec p^{\,2}+m^2c^2}}
+=c\sqrt{\vec p^{\,2}+m^2c^2}=\sqrt{m^2c^4+c^2\vec p^{\,2}}.
+\]
+此即相对论性自由粒子的总能量 $E=\gamma mc^2$，满足爱因斯坦质能关系 $E^2=\vec p^{\,2}c^2+m^2c^4$。
+
+3. \textbf{哈密顿正则方程}：
+\[
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{c^2\vec p}{H}=\frac{c\vec p}{\sqrt{\vec p^{\,2}+m^2c^2}},\qquad
+\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=\vec 0.
+\]
+
+4. \textbf{运动分析}：由第二式知 $\vec p=\vec p_0$ 为常矢量（因 $\vec x$ 为循环坐标），代入第一式得速度也为常矢量
+\[
+\vec v_0=\frac{c\vec p_0}{\sqrt{\vec p_0^{\,2}+m^2c^2}}.
+\]
+积分得运动规律 $\vec x(t)=\vec x_0+\vec v_0t$，即自由粒子作匀速直线运动。同时由于 $m>0$，恒有 $|\vec v_0|<c$，体现了狭义相对论的速度上限；当 $|\vec p_0|\ll mc$ 时，$H\approx mc^2+\vec p_0^{\,2}/(2m)$，回到非相对论极限。
+
+最终结果为：$\boxed{H(\vec p)=\sqrt{m^2c^4+c^2\vec p^{\,2}}}$，正则方程为 $\boxed{\dot{\vec x}=\frac{c\vec p}{\sqrt{\vec p^{\,2}+m^2c^2}},\ \dot{\vec p}=\vec 0}$。
+\end{solution}
+
+% 原书PDF第246页
+\begin{problem}{例题 13-6}{ex-13-6}
+质量 $m$ 的非相对论性粒子在中心势场 $V(r)$ 中运动。在球坐标中，拉格朗日量为
+\[L=\frac m2\bigl(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2\bigr)-V(r).\]
+求广义动量、哈密顿量和哈密顿正则方程。
+\end{problem}
+\begin{solution}
+1. \textbf{广义动量}：分别对 $\dot r$、$\dot\theta$、$\dot\varphi$ 求偏导，得
+\[
+p_r=\frac{\partial L}{\partial\dot r}=m\dot r,\qquad
+p_\theta=\frac{\partial L}{\partial\dot\theta}=mr^2\dot\theta,\qquad
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=mr^2\sin^2\theta\,\dot\varphi.
+\]
+在坐标非奇异处（$r\ne 0$、$\sin\theta\ne 0$），反解广义速度：
+\[
+\dot r=\frac{p_r}{m},\qquad
+\dot\theta=\frac{p_\theta}{mr^2},\qquad
+\dot\varphi=\frac{p_\varphi}{mr^2\sin^2\theta}.
+\]
+
+2. \textbf{哈密顿量}：因动能 $T$ 是广义速度的二次齐次函数且势能 $V(r)$ 与速度无关，哈密顿量等于总机械能 $T+V$：
+\[
+H=p_r\dot r+p_\theta\dot\theta+p_\varphi\dot\varphi-L
+=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+\frac{p_\varphi^2}{2mr^2\sin^2\theta}+V(r).
+\]
+
+3. \textbf{哈密顿正则方程}：由 $\dot q_i=\partial H/\partial p_i$ 和 $\dot p_i=-\partial H/\partial q_i$ 得
+\begin{align*}
+\dot r &= \frac{p_r}{m}, &
+\dot p_r &= \frac{p_\theta^2}{mr^3}+\frac{p_\varphi^2}{mr^3\sin^2\theta}-\frac{\dd V}{\dd r},\\[4pt]
+\dot\theta &= \frac{p_\theta}{mr^2}, &
+\dot p_\theta &= \frac{p_\varphi^2\cos\theta}{mr^2\sin^3\theta},\\[4pt]
+\dot\varphi &= \frac{p_\varphi}{mr^2\sin^2\theta}, &
+\dot p_\varphi &= 0.
+\end{align*}
+可见 $\varphi$ 是循环坐标，$p_\varphi=L_z$ 守恒；同时总角动量平方 $L^2=p_\theta^2+p_\varphi^2/\sin^2\theta$ 也是守恒量（可通过 $\frac{\dd}{\dd t}(p_\theta^2+p_\varphi^2/\sin^2\theta)=0$ 直接验证）。
+
+最终结果为：
+\[
+\boxed{p_r=m\dot r,\quad p_\theta=mr^2\dot\theta,\quad p_\varphi=mr^2\sin^2\theta\,\dot\varphi,}
+\]
+\[
+\boxed{H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+\frac{p_\varphi^2}{2mr^2\sin^2\theta}+V(r).}
+\]
+\end{solution}
+
+% 原书PDF第247页
+\begin{problem}{例题 13-7}{ex-13-7}
+阻尼谐振子可由以下两种有效拉格朗日量描述：
+\[L_1=\frac12me^{2\beta t}(\dot q^2-\omega^2q^2),\]
+\[L_2=\frac12m\dot q\dot x-\frac12m\beta(\dot qx-q\dot x)-\frac12m\omega^2qx.\]
+分别求它们的广义动量、哈密顿量和哈密顿正则方程。
+\end{problem}
+\begin{solution}
+\textbf{一、对于 $L_1=\frac12me^{2\beta t}(\dot q^2-\omega^2q^2)$（Caldirola--Kanai 拉格朗日量）}
+
+1. 广义动量与速度反解：
+\[
+p=\frac{\partial L_1}{\partial\dot q}=me^{2\beta t}\dot q\implies \dot q=\frac{p}{m}e^{-2\beta t}.
+\]
+2. 哈密顿量：
+\[
+H_1(t,q,p)=p\dot q-L_1=\frac{p^2}{m}e^{-2\beta t}-\left(\frac{p^2}{2m}e^{-2\beta t}-\frac12m\omega^2e^{2\beta t}q^2\right)
+=\frac{p^2}{2m}e^{-2\beta t}+\frac12m\omega^2e^{2\beta t}q^2.
+\]
+3. 哈密顿正则方程：
+\[
+\dot q=\frac{\partial H_1}{\partial p}=\frac{p}{m}e^{-2\beta t},\qquad
+\dot p=-\frac{\partial H_1}{\partial q}=-m\omega^2e^{2\beta t}q.
+\]
+（验证：$\ddot q=\frac{\dot p}{m}e^{-2\beta t}-2\beta\frac{p}{m}e^{-2\beta t}=-\omega^2q-2\beta\dot q$，即 $\ddot q+2\beta\dot q+\omega^2q=0$。）
+
+\vspace{6pt}
+\textbf{二、对于 $L_2=\frac12m\dot q\dot x-\frac12m\beta(\dot qx-q\dot x)-\frac12m\omega^2qx$（Bateman 对偶拉格朗日量）}
+
+1. 广义动量：
+\[
+p_q=\frac{\partial L_2}{\partial\dot q}=\frac12m\dot x-\frac12m\beta x,\qquad
+p_x=\frac{\partial L_2}{\partial\dot x}=\frac12m\dot q+\frac12m\beta q.
+\]
+反解广义速度：
+\[
+\dot q=\frac{2}{m}p_x-\beta q,\qquad
+\dot x=\frac{2}{m}p_q+\beta x.
+\]
+2. 哈密顿量：注意到速度线性项在 $p_q\dot q+p_x\dot x-L_2$ 中恰好抵消，得
+\begin{align*}
+H_2(q,x,p_q,p_x) &= p_q\dot q+p_x\dot x-L_2=\frac12m\dot q\dot x+\frac12m\omega^2qx\\
+&= \frac{m}{2}\left(\frac{2}{m}p_x-\beta q\right)\left(\frac{2}{m}p_q+\beta x\right)+\frac12m\omega^2qx\\
+&= \frac{2}{m}p_qp_x+\beta(xp_x-qp_q)+\frac12m(\omega^2-\beta^2)qx.
+\end{align*}
+3. 哈密顿正则方程：
+\begin{align*}
+\dot q &= \frac{\partial H_2}{\partial p_q}=\frac{2}{m}p_x-\beta q, &
+\dot p_q &= -\frac{\partial H_2}{\partial q}=\beta p_q-\frac12m(\omega^2-\beta^2)x,\\[4pt]
+\dot x &= \frac{\partial H_2}{\partial p_x}=\frac{2}{m}p_q+\beta x, &
+\dot p_x &= -\frac{\partial H_2}{\partial x}=-\beta p_x-\frac12m(\omega^2-\beta^2)q.
+\end{align*}
+（验证：由 $\ddot q=\frac{2}{m}\dot p_x-\beta\dot q=-\frac{2\beta}{m}p_x-(\omega^2-\beta^2)q-\beta\dot q=-\beta(\dot q+\beta q)-(\omega^2-\beta^2)q-\beta\dot q$，得 $\ddot q+2\beta\dot q+\omega^2q=0$；同理 $\ddot x-2\beta\dot x+\omega^2x=0$，描述一对互为时间反演的阻尼与增幅谐振子，而 $H_2$ 守恒。）
+
+最终结果为：
+\[
+\boxed{H_1=\frac{p^2}{2m}e^{-2\beta t}+\frac12m\omega^2e^{2\beta t}q^2,}
+\]
+\[
+\boxed{H_2=\frac{2}{m}p_qp_x+\beta(xp_x-qp_q)+\frac12m(\omega^2-\beta^2)qx,}
+\]
+相应正则方程如上所示。
+\end{solution}
+
+% 原书PDF第252页
+\begin{problem}{例题 13-8}{ex-13-8}
+一维谐振子的哈密顿量为 $H(q,p)=p^2/(2m)+m\omega^2q^2/2$。讨论其位形空间、相空间及给定能量的相轨迹，绘制相图并标出相流方向。
+\end{problem}
+\begin{solution}
+1. \textbf{位形空间与相空间}：一维谐振子的自由度 $s=1$，广义坐标 $q\in\mathbb{R}$，因此\textbf{位形空间}是一维实直线 $\mathbb{R}$；广义坐标与共轭动量 $(q,p)\in\mathbb{R}^2$ 共同张成二维\textbf{相空间}（相平面）$\mathbb{R}^2$。
+
+2. \textbf{相轨迹分析}：因为 $H$ 不显含时间，能量 $H(q,p)=E$ 守恒。由 $H(q,p)\ge 0$ 可知 $E\ge 0$：
+\begin{itemize}
+\item 当 $E=0$ 时，相轨迹退化为原点 $(0,0)$，这是系统的唯一平衡点（中心点，稳定平衡）。
+\item 当 $E>0$ 时，等能面方程为
+\[
+\frac{q^2}{a^2}+\frac{p^2}{b^2}=1,\qquad a=\sqrt{\frac{2E}{m\omega^2}},\quad b=\sqrt{2mE}.
+\]
+这是一族以原点为中心、半长/短轴分别为 $a$ 和 $b$ 的同心相似椭圆（偏心率仅与 $m\omega$ 有关，与能量 $E$ 无关）。每条椭圆轨迹对应周期为 $T=2\pi/\omega$ 的简谐振动。
+\end{itemize}
+
+3. \textbf{相流方向}：由正则方程
+\[
+\dot q=\frac{p}{m},\qquad \dot p=-m\omega^2q,
+\]
+在上半平面（$p>0$）有 $\dot q>0$（向右运动），在下半平面（$p<0$）有 $\dot q<0$（向左运动）；在右半平面（$q>0$）有 $\dot p<0$（向下运动），在左半平面（$q<0$）有 $\dot p>0$（向上运动）。因此相流沿所有椭圆\textbf{顺时针}方向绕行。
+
+4. \textbf{相图}：
+\begin{center}
+\begin{tikzpicture}[scale=0.95,
+  midarrow/.style={postaction={decorate,decoration={markings,
+    mark=at position 0.125 with {\arrow{Latex[length=2.2mm]}},
+    mark=at position 0.625 with {\arrow{Latex[length=2.2mm]}}}}}
+]
+  \draw[axis] (-3.6,0) -- (3.7,0) node[right] {$q$};
+  \draw[axis] (0,-2.5) -- (0,2.6) node[above] {$p$};
+  \draw[thick,blue!70!black,midarrow] (0,0) ellipse (1.1 and 0.7);
+  \draw[thick,blue!70!black,midarrow] (0,0) ellipse (2.0 and 1.27);
+  \draw[thick,blue!70!black,midarrow] (0,0) ellipse (2.9 and 1.84);
+  \fill[black] (0,0) circle (2pt) node[below left] {$O$};
+  \node[font=\small,above right] at (1.55,1.0) {$E_1<E_2<E_3$};
+  \node[font=\small,below] at (2.9,0) {$\sqrt{\frac{2E_3}{m\omega^2}}$};
+  \node[font=\small,left] at (0,1.84) {$\sqrt{2mE_3}$};
+\end{tikzpicture}
+\end{center}
+
+最终结论：位形空间为 $\boxed{\mathbb{R}}$，相空间为 $\boxed{\mathbb{R}^2}$，$E>0$ 的相轨迹为同心相似椭圆 $\boxed{\frac{q^2}{2E/(m\omega^2)}+\frac{p^2}{2mE}=1}$，相流方向为\textbf{顺时针}。
+\end{solution}
+
+% 原书PDF第253页
+\begin{problem}{例题 13-9}{ex-13-9}
+考虑一维线性排斥力场中的粒子，其哈密顿量为
+\[H(q,p)=\frac{p^2}{2m}-\frac12\lambda q^2,\qquad\lambda>0.\]
+分析给定能量的相轨迹，绘制相图，区分不同能量的运动区域与分界线。
+\end{problem}
+\begin{solution}
+1. \textbf{正则方程与平衡点}：由哈密顿量得
+\[
+\dot q=\frac{\partial H}{\partial p}=\frac{p}{m},\qquad
+\dot p=-\frac{\partial H}{\partial q}=\lambda q.
+\]
+令 $\dot q=0$、$\dot p=0$，得唯一平衡点 $(q,p)=(0,0)$（对应能量 $E=0$），这是一个\textbf{鞍点}（不稳定平衡点）。
+
+2. \textbf{不同能量的相轨迹}：因为 $H$ 守恒，设 $H(q,p)=E$，可分为三种情况：
+\begin{itemize}
+\item \textbf{分界线（$E=0$）}：$p^2=m\lambda q^2$，即两条过原点的相交直线
+\[
+p=\pm\sqrt{m\lambda}\,q.
+\]
+它们将相平面分为上、下、左、右四个区域：在直线 $p=-\sqrt{m\lambda}\,q$（稳定流形）上，粒子从无穷远处趋近原点，需耗费无穷长时间；在直线 $p=+\sqrt{m\lambda}\,q$（不稳定流形）上，粒子从原点出发逃逸至无穷远。
+\item \textbf{越垒运动区（$E>0$，上、下两区域）}：方程可写为
+\[
+\frac{p^2}{2mE}-\frac{q^2}{2E/\lambda}=1.
+\]
+这是一族以 $p$ 轴为实轴、分界线为渐近线的双曲线。上半支（$p>0$）粒子从 $q=-\infty$ 入射，越过势垒顶端 $q=0$ 后逃向 $q=+\infty$；下半支（$p<0$）则是反向越垒运动。
+\item \textbf{反射运动区（$E<0$，左、右两区域）}：方程可写为
+\[
+\frac{q^2}{2|E|/\lambda}-\frac{p^2}{2m|E|}=1.
+\]
+这是一族以 $q$ 轴为实轴、分界线为渐近线的双曲线。右支粒子从 $q=+\infty$ 飞来，在转折点 $q=+\sqrt{2|E|/\lambda}$ 处反射后返回 $+\infty$；左支粒子在 $q=-\sqrt{2|E|/\lambda}$ 处反射返回 $-\infty$。
+\end{itemize}
+
+3. \textbf{相流方向}：由于 $\dot q=p/m$，上半平面向右、下半平面向左；由于 $\dot p=\lambda q$，右半平面向上、左半平面向下。
+
+4. \textbf{相图}：
+\begin{center}
+\begin{tikzpicture}[scale=0.9,
+  myarrow/.style={postaction={decorate,decoration={markings,
+    mark=at position 0.5 with {\arrow{Latex[length=2.2mm]}}}}}
+]
+  \draw[axis] (-3.5,0) -- (3.6,0) node[right] {$q$};
+  \draw[axis] (0,-2.8) -- (0,2.9) node[above] {$p$};
+  % Separatrices (E = 0)
+  \draw[thick,red!75!black,dashed,myarrow] (-2.6,-2.08) -- (0,0);
+  \draw[thick,red!75!black,dashed,myarrow] (0,0) -- (2.6,2.08) node[above right,font=\small] {$E=0$};
+  \draw[thick,red!75!black,dashed,myarrow] (2.6,-2.08) -- (0,0);
+  \draw[thick,red!75!black,dashed,myarrow] (0,0) -- (-2.6,2.08);
+  % E > 0 (top and bottom branches)
+  \draw[thick,blue!70!black,domain=-2.3:2.3,samples=60,myarrow] plot (\x,{sqrt(0.64*\x*\x+0.8)});
+  \draw[thick,blue!70!black,domain=-2.3:2.3,samples=60,myarrow] plot (\x,{sqrt(0.64*\x*\x+2.2)});
+  \draw[thick,blue!70!black,domain=2.3:-2.3,samples=60,myarrow] plot (\x,{-sqrt(0.64*\x*\x+0.8)});
+  \draw[thick,blue!70!black,domain=2.3:-2.3,samples=60,myarrow] plot (\x,{-sqrt(0.64*\x*\x+2.2)});
+  % E < 0 (left and right branches)
+  \draw[thick,teal!70!black,domain=-2.0:2.0,samples=60,myarrow] plot ({sqrt(\x*\x+0.8)/0.8},\x);
+  \draw[thick,teal!70!black,domain=-2.0:2.0,samples=60,myarrow] plot ({sqrt(\x*\x+2.2)/0.8},\x);
+  \draw[thick,teal!70!black,domain=2.0:-2.0,samples=60,myarrow] plot ({-sqrt(\x*\x+0.8)/0.8},\x);
+  \draw[thick,teal!70!black,domain=2.0:-2.0,samples=60,myarrow] plot ({-sqrt(\x*\x+2.2)/0.8},\x);
+  \fill[black] (0,0) circle (2pt);
+  \node[font=\small,blue!70!black,fill=white,inner sep=1pt] at (0,1.25) {$E>0$};
+  \node[font=\small,blue!70!black,fill=white,inner sep=1pt] at (0,-1.25) {$E>0$};
+  \node[font=\small,teal!70!black,fill=white,inner sep=1pt] at (2.15,0.28) {$E<0$};
+  \node[font=\small,teal!70!black,fill=white,inner sep=1pt] at (-2.15,0.28) {$E<0$};
+\end{tikzpicture}
+\end{center}
+
+最终结论：分界线为 $\boxed{p=\pm\sqrt{m\lambda}\,q}$（$E=0$），原点 $(0,0)$ 为不稳定鞍点；$E>0$ 区域为越垒运动双曲线，$E<0$ 区域为反射运动双曲线。
+\end{solution}
+
+% 原书PDF第253页
+\begin{problem}{例题 13-10}{ex-13-10}
+单摆的拉格朗日量为 $L=ml^2\dot\theta^2/2+mgl\cos\theta$，其中角坐标 $\theta$ 以 $2\pi$ 为周期。求其哈密顿量，讨论相空间的拓扑并绘制相图，区分不同能量的运动和平衡点。
+\end{problem}
+\begin{solution}
+1. \textbf{哈密顿量与正则方程}：共轭动量为
+\[
+p_\theta=\frac{\partial L}{\partial\dot\theta}=ml^2\dot\theta\implies \dot\theta=\frac{p_\theta}{ml^2}.
+\]
+哈密顿量为
+\[
+H(\theta,p_\theta)=p_\theta\dot\theta-L=\frac{p_\theta^2}{2ml^2}-mgl\cos\theta.
+\]
+正则方程为
+\[
+\dot\theta=\frac{p_\theta}{ml^2},\qquad \dot p_\theta=-mgl\sin\theta.
+\]
+
+2. \textbf{相空间拓扑}：由于角坐标满足周期性等同 $\theta\sim\theta+2\pi$，单摆的位形空间是一个圆周 $S^1$；而动量 $p_\theta\in\mathbb{R}$ 无限制，因此相空间是圆周与实直线的直积，拓扑上是一个\textbf{二维圆柱面} $S^1\times\mathbb{R}$。在平面展开图中，需将 $\theta=-\pi$ 与 $\theta=+\pi$ 两条竖线等同黏合。
+
+3. \textbf{平衡点与不同能量的运动}：由 $\dot\theta=0$、$\dot p_\theta=0$ 得平衡点（按 $n\in\mathbb{Z}$ 周期排列，在圆柱面上只有两个独立平衡点）：
+\begin{itemize}
+\item $(\theta,p_\theta)=(2n\pi,0)$，能量 $E=-mgl$（势能极小），为\textbf{稳定中心点}（下死点）；
+\item $(\theta,p_\theta)=((2n+1)\pi,0)$，能量 $E=+mgl$（势能极大），为\textbf{不稳定鞍点}（上死点）。
+\end{itemize}
+按守恒能量 $E=H(\theta,p_\theta)$ 划分运动类型：
+\begin{itemize}
+\item $-mgl<E<mgl$（\textbf{摆动/振动区}）：$p_\theta=\pm\sqrt{2ml^2(E+mgl\cos\theta)}$，为围绕稳定中心点的闭合曲线，单摆在 $-\theta_m\le\theta\le\theta_m$（$\cos\theta_m=-E/(mgl)$）之间往复摆动。
+\item $E=mgl$（\textbf{分界线}）：$p_\theta=\pm\sqrt{2m^2gl^3(1+\cos\theta)}=\pm 2ml\sqrt{gl}\cos(\theta/2)$，连接相邻鞍点，表示摆从最低点以临界速度恰好耗时无穷大趋近倒立位置。
+\item $E>mgl$（\textbf{转动区}）：$p_\theta$ 永不变号，相轨迹为上下两侧绕圆柱面不断延伸的波浪形非闭合曲线（在圆柱面上闭合），对应单摆连续顺/逆时针整周旋转。
+\end{itemize}
+
+4. \textbf{相图}（展开图，$\theta\in[-\pi,3\pi]$）：
+\begin{center}
+\begin{tikzpicture}[scale=0.82,
+  myarrow/.style={postaction={decorate,decoration={markings,
+    mark=at position 0.5 with {\arrow{Latex[length=2.1mm]}}}}}
+]
+  \draw[axis] (-3.8,0) -- (10.2,0) node[right] {$\theta$};
+  \draw[axis] (0,-2.8) -- (0,2.9) node[above] {$p_\theta$};
+  % Ticks
+  \foreach \x/\lbl in {-3.1416/$-\pi$, 3.1416/$\pi$, 6.2832/$2\pi$, 9.4248/$3\pi$} {
+    \draw[gray!50,dashed] (\x,-2.4) -- (\x,2.4);
+    \node[below,font=\small,fill=white,inner sep=1pt] at (\x,-2.45) {\lbl};
+  }
+  \node[below left,font=\small] at (0,0) {$0$};
+  % Separatrix E = mgl: p = +- 1.4 cos(theta/2)
+  \draw[thick,red!75!black,domain=-3.1416:3.1416,samples=80,myarrow] plot (\x,{1.4*cos(deg(\x/2))});
+  \draw[thick,red!75!black,domain=3.1416:-3.1416,samples=80,myarrow] plot (\x,{-1.4*cos(deg(\x/2))});
+  \draw[thick,red!75!black,domain=3.1416:9.4248,samples=80,myarrow] plot (\x,{1.4*abs(cos(deg(\x/2)))});
+  \draw[thick,red!75!black,domain=9.4248:3.1416,samples=80,myarrow] plot (\x,{-1.4*abs(cos(deg(\x/2)))});
+  % Libration E < mgl
+  \foreach \c in {0, 6.2832} {
+    \draw[thick,blue!70!black,domain=-1.35:1.35,samples=50] plot ({\c+\x},{0.99*sqrt(max(0,cos(deg(\x))-cos(deg(1.35))))});
+    \draw[thick,blue!70!black,domain=1.35:-1.35,samples=50] plot ({\c+\x},{-0.99*sqrt(max(0,cos(deg(\x))-cos(deg(1.35))))});
+    \draw[thick,blue!70!black,domain=-2.15:2.15,samples=60] plot ({\c+\x},{0.99*sqrt(max(0,cos(deg(\x))-cos(deg(2.15))))});
+    \draw[thick,blue!70!black,domain=2.15:-2.15,samples=60] plot ({\c+\x},{-0.99*sqrt(max(0,cos(deg(\x))-cos(deg(2.15))))});
+    \draw[-{Latex[length=2mm]},blue!70!black] (\c-0.05,0.75) -- (\c+0.08,0.75);
+    \draw[-{Latex[length=2mm]},blue!70!black] (\c+0.05,-0.75) -- (\c-0.08,-0.75);
+    \fill[blue!70!black] (\c,0) circle (2pt);
+  }
+  % Rotation E > mgl
+  \draw[thick,teal!70!black,domain=-3.5:9.8,samples=120,myarrow] plot (\x,{0.99*sqrt(1.8+cos(deg(\x)))});
+  \draw[thick,teal!70!black,domain=9.8:-3.5,samples=120,myarrow] plot (\x,{-0.99*sqrt(1.8+cos(deg(\x)))});
+  \draw[thick,teal!70!black,domain=-3.5:9.8,samples=120,myarrow] plot (\x,{0.99*sqrt(3.4+cos(deg(\x)))});
+  \draw[thick,teal!70!black,domain=9.8:-3.5,samples=120,myarrow] plot (\x,{-0.99*sqrt(3.4+cos(deg(\x)))});
+  % Saddles
+  \foreach \x in {-3.1416, 3.1416, 9.4248} {
+    \fill[red!75!black] (\x,0) circle (2.2pt);
+  }
+  \node[font=\small,teal!70!black,above] at (0,2.08) {转动 ($E>mgl$)};
+  \node[font=\small,red!75!black,above] at (1.8,0.95) {分界线};
+\end{tikzpicture}
+\end{center}
+
+最终结论：$\boxed{H(\theta,p_\theta)=\frac{p_\theta^2}{2ml^2}-mgl\cos\theta}$，相空间拓扑为圆柱面 $\boxed{S^1\times\mathbb{R}}$；$(2n\pi,0)$ 为稳定中心点，$((2n+1)\pi,0)$ 为不稳定鞍点；$-mgl<E<mgl$ 为摆动，$E=mgl$ 为分界线，$E>mgl$ 为转动。
+\end{solution}
+
+% 原书PDF第255页
+\begin{problem}{例题 13-11}{ex-13-11}
+质量 $m$ 的粒子在中心势场 $V(r)=-Gm/r$ 中运动。取运动平面内的极坐标，拉格朗日量为
+\[L=\frac12m(\dot r^2+r^2\dot\varphi^2)+\frac{Gm}{r}.\]
+利用角动量守恒将其化为径向单自由度问题，绘制 $(r,p_r)$ 平面上的相图。
+\end{problem}
+\begin{solution}
+1. \textbf{哈密顿量与径向约化}：广义动量为
+\[
+p_r=\frac{\partial L}{\partial\dot r}=m\dot r,\qquad
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi.
+\]
+哈密顿量为
+\[
+H=\frac{p_r^2}{2m}+\frac{p_\varphi^2}{2mr^2}-\frac{Gm}{r}.
+\]
+因为 $\varphi$ 为循环坐标，角动量 $p_\varphi=l$ 守恒。将其视为常量代入，系统约化为径向单自由度哈密顿系统：
+\[
+H(r,p_r)=\frac{p_r^2}{2m}+V_{\mathrm{eff}}(r),\qquad
+V_{\mathrm{eff}}(r)=\frac{l^2}{2mr^2}-\frac{Gm}{r}.
+\]
+
+2. \textbf{有效势与相轨迹分析}（设 $l\ne 0$，且 $G>0$、$m>0$）：
+对有效势求导：
+\[
+\frac{\dd V_{\mathrm{eff}}}{\dd r}=-\frac{l^2}{mr^3}+\frac{Gm}{r^2}=0\implies r_0=\frac{l^2}{Gm^2}.
+\]
+$r=r_0$ 为有效势的唯一极小点，极小值为
+\[
+E_{\min}=V_{\mathrm{eff}}(r_0)=-\frac{G^2m^3}{2l^2}.
+\]
+且当 $r\to 0^+$ 时 $V_{\mathrm{eff}}\to +\infty$，当 $r\to +\infty$ 时 $V_{\mathrm{eff}}\to 0^-$。由 $p_r=\pm\sqrt{2m\bigl(E-V_{\mathrm{eff}}(r)\bigr)}$ 可知：
+\begin{itemize}
+\item $E=E_{\min}$：退化为平衡点 $(r_0,0)$，对应\textbf{圆轨道}。
+\item $E_{\min}<E<0$：相轨迹是包围 $(r_0,0)$ 的闭合曲线，粒子在近心点 $r_{\min}$ 与远心点 $r_{\max}$ 之间往复运动，对应\textbf{束缚椭圆轨道}。
+\item $E=0$：相轨迹为\textbf{分界线}，有唯一转折点 $r_{\min}=r_0/2$，当 $r\to +\infty$ 时 $p_r\to 0$，对应\textbf{抛物线逃逸轨道}。
+\item $E>0$：相轨迹为开放曲线，有唯一转折点，当 $r\to +\infty$ 时 $p_r\to\pm\sqrt{2mE}$，对应\textbf{双曲线散射轨道}。
+\end{itemize}
+相流方向：由 $\dot r=p_r/m$，上半平面（$p_r>0$）向右，下半平面（$p_r<0$）向左，闭合轨迹沿\textbf{顺时针}绕行。
+
+3. \textbf{相图}（$l\ne 0$）：
+\begin{center}
+\begin{tikzpicture}[scale=0.9,
+  myarrow/.style={postaction={decorate,decoration={markings,
+    mark=at position 0.5 with {\arrow{Latex[length=2.1mm]}}}}}
+]
+  \draw[axis] (0,0) -- (7.2,0) node[right] {$r$};
+  \draw[axis] (0,-2.6) -- (0,2.7) node[above] {$p_r$};
+  \node[below left,font=\small] at (0,0) {$O$};
+  % Using V_eff(r) = 1/r^2 - 2/r, r0 = 1, E_min = -1
+  % Scale: r -> 1.5*r, p_r -> 1.1*p_r
+  % Bound orbit 1: E = -0.6 => r in [0.6125, 2.7208]
+  \draw[thick,blue!70!black,domain=0.6125:2.7208,samples=80]
+    plot ({1.5*\x},{1.1*sqrt(max(0,-0.6-1/(\x*\x)+2/\x))});
+  \draw[thick,blue!70!black,domain=2.7208:0.6125,samples=80]
+    plot ({1.5*\x},{-1.1*sqrt(max(0,-0.6-1/(\x*\x)+2/\x))});
+  % Bound orbit 2: E = -0.35 => r in [0.5535, 5.1608] -> clamp x <= 4.6
+  \draw[thick,blue!70!black,domain=0.5535:4.5,samples=90]
+    plot ({1.5*\x},{1.1*sqrt(max(0,-0.35-1/(\x*\x)+2/\x))});
+  \draw[thick,blue!70!black,domain=4.5:0.5535,samples=90]
+    plot ({1.5*\x},{-1.1*sqrt(max(0,-0.35-1/(\x*\x)+2/\x))});
+  % Parabolic E = 0 => r >= 0.5
+  \draw[thick,red!75!black,dashed,domain=0.5:4.5,samples=90,myarrow]
+    plot ({1.5*\x},{1.1*sqrt(max(0,-1/(\x*\x)+2/\x))});
+  \draw[thick,red!75!black,dashed,domain=4.5:0.5,samples=90,myarrow]
+    plot ({1.5*\x},{-1.1*sqrt(max(0,-1/(\x*\x)+2/\x))});
+  % Hyperbolic E = 0.6 => r >= 0.431
+  \draw[thick,teal!70!black,domain=0.431:4.5,samples=90,myarrow]
+    plot ({1.5*\x},{1.1*sqrt(max(0,0.6-1/(\x*\x)+2/\x))});
+  \draw[thick,teal!70!black,domain=4.5:0.431,samples=90,myarrow]
+    plot ({1.5*\x},{-1.1*sqrt(max(0,0.6-1/(\x*\x)+2/\x))});
+  % Direction arrows on bound ellipse
+  \draw[-{Latex[length=2mm]},blue!70!black] (2.0,0.67) -- (2.15,0.66);
+  \draw[-{Latex[length=2mm]},blue!70!black] (2.15,-0.66) -- (2.0,-0.67);
+  % Center point
+  \fill[blue!70!black] (1.5,0) circle (2pt) node[below,font=\small] {$r_0$};
+  \node[font=\small,teal!70!black,above] at (5.6,1.45) {$E>0$};
+  \node[font=\small,red!75!black,above] at (5.6,0.70) {$E=0$};
+  \node[font=\small,blue!70!black] at (3.0,0.32) {$E<0$};
+\end{tikzpicture}
+\end{center}
+（若 $l=0$，离心势垒消失，$V_{\mathrm{eff}}=-Gm/r$，粒子沿径向直线运动，任意能量下均可落入 $r=0$ 奇点。）
+
+\textbf{注：}按通常物理量纲，中心引力势为 $V(r)=-GMm/r$；原题中将中心天体质量 $M$ 吸收进常数（等价于取 $M=1$）记作 $V(r)=-Gm/r$，上述推导严格沿用原题记号。
+\end{solution}
+
+% 原书PDF第259页
+\begin{problem}{例题 13-12}{ex-13-12}
+质量 $m$、摆长 $l$ 的单摆顶端可以沿水平杆无摩擦地自由滑动。以顶端水平位置 $x$ 和摆角 $\theta$ 为广义坐标，其拉格朗日量为
+\[L=\frac12m\bigl(\dot x^2+l^2\dot\theta^2+2l\dot x\dot\theta\cos\theta\bigr)+mgl\cos\theta.\]
+利用劳斯方法，消去循环坐标 $x$，求剩余坐标的运动方程，并说明如何恢复 $x$ 的运动。
+\end{problem}
+\begin{solution}
+1. \textbf{循环坐标与守恒动量}：拉格朗日量不显含 $x$，故 $x$ 为循环坐标。其共轭广义动量守恒：
+\[
+p_x=\frac{\partial L}{\partial\dot x}=m(\dot x+l\dot\theta\cos\theta)=c\quad(\mbox{\songti 常数}).
+\]
+由此反解 $\dot x$：
+\[
+\dot x=\frac{c}{m}-l\dot\theta\cos\theta.
+\]
+
+2. \textbf{构造劳斯函数}：对循环坐标 $x$ 作部分勒让德变换，定义劳斯函数
+\[
+R(\theta,\dot\theta,p_x)=L-p_x\dot x.
+\]
+代入 $p_x=m(\dot x+l\dot\theta\cos\theta)$，得
+\begin{align*}
+R &= \frac12m(\dot x^2+l^2\dot\theta^2+2l\dot x\dot\theta\cos\theta)+mgl\cos\theta-m(\dot x+l\dot\theta\cos\theta)\dot x\\
+&= -\frac12m\dot x^2+\frac12ml^2\dot\theta^2+mgl\cos\theta\\
+&= -\frac12m\left(\frac{c}{m}-l\dot\theta\cos\theta\right)^2+\frac12ml^2\dot\theta^2+mgl\cos\theta\\
+&= \frac12ml^2\sin^2\theta\,\dot\theta^2+cl\cos\theta\,\dot\theta+mgl\cos\theta-\frac{c^2}{2m}.
+\end{align*}
+
+3. \textbf{剩余坐标 $\theta$ 的运动方程}：对 $\theta$ 使用欧拉--拉格朗日方程 $\frac{\dd}{\dd t}\frac{\partial R}{\partial\dot\theta}-\frac{\partial R}{\partial\theta}=0$。注意到 $cl\cos\theta\,\dot\theta=\frac{\dd}{\dd t}(cl\sin\theta)$ 是全时间导数，常数项 $-c^2/(2m)$ 亦不影响运动方程，因此
+\[
+\frac{\partial R}{\partial\dot\theta}=ml^2\sin^2\theta\,\dot\theta+cl\cos\theta,\qquad
+\frac{\partial R}{\partial\theta}=ml^2\sin\theta\cos\theta\,\dot\theta^2-cl\sin\theta\,\dot\theta-mgl\sin\theta.
+\]
+代入方程得
+\[
+ml^2\sin^2\theta\,\ddot\theta+2ml^2\sin\theta\cos\theta\,\dot\theta^2-cl\sin\theta\,\dot\theta
+-\bigl(ml^2\sin\theta\cos\theta\,\dot\theta^2-cl\sin\theta\,\dot\theta-mgl\sin\theta\bigr)=0,
+\]
+化简得
+\[
+ml^2\sin^2\theta\,\ddot\theta+ml^2\sin\theta\cos\theta\,\dot\theta^2+mgl\sin\theta=0.
+\]
+当 $\sin\theta\ne 0$ 时，两边同除以 $ml\sin\theta$，可进一步写为
+\[
+\boxed{l\sin\theta\,\ddot\theta+l\cos\theta\,\dot\theta^2+g=0.}
+\]
+（实际上，由于 $x_{\mbox{\songti 球}}=x+l\sin\theta$ 且 $p_x=m\dot x_{\mbox{\songti 球}}=c$，摆球水平分速度恒定；上述方程恰为 $\ddot y_{\mbox{\songti 球}}=-g$ 在无水平加速度下的表现。）
+
+4. \textbf{恢复 $x$ 的运动}：利用劳斯方程 $\dot x=-\partial R/\partial p_x$（即已反解的 $\dot x$ 表达式）：
+\[
+\dot x=\frac{c}{m}-l\dot\theta\cos\theta.
+\]
+求得 $\theta(t)$ 后直接对时间积分，即可恢复 $x(t)$：
+\[
+\boxed{x(t)=x_0+\frac{c}{m}(t-t_0)-l\bigl[\sin\theta(t)-\sin\theta(t_0)\bigr].}
+\]
+\end{solution}
+
+% 原书PDF第259页
+\begin{problem}{例题 13-13}{ex-13-13}
+质量 $m$ 的粒子在平面中心势 $V(r)=-\alpha/r^n$ 中运动，其中 $\alpha$ 为常数。取极坐标 $\{r,\varphi\}$，拉格朗日量为
+\[L=\frac m2(\dot r^2+r^2\dot\varphi^2)+\frac{\alpha}{r^n}.\]
+利用劳斯方法消去循环坐标，求径向运动方程，并说明如何恢复角坐标的运动。
+\end{problem}
+\begin{solution}
+1. \textbf{循环坐标与守恒动量}：拉格朗日量不显含角坐标 $\varphi$，故 $\varphi$ 是循环坐标。其共轭广义动量（角动量）守恒：
+\[
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi=l\quad(\mbox{\songti 常数}).
+\]
+反解出 $\dot\varphi$：
+\[
+\dot\varphi=\frac{l}{mr^2}.
+\]
+
+2. \textbf{构造劳斯函数}：定义劳斯函数 $R(r,\dot r,p_\varphi)=L-p_\varphi\dot\varphi$：
+\begin{align*}
+R &= \frac m2(\dot r^2+r^2\dot\varphi^2)+\frac{\alpha}{r^n}-mr^2\dot\varphi^2
+=\frac m2\dot r^2-\frac m2r^2\dot\varphi^2+\frac{\alpha}{r^n}\\
+&= \frac m2\dot r^2-\frac{l^2}{2mr^2}+\frac{\alpha}{r^n}.
+\end{align*}
+这相当于一维有效拉格朗日量 $R=\frac12m\dot r^2-V_{\mathrm{eff}}(r)$，其中 $V_{\mathrm{eff}}(r)=\frac{l^2}{2mr^2}-\frac{\alpha}{r^n}$。
+
+3. \textbf{径向运动方程}：对 $r$ 使用欧拉--拉格朗日方程 $\frac{\dd}{\dd t}\frac{\partial R}{\partial\dot r}-\frac{\partial R}{\partial r}=0$，得
+\[
+\boxed{m\ddot r=\frac{l^2}{mr^3}-\frac{n\alpha}{r^{n+1}}.}
+\]
+
+4. \textbf{恢复角坐标 $\varphi$ 的运动}：由劳斯方程 $\dot\varphi=-\partial R/\partial p_\varphi=p_\varphi/(mr^2)=l/(mr^2)$，将求出的径向解 $r(t)$ 代入并直接积分，即可恢复角坐标的运动：
+\[
+\boxed{\varphi(t)=\varphi_0+\int_{t_0}^{t}\frac{l}{mr^2(t')}\,\dd t'.}
+\]
+\end{solution}
+
+\section{课后习题}
+
+% 原书PDF第260页
+\begin{problem}{习题 13-1}{hw-13-1}
+求二元函数 $L=ax^2+2bxy+cy^2+dx+ey$（原题条件为 $ab\ne c^2$）对 $x$、$y$ 的勒让德变换。
+\end{problem}
+\begin{solution}
+1. \textbf{新变量与可逆性条件}：定义新变量
+\[
+p_x=\frac{\partial L}{\partial x}=2ax+2by+d,\qquad
+p_y=\frac{\partial L}{\partial y}=2bx+2cy+e.
+\]
+计算 $L$ 关于 $\{x,y\}$ 的黑塞矩阵：
+\[
+W=\begin{pmatrix}
+\dfrac{\partial^2L}{\partial x^2} & \dfrac{\partial^2L}{\partial x\partial y}\\[8pt]
+\dfrac{\partial^2L}{\partial y\partial x} & \dfrac{\partial^2L}{\partial y^2}
+\end{pmatrix}
+=\begin{pmatrix}
+2a & 2b\\
+2b & 2c
+\end{pmatrix},
+\qquad \det W=4(ac-b^2).
+\]
+因此，变换全局可逆的充要条件为 $ac\ne b^2$。
+
+2. \textbf{反解 $x$、$y$}：将方程组写成矩阵形式
+\[
+2\begin{pmatrix}a & b\\ b & c\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix}
+=\begin{pmatrix}p_x-d\\ p_y-e\end{pmatrix}.
+\]
+求逆得
+\[
+\begin{pmatrix}x\\ y\end{pmatrix}
+=\frac{1}{2(ac-b^2)}\begin{pmatrix}c & -b\\ -b & a\end{pmatrix}\begin{pmatrix}p_x-d\\ p_y-e\end{pmatrix},
+\]
+即
+\[
+x=\frac{c(p_x-d)-b(p_y-e)}{2(ac-b^2)},\qquad
+y=\frac{-b(p_x-d)+a(p_y-e)}{2(ac-b^2)}.
+\]
+
+3. \textbf{勒让德变换}：令 $Q(x,y)=ax^2+2bxy+cy^2$，注意到 $p_x-d=2ax+2by$、$p_y-e=2bx+2cy$，故 $(p_x-d)x+(p_y-e)y=2Q(x,y)$。于是
+\begin{align*}
+H(p_x,p_y) &= p_xx+p_yy-L\\
+&= (p_x-d)x+(p_y-e)y-Q(x,y)\\
+&= \frac12\bigl[(p_x-d)x+(p_y-e)y\bigr]\\
+&= \frac{c(p_x-d)^2-2b(p_x-d)(p_y-e)+a(p_y-e)^2}{4(ac-b^2)}.
+\end{align*}
+
+最终结果为（在 $ac\ne b^2$ 条件下）：
+\[
+\boxed{H(p_x,p_y)=\frac{c(p_x-d)^2-2b(p_x-d)(p_y-e)+a(p_y-e)^2}{4(ac-b^2)}.}
+\]
+
+\textbf{注：}原题所给条件“$ab\ne c^2$”为印刷笔误，由黑塞矩阵行列式 $\det W=4(ac-b^2)$ 可知，正确的非奇异条件应为 $ac\ne b^2$。
+\end{solution}
+
+% 原书PDF第260页
+\begin{problem}{习题 13-2}{hw-13-2}
+考虑函数
+\[L=\frac12(q^1v^2-q^2v^1)-V(q^1,q^2),\]
+其中 $\{q^1,q^2\}$ 为被动变量，$\{v^1,v^2\}$ 为主动变量，$V$ 为任意函数。
+（1）分析 $L$ 对 $\{v^1,v^2\}$ 的黑塞矩阵，判断系统是奇异还是正规；（2）定义 $p_1=\partial L/\partial v^1$、$p_2=\partial L/\partial v^2$，求 $\{q^1,q^2,p_1,p_2\}$ 之间的约束关系。
+\end{problem}
+\begin{solution}
+（1）\textbf{黑塞矩阵与奇异性判断}：由于 $L$ 对主动变量 $\{v^1,v^2\}$ 至多为一次线性函数，其关于 $\{v^1,v^2\}$ 的一阶偏导数与 $\{v^1,v^2\}$ 无关，所有二阶偏导数恒为零：
+\[
+W=\begin{pmatrix}
+\dfrac{\partial^2L}{\partial (v^1)^2} & \dfrac{\partial^2L}{\partial v^1\partial v^2}\\[8pt]
+\dfrac{\partial^2L}{\partial v^2\partial v^1} & \dfrac{\partial^2L}{\partial (v^2)^2}
+\end{pmatrix}
+=\begin{pmatrix}
+0 & 0\\
+0 & 0
+\end{pmatrix}.
+\]
+显然 $\det W=0$ 且 $\operatorname{rank}(W)=0$，因此系统是\textbf{奇异（完全退化）}的，无法由动量反解出任何主动变量。
+
+（2）\textbf{约束关系}：计算广义动量：
+\[
+p_1=\frac{\partial L}{\partial v^1}=-\frac12q^2,\qquad
+p_2=\frac{\partial L}{\partial v^2}=\frac12q^1.
+\]
+由于黑塞矩阵的秩为 $0$，存在 $2-0=2$ 个独立的初级约束：
+\[
+\boxed{\phi_1(q,p)=p_1+\frac12q^2=0,\qquad \phi_2(q,p)=p_2-\frac12q^1=0.}
+\]
+（该模型可视为一维谐振子或最低朗道能级粒子在相空间上的一阶作用量形式，说明 $q^1$ 与 $q^2$ 本身互为正则共轭变量。）
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-3}{hw-13-3}
+考虑例题 4-4 中竖直平面内的双摆：两根无质量摆杆的长度为 $l_1$、$l_2$，两个质点质量为 $m_1$、$m_2$，摆角 $\theta_1$、$\theta_2$ 均从竖直向下方向量起。求系统的哈密顿量与哈密顿正则方程。
+\end{problem}
+\begin{solution}
+1. \textbf{拉格朗日量}：取固定悬点为原点，$y$ 轴竖直向上，两质点坐标为
+\[
+x_1=l_1\sin\theta_1,\quad y_1=-l_1\cos\theta_1;\qquad
+x_2=l_1\sin\theta_1+l_2\sin\theta_2,\quad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.
+\]
+系统的动能和势能分别为
+\[
+T=\frac12(m_1+m_2)l_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2),
+\]
+\[
+V=-(m_1+m_2)gl_1\cos\theta_1-m_2gl_2\cos\theta_2.
+\]
+故 $L=T-V$。
+
+2. \textbf{广义动量与速度反解}：记 $\Delta=\theta_1-\theta_2$，则
+\[
+p_1=\frac{\partial L}{\partial\dot\theta_1}=(m_1+m_2)l_1^2\dot\theta_1+m_2l_1l_2\cos\Delta\,\dot\theta_2,
+\]
+\[
+p_2=\frac{\partial L}{\partial\dot\theta_2}=m_2l_1l_2\cos\Delta\,\dot\theta_1+m_2l_2^2\dot\theta_2.
+\]
+系数矩阵（质量矩阵）为
+\[
+M=\begin{pmatrix}
+(m_1+m_2)l_1^2 & m_2l_1l_2\cos\Delta\\
+m_2l_1l_2\cos\Delta & m_2l_2^2
+\end{pmatrix},
+\]
+其行列式为
+\[
+\det M=m_2l_1^2l_2^2\bigl[(m_1+m_2)-m_2\cos^2\Delta\bigr]=m_2l_1^2l_2^2\bigl(m_1+m_2\sin^2\Delta\bigr)>0.
+\]
+记 $D=m_1+m_2\sin^2\Delta$，求逆反解出角速度：
+\[
+\dot\theta_1=\frac{l_2p_1-l_1p_2\cos\Delta}{l_1^2l_2D},\qquad
+\dot\theta_2=\frac{(m_1+m_2)l_1p_2-m_2l_2p_1\cos\Delta}{m_2l_1l_2^2D}.
+\]
+
+3. \textbf{哈密顿量}：因 $L$ 中 $T$ 为速度二次齐次函数且 $V$ 不含速度，有 $H=T+V=\frac12(p_1\dot\theta_1+p_2\dot\theta_2)+V$，代入得
+\[
+\boxed{H=\frac{m_2l_2^2p_1^2+(m_1+m_2)l_1^2p_2^2-2m_2l_1l_2p_1p_2\cos(\theta_1-\theta_2)}{2m_2l_1^2l_2^2\bigl[m_1+m_2\sin^2(\theta_1-\theta_2)\bigr]}-(m_1+m_2)gl_1\cos\theta_1-m_2gl_2\cos\theta_2.}
+\]
+
+4. \textbf{哈密顿正则方程}：记
+\[
+C_1=\frac{p_1p_2\sin(\theta_1-\theta_2)}{l_1l_2\bigl[m_1+m_2\sin^2(\theta_1-\theta_2)\bigr]},
+\]
+\[
+C_2=\frac{m_2l_2^2p_1^2+(m_1+m_2)l_1^2p_2^2-2m_2l_1l_2p_1p_2\cos(\theta_1-\theta_2)}{2l_1^2l_2^2\bigl[m_1+m_2\sin^2(\theta_1-\theta_2)\bigr]^2}\sin\bigl(2(\theta_1-\theta_2)\bigr).
+\]
+由于 $\partial H_{\mathrm{kin}}/\partial\Delta=C_1-C_2$（其中 $\partial D/\partial\Delta=m_2\sin(2\Delta)$），可得哈密顿正则方程为
+\begin{align*}
+\dot\theta_1 &= \frac{l_2p_1-l_1p_2\cos(\theta_1-\theta_2)}{l_1^2l_2\bigl[m_1+m_2\sin^2(\theta_1-\theta_2)\bigr]},\\[4pt]
+\dot\theta_2 &= \frac{(m_1+m_2)l_1p_2-m_2l_2p_1\cos(\theta_1-\theta_2)}{m_2l_1l_2^2\bigl[m_1+m_2\sin^2(\theta_1-\theta_2)\bigr]},\\[4pt]
+\dot p_1 &= -C_1+C_2-(m_1+m_2)gl_1\sin\theta_1,\\[4pt]
+\dot p_2 &= C_1-C_2-m_2gl_2\sin\theta_2.
+\end{align*}
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-4}{hw-13-4}
+考虑例题 4-5 中顶端可沿水平杆无摩擦自由滑动的单摆：摆长 $l$，摆球质量 $m$，摆杆质量忽略，取顶端的水平坐标 $x$ 和相对竖直向下的摆角 $\theta$ 为广义坐标。求系统的哈密顿量和哈密顿正则方程。
+\end{problem}
+\begin{solution}
+1. \textbf{拉格朗日量}：摆球坐标为 $x_b=x+l\sin\theta$、$y_b=-l\cos\theta$，因此
+\[
+L=\frac12m\bigl(\dot x^2+l^2\dot\theta^2+2l\dot x\dot\theta\cos\theta\bigr)+mgl\cos\theta.
+\]
+
+2. \textbf{广义动量与速度反解}：
+\[
+p_x=\frac{\partial L}{\partial\dot x}=m(\dot x+l\dot\theta\cos\theta),\qquad
+p_\theta=\frac{\partial L}{\partial\dot\theta}=ml^2\dot\theta+ml\dot x\cos\theta.
+\]
+质量矩阵 $M=\begin{pmatrix}m & ml\cos\theta\\ ml\cos\theta & ml^2\end{pmatrix}$，其行列式 $\det M=m^2l^2\sin^2\theta$。在 $\sin\theta\ne 0$ 时求逆得
+\[
+\dot x=\frac{lp_x-p_\theta\cos\theta}{ml\sin^2\theta},\qquad
+\dot\theta=\frac{p_\theta-lp_x\cos\theta}{ml^2\sin^2\theta}.
+\]
+
+3. \textbf{哈密顿量}：由 $H=T+V=\frac12(p_x\dot x+p_\theta\dot\theta)+V$，得
+\[
+\boxed{H=\frac{l^2p_x^2+p_\theta^2-2lp_xp_\theta\cos\theta}{2ml^2\sin^2\theta}-mgl\cos\theta.}
+\]
+
+4. \textbf{哈密顿正则方程}：由 $\dot q_i=\partial H/\partial p_i$、$\dot p_i=-\partial H/\partial q_i$ 得
+\begin{align*}
+\dot x &= \frac{lp_x-p_\theta\cos\theta}{ml\sin^2\theta}, &
+\dot p_x &= 0,\\[4pt]
+\dot\theta &= \frac{p_\theta-lp_x\cos\theta}{ml^2\sin^2\theta}, &
+\dot p_\theta &= -\frac{p_xp_\theta}{ml\sin\theta}+\frac{\bigl(l^2p_x^2+p_\theta^2-2lp_xp_\theta\cos\theta\bigr)\cos\theta}{ml^2\sin^3\theta}-mgl\sin\theta.
+\end{align*}
+（注：由于顶端质量忽略不计，在 $\theta=0,\pi$ 处质量矩阵奇异，表示无质量滑块不能单独承受竖直方向以外的约束反力突变。）
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-5}{hw-13-5}
+已知某系统的广义坐标为 $x$、$y$、$z$，拉格朗日量为
+\[L=a\dot x^2+b\frac{\dot y^2}{x}+c\dot x\dot y+fy^2\dot x\dot z+g\dot y^2-k\sqrt{x^2+y^2},\]
+其中 $a$、$b$、$c$、$f$、$g$、$k$ 均为常数。（1）求该系统的哈密顿量和哈密顿正则方程；（2）求系统的运动常数。
+\end{problem}
+\begin{solution}
+（1）\textbf{广义动量}：分别对 $\dot x$、$\dot y$、$\dot z$ 求偏导，得
+\[
+p_x=2a\dot x+c\dot y+fy^2\dot z,\qquad
+p_y=c\dot x+2\left(\frac{b}{x}+g\right)\dot y,\qquad
+p_z=fy^2\dot x.
+\]
+记 $B(x)=\frac{b}{x}+g$。在非奇异区域（$f\ne 0$、$y\ne 0$、$B(x)\ne 0$）内，由第三式立即反解出 $\dot x$，再依次解出 $\dot y$、$\dot z$：
+\[
+\dot x=\frac{p_z}{fy^2},\qquad
+\dot y=\frac{1}{2B(x)}\left(p_y-\frac{cp_z}{fy^2}\right),
+\]
+\[
+\dot z=\frac{p_x}{fy^2}-\frac{2ap_z}{f^2y^4}-\frac{c}{2fy^2B(x)}\left(p_y-\frac{cp_z}{fy^2}\right).
+\]
+
+\textbf{哈密顿量}：因 $L$ 中速度项是二次齐次函数，势能 $V=k\sqrt{x^2+y^2}$ 与速度无关，故 $H=\frac12(p_x\dot x+p_y\dot y+p_z\dot z)+V$。直接代入：
+\begin{align*}
+p_x\dot x+p_y\dot y+p_z\dot z
+&= \frac{2p_xp_z}{fy^2}-\frac{2ap_z^2}{f^2y^4}+\frac{1}{2B(x)}\left(p_y-\frac{cp_z}{fy^2}\right)\left[p_y-\frac{cp_z}{fy^2}\right]\\
+&= \frac{2p_xp_z}{fy^2}-\frac{2ap_z^2}{f^2y^4}+\frac{1}{2B(x)}\left(p_y-\frac{cp_z}{fy^2}\right)^2.
+\end{align*}
+因此哈密顿量为
+\[
+\boxed{H=\frac{p_xp_z}{fy^2}-\frac{ap_z^2}{f^2y^4}+\frac{1}{4\left(\frac{b}{x}+g\right)}\left(p_y-\frac{cp_z}{fy^2}\right)^2+k\sqrt{x^2+y^2}.}
+\]
+
+\textbf{哈密顿正则方程}：
+\begin{align*}
+\dot x &= \frac{p_z}{fy^2},\\[4pt]
+\dot y &= \frac{1}{2\left(\frac{b}{x}+g\right)}\left(p_y-\frac{cp_z}{fy^2}\right),\\[4pt]
+\dot z &= \frac{p_x}{fy^2}-\frac{2ap_z}{f^2y^4}-\frac{c}{2fy^2\left(\frac{b}{x}+g\right)}\left(p_y-\frac{cp_z}{fy^2}\right),\\[4pt]
+\dot p_x &= -\frac{b}{4x^2\left(\frac{b}{x}+g\right)^2}\left(p_y-\frac{cp_z}{fy^2}\right)^2-\frac{kx}{\sqrt{x^2+y^2}},\\[4pt]
+\dot p_y &= \frac{2p_xp_z}{fy^3}-\frac{4ap_z^2}{f^2y^5}-\frac{cp_z}{fy^3\left(\frac{b}{x}+g\right)}\left(p_y-\frac{cp_z}{fy^2}\right)-\frac{ky}{\sqrt{x^2+y^2}},\\[4pt]
+\dot p_z &= 0.
+\end{align*}
+
+（2）\textbf{运动常数}：
+\begin{itemize}
+\item 由于 $z$ 是循环坐标（$\partial H/\partial z=0$），广义动量
+\[
+\boxed{p_z=fy^2\dot x=\mbox{\songti 常数}}
+\]
+是一个运动常数。
+\item 由于拉格朗日量和哈密顿量都不显含时间（$\partial H/\partial t=0$），哈密顿量本身（即广义能量）
+\[
+\boxed{H=E=\mbox{\songti 常数}}
+\]
+也是一个运动常数。
+\end{itemize}
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-6}{hw-13-6}
+某单自由度系统的运动方程为 $\dot q=q^2+qp$、$\dot p=p^2-qp$。利用哈密顿系统的可积性条件
+\[\frac{\partial\dot q}{\partial q}=-\frac{\partial\dot p}{\partial p}\]
+判断它是否为哈密顿系统。
+\end{problem}
+\begin{solution}
+分别计算两个偏导数：
+\[
+\frac{\partial\dot q}{\partial q}=\frac{\partial}{\partial q}(q^2+qp)=2q+p,
+\]
+\[
+-\frac{\partial\dot p}{\partial p}=-\frac{\partial}{\partial p}(p^2-qp)=-(2p-q)=q-2p.
+\]
+显然 $\frac{\partial\dot q}{\partial q}\ne-\frac{\partial\dot p}{\partial p}$（相流散度 $\frac{\partial\dot q}{\partial q}+\frac{\partial\dot p}{\partial p}=q+3p\not\equiv 0$，不满足刘维尔定理的相空间面积守恒条件）。
+
+最终结论：该系统\textbf{不是哈密顿系统}。
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-7}{hw-13-7}
+某单自由度系统的运动方程为 $\dot q=p$、$\dot p=-\omega^2q-2\lambda p$，其中 $\omega$、$\lambda$ 为常数。
+（1）利用 $\partial\dot q/\partial q=-\partial\dot p/\partial p$ 判断其是否为哈密顿系统；（2）引入新变量 $Q=q$、$P=pe^{2\lambda t}$，求 $Q$、$P$ 的运动方程，判断其是否为哈密顿系统，并求相应的哈密顿量。
+\end{problem}
+\begin{solution}
+（1）计算两个偏导数：
+\[
+\frac{\partial\dot q}{\partial q}=0,\qquad -\frac{\partial\dot p}{\partial p}=2\lambda.
+\]
+当 $\lambda\ne 0$ 时，两者不相等，故系统在 $(q,p)$ 变量下\textbf{不是哈密顿系统}（当 $\lambda=0$ 时是哈密顿系统）。
+
+（2）由变换 $Q=q$、$P=pe^{2\lambda t}$ 可知 $q=Q$、$p=Pe^{-2\lambda t}$。对时间求导：
+\[
+\dot Q=\dot q=p=Pe^{-2\lambda t},
+\]
+\[
+\dot P=\dot pe^{2\lambda t}+2\lambda pe^{2\lambda t}=(-\omega^2q-2\lambda p+2\lambda p)e^{2\lambda t}=-\omega^2Qe^{2\lambda t}.
+\]
+检验可积性条件：
+\[
+\frac{\partial\dot Q}{\partial Q}=0,\qquad -\frac{\partial\dot P}{\partial P}=0.
+\]
+满足 $\partial\dot Q/\partial Q=-\partial\dot P/\partial P$，因此在 $(Q,P)$ 变量下\textbf{是哈密顿系统}。
+
+由正则方程求哈密顿量 $H(t,Q,P)$：
+\[
+\frac{\partial H}{\partial P}=\dot Q=Pe^{-2\lambda t}\implies H=\frac12P^2e^{-2\lambda t}+f(t,Q).
+\]
+再代入第二式：
+\[
+\frac{\partial H}{\partial Q}=\frac{\partial f}{\partial Q}=-\dot P=\omega^2Qe^{2\lambda t}\implies f(t,Q)=\frac12\omega^2Q^2e^{2\lambda t}+C(t).
+\]
+略去不影响运动方程的纯时间函数 $C(t)$，得
+\[
+\boxed{H(t,Q,P)=\frac12P^2e^{-2\lambda t}+\frac12\omega^2Q^2e^{2\lambda t}.}
+\]
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-8}{hw-13-8}
+某单自由度系统的运动方程为 $\dot q=aq+bp$、$\dot p=cq+dp$。
+（1）利用哈密顿系统的可积性条件 $\partial\dot q/\partial q=-\partial\dot p/\partial p$，求常数 $a$、$b$、$c$、$d$ 满足什么条件时系统为哈密顿系统；（2）求对应的哈密顿量。
+\end{problem}
+\begin{solution}
+（1）计算偏导数：
+\[
+\frac{\partial\dot q}{\partial q}=a,\qquad -\frac{\partial\dot p}{\partial p}=-d.
+\]
+因此可积性条件给出
+\[
+\boxed{a+d=0}\quad(\text{i.e., }d=-a).
+\]
+（这等价于线性系统系数矩阵 $\begin{pmatrix}a & b\\ c & d\end{pmatrix}$ 的迹为零。）
+
+（2）在 $d=-a$ 的条件下，正则方程要求
+\[
+\frac{\partial H}{\partial p}=aq+bp,\qquad \frac{\partial H}{\partial q}=-(cq-ap)=-cq+ap.
+\]
+对第一式关于 $p$ 积分得
+\[
+H(q,p)=aqp+\frac12bp^2+f(q).
+\]
+代入第二式：
+\[
+ap+f'(q)=-cq+ap\implies f'(q)=-cq\implies f(q)=-\frac12cq^2+C.
+\]
+略去无关常数 $C$，对应的哈密顿量为
+\[
+\boxed{H(q,p)=\frac12bp^2+aqp-\frac12cq^2.}
+\]
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-9}{hw-13-9}
+某相对论性粒子在标量势场中的拉格朗日量为
+\[L=-mc^2e^{\Phi(t,\vec x)}\sqrt{1-\frac{\vec v^{\,2}}{c^2}},\qquad \Phi(t,\vec x)=\frac{V(t,\vec x)}{mc^2}.\]
+（1）求粒子的哈密顿量和哈密顿正则方程；（2）求非相对论极限 $|V|\ll mc^2$、$|\vec p|\ll mc$ 下哈密顿量的领头阶近似。
+\end{problem}
+\begin{solution}
+（1）\textbf{广义动量与哈密顿量}：
+\[
+\vec p=\frac{\partial L}{\partial\vec v}=\frac{me^{\Phi}\vec v}{\sqrt{1-\vec v^{\,2}/c^2}}.
+\]
+两边平方得
+\[
+\vec p^{\,2}\left(1-\frac{\vec v^{\,2}}{c^2}\right)=m^2c^2e^{2\Phi}\frac{\vec v^{\,2}}{c^2}\implies
+\frac{\vec v^{\,2}}{c^2}=\frac{\vec p^{\,2}}{\vec p^{\,2}+m^2c^2e^{2\Phi}},
+\]
+从而
+\[
+\sqrt{1-\frac{\vec v^{\,2}}{c^2}}=\frac{mce^{\Phi}}{\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi}}},\qquad
+\vec v=\frac{c\vec p}{\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi}}}.
+\]
+作勒让德变换得哈密顿量：
+\[
+H(t,\vec x,\vec p)=\vec p\cdot\vec v-L
+=\frac{c\vec p^{\,2}+m^2c^3e^{2\Phi}}{\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi}}}
+=c\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi(t,\vec x)}}.
+\]
+即
+\[
+\boxed{H(t,\vec x,\vec p)=\sqrt{m^2c^4e^{2V(t,\vec x)/(mc^2)}+c^2\vec p^{\,2}}.}
+\]
+\textbf{哈密顿正则方程}：
+\[
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{c^2\vec p}{H}=\frac{c\vec p}{\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi}}},
+\]
+\[
+\dot{\vec p}=-\frac{\partial H}{\partial\vec x}=-\frac{m^2c^4e^{2\Phi}\nabla\Phi}{H}=-\frac{mc^2e^{2\Phi}}{\sqrt{\vec p^{\,2}+m^2c^2e^{2\Phi}}}\nabla V.
+\]
+
+（2）\textbf{非相对论极限}：当 $|V|\ll mc^2$（即 $|\Phi|\ll 1$）且 $|\vec p|\ll mc$ 时，将 $e^{2\Phi}$ 展开至一阶：$e^{2\Phi}=1+2\Phi+O(\Phi^2)$，代入哈密顿量得
+\[
+H=mc^2\sqrt{1+2\Phi+\frac{\vec p^{\,2}}{m^2c^2}+O(\Phi^2)}
+\approx mc^2\left(1+\Phi+\frac{\vec p^{\,2}}{2m^2c^2}\right)
+=mc^2+\frac{\vec p^{\,2}}{2m}+V(t,\vec x).
+\]
+领头阶近似为
+\[
+\boxed{H\approx mc^2+\frac{\vec p^{\,2}}{2m}+V(t,\vec x).}
+\]
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-10}{hw-13-10}
+质量 $m$、电荷 $e$ 的粒子在电磁场中的拉格朗日量为
+\[L=-mc^2\sqrt{1-\frac{\vec v^{\,2}}{c^2}}-e\phi(t,\vec x)+\frac ec\vec A(t,\vec x)\cdot\vec v,\]
+其中采用高斯单位制。
+（1）求粒子的哈密顿量与哈密顿正则方程；（2）由哈密顿正则方程得到等价的关于 $\vec x$ 的二阶微分方程；（3）求非相对论极限（原题记为 $|\vec p|\ll mc$）下哈密顿量的领头阶近似。
+\end{problem}
+\begin{solution}
+（1）\textbf{广义动量与哈密顿量}：正则动量为
+\[
+\vec p=\frac{\partial L}{\partial\vec v}=\frac{m\vec v}{\sqrt{1-\vec v^{\,2}/c^2}}+\frac{e}{c}\vec A.
+\]
+引入机械动量 $\vec\pi=\vec p-\frac{e}{c}\vec A=\frac{m\vec v}{\sqrt{1-\vec v^{\,2}/c^2}}$，仿照例题 13-5 反解得
+\[
+\vec v=\frac{c\vec\pi}{\sqrt{\vec\pi^{\,2}+m^2c^2}},\qquad
+\sqrt{1-\frac{\vec v^{\,2}}{c^2}}=\frac{mc}{\sqrt{\vec\pi^{\,2}+m^2c^2}}.
+\]
+作勒让德变换：
+\[
+H=\vec p\cdot\vec v-L=\left(\vec\pi+\frac{e}{c}\vec A\right)\cdot\vec v+mc^2\sqrt{1-\frac{\vec v^{\,2}}{c^2}}+e\phi-\frac{e}{c}\vec A\cdot\vec v
+=c\sqrt{\vec\pi^{\,2}+m^2c^2}+e\phi.
+\]
+即
+\[
+\boxed{H(t,\vec x,\vec p)=c\sqrt{\left(\vec p-\frac{e}{c}\vec A(t,\vec x)\right)^2+m^2c^2}+e\phi(t,\vec x).}
+\]
+\textbf{哈密顿正则方程}：
+\[
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{c\left(\vec p-\frac{e}{c}\vec A\right)}{\sqrt{\left(\vec p-\frac{e}{c}\vec A\right)^2+m^2c^2}}=\vec v,
+\]
+对第 $i$ 个分量，
+\[
+\dot p_i=-\frac{\partial H}{\partial x_i}=-e\frac{\partial\phi}{\partial x_i}+\frac{e}{c}\frac{c\pi_j}{\sqrt{\vec\pi^{\,2}+m^2c^2}}\frac{\partial A_j}{\partial x_i}
+=-e\frac{\partial\phi}{\partial x_i}+\frac{e}{c}v_j\frac{\partial A_j}{\partial x_i}.
+\]
+写成矢量形式（利用恒等式 $\nabla(\vec v\cdot\vec A)=(\vec v\cdot\nabla)\vec A+\vec v\times(\nabla\times\vec A)$，其中 $\nabla$ 不对 $\vec v$ 求导）：
+\[
+\dot{\vec p}=-e\nabla\phi+\frac{e}{c}\bigl[(\vec v\cdot\nabla)\vec A+\vec v\times(\nabla\times\vec A)\bigr].
+\]
+
+（2）\textbf{等价的二阶微分方程（洛伦兹力方程）}：对机械动量 $\vec\pi=\vec p-\frac{e}{c}\vec A(t,\vec x)$ 求全时间导数：
+\[
+\frac{\dd\vec\pi}{\dd t}=\dot{\vec p}-\frac{e}{c}\frac{\dd\vec A}{\dd t}
+=\dot{\vec p}-\frac{e}{c}\left[\frac{\partial\vec A}{\partial t}+(\vec v\cdot\nabla)\vec A\right].
+\]
+将 $\dot{\vec p}$ 代入，对流导数项 $\frac{e}{c}(\vec v\cdot\nabla)\vec A$ 恰好抵消：
+\[
+\frac{\dd\vec\pi}{\dd t}=e\left(-\nabla\phi-\frac{1}{c}\frac{\partial\vec A}{\partial t}\right)+\frac{e}{c}\vec v\times(\nabla\times\vec A)=e\left(\vec E+\frac{1}{c}\vec v\times\vec B\right),
+\]
+其中 $\vec E=-\nabla\phi-\frac{1}{c}\frac{\partial\vec A}{\partial t}$、$\vec B=\nabla\times\vec A$。再将 $\vec\pi=\frac{m\dot{\vec x}}{\sqrt{1-\dot{\vec x}^{\,2}/c^2}}$ 代入，即得
+\[
+\boxed{\frac{\dd}{\dd t}\left(\frac{m\dot{\vec x}}{\sqrt{1-\dot{\vec x}^{\,2}/c^2}}\right)=e\left(\vec E+\frac{1}{c}\dot{\vec x}\times\vec B\right).}
+\]
+
+（3）\textbf{非相对论极限}：在 $|\vec p-\frac{e}{c}\vec A|\ll mc$ 下展开平方根：
+\[
+H=mc^2\sqrt{1+\frac{\left(\vec p-\frac{e}{c}\vec A\right)^2}{m^2c^2}}+e\phi
+\approx mc^2+\frac{1}{2m}\left(\vec p-\frac{e}{c}\vec A\right)^2+e\phi.
+\]
+即
+\[
+\boxed{H\approx mc^2+\frac{1}{2m}\left(\vec p-\frac{e}{c}\vec A\right)^2+e\phi.}
+\]
+
+\textbf{注：}非相对论近似严格而言要求机械动量满足 $\left|\vec p-\frac{e}{c}\vec A\right|\ll mc$（而非仅规范相关的正则动量 $|\vec p|\ll mc$），因为只有前者具有规范不变性且直接对应 $|\vec v|\ll c$。
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-11}{hw-13-11}
+某系统的哈密顿量为
+\[H=\frac{\vec p^{\,2}}{2m}+\vec A(\vec x)\cdot\vec p+V(\vec x),\]
+其中 $\vec x$ 为坐标，$\vec p$ 为共轭动量，$\vec A$ 为外矢量场。
+（1）求系统的拉格朗日量；（2）求哈密顿正则方程；（3）若 $\vec A(\vec x)=\vec a$ 为常矢量，$V(\vec x)=-\vec f\cdot\vec x$ 且 $\vec f$ 为常矢量，求初始条件 $\vec x(0)=0$、$\vec p(0)=0$ 下的解。
+\end{problem}
+\begin{solution}
+（1）\textbf{拉格朗日量}：由第一组正则方程得
+\[
+\dot{\vec x}=\frac{\partial H}{\partial\vec p}=\frac{\vec p}{m}+\vec A(\vec x)
+\implies \vec p=m\bigl(\dot{\vec x}-\vec A(\vec x)\bigr).
+\]
+作逆勒让德变换：
+\begin{align*}
+L(\vec x,\dot{\vec x}) &= \vec p\cdot\dot{\vec x}-H\\
+&= \vec p\cdot\left(\frac{\vec p}{m}+\vec A\right)-\left(\frac{\vec p^{\,2}}{2m}+\vec A\cdot\vec p+V\right)\\
+&= \frac{\vec p^{\,2}}{2m}-V(\vec x)\\
+&= \frac12m\bigl(\dot{\vec x}-\vec A(\vec x)\bigr)^2-V(\vec x).
+\end{align*}
+即
+\[
+\boxed{L=\frac12m\bigl(\dot{\vec x}-\vec A(\vec x)\bigr)^2-V(\vec x).}
+\]
+
+（2）\textbf{哈密顿正则方程}：
+\[
+\boxed{\dot{\vec x}=\frac{\vec p}{m}+\vec A(\vec x),\qquad
+\dot p_i=-\vec p\cdot\frac{\partial\vec A}{\partial x_i}-\frac{\partial V}{\partial x_i}.}
+\]
+
+（3）\textbf{常矢量场下的解}：当 $\vec A(\vec x)=\vec a$、$V(\vec x)=-\vec f\cdot\vec x$ 时，正则方程化为
+\[
+\dot{\vec x}=\frac{\vec p}{m}+\vec a,\qquad \dot{\vec p}=\vec f.
+\]
+对第二式积分并代入 $\vec p(0)=\vec 0$，得
+\[
+\vec p(t)=\vec ft.
+\]
+代入第一式并积分，利用 $\vec x(0)=\vec 0$，得
+\[
+\dot{\vec x}=\frac{\vec f}{m}t+\vec a\implies \vec x(t)=\vec at+\frac{\vec f}{2m}t^2.
+\]
+最终解为：
+\[
+\boxed{\vec x(t)=\vec at+\frac{\vec f}{2m}t^2,\qquad \vec p(t)=\vec ft.}
+\]
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-12}{hw-13-12}
+某单自由度系统的拉格朗日量为
+\[L=\frac12\cos^2(\omega t)\dot q^2-\frac12\omega\sin(2\omega t)q\dot q-\frac12\omega^2\cos(2\omega t)q^2.\]
+（1）求哈密顿量 $H$ 和哈密顿正则方程；（2）$H$ 是否为运动积分？（3）引入新变量 $\widetilde q=\cos(\omega t)q$，求用新变量表达的拉格朗日量 $\widetilde L$；（4）求 $\widetilde L$ 对应的哈密顿量 $\widetilde H$，说明其描述什么物理系统；（5）证明两者的哈密顿正则方程等价，即可相互导出。
+\end{problem}
+\begin{solution}
+（1）\textbf{哈密顿量与正则方程}：共轭动量为
+\[
+p=\frac{\partial L}{\partial\dot q}=\cos^2(\omega t)\dot q-\frac12\omega\sin(2\omega t)q.
+\]
+在 $\cos(\omega t)\ne 0$ 时反解 $\dot q$（利用 $\sin(2\omega t)=2\sin(\omega t)\cos(\omega t)$）：
+\[
+\dot q=\frac{p}{\cos^2(\omega t)}+\omega\tan(\omega t)q.
+\]
+作勒让德变换：
+\begin{align*}
+H(t,q,p) &= p\dot q-L=\frac12\cos^2(\omega t)\dot q^2+\frac12\omega^2\cos(2\omega t)q^2\\
+&= \frac12\left[\frac{p}{\cos(\omega t)}+\omega\sin(\omega t)q\right]^2+\frac12\omega^2\cos(2\omega t)q^2\\
+&= \frac{p^2}{2\cos^2(\omega t)}+\omega\tan(\omega t)\,pq+\frac12\omega^2\bigl[\sin^2(\omega t)+\cos(2\omega t)\bigr]q^2.
+\end{align*}
+利用三角恒等式 $\sin^2(\omega t)+\cos(2\omega t)=\cos^2(\omega t)$，化简得
+\[
+\boxed{H(t,q,p)=\frac{p^2}{2\cos^2(\omega t)}+\omega\tan(\omega t)\,pq+\frac12\omega^2\cos^2(\omega t)\,q^2.}
+\]
+正则方程为
+\[
+\boxed{\dot q=\frac{p}{\cos^2(\omega t)}+\omega\tan(\omega t)\,q,\qquad
+\dot p=-\omega\tan(\omega t)\,p-\omega^2\cos^2(\omega t)\,q.}
+\]
+
+（2）因为 $\frac{\dd H}{\dd t}=\frac{\partial H}{\partial t}\ne 0$（哈密顿量显含时间 $t$），所以 $H$ \textbf{不是运动积分}。
+
+（3）\textbf{新变量下的拉格朗日量}：令 $\widetilde q=\cos(\omega t)q$，则
+\[
+\dot{\widetilde q}=\cos(\omega t)\dot q-\omega\sin(\omega t)q.
+\]
+计算 $\frac12\dot{\widetilde q}^2$：
+\[
+\frac12\dot{\widetilde q}^2=\frac12\cos^2(\omega t)\dot q^2-\frac12\omega\sin(2\omega t)q\dot q+\frac12\omega^2\sin^2(\omega t)q^2.
+\]
+与 $L$ 比较得
+\[
+L=\frac12\dot{\widetilde q}^2-\frac12\omega^2\bigl[\sin^2(\omega t)+\cos(2\omega t)\bigr]q^2
+=\frac12\dot{\widetilde q}^2-\frac12\omega^2\cos^2(\omega t)q^2
+=\frac12\dot{\widetilde q}^2-\frac12\omega^2\widetilde q^2.
+\]
+故
+\[
+\boxed{\widetilde L(\widetilde q,\dot{\widetilde q})=\frac12\dot{\widetilde q}^2-\frac12\omega^2\widetilde q^2.}
+\]
+
+（4）\textbf{新变量下的哈密顿量}：$\widetilde p=\frac{\partial\widetilde L}{\partial\dot{\widetilde q}}=\dot{\widetilde q}$，因此
+\[
+\boxed{\widetilde H(\widetilde q,\widetilde p)=\frac12\widetilde p^2+\frac12\omega^2\widetilde q^2.}
+\]
+它描述的是质量为 $m=1$、固有角频率为 $\omega$ 的\textbf{一维简谐振子}（$\widetilde H$ 守恒）。
+
+（5）\textbf{正则方程等价性证明}：新变量的正则方程为
+\[
+\dot{\widetilde q}=\widetilde p,\qquad \dot{\widetilde p}=-\omega^2\widetilde q.
+\]
+注意到新旧变量之间的变换关系为
+\[
+\widetilde q=\cos(\omega t)q,\qquad \widetilde p=\frac{p}{\cos(\omega t)}.
+\]
+（实际上，由 $p=\cos^2(\omega t)\dot q-\omega\sin(\omega t)\cos(\omega t)q=\cos(\omega t)\dot{\widetilde q}=\cos(\omega t)\widetilde p$ 可直接看出。）
+\begin{itemize}
+\item \textbf{由 $(q,p)$ 方程导出 $(\widetilde q,\widetilde p)$ 方程}：
+\[
+\dot{\widetilde q}=\cos(\omega t)\dot q-\omega\sin(\omega t)q
+=\cos(\omega t)\left[\frac{p}{\cos^2(\omega t)}+\omega\tan(\omega t)q\right]-\omega\sin(\omega t)q
+=\frac{p}{\cos(\omega t)}=\widetilde p,
+\]
+\[
+\dot{\widetilde p}=\frac{\dot p}{\cos(\omega t)}+\frac{\omega\sin(\omega t)}{\cos^2(\omega t)}p
+=\frac{-\omega\tan(\omega t)p-\omega^2\cos^2(\omega t)q}{\cos(\omega t)}+\frac{\omega\sin(\omega t)}{\cos^2(\omega t)}p
+=-\omega^2\cos(\omega t)q=-\omega^2\widetilde q.
+\]
+\item \textbf{由 $(\widetilde q,\widetilde p)$ 方程导出 $(q,p)$ 方程}：利用逆变换 $q=\frac{\widetilde q}{\cos(\omega t)}$、$p=\cos(\omega t)\widetilde p$，
+\[
+\dot q=\frac{\dot{\widetilde q}}{\cos(\omega t)}+\frac{\omega\sin(\omega t)}{\cos^2(\omega t)}\widetilde q
+=\frac{\widetilde p}{\cos(\omega t)}+\omega\tan(\omega t)q
+=\frac{p}{\cos^2(\omega t)}+\omega\tan(\omega t)q,
+\]
+\[
+\dot p=-\omega\sin(\omega t)\widetilde p+\cos(\omega t)\dot{\widetilde p}
+=-\omega\tan(\omega t)p-\omega^2\cos(\omega t)\widetilde q
+=-\omega\tan(\omega t)p-\omega^2\cos^2(\omega t)q.
+\]
+\end{itemize}
+由此证明两套哈密顿正则方程可以相互导出，完全等价。
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-13}{hw-13-13}
+某单自由度系统的哈密顿量为
+\[H(t,q,p)=\frac{p^2}{2m}-be^{-\lambda t}pq+\frac{mb}{2}e^{-\lambda t}\bigl(\lambda+be^{-\lambda t}\bigr)q^2+\frac k2q^2,\]
+其中 $m$、$b$、$\lambda$、$k$ 为常数。
+（1）求拉格朗日量 $L$；（2）利用分部积分，将 $L$ 化为等价的不显含时间的形式 $\widetilde L$；（3）求 $\widetilde L$ 对应的哈密顿量 $\widetilde H$；（4）证明 $H$ 和 $\widetilde H$ 等价，即给出同样的哈密顿正则方程。
+\end{problem}
+\begin{solution}
+（1）\textbf{拉格朗日量}：由正则方程得
+\[
+\dot q=\frac{\partial H}{\partial p}=\frac{p}{m}-be^{-\lambda t}q\implies p=m(\dot q+be^{-\lambda t}q).
+\]
+作逆勒让德变换：
+\begin{align*}
+L &= p\dot q-H=m(\dot q+be^{-\lambda t}q)\dot q-\frac{m}{2}(\dot q+be^{-\lambda t}q)^2+mbe^{-\lambda t}(\dot q+be^{-\lambda t}q)q\\
+&\quad -\frac{mb}{2}e^{-\lambda t}(\lambda+be^{-\lambda t})q^2-\frac{k}{2}q^2\\
+&= \frac{m}{2}\dot q^2+mbe^{-\lambda t}q\dot q-\frac{mb\lambda}{2}e^{-\lambda t}q^2-\frac{k}{2}q^2.
+\end{align*}
+即
+\[
+\boxed{L(t,q,\dot q)=\frac{m}{2}\dot q^2+mbe^{-\lambda t}q\dot q-\frac{mb\lambda}{2}e^{-\lambda t}q^2-\frac{k}{2}q^2.}
+\]
+
+（2）\textbf{分部积分化简}：注意到作用量中的含时项可写为全时间导数：
+\[
+\int\left(mbe^{-\lambda t}q\dot q-\frac{mb\lambda}{2}e^{-\lambda t}q^2\right)\dd t
+=\int\left[\frac{mb}{2}e^{-\lambda t}\frac{\dd(q^2)}{\dd t}+\frac{mb}{2}\frac{\dd(e^{-\lambda t})}{\dd t}q^2\right]\dd t
+=\int\frac{\dd}{\dd t}\left(\frac{mb}{2}e^{-\lambda t}q^2\right)\dd t.
+\]
+即
+\[
+L=\left(\frac{m}{2}\dot q^2-\frac{k}{2}q^2\right)+\frac{\dd}{\dd t}\left(\frac{mb}{2}e^{-\lambda t}q^2\right).
+\]
+略去不影响欧拉--拉格朗日方程的全时间导数项，得到等价的不显含时间的拉格朗日量：
+\[
+\boxed{\widetilde L(q,\dot q)=\frac{m}{2}\dot q^2-\frac{k}{2}q^2.}
+\]
+
+（3）\textbf{对应的哈密顿量}：新正则动量 $\widetilde p=\frac{\partial\widetilde L}{\partial\dot q}=m\dot q$，故
+\[
+\boxed{\widetilde H(q,\widetilde p)=\frac{\widetilde p^2}{2m}+\frac{k}{2}q^2.}
+\]
+
+（4）\textbf{等价性证明}：由 $L$ 与 $\widetilde L$ 的关系知新旧动量满足（正则变换）
+\[
+p=\widetilde p+mbe^{-\lambda t}q\quad\Longleftrightarrow\quad \widetilde p=p-mbe^{-\lambda t}q.
+\]
+$\widetilde H$ 给出的正则方程为
+\[
+\dot q=\frac{\widetilde p}{m},\qquad \dot{\widetilde p}=-kq.
+\]
+$H$ 给出的正则方程为
+\[
+\dot q=\frac{p}{m}-be^{-\lambda t}q,\qquad
+\dot p=be^{-\lambda t}p-mbe^{-\lambda t}(\lambda+be^{-\lambda t})q-kq.
+\]
+将 $p=\widetilde p+mbe^{-\lambda t}q$ 代入 $H$ 的正则方程：
+\begin{itemize}
+\item 第一式：$\dot q=\frac{\widetilde p+mbe^{-\lambda t}q}{m}-be^{-\lambda t}q=\frac{\widetilde p}{m}$；
+\item 第二式：左端为 $\dot p=\dot{\widetilde p}-mb\lambda e^{-\lambda t}q+mbe^{-\lambda t}\dot q=\dot{\widetilde p}-mb\lambda e^{-\lambda t}q+be^{-\lambda t}\widetilde p$，右端为
+\[
+be^{-\lambda t}(\widetilde p+mbe^{-\lambda t}q)-mb\lambda e^{-\lambda t}q-mb^2e^{-2\lambda t}q-kq
+=be^{-\lambda t}\widetilde p-mb\lambda e^{-\lambda t}q-kq.
+\]
+\end{itemize}
+两端比较即得 $\dot{\widetilde p}=-kq$。上述代数步骤完全可逆，因此 $H$ 与 $\widetilde H$ 给出完全等价的哈密顿正则方程（同一二阶运动方程 $m\ddot q+kq=0$）。
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-14}{hw-13-14}
+某单自由度系统的拉格朗日量为 $L=\frac12me^{\lambda t}(\dot q^2-\omega^2q^2)$，其中 $m$、$\lambda$ 为正常数。
+（1）求哈密顿量与哈密顿正则方程；（2）求在初始条件 $q(0)=0$、$p(0)=p_0$ 下的解；（3）根据（2）的解，在相平面 $(q,p)$ 上定性画出相轨迹，说明其物理意义。
+\end{problem}
+\begin{solution}
+（1）\textbf{哈密顿量与正则方程}：共轭动量为
+\[
+p=\frac{\partial L}{\partial\dot q}=me^{\lambda t}\dot q\implies \dot q=\frac{p}{m}e^{-\lambda t}.
+\]
+哈密顿量为
+\[
+\boxed{H(t,q,p)=\frac{p^2}{2m}e^{-\lambda t}+\frac12m\omega^2e^{\lambda t}q^2.}
+\]
+正则方程为
+\[
+\boxed{\dot q=\frac{p}{m}e^{-\lambda t},\qquad \dot p=-m\omega^2e^{\lambda t}q.}
+\]
+
+（2）\textbf{给定初始条件的解}：对第一式求导并代入第二式，得二阶常系数齐次方程：
+\[
+\ddot q+\lambda\dot q+\omega^2q=0.
+\]
+初始条件 $q(0)=0$、$p(0)=p_0$ 等价于 $q(0)=0$、$\dot q(0)=p_0/m$。特征方程 $r^2+\lambda r+\omega^2=0$ 的根为 $r_\pm=-\frac{\lambda}{2}\pm\sqrt{\frac{\lambda^2}{4}-\omega^2}$。分三种阻尼情形求解（并以 $p=me^{\lambda t}\dot q$ 求出 $p(t)$）：
+\begin{itemize}
+\item \textbf{欠阻尼（$\omega>\lambda/2$）}：记 $\Omega=\sqrt{\omega^2-\lambda^2/4}$，
+\[
+\boxed{q(t)=\frac{p_0}{m\Omega}e^{-\lambda t/2}\sin(\Omega t),\qquad
+p(t)=p_0e^{\lambda t/2}\left[\cos(\Omega t)-\frac{\lambda}{2\Omega}\sin(\Omega t)\right].}
+\]
+\item \textbf{临界阻尼（$\omega=\lambda/2$）}：
+\[
+\boxed{q(t)=\frac{p_0}{m}te^{-\lambda t/2},\qquad
+p(t)=p_0e^{\lambda t/2}\left(1-\frac{\lambda}{2}t\right).}
+\]
+\item \textbf{过阻尼（$\omega<\lambda/2$）}：记 $\gamma=\sqrt{\lambda^2/4-\omega^2}$，
+\[
+\boxed{q(t)=\frac{p_0}{m\gamma}e^{-\lambda t/2}\sinh(\gamma t),\qquad
+p(t)=p_0e^{\lambda t/2}\left[\cosh(\gamma t)-\frac{\lambda}{2\gamma}\sinh(\gamma t)\right].}
+\]
+\end{itemize}
+
+（3）\textbf{定性相轨迹与物理意义}：以最具代表性的\textbf{欠阻尼情形}（$\omega>\lambda/2$，设 $p_0>0$）为例：
+\begin{center}
+\begin{tikzpicture}[scale=0.9,
+  myarrow/.style={postaction={decorate,decoration={markings,
+    mark=at position 0.2 with {\arrow{Latex[length=2.1mm]}},
+    mark=at position 0.55 with {\arrow{Latex[length=2.1mm]}},
+    mark=at position 0.85 with {\arrow{Latex[length=2.1mm]}}}}}
+]
+  \draw[axis] (-3.0,0) -- (3.2,0) node[right] {$q$};
+  \draw[axis] (0,-2.8) -- (0,3.1) node[above] {$p$};
+  % q(t) = 2.4 * exp(-0.18*t) * sin(t), p(t) = 0.65 * exp(0.18*t) * (cos(t) - 0.18*sin(t))
+  \draw[thick,blue!70!black,domain=0:8.5,samples=160,myarrow]
+    plot ({2.4*exp(-0.18*\x)*sin(\x r)},{0.65*exp(0.18*\x)*(cos(\x r)-0.18*sin(\x r))});
+  \fill[red!75!black] (0,0.65) circle (2.2pt) node[above right,font=\small] {$(0,p_0)$};
+  \node[font=\small,below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\textbf{物理意义}：
+\begin{itemize}
+\item 该系统描述的是阻尼系数为 $\lambda$ 的阻尼谐振子，也可等价地看作质量随时间指数增长 $m_{\mathrm{eff}}(t)=me^{\lambda t}$ 的谐振子。
+\item 随着时间增大，位置振幅按 $e^{-\lambda t/2}$ 指数衰减趋向平衡位置 $q=0$，但正则动量 $p=me^{\lambda t}\dot q$ 的振幅却按 $e^{+\lambda t/2}$ 指数增长，相轨迹在 $(q,p)$ 平面上呈现\textbf{沿 $q$ 方向压缩、沿 $p$ 方向拉伸的顺时针螺旋线}（对过阻尼与临界阻尼情形，相轨迹同样在 $q\to 0$ 的同时 $|p|\to\infty$，仅过零点一次而不再螺旋绕转）。
+\item 这正好体现了哈密顿系统的刘维尔定理：由于 $\frac{\partial\dot q}{\partial q}+\frac{\partial\dot p}{\partial p}=0$，正则相空间 $(q,p)$ 的面积元必须保持守恒；因此当坐标 $q$ 因阻尼而以 $e^{-\lambda t/2}$ 收缩时，正则动量 $p$ 必须以 $e^{+\lambda t/2}$ 扩张以维持相体积不变。
+\end{itemize}
+\end{solution}
+
+% 原书PDF第261页
+\begin{problem}{习题 13-15}{hw-13-15}
+质量 $m$ 的粒子在重力作用下束缚在旋转抛物面 $z=x^2+y^2$ 上无摩擦滑动，$z$ 轴竖直向上。选取柱坐标 $\{r,\varphi,z\}$。
+（1）写出粒子的劳斯函数；（2）写出用劳斯函数表达的运动方程。
+\end{problem}
+\begin{solution}
+（1）\textbf{劳斯函数}：在柱坐标中，抛物面约束方程为 $z=r^2$，求导得 $\dot z=2r\dot r$。系统的动能和势能分别为
+\[
+T=\frac12m(\dot r^2+r^2\dot\varphi^2+\dot z^2)=\frac12m(1+4r^2)\dot r^2+\frac12mr^2\dot\varphi^2,\qquad
+V=mgz=mgr^2.
+\]
+拉格朗日量为
+\[
+L=\frac12m(1+4r^2)\dot r^2+\frac12mr^2\dot\varphi^2-mgr^2.
+\]
+由于 $\varphi$ 是循环坐标，其共轭广义动量（角动量 $z$ 分量）守恒：
+\[
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi\implies \dot\varphi=\frac{p_\varphi}{mr^2}.
+\]
+对循环坐标 $\varphi$ 作部分勒让德变换，构造劳斯函数 $R(r,\dot r,p_\varphi)=L-p_\varphi\dot\varphi$：
+\[
+R=\frac12m(1+4r^2)\dot r^2+\frac12mr^2\dot\varphi^2-mgr^2-mr^2\dot\varphi^2
+=\frac12m(1+4r^2)\dot r^2-\frac{p_\varphi^2}{2mr^2}-mgr^2.
+\]
+即
+\[
+\boxed{R(r,\dot r,p_\varphi)=\frac12m(1+4r^2)\dot r^2-\frac{p_\varphi^2}{2mr^2}-mgr^2.}
+\]
+
+（2）\textbf{用劳斯函数表达的运动方程}：
+\begin{itemize}
+\item 对非循环坐标 $r$，用欧拉--拉格朗日方程 $\frac{\dd}{\dd t}\left(\frac{\partial R}{\partial\dot r}\right)-\frac{\partial R}{\partial r}=0$：
+\[
+\frac{\partial R}{\partial\dot r}=m(1+4r^2)\dot r,\qquad
+\frac{\partial R}{\partial r}=4mr\dot r^2+\frac{p_\varphi^2}{mr^3}-2mgr.
+\]
+代入并化简：
+\[
+m(1+4r^2)\ddot r+8mr\dot r^2-\left(4mr\dot r^2+\frac{p_\varphi^2}{mr^3}-2mgr\right)=0
+\implies \boxed{(1+4r^2)\ddot r+4r\dot r^2+2gr-\frac{p_\varphi^2}{m^2r^3}=0.}
+\]
+\item 对循环坐标 $\varphi$，用哈密顿正则方程：
+\[
+\boxed{\dot p_\varphi=\frac{\partial R}{\partial\varphi}=0\quad(p_\varphi=\mbox{\songti 常数}),\qquad
+\dot\varphi=-\frac{\partial R}{\partial p_\varphi}=\frac{p_\varphi}{mr^2}.}
+\]
+\end{itemize}
+（注：若采用反号约定 $R'=p_\varphi\dot\varphi-L=-R$，所有运动方程完全相同，仅 $\dot p_\varphi=-\partial R'/\partial\varphi$、$\dot\varphi=\partial R'/\partial p_\varphi$。）
+\end{solution}
+
+% 原书PDF第262页
+\begin{problem}{习题 13-16}{hw-13-16}
+对于一维谐振子 $L=m\dot q^2/2-m\omega^2q^2/2$，对广义坐标和广义速度同时做勒让德变换 $\{q,\dot q\}\to\{f,p\}$，其中 $f=\partial L/\partial q$、$p=\partial L/\partial\dot q$。
+（1）求变换得到的 $G=p\dot q+fq-L=G(t,f,p)$；（2）写出用 $\{f,p\}$ 表示的运动方程，证明其与拉格朗日方程等价。
+\end{problem}
+\begin{solution}
+（1）\textbf{求变换函数 $G(t,f,p)$}：计算新变量
+\[
+f=\frac{\partial L}{\partial q}=-m\omega^2q,\qquad
+p=\frac{\partial L}{\partial\dot q}=m\dot q.
+\]
+反解出 $q$ 和 $\dot q$：
+\[
+q=-\frac{f}{m\omega^2},\qquad \dot q=\frac{p}{m}.
+\]
+代入 $G=p\dot q+fq-L$：
+\[
+G=\frac{p^2}{m}-\frac{f^2}{m\omega^2}-\left[\frac12m\left(\frac{p}{m}\right)^2-\frac12m\omega^2\left(-\frac{f}{m\omega^2}\right)^2\right]
+=\frac{p^2}{2m}-\frac{f^2}{2m\omega^2}.
+\]
+该函数不显含时间 $t$，故
+\[
+\boxed{G(f,p)=\frac{p^2}{2m}-\frac{f^2}{2m\omega^2}.}
+\]
+
+（2）\textbf{运动方程及与拉格朗日方程的等价性}：对 $G=p\dot q+fq-L(t,q,\dot q)$ 取全微分：
+\begin{align*}
+\dd G &= \dot q\,\dd p+p\,\dd\dot q+q\,\dd f+f\,\dd q-\frac{\partial L}{\partial q}\dd q-\frac{\partial L}{\partial\dot q}\dd\dot q-\frac{\partial L}{\partial t}\dd t\\
+&= \dot q\,\dd p+q\,\dd f-\frac{\partial L}{\partial t}\dd t.
+\end{align*}
+因此有关系
+\[
+\dot q=\frac{\partial G}{\partial p},\qquad q=\frac{\partial G}{\partial f}.
+\]
+结合欧拉--拉格朗日方程 $\frac{\dd}{\dd t}\left(\frac{\partial L}{\partial\dot q}\right)=\frac{\partial L}{\partial q}$（即 $\dot p=f$）以及 $\dot q=\frac{\dd}{\dd t}\left(\frac{\partial G}{\partial f}\right)$，得到用 $\{f,p\}$ 表示的运动方程：
+\[
+\dot p=f,\qquad \frac{\dd}{\dd t}\left(\frac{\partial G}{\partial f}\right)=\frac{\partial G}{\partial p}.
+\]
+将 $G=\frac{p^2}{2m}-\frac{f^2}{2m\omega^2}$ 代入，得
+\[
+\boxed{\dot p=f,\qquad -\frac{\dot f}{m\omega^2}=\frac{p}{m}}\quad(\dot f=-\omega^2p).
+\]
+\textbf{等价性证明}：
+\begin{itemize}
+\item 由上述 $\{f,p\}$ 方程组出发：对第二式求时间导数得 $\ddot f=-\omega^2\dot p$，代入第一式得 $\ddot f+\omega^2f=0$。再由 $q=\frac{\partial G}{\partial f}=-\frac{f}{m\omega^2}$ 得 $f=-m\omega^2q$，代入即得
+\[
+\ddot q+\omega^2q=0.
+\]
+\item 反之，由拉格朗日方程 $m\ddot q+m\omega^2q=0$ 出发，定义 $p=m\dot q$、$f=-m\omega^2q$，立即得到 $\dot p=m\ddot q=-m\omega^2q=f$ 与 $\dot f=-m\omega^2\dot q=-\omega^2p$。
+\end{itemize}
+因此，用 $\{f,p\}$ 表示的运动方程与拉格朗日方程完全等价。
+\end{solution}

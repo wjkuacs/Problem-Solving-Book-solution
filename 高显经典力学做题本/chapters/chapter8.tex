@@ -1,0 +1,721 @@
+\chapter{两体问题}
+\section{课后习题}
+% Source PDF pages: [153, 83]
+\begin{problem}{习题 8-1}{hw-8-1}
+考虑质量为 $m$ 的自由粒子，采用球坐标，直角坐标与球坐标的关系为
+\[x=r\sin\theta\cos\phi,\qquad y=r\sin\theta\sin\phi,\qquad z=r\cos\theta.\]
+根据习题 4-7 的结论：（1）求共轭动量 $\{p_x,p_y,p_z\}$ 与 $\{p_r,p_\theta,p_\phi\}$ 的关系；（2）求粒子的动量平方 $p^2$ 在球坐标下的表达式。
+\end{problem}
+\begin{solution}
+（1）由习题 4-7 的结论，在点变换 $q^a \to \widetilde{q}^a$ 下，共轭动量按协变矢量规律变换：
+\[
+\widetilde{p}_a = \frac{\partial q^b}{\partial \widetilde{q}^a} p_b.
+\]
+取 $q = (x,y,z)$，$\widetilde{q} = (r,\theta,\phi)$，计算雅可比矩阵 $\frac{\partial(x,y,z)}{\partial(r,\theta,\phi)}$ 的各个元素：
+\[
+\begin{aligned}
+\frac{\partial x}{\partial r} &= \sin\theta\cos\phi, & \frac{\partial y}{\partial r} &= \sin\theta\sin\phi, & \frac{\partial z}{\partial r} &= \cos\theta, \\
+\frac{\partial x}{\partial \theta} &= r\cos\theta\cos\phi, & \frac{\partial y}{\partial \theta} &= r\cos\theta\sin\phi, & \frac{\partial z}{\partial \theta} &= -r\sin\theta, \\
+\frac{\partial x}{\partial \phi} &= -r\sin\theta\sin\phi, & \frac{\partial y}{\partial \phi} &= r\sin\theta\cos\phi, & \frac{\partial z}{\partial \phi} &= 0.
+\end{aligned}
+\]
+代入变换公式 $\widetilde{p}_a = \frac{\partial x}{\partial \widetilde{q}^a}p_x + \frac{\partial y}{\partial \widetilde{q}^a}p_y + \frac{\partial z}{\partial \widetilde{q}^a}p_z$，得球坐标共轭动量与直角坐标共轭动量的关系为
+\[
+\boxed{
+\begin{aligned}
+p_r &= p_x\sin\theta\cos\phi + p_y\sin\theta\sin\phi + p_z\cos\theta, \\
+p_\theta &= r(p_x\cos\theta\cos\phi + p_y\cos\theta\sin\phi - p_z\sin\theta), \\
+p_\phi &= r\sin\theta(-p_x\sin\phi + p_y\cos\phi).
+\end{aligned}
+}
+\]
+将其写成矩阵形式（假设 $r>0$、$\sin\theta\neq 0$）：
+\[
+\begin{pmatrix} p_r \\ p_\theta/r \\ p_\phi/(r\sin\theta) \end{pmatrix}
+=
+\underbrace{\begin{pmatrix}
+\sin\theta\cos\phi & \sin\theta\sin\phi & \cos\theta \\
+\cos\theta\cos\phi & \cos\theta\sin\phi & -\sin\theta \\
+-\sin\phi & \cos\phi & 0
+\end{pmatrix}}_{R}
+\begin{pmatrix} p_x \\ p_y \\ p_z \end{pmatrix}.
+\]
+容易验证矩阵 $R$ 的各行两两正交且为单位矢量，即 $R$ 是正交矩阵（$R^{-1} = R^{\mathrm{T}}$）。因此反解出 $\{p_x,p_y,p_z\}$ 为
+\[
+\boxed{
+\begin{aligned}
+p_x &= p_r\sin\theta\cos\phi + \frac{p_\theta}{r}\cos\theta\cos\phi - \frac{p_\phi}{r\sin\theta}\sin\phi, \\
+p_y &= p_r\sin\theta\sin\phi + \frac{p_\theta}{r}\cos\theta\sin\phi + \frac{p_\phi}{r\sin\theta}\cos\phi, \\
+p_z &= p_r\cos\theta - \frac{p_\theta}{r}\sin\theta.
+\end{aligned}
+}
+\]
+（2）由于 $R$ 是正交矩阵，它保持欧氏矢量长度的平方不变，故
+\[
+p^2 = p_x^2 + p_y^2 + p_z^2 = p_r^2 + \left(\frac{p_\theta}{r}\right)^2 + \left(\frac{p_\phi}{r\sin\theta}\right)^2,
+\]
+即
+\[
+\boxed{p^2 = p_r^2 + \frac{p_\theta^2}{r^2} + \frac{p_\phi^2}{r^2\sin^2\theta}.}
+\]
+\textbf{检验：}自由粒子的拉格朗日量为 $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2)$，故 $p_r = m\dot{r}$、$p_\theta = mr^2\dot{\theta}$、$p_\phi = mr^2\sin^2\theta\,\dot{\phi}$。代入上式得
+\[
+\frac{p^2}{2m} = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2) = T,
+\]
+与动能表达式完全一致。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-2}{hw-8-2}
+两质量同为 $m$ 的小球用无质量弹簧连接，弹簧松弛长度为 $l$。其中一个小球悬挂于固定点，系统在竖直平面内摆动。若悬挂处突然脱落，求系统此后的运动情况。
+\end{problem}
+\begin{solution}
+设弹簧劲度系数为 $k>0$，悬点脱落时刻为 $t=0$。以原竖直平面为 $xy$ 平面，取 $y$ 轴竖直向上，重力加速度为 $\vec{g} = (0,-g)$。设原悬挂小球和下方小球的位置矢量分别为 $\vec{r}_1$ 和 $\vec{r}_2$。
+
+脱落后悬点约束力消失，系统只受重力（外力）和弹簧弹力（内力）。引入质心坐标 $\vec{R}$ 与相对坐标 $\vec{r}$：
+\[
+\vec{R} = \frac{\vec{r}_1 + \vec{r}_2}{2}, \qquad \vec{r} = \vec{r}_2 - \vec{r}_1.
+\]
+系统总质量为 $M = 2m$，约化质量为 $\mu = \frac{m\cdot m}{m+m} = \frac{m}{2}$。设 $y_C$ 为质心的竖直坐标，$r = |\vec{r}|$ 为两球间距，则系统的拉格朗日量可分离为质心运动与相对运动两部分：
+\[
+L = L_{\mathrm{cm}} + L_{\mathrm{rel}} = \left(\frac{1}{2}M\dot{\vec{R}}^{\,2} - Mgy_C\right) + \left[\frac{1}{2}\mu\dot{\vec{r}}^{\,2} - \frac{1}{2}k(r - l)^2\right].
+\]
+\textbf{（1）质心运动}
+
+由 $L_{\mathrm{cm}}$ 得质心运动方程 $\ddot{\vec{R}} = \vec{g}$。脱落瞬时原悬挂球速度 $\vec{v}_{10} = \vec{0}$，设下方小球在脱落瞬时的位置为 $\vec{r}_{20}$、速度为 $\vec{v}_{20}$（位于原竖直平面内），则质心初始位置为 $\vec{R}_0 = \frac{1}{2}(\vec{r}_{10} + \vec{r}_{20})$，初始速度为 $\vec{V}_0 = \frac{1}{2}\vec{v}_{20}$。积分得
+\[
+\boxed{\vec{R}(t) = \vec{R}_0 + \vec{V}_0 t + \frac{1}{2}\vec{g}t^2,}
+\]
+即质心在竖直平面内作抛体运动（当 $\vec{V}_0$ 为零或沿竖直方向时退化为自由落体或竖直上抛）。
+
+\textbf{（2）相对运动（质心系中的运动）}
+
+由于脱落前系统在竖直平面内运动，相对位置 $\vec{r}_0$ 与相对速度 $\dot{\vec{r}}_0 = \vec{v}_{20}$ 都在该平面内，故此后相对运动仍限制在该竖直平面内，等价于质量为 $\mu = \frac{m}{2}$ 的粒子在中心势场 $V(r) = \frac{1}{2}k(r-l)^2$ 中的运动。
+
+在相对坐标平面内取极坐标 $(r,\phi)$，相对运动的角动量 $J$ 和能量 $E_{\mathrm{rel}}$ 均守恒：
+\[
+J = \mu r^2\dot{\phi} = \frac{m}{2}r^2\dot{\phi} = \mathrm{const},
+\]
+\[
+E_{\mathrm{rel}} = \frac{1}{2}\mu\dot{r}^2 + V_{\mathrm{eff}}(r) = \mathrm{const}, \qquad V_{\mathrm{eff}}(r) = \frac{J^2}{2\mu r^2} + \frac{1}{2}k(r - l)^2.
+\]
+对 $J \neq 0$，有效势满足 $\lim_{r\to 0^+}V_{\mathrm{eff}}(r) = +\infty$、$\lim_{r\to\infty}V_{\mathrm{eff}}(r) = +\infty$，且
+\[
+V_{\mathrm{eff}}''(r) = \frac{3J^2}{\mu r^4} + k > 0,
+\]
+故 $V_{\mathrm{eff}}(r)$ 存在唯一的极小值点 $r_e > l$，满足
+\[
+V_{\mathrm{eff}}'(r_e) = -\frac{J^2}{\mu r_e^3} + k(r_e - l) = 0 \implies kr_e^3(r_e - l) = \frac{J^2}{\mu}.
+\]
+因此径向运动总是有界的，在两个转折点 $r_{\min} \le r \le r_{\max}$ 之间作周期性往复振动（一般轨道不闭合）。由能量守恒与角动量守恒，相对运动的时间方程与轨道方程可写成积分形式：
+\[
+\boxed{
+t(r) = \pm\int_{r_0}^{r}\frac{\mathrm{d}r'}{\sqrt{\frac{2}{\mu}\bigl[E_{\mathrm{rel}} - V_{\mathrm{eff}}(r')\bigr]}}, \qquad
+\phi(r) = \phi_0 \pm\int_{r_0}^{r}\frac{(J/r'^2)\,\mathrm{d}r'}{\sqrt{2\mu\bigl[E_{\mathrm{rel}} - V_{\mathrm{eff}}(r')\bigr]}},
+}
+\]
+其中符号随径向速度的符号选取。回到实验室系，两小球的位置分别为
+\[
+\vec{r}_1(t) = \vec{R}(t) - \frac{1}{2}\vec{r}(t), \qquad \vec{r}_2(t) = \vec{R}(t) + \frac{1}{2}\vec{r}(t).
+\]
+\textbf{特例讨论：}
+\begin{enumerate}
+\item 若 $J=0$（脱落瞬时 $\vec{v}_{20}$ 沿弹簧方向），则 $\dot{\phi}=0$，弹簧方向保持不变，两球相对质心沿该固定方向以角频率 $\omega = \sqrt{k/\mu} = \sqrt{2k/m}$ 作简谐振动：
+\[
+r(t) = l + (r_0 - l)\cos(\omega t) + \frac{\dot{r}_0}{\omega}\sin(\omega t).
+\]
+特别地，若系统原本静止悬挂于竖直位置后脱落，则 $\vec{V}_0=\vec{0}$、$r_0 = l + mg/k$、$\dot{r}_0=0$，质心自由下落，同时两球沿竖直线作振幅为 $mg/k$、角频率为 $\sqrt{2k/m}$ 的简谐振动。
+\item 若 $J\neq 0$ 且 $E_{\mathrm{rel}} = V_{\mathrm{eff}}(r_e)$，则 $r(t)\equiv r_e$，两球绕质心作匀速圆周运动，角速度为 $\Omega = J/(\mu r_e^2)$。
+\end{enumerate}
+\textbf{注：}原题未给出弹簧劲度系数符号，解答中设为 $k>0$。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-3}{hw-8-3}
+质量为 $m$ 的粒子在中心势场 $V(r)=\frac12kr^2$ 中运动，其中 $k$ 为正的常数。（1）证明粒子的轨道是椭圆，并求轨道方程；（2）求粒子做圆周运动的半径和周期。
+\end{problem}
+\begin{solution}
+（1）因势场为中心势场，粒子的角动量 $\vec{J} = \vec{r}\times(m\dot{\vec{r}})$ 和能量 $E$ 守恒，轨道位于垂直于 $\vec{J}$ 的平面内。在该平面内取极坐标 $(r,\phi)$，有
+\[
+J = mr^2\dot{\phi} = \mathrm{const}, \qquad E = \frac{1}{2}m\dot{r}^2 + \frac{J^2}{2mr^2} + \frac{1}{2}kr^2 = \mathrm{const}.
+\]
+若 $J = 0$，粒子沿过原点的直线作角频率 $\omega = \sqrt{k/m}$ 的简谐振动，可视为退化椭圆。下面考虑 $J \neq 0$ 的一般情况（取 $J > 0$）。由能量守恒得
+\[
+\dot{r} = \pm\sqrt{\frac{2E}{m} - \frac{k}{m}r^2 - \frac{J^2}{m^2r^2}},
+\]
+结合 $\dot{\phi} = \frac{J}{mr^2}$，得轨道微分方程
+\[
+\mathrm{d}\phi = \pm\frac{J\,\mathrm{d}r}{r^2\sqrt{2mE - mkr^2 - \frac{J^2}{r^2}}} = \pm\frac{\mathrm{d}r}{r^3\sqrt{\frac{2mE}{J^2}\frac{1}{r^2} - \frac{mk}{J^2} - \frac{1}{r^4}}}.
+\]
+引入变量 $w = \frac{1}{r^2}$，则 $\mathrm{d}w = -\frac{2\,\mathrm{d}r}{r^3}$，上式化为
+\[
+\mathrm{d}\phi = \mp\frac{1}{2}\frac{\mathrm{d}w}{\sqrt{\left(\frac{mE}{J^2}\right)^2 - \frac{mk}{J^2} - \left(w - \frac{mE}{J^2}\right)^2}}.
+\]
+令
+\[
+\varepsilon = \sqrt{1 - \frac{kJ^2}{mE^2}}.
+\]
+注意到有效势 $V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} + \frac{1}{2}kr^2 \ge J\sqrt{\frac{k}{m}}$（由均值不等式），故 $E^2 \ge \frac{kJ^2}{m}$，从而 $0 \le \varepsilon < 1$。积分并选取极轴 $\phi = 0$ 对应最大径向距离 $r = r_{\max}$（即 $w = w_{\min}$），得极坐标下的轨道方程：
+\[
+\boxed{\frac{1}{r^2} = \frac{mE}{J^2}\bigl[1 - \varepsilon\cos(2\phi)\bigr], \qquad \varepsilon = \sqrt{1 - \frac{kJ^2}{mE^2}}.}
+\]
+利用直角坐标变换 $x = r\cos\phi$、$y = r\sin\phi$ 及 $\cos(2\phi) = \cos^2\phi - \sin^2\phi$，将上式改写为
+\[
+1 = \frac{mE}{J^2}\bigl[r^2 - \varepsilon(x^2 - y^2)\bigr] = \frac{mE}{J^2}\bigl[(1-\varepsilon)x^2 + (1+\varepsilon)y^2\bigr],
+\]
+即
+\[
+\boxed{\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1,}
+\]
+其中半长轴 $a$ 和半短轴 $b$ 分别为
+\[
+a = \sqrt{\frac{J^2}{mE(1-\varepsilon)}} = \sqrt{\frac{E}{k}(1+\varepsilon)}, \qquad b = \sqrt{\frac{J^2}{mE(1+\varepsilon)}} = \sqrt{\frac{E}{k}(1-\varepsilon)}.
+\]
+因为 $0 \le \varepsilon < 1$，所以 $a \ge b > 0$，粒子的轨道是以力心为中心的椭圆。
+
+（2）圆周运动对应 $\varepsilon = 0$，即有效势 $V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} + \frac{1}{2}kr^2$ 取极小值：
+\[
+V_{\mathrm{eff}}'(r_0) = -\frac{J^2}{mr_0^3} + kr_0 = 0.
+\]
+解得圆周运动半径为
+\[
+\boxed{r_0 = \left(\frac{J^2}{mk}\right)^{1/4} = \sqrt{\frac{E}{k}}.}
+\]
+圆周运动的周期为
+\[
+\boxed{T = \frac{2\pi}{\dot{\phi}} = \frac{2\pi mr_0^2}{J} = 2\pi\sqrt{\frac{m}{k}}.}
+\]
+\textbf{检验：}各向同性谐振子在直角坐标下分解为两个独立的同频简谐振动 $\ddot{x} + \frac{k}{m}x = 0$、$\ddot{y} + \frac{k}{m}y = 0$，任意椭圆轨道（包括圆轨道）的周期均为 $2\pi\sqrt{m/k}$，与能量和角动量无关。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-4}{hw-8-4}
+粒子在中心势场 $V(r)=-\frac{\alpha}{r^3}$ 中运动，其中 $\alpha$ 为正的常数。定性讨论粒子的运动情况，给出粒子的径向运动有界、无界的条件。
+\end{problem}
+\begin{solution}
+设粒子质量为 $m$，角动量大小为 $J$，能量为 $E$。径向运动由有效势
+\[
+V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} - \frac{\alpha}{r^3}
+\]
+决定，满足 $E = \frac{1}{2}m\dot{r}^2 + V_{\mathrm{eff}}(r) \ge V_{\mathrm{eff}}(r)$。其渐近行为为
+\[
+\lim_{r\to 0^+} V_{\mathrm{eff}}(r) = -\infty, \qquad \lim_{r\to +\infty} V_{\mathrm{eff}}(r) = 0.
+\]
+由于在 $r\to 0^+$ 时吸引势 $-\alpha/r^3$ 压倒离心势垒 $J^2/(2mr^2)$，粒子有可能落入中心 $r=0$。求导得
+\[
+V_{\mathrm{eff}}'(r) = -\frac{J^2}{mr^3} + \frac{3\alpha}{r^4} = \frac{1}{r^4}\left(3\alpha - \frac{J^2}{m}r\right).
+\]
+按 $J$ 是否为零分类讨论：
+
+\textbf{情形一：$J = 0$（纯径向运动）}
+
+此时 $V_{\mathrm{eff}}(r) = -\frac{\alpha}{r^3}$ 在 $(0,+\infty)$ 上从 $-\infty$ 严格单调增至 $0^-$。
+\begin{itemize}
+\item 当 $E < 0$ 时，存在唯一转折点 $r_{\max} = (\alpha/|E|)^{1/3}$，粒子在 $0 < r \le r_{\max}$ 内运动，径向运动\textbf{有界}，最终落入中心 $r=0$。
+\item 当 $E \ge 0$ 时，无转折点，径向运动\textbf{无界}：若初速度 $\dot{r}_0 < 0$ 则直接落入中心，若 $\dot{r}_0 > 0$ 则逃逸到无穷远。
+\end{itemize}
+
+\textbf{情形二：$J \neq 0$}
+
+$V_{\mathrm{eff}}(r)$ 在 $(0,+\infty)$ 上有唯一驻点
+\[
+r_0 = \frac{3m\alpha}{J^2}.
+\]
+当 $r < r_0$ 时 $V_{\mathrm{eff}}'(r) > 0$，当 $r > r_0$ 时 $V_{\mathrm{eff}}'(r) < 0$，故 $r_0$ 为极大值点（势垒顶），对应一条不稳定的圆轨道，其能量为
+\[
+V_{\max} = V_{\mathrm{eff}}(r_0) = \frac{J^2}{2m}\left(\frac{J^2}{3m\alpha}\right)^2 - \alpha\left(\frac{J^2}{3m\alpha}\right)^3 = \frac{J^6}{54m^3\alpha^2} > 0.
+\]
+设粒子初始径向位置为 $r_{\mathrm{ini}}$、初始径向速度为 $\dot{r}_0$，按能量 $E$ 分类：
+\begin{enumerate}
+\item $E < 0$：方程 $V_{\mathrm{eff}}(r) = E$ 有唯一正根 $r_1 < r_0$，粒子在 $0 < r \le r_1$ 内运动，径向运动\textbf{有界}，最终盘旋落入中心 $r=0$。
+\item $0 \le E < V_{\max}$：方程 $V_{\mathrm{eff}}(r) = E$ 有两个正根 $r_1 < r_0 < r_2$（当 $E=0$ 时 $r_1 = \frac{2m\alpha}{J^2}$，$r_2 = +\infty$）。
+  \begin{itemize}
+  \item 若 $r_{\mathrm{ini}} \le r_1$：粒子在 $0 < r \le r_1$ 内运动，径向运动\textbf{有界}，最终盘旋落入中心。
+  \item 若 $r_{\mathrm{ini}} \ge r_2$（仅 $E > 0$）：粒子在 $r \ge r_2$ 内运动，径向运动\textbf{无界}，从无穷远入射并在 $r_2$ 处折返后逃逸到无穷远。
+  \end{itemize}
+\item $E = V_{\max}$：
+  \begin{itemize}
+  \item 若 $r_{\mathrm{ini}} = r_0$ 且 $\dot{r}_0 = 0$：粒子在半径 $r_0$ 的不稳定圆轨道上运动（\textbf{有界}）。
+  \item 若 $r_{\mathrm{ini}} < r_0$：若 $\dot{r}_0 > 0$ 则从内侧渐近趋近圆轨道 $r_0$，若 $\dot{r}_0 < 0$ 则落入中心，均\textbf{有界}（$0 < r \le r_0$）。
+  \item 若 $r_{\mathrm{ini}} > r_0$：若 $\dot{r}_0 < 0$ 则从外侧渐近盘旋趋近圆轨道 $r_0$（\textbf{有界}），若 $\dot{r}_0 > 0$ 则逃逸到无穷远（\textbf{无界}）。
+  \end{itemize}
+\item $E > V_{\max}$：无转折点，径向运动\textbf{无界}（若 $\dot{r}_0 < 0$ 则越过势垒落入中心；若 $\dot{r}_0 > 0$ 则逃逸到无穷远）。
+\end{enumerate}
+
+\textbf{结论汇总：}其中 $V_{\max} = \frac{J^6}{54m^3\alpha^2}$，$r_0 = \frac{3m\alpha}{J^2}$。
+\begin{itemize}
+\item \textbf{径向运动有界：}
+$\boxed{E < 0}$，或 $\boxed{J\neq 0,\ 0 \le E < V_{\max},\ r_{\mathrm{ini}} \le r_1}$，或 $\boxed{J\neq 0,\ E = V_{\max},\ r_{\mathrm{ini}} \le r_0}$，或 $\boxed{J\neq 0,\ E = V_{\max},\ r_{\mathrm{ini}} > r_0,\ \dot{r}_0 < 0}$。
+\item \textbf{径向运动无界：}
+$\boxed{J = 0,\ E \ge 0}$，或 $\boxed{J\neq 0,\ 0 < E < V_{\max},\ r_{\mathrm{ini}} \ge r_2}$，或 $\boxed{J\neq 0,\ E = V_{\max},\ r_{\mathrm{ini}} > r_0,\ \dot{r}_0 > 0}$，或 $\boxed{J\neq 0,\ E > V_{\max}}$。
+\end{itemize}
+此外，该势场不存在稳定圆轨道，也不存在不落入中心的非圆束缚轨道。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-5}{hw-8-5}
+粒子在中心势场 $V(r)=-\frac{\alpha}{r}-\frac{\beta}{r^2}$ 中运动，其中 $\alpha,\beta$ 为正的常数。定性讨论粒子的运动情况，给出粒子的径向运动有界、无界的条件。
+\end{problem}
+\begin{solution}
+设粒子质量为 $m$，角动量大小为 $J$，能量为 $E$。有效势为
+\[
+V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} - \frac{\alpha}{r} - \frac{\beta}{r^2} = \frac{\gamma}{2mr^2} - \frac{\alpha}{r}, \qquad \gamma \equiv J^2 - 2m\beta.
+\]
+$\gamma$ 的符号完全决定了有效势的定性形态。下面分三种情形讨论：
+
+\textbf{情形一：$J^2 > 2m\beta$（$\gamma > 0$）}
+
+有效势的形态与开普勒问题完全相似：$\lim_{r\to 0^+}V_{\mathrm{eff}}(r) = +\infty$，$\lim_{r\to\infty}V_{\mathrm{eff}}(r) = 0^-$。由
+\[
+V_{\mathrm{eff}}'(r) = -\frac{\gamma}{mr^3} + \frac{\alpha}{r^2} = 0
+\]
+得唯一极小值点及最小有效势：
+\[
+r_0 = \frac{J^2 - 2m\beta}{m\alpha}, \qquad V_{\min} = V_{\mathrm{eff}}(r_0) = -\frac{m\alpha^2}{2(J^2 - 2m\beta)} < 0.
+\]
+\begin{itemize}
+\item $E < V_{\min}$：无允许运动。
+\item $E = V_{\min}$：粒子在 $r = r_0$ 处作稳定的圆周运动（\textbf{有界}）。
+\item $V_{\min} < E < 0$：粒子在两个正转折点 $r_{\min} < r_0 < r_{\max}$ 之间作周期性径向振荡（一般为进动的近椭圆轨道，\textbf{有界}，且不落入中心）。
+\item $E \ge 0$：只有内转折点 $r_{\min}$，粒子从无穷远入射后绕中心偏折再逃逸到无穷远（\textbf{无界}）。
+\end{itemize}
+
+\textbf{情形二：$J^2 = 2m\beta$（$\gamma = 0$）}
+
+离心势与 $-\beta/r^2$ 项恰好抵消，有效势简化为 $V_{\mathrm{eff}}(r) = -\frac{\alpha}{r}$，在 $(0,+\infty)$ 上从 $-\infty$ 严格单调增至 $0^-$。
+\begin{itemize}
+\item $E < 0$：存在唯一转折点 $r_{\max} = \alpha/|E|$，粒子在 $0 < r \le r_{\max}$ 内运动（\textbf{有界}），最终盘旋落入中心 $r=0$。
+\item $E \ge 0$：无转折点，径向运动\textbf{无界}（取决于初速度 $\dot{r}_0$ 的符号，粒子或盘旋落入中心，或逃逸到无穷远）。
+\end{itemize}
+
+\textbf{情形三：$J^2 < 2m\beta$（$\gamma < 0$，包含 $J=0$）}
+
+有效势 $V_{\mathrm{eff}}(r) = -\frac{|\gamma|}{2mr^2} - \frac{\alpha}{r}$ 在 $(0,+\infty)$ 上仍从 $-\infty$ 严格单调增至 $0^-$。
+\begin{itemize}
+\item $E < 0$：存在唯一转折点
+\[
+r_{\max} = \frac{\alpha + \sqrt{\alpha^2 + 2|E|(2m\beta - J^2)/m}}{2|E|},
+\]
+粒子在 $0 < r \le r_{\max}$ 内运动（\textbf{有界}），最终落入中心（$J\neq 0$ 时盘旋落入，$J=0$ 时沿直线落入）。
+\item $E \ge 0$：无转折点，径向运动\textbf{无界}（取决于 $\dot{r}_0$ 的符号，粒子或落入中心，或逃逸到无穷远）。
+\end{itemize}
+
+\textbf{结论汇总：}其中 $V_{\min} = -\frac{m\alpha^2}{2(J^2 - 2m\beta)}$。
+\begin{itemize}
+\item \textbf{径向运动有界：}$\boxed{J^2 > 2m\beta,\ V_{\min} \le E < 0}$ 或 $\boxed{J^2 \le 2m\beta,\ E < 0}$。
+\item \textbf{径向运动无界：}$\boxed{E \ge 0}$。
+\end{itemize}
+若进一步要求束缚运动不落入中心 $r=0$，则条件为 $J^2 > 2m\beta$ 且 $V_{\min} \le E < 0$。
+\end{solution}
+
+% Source PDF pages: [153, 145, 146, 147]
+\begin{problem}{习题 8-6}{hw-8-6}
+对于开普勒问题，设 $\vec p=m\dot{\vec r}$，$\vec J=\vec r\times\vec p$，拉普拉斯--龙格--楞次（LRL）矢量定义为
+\[\vec A=\vec p\times\vec J-\alpha m\frac{\vec r}{r}.\]
+根据定义及矢量运算，证明：（1）$\vec A\cdot\vec J=0$；（2）$(\vec J\times\vec A)^2=J^2A^2$；（3）原书式（8.54），即
+\[\left(\vec p-\frac{\vec J\times\vec A}{J^2}\right)^2=\left(\frac{\alpha m}{J}\right)^2.\]
+\end{problem}
+\begin{solution}
+（1）将 $\vec{A} = \vec{p}\times\vec{J} - \alpha m\frac{\vec{r}}{r}$ 与 $\vec{J}$ 作点乘：
+\[
+\vec{A}\cdot\vec{J} = (\vec{p}\times\vec{J})\cdot\vec{J} - \frac{\alpha m}{r}(\vec{r}\cdot\vec{J}).
+\]
+由叉乘的几何性质可知 $\vec{p}\times\vec{J} \perp \vec{J}$，因此 $(\vec{p}\times\vec{J})\cdot\vec{J} = 0$。又由 $\vec{J} = \vec{r}\times\vec{p}$ 可知 $\vec{J} \perp \vec{r}$，因此 $\vec{r}\cdot\vec{J} = 0$。于是两项均为零，证得
+\[
+\boxed{\vec{A}\cdot\vec{J} = 0.}
+\]
+
+（2）利用矢量拉格朗日恒等式 $(\vec{a}\times\vec{b})^2 = a^2 b^2 - (\vec{a}\cdot\vec{b})^2$，并代入第（1）问的结论 $\vec{J}\cdot\vec{A} = 0$：
+\[
+(\vec{J}\times\vec{A})^2 = J^2 A^2 - (\vec{J}\cdot\vec{A})^2 = J^2 A^2.
+\]
+即证得
+\[
+\boxed{(\vec{J}\times\vec{A})^2 = J^2 A^2.}
+\]
+
+（3）假设 $J \neq 0$。将 $\vec{J}$ 与 $\vec{A}$ 作叉乘，并利用矢量三重积公式 $\vec{a}\times(\vec{b}\times\vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c}$：
+\[
+\vec{J}\times\vec{A} = \vec{J}\times(\vec{p}\times\vec{J}) - \alpha m\left(\vec{J}\times\frac{\vec{r}}{r}\right) = J^2\vec{p} - (\vec{J}\cdot\vec{p})\vec{J} - \alpha m\left(\vec{J}\times\frac{\vec{r}}{r}\right).
+\]
+由于 $\vec{J} = \vec{r}\times\vec{p} \perp \vec{p}$，有 $\vec{J}\cdot\vec{p} = 0$，故上式化简为
+\[
+\vec{J}\times\vec{A} = J^2\vec{p} - \alpha m\left(\vec{J}\times\frac{\vec{r}}{r}\right).
+\]
+两边同除以 $J^2$ 并移项，得
+\[
+\vec{p} - \frac{\vec{J}\times\vec{A}}{J^2} = \frac{\alpha m}{J^2}\left(\vec{J}\times\frac{\vec{r}}{r}\right).
+\]
+两边同时取平方，并再次利用拉格朗日恒等式以及 $\vec{J}\cdot\vec{r} = 0$、$\left(\frac{\vec{r}}{r}\right)^2 = 1$：
+\[
+\left(\vec{p} - \frac{\vec{J}\times\vec{A}}{J^2}\right)^2 = \frac{\alpha^2 m^2}{J^4}\left(\vec{J}\times\frac{\vec{r}}{r}\right)^2 = \frac{\alpha^2 m^2}{J^4}\left[J^2\cdot 1 - \left(\vec{J}\cdot\frac{\vec{r}}{r}\right)^2\right] = \left(\frac{\alpha m}{J}\right)^2.
+\]
+即原书式（8.54）得证：
+\[
+\boxed{\left(\vec{p} - \frac{\vec{J}\times\vec{A}}{J^2}\right)^2 = \left(\frac{\alpha m}{J}\right)^2.}
+\]
+\textbf{物理意义：}由于开普勒问题中 $\vec{J}$ 和 $\vec{A}$ 均为守恒矢量，该式表明粒子在动量空间中的轨道（速端曲线）是以 $\frac{\vec{J}\times\vec{A}}{J^2}$ 为圆心、$\frac{\alpha m}{J}$ 为半径的圆（或圆弧）。
+\end{solution}
+
+% Source PDF pages: [153, 148]
+\begin{problem}{习题 8-7}{hw-8-7}
+考虑无穷小变换
+\[\delta_{(j)}x^i=\epsilon\bigl[2\dot x^i x^j-x^i\dot x^j-(\vec r\cdot\dot{\vec r})\delta^{ij}\bigr],\qquad i,j=1,2,3,\]
+其中 $j$ 为给定的分量指标，$\epsilon$ 为无穷小常数，$\delta_{(j)}\dot x^i=\frac{\mathrm d}{\mathrm dt}(\delta_{(j)}x^i)$。证明原书式（8.59）、（8.60）：
+\[\dot{\vec r}\cdot\delta_{(j)}\dot{\vec r}=\epsilon\frac{\mathrm d}{\mathrm dt}\bigl[\dot{\vec r}^{\,2}x^j-(\dot{\vec r}\cdot\vec r)\dot x^j\bigr],\]
+\[\frac1{r^2}\delta_{(j)}r=-\epsilon\frac{\mathrm d}{\mathrm dt}\left(\frac{x^j}{r}\right).\]
+\end{problem}
+\begin{solution}
+下文采用爱因斯坦求和约定，重复指标 $i$ 从 $1$ 到 $3$ 求和，固定指标 $j$ 不求和。
+
+\textbf{证明原书式（8.59）：}
+
+首先对 $\delta_{(j)}x^i$ 关于时间 $t$ 求导：
+\[
+\begin{aligned}
+\delta_{(j)}\dot{x}^i &= \frac{\mathrm{d}}{\mathrm{d}t}\bigl(\delta_{(j)}x^i\bigr) \\
+&= \epsilon\bigl[2\ddot{x}^i x^j + 2\dot{x}^i\dot{x}^j - \dot{x}^i\dot{x}^j - x^i\ddot{x}^j - (\dot{\vec{r}}^{\,2} + \vec{r}\cdot\ddot{\vec{r}})\delta^{ij}\bigr] \\
+&= \epsilon\bigl[2\ddot{x}^i x^j + \dot{x}^i\dot{x}^j - x^i\ddot{x}^j - (\dot{\vec{r}}^{\,2} + \vec{r}\cdot\ddot{\vec{r}})\delta^{ij}\bigr].
+\end{aligned}
+\]
+将其与 $\dot{x}^i$ 缩并（利用 $\dot{x}^i\delta^{ij} = \dot{x}^j$）：
+\[
+\begin{aligned}
+\dot{\vec{r}}\cdot\delta_{(j)}\dot{\vec{r}} &= \dot{x}^i\,\delta_{(j)}\dot{x}^i \\
+&= \epsilon\bigl[2(\dot{\vec{r}}\cdot\ddot{\vec{r}})x^j + \dot{\vec{r}}^{\,2}\dot{x}^j - (\dot{\vec{r}}\cdot\vec{r})\ddot{x}^j - \dot{\vec{r}}^{\,2}\dot{x}^j - (\vec{r}\cdot\ddot{\vec{r}})\dot{x}^j\bigr] \\
+&= \epsilon\bigl[2(\dot{\vec{r}}\cdot\ddot{\vec{r}})x^j - (\dot{\vec{r}}\cdot\vec{r})\ddot{x}^j - (\vec{r}\cdot\ddot{\vec{r}})\dot{x}^j\bigr].
+\end{aligned}
+\]
+另一方面，直接展开待证等式右端的时间全导数：
+\[
+\begin{aligned}
+\epsilon\frac{\mathrm{d}}{\mathrm{d}t}\bigl[\dot{\vec{r}}^{\,2}x^j - (\dot{\vec{r}}\cdot\vec{r})\dot{x}^j\bigr]
+&= \epsilon\bigl[2(\dot{\vec{r}}\cdot\ddot{\vec{r}})x^j + \dot{\vec{r}}^{\,2}\dot{x}^j - (\dot{\vec{r}}^{\,2} + \vec{r}\cdot\ddot{\vec{r}})\dot{x}^j - (\dot{\vec{r}}\cdot\vec{r})\ddot{x}^j\bigr] \\
+&= \epsilon\bigl[2(\dot{\vec{r}}\cdot\ddot{\vec{r}})x^j - (\dot{\vec{r}}\cdot\vec{r})\ddot{x}^j - (\vec{r}\cdot\ddot{\vec{r}})\dot{x}^j\bigr].
+\end{aligned}
+\]
+左右两端完全相等，故原书式（8.59）得证：
+\[
+\boxed{\dot{\vec{r}}\cdot\delta_{(j)}\dot{\vec{r}} = \epsilon\frac{\mathrm{d}}{\mathrm{d}t}\bigl[\dot{\vec{r}}^{\,2}x^j - (\dot{\vec{r}}\cdot\vec{r})\dot{x}^j\bigr].}
+\]
+
+\textbf{证明原书式（8.60）：}
+
+由 $r^2 = x^i x^i$ 取变分得 $2r\,\delta_{(j)}r = 2x^i\,\delta_{(j)}x^i$，因此（假设 $r > 0$）
+\[
+\delta_{(j)}r = \frac{x^i\,\delta_{(j)}x^i}{r}.
+\]
+将 $\delta_{(j)}x^i$ 代入并利用 $x^i x^i = r^2$ 和 $x^i\delta^{ij} = x^j$：
+\[
+\begin{aligned}
+x^i\,\delta_{(j)}x^i &= \epsilon\bigl[2(\vec{r}\cdot\dot{\vec{r}})x^j - r^2\dot{x}^j - (\vec{r}\cdot\dot{\vec{r}})x^j\bigr] \\
+&= \epsilon\bigl[(\vec{r}\cdot\dot{\vec{r}})x^j - r^2\dot{x}^j\bigr].
+\end{aligned}
+\]
+两边同除以 $r^3$，并注意到 $\dot{r} = \frac{\vec{r}\cdot\dot{\vec{r}}}{r}$：
+\[
+\frac{1}{r^2}\delta_{(j)}r = \frac{x^i\,\delta_{(j)}x^i}{r^3} = \epsilon\left(\frac{\dot{r}\,x^j}{r^2} - \frac{\dot{x}^j}{r}\right) = -\epsilon\frac{\dot{x}^j r - x^j\dot{r}}{r^2} = -\epsilon\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{x^j}{r}\right).
+\]
+故原书式（8.60）得证：
+\[
+\boxed{\frac{1}{r^2}\delta_{(j)}r = -\epsilon\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{x^j}{r}\right).}
+\]
+\textbf{注：}以上两式均不依赖运动方程，它们直接说明开普勒问题的拉格朗日量 $L = \frac{1}{2}m\dot{\vec{r}}^{\,2} + \frac{\alpha}{r}$ 在此变换下具有准不变性（$\delta_{(j)}L$ 为全时间导数），从而由诺特定理导出 LRL 矢量的守恒。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-8}{hw-8-8}
+考虑摆长为 $l$、摆球质量为 $m$ 的单摆，忽略摆杆的质量。假设摆的运动不限制在竖直平面内，取球面角坐标 $\{\theta,\phi\}$。（1）写出系统的拉格朗日量并分析系统的运动常数；（2）求球面摆的轨道方程（即 $\theta$ 和 $\phi$ 的关系）和摆动周期，表达成积分形式。
+\end{problem}
+\begin{solution}
+（1）以悬点为原点，取 $z$ 轴竖直向上，以摆杆与竖直向下方向的夹角为极角 $\theta \in [0,\pi]$，水平方位角为 $\phi$。摆球的直角坐标为
+\[
+x = l\sin\theta\cos\phi, \qquad y = l\sin\theta\sin\phi, \qquad z = -l\cos\theta.
+\]
+系统的动能和重力势能（取悬点所在水平面为零势能面）分别为
+\[
+T = \frac{1}{2}ml^2\bigl(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\bigr), \qquad V = mgz = -mgl\cos\theta.
+\]
+因此拉格朗日量为
+\[
+\boxed{L = T - V = \frac{1}{2}ml^2\bigl(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\bigr) + mgl\cos\theta.}
+\]
+\textbf{运动常数分析：}
+\begin{itemize}
+\item 由于 $\frac{\partial L}{\partial \phi} = 0$，方位角 $\phi$ 是循环坐标，体系绕竖直轴有转动对称性，故与之共轭的广义动量（绕 $z$ 轴的角动量）守恒：
+\[
+\boxed{p_\phi = \frac{\partial L}{\partial \dot{\phi}} = ml^2\sin^2\theta\,\dot{\phi} = \mathrm{const} \equiv J_z.}
+\]
+\item 由于 $\frac{\partial L}{\partial t} = 0$，拉格朗日量不显含时间，故总机械能（哈密顿量）守恒：
+\[
+\boxed{E = T + V = \frac{1}{2}ml^2\bigl(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\bigr) - mgl\cos\theta = \mathrm{const}.}
+\]
+\end{itemize}
+
+（2）由角动量守恒解出
+\[
+\dot{\phi} = \frac{J_z}{ml^2\sin^2\theta}.
+\]
+代入能量守恒式，将 $\theta$ 的运动化为等效一维问题：
+\[
+E = \frac{1}{2}ml^2\dot{\theta}^2 + V_{\mathrm{eff}}(\theta), \qquad V_{\mathrm{eff}}(\theta) = \frac{J_z^2}{2ml^2\sin^2\theta} - mgl\cos\theta.
+\]
+由此解出
+\[
+\dot{\theta} = \pm\sqrt{\frac{2}{ml^2}\bigl[E - V_{\mathrm{eff}}(\theta)\bigr]} = \pm\sqrt{\frac{2}{ml^2}\left(E + mgl\cos\theta - \frac{J_z^2}{2ml^2\sin^2\theta}\right)}.
+\]
+利用 $\frac{\mathrm{d}\phi}{\mathrm{d}\theta} = \frac{\dot{\phi}}{\dot{\theta}}$，积分得球面摆的轨道方程（设初始位置为 $(\theta_0,\phi_0)$）：
+\[
+\boxed{
+\phi(\theta) = \phi_0 \pm\int_{\theta_0}^{\theta}\frac{J_z\,\mathrm{d}\theta'}{l\sin^2\theta'\sqrt{2m\left(E + mgl\cos\theta' - \frac{J_z^2}{2ml^2\sin^2\theta'}\right)}}.
+}
+\]
+对于 $J_z \neq 0$，有效势在 $\theta\to 0^+$ 和 $\theta\to\pi^-$ 处均趋于 $+\infty$。令 $u = \cos\theta \in (-1,1)$，有 $\dot{u}^2 = \frac{2}{ml^2}(E + mglu)(1 - u^2) - \frac{J_z^2}{m^2l^4}$，其在 $(-1,1)$ 内有两个单根（除非处于圆锥摆的极小值点），对应两个转折角 $\theta_{\min}$ 和 $\theta_{\max}$（$0 < \theta_{\min} \le \theta \le \theta_{\max} < \pi$）。极角 $\theta$ 往返振荡一次的摆动周期为
+\[
+\boxed{
+T_\theta = 2\int_{\theta_{\min}}^{\theta_{\max}}\frac{\mathrm{d}\theta}{\sqrt{\frac{2}{ml^2}\left(E + mgl\cos\theta - \frac{J_z^2}{2ml^2\sin^2\theta}\right)}}.
+}
+\]
+\textbf{注：}若改取 $\theta$ 为摆杆与竖直向上 $z$ 轴的夹角，只需作替换 $\theta \to \pi - \theta$（即势能变为 $+mgl\cos\theta$），物理结论完全相同。一般地，在一个周期 $T_\theta$ 内方位角 $\phi$ 的增量不是 $2\pi$ 的有理数倍，因此轨道通常不闭合。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-9}{hw-8-9}
+质量为 $m$ 的粒子在中心势场 $V(r)=-\alpha\frac{e^{-\lambda r}}{r}$ 中运动，其中 $\alpha,\lambda$ 都是正的常数。（1）定性讨论粒子的运动，给出粒子的径向运动有界、无界的条件；（2）求粒子做圆周运动的半径和周期。
+\end{problem}
+\begin{solution}
+（1）设粒子角动量大小为 $J$，能量为 $E$。径向运动由有效势
+\[
+V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} - \alpha\frac{e^{-\lambda r}}{r}
+\]
+决定。对 $r$ 求导得
+\[
+V_{\mathrm{eff}}'(r) = -\frac{J^2}{mr^3} + \alpha e^{-\lambda r}\frac{1+\lambda r}{r^2} = \frac{1}{r^3}\left[\alpha r(1+\lambda r)e^{-\lambda r} - \frac{J^2}{m}\right].
+\]
+引入无量纲变量 $x = \lambda r > 0$ 和辅助函数 $g(x) = x(1+x)e^{-x}$，则驻点条件为
+\[
+g(x) = \frac{\lambda J^2}{m\alpha}.
+\]
+计算 $g'(x) = (1 + x - x^2)e^{-x}$。在 $x > 0$ 上，$g(x)$ 从 $g(0^+) = 0$ 严格递增至唯一极大值点
+\[
+x_* = \frac{1 + \sqrt{5}}{2}
+\]
+（对应 $r_* = \frac{1+\sqrt{5}}{2\lambda}$），随后严格递减至 $g(+\infty) = 0$。利用 $x_*^2 = x_* + 1$，得极大值
+\[
+g_{\max} = g(x_*) = (2 + \sqrt{5})e^{-\frac{1+\sqrt{5}}{2}} \approx 0.8400.
+\]
+据此定义临界角动量 $J_c$：
+\[
+J_c^2 = \frac{m\alpha}{\lambda}g_{\max} = \frac{m\alpha}{\lambda}(2 + \sqrt{5})e^{-\frac{1+\sqrt{5}}{2}}.
+\]
+此外，在任意驻点 $x$ 处，将 $\frac{J^2}{m} = \frac{\alpha}{\lambda}x(1+x)e^{-x}$ 代回有效势可得
+\[
+V_{\mathrm{eff}}(r) = \frac{\alpha\lambda}{2x}(x - 1)e^{-x}.
+\]
+由此可见，$V_{\mathrm{eff}}(r_1) = 0$ 发生在 $x_1 = 1$，对应的角动量为
+\[
+J_0^2 = \frac{m\alpha}{\lambda}g(1) = \frac{2m\alpha}{e\lambda} < J_c^2.
+\]
+下面按角动量 $J$ 分类讨论：
+
+\textbf{情形一：$J = 0$}
+
+$V_{\mathrm{eff}}(r) = -\alpha\frac{e^{-\lambda r}}{r}$ 在 $(0,+\infty)$ 上从 $-\infty$ 严格增至 $0^-$。
+\begin{itemize}
+\item $E < 0$：存在唯一转折点 $r_{\max}$，粒子在 $0 < r \le r_{\max}$ 内运动（\textbf{有界}），最终落入中心 $r=0$。
+\item $E \ge 0$：无转折点，径向运动\textbf{无界}（视 $\dot{r}_0$ 符号或落入中心或逃逸至无穷远）。
+\end{itemize}
+
+\textbf{情形二：$0 < J < J_c$}
+
+方程 $g(x) = \frac{\lambda J^2}{m\alpha}$ 有两个正根 $x_1 < x_* < x_2$，对应有效势的极小值点 $r_1 = x_1/\lambda$（稳定圆轨道，能量 $V_1 = V_{\mathrm{eff}}(r_1)$）和极大值点 $r_2 = x_2/\lambda$（不稳定圆轨道，能量 $V_2 = V_{\mathrm{eff}}(r_2) > 0$）。当 $0 < J < J_0$ 时 $V_1 < 0 < V_2$；当 $J = J_0$ 时 $V_1 = 0 < V_2$；当 $J_0 < J < J_c$ 时 $0 < V_1 < V_2$（存在正能量的亚稳束缚态）。设粒子初始位置为 $r_{\mathrm{ini}}$、初始径向速度为 $\dot{r}_0$：
+\begin{itemize}
+\item $E < V_1$：无允许运动。
+\item $E = V_1$：在 $r = r_1$ 处作稳定圆周运动（\textbf{有界}）。
+\item $V_1 < E < 0$（仅 $0 < J < J_0$）：在 $r_{\min} < r_1 < r_{\max} < r_2$ 之间作周期性径向振荡（\textbf{有界}）。
+\item $0 \le E < V_2$ 且 $E > V_1$：存在两个互不连通的运动区域。若 $r_{\mathrm{ini}} < r_2$，粒子在势阱内作振荡运动（\textbf{有界}）；若 $r_{\mathrm{ini}} > r_2$（需 $E > 0$），粒子在势垒外侧作散射运动（\textbf{无界}）。
+\item $E = V_2$：若 $r_{\mathrm{ini}} = r_2$ 且 $\dot{r}_0 = 0$，作不稳定圆周运动（\textbf{有界}）；若 $r_{\mathrm{ini}} < r_2$，运动\textbf{有界}；若 $r_{\mathrm{ini}} > r_2$，当 $\dot{r}_0 < 0$ 时从外侧渐近趋近 $r_2$（\textbf{有界}），当 $\dot{r}_0 > 0$ 时逃逸至无穷远（\textbf{无界}）。
+\item $E > V_2$：只有一个内转折点 $r_{\min} < r_1$，粒子从无穷远入射并折返逃逸至无穷远（\textbf{无界}）。
+\end{itemize}
+
+\textbf{情形三：$J \ge J_c$}
+
+$V_{\mathrm{eff}}(r)$ 在 $(0,+\infty)$ 上从 $+\infty$ 严格单调递减至 $0^+$（$J = J_c$ 时 $r_*$ 为拐点）。
+\begin{itemize}
+\item $E \le 0$：无允许运动。
+\item $E > 0$：只有一个内转折点 $r_{\min}$，粒子作散射运动（\textbf{无界}）。
+\end{itemize}
+
+\textbf{径向运动有界、无界条件汇总：}
+\begin{itemize}
+\item \textbf{有界：}
+$\boxed{J = 0,\ E < 0}$，或 $\boxed{0 < J < J_c,\ V_1 \le E < 0}$，或 $\boxed{0 < J < J_c,\ \max(0,V_1) \le E < V_2,\ r_{\mathrm{ini}} < r_2}$，或 $\boxed{0 < J < J_c,\ E = V_2,\ r_{\mathrm{ini}} \le r_2}$，或 $\boxed{0 < J < J_c,\ E = V_2,\ r_{\mathrm{ini}} > r_2,\ \dot{r}_0 < 0}$。
+\item \textbf{无界：}
+$\boxed{J = 0,\ E \ge 0}$，或 $\boxed{0 < J < J_c,\ 0 < E < V_2,\ r_{\mathrm{ini}} > r_2}$，或 $\boxed{0 < J < J_c,\ E = V_2,\ r_{\mathrm{ini}} > r_2,\ \dot{r}_0 > 0}$，或 $\boxed{0 < J < J_c,\ E > V_2}$，或 $\boxed{J \ge J_c,\ E > 0}$。
+\end{itemize}
+
+（2）粒子做圆周运动的条件为 $0 < J \le J_c$，其轨道半径 $r_0$ 满足超越方程（一般无初等闭式解）：
+\[
+\boxed{\alpha r_0(1 + \lambda r_0)e^{-\lambda r_0} = \frac{J^2}{m}.}
+\]
+当 $0 < J < J_c$ 时该方程有两个正根 $r_1 < r_* < r_2$（$r_1$ 稳定，$r_2$ 不稳定）；当 $J = J_c$ 时有一个重根 $r_0 = r_* = \frac{1+\sqrt{5}}{2\lambda}$。对应的圆周运动周期为
+\[
+\boxed{T = \frac{2\pi mr_0^2}{J} = 2\pi\sqrt{\frac{mr_0^3}{\alpha(1 + \lambda r_0)}}\,e^{\lambda r_0/2}.}
+\]
+\textbf{检验：}在 $\lambda \to 0$ 的开普勒极限下，周期退化为 $T = 2\pi\sqrt{\frac{mr_0^3}{\alpha}}$，与开普勒第三定律一致。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-10}{hw-8-10}
+已知粒子在某中心势场中的轨道在极坐标下为螺旋线 $r(\phi)=a\phi^2$，其中 $a$ 为常数。求中心势场 $V(r)$ 的形式。
+\end{problem}
+\begin{solution}
+设粒子质量为 $m$，守恒角动量大小为 $J$（$J \neq 0$）。引入 $u = \frac{1}{r}$，由轨道方程 $r(\phi) = a\phi^2$ 得
+\[
+u(\phi) = \frac{1}{a\phi^2}.
+\]
+对极角 $\phi$ 求一阶和二阶导数：
+\[
+\frac{\mathrm{d}u}{\mathrm{d}\phi} = -\frac{2}{a\phi^3}, \qquad \frac{\mathrm{d}^2 u}{\mathrm{d}\phi^2} = \frac{6}{a\phi^4}.
+\]
+由 $\phi^2 = \frac{r}{a}$ 可知 $\frac{1}{a\phi^4} = \frac{a}{r^2}$ 且 $\frac{1}{a\phi^2} = \frac{1}{r}$，故
+\[
+\frac{\mathrm{d}^2 u}{\mathrm{d}\phi^2} + u = \frac{6a}{r^2} + \frac{1}{r}.
+\]
+代入中心力场的比内（Binet）方程 $f(r) = -\frac{J^2 u^2}{m}\left(\frac{\mathrm{d}^2 u}{\mathrm{d}\phi^2} + u\right)$，得中心力为
+\[
+f(r) = -\frac{J^2}{mr^2}\left(\frac{6a}{r^2} + \frac{1}{r}\right) = -\frac{J^2}{m}\left(\frac{6a}{r^4} + \frac{1}{r^3}\right).
+\]
+由 $V'(r) = -f(r)$ 积分得势场
+\[
+V(r) = \frac{J^2}{m}\int\left(\frac{6a}{r^4} + \frac{1}{r^3}\right)\mathrm{d}r = -\frac{J^2}{m}\left(\frac{2a}{r^3} + \frac{1}{2r^2}\right) + C.
+\]
+取无穷远处势能为零（$C = 0$），得中心势场的形式为
+\[
+\boxed{V(r) = -\frac{J^2}{2mr^2} - \frac{2aJ^2}{mr^3},}
+\]
+其中 $J$ 为粒子的角动量大小（通常取 $a > 0$ 使 $r > 0$）。
+
+\textbf{检验：}利用 $\dot{r} = -\frac{J}{m}\frac{\mathrm{d}u}{\mathrm{d}\phi} = \frac{2J}{ma\phi^3}$，计算动能中的径向项：
+\[
+\frac{1}{2}m\dot{r}^2 = \frac{2J^2}{ma^2\phi^6} = \frac{2aJ^2}{mr^3}.
+\]
+另一方面，有效势为 $V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} + V(r) = -\frac{2aJ^2}{mr^3}$。故总能量恒为 $E = \frac{1}{2}m\dot{r}^2 + V_{\mathrm{eff}}(r) = 0$，验证了该螺旋线确实是势场 $V(r)$ 中 $E = 0$ 的严格解。
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-11}{hw-8-11}
+考虑半径为 $R$ 的球形势阱，$r>R$ 时 $V=0$，$r\leq R$ 时 $V=-V_0$，其中 $V_0$ 是正的常数。求粒子被球形势阱散射的微分散射截面。
+\end{problem}
+\begin{solution}
+设入射粒子质量为 $m$，能量为 $E > 0$，入射速率为 $v = \sqrt{2E/m}$，瞄准距离为 $b$。粒子进入势阱（$r \le R$）后势能降为 $-V_0$，速率增大为
+\[
+v' = \sqrt{\frac{2(E + V_0)}{m}}.
+\]
+定义等效折射率
+\[
+n \equiv \frac{v'}{v} = \sqrt{1 + \frac{V_0}{E}} > 1.
+\]
+\begin{itemize}
+\item 当 $b \ge R$ 时，粒子不进入势阱，沿直线通过，偏转角 $\theta = 0$，对 $\theta > 0$ 的散射无贡献。
+\item 当 $b < R$ 时，粒子在球面 $r = R$ 处以入射角 $\alpha$ 进入势阱，满足
+\[
+\sin\alpha = \frac{b}{R}.
+\]
+由于球面边界处只有法向力，粒子速度的切向分量守恒（即角动量守恒）：
+\[
+v\sin\alpha = v'\sin\beta \implies \sin\beta = \frac{\sin\alpha}{n} = \frac{b}{nR},
+\]
+其中 $\beta$ 为折射角。因 $n > 1$，恒有 $\beta < \alpha$，不发生全反射。粒子在势阱内沿直线运动，由对称性可知它在出射处的入射角仍为 $\beta$，折射角仍为 $\alpha$。
+\end{itemize}
+在入射和出射两次折射中，粒子均向中心方向偏折角度 $\alpha - \beta$，因此总散射角为
+\[
+\theta = 2(\alpha - \beta).
+\]
+当 $b$ 从 $0$ 增至 $R$（即 $\alpha$ 从 $0$ 增至 $\pi/2$）时，
+\[
+\frac{\mathrm{d}\theta}{\mathrm{d}\alpha} = 2\left(1 - \frac{\cos\alpha}{n\cos\beta}\right) = 2\left(1 - \frac{\sqrt{1 - \sin^2\alpha}}{\sqrt{n^2 - \sin^2\alpha}}\right) > 0,
+\]
+故 $\theta$ 随 $b$ 严格单调递增，最大散射角为
+\[
+\theta_{\max} = 2\left(\frac{\pi}{2} - \arcsin\frac{1}{n}\right) = 2\arccos\frac{1}{n}.
+\]
+为求 $b(\theta)$，由 $\beta = \alpha - \frac{\theta}{2}$ 取正弦并代入 $\sin\beta = \frac{\sin\alpha}{n}$：
+\[
+\frac{\sin\alpha}{n} = \sin\alpha\cos\frac{\theta}{2} - \cos\alpha\sin\frac{\theta}{2} \implies \sin\alpha\left(\cos\frac{\theta}{2} - \frac{1}{n}\right) = \cos\alpha\sin\frac{\theta}{2}.
+\]
+两边平方并利用 $\cos^2\alpha = 1 - \sin^2\alpha$，整理得
+\[
+b^2(\theta) = R^2\sin^2\alpha = R^2\frac{n^2\sin^2(\theta/2)}{n^2 + 1 - 2n\cos(\theta/2)}.
+\]
+对 $\theta$ 求导（记 $D(\theta) = n^2 + 1 - 2n\cos(\theta/2)$，则 $D'(\theta) = n\sin(\theta/2)$）：
+\[
+\begin{aligned}
+\frac{\mathrm{d}(b^2)}{\mathrm{d}\theta}
+&= n^2 R^2\frac{\sin(\theta/2)\cos(\theta/2)\,D(\theta) - n\sin^3(\theta/2)}{D(\theta)^2} \\
+&= \frac{n^2 R^2\sin(\theta/2)}{D(\theta)^2}\left[(n^2 + 1)\cos\frac{\theta}{2} - n\left(1 + \cos^2\frac{\theta}{2}\right)\right] \\
+&= \frac{n^2 R^2\sin(\theta/2)}{D(\theta)^2}\left(n\cos\frac{\theta}{2} - 1\right)\left(n - \cos\frac{\theta}{2}\right).
+\end{aligned}
+\]
+当 $0 < \theta \le \theta_{\max} = 2\arccos(1/n)$ 时，有 $\cos(\theta/2) \ge 1/n$，故 $\frac{\mathrm{d}(b^2)}{\mathrm{d}\theta} \ge 0$。利用 $\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} = \frac{1}{2\sin\theta}\left|\frac{\mathrm{d}(b^2)}{\mathrm{d}\theta}\right|$ 和 $\sin\theta = 2\sin(\theta/2)\cos(\theta/2)$，得微分散射截面为
+\[
+\boxed{
+\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} =
+\begin{cases}
+\dfrac{n^2 R^2}{4\cos(\theta/2)}\dfrac{\bigl(n\cos(\theta/2) - 1\bigr)\bigl(n - \cos(\theta/2)\bigr)}{\bigl(n^2 + 1 - 2n\cos(\theta/2)\bigr)^2}, & 0 < \theta \le 2\arccos\dfrac{1}{n}, \\[1.2em]
+0, & \theta > 2\arccos\dfrac{1}{n},
+\end{cases}
+}
+\]
+其中 $n = \sqrt{1 + V_0/E}$。
+
+\textbf{检验：}
+\begin{enumerate}
+\item 总散射截面为 $\sigma = \int_0^{\theta_{\max}}\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}\,2\pi\sin\theta\,\mathrm{d}\theta = \pi\bigl[b^2(\theta_{\max}) - b^2(0)\bigr] = \pi R^2$，等于球形势阱的几何截面积。
+\item 在无限深势阱极限 $V_0 \to \infty$（$n \to \infty$）下，$\theta_{\max} \to \pi$ 且 $\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} \to \frac{R^2}{4}$，与各向同性散射一致。
+\end{enumerate}
+\end{solution}
+
+% Source PDF pages: [153]
+\begin{problem}{习题 8-12}{hw-8-12}
+求粒子在势场 $V(r)=\frac{\alpha}{r^2}$（$\alpha>0$）中的微分散射截面。
+\end{problem}
+\begin{solution}
+设入射粒子质量为 $m$，能量为 $E > 0$，瞄准距离为 $b$，则守恒角动量大小为 $J = b\sqrt{2mE}$。由于 $\alpha > 0$，势场为排斥中心势场，有效势为
+\[
+V_{\mathrm{eff}}(r) = \frac{J^2}{2mr^2} + \frac{\alpha}{r^2} = \frac{J^2 + 2m\alpha}{2mr^2}.
+\]
+最近距离 $r_{\min}$ 由 $V_{\mathrm{eff}}(r_{\min}) = E$ 决定：
+\[
+r_{\min} = \sqrt{\frac{J^2 + 2m\alpha}{2mE}} = \sqrt{b^2 + \frac{\alpha}{E}}.
+\]
+粒子从无穷远入射至最近点 $r_{\min}$ 所扫过的极角 $\phi_0$ 为
+\[
+\phi_0 = \int_{r_{\min}}^{\infty}\frac{(J/r^2)\,\mathrm{d}r}{\sqrt{2mE - \frac{J^2 + 2m\alpha}{r^2}}}.
+\]
+作变量代换 $u = \frac{1}{r}$，则 $\mathrm{d}u = -\frac{\mathrm{d}r}{r^2}$，令 $u_{\max} = \frac{1}{r_{\min}} = \sqrt{\frac{2mE}{J^2 + 2m\alpha}}$，积分得
+\[
+\phi_0 = \frac{J}{\sqrt{J^2 + 2m\alpha}}\int_{0}^{u_{\max}}\frac{\mathrm{d}u}{\sqrt{u_{\max}^2 - u^2}} = \frac{\pi}{2}\frac{J}{\sqrt{J^2 + 2m\alpha}} = \frac{\pi}{2}\frac{b}{\sqrt{b^2 + \alpha/E}}.
+\]
+由对称性，散射角 $\theta = \pi - 2\phi_0$ 为
+\[
+\theta = \pi\left(1 - \frac{b}{\sqrt{b^2 + \alpha/E}}\right), \qquad 0 < \theta < \pi.
+\]
+由此反解 $b^2(\theta)$：
+\[
+\frac{b^2}{b^2 + \alpha/E} = \left(1 - \frac{\theta}{\pi}\right)^2 \implies b^2(\theta) = \frac{\alpha}{E}\frac{(\pi - \theta)^2}{\theta(2\pi - \theta)} = \frac{\alpha}{E}\left[\frac{\pi^2}{\theta(2\pi - \theta)} - 1\right].
+\]
+对 $\theta$ 求导得
+\[
+\frac{\mathrm{d}(b^2)}{\mathrm{d}\theta} = -\frac{\alpha\pi^2}{E}\frac{2(\pi - \theta)}{\theta^2(2\pi - \theta)^2}.
+\]
+代入微分散射截面公式 $\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} = \frac{1}{2\sin\theta}\left|\frac{\mathrm{d}(b^2)}{\mathrm{d}\theta}\right|$，得到
+\[
+\boxed{\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} = \frac{\alpha\pi^2(\pi - \theta)}{E\theta^2(2\pi - \theta)^2\sin\theta} \qquad (0 < \theta < \pi).}
+\]
+\textbf{检验：}
+\begin{enumerate}
+\item 小角散射极限（$\theta \ll 1$）：$\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} \approx \frac{\pi\alpha}{4E\theta^3}$，与直接由 $\theta \approx \frac{\pi\alpha}{2Eb^2}$ 估算的结果一致。
+\item 背散射极限（$\theta \to \pi$）：记 $\delta = \pi - \theta \to 0$，则 $\sin\theta \approx \delta$，截面趋于有限值 $\frac{\alpha}{\pi^2 E}$，与 $b \approx \frac{\delta}{\pi}\sqrt{\frac{\alpha}{E}}$ 导出的结果一致。
+\end{enumerate}
+\end{solution}

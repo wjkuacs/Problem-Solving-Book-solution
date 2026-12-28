@@ -1,0 +1,543 @@
+\chapter{刚体}
+\section{正文例题}
+
+% 原书PDF第224页
+\begin{problem}{例题 12-1}{ex-12-1}
+如图所示，考虑长 $l$、质量 $m$ 的匀质细杆，忽略杆的粗细。取 $z$ 轴沿杆方向，原点在杆中心。求杆相对于中心点的惯量张量。
+\begin{center}\input{figures/chapter12/fig_rod.tex}\end{center}
+\end{problem}
+\begin{solution}
+在以杆中心 $O$ 为原点、$\vec e_3$（即 $z$ 轴）沿杆方向的直角坐标系 $\{x_1, x_2, x_3\}$ 中，惯量张量的分量为
+\[
+I_{ij} = \int_V \rho(\vec r)\,(r^2\delta_{ij} - x_i x_j)\,\mathrm{d}V.
+\]
+由于细杆粗细忽略不计，质量均匀分布在区间 $x_3 \in [-l/2, l/2]$ 上，线密度为 $\lambda = m/l$，且所有质量元均满足 $x_1 = x_2 = 0$。
+
+对非对角元（$i \neq j$），被积函数含 $x_i x_j$，至少有一个因子为 $x_1$ 或 $x_2$，因此全部为零：
+\[
+I_{12} = I_{21} = I_{13} = I_{31} = I_{23} = I_{32} = 0.
+\]
+对对角元：
+\[
+I_{33} = \int_{-l/2}^{l/2} (x_1^2 + x_2^2)\lambda\,\mathrm{d}x_3 = 0,
+\]
+\[
+I_{11} = I_{22} = \int_{-l/2}^{l/2} x_3^2\,\frac{m}{l}\,\mathrm{d}x_3 = \frac{m}{l}\left[\frac{x_3^3}{3}\right]_{-l/2}^{l/2} = \frac{m}{l}\cdot\frac{l^3}{12} = \frac{1}{12}ml^2.
+\]
+因此，匀质细杆相对于中心点的惯量张量为
+\[
+\boxed{I = \begin{pmatrix}
+\frac{1}{12}ml^2 & 0 & 0 \\
+0 & \frac{1}{12}ml^2 & 0 \\
+0 & 0 & 0
+\end{pmatrix} = \frac{1}{12}ml^2\,\operatorname{diag}(1,1,0).}
+\]
+量纲为 $[m][l]^2$，且绕杆自身轴线（$\vec e_3$）转动惯量为零，与忽略杆的粗细的物理假设一致。
+\end{solution}
+
+% 原书PDF第224页
+\begin{problem}{例题 12-2}{ex-12-2}
+如图所示，考虑半径 $R$、质量 $m$ 的匀质圆盘，忽略盘的厚度。取 $z$ 轴垂直于盘面，原点为盘心。求圆盘相对于盘心的惯量张量。
+\begin{center}\input{figures/chapter12/fig_disk.tex}\end{center}
+\end{problem}
+\begin{solution}
+在以盘心 $O$ 为原点、$\vec e_3$（即 $z$ 轴）垂直于盘面的本体系中，圆盘位于 $x_1 x_2$ 平面内（$x_3 = 0$），面密度为 $\sigma = \frac{m}{\pi R^2}$。
+
+首先考察非对角元：由于 $x_3 = 0$，立即有
+\[
+I_{13} = I_{31} = I_{23} = I_{32} = 0.
+\]
+采用极坐标 $x_1 = r\cos\phi$、$x_2 = r\sin\phi$（$0 \le r \le R$，$0 \le \phi < 2\pi$），面元 $\mathrm{d}S = r\,\mathrm{d}r\,\mathrm{d}\phi$，有
+\[
+I_{12} = I_{21} = -\sigma \int_0^R r^3\,\mathrm{d}r \int_0^{2\pi}\cos\phi\sin\phi\,\mathrm{d}\phi = 0.
+\]
+再计算对角元：
+\[
+I_{33} = \sigma \int_S (x_1^2 + x_2^2)\,\mathrm{d}S = \frac{m}{\pi R^2}\int_0^{2\pi}\mathrm{d}\phi \int_0^R r^3\,\mathrm{d}r = \frac{m}{\pi R^2}\cdot 2\pi\cdot\frac{R^4}{4} = \frac{1}{2}mR^2.
+\]
+由圆盘在 $x_1 x_2$ 平面内的旋转对称性知 $I_{11} = I_{22}$，又因 $x_3 = 0$ 有垂直轴定理 $I_{11} + I_{22} = I_{33}$，故
+\[
+I_{11} = I_{22} = \frac{1}{2}I_{33} = \frac{1}{4}mR^2.
+\]
+因此，匀质圆盘相对于盘心的惯量张量为
+\[
+\boxed{I = \begin{pmatrix}
+\frac{1}{4}mR^2 & 0 & 0 \\
+0 & \frac{1}{4}mR^2 & 0 \\
+0 & 0 & \frac{1}{2}mR^2
+\end{pmatrix} = \frac{1}{4}mR^2\,\operatorname{diag}(1,1,2).}
+\]
+\end{solution}
+
+% 原书PDF第225页
+\begin{problem}{例题 12-3}{ex-12-3}
+考虑半径 $R$、质量 $m$ 的匀质球体，以球心为原点。求球体相对于球心的惯量张量。
+\end{problem}
+\begin{solution}
+匀质球体的体密度为 $\rho = \frac{m}{\frac{4}{3}\pi R^3} = \frac{3m}{4\pi R^3}$，积分区域为 $V:\, r = \sqrt{x_1^2 + x_2^2 + x_3^2} \le R$。
+
+对于任意非对角元 $I_{ij} = -\rho\int_V x_i x_j\,\mathrm{d}V$（$i \neq j$），被积函数关于 $x_i$（以及 $x_j$）为奇函数，而积分区域关于原点对称，故
+\[
+I_{12} = I_{21} = I_{13} = I_{31} = I_{23} = I_{32} = 0.
+\]
+由球对称性，三个对角元相等：$I_{11} = I_{22} = I_{33}$。将三者相加并利用球坐标体积元 $\mathrm{d}V = 4\pi r^2\,\mathrm{d}r$（对角度积分后）：
+\[
+I_{11} + I_{22} + I_{33} = 2\rho\int_V r^2\,\mathrm{d}V = 2\cdot\frac{3m}{4\pi R^3}\cdot 4\pi\int_0^R r^4\,\mathrm{d}r = \frac{6m}{R^3}\cdot\frac{R^5}{5} = \frac{6}{5}mR^2.
+\]
+因此 $I_{11} = I_{22} = I_{33} = \frac{2}{5}mR^2$，球体相对于球心的惯量张量为
+\[
+\boxed{I = \frac{2}{5}mR^2\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{pmatrix}.}
+\]
+\end{solution}
+
+% 原书PDF第225页
+\begin{problem}{例题 12-4}{ex-12-4}
+如图所示，一个质量 $m$、边长 $l$ 的匀质立方体，以某顶点 $O$ 为原点，沿三条棱建立本体系。求相对于 $O$ 点的惯量张量，并确定惯量主轴和主轴转动惯量。
+\begin{center}\input{figures/chapter12/fig_cube.tex}\end{center}
+\end{problem}
+\begin{solution}
+如图，立方体占据区域 $0 \le x_1, x_2, x_3 \le l$，体密度为 $\rho = m/l^3$。
+
+先计算对角元。由对称性有 $I_{11} = I_{22} = I_{33}$，其中
+\[
+I_{11} = \rho\int_0^l\int_0^l\int_0^l (x_2^2 + x_3^2)\,\mathrm{d}x_1\,\mathrm{d}x_2\,\mathrm{d}x_3 = \frac{m}{l^3}\cdot 2l^2\cdot\frac{l^3}{3} = \frac{2}{3}ml^2.
+\]
+再计算非对角元。由对称性有 $I_{12} = I_{21} = I_{13} = I_{31} = I_{23} = I_{32}$，其中
+\[
+I_{12} = -\rho\int_0^l x_1\,\mathrm{d}x_1 \int_0^l x_2\,\mathrm{d}x_2 \int_0^l \mathrm{d}x_3 = -\frac{m}{l^3}\cdot\frac{l^2}{2}\cdot\frac{l^2}{2}\cdot l = -\frac{1}{4}ml^2.
+\]
+因此相对于顶点 $O$ 的惯量张量为
+\[
+\boxed{I = ml^2\begin{pmatrix}
+\frac{2}{3} & -\frac{1}{4} & -\frac{1}{4} \\
+-\frac{1}{4} & \frac{2}{3} & -\frac{1}{4} \\
+-\frac{1}{4} & -\frac{1}{4} & \frac{2}{3}
+\end{pmatrix}.}
+\]
+
+为求惯量主轴与主轴转动惯量，将 $I$ 改写为
+\[
+I = ml^2\left(\frac{11}{12}E - \frac{1}{4}M\right), \qquad M = \begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},
+\]
+其中 $E$ 为三阶单位矩阵。显然 $M$ 为秩 $1$ 实对称矩阵，且 $\operatorname{tr}(M) = 3$，故 $M$ 的本征值为 $3$（非简并）和 $0$（二重简并）。由此直接得到 $I$ 的三个主轴转动惯量：
+\begin{itemize}
+\item 对应 $M$ 的本征值 $3$：
+\[
+\boxed{I_3 = ml^2\left(\frac{11}{12} - \frac{3}{4}\right) = \frac{1}{6}ml^2.}
+\]
+\item 对应 $M$ 的本征值 $0$（二重简并）：
+\[
+\boxed{I_1 = I_2 = \frac{11}{12}ml^2.}
+\]
+\end{itemize}
+求对应的单位本征矢（惯量主轴）：
+\begin{itemize}
+\item 对 $I_3 = \frac{1}{6}ml^2$，满足 $M\vec n_3 = 3\vec n_3$，即 $n_{31} = n_{32} = n_{33}$，取单位矢量为沿体对角线 $OA$ 方向的
+\[
+\vec n_3 = \frac{1}{\sqrt{3}}(\vec e_1 + \vec e_2 + \vec e_3).
+\]
+\item 对 $I_1 = I_2 = \frac{11}{12}ml^2$，满足 $M\vec n = 0$，即 $n_1 + n_2 + n_3 = 0$。垂直于体对角线 $OA$ 的平面内任意一对相互正交的单位矢量均可作为 $\vec n_1$ 与 $\vec n_2$，例如可取构成右手系的一组：
+\[
+\vec n_1 = \frac{1}{\sqrt{2}}(\vec e_1 - \vec e_2), \qquad \vec n_2 = \frac{1}{\sqrt{6}}(\vec e_1 + \vec e_2 - 2\vec e_3).
+\]
+\end{itemize}
+交叉检验：由平行轴定理，质心在 $(l/2, l/2, l/2)$，到 $O$ 点的距离 $d = \frac{\sqrt{3}}{2}l$。立方体相对质心的转动惯量为 $I_{\mathrm{CM}} = \frac{1}{6}ml^2$（见习题 12-4），故沿体对角线有 $I_3 = I_{\mathrm{CM}} = \frac{1}{6}ml^2$，垂直于体对角线有 $I_{1,2} = I_{\mathrm{CM}} + md^2 = \frac{1}{6}ml^2 + \frac{3}{4}ml^2 = \frac{11}{12}ml^2$，完全一致。
+\end{solution}
+\section{课后习题}
+
+% 原书PDF第236页
+\begin{problem}{习题 12-1}{hw-12-1}
+方阵的矩阵对数由 $\ln(1+M)=M-\frac12M^2+\frac13M^3-\cdots$ 定义。
+（1）给定同阶方阵 $X$ 和 $Y$，证明矩阵指数 $e^Xe^Y=e^Z$ 中 $Z$ 由 Baker--Campbell--Hausdorff 公式给出：
+\[Z=\ln(e^Xe^Y)=X+Y+\frac12[X,Y]+\frac1{12}[X,[X,Y]]-\frac1{12}[Y,[X,Y]]+\cdots.\]
+（2）利用三维转动生成元之间的关系 $[J_i,J_j]=\epsilon_{ij}{}^kJ_k$，求
+\[e^{-\psi J_3}e^{-\theta J_1}e^{-\varphi J_3}=e^{\varphi_1J_1+\varphi_2J_2+\varphi_3J_3}\]
+中的 $\varphi_1$、$\varphi_2$、$\varphi_3$，用 $\varphi$、$\theta$、$\psi$ 的级数表示，保留至二阶。
+\end{problem}
+\begin{solution}
+（1）将 $e^X$ 与 $e^Y$ 按幂级数展开至三阶：
+\[
+e^X = 1 + X + \frac{1}{2}X^2 + \frac{1}{6}X^3 + \cdots, \qquad
+e^Y = 1 + Y + \frac{1}{2}Y^2 + \frac{1}{6}Y^3 + \cdots.
+\]
+令 $e^X e^Y = 1 + M$，并按 $X, Y$ 的总次数将 $M$ 分解为 $M = M_1 + M_2 + M_3 + \cdots$：
+\[\begin{aligned}
+M_1 &= X + Y,\\
+M_2 &= \frac{1}{2}X^2 + XY + \frac{1}{2}Y^2,\\
+M_3 &= \frac{1}{6}X^3 + \frac{1}{2}X^2Y + \frac{1}{2}XY^2 + \frac{1}{6}Y^3.
+\end{aligned}\]
+代入矩阵对数展开式 $Z = \ln(1+M) = M - \frac{1}{2}M^2 + \frac{1}{3}M^3 - \cdots$，按总次数 $Z = Z_1 + Z_2 + Z_3 + \cdots$ 逐阶计算：
+
+一阶项：
+\[
+Z_1 = M_1 = X + Y.
+\]
+
+二阶项：
+\[\begin{aligned}
+Z_2 &= M_2 - \frac{1}{2}M_1^2 \\
+&= \left(\frac{1}{2}X^2 + XY + \frac{1}{2}Y^2\right) - \frac{1}{2}(X^2 + XY + YX + Y^2) \\
+&= \frac{1}{2}(XY - YX) = \frac{1}{2}[X, Y].
+\end{aligned}\]
+
+三阶项：
+\[
+Z_3 = M_3 - \frac{1}{2}(M_1 M_2 + M_2 M_1) + \frac{1}{3}M_1^3.
+\]
+分别展开各项（注意矩阵乘法不对易）：
+\[\begin{aligned}
+M_1 M_2 &= \frac{1}{2}X^3 + X^2Y + \frac{1}{2}XY^2 + \frac{1}{2}YX^2 + YXY + \frac{1}{2}Y^3,\\
+M_2 M_1 &= \frac{1}{2}X^3 + \frac{1}{2}X^2Y + XYX + XY^2 + \frac{1}{2}Y^2X + \frac{1}{2}Y^3,\\
+M_1^3 &= X^3 + X^2Y + XYX + YX^2 + XY^2 + YXY + Y^2X + Y^3.
+\end{aligned}\]
+合并同类单项式系数：
+\begin{itemize}
+\item $X^3$ 与 $Y^3$：$\frac{1}{6} - \frac{1}{2} + \frac{1}{3} = 0$；
+\item $X^2Y$ 与 $XY^2$：$\frac{1}{2} - \frac{3}{4} + \frac{1}{3} = \frac{1}{12}$；
+\item $YX^2$ 与 $Y^2X$：$0 - \frac{1}{4} + \frac{1}{3} = \frac{1}{12}$；
+\item $XYX$ 与 $YXY$：$0 - \frac{1}{2} + \frac{1}{3} = -\frac{1}{6}$。
+\end{itemize}
+于是
+\[\begin{aligned}
+Z_3 &= \frac{1}{12}(X^2Y - 2XYX + YX^2) + \frac{1}{12}(XY^2 - 2YXY + Y^2X) \\
+&= \frac{1}{12}[X, [X, Y]] - \frac{1}{12}[Y, [X, Y]],
+\end{aligned}\]
+因为 $[X, [X, Y]] = X^2Y - 2XYX + YX^2$ 且 $-[Y, [X, Y]] = XY^2 - 2YXY + Y^2X$。综上所述，
+\[
+\boxed{Z = \ln(e^X e^Y) = X + Y + \frac{1}{2}[X, Y] + \frac{1}{12}[X, [X, Y]] - \frac{1}{12}[Y, [X, Y]] + \cdots.}
+\]
+
+（2）连续两次使用上述 BCH 公式，仅保留至二阶。先合并前两个因子，令 $X = -\psi J_3$、$Y = -\theta J_1$，记 $e^{-\psi J_3}e^{-\theta J_1} = e^W$：
+\[
+W = -\psi J_3 - \theta J_1 + \frac{1}{2}[-\psi J_3, -\theta J_1] + \mathcal{O}(3).
+\]
+由对易关系 $[J_3, J_1] = \epsilon_{31}{}^2 J_2 = J_2$，得
+\[
+W = -\theta J_1 + \frac{1}{2}\psi\theta J_2 - \psi J_3 + \mathcal{O}(3).
+\]
+再合并 $e^W e^{-\varphi J_3} = e^Z$，有
+\[
+Z = W - \varphi J_3 + \frac{1}{2}[W, -\varphi J_3] + \mathcal{O}(3).
+\]
+对易子中只需保留 $W$ 的一阶项：
+\[
+\frac{1}{2}[W, -\varphi J_3] = \frac{1}{2}[-\theta J_1 - \psi J_3, -\varphi J_3] + \mathcal{O}(3) = \frac{1}{2}\theta\varphi\,[J_1, J_3] + \mathcal{O}(3).
+\]
+由 $[J_1, J_3] = \epsilon_{13}{}^2 J_2 = -J_2$，上式化为 $-\frac{1}{2}\theta\varphi J_2 + \mathcal{O}(3)$。合并各项得到
+\[
+Z = -\theta J_1 + \frac{1}{2}\theta(\psi - \varphi)J_2 - (\varphi + \psi)J_3 + \mathcal{O}(3).
+\]
+对比 $Z = \varphi_1 J_1 + \varphi_2 J_2 + \varphi_3 J_3$（因 $J_1, J_2, J_3$ 线性无关），保留至二阶的结果为
+\[
+\boxed{\varphi_1 = -\theta,\qquad \varphi_2 = \frac{1}{2}\theta(\psi - \varphi),\qquad \varphi_3 = -(\varphi + \psi).}
+\]
+\end{solution}
+
+% 原书PDF第236页
+\begin{problem}{习题 12-2}{hw-12-2}
+求质量 $m$、表面由 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 给出的匀质椭球体相对于质心的惯量张量。
+\end{problem}
+\begin{solution}
+椭球体的体积为 $V = \frac{4}{3}\pi abc$，密度为 $\rho = \frac{m}{V} = \frac{3m}{4\pi abc}$。由中心对称性，质心即为坐标原点 $(0,0,0)$。
+
+对于非对角元（$i \neq j$），被积函数 $x_i x_j$ 关于坐标反射奇对称，而椭球区域关于三个坐标平面对称，故
+\[
+I_{12} = I_{21} = I_{13} = I_{31} = I_{23} = I_{32} = 0.
+\]
+为计算 $\int_V x^2\,\mathrm{d}V$，作线性变量替换 $x = au$、$y = bv$、$z = cw$，则椭球区域 $V$ 映射为单位球 $S:\, u^2 + v^2 + w^2 \le 1$，雅可比行列式为 $\frac{\partial(x,y,z)}{\partial(u,v,w)} = abc$：
+\[
+\int_V x^2\,\mathrm{d}V = a^3bc\int_S u^2\,\mathrm{d}u\,\mathrm{d}v\,\mathrm{d}w.
+\]
+利用单位球的球对称性，
+\[
+\int_S u^2\,\mathrm{d}u\,\mathrm{d}v\,\mathrm{d}w = \frac{1}{3}\int_S (u^2 + v^2 + w^2)\,\mathrm{d}u\,\mathrm{d}v\,\mathrm{d}w = \frac{1}{3}\cdot 4\pi\int_0^1 r^4\,\mathrm{d}r = \frac{4\pi}{15}.
+\]
+因此
+\[
+\rho\int_V x^2\,\mathrm{d}V = \frac{3m}{4\pi abc}\cdot a^3bc\cdot\frac{4\pi}{15} = \frac{1}{5}ma^2.
+\]
+同理可得
+\[
+\rho\int_V y^2\,\mathrm{d}V = \frac{1}{5}mb^2, \qquad \rho\int_V z^2\,\mathrm{d}V = \frac{1}{5}mc^2.
+\]
+于是三个对角元分别为
+\[
+I_{11} = \rho\int_V (y^2 + z^2)\,\mathrm{d}V = \frac{1}{5}m(b^2 + c^2),
+\]
+\[
+I_{22} = \rho\int_V (z^2 + x^2)\,\mathrm{d}V = \frac{1}{5}m(c^2 + a^2),
+\]
+\[
+I_{33} = \rho\int_V (x^2 + y^2)\,\mathrm{d}V = \frac{1}{5}m(a^2 + b^2).
+\]
+故匀质椭球体相对于质心的惯量张量为
+\[
+\boxed{I = \frac{m}{5}\begin{pmatrix}
+b^2 + c^2 & 0 & 0 \\
+0 & c^2 + a^2 & 0 \\
+0 & 0 & a^2 + b^2
+\end{pmatrix}.}
+\]
+当 $a = b = c = R$ 时退化为 $I = \frac{2}{5}mR^2\operatorname{diag}(1,1,1)$，与例题 12-3 一致。
+\end{solution}
+
+% 原书PDF第236页
+\begin{problem}{习题 12-3}{hw-12-3}
+惯量张量的对角元称为转动惯量。证明刚体的三个转动惯量中任意一个不会大于另外两个之和。
+\end{problem}
+\begin{solution}
+在任意正交坐标系 $\{x_1, x_2, x_3\}$ 中，刚体惯量张量的三个对角元分别为
+\[\begin{aligned}
+I_{11} &= \int (x_2^2 + x_3^2)\,\mathrm{d}m,\\
+I_{22} &= \int (x_3^2 + x_1^2)\,\mathrm{d}m,\\
+I_{33} &= \int (x_1^2 + x_2^2)\,\mathrm{d}m.
+\end{aligned}\]
+将任意两个转动惯量相加后减去第三个，例如
+\[
+I_{11} + I_{22} - I_{33} = \int \bigl[(x_2^2 + x_3^2) + (x_3^2 + x_1^2) - (x_1^2 + x_2^2)\bigr]\,\mathrm{d}m = 2\int x_3^2\,\mathrm{d}m.
+\]
+因为质量元 $\mathrm{d}m \ge 0$ 且实坐标平方 $x_3^2 \ge 0$，所以 $2\int x_3^2\,\mathrm{d}m \ge 0$，即 $I_{33} \le I_{11} + I_{22}$。
+
+对指标作轮换对称变换，同理有
+\[
+I_{22} + I_{33} - I_{11} = 2\int x_1^2\,\mathrm{d}m \ge 0 \implies I_{11} \le I_{22} + I_{33},
+\]
+\[
+I_{33} + I_{11} - I_{22} = 2\int x_2^2\,\mathrm{d}m \ge 0 \implies I_{22} \le I_{33} + I_{11}.
+\]
+（对于离散质点系，只需将积分 $\int(\cdots)\,\mathrm{d}m$ 替换为求和 $\sum_\alpha m_\alpha(\cdots)$，结论同样成立。）综上，
+\[
+\boxed{I_{11} \le I_{22} + I_{33},\qquad I_{22} \le I_{33} + I_{11},\qquad I_{33} \le I_{11} + I_{22}.}
+\]
+当且仅当全部质量分布在同一坐标平面（如 $x_3 = 0$）内时取等号（垂直轴定理）。
+\end{solution}
+
+% 原书PDF第236页
+\begin{problem}{习题 12-4}{hw-12-4}
+考虑例题 12-4 中质量 $m$、边长 $l$ 的匀质立方体。
+（1）在基矢垂直于立方体表面的本体系中，求它相对于质心的惯量张量；（2）证明以质心为原点的任意正交本体系都是其惯量主轴，并由此说明当绕质心做定点转动时，匀质立方体与匀质球体不可分辨。
+\end{problem}
+\begin{solution}
+（1）以质心为原点，坐标轴分别垂直于立方体的三对表面，则立方体占据区域 $-l/2 \le x_1, x_2, x_3 \le l/2$，体密度为 $\rho = m/l^3$。
+
+对非对角元（$i \neq j$），被积函数 $x_i x_j$ 在对称区间上为奇函数，故
+\[
+I_{12} = I_{21} = I_{13} = I_{31} = I_{23} = I_{32} = 0.
+\]
+对对角元，由对称性知 $I_{11} = I_{22} = I_{33}$，其中
+\[
+I_{11} = \rho\int_{-l/2}^{l/2}\int_{-l/2}^{l/2}\int_{-l/2}^{l/2} (x_2^2 + x_3^2)\,\mathrm{d}x_1\,\mathrm{d}x_2\,\mathrm{d}x_3 = \frac{m}{l^3}\cdot 2l^2\cdot\frac{l^3}{12} = \frac{1}{6}ml^2.
+\]
+因此，相对于质心的惯量张量为
+\[
+\boxed{I = \frac{1}{6}ml^2\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{pmatrix} = \frac{1}{6}ml^2\,E.}
+\]
+
+（2）设由上述本体系变换到以质心为原点的任意另一个正交本体系的正交变换矩阵为 $R$（满足 $R^{\mathrm{T}}R = RR^{\mathrm{T}} = E$）。由于惯量张量是二阶张量，在新本体系中的分量为
+\[
+I' = R I R^{\mathrm{T}} = R\left(\frac{1}{6}ml^2\,E\right)R^{\mathrm{T}} = \frac{1}{6}ml^2\,RR^{\mathrm{T}} = \frac{1}{6}ml^2\,E.
+\]
+可见 $I'$ 仍为对角阵，故以质心为原点的任意正交本体系都是该匀质立方体的惯量主轴（三个主轴转动惯量均为 $\frac{1}{6}ml^2$）。
+
+由例题 12-3，质量 $m$、半径 $R$ 的匀质球体相对于球心（即质心）的惯量张量为 $I_{\mathrm{sphere}} = \frac{2}{5}mR^2\,E$。若取球体半径满足 $\frac{2}{5}mR^2 = \frac{1}{6}ml^2$（即 $R = \sqrt{\frac{5}{12}}\,l$），则立方体与球体的惯量张量完全相同。由于刚体绕质心定点转动的角动量 $\vec L = I\vec\omega$、转动动能 $T = \frac{1}{2}\vec\omega^{\mathrm{T}}I\vec\omega$ 以及动力学方程（欧拉方程）$I\dot{\vec\omega} + \vec\omega\times(I\vec\omega) = \vec M$ 仅通过惯量张量 $I$ 依赖刚体的质量分布，因此仅凭绕质心的定点转动动力学行为，匀质立方体与具有相同转动惯量的匀质球体不可分辨。
+\end{solution}
+
+% 原书PDF第236页
+\begin{problem}{习题 12-5}{hw-12-5}
+求例题 11-5 中圆盘相对于质心的角动量在本体系中的分量形式。设圆盘质量为 $m$，其半径、自转角速度和盘心轨迹半径分别为 $R$、$\omega$ 和 $L$；角度与转动基矢沿用例题 11-5 的定义。
+\end{problem}
+\begin{solution}
+沿用例题 11-5 的定义，转动基矢 $\{\vec e_1, \vec e_2, \vec e_3\}$（其中 $\vec e_3$ 沿盘面法线）与固定于地面的基矢 $\{\vec{\bar e}_x, \vec{\bar e}_y, \vec{\bar e}_z\}$ 的关系为
+\[\begin{aligned}
+\vec e_1 &= -\sin\varphi\sin\theta\,\vec{\bar e}_x + \sin\varphi\cos\theta\,\vec{\bar e}_y + \cos\varphi\,\vec{\bar e}_z,\\
+\vec e_2 &= \cos\varphi\sin\theta\,\vec{\bar e}_x - \cos\varphi\cos\theta\,\vec{\bar e}_y + \sin\varphi\,\vec{\bar e}_z,\\
+\vec e_3 &= \cos\theta\,\vec{\bar e}_x + \sin\theta\,\vec{\bar e}_y,
+\end{aligned}\]
+且 $\varphi = \omega t + \varphi_0$、$\theta = \frac{\omega R}{L}t + \theta_0$，故 $\dot\varphi = \omega$、$\dot\theta = \frac{\omega R}{L}$。可直接验证 $\vec e_1\times\vec e_2 = \vec e_3$，构成右手正交本体系。
+
+对基矢求时间导数并用 $\{\vec e_i\}$ 展开：
+\[\begin{aligned}
+\dot{\vec e}_1 &= -\dot\varphi\,\vec e_2 - \dot\theta\sin\varphi\,\vec e_3,\\
+\dot{\vec e}_2 &= \dot\varphi\,\vec e_1 + \dot\theta\cos\varphi\,\vec e_3,\\
+\dot{\vec e}_3 &= \dot\theta\sin\varphi\,\vec e_1 - \dot\theta\cos\varphi\,\vec e_2.
+\end{aligned}\]
+由 $\dot{\vec e}_i = \vec\Omega\times\vec e_i$ 可得圆盘角速度 $\vec\Omega$ 在本体系中的分量（为避免与题目给定常数 $\omega$ 混淆，记角速度矢量为 $\vec\Omega$）：
+\[\begin{aligned}
+\Omega^1 &= \dot{\vec e}_2\cdot\vec e_3 = \dot\theta\cos\varphi = \frac{\omega R}{L}\cos\varphi,\\
+\Omega^2 &= \dot{\vec e}_3\cdot\vec e_1 = \dot\theta\sin\varphi = \frac{\omega R}{L}\sin\varphi,\\
+\Omega^3 &= \dot{\vec e}_1\cdot\vec e_2 = -\dot\varphi = -\omega.
+\end{aligned}\]
+（也可检验 $\Omega^1\vec e_1 + \Omega^2\vec e_2 + \Omega^3\vec e_3 = \dot\theta\,\vec{\bar e}_z - \dot\varphi\,\vec e_3$，符合纯滚动圆盘绕竖直轴公转加绕自身法线自转的合成。）
+
+由例题 12-2，本体系 $\{\vec e_1, \vec e_2, \vec e_3\}$ 正是匀质圆盘相对于质心（盘心）的惯量主轴系，其惯量张量为
+\[
+I = \operatorname{diag}\left(\frac{1}{4}mR^2,\; \frac{1}{4}mR^2,\; \frac{1}{2}mR^2\right).
+\]
+因此，圆盘相对于质心的角动量在本体系中的分量 $J_i = I_{ij}\Omega^j$（为避免与盘心轨迹半径 $L$ 混淆，记角动量分量为 $J_1, J_2, J_3$）为
+\[
+\boxed{J_1 = \frac{mR^3\omega}{4L}\cos\varphi,\qquad J_2 = \frac{mR^3\omega}{4L}\sin\varphi,\qquad J_3 = -\frac{1}{2}mR^2\omega,}
+\]
+其中 $\varphi = \omega t + \varphi_0$。
+\end{solution}
+
+% 原书PDF第237页
+\begin{problem}{习题 12-6}{hw-12-6}
+如图所示，一个宽 $l$、高 $h$、质量 $m$ 的均质薄门板，以恒定角速度 $\omega$ 绕门轴旋转。以门轴下端 $O$ 为原点，$\vec e_3$ 沿竖直门轴，$\vec e_1$ 沿门板底边，$\vec e_2$ 垂直于门板。
+（1）求门板相对于 $O$ 点的角动量在本体系 $\{\vec e_i\}$ 中的分量；（2）求为了维持门的旋转，需要施加的相对于 $O$ 点的扭矩。
+\begin{center}\input{figures/chapter12/fig_door.tex}\end{center}
+\end{problem}
+\begin{solution}
+如图，薄门板位于本体系的 $x_1 x_3$ 平面（$x_2 = 0$）内，占据区域 $0 \le x_1 \le l$、$0 \le x_3 \le h$，面密度为 $\sigma = \frac{m}{lh}$。门板以恒定角速度绕 $\vec e_3$ 轴旋转，故角速度在本体系中的分量为 $\omega^1 = 0$、$\omega^2 = 0$、$\omega^3 = \omega$。
+
+（1）计算门板相对于 $O$ 点的惯量张量。因 $x_2 = 0$，有 $I_{12} = I_{21} = I_{23} = I_{32} = 0$；其余分量为
+\[\begin{aligned}
+I_{11} &= \sigma\int_0^l\mathrm{d}x_1\int_0^h x_3^2\,\mathrm{d}x_3 = \frac{m}{lh}\cdot l\cdot\frac{h^3}{3} = \frac{1}{3}mh^2,\\
+I_{33} &= \sigma\int_0^l x_1^2\,\mathrm{d}x_1\int_0^h \mathrm{d}x_3 = \frac{m}{lh}\cdot\frac{l^3}{3}\cdot h = \frac{1}{3}ml^2,\\
+I_{22} &= I_{11} + I_{33} = \frac{1}{3}m(l^2 + h^2),\\
+I_{13} &= I_{31} = -\sigma\int_0^l x_1\,\mathrm{d}x_1\int_0^h x_3\,\mathrm{d}x_3 = -\frac{m}{lh}\cdot\frac{l^2}{2}\cdot\frac{h^2}{2} = -\frac{1}{4}mlh.
+\end{aligned}\]
+由 $L_i = I_{ij}\omega^j = I_{i3}\omega$，得门板相对于 $O$ 点的角动量在本体系中的分量为
+\[
+\boxed{L_1 = -\frac{1}{4}mlh\omega,\qquad L_2 = 0,\qquad L_3 = \frac{1}{3}ml^2\omega.}
+\]
+
+（2）在本体系中，角动量定理（欧拉方程）给出相对于 $O$ 点的扭矩 $\vec M$：
+\[
+\vec M = \left.\frac{\mathrm{d}\vec L}{\mathrm{d}t}\right|_{\text{body}} + \vec\omega\times\vec L.
+\]
+由于 $\omega$ 为常数，且各分量 $L_1, L_2, L_3$ 均不随时间变化，故 $\dot L_1 = \dot L_2 = \dot L_3 = 0$，于是
+\[
+\vec M = \vec\omega\times\vec L = \begin{vmatrix}
+\vec e_1 & \vec e_2 & \vec e_3 \\
+0 & 0 & \omega \\
+-\frac{1}{4}mlh\omega & 0 & \frac{1}{3}ml^2\omega
+\end{vmatrix} = -\frac{1}{4}mlh\omega^2\,\vec e_2.
+\]
+因此，为维持门板匀速旋转所需的相对于 $O$ 点的扭矩在本体系中的分量为
+\[
+\boxed{M_1 = 0,\qquad M_2 = -\frac{1}{4}mlh\omega^2,\qquad M_3 = 0.}
+\]
+\textbf{注：}此处仅计入维持匀速转动所需的动力学扭矩（即门轴铰链提供向心力产生的力矩，方向沿 $-\vec e_2$）；若还需考虑重力作用，则门板自身重力相对 $O$ 点的力矩为 $-\frac{1}{2}mgl\,\vec e_2$，铰链还需额外提供 $+\frac{1}{2}mgl\,\vec e_2$ 的平衡力矩。
+\end{solution}
+
+% 原书PDF第237页
+\begin{problem}{习题 12-7}{hw-12-7}
+若自由刚体定点转动的角速度沿某个主轴方向，则称为匀速转动。
+（1）证明任一自由刚体的欧拉方程都存在匀速转动的解，即沿此主轴的角速度为常数，另外两个方向的角速度为零；（2）设初始时角速度沿 $\vec e_1$ 方向，受到小扰动后 $\omega^i\to\omega^i+\delta\omega^i$。将欧拉方程展开至扰动的一阶，求 $\delta\omega^i$ 满足的微分方程，并写成小振动方程的形式；（3）设主轴转动惯量 $I_1<I_2<I_3$，利用（2）证明沿最小和最大转动惯量主轴的匀速转动稳定，而沿中间主轴的匀速转动不稳定。
+\end{problem}
+\begin{solution}
+自由刚体（外力矩 $\vec M = 0$）在惯量主轴系 $\{\vec e_1, \vec e_2, \vec e_3\}$ 中的欧拉动力学方程为
+\[\begin{aligned}
+I_1\dot\omega^1 + (I_3 - I_2)\omega^2\omega^3 &= 0,\\
+I_2\dot\omega^2 + (I_1 - I_3)\omega^3\omega^1 &= 0,\\
+I_3\dot\omega^3 + (I_2 - I_1)\omega^1\omega^2 &= 0.
+\end{aligned}\]
+
+（1）取 $\omega^1 = \omega_0$（常数），$\omega^2 = 0$，$\omega^3 = 0$，代入上述三个方程，则有 $\dot\omega^1 = 0$ 且所有乘积项 $\omega^2\omega^3 = \omega^3\omega^1 = \omega^1\omega^2 = 0$，三个方程均恒成立。由主轴指标的轮换对称性，角速度沿 $\vec e_2$ 或 $\vec e_3$ 方向的常值解同样满足欧拉方程。因此，任一自由刚体的欧拉方程都存在沿任意惯量主轴匀速转动的解。
+
+（2）将 $\omega^1 = \omega_0 + \delta\omega^1$、$\omega^2 = \delta\omega^2$、$\omega^3 = \delta\omega^3$（$\omega_0 \neq 0$ 为常数）代入欧拉方程，并舍去二阶小量 $\mathcal{O}(\delta\omega^2)$，得到一阶线性化方程组：
+\[\begin{aligned}
+I_1\,\delta\dot\omega^1 &= 0,\\
+I_2\,\delta\dot\omega^2 + (I_1 - I_3)\omega_0\,\delta\omega^3 &= 0,\\
+I_3\,\delta\dot\omega^3 + (I_2 - I_1)\omega_0\,\delta\omega^2 &= 0.
+\end{aligned}\]
+由第一式知 $\delta\omega^1 = \text{const}$（仅为绕 $\vec e_1$ 轴转速的微小常值偏移）。对第二式求时间导数，并将第三式的 $\delta\dot\omega^3 = -\frac{I_2 - I_1}{I_3}\omega_0\,\delta\omega^2$ 代入：
+\[
+I_2\,\delta\ddot\omega^2 + (I_1 - I_3)\omega_0\left(-\frac{I_2 - I_1}{I_3}\omega_0\,\delta\omega^2\right) = 0,
+\]
+整理得
+\[
+\boxed{\delta\ddot\omega^2 + \frac{(I_1 - I_2)(I_1 - I_3)}{I_2 I_3}\omega_0^2\,\delta\omega^2 = 0.}
+\]
+同理，对第三式求导并代入第二式得
+\[
+\boxed{\delta\ddot\omega^3 + \frac{(I_1 - I_2)(I_1 - I_3)}{I_2 I_3}\omega_0^2\,\delta\omega^3 = 0.}
+\]
+记 $\Omega_1^2 = \frac{(I_1 - I_2)(I_1 - I_3)}{I_2 I_3}\omega_0^2$，两式均具有标准小振动方程 $\ddot u + \Omega_1^2 u = 0$ 的形式（连同 $\delta\dot\omega^1 = 0$）。
+
+（3）已知 $I_1 < I_2 < I_3$ 且 $\omega_0 \neq 0$。由指标轮换对称性，绕三个主轴匀速转动时的特征参数 $\Omega_i^2$ 分别为：
+\begin{itemize}
+\item 绕最小转动惯量主轴 $\vec e_1$：
+\[
+\Omega_1^2 = \frac{(I_1 - I_2)(I_1 - I_3)}{I_2 I_3}\omega_0^2 = \frac{(I_2 - I_1)(I_3 - I_1)}{I_2 I_3}\omega_0^2 > 0.
+\]
+$\delta\omega^2$ 和 $\delta\omega^3$ 的通解为有界的简谐振动 $A\cos(\Omega_1 t + \alpha)$，故绕 $\vec e_1$ 的匀速转动是\textbf{稳定}的。
+
+\item 绕最大转动惯量主轴 $\vec e_3$（轮换 $1\to 3,\; 2\to 1,\; 3\to 2$）：
+\[
+\Omega_3^2 = \frac{(I_3 - I_1)(I_3 - I_2)}{I_1 I_2}\omega_0^2 > 0.
+\]
+$\delta\omega^1$ 和 $\delta\omega^2$ 的通解同样为有界的简谐振动 $A\cos(\Omega_3 t + \alpha)$，故绕 $\vec e_3$ 的匀速转动是\textbf{稳定}的。
+
+\item 绕中间转动惯量主轴 $\vec e_2$（轮换 $1\to 2,\; 2\to 3,\; 3\to 1$）：
+\[
+\Omega_2^2 = \frac{(I_2 - I_3)(I_2 - I_1)}{I_3 I_1}\omega_0^2 = -\frac{(I_3 - I_2)(I_2 - I_1)}{I_3 I_1}\omega_0^2 < 0.
+\]
+令 $\gamma = \sqrt{\frac{(I_3 - I_2)(I_2 - I_1)}{I_3 I_1}}\,|\omega_0| > 0$，则扰动方程化为 $\delta\ddot\omega^{1,3} - \gamma^2\,\delta\omega^{1,3} = 0$，通解为 $c_1 e^{\gamma t} + c_2 e^{-\gamma t}$。对一般小扰动（$c_1 \neq 0$），扰动随时间指数增长，故绕 $\vec e_2$ 的匀速转动是\textbf{不稳定}的（网球拍定理）。
+\end{itemize}
+\end{solution}
+
+% 原书PDF第237页
+\begin{problem}{习题 12-8}{hw-12-8}
+对称陀螺相对质心的主轴转动惯量为 $I_1=I_2=\lambda I_3$，其中 $\lambda$ 为常数。若陀螺绕质心自由转动，初始章动角为 $\theta_0$，证明进动角速度 $\dot\psi$ 与自转角速度 $\dot\varphi$ 满足
+\[\dot\psi=(\lambda-1)\dot\varphi\cos\theta_0.\]
+这里的欧拉角名称沿用原题。
+\end{problem}
+\begin{solution}
+由于对称陀螺绕质心自由转动（外力矩 $\vec M = 0$），角动量 $\vec L$ 在惯性系中守恒。取固定坐标系的 $\vec{\bar e}_z$ 轴沿 $\vec L$ 方向，则 $\vec L = L\,\vec{\bar e}_z$（$L = |\vec L| = \text{const}$）。
+
+按本书习题 12-1（2）中的欧拉角转动矩阵
+\[
+R = e^{-\psi J_3} e^{-\theta J_1} e^{-\varphi J_3},
+\]
+即先绕固定 $z$ 轴（$\vec L$ 方向）转 $\varphi$ 角，再绕节线轴转 $\theta$ 角，最后绕陀螺对称主轴 $\vec e_3$ 转 $\psi$ 角，角速度 $\vec\omega$ 在本体系 $\{\vec e_1, \vec e_2, \vec e_3\}$ 中的分量为
+\[\begin{aligned}
+\omega^1 &= \dot\varphi\sin\theta\sin\psi + \dot\theta\cos\psi,\\
+\omega^2 &= \dot\varphi\sin\theta\cos\psi - \dot\theta\sin\psi,\\
+\omega^3 &= \dot\varphi\cos\theta + \dot\psi.
+\end{aligned}\]
+另一方面，角动量 $\vec L = L\,\vec{\bar e}_z$ 在本体系中的分量为
+\[
+L_1 = L\sin\theta\sin\psi,\qquad L_2 = L\sin\theta\cos\psi,\qquad L_3 = L\cos\theta.
+\]
+结合本体系中的本构关系 $L_1 = I_1\omega^1$、$L_2 = I_2\omega^2 = I_1\omega^2$、$L_3 = I_3\omega^3$：
+\begin{enumerate}
+\item 由对称陀螺的第三欧拉方程 $I_3\dot\omega^3 + (I_2 - I_1)\omega^1\omega^2 = 0$ 及 $I_1 = I_2$，得 $\omega^3 = \text{const}$，故 $L_3 = I_3\omega^3 = \text{const}$。于是
+\[
+\cos\theta = \frac{L_3}{L} = \text{const},
+\]
+表明章动角恒等于初始值：$\theta(t) = \theta_0$，即 $\dot\theta = 0$。
+
+\item 将 $\dot\theta = 0$ 与 $\theta = \theta_0$ 代入 $L_1, L_2$ 的表达式（对 $\sin\theta_0 \neq 0$）：
+\[
+I_1\dot\varphi\sin\theta_0\sin\psi = L\sin\theta_0\sin\psi, \qquad
+I_1\dot\varphi\sin\theta_0\cos\psi = L\sin\theta_0\cos\psi,
+\]
+故有
+\[
+L = I_1\dot\varphi.
+\]
+
+\item 将 $L = I_1\dot\varphi$ 代入 $L_3 = L\cos\theta_0$，并利用 $L_3 = I_3\omega^3 = I_3(\dot\varphi\cos\theta_0 + \dot\psi)$：
+\[
+I_3(\dot\varphi\cos\theta_0 + \dot\psi) = I_1\dot\varphi\cos\theta_0.
+\]
+两边同除以 $I_3$ 并代入 $I_1 = \lambda I_3$：
+\[
+\dot\varphi\cos\theta_0 + \dot\psi = \lambda\dot\varphi\cos\theta_0,
+\]
+整理即得
+\[
+\boxed{\dot\psi = (\lambda - 1)\dot\varphi\cos\theta_0.}
+\]
+\end{enumerate}
+\textbf{注：}按上述 $R = e^{-\psi J_3}e^{-\theta J_1}e^{-\varphi J_3}$ 的欧拉角分解，$\varphi$ 为绕空间固定 $\vec{\bar e}_z$（即 $\vec L$）轴的转角（通常称为进动角），$\psi$ 为绕刚体对称轴 $\vec e_3$ 的转角（通常称为自转角），与多数教材（如 Goldstein、Landau）中 $\psi$ 与 $\varphi$ 的命名恰好对调；原题沿用该命名习惯，将 $\dot\psi$ 称作进动角速度、$\dot\varphi$ 称作自转角速度，其代数关系 $\dot\psi = (\lambda - 1)\dot\varphi\cos\theta_0$ 严格成立。
+\end{solution}

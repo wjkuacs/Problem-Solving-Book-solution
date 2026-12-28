@@ -1,0 +1,1010 @@
+% Source: 经典力学 高显.pdf; PDF page numbers in provenance JSON.
+
+\chapter{哈密顿-雅可比理论}
+
+\section{正文例题}
+
+% PDF page 321
+
+\begin{problem}{例题 16-1}{ex-16-1}
+
+非相对论性自由粒子的哈密顿量为 $H=p^2/(2m)$。用哈密顿-雅可比方程求解粒子的运动，讨论选择能量 $E$ 或初始动量 $p_0$ 为新广义动量时的正则变换，并验证基本泊松括号。
+
+\end{problem}
+
+\begin{solution}
+系统的哈密顿-雅可比（HJ）方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2=0.\]
+由于 $H$ 不显含时间，可作分离变量 $S(t,q,\alpha)=W(q,\alpha)-Et$，其中 $E$ 为守恒能量，特征函数 $W$ 满足
+\[\frac{1}{2m}\left(\frac{\dd W}{\dd q}\right)^2=E.\]
+
+\textbf{情形一：选择能量 $E$ 为新广义动量（$P=E\ge 0$）。}
+
+由上述方程得
+\[\frac{\dd W}{\dd q}=\pm\sqrt{2mE}\implies W(q,E)=\pm\sqrt{2mE}\,q,\]
+故哈密顿主函数为
+\[S(t,q,E)=\pm\sqrt{2mE}\,q-Et.\]
+以 $S(t,q,E)$ 为第 2 型生成函数，新广义坐标 $Q=\beta$（常数）与原动量 $p$ 分别为
+\[p=\frac{\partial S}{\partial q}=\pm\sqrt{2mE},\qquad
+Q=\beta=\frac{\partial S}{\partial E}=\pm\sqrt{\frac{m}{2E}}\,q-t.\]
+由此解出粒子的运动规律：
+\[\boxed{q(t)=\pm\sqrt{\frac{2E}{m}}\,(t+\beta),\qquad p(t)=\pm\sqrt{2mE}.}\]
+正、负号分别对应粒子沿 $+q$ 或 $-q$ 方向匀速运动。利用 $E=p^2/(2m)$ 与 $\pm\sqrt{m/(2E)}=m/p$，可将新变量用原变量表示为
+\[P=E=\frac{p^2}{2m},\qquad Q=\beta=\frac{mq}{p}-t.\]
+（若仅以不含时的特征函数 $W(q,E)$ 为生成函数，则 $Q_0=mq/p$，$P=E$，新哈密顿量 $K=P$，正则方程给出 $\dot P=0$，$\dot Q_0=1$，即 $Q_0=t+\beta$。）验证基本泊松括号：
+\[[Q,P]=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}
+=\frac{m}{p}\cdot\frac{p}{m}-\left(-\frac{mq}{p^2}\right)\cdot 0=1,\]
+且显然有 $[Q,Q]=0$，$[P,P]=0$。需要注意的是，以 $E$ 作为新动量时，逆变换存在符号分支 $\pm\sqrt{2mE}$，在 $p=0$（$E=0$）处奇异。
+
+\textbf{情形二：选择初始动量 $p_0$ 为新广义动量（$P=p_0\in\mathbb{R}$）。}
+
+记 $E=p_0^2/(2m)$，直接取 $\dd W/\dd q=p_0$，则不再需要区分正负分支：
+\[S(t,q,p_0)=p_0q-\frac{p_0^2}{2m}t.\]
+由正则变换关系得
+\[p=\frac{\partial S}{\partial q}=p_0,\qquad
+q_0=\frac{\partial S}{\partial p_0}=q-\frac{p_0}{m}t.\]
+由此直接给出熟悉的匀速直线运动通解（$q_0,p_0$ 为 $t=0$ 时的初始坐标与动量）：
+\[\boxed{q(t)=q_0+\frac{p_0}{m}t,\qquad p(t)=p_0.}\]
+新变量用原变量表示为 $Q=q_0=q-pt/m$，$P=p_0=p$。验证基本泊松括号：
+\[[q_0,p_0]=\frac{\partial q_0}{\partial q}\frac{\partial p_0}{\partial p}-\frac{\partial q_0}{\partial p}\frac{\partial p_0}{\partial q}
+=1\cdot 1-\left(-\frac{t}{m}\right)\cdot 0=1,\]
+且 $[q_0,q_0]=[p_0,p_0]=0$。与情形一相比，选择 $p_0$ 为新动量在整个相空间上都是单值光滑的全局正则变换。
+\end{solution}
+
+% PDF page 322
+
+\begin{problem}{例题 16-2}{ex-16-2}
+
+一维谐振子的哈密顿量为
+\[H=\frac{p^2}{2m}+\frac12m\omega^2q^2.\]
+用哈密顿-雅可比方程求解系统的运动，并说明解中积分常数与原变量之间的正则变换关系。
+
+\end{problem}
+
+\begin{solution}
+系统的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2+\frac12m\omega^2q^2=0.\]
+由于 $H$ 不含时间，设 $S(t,q,E)=W(q,E)-Et$，其中能量 $E>0$ 为积分常数（$E=0$ 对应静止平衡解 $q=p=0$）。代入得
+\[\frac{1}{2m}\left(\frac{\dd W}{\dd q}\right)^2+\frac12m\omega^2q^2=E
+\implies \frac{\dd W}{\dd q}=\pm\sqrt{2mE-m^2\omega^2q^2}.\]
+因此哈密顿主函数为
+\[S(t,q,E)=\pm\int\sqrt{2mE-m^2\omega^2q^2}\,\dd q-Et.\]
+（也可显式积出：$W(q,E)=\pm\left[\frac12q\sqrt{2mE-m^2\omega^2q^2}+\frac{E}{\omega}\arcsin\!\left(\sqrt{\frac{m\omega^2}{2E}}\,q\right)\right]$。）
+
+取新广义坐标 $\beta$（常数）满足
+\[\beta=\frac{\partial S}{\partial E}=\pm\int\frac{m\,\dd q}{\sqrt{2mE-m^2\omega^2q^2}}-t
+=\pm\frac{1}{\omega}\arcsin\!\left(\sqrt{\frac{m\omega^2}{2E}}\,q\right)-t.\]
+由此反解出坐标 $q(t)$：
+\[\sqrt{\frac{m\omega^2}{2E}}\,q=\sin\!\left[\pm\omega(t+\beta)\right].\]
+以及动量
+\[p(t)=\frac{\partial S}{\partial q}=\pm\sqrt{2mE-m^2\omega^2q^2}=\sqrt{2mE}\cos\!\left[\pm\omega(t+\beta)\right].\]
+注意到正、负两支对应同一条相空间椭圆，只是相位差 $\pi$（将负号吸收进初相位常数 $\varphi=\omega\beta$ 即可），因此系统的通解可统一写为
+\[\boxed{q(t)=\sqrt{\frac{2E}{m\omega^2}}\sin(\omega t+\varphi),\qquad p(t)=\sqrt{2mE}\cos(\omega t+\varphi).}\]
+
+\textbf{正则变换关系：}
+
+将哈密顿主函数 $S(t,q,E)$ 视为第 2 型生成函数 $F_2(t,q,P)$，其中新动量 $P=E$、新坐标 $Q=\beta=\varphi/\omega$。新哈密顿量满足
+\[K=H+\frac{\partial S}{\partial t}=0\implies \dot Q=0,\quad \dot P=0,\]
+故 $(Q,P)=(\beta,E)$ 为运动常量。由解反解出新变量与原变量 $(q,p)$ 之间的显式变换关系为
+\[\boxed{P=E=\frac{p^2}{2m}+\frac12m\omega^2q^2,\qquad
+Q=\beta=\frac{1}{\omega}\arctan\!\left(\frac{m\omega q}{p}\right)-t}\]
+（其中反正切函数按象限取分支，使 $\sin[\omega(t+\beta)]=m\omega q/\sqrt{2mE}$ 且 $\cos[\omega(t+\beta)]=p/\sqrt{2mE}$）。验证基本泊松括号：
+\[\frac{\partial Q}{\partial q}=\frac{mp}{p^2+m^2\omega^2q^2}=\frac{p}{2mE},\qquad
+\frac{\partial Q}{\partial p}=-\frac{mq}{p^2+m^2\omega^2q^2}=-\frac{q}{2E},\]
+\[\frac{\partial P}{\partial q}=m\omega^2q,\qquad \frac{\partial P}{\partial p}=\frac{p}{m},\]
+因此
+\[[Q,P]=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}
+=\frac{p^2}{2mE}+\frac{m\omega^2q^2}{2E}=1,\]
+且 $[Q,Q]=[P,P]=0$。这证明 $(q,p)\leftrightarrow(\beta,E)$ 确实是一个正则变换。
+\end{solution}
+
+% PDF page 324
+
+\begin{problem}{例题 16-3}{ex-16-3}
+
+单摆的哈密顿量为
+\[H(\theta,p_\theta)=\frac{p_\theta^2}{2ml^2}-mgl\cos\theta.\]
+用哈密顿-雅可比方程求解单摆的运动，结果可用积分表达。
+
+\end{problem}
+
+\begin{solution}
+单摆的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2ml^2}\left(\frac{\partial S}{\partial\theta}\right)^2-mgl\cos\theta=0.\]
+因为 $H$ 不显含时间，可分离变量 $S(t,\theta,E)=W(\theta,E)-Et$，其中能量 $E\ge -mgl$ 为守恒常量。代入得
+\[\frac{1}{2ml^2}\left(\frac{\dd W}{\dd\theta}\right)^2-mgl\cos\theta=E
+\implies \frac{\dd W}{\dd\theta}=\pm\sqrt{2ml^2(E+mgl\cos\theta)}.\]
+因此哈密顿主函数为
+\[\boxed{S(t,\theta,E)=\pm\int\sqrt{2ml^2(E+mgl\cos\theta)}\,\dd\theta-Et.}\]
+由正则方程 $\beta=\frac{\partial S}{\partial E}=\mathrm{const}$ 得
+\[\beta=\pm\int\frac{ml^2\,\dd\theta}{\sqrt{2ml^2(E+mgl\cos\theta)}}-t
+=\pm\sqrt{\frac{ml^2}{2}}\int\frac{\dd\theta}{\sqrt{E+mgl\cos\theta}}-t.\]
+记 $t_0=-\beta$（或选定参考角 $\theta_0$ 为积分下限），运动方程的积分形式与共轭动量分别为
+\[\boxed{t-t_0=\pm\sqrt{\frac{ml^2}{2}}\int_{\theta_0}^{\theta}\frac{\dd\theta'}{\sqrt{E+mgl\cos\theta'}},\qquad
+p_\theta=\pm\sqrt{2ml^2(E+mgl\cos\theta)}.}\]
+其中正、负号分别对应 $\dot\theta>0$ 与 $\dot\theta<0$ 的运动段。按能量 $E$ 的大小，运动分为三种情形：
+\begin{itemize}
+\item $-mgl<E<mgl$：摆动（往返振动），转折点 $\pm\theta_m$ 满足 $\cos\theta_m=-E/(mgl)$，到达转折点时根号前的符号反转；
+\item $E=mgl$：分界线运动，摆渐近趋近于最高点 $\theta=\pm\pi$；
+\item $E>mgl$：旋转运动，$\dot\theta$ 不变号，摆沿固定方向持续转动。
+\end{itemize}
+（上述积分可通过代换 $\sin(\theta/2)=k\sin\psi$ 化为第一类不完全椭圆积分。）
+\end{solution}
+
+% PDF page 324
+
+\begin{problem}{例题 16-4}{ex-16-4}
+
+中心势场中非相对论性粒子的哈密顿量在球坐标下为
+\[H=\frac{1}{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\phi^2}{r^2\sin^2\theta}\right)+V(r).\]
+用分离变量法求解哈密顿-雅可比方程，求哈密顿主函数，并用积分形式给出粒子运动的通解。
+
+\end{problem}
+
+\begin{solution}
+对应的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left[\left(\frac{\partial S}{\partial r}\right)^2+\frac{1}{r^2}\left(\frac{\partial S}{\partial\theta}\right)^2+\frac{1}{r^2\sin^2\theta}\left(\frac{\partial S}{\partial\phi}\right)^2\right]+V(r)=0.\]
+由于 $t$ 与 $\phi$ 为循环坐标，尝试完全分离变量：
+\[S(t,r,\theta,\phi;E,l,l_z)=-Et+S_r(r)+S_\theta(\theta)+S_\phi(\phi),\]
+其中 $E$ 为能量。先分离 $\phi$：
+\[\frac{\dd S_\phi}{\dd\phi}=l_z\implies S_\phi(\phi)=l_z\phi,\]
+$l_z$ 为角动量的 $z$ 分量。将 $S$ 代入 HJ 方程并两边同乘 $2mr^2$，整理得
+\[r^2\left[2m(E-V(r))-\left(\frac{\dd S_r}{\dd r}\right)^2\right]=\left(\frac{\dd S_\theta}{\dd\theta}\right)^2+\frac{l_z^2}{\sin^2\theta}.\]
+左端仅依赖 $r$，右端仅依赖 $\theta$，故两端必须等于同一个非负分离常数，记为 $l^2$（$l\ge|l_z|\ge 0$ 为总角动量大小）。于是得到两个常微分方程：
+\[\frac{\dd S_\theta}{\dd\theta}=\epsilon_\theta\sqrt{l^2-\frac{l_z^2}{\sin^2\theta}},\qquad
+\frac{\dd S_r}{\dd r}=\epsilon_r\sqrt{2m(E-V(r))-\frac{l^2}{r^2}},\]
+其中 $\epsilon_r,\epsilon_\theta\in\{+1,-1\}$ 分别记录径向与极角方向的运动符号（在各自转折点处变号）。积分即得哈密顿主函数：
+\[\boxed{S(t,r,\theta,\phi;E,l,l_z)=-Et+l_z\phi
++\epsilon_\theta\int\sqrt{l^2-\frac{l_z^2}{\sin^2\theta}}\,\dd\theta
++\epsilon_r\int\sqrt{2m(E-V(r))-\frac{l^2}{r^2}}\,\dd r.}\]
+
+由 $\beta^a=\partial S/\partial\alpha_a=\mathrm{const}$（$\alpha=(E,l,l_z)$）得到粒子运动通解的积分形式：
+\begin{align*}
+\beta_E&=\frac{\partial S}{\partial E}=-t+\epsilon_r\int\frac{m\,\dd r}{\sqrt{2m(E-V(r))-l^2/r^2}},\\
+\beta_l&=\frac{\partial S}{\partial l}=\epsilon_\theta\int\frac{l\,\dd\theta}{\sqrt{l^2-l_z^2/\sin^2\theta}}
+-\epsilon_r\int\frac{l\,\dd r}{r^2\sqrt{2m(E-V(r))-l^2/r^2}},\\
+\beta_\phi&=\frac{\partial S}{\partial l_z}=\phi-\epsilon_\theta\int\frac{l_z\,\dd\theta}{\sin^2\theta\sqrt{l^2-l_z^2/\sin^2\theta}}.
+\end{align*}
+对应的正则动量为
+\[\boxed{p_r=\epsilon_r\sqrt{2m(E-V(r))-\frac{l^2}{r^2}},\qquad
+p_\theta=\epsilon_\theta\sqrt{l^2-\frac{l_z^2}{\sin^2\theta}},\qquad
+p_\phi=l_z.}\]
+其中 $(E,l,l_z,\beta_E,\beta_l,\beta_\phi)$ 为 6 个独立积分常数，完全确定了中心势场中的三维轨道与运动规律（第一式给出 $r(t)$，第二式给出 $\theta(r)$，第三式给出 $\phi(\theta)$）。
+\end{solution}
+
+% PDF page 329
+
+\begin{problem}{例题 16-5}{ex-16-5}
+
+一维非相对论性自由粒子的拉格朗日量为 $L=\tfrac12m\dot q^2$。给定起点 $(t_0,q_0)$ 和终点 $(t,q)$，求经典路径及经典作用量，并与哈密顿-雅可比方程给出的哈密顿主函数比较，验证经典作用量满足哈密顿-雅可比方程。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 经典路径与经典作用量。}
+
+由欧拉-拉格朗日方程 $\frac{\dd}{\dd\tau}(m\dot q)=0$，得 $\ddot q=0$，通解为线性函数 $q_{\mathrm{cl}}(\tau)=A\tau+B$。代入端点条件 $q_{\mathrm{cl}}(t_0)=q_0$ 和 $q_{\mathrm{cl}}(t)=q$（设 $t\neq t_0$），得经典路径：
+\[\boxed{q_{\mathrm{cl}}(\tau)=q_0+\frac{q-q_0}{t-t_0}(\tau-t_0),\qquad \dot q_{\mathrm{cl}}(\tau)=\frac{q-q_0}{t-t_0}.}\]
+经典作用量为拉格朗日量沿经典路径的积分：
+\[S_{\mathrm{cl}}(t,q;t_0,q_0)=\int_{t_0}^{t}\frac12m\dot q_{\mathrm{cl}}^2\,\dd\tau
+=\frac12m\left(\frac{q-q_0}{t-t_0}\right)^2(t-t_0)=\boxed{\frac{m(q-q_0)^2}{2(t-t_0)}.}\]
+
+\textbf{2. 与哈密顿主函数比较。}
+
+由例题 16-1 知，自由粒子以常量动量 $p_0$ 为参数的哈密顿主函数为
+\[S(t,q,p_0)=p_0q-\frac{p_0^2}{2m}t+C.\]
+沿从 $(t_0,q_0)$ 到 $(t,q)$ 的经典路径，守恒动量为 $p_0=m(q-q_0)/(t-t_0)$。选择常数 $C=-p_0q_0+p_0^2t_0/(2m)$（即令 $S(t_0,q_0,p_0)=0$），代入得
+\[S(t,q,p_0)=p_0(q-q_0)-\frac{p_0^2}{2m}(t-t_0)
+=\frac{m(q-q_0)^2}{t-t_0}-\frac{m(q-q_0)^2}{2(t-t_0)}=\frac{m(q-q_0)^2}{2(t-t_0)}=S_{\mathrm{cl}}.\]
+两者完全一致（一般仅差一个与终点 $(t,q)$ 无关的常数）。这里 $S_{\mathrm{cl}}(t,q;t_0,q_0)$ 也可看作第 1 型正则变换生成函数 $F_1(t,q,q_0)$，满足 $p=\partial S_{\mathrm{cl}}/\partial q$ 与 $p_0=-\partial S_{\mathrm{cl}}/\partial q_0$。
+
+\textbf{3. 验证哈密顿-雅可比方程。}
+
+对 $S_{\mathrm{cl}}(t,q;t_0,q_0)$ 求偏导：
+\[\frac{\partial S_{\mathrm{cl}}}{\partial t}=-\frac{m(q-q_0)^2}{2(t-t_0)^2},\qquad
+\frac{\partial S_{\mathrm{cl}}}{\partial q}=\frac{m(q-q_0)}{t-t_0}.\]
+代入哈密顿-雅可比方程左边：
+\[\frac{\partial S_{\mathrm{cl}}}{\partial t}+\frac{1}{2m}\left(\frac{\partial S_{\mathrm{cl}}}{\partial q}\right)^2
+=-\frac{m(q-q_0)^2}{2(t-t_0)^2}+\frac{1}{2m}\cdot\frac{m^2(q-q_0)^2}{(t-t_0)^2}=0.\]
+因此经典作用量 $S_{\mathrm{cl}}$ 确切满足哈密顿-雅可比方程。
+\end{solution}
+
+% PDF page 330
+
+\begin{problem}{例题 16-6}{ex-16-6}
+
+一维谐振子的拉格朗日量为
+\[L=\frac12m\dot q^2-\frac12m\omega^2q^2.\]
+给定起点 $(t_0,q_0)$ 和终点 $(t,q)$，求满足端点条件的经典路径及经典作用量，并验证经典作用量满足哈密顿-雅可比方程。
+
+\end{problem}
+
+\begin{solution}
+记 $T=t-t_0$，并假设 $\sin(\omega T)\neq 0$（即 $\omega T\neq n\pi$，$n\in\mathbb{Z}$，避免共轭点）。
+
+\textbf{1. 经典路径。}
+
+欧拉-拉格朗日方程为 $\ddot q+\omega^2q=0$。将其通解写作两个线性无关解的组合：
+\[q_{\mathrm{cl}}(\tau)=A\sin\!\left[\omega(\tau-t_0)\right]+B\sin\!\left[\omega(t-\tau)\right].\]
+代入端点条件 $q_{\mathrm{cl}}(t_0)=q_0$ 和 $q_{\mathrm{cl}}(t)=q$，立即得
+\[B=\frac{q_0}{\sin(\omega T)},\qquad A=\frac{q}{\sin(\omega T)}.\]
+因此满足端点条件的经典路径为
+\[\boxed{q_{\mathrm{cl}}(\tau)=\frac{q\sin\!\left[\omega(\tau-t_0)\right]+q_0\sin\!\left[\omega(t-\tau)\right]}{\sin\!\left[\omega(t-t_0)\right]}.}\]
+
+\textbf{2. 经典作用量。}
+
+利用分部积分与运动方程 $\ddot q_{\mathrm{cl}}+\omega^2q_{\mathrm{cl}}=0$，可将作用量简化为边界项：
+\begin{align*}
+S_{\mathrm{cl}}&=\int_{t_0}^{t}\frac12m\left(\dot q_{\mathrm{cl}}^2-\omega^2q_{\mathrm{cl}}^2\right)\dd\tau
+=\left.\frac12mq_{\mathrm{cl}}\dot q_{\mathrm{cl}}\right|_{t_0}^{t}-\frac12m\int_{t_0}^{t}q_{\mathrm{cl}}(\ddot q_{\mathrm{cl}}+\omega^2q_{\mathrm{cl}})\,\dd\tau\\
+&=\frac12m\left[q\dot q_{\mathrm{cl}}(t)-q_0\dot q_{\mathrm{cl}}(t_0)\right].
+\end{align*}
+由经典路径求导得
+\[\dot q_{\mathrm{cl}}(\tau)=\frac{\omega}{\sin(\omega T)}\left\{q\cos\!\left[\omega(\tau-t_0)\right]-q_0\cos\!\left[\omega(t-\tau)\right]\right\},\]
+故端点速度为
+\[\dot q_{\mathrm{cl}}(t)=\frac{\omega}{\sin(\omega T)}\left[q\cos(\omega T)-q_0\right],\qquad
+\dot q_{\mathrm{cl}}(t_0)=\frac{\omega}{\sin(\omega T)}\left[q-q_0\cos(\omega T)\right].\]
+代入边界项得经典作用量：
+\[\boxed{S_{\mathrm{cl}}(t,q;t_0,q_0)=\frac{m\omega}{2\sin\!\left[\omega(t-t_0)\right]}\left[(q^2+q_0^2)\cos\!\left[\omega(t-t_0)\right]-2qq_0\right].}\]
+（当 $\omega\to 0$ 时，上式光滑退化为例题 16-5 的自由粒子经典作用量 $\frac{m(q-q_0)^2}{2(t-t_0)}$。）
+
+\textbf{3. 验证哈密顿-雅可比方程。}
+
+谐振子的 HJ 方程为 $\frac{\partial S}{\partial t}+\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2+\frac12m\omega^2q^2=0$。计算 $S_{\mathrm{cl}}$ 的偏导数：
+\[\frac{\partial S_{\mathrm{cl}}}{\partial q}=\frac{m\omega}{\sin(\omega T)}\left[q\cos(\omega T)-q_0\right],\]
+\begin{align*}
+\frac{\partial S_{\mathrm{cl}}}{\partial t}&=\frac{m\omega^2}{2}\left[-\frac{\cos(\omega T)}{\sin^2(\omega T)}\big((q^2+q_0^2)\cos(\omega T)-2qq_0\big)-(q^2+q_0^2)\right]\\
+&=-\frac{m\omega^2}{2\sin^2(\omega T)}\left[(q^2+q_0^2)\big(\cos^2(\omega T)+\sin^2(\omega T)\big)-2qq_0\cos(\omega T)\right]\\
+&=-\frac{m\omega^2}{2\sin^2(\omega T)}\left[q^2+q_0^2-2qq_0\cos(\omega T)\right].
+\end{align*}
+另一方面，
+\begin{align*}
+\frac{1}{2m}\left(\frac{\partial S_{\mathrm{cl}}}{\partial q}\right)^2+\frac12m\omega^2q^2
+&=\frac{m\omega^2}{2\sin^2(\omega T)}\left[q^2\cos^2(\omega T)-2qq_0\cos(\omega T)+q_0^2+q^2\sin^2(\omega T)\right]\\
+&=\frac{m\omega^2}{2\sin^2(\omega T)}\left[q^2+q_0^2-2qq_0\cos(\omega T)\right].
+\end{align*}
+两式相加恰为 $0$，验证了经典作用量 $S_{\mathrm{cl}}$ 满足哈密顿-雅可比方程。
+\end{solution}
+
+% PDF page 333
+
+\begin{problem}{例题 16-7}{ex-16-7}
+
+一维谐振子的哈密顿量为 $H=p^2/(2m)+\tfrac12m\omega^2q^2$。引入
+\[a=\sqrt{\frac{m\omega}{2c}}\,q+\frac{i}{\sqrt{2cm\omega}}p,\qquad
+a^*=\sqrt{\frac{m\omega}{2c}}\,q-\frac{i}{\sqrt{2cm\omega}}p,\]
+其中 $c$ 为常数，$a^*$ 为 $a$ 的复共轭。求用 $a,a^*$ 表示的哈密顿量及泊松括号 $[a,a^*]$。令 $c=\hbar$，按正则量子化关系 $[\hat q,\hat p]_{\mathrm{QM}}=i\hbar$ 将变量变为算符，求产生、湮灭算符的对易关系及量子谐振子的哈密顿量。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 经典情形。}
+
+计算乘积 $a^*a$（经典变量满足乘法交换律，$a^*a=aa^*$）：
+\[a^*a=\left(\sqrt{\frac{m\omega}{2c}}\,q-\frac{i}{\sqrt{2cm\omega}}p\right)
+\left(\sqrt{\frac{m\omega}{2c}}\,q+\frac{i}{\sqrt{2cm\omega}}p\right)
+=\frac{m\omega}{2c}q^2+\frac{1}{2cm\omega}p^2
+=\frac{1}{c\omega}\left(\frac{p^2}{2m}+\frac12m\omega^2q^2\right).\]
+因此用 $a,a^*$ 表示的哈密顿量为
+\[\boxed{H=c\omega a^*a.}\]
+利用基本泊松括号 $[q,p]=1$、$[p,q]=-1$、$[q,q]=[p,p]=0$ 及双线性性，计算 $[a,a^*]$：
+\[[a,a^*]=\sqrt{\frac{m\omega}{2c}}\left(-\frac{i}{\sqrt{2cm\omega}}\right)[q,p]
++\frac{i}{\sqrt{2cm\omega}}\sqrt{\frac{m\omega}{2c}}[p,q]
+=-\frac{i}{2c}-\frac{i}{2c}=\boxed{-\frac{i}{c}.}\]
+
+\textbf{2. 正则量子化情形（$c=\hbar$）。}
+
+将 $q,p$ 替换为厄米算符 $\hat q,\hat p$，满足 $[\hat q,\hat p]_{\mathrm{QM}}=i\hbar$，则湮灭算符 $\hat a$ 与产生算符 $\hat a^\dagger$ 为
+\[\hat a=\sqrt{\frac{m\omega}{2\hbar}}\,\hat q+\frac{i}{\sqrt{2\hbar m\omega}}\hat p,\qquad
+\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\,\hat q-\frac{i}{\sqrt{2\hbar m\omega}}\hat p.\]
+计算对易子 $[\hat a,\hat a^\dagger]_{\mathrm{QM}}$：
+\begin{align*}
+[\hat a,\hat a^\dagger]_{\mathrm{QM}}
+&=\sqrt{\frac{m\omega}{2\hbar}}\left(-\frac{i}{\sqrt{2\hbar m\omega}}\right)[\hat q,\hat p]_{\mathrm{QM}}
++\frac{i}{\sqrt{2\hbar m\omega}}\sqrt{\frac{m\omega}{2\hbar}}[\hat p,\hat q]_{\mathrm{QM}}\\
+&=-\frac{i}{2\hbar}(i\hbar)+\frac{i}{2\hbar}(-i\hbar)=\frac12+\frac12=\boxed{1.}
+\end{align*}
+这与狄拉克量子化对应规则 $[\hat a,\hat a^\dagger]_{\mathrm{QM}}=i\hbar[a,a^*]=i\hbar(-i/\hbar)=1$ 完全一致。
+
+由于算符 $\hat q$ 与 $\hat p$ 不对易，计算 $\hat a^\dagger\hat a$ 时需保留交叉项：
+\begin{align*}
+\hat a^\dagger\hat a&=\frac{m\omega}{2\hbar}\hat q^2+\frac{1}{2\hbar m\omega}\hat p^2
++\frac{i}{2\hbar}(\hat q\hat p-\hat p\hat q)\\
+&=\frac{\hat H}{\hbar\omega}+\frac{i}{2\hbar}[\hat q,\hat p]_{\mathrm{QM}}
+=\frac{\hat H}{\hbar\omega}+\frac{i}{2\hbar}(i\hbar)=\frac{\hat H}{\hbar\omega}-\frac12.
+\end{align*}
+因此量子谐振子的哈密顿量为
+\[\boxed{\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\frac12\right),}\]
+其中多出的 $\frac12\hbar\omega$ 即为量子零点能。
+\end{solution}
+
+\section{课后习题}
+
+% PDF page 335
+
+\begin{problem}{习题 16-1}{hw-16-1}
+
+若 $S(t,q,\alpha)$ 是哈密顿-雅可比方程的完全积分，利用隐函数求导，证明
+\[p_a=\frac{\partial S(t,q,\alpha)}{\partial q^a},\qquad
+\beta^a=\frac{\partial S(t,q,\alpha)}{\partial\alpha_a}=\text{常数}\]
+所给出的 $\{q^a,p_a\}$ 满足哈密顿正则方程。
+
+\end{problem}
+
+\begin{solution}
+作为哈密顿-雅可比方程的完全积分，$S(t,q,\alpha)$（其中 $\alpha=(\alpha_1,\ldots,\alpha_s)$ 为 $s$ 个独立常数）恒满足
+\[\frac{\partial S(t,q,\alpha)}{\partial t}+H\!\left(t,q,\frac{\partial S(t,q,\alpha)}{\partial q}\right)=0,\]
+且非退化条件 $\det\!\left(\frac{\partial^2 S}{\partial\alpha_a\partial q^b}\right)\neq 0$ 成立。由隐函数定理，方程组
+\[\beta^a=\frac{\partial S(t,q,\alpha)}{\partial\alpha_a}=\mathrm{const}\]
+可局部唯一解出 $q^a=q^a(t,\alpha,\beta)$，进而由 $p_a=\frac{\partial S(t,q(t),\alpha)}{\partial q^a}$ 给出 $p_a(t,\alpha,\beta)$。
+
+\textbf{1. 证明 $\dot q^b=\partial H/\partial p_b$。}
+
+固定常数 $\alpha,\beta$，对 $\beta^a=\frac{\partial S(t,q(t),\alpha)}{\partial\alpha_a}$ 关于时间 $t$ 求全导数：
+\[0=\frac{\partial^2 S}{\partial\alpha_a\partial t}+\frac{\partial^2 S}{\partial\alpha_a\partial q^b}\dot q^b.\]
+另一方面，对 HJ 方程关于 $\alpha_a$（固定 $t,q$）求偏导：
+\[\frac{\partial^2 S}{\partial\alpha_a\partial t}+\frac{\partial H}{\partial p_b}\frac{\partial^2 S}{\partial\alpha_a\partial q^b}=0.\]
+两式相减得
+\[\frac{\partial^2 S}{\partial\alpha_a\partial q^b}\left(\dot q^b-\frac{\partial H}{\partial p_b}\right)=0.\]
+因为矩阵 $\left(\frac{\partial^2 S}{\partial\alpha_a\partial q^b}\right)$ 可逆（行列式非零），线性齐次方程组仅有零解，故
+\[\boxed{\dot q^b=\frac{\partial H}{\partial p_b}.}\]
+
+\textbf{2. 证明 $\dot p_a=-\partial H/\partial q^a$。}
+
+对 $p_a=\frac{\partial S(t,q(t),\alpha)}{\partial q^a}$ 关于时间 $t$ 求全导数：
+\[\dot p_a=\frac{\partial^2 S}{\partial q^a\partial t}+\frac{\partial^2 S}{\partial q^a\partial q^b}\dot q^b.\]
+另一方面，对 HJ 方程关于 $q^a$（固定 $t,\alpha$）求偏导：
+\[\frac{\partial^2 S}{\partial q^a\partial t}+\frac{\partial H}{\partial q^a}+\frac{\partial H}{\partial p_b}\frac{\partial^2 S}{\partial q^a\partial q^b}=0.\]
+将两式相减，并利用混合偏导数对称性以及已证的 $\dot q^b=\frac{\partial H}{\partial p_b}$，得到
+\[\dot p_a+\frac{\partial H}{\partial q^a}=\frac{\partial^2 S}{\partial q^a\partial q^b}\left(\dot q^b-\frac{\partial H}{\partial p_b}\right)=0
+\implies \boxed{\dot p_a=-\frac{\partial H}{\partial q^a}.}\]
+证毕。
+\end{solution}
+
+% PDF page 335
+
+\begin{problem}{习题 16-2}{hw-16-2}
+
+考虑不含时哈密顿量 $H(q,p)$，$W(q,E,\alpha_2,\ldots,\alpha_s)$ 为其哈密顿特征函数。将 $W$ 作为正则变换的第2型生成函数，常数 $\{E,\alpha_2,\ldots,\alpha_s\}$ 作为变换后的广义动量。
+
+（1）求变换后的哈密顿量 $K$ 及其哈密顿正则方程；（2）利用隐函数求导，证明正则变换所给出的 $\{q,p\}$ 满足原哈密顿量 $H$ 的哈密顿正则方程，并且是其含有 $2s$ 个积分常数的通解。
+
+\end{problem}
+
+\begin{solution}
+记新广义动量为 $P=(P_1,P_2,\ldots,P_s)=(E,\alpha_2,\ldots,\alpha_s)$。哈密顿特征函数 $W(q,P)$ 满足不含时 HJ 方程
+\[H\!\left(q,\frac{\partial W(q,P)}{\partial q}\right)=P_1=E,\]
+且作为完全积分满足 $\det\!\left(\frac{\partial^2 W}{\partial P_a\partial q^b}\right)\neq 0$。以 $W(q,P)$ 为第 2 型生成函数，正则变换关系为
+\[p_a=\frac{\partial W}{\partial q^a},\qquad Q^a=\frac{\partial W}{\partial P_a}\quad (a=1,\ldots,s).\]
+
+（1）因为 $W(q,P)$ 不显含时间，$\frac{\partial W}{\partial t}=0$，所以变换后的新哈密顿量为
+\[\boxed{K(Q,P)=H+\frac{\partial W}{\partial t}=H=E=P_1.}\]
+新变量的哈密顿正则方程为
+\[\dot P_a=-\frac{\partial K}{\partial Q^a}=0,\qquad \dot Q^a=\frac{\partial K}{\partial P_a}=\delta^a_1,\]
+积分即得
+\[\boxed{P_1=E,\quad P_i=\alpha_i\ (i=2,\ldots,s),\qquad Q^1=t+\beta^1,\quad Q^i=\beta^i\ (i=2,\ldots,s),}\]
+其中 $\beta^1,\ldots,\beta^s$ 为另外 $s$ 个积分常数。
+
+（2）将（1）的解代回变换方程，得到隐函数方程组
+\[\frac{\partial W(q,P)}{\partial P_a}=\delta^a_1 t+\beta^a,\qquad p_a=\frac{\partial W(q,P)}{\partial q^a}\quad (a=1,\ldots,s).\]
+由非退化条件 $\det\!\left(\frac{\partial^2 W}{\partial P_a\partial q^b}\right)\neq 0$，根据隐函数定理，前 $s$ 个方程可局部唯一解出 $q^a(t;P,\beta)$，代入后 $s$ 个方程得 $p_a(t;P,\beta)$。
+
+对 $\frac{\partial W}{\partial P_a}=\delta^a_1 t+\beta^a$ 关于时间 $t$ 求全导数（$P,\beta$ 为常量）：
+\[\frac{\partial^2 W}{\partial P_a\partial q^b}\dot q^b=\delta^a_1.\]
+对 $H\!\left(q,\frac{\partial W}{\partial q}\right)=P_1$ 关于 $P_a$（固定 $q$）求偏导：
+\[\frac{\partial H}{\partial p_b}\frac{\partial^2 W}{\partial P_a\partial q^b}=\delta^a_1.\]
+两式相减得 $\frac{\partial^2 W}{\partial P_a\partial q^b}\left(\dot q^b-\frac{\partial H}{\partial p_b}\right)=0$。由于 $\left(\frac{\partial^2 W}{\partial P_a\partial q^b}\right)$ 可逆，立即得出
+\[\boxed{\dot q^b=\frac{\partial H}{\partial p_b}.}\]
+再对 $p_a=\frac{\partial W}{\partial q^a}$ 关于 $t$ 求全导数：
+\[\dot p_a=\frac{\partial^2 W}{\partial q^a\partial q^b}\dot q^b,\]
+并对 $H\!\left(q,\frac{\partial W}{\partial q}\right)=P_1$ 关于 $q^a$（固定 $P$）求偏导：
+\[\frac{\partial H}{\partial q^a}+\frac{\partial H}{\partial p_b}\frac{\partial^2 W}{\partial q^a\partial q^b}=0.\]
+利用 $\dot q^b=\frac{\partial H}{\partial p_b}$，两式相加得
+\[\boxed{\dot p_a=-\frac{\partial H}{\partial q^a}.}\]
+此外，由于 $(q,p)\leftrightarrow(Q,P)$ 是正则变换，其雅可比行列式为 $1$（非零），从而 $\{E,\alpha_2,\ldots,\alpha_s,\beta^1,\beta^2,\ldots,\beta^s\}$ 是 $2s$ 个相互独立的积分常数。对于 $s$ 自由度（$2s$ 维相空间）的哈密顿系统，由此给出的 $\{q(t),p(t)\}$ 正是其通解。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-3}{hw-16-3}
+
+设粒子的势能在球坐标 $\{r,\theta,\phi\}$ 下为
+\[V(r,\theta)=a(r)+\frac{b(\theta)}{r^2},\]
+其中 $a(r)$ 和 $b(\theta)$ 是任意函数。（1）用分离变量法求解哈密顿-雅可比方程；（2）给出 $r,\theta,\phi,p_r,p_\theta,p_\phi$ 的通解，用积分表达。
+
+\end{problem}
+
+\begin{solution}
+（1）球坐标下粒子的哈密顿量为
+\[H=\frac{1}{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\phi^2}{r^2\sin^2\theta}\right)+a(r)+\frac{b(\theta)}{r^2},\]
+对应的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left[\left(\frac{\partial S}{\partial r}\right)^2+\frac{1}{r^2}\left(\frac{\partial S}{\partial\theta}\right)^2+\frac{1}{r^2\sin^2\theta}\left(\frac{\partial S}{\partial\phi}\right)^2\right]+a(r)+\frac{b(\theta)}{r^2}=0.\]
+因为 $t$ 与 $\phi$ 为循环坐标，尝试分离变量：
+\[S(t,r,\theta,\phi;E,\alpha,l_z)=-Et+S_r(r)+S_\theta(\theta)+l_z\phi,\]
+其中 $E$ 为能量，$l_z=p_\phi$ 为守恒的 $z$ 方向角动量。代入 HJ 方程并两边同乘 $2mr^2$，整理得
+\[r^2\left[2m\big(E-a(r)\big)-\left(\frac{\dd S_r}{\dd r}\right)^2\right]
+=\left(\frac{\dd S_\theta}{\dd\theta}\right)^2+\frac{l_z^2}{\sin^2\theta}+2m\,b(\theta).\]
+左端仅依赖 $r$，右端仅依赖 $\theta$，故两端须等于同一个分离常数 $\alpha$（一般 $b(\theta)$ 可正可负，故不预设 $\alpha\ge 0$）：
+\[\frac{\dd S_r}{\dd r}=\epsilon_r\sqrt{2m\big(E-a(r)\big)-\frac{\alpha}{r^2}},\qquad
+\frac{\dd S_\theta}{\dd\theta}=\epsilon_\theta\sqrt{\alpha-2m\,b(\theta)-\frac{l_z^2}{\sin^2\theta}},\]
+其中 $\epsilon_r,\epsilon_\theta\in\{+1,-1\}$。积分得到哈密顿主函数：
+\[\boxed{S=-Et+l_z\phi
++\epsilon_\theta\int\sqrt{\alpha-2m\,b(\theta)-\frac{l_z^2}{\sin^2\theta}}\,\dd\theta
++\epsilon_r\int\sqrt{2m\big(E-a(r)\big)-\frac{\alpha}{r^2}}\,\dd r.}\]
+
+（2）由 $\beta^a=\partial S/\partial\alpha_a=\mathrm{const}$（$\alpha_a=(E,\alpha,l_z)$）得到坐标 $r,\theta,\phi$ 的隐式积分方程：
+\begin{align*}
+t+\beta_E&=\epsilon_r\int\frac{m\,\dd r}{\sqrt{2m\big(E-a(r)\big)-\alpha/r^2}},\\
+\beta_\alpha&=\frac{\epsilon_\theta}{2}\int\frac{\dd\theta}{\sqrt{\alpha-2m\,b(\theta)-l_z^2/\sin^2\theta}}
+-\frac{\epsilon_r}{2}\int\frac{\dd r}{r^2\sqrt{2m\big(E-a(r)\big)-\alpha/r^2}},\\
+\beta_\phi&=\phi-\epsilon_\theta\int\frac{l_z\,\dd\theta}{\sin^2\theta\sqrt{\alpha-2m\,b(\theta)-l_z^2/\sin^2\theta}}.
+\end{align*}
+由 $p_a=\partial S/\partial q^a$ 得到共轭动量：
+\[\boxed{p_r=\epsilon_r\sqrt{2m\big(E-a(r)\big)-\frac{\alpha}{r^2}},\qquad
+p_\theta=\epsilon_\theta\sqrt{\alpha-2m\,b(\theta)-\frac{l_z^2}{\sin^2\theta}},\qquad
+p_\phi=l_z.}\]
+上述六式配合 6 个独立积分常数 $(E,\alpha,l_z,\beta_E,\beta_\alpha,\beta_\phi)$ 完整给出了系统的通解。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-4}{hw-16-4}
+
+某单自由度系统的势能是时间 $t$ 和广义坐标 $q$ 的线性函数，哈密顿量为
+\[H=\frac{p^2}{2m}-matq,\]
+其中 $m,a$ 是常数。用哈密顿-雅可比方程求解该系统的运动。
+
+\end{problem}
+
+\begin{solution}
+系统的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2-matq=0.\]
+因为 $q$ 仅以线性形式出现，尝试如下形式的解：
+\[S(t,q,\alpha)=f(t)q+g(t),\]
+其中 $f(t),g(t)$ 为待定函数。代入 HJ 方程得
+\[\big(\dot f(t)-mat\big)q+\left(\dot g(t)+\frac{f(t)^2}{2m}\right)=0.\]
+上式对任意 $q$ 恒成立，故各项系数必须为零：
+\[\dot f(t)=mat,\qquad \dot g(t)=-\frac{f(t)^2}{2m}.\]
+先对第一式积分，引入积分常数 $\alpha$：
+\[f(t)=\frac12mat^2+\alpha.\]
+再代入第二式并积分（舍去无关的加性常数）：
+\[\dot g(t)=-\frac{1}{2m}\left(\frac12mat^2+\alpha\right)^2=-\frac18ma^2t^4-\frac12a\alpha t^2-\frac{\alpha^2}{2m},\]
+\[g(t)=-\frac{1}{40}ma^2t^5-\frac16a\alpha t^3-\frac{\alpha^2}{2m}t.\]
+于是得到哈密顿主函数：
+\[S(t,q,\alpha)=\left(\frac12mat^2+\alpha\right)q-\frac{1}{40}ma^2t^5-\frac16a\alpha t^3-\frac{\alpha^2}{2m}t.\]
+利用 $p=\partial S/\partial q$ 与 $\beta=\partial S/\partial\alpha$（$\beta$ 为另一积分常数）得
+\[p(t)=\alpha+\frac12mat^2,\qquad \beta=q-\frac16at^3-\frac{\alpha}{m}t.\]
+因此系统的通解为（$\beta=q_0$、$\alpha=p_0$ 即 $t=0$ 时的初始坐标与初始动量）
+\[\boxed{q(t)=q_0+\frac{p_0}{m}t+\frac16at^3,\qquad p(t)=p_0+\frac12mat^2.}\]
+（直接检验：$\dot q=p/m$，$\dot p=mat$，完全满足哈密顿正则方程。）
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-5}{hw-16-5}
+
+某2自由度系统哈密顿量为
+\[H=p_1p_2\cos(\omega t)+\frac12(p_1^2-p_2^2)\sin(\omega t),\]
+其中 $\omega$ 是常数。用哈密顿-雅可比方程求解该系统的运动。
+
+\end{problem}
+
+\begin{solution}
+系统的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{\partial S}{\partial q_1}\frac{\partial S}{\partial q_2}\cos(\omega t)
++\frac12\left[\left(\frac{\partial S}{\partial q_1}\right)^2-\left(\frac{\partial S}{\partial q_2}\right)^2\right]\sin(\omega t)=0.\]
+因为 $q_1,q_2$ 都是循环坐标，设完全积分为
+\[S(t,q_1,q_2;\alpha_1,\alpha_2)=\alpha_1q_1+\alpha_2q_2+T(t),\]
+其中 $\alpha_1=p_1$、$\alpha_2=p_2$ 为常动量。代入 HJ 方程得
+\[\dot T(t)=-\alpha_1\alpha_2\cos(\omega t)-\frac12(\alpha_1^2-\alpha_2^2)\sin(\omega t).\]
+若 $\omega\neq 0$，直接积分（略去无关加性常数）得
+\[T(t)=-\frac{\alpha_1\alpha_2}{\omega}\sin(\omega t)+\frac{\alpha_1^2-\alpha_2^2}{2\omega}\cos(\omega t),\]
+从而
+\[S=\alpha_1q_1+\alpha_2q_2-\frac{\alpha_1\alpha_2}{\omega}\sin(\omega t)+\frac{\alpha_1^2-\alpha_2^2}{2\omega}\cos(\omega t).\]
+由 $\beta_1=\partial S/\partial\alpha_1$ 和 $\beta_2=\partial S/\partial\alpha_2$（$\beta_1,\beta_2$ 为常数）得
+\[\beta_1=q_1-\frac{\alpha_2}{\omega}\sin(\omega t)+\frac{\alpha_1}{\omega}\cos(\omega t),\qquad
+\beta_2=q_2-\frac{\alpha_1}{\omega}\sin(\omega t)-\frac{\alpha_2}{\omega}\cos(\omega t).\]
+因此 $\omega\neq 0$ 时的通解为
+\[\boxed{q_1(t)=\beta_1+\frac{\alpha_2}{\omega}\sin(\omega t)-\frac{\alpha_1}{\omega}\cos(\omega t),\qquad
+q_2(t)=\beta_2+\frac{\alpha_1}{\omega}\sin(\omega t)+\frac{\alpha_2}{\omega}\cos(\omega t),}\]
+\[\boxed{p_1(t)=\alpha_1,\qquad p_2(t)=\alpha_2.}\]
+（注：若退化情形 $\omega=0$，则 $H=p_1p_2$，积分得 $T(t)=-\alpha_1\alpha_2t$，解为 $q_1(t)=\beta_1+\alpha_2t$，$q_2(t)=\beta_2+\alpha_1t$，$p_1=\alpha_1$，$p_2=\alpha_2$。）
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-6}{hw-16-6}
+
+质量为 $m$、带电荷 $e$ 的粒子在 $z$ 方向均匀磁场中运动。已知粒子的哈密顿量为
+\[H=\frac{1}{2m}\left(\vec p-\frac ec\vec A\right)^2,\]
+其中 $c$ 为光速。取直角坐标 $\{x,y,z\}$，矢势可以取为 $\vec A=\{0,Bx,0\}$。
+
+（1）验证 $\vec B\equiv\nabla\times\vec A=B\vec e_z$；（2）写出粒子的哈密顿量；（3）用分离变量法求解哈密顿-雅可比方程；（4）给出粒子运动的通解，并讨论其意义。
+
+\end{problem}
+
+\begin{solution}
+（1）由矢势 $\vec A=(0,Bx,0)$ 计算旋度：
+\[\nabla\times\vec A=\begin{vmatrix}
+\vec e_x & \vec e_y & \vec e_z\\
+\partial_x & \partial_y & \partial_z\\
+0 & Bx & 0
+\end{vmatrix}
+=\frac{\partial(Bx)}{\partial x}\vec e_z=B\vec e_z.\]
+故 $\vec B=B\vec e_z$，确为沿 $z$ 方向的均匀磁场。
+
+（2）将 $\vec A=(0,Bx,0)$ 代入 $H$，得直角坐标下的哈密顿量：
+\[\boxed{H=\frac{1}{2m}\left[p_x^2+\left(p_y-\frac{eB}{c}x\right)^2+p_z^2\right].}\]
+
+（3）引入记号 $\omega=\frac{eB}{mc}$（其绝对值 $|\omega|$ 为回旋角频率）。HJ 方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left[\left(\frac{\partial S}{\partial x}\right)^2+\left(\frac{\partial S}{\partial y}-m\omega x\right)^2+\left(\frac{\partial S}{\partial z}\right)^2\right]=0.\]
+因为 $t,y,z$ 为循环坐标，设分离变量解为
+\[S(t,x,y,z;E,p_y,p_z)=-Et+p_yy+p_zz+S_x(x),\]
+其中 $E,p_y,p_z$ 为积分常数。代入得
+\[\left(\frac{\dd S_x}{\dd x}\right)^2+(p_y-m\omega x)^2=2mE-p_z^2\equiv p_\perp^2,\]
+其中 $p_\perp=\sqrt{2mE-p_z^2}\ge 0$ 为横向机械动量大小。记 $x_0=\frac{p_y}{m\omega}=\frac{cp_y}{eB}$，则
+\[\frac{\dd S_x}{\dd x}=\pm\sqrt{p_\perp^2-m^2\omega^2(x-x_0)^2}.\]
+积分得到哈密顿主函数：
+\[\boxed{S(t,x,y,z;E,p_y,p_z)=-Et+p_yy+p_zz\pm\int\sqrt{2mE-p_z^2-\left(p_y-\frac{eB}{c}x\right)^2}\,\dd x.}\]
+
+（4）设回旋半径 $R=\frac{p_\perp}{m|\omega|}=\frac{c\sqrt{2mE-p_z^2}}{|eB|}$。对 $S$ 关于 $E,p_y,p_z$ 求偏导并令其为常数：
+\begin{align*}
+\beta_E&=\frac{\partial S}{\partial E}=-t\pm\int\frac{m\,\dd x}{\sqrt{p_\perp^2-m^2\omega^2(x-x_0)^2}}
+=-t\pm\frac{1}{|\omega|}\arcsin\!\left(\frac{x-x_0}{R}\right),\\
+\beta_y&=\frac{\partial S}{\partial p_y}=y\mp\int\frac{p_y-m\omega x}{\sqrt{p_\perp^2-m^2\omega^2(x-x_0)^2}}\,\dd x
+=y\mp\frac{1}{m\omega}\sqrt{p_\perp^2-m^2\omega^2(x-x_0)^2},\\
+\beta_z&=\frac{\partial S}{\partial p_z}=z\mp\int\frac{p_z\,\dd x}{\sqrt{p_\perp^2-m^2\omega^2(x-x_0)^2}}
+=z-\frac{p_z}{m}(t+\beta_E).
+\end{align*}
+从第一式解得 $x(t)=x_0+R\sin(\omega t+\varphi_0)$（将正负分支符号吸收进初相位常数 $\varphi_0$，此时 $p_x=mR\omega\cos(\omega t+\varphi_0)$）。代回第二式和第三式并记 $y_0=\beta_y$、$z_0=\beta_z+p_z\beta_E/m$，得到通解：
+\[\boxed{x(t)=x_0+R\sin(\omega t+\varphi_0),\qquad
+y(t)=y_0+R\cos(\omega t+\varphi_0),\qquad
+z(t)=z_0+\frac{p_z}{m}t,}\]
+\[\boxed{p_x(t)=mR\omega\cos(\omega t+\varphi_0),\qquad
+p_y=m\omega x_0,\qquad
+p_z=\mathrm{const}.}\]
+其中 $(x_0,y_0,z_0,R,\varphi_0,p_z)$ 为 6 个独立积分常数（等价于 $(E,p_y,p_z,\beta_E,\beta_y,\beta_z)$）。
+
+\textbf{物理意义：}由 $(x-x_0)^2+(y-y_0)^2=R^2$ 可见，粒子在垂直于磁场的 $xy$ 平面内以引导中心 $(x_0,y_0)$ 为圆心、以拉莫尔（回旋）半径 $R=p_\perp c/|eB|$、角频率 $|\omega|=|eB|/(mc)$ 作匀速圆周运动（$eB>0$ 时沿顺时针方向回旋），同时沿磁场方向（$z$ 轴）以恒定速度 $v_z=p_z/m$ 作匀速直线运动，二者合成为绕磁感线的等距螺旋线运动。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-7}{hw-16-7}
+
+同习题16-6，矢势依赖于规范，因此也可取
+\[\widetilde{\vec A}=\vec A-\frac B2\nabla(xy),\qquad \vec A=\{0,Bx,0\}.\]
+（1）求矢势 $\widetilde{\vec A}$，并验证同样有 $\vec B\equiv\nabla\times\widetilde{\vec A}=B\vec e_z$；（2）写出粒子的哈密顿量在柱坐标 $\{r,\phi,z\}$ 中的形式；（3）用分离变量法求解哈密顿-雅可比方程。
+
+\end{problem}
+
+\begin{solution}
+（1）由于 $\nabla(xy)=(y,x,0)$，代入得对称规范下的矢势：
+\[\boxed{\widetilde{\vec A}=(0,Bx,0)-\left(\frac{B}{2}y,\frac{B}{2}x,0\right)=\left(-\frac{B}{2}y,\frac{B}{2}x,0\right).}\]
+验证其旋度：
+\[\nabla\times\widetilde{\vec A}=\left(\frac{\partial\widetilde A_y}{\partial x}-\frac{\partial\widetilde A_x}{\partial y}\right)\vec e_z
+=\left(\frac{B}{2}+\frac{B}{2}\right)\vec e_z=B\vec e_z.\]
+（也可由 $\nabla\times\nabla(xy)\equiv 0$ 直接得到 $\nabla\times\widetilde{\vec A}=\nabla\times\vec A=B\vec e_z$。）
+
+（2）在柱坐标 $(r,\phi,z)$ 中，$x=r\cos\phi$，$y=r\sin\phi$，且单位基矢 $\vec e_\phi=(-\sin\phi,\cos\phi,0)$，故
+\[\widetilde{\vec A}=\frac{Br}{2}(-\sin\phi,\cos\phi,0)=\frac{Br}{2}\vec e_\phi.\]
+又因为动量在柱坐标下分解为 $\vec p=p_r\vec e_r+\frac{p_\phi}{r}\vec e_\phi+p_z\vec e_z$，代入哈密顿量得
+\[\boxed{H=\frac{1}{2m}\left[p_r^2+\left(\frac{p_\phi}{r}-\frac{eB}{2c}r\right)^2+p_z^2\right]
+=\frac{1}{2m}\left(p_r^2+\frac{p_\phi^2}{r^2}+p_z^2\right)-\frac{eB}{2mc}p_\phi+\frac{e^2B^2}{8mc^2}r^2.}\]
+
+（3）相应的哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left[\left(\frac{\partial S}{\partial r}\right)^2+\left(\frac{1}{r}\frac{\partial S}{\partial\phi}-\frac{eB}{2c}r\right)^2+\left(\frac{\partial S}{\partial z}\right)^2\right]=0.\]
+由于 $t,\phi,z$ 均为循环坐标，作分离变量
+\[S(t,r,\phi,z;E,l_z,p_z)=-Et+l_z\phi+p_zz+S_r(r),\]
+其中 $E,l_z=p_\phi,p_z$ 为积分常数。代入 HJ 方程得
+\[\left(\frac{\dd S_r}{\dd r}\right)^2+\left(\frac{l_z}{r}-\frac{eB}{2c}r\right)^2=2mE-p_z^2,\]
+故
+\[\frac{\dd S_r}{\dd r}=\pm\sqrt{2mE-p_z^2-\left(\frac{l_z}{r}-\frac{eB}{2c}r\right)^2}.\]
+积分得哈密顿主函数：
+\[\boxed{S(t,r,\phi,z;E,l_z,p_z)=-Et+l_z\phi+p_zz\pm\int\sqrt{2mE-p_z^2-\left(\frac{l_z}{r}-\frac{eB}{2c}r\right)^2}\,\dd r.}\]
+（展开根号内表达为 $2mE-p_z^2+\frac{eB}{c}l_z-\frac{l_z^2}{r^2}-\frac{e^2B^2}{4c^2}r^2$，运动被限制在两个径向转折点 $r_{\min}\le r\le r_{\max}$ 之间。）
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-8}{hw-16-8}
+
+一维阻尼谐振子的有效拉格朗日量可以取为
+\[L=e^{2\lambda t}\left(\frac12m\dot q^2-\frac12m\omega^2q^2\right),\]
+其中 $\lambda,m,\omega$ 都是正的常数，假设 $\lambda<\omega$。
+
+（1）求系统的哈密顿量 $H$；（2）考虑第2型生成函数 $F_2(t,q,P)=e^{\lambda t}qP$，求变换后的哈密顿量 $K(t,Q,P)$；（3）利用分离变量法求解 $K(t,Q,P)$ 的哈密顿-雅可比方程；（4）求 $q,p$ 的通解。
+
+\end{problem}
+
+\begin{solution}
+（1）广义动量为
+\[p=\frac{\partial L}{\partial\dot q}=me^{2\lambda t}\dot q\implies \dot q=\frac{p}{m}e^{-2\lambda t}.\]
+由勒让德变换得系统的哈密顿量：
+\[\boxed{H(t,q,p)=p\dot q-L=\frac{p^2}{2m}e^{-2\lambda t}+\frac12m\omega^2e^{2\lambda t}q^2.}\]
+
+（2）由第 2 型生成函数 $F_2(t,q,P)=e^{\lambda t}qP$ 给出正则变换：
+\[p=\frac{\partial F_2}{\partial q}=e^{\lambda t}P,\qquad Q=\frac{\partial F_2}{\partial P}=e^{\lambda t}q,\qquad
+\frac{\partial F_2}{\partial t}=\lambda e^{\lambda t}qP=\lambda QP.\]
+因此变换后的哈密顿量为
+\[\boxed{K(t,Q,P)=H+\frac{\partial F_2}{\partial t}=\frac{P^2}{2m}+\frac12m\omega^2Q^2+\lambda QP,}\]
+它实际上不再显含时间 $t$。
+
+（3）新哈密顿量 $K$ 对应的 HJ 方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left(\frac{\partial S}{\partial Q}\right)^2+\lambda Q\frac{\partial S}{\partial Q}+\frac12m\omega^2Q^2=0.\]
+由于 $K$ 不含时间，设 $S(t,Q,\alpha)=-\alpha t+W(Q,\alpha)$，其中 $\alpha>0$ 为守恒量 $K$ 的值。代入并配方：
+\[\frac{1}{2m}\left(\frac{\dd W}{\dd Q}+m\lambda Q\right)^2+\frac12m(\omega^2-\lambda^2)Q^2=\alpha.\]
+因为 $\lambda<\omega$，定义实数角频率 $\Omega=\sqrt{\omega^2-\lambda^2}>0$，解得
+\[\frac{\dd W}{\dd Q}=-m\lambda Q\pm\sqrt{2m\alpha-m^2\Omega^2Q^2}.\]
+积分得哈密顿主函数：
+\[\boxed{S(t,Q,\alpha)=-\alpha t-\frac12m\lambda Q^2\pm\int\sqrt{2m\alpha-m^2\Omega^2Q^2}\,\dd Q.}\]
+
+（4）由 $\beta=\frac{\partial S}{\partial\alpha}=\mathrm{const}$ 得
+\[\beta=-t\pm\int\frac{m\,\dd Q}{\sqrt{2m\alpha-m^2\Omega^2Q^2}}
+=-t\pm\frac{1}{\Omega}\arcsin\!\left(\sqrt{\frac{m\Omega^2}{2\alpha}}\,Q\right).\]
+记振幅常数 $A=\sqrt{2\alpha/(m\Omega^2)}$ 及初相位常数 $\varphi=\Omega\beta$（正负分支合并入 $\varphi$），则
+\[Q(t)=A\sin(\Omega t+\varphi),\]
+\[P(t)=\frac{\partial S}{\partial Q}=-m\lambda Q+m\Omega A\cos(\Omega t+\varphi)
+=mA\left[\Omega\cos(\Omega t+\varphi)-\lambda\sin(\Omega t+\varphi)\right].\]
+利用逆变换 $q=e^{-\lambda t}Q$ 和 $p=e^{\lambda t}P$，得到原变量 $q,p$ 的通解：
+\[\boxed{q(t)=Ae^{-\lambda t}\sin(\Omega t+\varphi),\qquad
+p(t)=mAe^{\lambda t}\left[\Omega\cos(\Omega t+\varphi)-\lambda\sin(\Omega t+\varphi)\right],}\]
+其中 $\Omega=\sqrt{\omega^2-\lambda^2}$，$A,\varphi$ 为两个独立积分常数。这正是欠阻尼谐振子 $\ddot q+2\lambda\dot q+\omega^2q=0$ 的标准解。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-9}{hw-16-9}
+
+某质量为 $m$ 的非相对论性粒子处于两个大质量天体的引力场中，假设粒子初始动量处于三者的共同平面内，因此一直在此平面内运动。如图16.8所示，设两个天体的直角坐标分别为 $\{\pm a,0\}$，粒子的拉格朗日量为
+\[L=\frac12m(\dot x^2+\dot y^2)+\frac{\alpha_1}{r_1}+\frac{\alpha_2}{r_2},\]
+其中 $r_1$ 和 $r_2$ 分别是粒子到两个天体的距离。处理这类问题更方便的是选取椭圆坐标 $\{u,v\}$，与直角坐标关系为 $x=a\cosh u\cos v$，$y=a\sinh u\sin v$。
+
+（1）求哈密顿量在 $\{u,v\}$ 坐标中的形式；（2）用分离变量法求解哈密顿-雅可比方程，表达为积分形式。
+
+\begin{center}\input{figures/chapter16/fig_16_8.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+（1）由椭圆坐标变换 $x=a\cosh u\cos v$，$y=a\sinh u\sin v$（取 $a>0$，$u\ge 0$，$0\le v<2\pi$），求微分：
+\[\dd x=a\sinh u\cos v\,\dd u-a\cosh u\sin v\,\dd v,\qquad
+\dd y=a\cosh u\sin v\,\dd u+a\sinh u\cos v\,\dd v.\]
+计算线元平方（交叉项精确抵消）：
+\[\dd x^2+\dd y^2=a^2(\sinh^2u\cos^2v+\cosh^2u\sin^2v)(\dd u^2+\dd v^2)
+=a^2(\cosh^2u-\cos^2v)(\dd u^2+\dd v^2).\]
+再计算粒子到两焦点 $(-a,0)$ 和 $(a,0)$ 的距离 $r_1,r_2$：
+\begin{align*}
+r_1&=\sqrt{(x+a)^2+y^2}=a\sqrt{(\cosh u\cos v+1)^2+(\cosh^2u-1)(1-\cos^2v)}\\
+&=a\sqrt{(\cosh u+\cos v)^2}=a(\cosh u+\cos v),\\
+r_2&=\sqrt{(x-a)^2+y^2}=a\sqrt{(\cosh u-\cos v)^2}=a(\cosh u-\cos v),
+\end{align*}
+这里用到了 $\cosh u\ge 1\ge|\cos v|$。于是势能化为
+\[V=-\frac{\alpha_1}{r_1}-\frac{\alpha_2}{r_2}
+=-\frac{\alpha_1}{a(\cosh u+\cos v)}-\frac{\alpha_2}{a(\cosh u-\cos v)}
+=-\frac{(\alpha_1+\alpha_2)\cosh u-(\alpha_1-\alpha_2)\cos v}{a(\cosh^2u-\cos^2v)}.\]
+拉格朗日量为
+\[L=\frac12ma^2(\cosh^2u-\cos^2v)(\dot u^2+\dot v^2)+\frac{(\alpha_1+\alpha_2)\cosh u-(\alpha_1-\alpha_2)\cos v}{a(\cosh^2u-\cos^2v)}.\]
+广义动量为
+\[p_u=ma^2(\cosh^2u-\cos^2v)\dot u,\qquad p_v=ma^2(\cosh^2u-\cos^2v)\dot v.\]
+通过勒让德变换得椭圆坐标下的哈密顿量：
+\[\boxed{H=\frac{1}{a^2(\cosh^2u-\cos^2v)}\left[\frac{p_u^2+p_v^2}{2m}-a(\alpha_1+\alpha_2)\cosh u+a(\alpha_1-\alpha_2)\cos v\right].}\]
+
+（2）因为 $H$ 不显含时间，作分离变量 $S(t,u,v;E,\gamma)=-Et+S_u(u)+S_v(v)$，其中 $E$ 为能量。代入 HJ 方程并两边同乘 $a^2(\cosh^2u-\cos^2v)$，整理为
+\[\frac{1}{2m}\left(\frac{\dd S_u}{\dd u}\right)^2-a(\alpha_1+\alpha_2)\cosh u-a^2E\cosh^2u
+=-\frac{1}{2m}\left(\frac{\dd S_v}{\dd v}\right)^2-a(\alpha_1-\alpha_2)\cos v-a^2E\cos^2v.\]
+左端仅依赖 $u$，右端仅依赖 $v$，令两端同时等于分离常数 $\gamma$，得
+\begin{align*}
+\frac{\dd S_u}{\dd u}&=\epsilon_u\sqrt{2m\left[\gamma+a(\alpha_1+\alpha_2)\cosh u+a^2E\cosh^2u\right]},\\
+\frac{\dd S_v}{\dd v}&=\epsilon_v\sqrt{2m\left[-\gamma-a(\alpha_1-\alpha_2)\cos v-a^2E\cos^2v\right]},
+\end{align*}
+其中 $\epsilon_u,\epsilon_v\in\{+1,-1\}$。积分得哈密顿主函数：
+\begin{align*}
+S(t,u,v;E,\gamma)&=-Et+\epsilon_u\int\sqrt{2m\left[\gamma+a(\alpha_1+\alpha_2)\cosh u+a^2E\cosh^2u\right]}\,\dd u\\
+&\quad+\epsilon_v\int\sqrt{2m\left[-\gamma-a(\alpha_1-\alpha_2)\cos v-a^2E\cos^2v\right]}\,\dd v.
+\end{align*}
+由 $\beta_E=\partial S/\partial E$ 和 $\beta_\gamma=\partial S/\partial\gamma$（均为常数）得到运动的积分形式通解：
+\begin{align*}
+\beta_E&=-t+\epsilon_u\int\frac{ma^2\cosh^2u\,\dd u}{\sqrt{2m[\gamma+a(\alpha_1+\alpha_2)\cosh u+a^2E\cosh^2u]}}\\
+&\qquad-\epsilon_v\int\frac{ma^2\cos^2v\,\dd v}{\sqrt{2m[-\gamma-a(\alpha_1-\alpha_2)\cos v-a^2E\cos^2v]}},\\
+\beta_\gamma&=\epsilon_u\int\frac{m\,\dd u}{\sqrt{2m[\gamma+a(\alpha_1+\alpha_2)\cosh u+a^2E\cosh^2u]}}\\
+&\qquad-\epsilon_v\int\frac{m\,\dd v}{\sqrt{2m[-\gamma-a(\alpha_1-\alpha_2)\cos v-a^2E\cos^2v]}}.
+\end{align*}
+（第二式决定轨道方程 $u(v)$，第一式确定时间演化。）
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-10}{hw-16-10}
+
+已知函数 $G$ 作为生成元所生成的无穷小正则变换为
+\[\delta q^a=\epsilon\frac{\partial G}{\partial p_a},\qquad
+\delta p_a=-\epsilon\frac{\partial G}{\partial q^a}.\]
+（1）证明在无穷小参数的线性阶，$p_a\,dq^a-(p_a+\delta p_a)\,d(q^a+\delta q^a)=dF$，即是全微分形式，并求 $F$ 的表达式；（2）若取 $G=H$ 为哈密顿量，无穷小参数为 $dt$，证明 $F=-L\,dt$，其中 $L$ 为拉格朗日量。
+
+\end{problem}
+
+\begin{solution}
+（1）将左端展开并保留至无穷小参数 $\epsilon$ 的线性阶（忽略 $O(\epsilon^2)$ 高阶项）：
+\[p_a\,\dd q^a-(p_a+\delta p_a)\,\dd(q^a+\delta q^a)
+=-\delta p_a\,\dd q^a-p_a\,\dd(\delta q^a).\]
+利用微分法则 $p_a\,\dd(\delta q^a)=\dd(p_a\,\delta q^a)-\delta q^a\,\dd p_a$，改写为
+\[p_a\,\dd q^a-(p_a+\delta p_a)\,\dd(q^a+\delta q^a)
+=-\dd(p_a\,\delta q^a)+\delta q^a\,\dd p_a-\delta p_a\,\dd q^a.\]
+将 $\delta q^a=\epsilon\frac{\partial G}{\partial p_a}$ 与 $\delta p_a=-\epsilon\frac{\partial G}{\partial q^a}$ 代入后两项（固定时刻的相空间微分）：
+\[\delta q^a\,\dd p_a-\delta p_a\,\dd q^a
+=\epsilon\left(\frac{\partial G}{\partial p_a}\dd p_a+\frac{\partial G}{\partial q^a}\dd q^a\right)
+=\epsilon\,\dd G=\dd(\epsilon G).\]
+因此在线性阶上，
+\[p_a\,\dd q^a-(p_a+\delta p_a)\,\dd(q^a+\delta q^a)=\dd\!\left(\epsilon G-p_a\,\delta q^a\right)=\dd F,\]
+确为全微分形式，且生成函数 $F$ 的表达式为（可差一个无关常数）
+\[\boxed{F=\epsilon\left(G-p_a\frac{\partial G}{\partial p_a}\right).}\]
+
+（2）取 $G=H$，无穷小参数 $\epsilon=\dd t$，代入（1）的结果：
+\[F=\left(H-p_a\frac{\partial H}{\partial p_a}\right)\dd t.\]
+由哈密顿正则方程 $\dot q^a=\frac{\partial H}{\partial p_a}$ 以及勒让德变换 $L=p_a\dot q^a-H$，有
+\[H-p_a\frac{\partial H}{\partial p_a}=H-p_a\dot q^a=-L.\]
+因此
+\[\boxed{F=-L\,\dd t.}\]
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-11}{hw-16-11}
+
+质量为 $m$ 的粒子在重力场中运动，取直角坐标为 $\{x,y,z\}$。
+
+（1）用分离变量法求解哈密顿-雅可比方程；（2）求粒子的经典作用量 $S_{\mathrm{cl}}(t,x,y,z)$，并验证其是哈密顿-雅可比方程的解；（3）证明哈密顿主函数与经典作用量相差常数。
+
+\end{problem}
+
+\begin{solution}
+取 $z$ 轴竖直向上，则势能为 $V(z)=mgz$，哈密顿量为
+\[H=\frac{1}{2m}(p_x^2+p_y^2+p_z^2)+mgz.\]
+
+（1）哈密顿-雅可比方程为
+\[\frac{\partial S}{\partial t}+\frac{1}{2m}\left[\left(\frac{\partial S}{\partial x}\right)^2+\left(\frac{\partial S}{\partial y}\right)^2+\left(\frac{\partial S}{\partial z}\right)^2\right]+mgz=0.\]
+因为 $t,x,y$ 均为循环坐标，设完全积分
+\[S(t,x,y,z;E,p_x,p_y)=-Et+p_xx+p_yy+S_z(z),\]
+其中 $E,p_x,p_y$ 为积分常数。代入得
+\[\frac{\dd S_z}{\dd z}=\pm\sqrt{2m(E-mgz)-p_x^2-p_y^2}.\]
+积分得到哈密顿主函数：
+\[\boxed{S(t,x,y,z;E,p_x,p_y)=-Et+p_xx+p_yy\mp\frac{1}{3m^2g}\left[2m(E-mgz)-p_x^2-p_y^2\right]^{3/2}.}\]
+
+（2）设粒子在初始时刻 $t_0$ 位于 $(x_0,y_0,z_0)$，在时刻 $t$ 位于 $(x,y,z)$，记 $T=t-t_0$、$\Delta x=x-x_0$、$\Delta y=y-y_0$、$\Delta z=z-z_0$。由运动方程 $\ddot x=0,\ddot y=0,\ddot z=-g$ 得经典路径（令 $s=\tau-t_0\in[0,T]$）：
+\[x(\tau)=x_0+\frac{\Delta x}{T}s,\qquad y(\tau)=y_0+\frac{\Delta y}{T}s,\qquad
+z(\tau)=z_0+v_{z0}s-\frac12gs^2,\]
+其中初速度 $v_{z0}=\frac{\Delta z}{T}+\frac12gT$。将路径代入拉格朗日量 $L=\frac12m(\dot x^2+\dot y^2+\dot z^2)-mgz$ 积分：
+\begin{align*}
+S_{\mathrm{cl}}&=\int_0^T\left[\frac{m(\Delta x^2+\Delta y^2)}{2T^2}+\frac{m}{2}(v_{z0}-gs)^2-mg\left(z_0+v_{z0}s-\frac12gs^2\right)\right]\dd s\\
+&=\frac{m(\Delta x^2+\Delta y^2)}{2T}+\frac{m}{2}v_{z0}^2T-mgz_0T-mgv_{z0}T^2+\frac13mg^2T^3.
+\end{align*}
+代入 $v_{z0}=\frac{\Delta z}{T}+\frac12gT$ 化简：
+\begin{align*}
+\frac{m}{2}v_{z0}^2T-mgz_0T-mgv_{z0}T^2+\frac13mg^2T^3
+&=\frac{m\Delta z^2}{2T}+\left(\frac12-1\right)mg\Delta z\,T-mgz_0T+\left(\frac18-\frac12+\frac13\right)mg^2T^3\\
+&=\frac{m\Delta z^2}{2T}-\frac12mg(z+z_0)T-\frac{1}{24}mg^2T^3.
+\end{align*}
+故经典作用量为
+\[\boxed{S_{\mathrm{cl}}(t,x,y,z)=\frac{m\left[(x-x_0)^2+(y-y_0)^2+(z-z_0)^2\right]}{2(t-t_0)}-\frac12mg(z+z_0)(t-t_0)-\frac{1}{24}mg^2(t-t_0)^3.}\]
+验证 HJ 方程：计算各偏导数，
+\[\frac{\partial S_{\mathrm{cl}}}{\partial x}=\frac{m\Delta x}{T},\qquad
+\frac{\partial S_{\mathrm{cl}}}{\partial y}=\frac{m\Delta y}{T},\qquad
+\frac{\partial S_{\mathrm{cl}}}{\partial z}=\frac{m\Delta z}{T}-\frac12mgT,\]
+\[\frac{\partial S_{\mathrm{cl}}}{\partial t}=-\frac{m(\Delta x^2+\Delta y^2+\Delta z^2)}{2T^2}-\frac12mg(z+z_0)-\frac18mg^2T^2.\]
+于是
+\begin{align*}
+\frac{1}{2m}(\nabla S_{\mathrm{cl}})^2+mgz
+&=\frac{m(\Delta x^2+\Delta y^2+\Delta z^2)}{2T^2}-\frac12mg\Delta z+\frac18mg^2T^2+mgz\\
+&=\frac{m(\Delta x^2+\Delta y^2+\Delta z^2)}{2T^2}+\frac12mg(z+z_0)+\frac18mg^2T^2
+=-\frac{\partial S_{\mathrm{cl}}}{\partial t}.
+\end{align*}
+因此 $\frac{\partial S_{\mathrm{cl}}}{\partial t}+\frac{1}{2m}(\nabla S_{\mathrm{cl}})^2+mgz=0$，$S_{\mathrm{cl}}$ 确切满足 HJ 方程。
+
+（3）沿任意真实（经典）运动轨迹 $(q(t),p(t))$，积分常数 $\alpha$ 不随时间变化。对哈密顿主函数 $S(t,q(t),\alpha)$ 求全时间导数，并利用 HJ 方程 $\frac{\partial S}{\partial t}=-H$ 和 $p_a=\frac{\partial S}{\partial q^a}$：
+\[\frac{\dd S}{\dd t}=\frac{\partial S}{\partial t}+\frac{\partial S}{\partial q^a}\dot q^a=-H+p_a\dot q^a=L(t,q,\dot q).\]
+沿经典轨迹从 $t_0$ 到 $t$ 积分得
+\[S(t,q(t),\alpha)-S(t_0,q(t_0),\alpha)=\int_{t_0}^{t}L(\tau,q(\tau),\dot q(\tau))\,\dd\tau=S_{\mathrm{cl}}(t,q;t_0,q_0).\]
+当起点 $(t_0,q_0)$ 与积分常数 $\alpha$ 固定时，$S(t_0,q_0,\alpha)$ 为常数。因此哈密顿主函数与经典作用量仅相差一个常数：
+\[\boxed{S(t,q,\alpha)=S_{\mathrm{cl}}(t,q)+C},\]
+其中 $C=S(t_0,q_0,\alpha)$ 为常数。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-12}{hw-16-12}
+
+若哈密顿量不含时间，考虑所有初、末位形固定、初末时刻允许变化且哈密顿量为共同常数 $H=E$ 的路径。
+
+（1）证明简约作用量 $W=\int_{t_1}^{t_2}p_a\dot q^a\,dt$ 可以写成
+\[W=\int_{t_1}^{t_2}L\,dt+E(t_2-t_1);\]
+（2）利用（1）的形式，证明真实路径使得简约作用量 $W$ 取极值。
+
+\end{problem}
+
+\begin{solution}
+（1）由拉格朗日量与哈密顿量的勒让德变换关系 $p_a\dot q^a=L+H$，代入简约作用量的定义，并利用所有考虑的路径都具有共同的守恒能量 $H=E$：
+\[W=\int_{t_1}^{t_2}p_a\dot q^a\,\dd t=\int_{t_1}^{t_2}(L+H)\,\dd t=\int_{t_1}^{t_2}L\,\dd t+E\int_{t_1}^{t_2}\dd t=\boxed{\int_{t_1}^{t_2}L\,\dd t+E(t_2-t_1).}\]
+
+（2）考虑真实路径 $q^a(t)$ 的一个满足上述条件的变分路径 $q'^a(t)=q^a(t)+\delta q^a(t)$，起止时刻变为 $t_i'=t_i+\Delta t_i$（$i=1,2$）。由于初、末位形固定，总变分 $\Delta q^a(t_i)$ 为零：
+\[0=\Delta q^a(t_i)=q'^a(t_i+\Delta t_i)-q^a(t_i)=\delta q^a(t_i)+\dot q^a(t_i)\Delta t_i
+\implies \delta q^a(t_i)=-\dot q^a(t_i)\Delta t_i.\]
+先计算作用量泛函 $S=\int_{t_1}^{t_2}L(q,\dot q)\,\dd t$ 的总变分 $\Delta S$（注意积分上下限也在变化）：
+\[\Delta S=\left.L\,\Delta t\right|_{t_1}^{t_2}+\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^a}\delta q^a+\frac{\partial L}{\partial\dot q^a}\delta\dot q^a\right)\dd t.\]
+对第二项分部积分，并代入 $p_a=\frac{\partial L}{\partial\dot q^a}$ 及端点关系 $\delta q^a(t_i)=-\dot q^a(t_i)\Delta t_i$：
+\begin{align*}
+\Delta S&=\left.L\,\Delta t\right|_{t_1}^{t_2}+\left.p_a\,\delta q^a\right|_{t_1}^{t_2}
++\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^a}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^a}\right)\delta q^a\,\dd t\\
+&=\left.(L-p_a\dot q^a)\Delta t\right|_{t_1}^{t_2}
++\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^a}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^a}\right)\delta q^a\,\dd t.
+\end{align*}
+沿真实路径，欧拉-拉格朗日方程成立，故积分项为零；又因 $L-p_a\dot q^a=-H=-E$，所以
+\[\Delta S=-E(\Delta t_2-\Delta t_1).\]
+再对（1）中的 $W=S+E(t_2-t_1)$ 取变分（能量 $E$ 固定，$\Delta E=0$）：
+\[\Delta W=\Delta S+E(\Delta t_2-\Delta t_1)=-E(\Delta t_2-\Delta t_1)+E(\Delta t_2-\Delta t_1)=\boxed{0.}\]
+因此真实路径使得简约作用量 $W$ 取极值（驻值），这就是莫佩尔蒂最小作用量原理。
+\end{solution}
+
+% PDF page 336
+
+\begin{problem}{习题 16-13}{hw-16-13}
+
+对于非相对论性定常系统，拉格朗日量具有形式 $L=T-V$，其中 $T=\tfrac12G_{ab}(q)\dot q^a\dot q^b$，$V=V(q)$。证明莫佩尔蒂原理可以写成如下等价形式：
+
+（1）积分 $\int_{t_0}^t T\,dt$ 取极值；（2）积分 $\int\sqrt{E-V(q)}\,ds$ 取极值，其中
+\[ds\equiv\sqrt{G_{ab}(q)\,dq^a\,dq^b}\]
+为位形空间中以 $G_{ab}(q)$ 为有效度规的线元长度。这一结论也称作雅可比原理。
+
+\end{problem}
+
+\begin{solution}
+（1）因为 $T=\frac12G_{ab}(q)\dot q^a\dot q^b$ 是广义速度 $\dot q^a$ 的 2 次齐次函数，且 $V(q)$ 不含速度，故由欧拉齐次函数定理得
+\[p_a\dot q^a=\frac{\partial L}{\partial\dot q^a}\dot q^a=\frac{\partial T}{\partial\dot q^a}\dot q^a=2T.\]
+代入简约作用量 $W=\int_{t_0}^{t}p_a\dot q^a\,\dd t$，得
+\[W=2\int_{t_0}^{t}T\,\dd t.\]
+由于非零常数因子 $2$ 不影响变分驻值条件，莫佩尔蒂原理 $\Delta W=0$ 等价于
+\[\boxed{\Delta\int_{t_0}^{t}T\,\dd t=0.}\]
+
+（2）因为系统定常且 $T$ 为速度二次型，能量守恒给出 $H=T+V(q)=E$，从而
+\[T=E-V(q).\]
+另一方面，由有效线元定义 $\dd s=\sqrt{G_{ab}(q)\,\dd q^a\,\dd q^b}$ 知
+\[T=\frac12G_{ab}(q)\dot q^a\dot q^b=\frac12\left(\frac{\dd s}{\dd t}\right)^2
+\implies \dd t=\frac{\dd s}{\sqrt{2T}}=\frac{\dd s}{\sqrt{2\big(E-V(q)\big)}}.\]
+将 $T$ 与 $\dd t$ 代入简约作用量 $W$：
+\[W=2\int_{t_0}^{t}T\,\dd t=2\int\big(E-V(q)\big)\frac{\dd s}{\sqrt{2\big(E-V(q)\big)}}
+=\sqrt{2}\int\sqrt{E-V(q)}\,\dd s.\]
+略去非零常数因子 $\sqrt{2}$，莫佩尔蒂原理即化为雅可比原理：
+\[\boxed{\Delta\int\sqrt{E-V(q)}\,\dd s=0.}\]
+\end{solution}
+
+% PDF page 337
+
+\begin{problem}{习题 16-14}{hw-16-14}
+
+由量子力学中不显含时间的力学量的演化方程
+\[\frac{d\hat O}{dt}=-\frac{i}{\hbar}[\hat O,\hat H]_{\mathrm{QM}},\qquad
+[\hat A,\hat B]_{\mathrm{QM}}=\hat A\hat B-\hat B\hat A,\]
+设 $\hat H$ 不含时间，$\Delta t=t-t_0$。
+
+（1）将 $\hat O(t)$ 的泰勒展开 $\hat O(t)=\hat O(t_0)+\Delta t\hat O'(t_0)+\tfrac12(\Delta t)^2\hat O''(t_0)+\cdots$ 写成量子对易子形式；（2）将 $e^{i\hat H\Delta t/\hbar}\hat O(t_0)e^{-i\hat H\Delta t/\hbar}$ 展开至 $\Delta t$ 的3阶，验证其正是（1）中用对易子表示的级数的前3阶；（3）对 $\hat O(t)=e^{i\hat H\Delta t/\hbar}\hat O(t_0)e^{-i\hat H\Delta t/\hbar}$ 求时间导数，证明其满足上述演化方程。
+
+\end{problem}
+
+\begin{solution}
+（1）因为 $\hat H$ 不含时间，反复应用海森堡演化方程 $\hat O'(t)=-\frac{i}{\hbar}[\hat O(t),\hat H]_{\mathrm{QM}}$ 并在 $t=t_0$ 处取值：
+\begin{align*}
+\hat O'(t_0)&=-\frac{i}{\hbar}[\hat O(t_0),\hat H]_{\mathrm{QM}},\\
+\hat O''(t_0)&=-\frac{i}{\hbar}[\hat O'(t_0),\hat H]_{\mathrm{QM}}
+=\left(-\frac{i}{\hbar}\right)^2\big[[\hat O(t_0),\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}},\\
+\hat O'''(t_0)&=-\frac{i}{\hbar}[\hat O''(t_0),\hat H]_{\mathrm{QM}}
+=\left(-\frac{i}{\hbar}\right)^3\Big[\big[[\hat O(t_0),\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}},\hat H\Big]_{\mathrm{QM}}.
+\end{align*}
+因此泰勒展开的量子对易子形式为
+\begin{align*}
+\hat O(t)&=\hat O(t_0)+\Delta t\left(-\frac{i}{\hbar}\right)[\hat O(t_0),\hat H]_{\mathrm{QM}}
++\frac{(\Delta t)^2}{2!}\left(-\frac{i}{\hbar}\right)^2\big[[\hat O(t_0),\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}}\\
+&\quad+\frac{(\Delta t)^3}{3!}\left(-\frac{i}{\hbar}\right)^3\Big[\big[[\hat O(t_0),\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}},\hat H\Big]_{\mathrm{QM}}+\cdots.
+\end{align*}
+
+（2）记 $\hat A=\frac{i\hat H\Delta t}{\hbar}$、$\hat O_0=\hat O(t_0)$。将指数算符展开至 $\hat A^3$ 阶：
+\[e^{\hat A}\hat O_0e^{-\hat A}
+=\left(1+\hat A+\frac{\hat A^2}{2}+\frac{\hat A^3}{6}+\cdots\right)\hat O_0
+\left(1-\hat A+\frac{\hat A^2}{2}-\frac{\hat A^3}{6}+\cdots\right).\]
+按 $\hat A$ 的幂次逐阶收集各项（至 3 阶）：
+\begin{itemize}
+\item 0 阶：$\hat O_0$；
+\item 1 阶：$\hat A\hat O_0-\hat O_0\hat A=[\hat A,\hat O_0]_{\mathrm{QM}}$；
+\item 2 阶：$\frac12\hat A^2\hat O_0-\hat A\hat O_0\hat A+\frac12\hat O_0\hat A^2=\frac12\big[\hat A,[\hat A,\hat O_0]_{\mathrm{QM}}\big]_{\mathrm{QM}}$；
+\item 3 阶：$\frac16\hat A^3\hat O_0-\frac12\hat A^2\hat O_0\hat A+\frac12\hat A\hat O_0\hat A^2-\frac16\hat O_0\hat A^3
+=\frac16\Big[\hat A,\big[\hat A,[\hat A,\hat O_0]_{\mathrm{QM}}\big]_{\mathrm{QM}}\Big]_{\mathrm{QM}}$。
+\end{itemize}
+注意到 $[\hat A,\hat X]_{\mathrm{QM}}=\frac{i\Delta t}{\hbar}[\hat H,\hat X]_{\mathrm{QM}}=-\frac{i\Delta t}{\hbar}[\hat X,\hat H]_{\mathrm{QM}}$，逐次代回即得
+\begin{align*}
+e^{i\hat H\Delta t/\hbar}\hat O_0e^{-i\hat H\Delta t/\hbar}
+&=\hat O_0+\Delta t\left(-\frac{i}{\hbar}\right)[\hat O_0,\hat H]_{\mathrm{QM}}
++\frac{(\Delta t)^2}{2!}\left(-\frac{i}{\hbar}\right)^2\big[[\hat O_0,\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}}\\
+&\quad+\frac{(\Delta t)^3}{3!}\left(-\frac{i}{\hbar}\right)^3\Big[\big[[\hat O_0,\hat H]_{\mathrm{QM}},\hat H\big]_{\mathrm{QM}},\hat H\Big]_{\mathrm{QM}}+O\!\left((\Delta t)^4\right),
+\end{align*}
+这正是（1）中对易子级数展开至 $(\Delta t)^3$ 阶的全部项。
+
+（3）对 $\hat O(t)=e^{i\hat H\Delta t/\hbar}\hat O(t_0)e^{-i\hat H\Delta t/\hbar}$ 关于时间 $t$ 求导（由于 $\hat H$ 与 $e^{\pm i\hat H\Delta t/\hbar}$ 对易且不含时间）：
+\begin{align*}
+\frac{\dd\hat O(t)}{\dd t}
+&=\frac{i\hat H}{\hbar}e^{i\hat H\Delta t/\hbar}\hat O(t_0)e^{-i\hat H\Delta t/\hbar}
++e^{i\hat H\Delta t/\hbar}\hat O(t_0)e^{-i\hat H\Delta t/\hbar}\left(-\frac{i\hat H}{\hbar}\right)\\
+&=\frac{i}{\hbar}\left(\hat H\hat O(t)-\hat O(t)\hat H\right)
+=-\frac{i}{\hbar}[\hat O(t),\hat H]_{\mathrm{QM}}.
+\end{align*}
+证毕。
+\end{solution}
+
+% PDF page 337
+
+\begin{problem}{习题 16-15}{hw-16-15}
+
+若波函数 $\Psi=e^{iS/\hbar}$ 满足薛定谔方程
+\[-\frac{\hbar^2}{2m}\nabla^2\Psi+V\Psi=i\hbar\frac{\partial\Psi}{\partial t},\]
+证明相位 $S$ 满足
+\[\frac{1}{2m}(\nabla S)^2+V+\frac{\partial S}{\partial t}-\frac{i\hbar}{2m}\nabla^2S=0.\]
+
+\end{problem}
+
+\begin{solution}
+将 $\Psi=e^{iS/\hbar}$ 分别对时间和空间求偏导：
+\[\frac{\partial\Psi}{\partial t}=\frac{i}{\hbar}\frac{\partial S}{\partial t}\Psi\implies i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\partial S}{\partial t}\Psi,\]
+\[\nabla\Psi=\frac{i}{\hbar}(\nabla S)\Psi,\]
+\[\nabla^2\Psi=\nabla\cdot\left[\frac{i}{\hbar}(\nabla S)\Psi\right]
+=\frac{i}{\hbar}(\nabla^2S)\Psi+\left(\frac{i}{\hbar}\right)^2(\nabla S)^2\Psi
+=\left[\frac{i}{\hbar}\nabla^2S-\frac{1}{\hbar^2}(\nabla S)^2\right]\Psi.\]
+因此动能算符项为
+\[-\frac{\hbar^2}{2m}\nabla^2\Psi=\left[\frac{1}{2m}(\nabla S)^2-\frac{i\hbar}{2m}\nabla^2S\right]\Psi.\]
+代入薛定谔方程得
+\[\left[\frac{1}{2m}(\nabla S)^2-\frac{i\hbar}{2m}\nabla^2S+V\right]\Psi=-\frac{\partial S}{\partial t}\Psi.\]
+由于 $\Psi=e^{iS/\hbar}$ 处处非零，两边同除以 $\Psi$ 并移项整理即得
+\[\boxed{\frac{1}{2m}(\nabla S)^2+V+\frac{\partial S}{\partial t}-\frac{i\hbar}{2m}\nabla^2S=0.}\]
+（在经典极限 $\hbar\to 0$ 下，最后一项消失，此方程即退化为经典的哈密顿-雅可比方程。）
+\end{solution}
+
+% PDF page 337
+
+\begin{problem}{习题 16-16}{hw-16-16}
+
+非相对论性粒子的哈密顿量为 $H=\vec p^{\,2}/(2m)+V(\vec x)$。若波函数 $\Psi=e^{iS/\hbar}$ 的相位 $S$ 满足其哈密顿-雅可比方程，
+
+（1）证明 $\Psi$ 满足方程
+\[\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2=0,\]
+其中 $E$ 为粒子的能量；（2）若将（1）中方程的左边作为拉格朗日密度，对作用量
+\[\mathcal S=\iiint dx\,dy\,dz\left[\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2\right]\]
+变分并保持积分边界处不变，证明 $\Psi$ 的运动方程为 $-\hbar^2\nabla^2\Psi/(2m)+V\Psi=E\Psi$，这即不含时系统的定态薛定谔方程。
+
+\end{problem}
+
+\begin{solution}
+（1）对于能量为 $E$ 的不含时系统，哈密顿主函数具有形式 $S(t,\vec x)=W(\vec x)-Et$，故 $\frac{\partial S}{\partial t}=-E$，其哈密顿-雅可比方程为
+\[\frac{1}{2m}(\nabla S)^2+V-E=0.\]
+由 $\Psi=e^{iS/\hbar}$ 求梯度得
+\[\nabla\Psi=\frac{i}{\hbar}(\nabla S)\Psi.\]
+由此得到两个关系：
+\[(\nabla\Psi)^2=-\frac{1}{\hbar^2}(\nabla S)^2\Psi^2,\qquad
+|\nabla\Psi|^2=(\nabla\Psi^*)\cdot(\nabla\Psi)=\frac{1}{\hbar^2}(\nabla S)^2|\Psi|^2\]
+（当 $S$ 为实函数时）。
+将定常 HJ 方程两边同乘 $|\Psi|^2$，可得
+\[\boxed{\frac{\hbar^2}{2m}|\nabla\Psi|^2+(V-E)|\Psi|^2=0.}\]
+若不取复共轭而直接乘 $\Psi^2$，则严格结果为
+\[-\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2=0.\]
+
+（2）对给定作用量泛函
+\[\mathcal S=\iiint\dd x\,\dd y\,\dd z\left[\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2\right]\]
+关于 $\Psi$ 取一阶变分 $\delta\Psi$，并利用分部积分（高斯散度定理）：
+\begin{align*}
+\delta\mathcal S&=\iiint\dd x\,\dd y\,\dd z\left[\frac{\hbar^2}{m}\nabla\Psi\cdot\nabla(\delta\Psi)+2(V-E)\Psi\,\delta\Psi\right]\\
+&=\oiint\frac{\hbar^2}{m}(\delta\Psi)\nabla\Psi\cdot\dd\vec\sigma
++\iiint\dd x\,\dd y\,\dd z\left[-\frac{\hbar^2}{m}\nabla^2\Psi+2(V-E)\Psi\right]\delta\Psi.
+\end{align*}
+因为边界处 $\delta\Psi=0$，面积分为零。由变分原理 $\delta\mathcal S=0$ 对区域内任意 $\delta\Psi$ 成立，得
+\[-\frac{\hbar^2}{m}\nabla^2\Psi+2(V-E)\Psi=0,\]
+两边同除以 $2$ 并移项，即得定态薛定谔方程：
+\[\boxed{-\frac{\hbar^2}{2m}\nabla^2\Psi+V\Psi=E\Psi.}\]
+
+\textbf{注：}第（1）问中，若按题干给出的复指数代换 $\Psi=e^{iS/\hbar}$ 直接平方，由于 $i^2=-1$，动能项前会多出负号，即 $-\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2=0$；若取模方（实 $S$）则为 $+\frac{\hbar^2}{2m}|\nabla\Psi|^2+(V-E)|\Psi|^2=0$；而在历史上薛定谔最初采用实代换 $\Psi=e^{S/K}$（此处 $K=\hbar$）时，才直接得到题干形式的 $+\frac{\hbar^2}{2m}(\nabla\Psi)^2+(V-E)\Psi^2=0$。原题在（1）中沿用了该正号以便与（2）的变分泛函衔接。
+\end{solution}

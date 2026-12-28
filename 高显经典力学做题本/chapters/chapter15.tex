@@ -1,0 +1,1792 @@
+\chapter{正则变换}
+\section{正文例题}
+% source: PDF p.291; original 15.1
+\begin{problem}{例题 15-1}{ex-15-1}
+\textbf{正则变换。}考虑单自由度系统的变换
+\[
+Q=\ln\left(\frac{\sin p}{q}\right),\qquad P=q\cot p.
+\]
+利用正则变换保持基本泊松括号的条件，验证其为正则变换。
+\end{problem}
+\begin{solution}
+单自由度系统的正则变换保持基本泊松括号的条件为
+\[
+[Q,Q]=0,\qquad [P,P]=0,\qquad [Q,P]=1,
+\]
+其中泊松括号定义为 $[f,g]=\frac{\partial f}{\partial q}\frac{\partial g}{\partial p}-\frac{\partial f}{\partial p}\frac{\partial g}{\partial q}$。
+
+由泊松括号的反对称性，恒有 $[Q,Q]=0$ 和 $[P,P]=0$。下面在变换有定义的区域（$\sin p/q>0$，即 $q\neq 0$ 且 $\sin p\neq 0$）内计算 $[Q,P]$。
+
+先求各一阶偏导数：
+\[
+\frac{\partial Q}{\partial q}=-\frac{1}{q},\qquad
+\frac{\partial Q}{\partial p}=\frac{\cos p}{\sin p}=\cot p,
+\]
+\[
+\frac{\partial P}{\partial q}=\cot p,\qquad
+\frac{\partial P}{\partial p}=-\frac{q}{\sin^2 p}=-q\csc^2 p.
+\]
+代入泊松括号定义得
+\[
+\begin{aligned}
+[Q,P]
+&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+&=\left(-\frac{1}{q}\right)\left(-q\csc^2 p\right)-(\cot p)(\cot p)\\
+&=\csc^2 p-\cot^2 p=1.
+\end{aligned}
+\]
+因此，全部基本泊松括号在变换下保持不变：
+\[
+\boxed{[Q,Q]=0,\qquad [P,P]=0,\qquad [Q,P]=1,}
+\]
+故该变换在其定义域内是正则变换。
+\end{solution}
+
+% source: PDF p.291; original 15.2
+\begin{problem}{例题 15-2}{ex-15-2}
+\textbf{正则变换。}考虑单自由度系统的变换
+\[
+Q=\frac12(q^2+p^2),\qquad P=-\arctan\frac qp.
+\]
+利用正则变换保持基本泊松括号的条件，验证其为正则变换。
+\end{problem}
+\begin{solution}
+由泊松括号的反对称性，恒有 $[Q,Q]=0$、$[P,P]=0$。只需验证 $[Q,P]=1$。
+
+在 $p\neq 0$ 的区域内计算各偏导数：
+\[
+\frac{\partial Q}{\partial q}=q,\qquad \frac{\partial Q}{\partial p}=p,
+\]
+\[
+\frac{\partial P}{\partial q}=-\frac{1}{1+(q/p)^2}\cdot\frac{1}{p}=-\frac{p}{q^2+p^2},
+\qquad
+\frac{\partial P}{\partial p}=-\frac{1}{1+(q/p)^2}\cdot\left(-\frac{q}{p^2}\right)=\frac{q}{q^2+p^2}.
+\]
+代入泊松括号表达式得
+\[
+\begin{aligned}
+[Q,P]
+&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+&=q\cdot\frac{q}{q^2+p^2}-p\cdot\left(-\frac{p}{q^2+p^2}\right)\\
+&=\frac{q^2+p^2}{q^2+p^2}=1.
+\end{aligned}
+\]
+可见该变换满足
+\[
+\boxed{[Q,Q]=0,\qquad [P,P]=0,\qquad [Q,P]=1,}
+\]
+因此是正则变换。
+
+\textbf{注：} 若采用极坐标 $q=\sqrt{2Q}\sin(-P)$、$p=\sqrt{2Q}\cos(-P)$，则 $P$ 可连续延拓到除原点 $(q,p)=(0,0)$ 外的整个相平面（模 $2\pi$）。
+\end{solution}
+
+% source: PDF p.292; original 15.3
+\begin{problem}{例题 15-3}{ex-15-3}
+\textbf{正则变换求解一维谐振子。}一维谐振子的哈密顿量为
+\[
+H=\frac{p^2}{2m}+\frac m2\omega^2q^2.
+\]
+考虑变换 $q=f(P)\sin Q$、$p=m\omega f(P)\cos Q$。如何选择 $f(P)$，使得该变换是正则变换？求变换后的哈密顿量，并利用新变量下的哈密顿正则方程求解原系统的运动。
+\end{problem}
+\begin{solution}
+\textbf{第一步：确定 $f(P)$ 使变换为正则变换。}
+
+正则变换的逆变换同样是正则变换，因此 $\{Q,P\}\to\{q,p\}$ 为正则变换等价于
+\[
+[q,p]_{\{Q,P\}}=\frac{\partial q}{\partial Q}\frac{\partial p}{\partial P}-\frac{\partial q}{\partial P}\frac{\partial p}{\partial Q}=1.
+\]
+计算各偏导数：
+\[
+\frac{\partial q}{\partial Q}=f(P)\cos Q,\qquad \frac{\partial q}{\partial P}=f'(P)\sin Q,
+\]
+\[
+\frac{\partial p}{\partial Q}=-m\omega f(P)\sin Q,\qquad \frac{\partial p}{\partial P}=m\omega f'(P)\cos Q.
+\]
+代入得
+\[
+[q,p]_{\{Q,P\}}=m\omega f(P)f'(P)\cos^2 Q+m\omega f(P)f'(P)\sin^2 Q=m\omega f(P)f'(P).
+\]
+令 $[q,p]_{\{Q,P\}}=1$，得微分方程
+\[
+\frac12\frac{d}{dP}\bigl[f^2(P)\bigr]=f(P)f'(P)=\frac{1}{m\omega}.
+\]
+积分得 $f^2(P)=\frac{2P}{m\omega}+C$。取积分常数 $C=0$（使 $P=0$ 对应平衡位置 $q=p=0$，且要求 $P\ge 0$），取正根得
+\[
+\boxed{f(P)=\sqrt{\frac{2P}{m\omega}}.}
+\]
+
+\textbf{第二步：求变换后的哈密顿量。}
+
+由于变换不含时间显式，新哈密顿量 $K(Q,P)=H(q(Q,P),p(Q,P))$：
+\[
+K(Q,P)=\frac{1}{2m}\bigl(m\omega f(P)\cos Q\bigr)^2+\frac{m}{2}\omega^2\bigl(f(P)\sin Q\bigr)^2
+=\frac{1}{2}m\omega^2 f^2(P).
+\]
+代入 $f^2(P)=\frac{2P}{m\omega}$，得
+\[
+\boxed{K(Q,P)=\omega P.}
+\]
+
+\textbf{第三步：求解运动方程。}
+
+新坐标 $Q$ 是循环坐标，哈密顿正则方程为
+\[
+\dot{Q}=\frac{\partial K}{\partial P}=\omega,\qquad
+\dot{P}=-\frac{\partial K}{\partial Q}=0.
+\]
+积分得
+\[
+Q(t)=\omega t+\varphi,\qquad P(t)=P_0=\frac{E}{\omega},
+\]
+其中 $\varphi$ 与 $P_0$（或能量 $E=\omega P_0$）为由初始条件决定的常数。代回原变量得
+\[
+\boxed{q(t)=\sqrt{\frac{2E}{m\omega^2}}\sin(\omega t+\varphi),\qquad p(t)=\sqrt{2mE}\cos(\omega t+\varphi).}
+\]
+这正是角频率为 $\omega$ 的一维简谐振动。
+\end{solution}
+
+% source: PDF p.299; original 15.4
+\begin{problem}{例题 15-4}{ex-15-4}
+\textbf{恒等变换。}考虑 $s$ 自由度系统。分别由第2型生成函数 $F_2=q^aP_a$ 和第3型生成函数 $F_3=p_aQ^a$ 求相应的正则变换及变换前后哈密顿量的关系。讨论恒等变换是否存在第1型或第4型生成函数。
+\end{problem}
+\begin{solution}
+采用标准生成函数约定：由 $p_a\dot{q}^a-H=P_a\dot{Q}^a-K+\frac{dF_1}{dt}$ 及勒让德变换得
+\[
+\begin{aligned}
+F_1(t,q,Q)&:\quad p_a=\frac{\partial F_1}{\partial q^a},\quad P_a=-\frac{\partial F_1}{\partial Q^a},\\
+F_2(t,q,P)&:\quad p_a=\frac{\partial F_2}{\partial q^a},\quad Q^a=\frac{\partial F_2}{\partial P_a},\\
+F_3(t,p,Q)&:\quad q^a=-\frac{\partial F_3}{\partial p_a},\quad P_a=-\frac{\partial F_3}{\partial Q^a},\\
+F_4(t,p,P)&:\quad q^a=-\frac{\partial F_4}{\partial p_a},\quad Q^a=\frac{\partial F_4}{\partial P_a},
+\end{aligned}
+\]
+且四类情形均有 $K=H+\frac{\partial F_i}{\partial t}$。
+
+\textbf{（1）由 $F_2=q^aP_a$ 生成的变换：}
+\[
+p_a=\frac{\partial F_2}{\partial q^a}=P_a,\qquad
+Q^a=\frac{\partial F_2}{\partial P_a}=q^a,\qquad
+K=H+\frac{\partial F_2}{\partial t}=H.
+\]
+即
+\[
+\boxed{Q^a=q^a,\qquad P_a=p_a,\qquad K=H,}
+\]
+这正是恒等变换。
+
+\textbf{（2）由 $F_3=p_aQ^a$ 生成的变换：}
+\[
+q^a=-\frac{\partial F_3}{\partial p_a}=-Q^a,\qquad
+P_a=-\frac{\partial F_3}{\partial Q^a}=-p_a,\qquad
+K=H+\frac{\partial F_3}{\partial t}=H.
+\]
+即
+\[
+\boxed{Q^a=-q^a,\qquad P_a=-p_a,\qquad K=H.}
+\]
+\textbf{注：} 若要由第3型生成函数生成真正的恒等变换 $Q^a=q^a,P_a=p_a$，应取 $F_3=-p_aQ^a$；题干中的 $F_3=p_aQ^a$ 在上述标准约定下生成的是坐标与动量的同时反演变换（在相空间中是保辛的反演）。
+
+\textbf{（3）恒等变换是否存在第1型或第4型生成函数：}
+
+第1型生成函数 $F_1(t,q,Q)$ 要求旧坐标 $q^a$ 与新坐标 $Q^a$ 彼此独立（即 $\det(\partial^2 F_1/\partial q^a\partial Q^b)\neq 0$）。但在恒等变换下 $Q^a=q^a$，$q^a$ 与 $Q^a$ 不独立，故\textbf{不存在第1型生成函数}。
+
+同理，第4型生成函数 $F_4(t,p,P)$ 要求旧动量 $p_a$ 与新动量 $P_a$ 彼此独立（即 $\det(\partial^2 F_4/\partial p_a\partial P_b)\neq 0$）。恒等变换满足 $P_a=p_a$，$p_a$ 与 $P_a$ 不独立，故\textbf{也不存在第4型生成函数}。
+\end{solution}
+
+% source: PDF p.300; original 15.5
+\begin{problem}{例题 15-5}{ex-15-5}
+\textbf{平移变换。}考虑第2型生成函数
+\[
+F_2=q^aP_a+\lambda^aP_a+\mu_aq^a,
+\]
+其中 $\lambda^a$ 和 $\mu_a$ 是 $2s$ 个常数。求生成的正则变换以及变换前后哈密顿量的关系，并说明其物理意义。
+\end{problem}
+\begin{solution}
+由第2型生成函数的变换关系：
+\[
+p_a=\frac{\partial F_2}{\partial q^a}=P_a+\mu_a,\qquad
+Q^a=\frac{\partial F_2}{\partial P_a}=q^a+\lambda^a.
+\]
+整理为新变量用旧变量表示的形式：
+\[
+\boxed{Q^a=q^a+\lambda^a,\qquad P_a=p_a-\mu_a.}
+\]
+由于 $\lambda^a$、$\mu_a$ 为常数，$F_2$ 不显含时间，即 $\partial F_2/\partial t=0$，因此变换前后哈密顿量的关系为
+\[
+\boxed{K(t,Q,P)=H(t,q,p)=H(t,Q-\lambda,P+\mu).}
+\]
+
+\textbf{物理意义：} 该变换表示相空间中的整体刚性平移：所有广义坐标平移 $+\lambda^a$，所有广义动量平移 $-\mu_a$。在相空间中，平移变换保持体积与辛结构不变，是一种最简单的正则变换。特别地，若取 $\mu_a=0$，则退化为位形空间平移 $Q^a=q^a+\lambda^a,P_a=p_a$；若取 $\lambda^a=0$，则退化为动量空间平移 $Q^a=q^a,P_a=p_a-\mu_a$。
+\end{solution}
+
+% source: PDF p.300; original 15.6
+\begin{problem}{例题 15-6}{ex-15-6}
+\textbf{点变换。}考虑第2型生成函数
+\[
+F_2=f^a(t,q)P_a,
+\]
+这里 $f^a(t,q)$ 是广义坐标 $q$ 的任意 $s$ 个独立且可逆的函数。求相应的正则变换和变换后的哈密顿量，说明其与位形空间点变换的关系。
+\end{problem}
+\begin{solution}
+由第2型生成函数的正则变换公式：
+\[
+Q^a=\frac{\partial F_2}{\partial P_a}=f^a(t,q),\qquad
+p_a=\frac{\partial F_2}{\partial q^a}=\frac{\partial f^b(t,q)}{\partial q^a}P_b.
+\]
+因为 $f^a(t,q)$ 彼此独立且可逆，雅可比矩阵 $J^b{}_a=\frac{\partial f^b}{\partial q^a}$ 非奇异，可反解出 $q^a=q^a(t,Q)$ 以及
+\[
+P_b=\frac{\partial q^a}{\partial Q^b}p_a.
+\]
+变换后的哈密顿量为
+\[
+K(t,Q,P)=H(t,q,p)+\frac{\partial F_2}{\partial t}
+=H(t,q,p)+\frac{\partial f^a(t,q)}{\partial t}P_a,
+\]
+最终结果为
+\[
+\boxed{Q^a=f^a(t,q),\qquad P_b=\frac{\partial q^a}{\partial Q^b}p_a,\qquad K=H+\frac{\partial f^a}{\partial t}P_a.}
+\]
+
+\textbf{与位形空间点变换的关系：} 表达式 $Q^a=f^a(t,q)$ 正是位形空间中的任意（可含时的）点变换；生成函数 $F_2=f^a(t,q)P_a$ 自动给出了与该点变换相配的广义动量协变变换规律 $P_b=\frac{\partial q^a}{\partial Q^b}p_a$（即余切丛上的自然提升）。因此，\textbf{位形空间中的任意可逆点变换都可以扩展为相空间中的正则变换}，它包含了拉格朗日力学中的所有广义坐标变换作为特例。
+\end{solution}
+
+% source: PDF p.300; original 15.7
+\begin{problem}{例题 15-7}{ex-15-7}
+\textbf{坐标—动量的互换。}考虑第1型生成函数 $F_1=q^aQ^a$，求其生成的正则变换，并说明该变换对广义坐标和广义动量的作用。比较第4型生成函数 $F_4=\delta^{ab}p_aP_b$ 所生成的变换。
+\end{problem}
+\begin{solution}
+\textbf{（1）第1型生成函数 $F_1=q^aQ^a$（严格写为 $F_1=\delta_{ab}q^aQ^b$）：}
+
+由 $p_a=\frac{\partial F_1}{\partial q^a}$ 和 $P_a=-\frac{\partial F_1}{\partial Q^a}$ 得
+\[
+p_a=\delta_{ab}Q^b,\qquad P_a=-\delta_{ab}q^b.
+\]
+反解出新变量：
+\[
+\boxed{Q^a=\delta^{ab}p_b,\qquad P_a=-\delta_{ab}q^b,\qquad K=H.}
+\]
+\textbf{作用说明：} 该变换将广义坐标与广义动量的角色互换（同时给新动量附加上负号以维持 $[Q^a,P_b]=\delta^a_b$）。在每一个 $(q^a,p_a)$ 相平面上，这相当于顺时针旋转 $\pi/2$ 的转动。这说明在哈密顿力学中，坐标与动量具有同等的地位，并无绝对区分。
+
+\textbf{（2）第4型生成函数 $F_4=\delta^{ab}p_aP_b$：}
+
+由 $q^a=-\frac{\partial F_4}{\partial p_a}$ 和 $Q^a=\frac{\partial F_4}{\partial P_a}$ 得
+\[
+q^a=-\delta^{ab}P_b,\qquad Q^a=\delta^{ab}p_b.
+\]
+整理得
+\[
+\boxed{Q^a=\delta^{ab}p_b,\qquad P_a=-\delta_{ab}q^b,\qquad K=H.}
+\]
+
+\textbf{比较：} 两者生成的正则变换\textbf{完全相同}。原因在于对该互换变换，$Q$ 与 $q$ 彼此独立，$P$ 与 $p$ 也彼此独立，因此既可由第1型生成函数生成，也可由第4型生成函数生成。实际上，由勒让德变换关系 $F_4=F_1-q^ap_a+Q^aP_a$ 可知
+\[
+F_4=\delta_{ab}q^aQ^b-q^ap_a+Q^aP_a
+=\delta_{ab}(-\delta^{ac}P_c)(\delta^{bd}p_d)-0=\delta^{ab}p_aP_b,
+\]
+因为 $q^ap_a=-\delta^{ab}P_bp_a$、$Q^aP_a=\delta^{ab}p_bP_a$、$\delta_{ab}q^aQ^b=-\delta^{ab}P_bp_a$，相加恰好得 $F_4=\delta^{ab}p_aP_b$。
+\end{solution}
+
+% source: PDF p.301; original 15.8
+\begin{problem}{例题 15-8}{ex-15-8}
+\textbf{一维谐振子正则变换的生成函数。}对于一维谐振子，考虑变换
+\[
+q=f(P)\sin Q,\qquad p=m\omega f(P)\cos Q.
+\]
+用第1型生成函数 $F_1(q,Q)$ 的方法确定正则变换的形式，并与例题15-3的结果比较。
+\end{problem}
+\begin{solution}
+由所给变换两式消去 $f(P)$，得 $p$ 与 $(q,Q)$ 的关系：
+\[
+p=m\omega q\cot Q.
+\]
+根据第1型生成函数的定义 $p=\frac{\partial F_1(q,Q)}{\partial q}$，对 $q$ 积分得
+\[
+F_1(q,Q)=\frac12 m\omega q^2\cot Q+g(Q),
+\]
+其中 $g(Q)$ 是仅依赖于 $Q$ 的任意函数。
+
+再由 $P=-\frac{\partial F_1}{\partial Q}$ 得
+\[
+P=-\frac12 m\omega q^2(-\csc^2 Q)-g'(Q)=\frac12 m\omega q^2\csc^2 Q-g'(Q).
+\]
+函数 $g(Q)$ 仅对 $P$ 产生一个与 $q$ 无关的位移（不妨取最简选择 $g(Q)=0$），于是
+\[
+F_1(q,Q)=\frac12 m\omega q^2\cot Q,\qquad P=\frac12 m\omega q^2\csc^2 Q.
+\]
+由第二式反解出 $q$（取正根，对应 $P\ge 0$）：
+\[
+q=\sqrt{\frac{2P}{m\omega}}\sin Q,
+\]
+再代入 $p=m\omega q\cot Q$ 得
+\[
+p=\sqrt{2m\omega P}\cos Q.
+\]
+因此，生成的正则变换与第1型生成函数为
+\[
+\boxed{F_1(q,Q)=\frac12 m\omega q^2\cot Q,\qquad q=\sqrt{\frac{2P}{m\omega}}\sin Q,\qquad p=\sqrt{2m\omega P}\cos Q.}
+\]
+
+\textbf{与例题15-3比较：} 两种方法得到的结果完全一致，均确定了 $f(P)=\sqrt{\frac{2P}{m\omega}}$（若保留 $g(Q)$，则等价于例题15-3中积分时引入依赖 $Q$ 的一般常数项；实际上当 $g(Q)=\text{const}$ 时与例题15-3完全相同）。
+\end{solution}
+
+% source: PDF p.309; original 15.9
+\begin{problem}{例题 15-9}{ex-15-9}
+\textbf{刘维尔定理。}考虑哈密顿量 $H=qp$。研究其相流以及相空间区域随时间的演化：分别考虑由等能线与等 $p$ 线、等能线与等 $q$ 线围成的区域，分析其形状和面积在演化中的变化，并用刘维尔定理加以说明。
+\end{problem}
+\begin{solution}
+\textbf{第一步：求相流。}
+
+由哈密顿正则方程：
+\[
+\dot{q}=\frac{\partial H}{\partial p}=q,\qquad
+\dot{p}=-\frac{\partial H}{\partial q}=-p.
+\]
+积分得到相空间轨道（相流）：
+\[
+q(t)=q_0 e^{t},\qquad p(t)=p_0 e^{-t}.
+\]
+系统具有能量守恒 $H(q,p)=qp=q_0p_0=E$，因此相轨道为双曲线族 $qp=E$。原点 $(0,0)$ 为鞍点：沿 $q$ 轴方向指数拉伸（因子 $e^t$），沿 $p$ 轴方向指数压缩（因子 $e^{-t}$）。
+
+\textbf{第二步：等能线与等 $p$ 线围成的区域。}
+
+不妨在第一象限考虑 $t=0$ 时由两条等能线 $qp=E_1,qp=E_2$（$0<E_1<E_2$）与两条等 $p$ 线 $p=p_1,p=p_2$（$0<p_1<p_2$）围成的曲边四边形区域 $D_1(0)$。其面积为
+\[
+A_1(0)=\int_{p_1}^{p_2}\left(\frac{E_2}{p}-\frac{E_1}{p}\right)dp=(E_2-E_1)\ln\frac{p_2}{p_1}.
+\]
+随时间演化到 $t$ 时刻，等能线保持不变，而等 $p$ 线 $p=p_i$ 演化为新的等 $p$ 线 $p=p_i e^{-t}$（$i=1,2$）。区域 $D_1(t)$ 沿 $q$ 方向拉长、沿 $p$ 方向压扁，形状发生明显畸变，但面积为
+\[
+A_1(t)=\int_{p_1 e^{-t}}^{p_2 e^{-t}}\left(\frac{E_2}{p}-\frac{E_1}{p}\right)dp
+=(E_2-E_1)\ln\frac{p_2 e^{-t}}{p_1 e^{-t}}
+=(E_2-E_1)\ln\frac{p_2}{p_1}=A_1(0).
+\]
+
+\textbf{第三步：等能线与等 $q$ 线围成的区域。}
+
+同理，考虑 $t=0$ 时由等能线 $qp=E_1,qp=E_2$（$0<E_1<E_2$）与等 $q$ 线 $q=q_1,q=q_2$（$0<q_1<q_2$）围成的区域 $D_2(0)$，其面积为
+\[
+A_2(0)=\int_{q_1}^{q_2}\left(\frac{E_2}{q}-\frac{E_1}{q}\right)dq=(E_2-E_1)\ln\frac{q_2}{q_1}.
+\]
+在 $t$ 时刻，等 $q$ 线演化为 $q=q_i e^{t}$（$i=1,2$），区域沿 $q$ 方向向右拉长并贴近 $q$ 轴，但面积为
+\[
+A_2(t)=\int_{q_1 e^{t}}^{q_2 e^{t}}\left(\frac{E_2}{q}-\frac{E_1}{q}\right)dq
+=(E_2-E_1)\ln\frac{q_2 e^{t}}{q_1 e^{t}}
+=(E_2-E_1)\ln\frac{q_2}{q_1}=A_2(0).
+\]
+
+\textbf{第四步：刘维尔定理说明。}
+
+相流矢量场 $\vec{X}_H=(q,-p)$ 的散度为
+\[
+\nabla\cdot\vec{X}_H=\frac{\partial \dot{q}}{\partial q}+\frac{\partial \dot{p}}{\partial p}=1+(-1)=0,
+\]
+即相流是不可压缩流。根据刘维尔定理，任意相空间区域在哈密顿流作用下其形状可以发生拉伸、扭曲等剧烈变化，但其相空间体积（二维时为面积）严格守恒：
+\[
+\boxed{A_1(t)=A_1(0),\qquad A_2(t)=A_2(0).}
+\]
+\end{solution}
+
+\section{课后习题}
+% source: PDF p.312; original 15.1
+\begin{problem}{习题 15-1}{hw-15-1}
+一维谐振子的哈密顿量为 $H=p^2/(2m)+m\omega^2q^2/2$，考虑相空间坐标变换
+\[
+q=aQ+bP,\qquad p=cQ+dP,
+\]
+其中 $a,b,c,d$ 都是常数。
+\begin{enumerate}
+\item 求 $Q,P$ 满足的运动方程；
+\item 根据哈密顿正则方程的可积条件，证明 $Q,P$ 的方程一般不是哈密顿正则方程；
+\item 若要求 $Q,P$ 的方程为哈密顿正则方程（即变换是正则变换），求 $a,b,c,d$ 满足的条件。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设变换行列式 $\Delta=ad-bc\neq 0$（以保证变换可逆）。逆变换为
+\[
+Q=\frac{1}{\Delta}(dq-bp),\qquad P=\frac{1}{\Delta}(-cq+ap).
+\]
+
+\textbf{（1）$Q,P$ 满足的运动方程。}
+
+原系统的哈密顿正则方程为 $\dot{q}=\frac{p}{m}$、$\dot{p}=-m\omega^2 q$。对逆变换求时间导数：
+\[
+\begin{aligned}
+\dot{Q}&=\frac{1}{\Delta}\left(d\dot{q}-b\dot{p}\right)
+=\frac{1}{\Delta}\left(\frac{d}{m}p+bm\omega^2 q\right)\\
+&=\frac{1}{\Delta}\left[\left(\frac{cd}{m}+abm\omega^2\right)Q+\left(\frac{d^2}{m}+b^2m\omega^2\right)P\right],\\
+\dot{P}&=\frac{1}{\Delta}\left(-c\dot{q}+a\dot{p}\right)
+=\frac{1}{\Delta}\left(-\frac{c}{m}p-am\omega^2 q\right)\\
+&=\frac{1}{\Delta}\left[-\left(\frac{c^2}{m}+a^2m\omega^2\right)Q-\left(\frac{cd}{m}+abm\omega^2\right)P\right].
+\end{aligned}
+\]
+
+\textbf{（2）与新哈密顿量 $K=H(q(Q,P),p(Q,P))$ 的比较。}
+
+直接将变换代入 $H$ 得
+\[
+K(Q,P)=\frac{1}{2m}(cQ+dP)^2+\frac{m}{2}\omega^2(aQ+bP)^2.
+\]
+计算其偏导数：
+\[
+\frac{\partial K}{\partial P}=\frac{d}{m}(cQ+dP)+bm\omega^2(aQ+bP)=\Delta\dot{Q},
+\]
+\[
+-\frac{\partial K}{\partial Q}=-\frac{c}{m}(cQ+dP)-am\omega^2(aQ+bP)=\Delta\dot{P}.
+\]
+因此，$Q,P$ 满足
+\[
+\dot{Q}=\frac{1}{\Delta}\frac{\partial K}{\partial P},\qquad
+\dot{P}=-\frac{1}{\Delta}\frac{\partial K}{\partial Q}.
+\]
+当 $\Delta=ad-bc\neq 1$ 时，它们\textbf{不是}以 $K=H$ 为哈密顿量的正则方程。
+
+\textbf{注：} 若允许重新定义哈密顿量 $\tilde{K}=K/\Delta$，注意到 $\frac{\partial\dot{Q}}{\partial Q}+\frac{\partial\dot{P}}{\partial P}=0$ 恒成立，方程 $\dot{Q}=\partial_P\tilde{K},\dot{P}=-\partial_Q\tilde{K}$ 实际上满足可积条件（称为带缩放因子的正则变换或广义正则变换）；只有当 $K=H$ 不变时才严格要求 $\Delta=1$。
+
+\textbf{（3）正则变换条件。}
+
+要求变换是保持哈密顿量 $K=H$ 的正则变换（亦即 $[Q,P]=1$），由
+\[
+[Q,P]=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}
+=\frac{ad-bc}{\Delta^2}=\frac{1}{\Delta}=1,
+\]
+得到 $a,b,c,d$ 满足的充要条件为
+\[
+\boxed{ad-bc=1.}
+\]
+\end{solution}
+
+% source: PDF p.312; original 15.2
+\begin{problem}{习题 15-2}{hw-15-2}
+接习题15-1，一维谐振子的哈密顿量为 $H=p^2/(2m)+m\omega^2q^2/2$，变换为 $q=aQ+bP$、$p=cQ+dP$。
+\begin{enumerate}
+\item 若变换是正则变换，求其第1型生成函数；
+\item 求 $a,b,c,d$ 进一步满足什么条件时，变换后的哈密顿量具有 $K=\lambda QP$ 的形式，并求常数 $\lambda$；
+\item 根据第（2）问的结果求解 $Q,P$，并根据逆变换求 $q,p$ 的解，以验证其正是谐振动。
+\end{enumerate}
+{\small 本题按原书抄录，第（2）问的实数可行性请结合定义核对。}
+\end{problem}
+\begin{solution}
+\textbf{（1）第1型生成函数。}
+
+由习题15-1，正则变换条件为 $ad-bc=1$。要存在第1型生成函数 $F_1(q,Q)$，需 $q,Q$ 相互独立，即要求 $b\neq 0$。
+
+由 $q=aQ+bP$ 解出 $P$：
+\[
+P=\frac{q-aQ}{b}.
+\]
+代入 $p=cQ+dP$，并利用 $ad-bc=1$：
+\[
+p=cQ+\frac{d}{b}(q-aQ)=\frac{d}{b}q-\frac{ad-bc}{b}Q=\frac{d}{b}q-\frac{1}{b}Q.
+\]
+由 $\frac{\partial F_1}{\partial q}=p$ 对 $q$ 积分：
+\[
+F_1(q,Q)=\frac{d}{2b}q^2-\frac{1}{b}qQ+g(Q).
+\]
+再由 $P=-\frac{\partial F_1}{\partial Q}=\frac{1}{b}q-g'(Q)=\frac{1}{b}q-\frac{a}{b}Q$，得 $g'(Q)=\frac{a}{b}Q$，积分得 $g(Q)=\frac{a}{2b}Q^2$（略去常数项）。因此
+\[
+\boxed{F_1(q,Q)=\frac{1}{2b}\left(dq^2-2qQ+aQ^2\right)\quad (b\neq 0).}
+\]
+
+\textbf{（2）使 $K=\lambda QP$ 的条件与常数 $\lambda$。}
+
+将变换代入 $H$：
+\[
+K(Q,P)=\frac12\left(\frac{c^2}{m}+m\omega^2 a^2\right)Q^2
++\frac12\left(\frac{d^2}{m}+m\omega^2 b^2\right)P^2
++\left(\frac{cd}{m}+m\omega^2 ab\right)QP.
+\]
+要求 $K=\lambda QP$，须令 $Q^2$ 和 $P^2$ 的系数均为零：
+\[
+c^2+m^2\omega^2 a^2=0,\qquad d^2+m^2\omega^2 b^2=0.
+\]
+\textbf{注：} 若 $a,b,c,d$ 限于实数，则 $c^2+m^2\omega^2 a^2=0$ 蕴含 $a=c=0$，与 $ad-bc=1$ 矛盾；因此实数范围内无解，必须将正则变换推广到复数域。
+
+在复数域内，有 $c=s_1 i m\omega a$、$d=s_2 i m\omega b$，其中 $s_1,s_2\in\{+1,-1\}$。代入 $ad-bc=1$：
+\[
+i m\omega ab(s_2-s_1)=1.
+\]
+可见必须 $s_2=-s_1$。令 $s=s_1=\pm 1$，则
+\[
+c=si m\omega a,\qquad d=-si m\omega b,\qquad ab=\frac{i}{2sm\omega}.
+\]
+此时常数 $\lambda$ 为
+\[
+\lambda=\frac{cd}{m}+m\omega^2 ab
+=\frac{(sim\omega a)(-sim\omega b)}{m}+m\omega^2 ab
+=2m\omega^2 ab
+=\boxed{\pm i\omega.}
+\]
+
+\textbf{（3）求解 $Q,P$ 与 $q,p$。}
+
+由 $K=\lambda QP$（$\lambda=si\omega$），哈密顿正则方程为
+\[
+\dot{Q}=\frac{\partial K}{\partial P}=\lambda Q,\qquad
+\dot{P}=-\frac{\partial K}{\partial Q}=-\lambda P.
+\]
+积分得
+\[
+Q(t)=Q_0 e^{\lambda t}=Q_0 e^{si\omega t},\qquad
+P(t)=P_0 e^{-\lambda t}=P_0 e^{-si\omega t}.
+\]
+代回原变量：
+\[
+q(t)=aQ_0 e^{si\omega t}+bP_0 e^{-si\omega t},\qquad
+p(t)=si m\omega\left(aQ_0 e^{si\omega t}-bP_0 e^{-si\omega t}\right).
+\]
+为使 $q(t),p(t)$ 为实函数，只需选取积分常数满足 $bP_0=(aQ_0)^*$。设 $aQ_0=\frac{A}{2}e^{i\varphi}$（$A,\varphi\in\mathbb{R}$），则
+\[
+\boxed{q(t)=A\cos(\omega t+s\varphi),\qquad p(t)=-m\omega A\sin(\omega t+s\varphi),}
+\]
+正是角频率为 $\omega$ 的一维简谐振动。
+\end{solution}
+
+% source: PDF p.312; original 15.3
+\begin{problem}{习题 15-3}{hw-15-3}
+证明
+\[
+\omega^{\rho\sigma}\frac{\partial\xi^\alpha}{\partial\Xi^\rho}\frac{\partial\xi^\beta}{\partial\Xi^\sigma}=\omega^{\alpha\beta}
+\]
+等价于
+\[
+\omega_{\rho\sigma}\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\Xi^\sigma}{\partial\xi^\beta}=\omega_{\alpha\beta}.
+\]
+提示：证明矩阵 $\Lambda_{\alpha\beta}=\omega_{\rho\sigma}(\partial\Xi^\rho/\partial\xi^\alpha)(\partial\Xi^\sigma/\partial\xi^\beta)$ 是矩阵 $\Pi^{\alpha\beta}=\omega^{\rho\sigma}(\partial\xi^\alpha/\partial\Xi^\rho)(\partial\xi^\beta/\partial\Xi^\sigma)$ 的逆。
+\end{problem}
+\begin{solution}
+辛矩阵 $\omega^{\alpha\beta}$ 与 $\omega_{\alpha\beta}$ 互为逆矩阵，满足
+\[
+\omega_{\alpha\beta}\omega^{\beta\gamma}=\delta_\alpha^\gamma,\qquad
+\omega^{\alpha\beta}\omega_{\beta\gamma}=\delta^\alpha_\gamma.
+\]
+（注：若部分教材约定 $\omega_{\alpha\beta}\omega^{\beta\gamma}=-\delta_\alpha^\gamma$，下述推导仅在中间多一负号，结论完全相同。）
+
+设变换 $\xi\leftrightarrow\Xi$ 可逆，故雅可比矩阵互逆：
+\[
+\frac{\partial\Xi^\sigma}{\partial\xi^\beta}\frac{\partial\xi^\beta}{\partial\Xi^\mu}=\delta^\sigma_\mu,\qquad
+\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\xi^\gamma}{\partial\Xi^\rho}=\delta^\gamma_\alpha.
+\]
+定义题示两个矩阵：
+\[
+\Lambda_{\alpha\beta}=\omega_{\rho\sigma}\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\Xi^\sigma}{\partial\xi^\beta},
+\qquad
+\Pi^{\beta\gamma}=\omega^{\mu\nu}\frac{\partial\xi^\beta}{\partial\Xi^\mu}\frac{\partial\xi^\gamma}{\partial\Xi^\nu}.
+\]
+计算其矩阵乘积：
+\[
+\begin{aligned}
+\Lambda_{\alpha\beta}\Pi^{\beta\gamma}
+&=\omega_{\rho\sigma}\omega^{\mu\nu}
+\frac{\partial\Xi^\rho}{\partial\xi^\alpha}
+\left(\frac{\partial\Xi^\sigma}{\partial\xi^\beta}\frac{\partial\xi^\beta}{\partial\Xi^\mu}\right)
+\frac{\partial\xi^\gamma}{\partial\Xi^\nu}\\
+&=\omega_{\rho\sigma}\omega^{\mu\nu}\delta^\sigma_\mu
+\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\xi^\gamma}{\partial\Xi^\nu}\\
+&=\left(\omega_{\rho\sigma}\omega^{\sigma\nu}\right)
+\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\xi^\gamma}{\partial\Xi^\nu}\\
+&=\delta_\rho^\nu\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\xi^\gamma}{\partial\Xi^\nu}\\
+&=\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\xi^\gamma}{\partial\Xi^\rho}=\delta_\alpha^\gamma.
+\end{aligned}
+\]
+因此，矩阵 $\Lambda$ 与 $\Pi$ 互为逆矩阵：$\Lambda=\Pi^{-1}$。
+
+由于矩阵的逆唯一：
+\[
+\Pi^{\alpha\beta}=\omega^{\alpha\beta}
+\iff
+\Lambda_{\alpha\beta}=(\Pi^{-1})_{\alpha\beta}=(\omega^{\cdot\cdot})^{-1}_{\alpha\beta}=\omega_{\alpha\beta}.
+\]
+即
+\[
+\boxed{
+\omega^{\rho\sigma}\frac{\partial\xi^\alpha}{\partial\Xi^\rho}\frac{\partial\xi^\beta}{\partial\Xi^\sigma}=\omega^{\alpha\beta}
+\iff
+\omega_{\rho\sigma}\frac{\partial\Xi^\rho}{\partial\xi^\alpha}\frac{\partial\Xi^\sigma}{\partial\xi^\beta}=\omega_{\alpha\beta}.
+}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.312; original 15.4
+\begin{problem}{习题 15-4}{hw-15-4}
+考虑变换 $q=f(P)\sin Q$ 和 $p=m\omega f(P)\cos Q$。利用隐函数关系，求 $[Q,P]_{\{q,p\}}$，并验证变换是正则变换的条件为
+\[
+f(P)f'(P)=\frac{1}{m\omega}.
+\]
+\end{problem}
+\begin{solution}
+将 $Q=Q(q,p)$、$P=P(q,p)$ 视为由 $q=f(P)\sin Q$、$p=m\omega f(P)\cos Q$ 确定的隐函数。
+
+\textbf{第一步：分别对 $q$ 和 $p$ 求偏导。}
+
+对 $q$ 求偏导：
+\[
+\begin{cases}
+f(P)\cos Q\,\dfrac{\partial Q}{\partial q}+f'(P)\sin Q\,\dfrac{\partial P}{\partial q}=1,\\[1.5ex]
+-m\omega f(P)\sin Q\,\dfrac{\partial Q}{\partial q}+m\omega f'(P)\cos Q\,\dfrac{\partial P}{\partial q}=0.
+\end{cases}
+\]
+系数矩阵行列式为
+\[
+D=m\omega f(P)f'(P)(\cos^2 Q+\sin^2 Q)=m\omega f(P)f'(P).
+\]
+（要求 $D\neq 0$，即变换局部可逆。）由克莱姆法则解得
+\[
+\frac{\partial Q}{\partial q}=\frac{\cos Q}{f(P)},\qquad
+\frac{\partial P}{\partial q}=\frac{\sin Q}{f'(P)}.
+\]
+
+同理，对 $p$ 求偏导：
+\[
+\begin{cases}
+f(P)\cos Q\,\dfrac{\partial Q}{\partial p}+f'(P)\sin Q\,\dfrac{\partial P}{\partial p}=0,\\[1.5ex]
+-m\omega f(P)\sin Q\,\dfrac{\partial Q}{\partial p}+m\omega f'(P)\cos Q\,\dfrac{\partial P}{\partial p}=1.
+\end{cases}
+\]
+解得
+\[
+\frac{\partial Q}{\partial p}=-\frac{\sin Q}{m\omega f(P)},\qquad
+\frac{\partial P}{\partial p}=\frac{\cos Q}{m\omega f'(P)}.
+\]
+
+\textbf{第二步：计算 $[Q,P]_{\{q,p\}}$。}
+\[
+\begin{aligned}
+[Q,P]_{\{q,p\}}
+&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+&=\frac{\cos Q}{f(P)}\cdot\frac{\cos Q}{m\omega f'(P)}-\left(-\frac{\sin Q}{m\omega f(P)}\right)\cdot\frac{\sin Q}{f'(P)}\\
+&=\frac{\cos^2 Q+\sin^2 Q}{m\omega f(P)f'(P)}=\frac{1}{m\omega f(P)f'(P)}.
+\end{aligned}
+\]
+由于 $[Q,Q]=[P,P]=0$ 恒成立，该变换是正则变换的充要条件为 $[Q,P]_{\{q,p\}}=1$，即
+\[
+\boxed{f(P)f'(P)=\frac{1}{m\omega}.}
+\]
+\end{solution}
+
+% source: PDF p.312; original 15.5
+\begin{problem}{习题 15-5}{hw-15-5}
+利用正则变换保持泊松括号的定义，证明若 $\{q,p\}\to\{Q,P\}$ 是正则变换，$\{Q,P\}\to\{Q',P'\}$ 是正则变换，则 $\{q,p\}\to\{Q',P'\}$ 也是正则变换。
+\end{problem}
+\begin{solution}
+对任意两个相空间函数 $f,g$，利用链式法则将 $[f,g]_{\{q,p\}}$ 用中间变量 $\{Q,P\}$ 表示：
+\[
+\begin{aligned}
+[f,g]_{\{q,p\}}
+&=\frac{\partial f}{\partial q^a}\frac{\partial g}{\partial p_a}-\frac{\partial f}{\partial p_a}\frac{\partial g}{\partial q^a}\\
+&=\left(\frac{\partial f}{\partial Q^b}\frac{\partial Q^b}{\partial q^a}+\frac{\partial f}{\partial P_b}\frac{\partial P_b}{\partial q^a}\right)
+\left(\frac{\partial g}{\partial Q^c}\frac{\partial Q^c}{\partial p_a}+\frac{\partial g}{\partial P_c}\frac{\partial P_c}{\partial p_a}\right)
+-(f\leftrightarrow g)\\
+&=\frac{\partial f}{\partial Q^b}\frac{\partial g}{\partial Q^c}[Q^b,Q^c]_{\{q,p\}}
++\frac{\partial f}{\partial P_b}\frac{\partial g}{\partial P_c}[P_b,P_c]_{\{q,p\}}\\
+&\quad+\left(\frac{\partial f}{\partial Q^b}\frac{\partial g}{\partial P_c}-\frac{\partial g}{\partial Q^b}\frac{\partial f}{\partial P_c}\right)[Q^b,P_c]_{\{q,p\}}.
+\end{aligned}
+\]
+由于 $\{q,p\}\to\{Q,P\}$ 是正则变换，有 $[Q^b,Q^c]_{\{q,p\}}=0$、$[P_b,P_c]_{\{q,p\}}=0$、$[Q^b,P_c]_{\{q,p\}}=\delta^b_c$，因此上式化为
+\[
+[f,g]_{\{q,p\}}=\frac{\partial f}{\partial Q^b}\frac{\partial g}{\partial P_b}-\frac{\partial f}{\partial P_b}\frac{\partial g}{\partial Q^b}=[f,g]_{\{Q,P\}}.
+\]
+现在取 $f,g$ 分别为复合变换后的新坐标和动量 $Q'^a,P'_b$。又因 $\{Q,P\}\to\{Q',P'\}$ 是正则变换，故有
+\[
+\begin{aligned}
+[Q'^a,Q'^b]_{\{q,p\}}&=[Q'^a,Q'^b]_{\{Q,P\}}=0,\\
+[P'_a,P'_b]_{\{q,p\}}&=[P'_a,P'_b]_{\{Q,P\}}=0,\\
+[Q'^a,P'_b]_{\{q,p\}}&=[Q'^a,P'_b]_{\{Q,P\}}=\delta^a_b.
+\end{aligned}
+\]
+因此，复合变换 $\{q,p\}\to\{Q',P'\}$ 保持所有基本泊松括号不变，也是正则变换。这体现了正则变换对复合运算的封闭性（构成辛群/正则变换群）。
+\end{solution}
+
+% source: PDF p.312; original 15.6
+\begin{problem}{习题 15-6}{hw-15-6}
+若矩阵 $M_1,M_2$ 都是辛矩阵，即满足 $M_i^{\mathsf T}\omega M_i=\omega$，证明其乘积 $M_1M_2$ 也是辛矩阵。
+\end{problem}
+\begin{solution}
+由矩阵乘积转置的性质 $(M_1M_2)^{\mathsf T}=M_2^{\mathsf T}M_1^{\mathsf T}$，以及已知条件 $M_1^{\mathsf T}\omega M_1=\omega$、$M_2^{\mathsf T}\omega M_2=\omega$，直接计算：
+\[
+\begin{aligned}
+(M_1M_2)^{\mathsf T}\omega(M_1M_2)
+&=M_2^{\mathsf T}M_1^{\mathsf T}\omega M_1M_2\\
+&=M_2^{\mathsf T}\left(M_1^{\mathsf T}\omega M_1\right)M_2\\
+&=M_2^{\mathsf T}\omega M_2\\
+&=\omega.
+\end{aligned}
+\]
+因此，
+\[
+\boxed{(M_1M_2)^{\mathsf T}\omega(M_1M_2)=\omega,}
+\]
+即 $M_1M_2$ 也是辛矩阵。证毕。
+\end{solution}
+
+% source: PDF p.312; original 15.7
+\begin{problem}{习题 15-7}{hw-15-7}
+定义
+\[
+\{f,g\}_\xi=\omega_{\rho\sigma}\frac{\partial\xi^\rho}{\partial f}\frac{\partial\xi^\sigma}{\partial g},
+\]
+称作 $f,g$ 的拉格朗日括号。证明拉格朗日括号在正则变换下也是不变的。
+\end{problem}
+\begin{solution}
+设 $\xi\to\Xi$ 是正则变换（其逆变换 $\Xi\to\xi$ 也是正则变换），且 $f,g$ 为参数变量。由链式法则：
+\[
+\frac{\partial\xi^\rho}{\partial f}=\frac{\partial\xi^\rho}{\partial\Xi^\mu}\frac{\partial\Xi^\mu}{\partial f},\qquad
+\frac{\partial\xi^\sigma}{\partial g}=\frac{\partial\xi^\sigma}{\partial\Xi^\nu}\frac{\partial\Xi^\nu}{\partial g}.
+\]
+代入拉格朗日括号的定义得
+\[
+\{f,g\}_\xi
+=\omega_{\rho\sigma}\frac{\partial\xi^\rho}{\partial\Xi^\mu}\frac{\partial\Xi^\mu}{\partial f}\frac{\partial\xi^\sigma}{\partial\Xi^\nu}\frac{\partial\Xi^\nu}{\partial g}
+=\left(\omega_{\rho\sigma}\frac{\partial\xi^\rho}{\partial\Xi^\mu}\frac{\partial\xi^\sigma}{\partial\Xi^\nu}\right)
+\frac{\partial\Xi^\mu}{\partial f}\frac{\partial\Xi^\nu}{\partial g}.
+\]
+由于 $\xi\to\Xi$ 是正则变换，满足
+\[
+\omega^{\alpha\beta}\frac{\partial\Xi^\mu}{\partial\xi^\alpha}\frac{\partial\Xi^\nu}{\partial\xi^\beta}=\omega^{\mu\nu}.
+\]
+由习题15-3（将 $\xi$ 与 $\Xi$ 的角色互换），这等价于
+\[
+\omega_{\rho\sigma}\frac{\partial\xi^\rho}{\partial\Xi^\mu}\frac{\partial\xi^\sigma}{\partial\Xi^\nu}=\omega_{\mu\nu}.
+\]
+代回上式得
+\[
+\{f,g\}_\xi=\omega_{\mu\nu}\frac{\partial\Xi^\mu}{\partial f}\frac{\partial\Xi^\nu}{\partial g}=\{f,g\}_\Xi.
+\]
+因此，
+\[
+\boxed{\{f,g\}_\xi=\{f,g\}_\Xi,}
+\]
+拉格朗日括号在正则变换下严格不变。
+\end{solution}
+
+% source: PDF p.313; original 15.8
+\begin{problem}{习题 15-8}{hw-15-8}
+（1）对于单自由度系统，证明变换
+\[
+Q=\arctan\frac{\lambda q}{p},\qquad
+P=\frac{\lambda q^2}{2}\left(1+\frac{p^2}{\lambda^2q^2}\right)
+\]
+是正则变换，其中 $\lambda$ 是任意常数。\par
+（2）对于两自由度系统，证明变换
+\[
+\begin{gathered}
+Q^1=q^1q^2,\qquad Q^2=q^1+q^2,\\
+P_1=\frac{p_1-p_2}{q^2-q^1}+1,\qquad
+P_2=\frac{q^2p_2-q^1p_1}{q^2-q^1}-q^1-q^2
+\end{gathered}
+\]
+是正则变换。\par
+{\small 本题按原书抄录，第（1）问原式的符号请结合泊松括号定义核对。}
+\end{problem}
+\begin{solution}
+\textbf{（1）单自由度系统：}
+
+要求 $\lambda\neq 0$。将 $P$ 化简为 $P=\frac{\lambda q^2}{2}+\frac{p^2}{2\lambda}$，并计算各偏导数：
+\[
+\frac{\partial Q}{\partial q}=\frac{1}{1+\lambda^2q^2/p^2}\cdot\frac{\lambda}{p}=\frac{\lambda p}{p^2+\lambda^2q^2},\qquad
+\frac{\partial Q}{\partial p}=\frac{1}{1+\lambda^2q^2/p^2}\cdot\left(-\frac{\lambda q}{p^2}\right)=-\frac{\lambda q}{p^2+\lambda^2q^2},
+\]
+\[
+\frac{\partial P}{\partial q}=\lambda q,\qquad
+\frac{\partial P}{\partial p}=\frac{p}{\lambda}.
+\]
+计算基本泊松括号 $[Q,P]$：
+\[
+\begin{aligned}
+[Q,P]
+&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+&=\frac{\lambda p}{p^2+\lambda^2q^2}\cdot\frac{p}{\lambda}-\left(-\frac{\lambda q}{p^2+\lambda^2q^2}\right)(\lambda q)\\
+&=\frac{p^2+\lambda^2q^2}{p^2+\lambda^2q^2}=1.
+\end{aligned}
+\]
+又由反对称性 $[Q,Q]=[P,P]=0$，故该变换是正则变换。
+
+\textbf{注：} 在标准泊松括号定义 $[q,p]=1$ 下，原式给出 $[Q,P]=+1$（符号完全正确）。若在部分推导中误将 $[Q,P]$ 写反为 $[P,Q]$，才会得出 $-1$。此外，该变换可写成极坐标形式 $q=\sqrt{2P/\lambda}\sin Q$、$p=\sqrt{2\lambda P}\cos Q$，与例题15-3（取 $\lambda=m\omega$）一致。
+
+\textbf{（2）两自由度系统：}
+
+在 $q^1\neq q^2$ 的区域内，利用正则变换保持微分 1-形式差为全微分的判据（或直接计算泊松括号）。这里两种方法结合验证。
+
+先计算 $P_1dQ^1+P_2dQ^2$。由 $dQ^1=q^2dq^1+q^1dq^2$、$dQ^2=dq^1+dq^2$，得
+\[
+P_1dQ^1+P_2dQ^2=(q^2P_1+P_2)dq^1+(q^1P_1+P_2)dq^2.
+\]
+分别化简两个系数：
+\[
+\begin{aligned}
+q^2P_1+P_2
+&=\frac{q^2(p_1-p_2)+(q^2p_2-q^1p_1)}{q^2-q^1}+q^2-(q^1+q^2)\\
+&=\frac{(q^2-q^1)p_1}{q^2-q^1}-q^1=p_1-q^1,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+q^1P_1+P_2
+&=\frac{q^1(p_1-p_2)+(q^2p_2-q^1p_1)}{q^2-q^1}+q^1-(q^1+q^2)\\
+&=\frac{(q^2-q^1)p_2}{q^2-q^1}-q^2=p_2-q^2.
+\end{aligned}
+\]
+于是
+\[
+p_1dq^1+p_2dq^2-\left(P_1dQ^1+P_2dQ^2\right)=q^1dq^1+q^2dq^2=d\left[\frac{(q^1)^2+(q^2)^2}{2}\right],
+\]
+这正是全微分 $dG$（且不含时间显式，$K=H$）。
+
+为完备起见，亦直接核验基本泊松括号：
+- $[Q^1,Q^2]=0$（均不含 $p$）；
+- $[Q^1,P_1]=q^2\frac{1}{q^2-q^1}+q^1\frac{-1}{q^2-q^1}=1$；
+- $[Q^1,P_2]=q^2\frac{-q^1}{q^2-q^1}+q^1\frac{q^2}{q^2-q^1}=0$；
+- $[Q^2,P_1]=\frac{1}{q^2-q^1}+\frac{-1}{q^2-q^1}=0$；
+- $[Q^2,P_2]=\frac{-q^1}{q^2-q^1}+\frac{q^2}{q^2-q^1}=1$；
+- 由 $[P_1,P_2]=\frac{\partial P_1}{\partial q^a}\frac{\partial P_2}{\partial p_a}-\frac{\partial P_1}{\partial p_a}\frac{\partial P_2}{\partial q^a}$，注意 $P_1,P_2$ 对 $p_a$ 均为线性，可直接由前面已证的 $p_adq^a-P_adQ^a=dG$ 两边取外微分得 $dp_a\wedge dq^a=dP_a\wedge dQ^a$，从而保证 $[P_1,P_2]=0$。
+
+综上，全部基本泊松括号保持不变，故该变换是正则变换。
+\end{solution}
+
+% source: PDF p.313; original 15.9
+\begin{problem}{习题 15-9}{hw-15-9}
+给定函数 $F_1=F_1(t,q,Q)$，根据隐函数求导，证明按照第1型生成函数的偏导数关系
+\[
+p_a=\frac{\partial F_1}{\partial q^a},\qquad
+P_a=-\frac{\partial F_1}{\partial Q^a}
+\]
+得到的是正则变换，即新坐标满足基本泊松括号
+\[
+[Q^a,Q^b]=0,\qquad [P_a,P_b]=0,\qquad [Q^a,P_b]=\delta^a_b.
+\]
+\end{problem}
+\begin{solution}
+将 $F_1$ 的二阶偏导数记作 $s\times s$ 矩阵：
+\[
+A_{ab}=\frac{\partial^2 F_1}{\partial q^a\partial Q^b},\qquad
+B_{ab}=\frac{\partial^2 F_1}{\partial q^a\partial q^b},\qquad
+C_{ab}=\frac{\partial^2 F_1}{\partial Q^a\partial Q^b}.
+\]
+由二阶混合偏导数对称性，有 $B^{\mathsf T}=B$、$C^{\mathsf T}=C$。设 $\det A\neq 0$，以保证可由 $p_a=\frac{\partial F_1}{\partial q^a}$ 反解出 $Q^b=Q^b(t,q,p)$。
+
+\textbf{第一步：对 $p_a=\frac{\partial F_1(t,q,Q(t,q,p))}{\partial q^a}$ 隐函数求导。}
+
+分别对 $q^c$ 和 $p_c$ 求偏导：
+\[
+0=\frac{\partial^2 F_1}{\partial q^a\partial q^c}+\frac{\partial^2 F_1}{\partial q^a\partial Q^b}\frac{\partial Q^b}{\partial q^c}
+\implies B+A\frac{\partial Q}{\partial q}=0,
+\]
+\[
+\delta_a^c=\frac{\partial^2 F_1}{\partial q^a\partial Q^b}\frac{\partial Q^b}{\partial p_c}
+\implies A\frac{\partial Q}{\partial p}=I.
+\]
+解得
+\[
+\frac{\partial Q}{\partial p}=A^{-1},\qquad
+\frac{\partial Q}{\partial q}=-A^{-1}B.
+\]
+
+\textbf{第二步：验证 $[Q^a,Q^b]=0$。}
+
+写成矩阵形式：
+\[
+\begin{aligned}
+\bigl([Q^a,Q^b]\bigr)
+&=\frac{\partial Q}{\partial q}\left(\frac{\partial Q}{\partial p}\right)^{\mathsf T}
+-\frac{\partial Q}{\partial p}\left(\frac{\partial Q}{\partial q}\right)^{\mathsf T}\\
+&=(-A^{-1}B)(A^{-1})^{\mathsf T}-A^{-1}(-B^{\mathsf T}(A^{-1})^{\mathsf T})\\
+&=A^{-1}(B^{\mathsf T}-B)(A^{-1})^{\mathsf T}=0,
+\end{aligned}
+\]
+其中用到了 $B^{\mathsf T}=B$。
+
+\textbf{第三步：对 $P_a=-\frac{\partial F_1(t,q,Q(t,q,p))}{\partial Q^a}$ 求导。}
+
+分别对 $q^c$ 和 $p_c$ 求偏导：
+\[
+\frac{\partial P}{\partial p}=-C\frac{\partial Q}{\partial p}=-CA^{-1},
+\]
+\[
+\frac{\partial P}{\partial q}=-A^{\mathsf T}-C\frac{\partial Q}{\partial q}=-A^{\mathsf T}+CA^{-1}B.
+\]
+
+\textbf{第四步：验证 $[Q^a,P_b]=\delta^a_b$。}
+
+利用 $C^{\mathsf T}=C$、$B^{\mathsf T}=B$：
+\[
+\begin{aligned}
+\bigl([Q^a,P_b]\bigr)
+&=\frac{\partial Q}{\partial q}\left(\frac{\partial P}{\partial p}\right)^{\mathsf T}
+-\frac{\partial Q}{\partial p}\left(\frac{\partial P}{\partial q}\right)^{\mathsf T}\\
+&=(-A^{-1}B)\bigl(-(A^{-1})^{\mathsf T}C\bigr)
+-A^{-1}\bigl(-A+B(A^{-1})^{\mathsf T}C\bigr)\\
+&=A^{-1}B(A^{-1})^{\mathsf T}C+I-A^{-1}B(A^{-1})^{\mathsf T}C=I,
+\end{aligned}
+\]
+即 $[Q^a,P_b]=\delta^a_b$。
+
+\textbf{第五步：验证 $[P_a,P_b]=0$。}
+
+\[
+\begin{aligned}
+\bigl([P_a,P_b]\bigr)
+&=\frac{\partial P}{\partial q}\left(\frac{\partial P}{\partial p}\right)^{\mathsf T}
+-\frac{\partial P}{\partial p}\left(\frac{\partial P}{\partial q}\right)^{\mathsf T}\\
+&=(-A^{\mathsf T}+CA^{-1}B)\bigl(-(A^{-1})^{\mathsf T}C\bigr)
+-(-CA^{-1})\bigl(-A+B(A^{-1})^{\mathsf T}C\bigr)\\
+&=C-CA^{-1}B(A^{-1})^{\mathsf T}C-C+CA^{-1}B(A^{-1})^{\mathsf T}C=0.
+\end{aligned}
+\]
+
+综上所述，
+\[
+\boxed{[Q^a,Q^b]=0,\qquad [P_a,P_b]=0,\qquad [Q^a,P_b]=\delta^a_b,}
+\]
+故由第1型生成函数定义的变换确为正则变换。
+\end{solution}
+
+% source: PDF p.313; original 15.10
+\begin{problem}{习题 15-10}{hw-15-10}
+对于 $s$ 自由度系统，考虑第2型生成函数 $F_2=q^aP_a+f(t,q)$ 和 $F_2=q^aP_a+g(t,P)$，分别求其正则变换关系，并指出其物理意义。
+\end{problem}
+\begin{solution}
+\textbf{（1）$F_2=q^aP_a+f(t,q)$：}
+
+由第2型生成函数的变换公式得
+\[
+Q^a=\frac{\partial F_2}{\partial P_a}=q^a,\qquad
+p_a=\frac{\partial F_2}{\partial q^a}=P_a+\frac{\partial f(t,q)}{\partial q^a},
+\]
+以及 $K=H+\frac{\partial f(t,q)}{\partial t}$。整理得
+\[
+\boxed{Q^a=q^a,\qquad P_a=p_a-\frac{\partial f(t,q)}{\partial q^a},\qquad K=H+\frac{\partial f(t,q)}{\partial t}.}
+\]
+\textbf{物理意义：} 该变换保持广义坐标不变，仅将广义动量减去一个梯度项，同时哈密顿量加上 $\partial f/\partial t$。它对应于拉格朗日力学中的规范变换：
+\[
+L'=L-\frac{df(t,q)}{dt},
+\]
+此时广义动量 $P_a=\frac{\partial L'}{\partial \dot{q}^a}=\frac{\partial L}{\partial \dot{q}^a}-\frac{\partial f}{\partial q^a}=p_a-\frac{\partial f}{\partial q^a}$，哈密顿量 $K=P_a\dot{q}^a-L'=H+\frac{\partial f}{\partial t}$。例如带电粒子在电磁场中的规范变换即属此类。
+
+\textbf{（2）$F_2=q^aP_a+g(t,P)$：}
+
+由第2型生成函数的变换公式得
+\[
+p_a=\frac{\partial F_2}{\partial q^a}=P_a,\qquad
+Q^a=\frac{\partial F_2}{\partial P_a}=q^a+\frac{\partial g(t,P)}{\partial P_a},
+\]
+以及 $K=H+\frac{\partial g(t,P)}{\partial t}$。整理得
+\[
+\boxed{Q^a=q^a+\frac{\partial g(t,p)}{\partial p_a},\qquad P_a=p_a,\qquad K=H+\frac{\partial g(t,p)}{\partial t}.}
+\]
+\textbf{物理意义：} 这是前一种变换在坐标与动量对偶意义下的对应变换：它保持所有广义动量不变，仅对广义坐标作一个依赖于动量（及时间）的梯度平移。例如，若 $g=g^a(t)P_a$，则它表示随时间变化的整体坐标平移（如变换到非惯性平动参考系）。
+\end{solution}
+
+% source: PDF p.313; original 15.11
+\begin{problem}{习题 15-11}{hw-15-11}
+对于单自由度系统的变换（已证其为正则变换）
+\[
+Q=\ln\left(\frac{\sin p}{q}\right),\qquad P=q\cot p,
+\]
+求其第3型生成函数 $F_3(p,Q)$。
+\end{problem}
+\begin{solution}
+先由变换关系将旧坐标 $q$ 与新动量 $P$ 表示为 $(p,Q)$ 的函数。由第一式得
+\[
+\frac{\sin p}{q}=e^{Q}\implies q=e^{-Q}\sin p.
+\]
+代入第二式得
+\[
+P=q\cot p=\left(e^{-Q}\sin p\right)\frac{\cos p}{\sin p}=e^{-Q}\cos p.
+\]
+根据第3型生成函数 $F_3(p,Q)$ 的关系式
+\[
+q=-\frac{\partial F_3}{\partial p},\qquad P=-\frac{\partial F_3}{\partial Q},
+\]
+由第一式得
+\[
+\frac{\partial F_3}{\partial p}=-e^{-Q}\sin p.
+\]
+对 $p$ 积分得
+\[
+F_3(p,Q)=e^{-Q}\cos p+h(Q),
+\]
+其中 $h(Q)$ 为仅依赖 $Q$ 的任意函数。再代入第二式检验：
+\[
+P=-\frac{\partial F_3}{\partial Q}=e^{-Q}\cos p-h'(Q)=e^{-Q}\cos p.
+\]
+因此 $h'(Q)=0$，即 $h(Q)$ 为常数（可略去）。故所求第3型生成函数为
+\[
+\boxed{F_3(p,Q)=e^{-Q}\cos p.}
+\]
+\end{solution}
+
+% source: PDF p.313; original 15.12
+\begin{problem}{习题 15-12}{hw-15-12}
+对于单自由度系统，考虑第1型生成函数 $F_1(t,q,Q)=m(q-Q)^2/(2t)$。
+\begin{enumerate}
+\item 求正则变换的具体形式；
+\item 求自由粒子哈密顿量 $H=p^2/(2m)$ 在此变换后的形式 $K(t,Q,P)$；
+\item 根据第（2）问的结果，求解 $Q,P$；
+\item 根据第（3）问的解及逆变换，求 $q,p$ 的解，并验证其正是匀速直线运动。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{（1）正则变换的具体形式。}
+
+由第1型生成函数的偏导关系：
+\[
+p=\frac{\partial F_1}{\partial q}=\frac{m(q-Q)}{t},\qquad
+P=-\frac{\partial F_1}{\partial Q}=\frac{m(q-Q)}{t}.
+\]
+由此反解出新变量（$t\neq 0$）：
+\[
+\boxed{Q=q-\frac{pt}{m},\qquad P=p.}
+\]
+相应的逆变换为 $q=Q+\frac{Pt}{m}$、$p=P$。
+
+\textbf{（2）变换后的哈密顿量 $K(t,Q,P)$。}
+
+计算 $F_1$ 对时间的偏导数：
+\[
+\frac{\partial F_1}{\partial t}=-\frac{m(q-Q)^2}{2t^2}.
+\]
+又因 $q-Q=\frac{Pt}{m}$，故 $\frac{\partial F_1}{\partial t}=-\frac{P^2}{2m}$。代入 $K=H+\frac{\partial F_1}{\partial t}$ 得
+\[
+K(t,Q,P)=\frac{P^2}{2m}-\frac{P^2}{2m}=\boxed{0.}
+\]
+
+\textbf{（3）求解 $Q,P$。}
+
+由 $K=0$，哈密顿正则方程为
+\[
+\dot{Q}=\frac{\partial K}{\partial P}=0,\qquad
+\dot{P}=-\frac{\partial K}{\partial Q}=0.
+\]
+积分得
+\[
+\boxed{Q(t)=Q_0,\qquad P(t)=P_0,}
+\]
+其中 $Q_0,P_0$ 为常数（恰好等于 $t=0$ 时的初始位置 $q_0$ 和初始动量 $p_0$）。
+
+\textbf{（4）求解 $q,p$ 并验证。}
+
+代回逆变换得
+\[
+\boxed{q(t)=Q_0+\frac{P_0}{m}t,\qquad p(t)=P_0.}
+\]
+可见速度 $\dot{q}(t)=P_0/m$ 为恒定值，动量 $p(t)=P_0$ 守恒，加速度 $\ddot{q}(t)=0$，这正是自由粒子的匀速直线运动。
+\end{solution}
+
+% source: PDF p.313; original 15.13
+\begin{problem}{习题 15-13}{hw-15-13}
+考虑两自由度系统，已知 $Q^1,Q^2$ 的变换为 $Q^1=(q^1)^2$ 和 $Q^2=q^1+q^2$。
+\begin{enumerate}
+\item 为了使整个变换是正则变换，求 $P_1,P_2$ 变换的一般形式；
+\item 若系统的哈密顿量为
+\[
+H=\left(\frac{p_1-p_2}{2q^1}\right)^2+p_2+(q^1+q^2)^2,
+\]
+利用第（1）问的结果，选择合适的 $P_1,P_2$ 的变换形式，使变换后的哈密顿量具有 $K=P_1^2+P_2$ 的简单形式；
+\item 利用第（2）问的结果，求解 $Q^1,Q^2,P_1,P_2$ 的演化，并最终给出 $q^1,q^2,p_1,p_2$ 的通解。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{（1）$P_1,P_2$ 变换的一般形式。}
+
+已知点变换 $Q^1=(q^1)^2$、$Q^2=q^1+q^2$（要求 $q^1\neq 0$ 以保证局部可逆）。其一般第2型生成函数为点变换项加上任意函数 $f(q^1,q^2)$：
+\[
+F_2(q,P)=(q^1)^2 P_1+(q^1+q^2)P_2+f(q^1,q^2).
+\]
+（检验：$Q^1=\frac{\partial F_2}{\partial P_1}=(q^1)^2$，$Q^2=\frac{\partial F_2}{\partial P_2}=q^1+q^2$。）
+
+由 $p_a=\frac{\partial F_2}{\partial q^a}$ 得
+\[
+p_1=2q^1 P_1+P_2+\frac{\partial f}{\partial q^1},\qquad
+p_2=P_2+\frac{\partial f}{\partial q^2}.
+\]
+反解出 $P_1,P_2$ 的一般形式：
+\[
+\boxed{
+P_1=\frac{1}{2q^1}\left[p_1-p_2-\left(\frac{\partial f}{\partial q^1}-\frac{\partial f}{\partial q^2}\right)\right],\qquad
+P_2=p_2-\frac{\partial f}{\partial q^2},
+}
+\]
+其中 $f(q^1,q^2)$ 为任意光滑函数。
+
+\textbf{（2）使 $K=P_1^2+P_2$ 的选择。}
+
+比较 $H=\left(\frac{p_1-p_2}{2q^1}\right)^2+p_2+(q^1+q^2)^2$ 与目标 $K=P_1^2+P_2$，只需取
+\[
+\frac{\partial f}{\partial q^1}-\frac{\partial f}{\partial q^2}=0,\qquad
+-\frac{\partial f}{\partial q^2}=(q^1+q^2)^2.
+\]
+即 $\frac{\partial f}{\partial q^1}=\frac{\partial f}{\partial q^2}=-(q^1+q^2)^2$。该偏微分方程组相容，积分得
+\[
+f(q^1,q^2)=-\frac13(q^1+q^2)^3.
+\]
+相应的正则变换为
+\[
+\boxed{
+Q^1=(q^1)^2,\quad Q^2=q^1+q^2,\quad
+P_1=\frac{p_1-p_2}{2q^1},\quad P_2=p_2+(q^1+q^2)^2.
+}
+\]
+代入验证得 $K(Q,P)=H=P_1^2+P_2$。
+
+\textbf{（3）求解系统演化与通解。}
+
+由 $K=P_1^2+P_2$，哈密顿正则方程为
+\[
+\dot{Q}^1=2P_1,\qquad \dot{Q}^2=1,\qquad \dot{P}_1=0,\qquad \dot{P}_2=0.
+\]
+积分得
+\[
+\boxed{
+Q^1(t)=2C_1 t+D_1,\qquad Q^2(t)=t+D_2,\qquad
+P_1(t)=C_1,\qquad P_2(t)=C_2,
+}
+\]
+其中 $C_1,C_2,D_1,D_2$ 为积分常数。
+
+代回原变量（设 $q^1>0$，一般情况取 $\pm\sqrt{2C_1 t+D_1}$），得原系统通解：
+\[
+\boxed{
+\begin{aligned}
+q^1(t)&=\sqrt{2C_1 t+D_1},\\
+q^2(t)&=t+D_2-\sqrt{2C_1 t+D_1},\\
+p_2(t)&=C_2-(t+D_2)^2,\\
+p_1(t)&=C_2-(t+D_2)^2+2C_1\sqrt{2C_1 t+D_1}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+% source: PDF p.313; original 15.14
+\begin{problem}{习题 15-14}{hw-15-14}
+对于两自由度系统，考虑变换
+\[
+\begin{gathered}
+Q^1=(q^1)^2,\quad Q^2=q^2\sec p_2,\\
+P_1=\frac{p_1}{2q^1}-\frac{q^2}{q^1}\sec p_2,\quad
+P_2=\sin p_2-2q^1.
+\end{gathered}
+\]
+（1）证明其是正则变换；（2）证明其可由生成函数
+\[
+F=(q^1)^2P_1+2q^1Q^2-Q^2\sin p_2
+\]
+生成。（提示：此生成函数为混合型。）
+\end{problem}
+\begin{solution}
+\textbf{（1）验证全部基本泊松括号。}
+
+先列出非零一阶偏导数（在 $q^1\neq 0,\cos p_2\neq 0$ 区域内）：
+- $Q^1=(q^1)^2$：$\frac{\partial Q^1}{\partial q^1}=2q^1$；
+- $Q^2=q^2\sec p_2$：$\frac{\partial Q^2}{\partial q^2}=\sec p_2$，$\frac{\partial Q^2}{\partial p_2}=q^2\sec p_2\tan p_2$；
+- $P_1=\frac{p_1}{2q^1}-\frac{q^2}{q^1}\sec p_2$：$\frac{\partial P_1}{\partial q^1}=-\frac{p_1-2q^2\sec p_2}{2(q^1)^2}$，$\frac{\partial P_1}{\partial p_1}=\frac{1}{2q^1}$，$\frac{\partial P_1}{\partial q^2}=-\frac{\sec p_2}{q^1}$，$\frac{\partial P_1}{\partial p_2}=-\frac{q^2}{q^1}\sec p_2\tan p_2$；
+- $P_2=\sin p_2-2q^1$：$\frac{\partial P_2}{\partial q^1}=-2$，$\frac{\partial P_2}{\partial p_2}=\cos p_2$。
+
+逐一计算六个基本泊松括号：
+\[
+\begin{aligned}
+[Q^1,Q^2]&=0\quad(\mbox{\songti 无共同共轭对}),\\
+[Q^1,P_1]&=(2q^1)\cdot\frac{1}{2q^1}=1,\\
+[Q^1,P_2]&=0,\\
+[Q^2,P_1]&=(\sec p_2)\left(-\frac{q^2}{q^1}\sec p_2\tan p_2\right)
+-(q^2\sec p_2\tan p_2)\left(-\frac{\sec p_2}{q^1}\right)=0,\\
+[Q^2,P_2]&=(\sec p_2)(\cos p_2)=1,\\
+[P_1,P_2]&=\frac{\partial P_1}{\partial q^1}\frac{\partial P_2}{\partial p_1}
+-\frac{\partial P_1}{\partial p_1}\frac{\partial P_2}{\partial q^1}
++\frac{\partial P_1}{\partial q^2}\frac{\partial P_2}{\partial p_2}
+-\frac{\partial P_1}{\partial p_2}\frac{\partial P_2}{\partial q^2}\\
+&=0-\frac{1}{2q^1}(-2)+\left(-\frac{\sec p_2}{q^1}\right)\cos p_2-0
+=\frac{1}{q^1}-\frac{1}{q^1}=0.
+\end{aligned}
+\]
+全部基本泊松括号均保持不变，因此该变换是正则变换。
+
+\textbf{（2）验证混合型生成函数。}
+
+函数 $F(q^1,P_1,Q^2,p_2)=(q^1)^2P_1+2q^1Q^2-Q^2\sin p_2$ 对第1自由度是第2型变量 $(q^1,P_1)$，对第2自由度是第3型变量 $(p_2,Q^2)$。对正则变换基本关系
+\[
+p_1dq^1-P_1dQ^1+p_2dq^2-P_2dQ^2=d\bigl(F-Q^1P_1+q^2p_2\bigr)
+\]
+展开右端得
+\[
+dF=p_1dq^1+Q^1dP_1-q^2dp_2-P_2dQ^2.
+\]
+由此读取偏导数关系：
+\[
+\begin{aligned}
+Q^1&=\frac{\partial F}{\partial P_1}=(q^1)^2,\\
+p_1&=\frac{\partial F}{\partial q^1}=2q^1P_1+2Q^2,\\
+q^2&=-\frac{\partial F}{\partial p_2}=Q^2\cos p_2,\\
+P_2&=-\frac{\partial F}{\partial Q^2}=\sin p_2-2q^1.
+\end{aligned}
+\]
+由第三式解出 $Q^2=q^2\sec p_2$；将其代入第二式解出
+\[
+P_1=\frac{p_1-2Q^2}{2q^1}=\frac{p_1}{2q^1}-\frac{q^2}{q^1}\sec p_2.
+\]
+四式与题给变换完全一致。证毕。
+\end{solution}
+
+% source: PDF p.313; original 15.15
+\begin{problem}{习题 15-15}{hw-15-15}
+考虑无穷小变换 $q^a\to q^a+\epsilon u^a$ 和 $p_a\to p_a+\epsilon v_a$。利用正则变换保持泊松括号不变的定义，证明这一变换在无穷小参数 $\epsilon$ 的线性阶是正则变换的条件是
+\[
+\frac{\partial u^b}{\partial p_a}=\frac{\partial u^a}{\partial p_b},\qquad
+\frac{\partial v_b}{\partial q^a}=\frac{\partial v_a}{\partial q^b},\qquad
+\frac{\partial u^a}{\partial q^b}=-\frac{\partial v_b}{\partial p_a}.
+\]
+\end{problem}
+\begin{solution}
+记新变量为 $Q^a=q^a+\epsilon u^a(q,p)$、$P_a=p_a+\epsilon v_a(q,p)$。将三组基本泊松括号展开至 $\epsilon$ 的一阶项：
+
+\textbf{（1）$[Q^a,Q^b]=0$：}
+\[
+\begin{aligned}
+[Q^a,Q^b]
+&=[q^a+\epsilon u^a,q^b+\epsilon u^b]\\
+&=[q^a,q^b]+\epsilon\bigl([q^a,u^b]+[u^a,q^b]\bigr)+O(\epsilon^2)\\
+&=\epsilon\left(\frac{\partial u^b}{\partial p_a}-\frac{\partial u^a}{\partial p_b}\right)+O(\epsilon^2).
+\end{aligned}
+\]
+在线性阶上 $[Q^a,Q^b]=0$ 给出
+\[
+\boxed{\frac{\partial u^b}{\partial p_a}=\frac{\partial u^a}{\partial p_b}.}
+\]
+
+\textbf{（2）$[P_a,P_b]=0$：}
+\[
+\begin{aligned}
+[P_a,P_b]
+&=[p_a+\epsilon v_a,p_b+\epsilon v_b]\\
+&=[p_a,p_b]+\epsilon\bigl([p_a,v_b]+[v_a,p_b]\bigr)+O(\epsilon^2)\\
+&=\epsilon\left(-\frac{\partial v_b}{\partial q^a}+\frac{\partial v_a}{\partial q^b}\right)+O(\epsilon^2).
+\end{aligned}
+\]
+在线性阶上 $[P_a,P_b]=0$ 给出
+\[
+\boxed{\frac{\partial v_b}{\partial q^a}=\frac{\partial v_a}{\partial q^b}.}
+\]
+
+\textbf{（3）$[Q^a,P_b]=\delta^a_b$：}
+\[
+\begin{aligned}
+[Q^a,P_b]
+&=[q^a+\epsilon u^a,p_b+\epsilon v_b]\\
+&=[q^a,p_b]+\epsilon\bigl([q^a,v_b]+[u^a,p_b]\bigr)+O(\epsilon^2)\\
+&=\delta^a_b+\epsilon\left(\frac{\partial v_b}{\partial p_a}+\frac{\partial u^a}{\partial q^b}\right)+O(\epsilon^2).
+\end{aligned}
+\]
+在线性阶上 $[Q^a,P_b]=\delta^a_b$ 给出
+\[
+\boxed{\frac{\partial u^a}{\partial q^b}=-\frac{\partial v_b}{\partial p_a}.}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.313; original 15.16
+\begin{problem}{习题 15-16}{hw-15-16}
+给定相空间函数 $G(t,q,p)$，证明变换
+\[
+q^a\to q^a+\epsilon\frac{\partial G}{\partial p_a},\qquad
+p_a\to p_a-\epsilon\frac{\partial G}{\partial q^a}
+\]
+在 $\epsilon$ 的线性阶是正则变换。
+\end{problem}
+\begin{solution}
+对比习题15-15中的无穷小变换 $q^a\to q^a+\epsilon u^a$、$p_a\to p_a+\epsilon v_a$，此处有
+\[
+u^a=\frac{\partial G}{\partial p_a},\qquad v_a=-\frac{\partial G}{\partial q^a}.
+\]
+设 $G(t,q,p)$ 对 $(q,p)$ 二阶连续可微，利用混合偏导数相等逐一验证习题15-15中的三个条件：
+\[
+\begin{aligned}
+\frac{\partial u^b}{\partial p_a}&=\frac{\partial^2 G}{\partial p_a\partial p_b}=\frac{\partial^2 G}{\partial p_b\partial p_a}=\frac{\partial u^a}{\partial p_b},\\[1ex]
+\frac{\partial v_b}{\partial q^a}&=-\frac{\partial^2 G}{\partial q^a\partial q^b}=-\frac{\partial^2 G}{\partial q^b\partial q^a}=\frac{\partial v_a}{\partial q^b},\\[1ex]
+\frac{\partial u^a}{\partial q^b}&=\frac{\partial^2 G}{\partial q^b\partial p_a}=\frac{\partial^2 G}{\partial p_a\partial q^b}=-\frac{\partial v_b}{\partial p_a}.
+\end{aligned}
+\]
+三个条件全部满足，故该变换在 $\epsilon$ 的线性阶是正则变换（$G$ 称为该无穷小正则变换的生成元）。
+\end{solution}
+
+% source: PDF p.313; original 15.17
+\begin{problem}{习题 15-17}{hw-15-17}
+利用无穷小正则变换，可以给出泊松括号的雅可比恒等式的简洁证明。
+\begin{enumerate}
+\item 证明泊松括号的变换满足莱布尼茨规则，即 $\delta[f,g]=[\delta f,g]+[f,\delta g]$；
+\item 若无穷小变换由函数 $h$ 生成，利用 $\delta f=\epsilon[f,h]$ 和第（1）问的结果，证明泊松括号的雅可比恒等式。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{（1）莱布尼茨规则的证明。}
+
+考虑无穷小正则变换 $\xi\to\Xi$，对任意函数 $f(\xi)$ 定义其变换增量 $\delta f(\xi)=f(\Xi)-f(\xi)=O(\epsilon)$。令 $f'(\xi)=f(\Xi)=f(\xi)+\delta f(\xi)$、$g'(\xi)=g(\Xi)=g(\xi)+\delta g(\xi)$。
+
+因为正则变换保持泊松括号不变，所以
+\[
+[f,g](\Xi)=[f(\Xi),g(\Xi)]_{\{\Xi\}}=[f(\Xi),g(\Xi)]_{\{\xi\}}=[f+\delta f,g+\delta g]_{\{\xi\}}.
+\]
+展开右端并只保留至 $\epsilon$ 的线性阶：
+\[
+[f,g](\Xi)=[f,g](\xi)+[\delta f,g]+[f,\delta g]+O(\epsilon^2).
+\]
+移项即得
+\[
+\delta[f,g]=[f,g](\Xi)-[f,g](\xi)=\boxed{[\delta f,g]+[f,\delta g].}
+\]
+
+\textbf{（2）雅可比恒等式的证明。}
+
+若该无穷小正则变换由函数 $h$ 生成，则对任意相空间函数 $f$ 均有
+\[
+\delta f=\epsilon[f,h].
+\]
+将 $\delta f=\epsilon[f,h]$、$\delta g=\epsilon[g,h]$、$\delta[f,g]=\epsilon[[f,g],h]$ 代入第（1）问的莱布尼茨规则：
+\[
+\epsilon\bigl[[f,g],h\bigr]=\epsilon\bigl[[f,h],g\bigr]+\epsilon\bigl[f,[g,h]\bigr].
+\]
+消去非零无穷小参数 $\epsilon$ 得
+\[
+\bigl[[f,g],h\bigr]=\bigl[[f,h],g\bigr]+\bigl[f,[g,h]\bigr].
+\]
+利用泊松括号的反对称性 $[[f,h],g]=-[[h,f],g]$ 与 $[f,[g,h]]=-[[g,h],f]$，移项整理即得雅可比恒等式：
+\[
+\boxed{\bigl[[f,g],h\bigr]+\bigl[[g,h],f\bigr]+\bigl[[h,f],g\bigr]=0.}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.313; original 15.18
+\begin{problem}{习题 15-18}{hw-15-18}
+沿由相空间函数 $G$ 生成的单参数正则变换，定义 $\widehat Gf=[f,G]$。利用泰勒展开，证明
+\[
+f(\lambda)=e^{\lambda\widehat G}f(0).
+\]
+提示：证明 $df/d\lambda$ 与 $[f,G]$ 的等价性。
+\end{problem}
+\begin{solution}
+沿由生成元 $G$ 生成的单参数正则变换流 $\bigl(q^a(\lambda),p_a(\lambda)\bigr)$，无穷小变换关系给出相流微分方程：
+\[
+\frac{dq^a}{d\lambda}=\frac{\partial G}{\partial p_a},\qquad
+\frac{dp_a}{d\lambda}=-\frac{\partial G}{\partial q^a}.
+\]
+对任意不显含参数 $\lambda$ 的相空间函数 $f(q,p)$，沿该单参数曲线求全导数：
+\[
+\frac{df}{d\lambda}
+=\frac{\partial f}{\partial q^a}\frac{dq^a}{d\lambda}+\frac{\partial f}{\partial p_a}\frac{dp_a}{d\lambda}
+=\frac{\partial f}{\partial q^a}\frac{\partial G}{\partial p_a}-\frac{\partial f}{\partial p_a}\frac{\partial G}{\partial q^a}
+=[f,G]=\widehat{G}f.
+\]
+对上式重复求导，由数学归纳法可得任意 $n$ 阶导数：
+\[
+\frac{d^n f}{d\lambda^n}=\widehat{G}^n f\qquad (n=0,1,2,\dots),
+\]
+其中 $\widehat{G}^0 f=f$，且 $\widehat{G}^n f=[\cdots[[f,G],G]\cdots,G]$（共嵌套 $n$ 次）。
+
+将 $f(\lambda)$ 在 $\lambda=0$ 处作泰勒展开：
+\[
+f(\lambda)=\sum_{n=0}^{\infty}\frac{\lambda^n}{n!}\left.\frac{d^n f}{d\lambda^n}\right|_{\lambda=0}
+=\sum_{n=0}^{\infty}\frac{\lambda^n}{n!}\widehat{G}^n f(0)
+=\boxed{e^{\lambda\widehat{G}}f(0).}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.313; original 15.19
+\begin{problem}{习题 15-19}{hw-15-19}
+考虑平面上点粒子的角动量 $J=xp_y-yp_x$。（1）求 $J$ 所生成的无穷小变换 $\delta x,\delta y$；（2）证明角动量 $J$ 所生成的无穷小正则变换即平面上的无穷小转动。
+\end{problem}
+\begin{solution}
+\textbf{（1）求 $\delta x,\delta y$。}
+
+由无穷小正则变换公式 $\delta f=\epsilon[f,J]$：
+\[
+\delta x=\epsilon[x,J]=\epsilon\frac{\partial J}{\partial p_x}=-\epsilon y,\qquad
+\delta y=\epsilon[y,J]=\epsilon\frac{\partial J}{\partial p_y}=\epsilon x.
+\]
+即
+\[
+\boxed{\delta x=-\epsilon y,\qquad \delta y=\epsilon x.}
+\]
+
+\textbf{（2）证明其为平面上的无穷小转动。}
+
+同时计算动量的无穷小变换：
+\[
+\delta p_x=\epsilon[p_x,J]=-\epsilon\frac{\partial J}{\partial x}=-\epsilon p_y,\qquad
+\delta p_y=\epsilon[p_y,J]=-\epsilon\frac{\partial J}{\partial y}=\epsilon p_x.
+\]
+写成矩阵形式：
+\[
+\begin{pmatrix} x' \\ y' \end{pmatrix}
+=\begin{pmatrix} 1 & -\epsilon \\ \epsilon & 1 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix},
+\qquad
+\begin{pmatrix} p'_x \\ p'_y \end{pmatrix}
+=\begin{pmatrix} 1 & -\epsilon \\ \epsilon & 1 \end{pmatrix}
+\begin{pmatrix} p_x \\ p_y \end{pmatrix}.
+\]
+另一方面，平面上绕原点逆时针转动无穷小角度 $\epsilon$ 的旋转矩阵为
+\[
+R(\epsilon)=\begin{pmatrix} \cos\epsilon & -\sin\epsilon \\ \sin\epsilon & \cos\epsilon \end{pmatrix}
+=\begin{pmatrix} 1 & -\epsilon \\ \epsilon & 1 \end{pmatrix}+O(\epsilon^2).
+\]
+可见位置矢量 $\vec{r}=(x,y)$ 和动量矢量 $\vec{p}=(p_x,p_y)$ 都同时绕垂直于平面的 $z$ 轴逆时针旋转了无穷小角度 $\epsilon$。因此，角动量 $J$ 正是平面无穷小转动的生成元。
+\end{solution}
+
+% source: PDF p.313; original 15.20
+\begin{problem}{习题 15-20}{hw-15-20}
+考虑单自由度系统，哈密顿量为
+\[
+H=\frac12\left(\frac{1}{q^2}+p^2q^4\right).
+\]
+\begin{enumerate}
+\item 求 $q,p$ 的运动方程；
+\item 猜想并确定合适的正则变换，使变换后的哈密顿量具有一维简谐振子的形式 $K=(Q^2+P^2)/2$；
+\item 求第（2）问中所求的正则变换的第1型生成函数 $F_1(q,Q)$；
+\item 验证变换后 $Q,P$ 的运动方程等价于变换前 $q,p$ 的运动方程，即可以互相导出。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{（1）$q,p$ 的运动方程。}
+
+由哈密顿正则方程：
+\[
+\dot{q}=\frac{\partial H}{\partial p}=pq^4,\qquad
+\dot{p}=-\frac{\partial H}{\partial q}=\frac{1}{q^3}-2p^2q^3.
+\]
+
+\textbf{（2）正则变换。}
+
+观察 $H=\frac12\left[\left(\frac{1}{q}\right)^2+\left(pq^2\right)^2\right]$，为同时满足 $K=\frac12(Q^2+P^2)$ 且使第（3）问存在第1型生成函数 $F_1(q,Q)$（要求 $q$ 与 $Q$ 独立），取
+\[
+\boxed{Q=pq^2,\qquad P=\frac{1}{q}.}
+\]
+验证基本泊松括号：
+\[
+[Q,P]=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}
+=(2pq)\cdot 0-q^2\cdot\left(-\frac{1}{q^2}\right)=1.
+\]
+（注：若取另一常见选择 $Q'=-1/q,P'=pq^2$，虽然也是正则变换，但 $Q'$ 仅依赖 $q$，不存在第1型生成函数。）变换后的哈密顿量为
+\[
+K(Q,P)=H=\frac12(Q^2+P^2).
+\]
+
+\textbf{（3）第1型生成函数 $F_1(q,Q)$。}
+
+由 $Q=pq^2$ 解出 $p=\frac{Q}{q^2}$。根据 $p=\frac{\partial F_1}{\partial q}$ 对 $q$ 积分：
+\[
+F_1(q,Q)=-\frac{Q}{q}+g(Q).
+\]
+再由 $P=-\frac{\partial F_1}{\partial Q}=\frac{1}{q}-g'(Q)=\frac{1}{q}$ 得 $g'(Q)=0$。略去常数项得
+\[
+\boxed{F_1(q,Q)=-\frac{Q}{q}.}
+\]
+
+\textbf{（4）运动方程的等价性验证。}
+
+新变量下的哈密顿正则方程为
+\[
+\dot{Q}=\frac{\partial K}{\partial P}=P,\qquad
+\dot{P}=-\frac{\partial K}{\partial Q}=-Q.
+\]
+- \textbf{由新方程推旧方程：}
+  由 $\dot{P}=-Q$ 得 $-\frac{\dot{q}}{q^2}=-pq^2\implies \dot{q}=pq^4$。
+  由 $\dot{Q}=P$ 得 $\dot{p}q^2+2pq\dot{q}=\frac{1}{q}$，代入 $\dot{q}=pq^4$ 得 $\dot{p}q^2+2p^2q^5=\frac{1}{q}\implies \dot{p}=\frac{1}{q^3}-2p^2q^3$。
+- \textbf{由旧方程推新方程：}
+  由 $\dot{q}=pq^4$ 得 $\dot{P}=-\frac{\dot{q}}{q^2}=-pq^2=-Q$。
+  由 $\dot{p}=\frac{1}{q^3}-2p^2q^3$ 和 $\dot{q}=pq^4$ 得
+  \[
+  \dot{Q}=\dot{p}q^2+2pq\dot{q}=\left(\frac{1}{q}-2p^2q^5\right)+2p^2q^5=\frac{1}{q}=P.
+  \]
+两者完全等价，可以互相导出。
+\end{solution}
+
+% source: PDF p.313; original 15.21
+\begin{problem}{习题 15-21}{hw-15-21}
+考虑二维相空间上的函数 $G(q,p)=qp$。（1）求其哈密顿矢量场；（2）求其生成的无穷小正则变换；（3）求该正则变换对应的第2型生成函数。
+\end{problem}
+\begin{solution}
+\textbf{（1）哈密顿矢量场。}
+
+哈密顿矢量场分量定义为 $X_G^\alpha=[\xi^\alpha,G]$，即
+\[
+X_G^q=\frac{\partial G}{\partial p}=q,\qquad
+X_G^p=-\frac{\partial G}{\partial q}=-p.
+\]
+因此
+\[
+\boxed{\vec{X}_G=(q,-p),}
+\]
+即 $X_G=q\frac{\partial}{\partial q}-p\frac{\partial}{\partial p}$。
+
+\textbf{（2）生成的无穷小正则变换。}
+
+由 $Q=q+\epsilon X_G^q$、$P=p+\epsilon X_G^p$ 得
+\[
+\boxed{Q=q+\epsilon q=(1+\epsilon)q,\qquad P=p-\epsilon p=(1-\epsilon)p.}
+\]
+这是保持相平面面积 $qp$ 不变的无穷小挤压（伸缩）变换。
+
+\textbf{（3）对应的第2型生成函数。}
+
+一般无穷小正则变换的第2型生成函数为 $F_2(q,P)=qP+\epsilon G(q,P)$。代入 $G(q,P)=qP$ 得
+\[
+\boxed{F_2(q,P)=qP+\epsilon qP=(1+\epsilon)qP.}
+\]
+验证：$Q=\frac{\partial F_2}{\partial P}=(1+\epsilon)q$，$p=\frac{\partial F_2}{\partial q}=(1+\epsilon)P\implies P=(1+\epsilon)^{-1}p=(1-\epsilon)p+O(\epsilon^2)$，与第（2）问在线性阶完全一致。
+\end{solution}
+
+% source: PDF p.313; original 15.22
+\begin{problem}{习题 15-22}{hw-15-22}
+考虑自由粒子，对于 $t=0$ 时刻相平面上的矩形区域：（1）求演化至 $t$ 时刻的区域形状，并定性在相图上画出来；（2）证明任意时刻区域面积不变。
+\end{problem}
+\begin{solution}
+\textbf{（1）演化至 $t$ 时刻的区域形状。}
+
+自由粒子的哈密顿量为 $H=\frac{p^2}{2m}$，正则方程为 $\dot{q}=\frac{p}{m}$、$\dot{p}=0$。解为
+\[
+q(t)=q_0+\frac{p_0}{m}t,\qquad p(t)=p_0.
+\]
+设 $t=0$ 时的矩形区域为 $D(0)=[q_1,q_2]\times[p_1,p_2]$（$q_1<q_2$，$p_1<p_2$）。在 $t$ 时刻，各边界线演化为：
+- 上、下水平边 $p=p_1,p=p_2$ 保持水平且高度不变；
+- 左、右竖直边 $q=q_i$（$i=1,2$）变为斜线 $q=q_i+\frac{p}{m}t$（斜率 $\frac{dp}{dq}=\frac{m}{t}$）。
+
+因此，区域演化为一个\textbf{底边水平、倾斜角随时间增大的平行四边形}，四个顶点为
+\[
+\left(q_1+\frac{p_1}{m}t,p_1\right),\quad
+\left(q_2+\frac{p_1}{m}t,p_1\right),\quad
+\left(q_2+\frac{p_2}{m}t,p_2\right),\quad
+\left(q_1+\frac{p_2}{m}t,p_2\right).
+\]
+定性相图如下（设 $0<p_1<p_2,t>0$）：
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=stealth]
+  \draw[->] (-0.4,0) -- (6.2,0) node[right] {$q$};
+  \draw[->] (0,-0.4) -- (0,3.2) node[above] {$p$};
+  % t=0 rectangle
+  \fill[blue!15] (0.7,0.8) rectangle (2.3,2.2);
+  \draw[thick,blue!70!black] (0.7,0.8) rectangle (2.3,2.2);
+  \node[below,blue!70!black] at (1.5,0.75) {$t=0$};
+  % t>0 parallelogram
+  \fill[orange!20] (1.7,0.8) -- (3.3,0.8) -- (5.2,2.2) -- (3.6,2.2) -- cycle;
+  \draw[thick,orange!80!black] (1.7,0.8) -- (3.3,0.8) -- (5.2,2.2) -- (3.6,2.2) -- cycle;
+  \node[above,orange!80!black] at (4.4,2.25) {$t>0$};
+  % flow arrows
+  \draw[dashed,->,gray!70!black] (2.3,0.8) -- (3.3,0.8);
+  \draw[dashed,->,gray!70!black] (2.3,2.2) -- (5.2,2.2);
+  \node[left] at (0,0.8) {$p_1$};
+  \node[left] at (0,2.2) {$p_2$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{（2）证明任意时刻区域面积不变。}
+
+初始矩形面积为 $A(0)=(q_2-q_1)(p_2-p_1)$。在 $t$ 时刻，平行四边形的底边长为
+\[
+\left(q_2+\frac{p_1}{m}t\right)-\left(q_1+\frac{p_1}{m}t\right)=q_2-q_1,
+\]
+高为 $p_2-p_1$，因此面积为
+\[
+\boxed{A(t)=(q_2-q_1)(p_2-p_1)=A(0).}
+\]
+（也可由雅可比行列式验证：$\frac{\partial(q(t),p(t))}{\partial(q_0,p_0)}=\det\begin{pmatrix}1 & t/m \\ 0 & 1\end{pmatrix}=1$，故面积严格守恒。）
+\end{solution}
+
+% source: PDF p.313; original 15.23
+\begin{problem}{习题 15-23}{hw-15-23}
+考虑哈密顿量 $H=qp$，对于 $t=0$ 时刻相平面上的矩形区域：（1）求演化至 $t$ 时刻的区域形状，并定性在相图上画出来；（2）证明任意时刻区域面积不变。
+\end{problem}
+\begin{solution}
+\textbf{（1）演化至 $t$ 时刻的区域形状。}
+
+由例题15-9，哈密顿量 $H=qp$ 的相流为
+\[
+q(t)=q_0 e^{t},\qquad p(t)=p_0 e^{-t}.
+\]
+设 $t=0$ 时的矩形区域为 $D(0)=[q_1,q_2]\times[p_1,p_2]$（不妨设 $0<q_1<q_2$、$0<p_1<p_2$）。演化至 $t$ 时刻后，该区域变为另一个\textbf{矩形}：
+\[
+D(t)=\bigl[q_1 e^{t},\,q_2 e^{t}\bigr]\times\bigl[p_1 e^{-t},\,p_2 e^{-t}\bigr].
+\]
+当 $t>0$ 时，矩形沿 $q$ 方向按因子 $e^t$ 拉伸、沿 $p$ 方向按因子 $e^{-t}$ 压缩，变得又扁又长。
+
+定性相图如下：
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=stealth]
+  \draw[->] (-0.4,0) -- (6.2,0) node[right] {$q$};
+  \draw[->] (0,-0.4) -- (0,3.2) node[above] {$p$};
+  % t=0 rectangle
+  \fill[blue!15] (0.7,1.0) rectangle (2.1,2.6);
+  \draw[thick,blue!70!black] (0.7,1.0) rectangle (2.1,2.6);
+  \node[above,blue!70!black] at (1.4,2.6) {$t=0$};
+  % t>0 rectangle
+  \fill[orange!20] (1.6,0.44) rectangle (4.8,1.14);
+  \draw[thick,orange!80!black] (1.6,0.44) rectangle (4.8,1.14);
+  \node[right,orange!80!black] at (4.8,0.79) {$t>0$};
+  % hyperbola guide
+  \draw[dashed,gray!70!black,domain=0.55:5.6,samples=40] plot (\x,{1.82/\x});
+  \draw[dashed,->,gray!70!black] (1.8,2.2) -- (3.0,1.3);
+\end{tikzpicture}
+\end{center}
+
+\textbf{（2）证明任意时刻区域面积不变。}
+
+初始面积为 $A(0)=(q_2-q_1)(p_2-p_1)$。在任意时刻 $t$，新矩形的面积为
+\[
+A(t)=(q_2 e^{t}-q_1 e^{t})(p_2 e^{-t}-p_1 e^{-t})
+=(q_2-q_1)(p_2-p_1)e^{t}e^{-t}
+=\boxed{A(0).}
+\]
+（也可由雅可比行列式验证：$\frac{\partial(q(t),p(t))}{\partial(q_0,p_0)}=\det\begin{pmatrix}e^t & 0 \\ 0 & e^{-t}\end{pmatrix}=1$。）
+\end{solution}
+
+% source: PDF p.313; original 15.24
+\begin{problem}{习题 15-24}{hw-15-24}
+证明刘维尔方程
+\[
+\frac{\partial\rho}{\partial t}+[\rho,H]=0
+\]
+可以写成连续性方程 $\partial\rho/\partial t+\nabla\cdot\vec J=0$ 的形式，其中 $\vec J=\rho\vec X_H$ 为概率流密度矢量，$X_H^\alpha=[\xi^\alpha,H]$ 为哈密顿矢量场的分量，$\nabla\cdot\vec J=\partial J^\alpha/\partial\xi^\alpha$ 为相空间散度。
+\end{problem}
+\begin{solution}
+将哈密顿矢量场分量写成辛形式：
+\[
+X_H^\alpha=[\xi^\alpha,H]=\omega^{\alpha\beta}\frac{\partial H}{\partial\xi^\beta}.
+\]
+计算概率流密度 $\vec{J}=\rho\vec{X}_H$ 的相空间散度：
+\[
+\nabla\cdot\vec{J}
+=\frac{\partial}{\partial\xi^\alpha}(\rho X_H^\alpha)
+=\frac{\partial\rho}{\partial\xi^\alpha}X_H^\alpha+\rho\frac{\partial X_H^\alpha}{\partial\xi^\alpha}.
+\]
+分别计算右端两项：
+\begin{enumerate}
+\item 第一项：
+\[
+\frac{\partial\rho}{\partial\xi^\alpha}X_H^\alpha
+=\omega^{\alpha\beta}\frac{\partial\rho}{\partial\xi^\alpha}\frac{\partial H}{\partial\xi^\beta}
+=[\rho,H].
+\]
+\item 第二项：
+\[
+\frac{\partial X_H^\alpha}{\partial\xi^\alpha}
+=\omega^{\alpha\beta}\frac{\partial^2 H}{\partial\xi^\alpha\partial\xi^\beta}=0,
+\]
+因为常矩阵 $\omega^{\alpha\beta}$ 关于指标 $(\alpha,\beta)$ 反对称，而二阶偏导数 $\frac{\partial^2 H}{\partial\xi^\alpha\partial\xi^\beta}$ 关于 $(\alpha,\beta)$ 对称（假定 $H$ 二阶连续可微），两者缩并恒为零。
+\end{enumerate}
+因此 $\nabla\cdot\vec{J}=[\rho,H]$，刘维尔方程遂化为连续性方程形式：
+\[
+\boxed{\frac{\partial\rho}{\partial t}+\nabla\cdot\vec{J}=0.}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.313; original 15.25
+\begin{problem}{习题 15-25}{hw-15-25}
+在南部力学中，力学量 $f$ 的无穷小变换由两个函数 $g,h$ 生成：$\delta f=\epsilon[f,g,h]$，其中
+\[
+[f,g,h]=\epsilon^{\alpha\beta\gamma}\frac{\partial f}{\partial\chi^\alpha}\frac{\partial g}{\partial\chi^\beta}\frac{\partial h}{\partial\chi^\gamma}
+\]
+为南部括号。仿照习题15-17的推导，证明南部括号的雅可比恒等式
+\[
+\begin{aligned}
+[[f_1,f_2,f_3],f_4,f_5]
+&=[[f_1,f_4,f_5],f_2,f_3]\\
+&\quad+[f_1,[f_2,f_4,f_5],f_3]\\
+&\quad+[f_1,f_2,[f_3,f_4,f_5]].
+\end{aligned}
+\]
+\end{problem}
+\begin{solution}
+\textbf{第一步：证明由 $g,h$ 生成的无穷小变换是保体积变换。}
+
+考虑三维南部相空间坐标 $\chi^\alpha$（$\alpha=1,2,3$）的无穷小变换 $\tilde{\chi}^\alpha=\chi^\alpha+\epsilon X^\alpha$，其中
+\[
+X^\alpha=[\chi^\alpha,g,h]=\epsilon^{\alpha\beta\gamma}\frac{\partial g}{\partial\chi^\beta}\frac{\partial h}{\partial\chi^\gamma}.
+\]
+计算矢量场 $X^\alpha$ 的散度：
+\[
+\frac{\partial X^\alpha}{\partial\chi^\alpha}
+=\epsilon^{\alpha\beta\gamma}\frac{\partial^2 g}{\partial\chi^\alpha\partial\chi^\beta}\frac{\partial h}{\partial\chi^\gamma}
++\epsilon^{\alpha\beta\gamma}\frac{\partial g}{\partial\chi^\beta}\frac{\partial^2 h}{\partial\chi^\alpha\partial\chi^\gamma}=0,
+\]
+因为列维-奇维塔符号 $\epsilon^{\alpha\beta\gamma}$ 对任意一对指标反对称，而二阶混合偏导数对称。
+
+因此该变换的雅可比行列式为
+\[
+\det\left(\frac{\partial\tilde{\chi}}{\partial\chi}\right)
+=\det\left(\delta^\alpha_\beta+\epsilon\frac{\partial X^\alpha}{\partial\chi^\beta}\right)
+=1+\epsilon\frac{\partial X^\alpha}{\partial\chi^\alpha}+O(\epsilon^2)=1+O(\epsilon^2),
+\]
+在 $\epsilon$ 的线性阶上严格保体积。
+
+\textbf{第二步：利用南部括号的不变性导出莱布尼茨规则。}
+
+由习题15-26，保体积变换保持南部括号不变，即在 $\epsilon$ 的线性阶上有
+\[
+[f_1,f_2,f_3](\tilde{\chi})
+=[f_1(\tilde{\chi}),f_2(\tilde{\chi}),f_3(\tilde{\chi})]_{\{\tilde{\chi}\}}
+=[f_1(\tilde{\chi}),f_2(\tilde{\chi}),f_3(\tilde{\chi})]_{\{\chi\}}+O(\epsilon^2).
+\]
+将 $f_i(\tilde{\chi})=f_i(\chi)+\delta f_i$（$i=1,2,3$）代入右端，利用南部括号的多重线性性保留至 $\epsilon$ 的一阶项：
+\[
+\delta[f_1,f_2,f_3]
+=[\delta f_1,f_2,f_3]+[f_1,\delta f_2,f_3]+[f_1,f_2,\delta f_3].
+\]
+
+\textbf{第三步：导出南部括号的雅可比（基本）恒等式。}
+
+取生成函数为 $g=f_4,h=f_5$，则 $\delta f=\epsilon[f,f_4,f_5]$。代入上式并消去非零无穷小参数 $\epsilon$，立即得到
+\[
+\boxed{
+\begin{aligned}
+[[f_1,f_2,f_3],f_4,f_5]
+&=[[f_1,f_4,f_5],f_2,f_3]\\
+&\quad+[f_1,[f_2,f_4,f_5],f_3]\\
+&\quad+[f_1,f_2,[f_3,f_4,f_5]].
+\end{aligned}
+}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.314; original 15.26
+\begin{problem}{习题 15-26}{hw-15-26}
+考虑一组三个变量的变换 $\{q,p,r\}\to\{Q,P,R\}$，雅可比矩阵满足
+\[
+\left|\frac{\partial(Q,P,R)}{\partial(q,p,r)}\right|=1.
+\]
+证明南部括号在这个变换下不变，即 $[f,g,h]_{\{q,p,r\}}=[f,g,h]_{\{Q,P,R\}}$。
+\end{problem}
+\begin{solution}
+记旧变量 $\chi^\alpha=(q,p,r)$，新变量 $\tilde{\chi}^\mu=(Q,P,R)$（$\alpha,\beta,\gamma,\mu,\nu,\lambda\in\{1,2,3\}$）。由链式法则：
+\[
+\frac{\partial f}{\partial\chi^\alpha}=\frac{\partial\tilde{\chi}^\mu}{\partial\chi^\alpha}\frac{\partial f}{\partial\tilde{\chi}^\mu},\qquad
+\frac{\partial g}{\partial\chi^\beta}=\frac{\partial\tilde{\chi}^\nu}{\partial\chi^\beta}\frac{\partial g}{\partial\tilde{\chi}^\nu},\qquad
+\frac{\partial h}{\partial\chi^\gamma}=\frac{\partial\tilde{\chi}^\lambda}{\partial\chi^\gamma}\frac{\partial h}{\partial\tilde{\chi}^\lambda}.
+\]
+代入南部括号的定义：
+\[
+\begin{aligned}
+[f,g,h]_{\{\chi\}}
+&=\epsilon^{\alpha\beta\gamma}\frac{\partial f}{\partial\chi^\alpha}\frac{\partial g}{\partial\chi^\beta}\frac{\partial h}{\partial\chi^\gamma}\\
+&=\left(\epsilon^{\alpha\beta\gamma}\frac{\partial\tilde{\chi}^\mu}{\partial\chi^\alpha}\frac{\partial\tilde{\chi}^\nu}{\partial\chi^\beta}\frac{\partial\tilde{\chi}^\lambda}{\partial\chi^\gamma}\right)
+\frac{\partial f}{\partial\tilde{\chi}^\mu}\frac{\partial g}{\partial\tilde{\chi}^\nu}\frac{\partial h}{\partial\tilde{\chi}^\lambda}.
+\end{aligned}
+\]
+根据三阶行列式与列维-奇维塔符号的关系：
+\[
+\epsilon^{\alpha\beta\gamma}\frac{\partial\tilde{\chi}^\mu}{\partial\chi^\alpha}\frac{\partial\tilde{\chi}^\nu}{\partial\chi^\beta}\frac{\partial\tilde{\chi}^\lambda}{\partial\chi^\gamma}
+=\det\left(\frac{\partial\tilde{\chi}}{\partial\chi}\right)\epsilon^{\mu\nu\lambda}
+=\left|\frac{\partial(Q,P,R)}{\partial(q,p,r)}\right|\epsilon^{\mu\nu\lambda}.
+\]
+（注：题干中的 $|{\partial(Q,P,R)}/{\partial(q,p,r)}|=1$ 指的是雅可比行列式本身等于 $+1$，即保持定向的保体积变换。）
+
+代入上述条件得
+\[
+[f,g,h]_{\{\chi\}}
+=\epsilon^{\mu\nu\lambda}\frac{\partial f}{\partial\tilde{\chi}^\mu}\frac{\partial g}{\partial\tilde{\chi}^\nu}\frac{\partial h}{\partial\tilde{\chi}^\lambda}
+=[f,g,h]_{\{\tilde{\chi}\}}.
+\]
+因此
+\[
+\boxed{[f,g,h]_{\{q,p,r\}}=[f,g,h]_{\{Q,P,R\}}.}
+\]
+证毕。
+\end{solution}

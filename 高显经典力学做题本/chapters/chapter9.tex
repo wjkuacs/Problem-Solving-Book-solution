@@ -1,0 +1,688 @@
+\chapter{微扰展开}
+\section{正文例题}
+% Source PDF pages: [155]
+\begin{problem}{例题 9-1}{ex-9-1}
+考虑开普勒问题中径向有效势能
+\[V_{\mathrm{eff}}(r)=-\frac{\alpha}{r}+\frac{J^2}{2mr^2},\qquad \alpha>0.\]
+其极值点为 $r_m=\frac{J^2}{m\alpha}$。将径向坐标记为 $r=r_m+\rho$，求有效势能在此极值点附近的微扰展开，并确定二阶领头项。
+\end{problem}
+\begin{solution}
+将 $r=r_m+\rho$（假设小扰动满足 $|\rho|<r_m$）代入径向有效势能，并利用几何级数展开：
+\[\frac{1}{r}=\frac{1}{r_m}\left(1+\frac{\rho}{r_m}\right)^{-1}=\frac{1}{r_m}\sum_{n=0}^{\infty}(-1)^n\left(\frac{\rho}{r_m}\right)^n,\]
+\[\frac{1}{r^2}=\frac{1}{r_m^2}\left(1+\frac{\rho}{r_m}\right)^{-2}=\frac{1}{r_m^2}\sum_{n=0}^{\infty}(-1)^n(n+1)\left(\frac{\rho}{r_m}\right)^n.\]
+将上述两式代入 $V_{\mathrm{eff}}(r)$，并利用极值点条件 $\frac{J^2}{mr_m^2}=\frac{\alpha}{r_m}$，得
+\begin{align*}
+V_{\mathrm{eff}}(r_m+\rho)
+&=\sum_{n=0}^{\infty}(-1)^n\left[-\frac{\alpha}{r_m^{n+1}}+\frac{J^2}{2mr_m^{n+2}}(n+1)\right]\rho^n \\
+&=\sum_{n=0}^{\infty}(-1)^n\frac{\alpha}{r_m^{n+1}}\left(-1+\frac{n+1}{2}\right)\rho^n \\
+&=\sum_{n=0}^{\infty}(-1)^n\frac{n-1}{2}\frac{\alpha}{r_m^{n+1}}\rho^n.
+\end{align*}
+逐项写出前几阶项：
+\[V_{\mathrm{eff}}(r_m+\rho)=-\frac{\alpha}{2r_m}+\frac{\alpha}{2r_m^3}\rho^2-\frac{\alpha}{r_m^4}\rho^3+\frac{3\alpha}{2r_m^5}\rho^4-\cdots.\]
+其中常数项（基态有效势能）为
+\[V_{\mathrm{eff}}(r_m)=-\frac{\alpha}{2r_m}=-\frac{m\alpha^2}{2J^2},\]
+一阶线性项因 $r_m$ 为极值点而严格为零（$n=1$ 时系数 $\frac{n-1}{2}=0$）。
+
+因此，有效势能在极值点 $r_m$ 附近的微扰展开与二阶领头项为：
+\[\boxed{V_{\mathrm{eff}}(r_m+\rho)=-\frac{m\alpha^2}{2J^2}+\sum_{n=2}^{\infty}(-1)^n\frac{n-1}{2}\frac{\alpha}{r_m^{n+1}}\rho^n,\qquad V_{\mathrm{eff},2}(\rho)=\frac{\alpha}{2r_m^3}\rho^2=\frac{m^3\alpha^4}{2J^6}\rho^2.}\]
+\textbf{物理讨论：}由于 $\alpha>0$ 且 $r_m>0$，二阶系数 $\frac{\alpha}{2r_m^3}>0$，表明 $r_m$ 是有效势能的极小值点，圆轨道在小扰动下稳定。对应径向简谐微振动的角频率为
+\[\omega_r=\sqrt{\frac{1}{m}\left.\frac{\mathrm{d}^2V_{\mathrm{eff}}}{\mathrm{d}r^2}\right|_{r_m}}=\sqrt{\frac{\alpha}{mr_m^3}}=\frac{m\alpha^2}{J^3},\]
+恰好等于圆轨道公转角频率 $\omega_\phi=\frac{J}{mr_m^2}=\frac{m\alpha^2}{J^3}$，这反映了开普勒轨道闭合不进动的特征。
+\end{solution}
+
+% Source PDF pages: [158]
+\begin{problem}{例题 9-2}{ex-9-2}
+单摆的拉格朗日量为 $L=\frac12ml^2\dot\theta^2+mgl\cos\theta$。假设已知背景解 $\bar\theta(t)$，满足 $\ddot{\bar\theta}+\frac gl\sin\bar\theta=0$。令 $\theta=\bar\theta+\epsilon\delta\theta$，展开拉格朗日量，说明一阶作用量的性质，并求扰动 $\delta\theta$ 的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+将 $\theta=\bar\theta+\epsilon\delta\theta$ 及 $\dot\theta=\dot{\bar\theta}+\epsilon\delta\dot\theta$ 代入单摆拉格朗日量，按小参数 $\epsilon$ 的幂次展开。利用泰勒展开
+\[\cos(\bar\theta+\epsilon\delta\theta)=\cos\bar\theta-\epsilon\sin\bar\theta\,\delta\theta-\frac{1}{2}\epsilon^2\cos\bar\theta\,(\delta\theta)^2+\mathcal{O}(\epsilon^3),\]
+以及
+\[\dot\theta^2=\dot{\bar\theta}^2+2\epsilon\dot{\bar\theta}\delta\dot\theta+\epsilon^2(\delta\dot\theta)^2,\]
+得到
+\[L=L_0+\epsilon L_1+\epsilon^2 L_2+\mathcal{O}(\epsilon^3),\]
+其中各阶拉格朗日量分别为：
+\begin{align*}
+L_0&=\frac{1}{2}ml^2\dot{\bar\theta}^2+mgl\cos\bar\theta, \\
+L_1&=ml^2\dot{\bar\theta}\delta\dot\theta-mgl\sin\bar\theta\,\delta\theta, \\
+L_2&=\frac{1}{2}ml^2(\delta\dot\theta)^2-\frac{1}{2}mgl\cos\bar\theta\,(\delta\theta)^2.
+\end{align*}
+
+\textbf{一阶作用量的性质：}对 $L_1$ 的第一项进行分部积分，
+\[L_1=\frac{\mathrm{d}}{\mathrm{d}t}\!\left(ml^2\dot{\bar\theta}\delta\theta\right)-ml^2\left(\ddot{\bar\theta}+\frac{g}{l}\sin\bar\theta\right)\delta\theta.\]
+由于背景解 $\bar\theta(t)$ 满足运动方程 $\ddot{\bar\theta}+\frac{g}{l}\sin\bar\theta=0$，上式第二项恒为零，故 $L_1$ 为一个纯时间全导数。对应的一阶作用量仅为边界项：
+\[\boxed{S_1=\int_{t_1}^{t_2}L_1\,\mathrm{d}t=\left.ml^2\dot{\bar\theta}\delta\theta\right|_{t_1}^{t_2}.}\]
+在固定端点变分条件 $\delta\theta(t_1)=\delta\theta(t_2)=0$ 下，$S_1=0$。这正是哈密顿最小作用量原理的体现：经典背景轨道使作用量取驻值，其一阶变分消失。
+
+\textbf{扰动的二次拉格朗日量：}二阶项系数 $L_2$ 即为扰动 $\delta\theta$ 的二次拉格朗日量（若将 $\epsilon^2$ 一并保留，则为 $\epsilon^2 L_2$）：
+\[\boxed{L_2=\frac{1}{2}ml^2(\delta\dot\theta)^2-\frac{1}{2}mgl\cos\bar\theta\,(\delta\theta)^2.}\]
+由 $L_2$ 变分可得线性化扰动方程 $\delta\ddot\theta+\frac{g}{l}\cos\bar\theta(t)\,\delta\theta=0$，这是一个参数随时间变化的线性振子方程。
+\end{solution}
+
+% Source PDF pages: [159]
+\begin{problem}{例题 9-3}{ex-9-3}
+考虑中心势场中的粒子，约化成二维平面上的运动，拉格朗日量为
+\[L=\frac m2(\dot r^2+r^2\dot\phi^2)-V(r).\]
+假设已知背景解 $\bar r(t),\bar\phi(t)$，记 $r=\bar r+\rho$、$\phi=\bar\phi+\varphi$。将拉格朗日量展开至扰动的二阶，说明一阶作用量的性质，并求 $\rho,\varphi$ 的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+将 $r=\bar r+\rho$、$\phi=\bar\phi+\varphi$ 代入 $L$，分别展开动能项与势能项至扰动 $\rho,\varphi$ 的二阶：
+\begin{align*}
+\dot r^2&=\dot{\bar r}^2+2\dot{\bar r}\dot\rho+\dot\rho^2, \\
+r^2\dot\phi^2&=(\bar r^2+2\bar r\rho+\rho^2)(\dot{\bar\phi}^2+2\dot{\bar\phi}\dot\varphi+\dot\varphi^2) \\
+&=\bar r^2\dot{\bar\phi}^2+\left(2\bar r\dot{\bar\phi}^2\rho+2\bar r^2\dot{\bar\phi}\dot\varphi\right)+\left(\dot{\bar\phi}^2\rho^2+4\bar r\dot{\bar\phi}\rho\dot\varphi+\bar r^2\dot\varphi^2\right)+\mathcal{O}(3), \\
+V(\bar r+\rho)&=V(\bar r)+V'(\bar r)\rho+\frac{1}{2}V''(\bar r)\rho^2+\mathcal{O}(3).
+\end{align*}
+整理得 $L=L_0+L_1+L_2+\mathcal{O}(3)$，其中：
+\begin{align*}
+L_0&=\frac{m}{2}\left(\dot{\bar r}^2+\bar r^2\dot{\bar\phi}^2\right)-V(\bar r), \\
+L_1&=m\dot{\bar r}\dot\rho+m\bar r^2\dot{\bar\phi}\dot\varphi+\left[m\bar r\dot{\bar\phi}^2-V'(\bar r)\right]\rho, \\
+L_2&=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\dot{\bar\phi}\rho\dot\varphi+\frac{1}{2}\left[m\dot{\bar\phi}^2-V''(\bar r)\right]\rho^2.
+\end{align*}
+
+\textbf{一阶作用量的性质：}对 $L_1$ 中含 $\dot\rho,\dot\varphi$ 的项作分部积分，
+\[L_1=\frac{\mathrm{d}}{\mathrm{d}t}\!\left(m\dot{\bar r}\rho+m\bar r^2\dot{\bar\phi}\varphi\right)-\left[m\ddot{\bar r}-m\bar r\dot{\bar\phi}^2+V'(\bar r)\right]\rho-\frac{\mathrm{d}}{\mathrm{d}t}\!\left(m\bar r^2\dot{\bar\phi}\right)\varphi.\]
+因为背景解 $(\bar r(t),\bar\phi(t))$ 满足欧拉-拉格朗日方程：
+\[m\ddot{\bar r}-m\bar r\dot{\bar\phi}^2+V'(\bar r)=0,\qquad \frac{\mathrm{d}}{\mathrm{d}t}\!\left(m\bar r^2\dot{\bar\phi}\right)=0,\]
+故 $L_1$ 退化为纯时间全导数，一阶作用量仅包含边界项：
+\[\boxed{S_1=\int_{t_1}^{t_2}L_1\,\mathrm{d}t=\left.\left(m\dot{\bar r}\rho+m\bar r^2\dot{\bar\phi}\varphi\right)\right|_{t_1}^{t_2}.}\]
+在固定端点条件 $\rho(t_1)=\rho(t_2)=0$、$\varphi(t_1)=\varphi(t_2)=0$ 下，$S_1=0$。
+
+\textbf{二次拉格朗日量：}
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\dot{\bar\phi}\rho\dot\varphi+\frac{1}{2}\left[m\dot{\bar\phi}^2-V''(\bar r)\right]\rho^2.}\]
+注意其中的交叉耦合项 $2m\bar r\dot{\bar\phi}\rho\dot\varphi$ 源于角动量守恒（及转动参考系中的科里奥利效应），且 $L_2$ 仍不显含 $\varphi$，因此扰动角动量 $\delta J=\frac{\partial L_2}{\partial\dot\varphi}=m\bar r^2\dot\varphi+2m\bar r\dot{\bar\phi}\rho$ 依然守恒。
+\end{solution}
+
+% Source PDF pages: [161]
+\begin{problem}{例题 9-4}{ex-9-4}
+考虑摆长为 $l$、摆球质量为 $m$ 的平面单摆。求其平衡位置并分析稳定性；对于最低点附近的扰动 $\theta=\varphi$，求二次拉格朗日量并讨论高阶修正。
+\end{problem}
+\begin{solution}
+取摆角 $\theta$ 为相对竖直向下方向的角度，并取最低点处势能为零，则拉格朗日量为
+\[L=\frac{1}{2}ml^2\dot\theta^2-V(\theta),\qquad V(\theta)=mgl(1-\cos\theta).\]
+
+\textbf{平衡位置与稳定性：}求势能的一阶和二阶导数：
+\[V'(\theta)=mgl\sin\theta,\qquad V''(\theta)=mgl\cos\theta.\]
+由平衡条件 $V'(\theta)=0$ 得两个物理上不等价的平衡位置（模 $2\pi$）：
+\begin{itemize}
+  \item $\bar\theta=0$（最低点）：$V''(0)=mgl>0$，势能取极小值，为\textbf{稳定平衡位置}；
+  \item $\bar\theta=\pi$（最高点）：$V''(\pi)=-mgl<0$，势能取极大值，为\textbf{不稳定平衡位置}。
+\end{itemize}
+
+\textbf{最低点附近的扰动展开与二次拉格朗日量：}令 $\theta=\varphi$（$|\varphi|\ll 1$），利用
+\[\cos\varphi=1-\frac{\varphi^2}{2!}+\frac{\varphi^4}{4!}-\frac{\varphi^6}{6!}+\cdots,\]
+将拉格朗日量展开为
+\[L=\frac{1}{2}ml^2\dot\varphi^2-\frac{1}{2}mgl\varphi^2+\frac{1}{24}mgl\varphi^4-\frac{1}{720}mgl\varphi^6+\cdots.\]
+因此二次拉格朗日量为
+\[\boxed{L_2=\frac{1}{2}ml^2\dot\varphi^2-\frac{1}{2}mgl\varphi^2,}\]
+对应固有简谐振动角频率 $\omega_0=\sqrt{g/l}$，周期 $T_0=2\pi\sqrt{l/g}$。
+
+\textbf{高阶修正讨论：}保留至四阶非谐项，拉格朗日量为 $L\simeq L_2+\frac{1}{24}mgl\varphi^4$，对应的等效高阶势能为 $V_4=-\frac{1}{24}mgl\varphi^4<0$，表明恢复力比线性胡克恢复力更弱（“软”非线性势）。对应的运动方程为
+\[\ddot\varphi+\omega_0^2\varphi-\frac{\omega_0^2}{6}\varphi^3=0.\]
+由于势能为偶函数，奇数阶项全部为零，因此平衡位置不发生偏移，振幅为 $\varphi_0$ 时的首阶频率修正出现在 $\varphi_0^2$ 阶（可通过庞加莱-林德施泰特微扰法或精确椭圆积分展开得到）：
+\[\omega\approx\omega_0\left(1-\frac{\varphi_0^2}{16}\right),\qquad T\approx 2\pi\sqrt{\frac{l}{g}}\left(1+\frac{\varphi_0^2}{16}\right).\]
+可见单摆振幅增大时，振动频率略有减小、周期略有变长，不再严格等时。
+\end{solution}
+
+% Source PDF pages: [161, 162, 163]
+\begin{problem}{例题 9-5}{ex-9-5}
+如图所示，质量为 $m$ 的粒子在半径为 $R$ 的光滑圆环上运动，圆环中心的水平高度固定，在外界驱动下绕竖直中心轴以恒定角速度 $\omega$ 转动。以粒子与竖直向下方向的夹角 $\theta$ 为广义坐标。求粒子的拉格朗日量、有效势能及稳定平衡位置，求稳定平衡位置附近扰动的二次拉格朗日量，并讨论随 $\omega$ 变化发生的自发对称性破缺。
+\begin{center}\input{figures/chapter9/fig_ex_9_5.tex}\end{center}
+\end{problem}
+\begin{solution}
+取圆环中心为坐标原点，$z$ 轴竖直向上。粒子的直角坐标为
+\[x=R\sin\theta\cos(\omega t),\qquad y=R\sin\theta\sin(\omega t),\qquad z=-R\cos\theta.\]
+对时间求导可得速度平方：
+\[v^2=\dot x^2+\dot y^2+\dot z^2=R^2\left(\dot\theta^2+\omega^2\sin^2\theta\right).\]
+以圆环中心所在水平面为重力势能零点，重力势能为 $V_g=-mgR\cos\theta$。因此粒子的拉格朗日量与有效势能分别为：
+\[\boxed{L=\frac{1}{2}mR^2\dot\theta^2+\frac{1}{2}mR^2\omega^2\sin^2\theta+mgR\cos\theta,}\]
+\[\boxed{V_{\mathrm{eff}}(\theta)=-\frac{1}{2}mR^2\omega^2\sin^2\theta-mgR\cos\theta.}\]
+
+\textbf{平衡位置与稳定性分析：}求 $V_{\mathrm{eff}}(\theta)$ 的一阶、二阶导数：
+\[V'_{\mathrm{eff}}(\theta)=mR\sin\theta\left(g-R\omega^2\cos\theta\right),\]
+\[V''_{\mathrm{eff}}(\theta)=mgR\cos\theta-mR^2\omega^2\cos(2\theta).\]
+令 $V'_{\mathrm{eff}}(\theta)=0$，定义临界角速度 $\omega_c=\sqrt{g/R}$。分两种情形讨论：
+
+\begin{enumerate}
+  \item \textbf{当 $\omega\le\omega_c$（即 $R\omega^2\le g$）时：}方程 $g-R\omega^2\cos\theta=0$ 在 $(0,\pi)$ 内无解，仅有 $\bar\theta=0$ 与 $\bar\theta=\pi$ 两个平衡位置。
+  \begin{itemize}
+    \item $\bar\theta=\pi$：$V''_{\mathrm{eff}}(\pi)=-mR(g+R\omega^2)<0$，不稳定。
+    \item $\bar\theta=0$：$V''_{\mathrm{eff}}(0)=mR(g-R\omega^2)$。当 $\omega<\omega_c$ 时 $V''_{\mathrm{eff}}(0)>0$，为唯一稳定平衡位置；当 $\omega=\omega_c$ 时 $V''_{\mathrm{eff}}(0)=0$，进一步展开至四阶得 $V_{\mathrm{eff}}(\theta)\approx -mgR+\frac{1}{8}mgR\theta^4$，四阶系数为正，故 $\bar\theta=0$ 仍为稳定平衡位置。
+  \end{itemize}
+  在 $\bar\theta=0$ 附近记 $\theta=\varphi$，二次拉格朗日量为：
+  \[\boxed{L_2=\frac{1}{2}mR^2\dot\varphi^2-\frac{1}{2}mR(g-R\omega^2)\varphi^2\qquad (\omega\le\omega_c).}\]
+  当 $\omega<\omega_c$ 时小振动角频率为 $\Omega=\sqrt{\frac{g}{R}-\omega^2}$；当 $\omega\to\omega_c^-$ 时 $\Omega\to 0$（临界慢化）。
+
+  \item \textbf{当 $\omega>\omega_c$（即 $R\omega^2>g$）时：}此时 $\bar\theta=0$ 处 $V''_{\mathrm{eff}}(0)=mR(g-R\omega^2)<0$ 变为局部极大（不稳定），$\bar\theta=\pi$ 仍不稳定，同时出现两个新的对称平衡位置 $\bar\theta=\pm\theta_0$，满足
+  \[\cos\theta_0=\frac{g}{R\omega^2}=\frac{\omega_c^2}{\omega^2}\qquad \left(0<\theta_0<\frac{\pi}{2}\right).\]
+  检验稳定性：
+  \[V''_{\mathrm{eff}}(\pm\theta_0)=mgR\cos\theta_0-mR^2\omega^2(2\cos^2\theta_0-1)=mR^2\omega^2\sin^2\theta_0=mR^2\omega^2\left(1-\frac{g^2}{R^2\omega^4}\right)>0,\]
+  故 $\bar\theta=\pm\theta_0$ 均为稳定平衡位置。在 $\bar\theta=\pm\theta_0$ 附近记 $\theta=\pm\theta_0+\varphi$，二次拉格朗日量为：
+  \[\boxed{L_2=\frac{1}{2}mR^2\dot\varphi^2-\frac{1}{2}mR^2\omega^2\left(1-\frac{g^2}{R^2\omega^4}\right)\varphi^2\qquad (\omega>\omega_c),}\]
+  小振动角频率为 $\Omega=\sqrt{\omega^2-\frac{g^2}{R^2\omega^2}}$。
+\end{enumerate}
+
+\textbf{自发对称性破缺讨论：}有效势能 $V_{\mathrm{eff}}(\theta)$ 严格满足 $\mathbb{Z}_2$ 反射对称性 $\theta\to -\theta$。在 $\theta=0$ 附近将 $V_{\mathrm{eff}}$ 展开至四阶：
+\[V_{\mathrm{eff}}(\theta)\approx -mgR+\frac{1}{2}mR^2(\omega_c^2-\omega^2)\theta^2+\frac{1}{24}mR^2(4\omega^2-\omega_c^2)\theta^4.\]
+当 $\omega<\omega_c$ 时，二次项系数为正，有效势能为单阱，唯一基态 $\bar\theta=0$ 保持 $\mathbb{Z}_2$ 对称性；当 $\omega$ 越过临界值 $\omega_c$ 时，二次项系数变号，原对称点 $\theta=0$ 失稳变为势垒顶，两侧出现一对简并的极小值 $\pm\theta_0$（双阱势，即超临界叉式分岔）。系统在实际平衡中必须且只能选取 $+\theta_0$ 或 $-\theta_0$ 之一，基态不再具备原有的 $\mathbb{Z}_2$ 对称性，这就是典型的\textbf{自发对称性破缺}（亦是朗道二级相变的经典力学模型）。
+\end{solution}
+
+% Source PDF pages: [164, 80]
+\begin{problem}{例题 9-6}{ex-9-6}
+考虑平面双摆：两根无质量杆长分别为 $l_1,l_2$，两摆球质量分别为 $m_1,m_2$，摆角 $\theta_1,\theta_2$ 均相对竖直向下方向定义。其平衡位形为 $\bar\theta_1=\bar\theta_2=0$。记扰动为 $\theta_1=\varphi_1$、$\theta_2=\varphi_2$，求二次拉格朗日量及其动能、势能系数矩阵。
+\end{problem}
+\begin{solution}
+取悬挂点为原点，$x$ 轴水平向右，$y$ 轴竖直向上。两摆球的直角坐标为
+\[x_1=l_1\sin\theta_1,\qquad y_1=-l_1\cos\theta_1,\]
+\[x_2=l_1\sin\theta_1+l_2\sin\theta_2,\qquad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+求导并计算动能与重力势能：
+\begin{align*}
+T&=\frac{1}{2}m_1(\dot x_1^2+\dot y_1^2)+\frac{1}{2}m_2(\dot x_2^2+\dot y_2^2) \\
+&=\frac{1}{2}(m_1+m_2)l_1^2\dot\theta_1^2+\frac{1}{2}m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2), \\
+V&=m_1gy_1+m_2gy_2=-(m_1+m_2)gl_1\cos\theta_1-m_2gl_2\cos\theta_2.
+\end{align*}
+在平衡位形 $\bar\theta_1=\bar\theta_2=0$ 附近设 $\theta_1=\varphi_1$、$\theta_2=\varphi_2$，保留至扰动二阶项（$\cos(\varphi_1-\varphi_2)\approx 1$，$\cos\varphi_i\approx 1-\frac{1}{2}\varphi_i^2$，并略去常数势能项）：
+\[\boxed{L_2=\frac{1}{2}(m_1+m_2)l_1^2\dot\varphi_1^2+\frac{1}{2}m_2l_2^2\dot\varphi_2^2+m_2l_1l_2\dot\varphi_1\dot\varphi_2-\frac{1}{2}(m_1+m_2)gl_1\varphi_1^2-\frac{1}{2}m_2gl_2\varphi_2^2.}\]
+将其写成矩阵形式 $L_2=\frac{1}{2}\dot{\boldsymbol\varphi}^{\mathsf{T}}G\dot{\boldsymbol\varphi}-\frac{1}{2}\boldsymbol\varphi^{\mathsf{T}}W\boldsymbol\varphi$，其中 $\boldsymbol\varphi=(\varphi_1,\varphi_2)^{\mathsf{T}}$，动能（质量）矩阵 $G$ 与势能（刚度）矩阵 $W$ 分别为：
+\[\boxed{G=\begin{pmatrix}(m_1+m_2)l_1^2 & m_2l_1l_2 \\ m_2l_1l_2 & m_2l_2^2\end{pmatrix},\qquad W=\begin{pmatrix}(m_1+m_2)gl_1 & 0 \\ 0 & m_2gl_2\end{pmatrix}.}\]
+可见两矩阵均对称正定（$\det G=m_1m_2l_1^2l_2^2>0$，$\det W=m_2(m_1+m_2)g^2l_1l_2>0$），从而保证平衡位形稳定且简正频率均为正实数。
+\end{solution}
+
+% Source PDF pages: [165]
+\begin{problem}{例题 9-7}{ex-9-7}
+质量为 $m$ 的粒子在二维平面上运动，取极坐标，势能为
+\[V(r,\phi)=\left(-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4\right)\cos^2\phi,\qquad \mu,\lambda>0.\]
+求粒子的平衡位置并讨论稳定性，求稳定平衡位置附近扰动的二次拉格朗日量及动能、势能系数矩阵。
+\end{problem}
+\begin{solution}
+极坐标下拉格朗日量为 $L=\frac{m}{2}(\dot r^2+r^2\dot\phi^2)-V(r,\phi)$。求势能的一阶偏导数：
+\[\frac{\partial V}{\partial r}=r(-\mu^2+\lambda^2 r^2)\cos^2\phi=0,\]
+\[\frac{\partial V}{\partial\phi}=-\left(-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4\right)\sin(2\phi)=0.\]
+
+\textbf{平衡位置与稳定性分析：}由上述方程组得以下三类平衡位置：
+\begin{enumerate}
+  \item \textbf{原点 $r=0$：}改用直角坐标 $x=r\cos\phi,y=r\sin\phi$ 可消除极坐标奇异性，势能为
+  \[V(x,y)=-\frac{\mu^2}{2}x^2+\frac{\lambda^2}{4}x^2(x^2+y^2).\]
+  在 $(0,0)$ 附近沿 $x$ 方向 $V(x,0)=-\frac{\mu^2}{2}x^2+\frac{\lambda^2}{4}x^4<0$（$0<|x|<\frac{\sqrt{2}\mu}{\lambda}$），故原点\textbf{不稳定}。
+  \item \textbf{整个 $y$ 轴（$\cos\phi=0$，即 $\phi=\frac{\pi}{2},\frac{3\pi}{2}$，$r>0$）：}此处 $V(0,y)=0$。在 $x=0$ 处沿 $x$ 方向二阶导为 $\left.\frac{\partial^2V}{\partial x^2}\right|_{x=0}=-\mu^2+\frac{\lambda^2}{2}y^2$：
+  \begin{itemize}
+    \item 当 $0<|y|<\frac{\sqrt{2}\mu}{\lambda}$ 时，$\frac{\partial^2V}{\partial x^2}<0$，\textbf{不稳定}；
+    \item 当 $|y|>\frac{\sqrt{2}\mu}{\lambda}$ 时，$\frac{\partial^2V}{\partial x^2}>0$，但沿 $y$ 方向势能恒为零，为非孤立的\textbf{中性（随遇）平衡}线，而非严格稳定平衡。
+  \end{itemize}
+  \item \textbf{对称双点 $(r,\phi)=\left(\frac{\mu}{\lambda},0\right)$ 与 $\left(\frac{\mu}{\lambda},\pi\right)$（对应直角坐标 $\left(\pm\frac{\mu}{\lambda},0\right)$）：}满足 $\sin\phi=0$ 且 $r=\frac{\mu}{\lambda}$，此时 $V=-\frac{\mu^4}{4\lambda^2}$ 为全局最小值。计算二阶偏导数（在 $r=\frac{\mu}{\lambda}$，$\cos^2\phi=1$，$\sin\phi=0$ 处）：
+  \begin{align*}
+  \frac{\partial^2V}{\partial r^2}&=(-\mu^2+3\lambda^2 r^2)\cos^2\phi=2\mu^2>0, \\
+  \frac{\partial^2V}{\partial r\partial\phi}&=-r(-\mu^2+\lambda^2 r^2)\sin(2\phi)=0, \\
+  \frac{\partial^2V}{\partial\phi^2}&=-2\left(-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4\right)\cos(2\phi)=-2\left(-\frac{\mu^4}{4\lambda^2}\right)=\frac{\mu^4}{2\lambda^2}>0.
+  \end{align*}
+  海森矩阵对角正定，故两个\textbf{稳定平衡位置}为：
+  \[\boxed{(\bar r,\bar\phi)=\left(\frac{\mu}{\lambda},\,0\right)\quad\mbox{\songti 和}\quad\left(\frac{\mu}{\lambda},\,\pi\right).}\]
+\end{enumerate}
+
+\textbf{稳定平衡位置附近的二次拉格朗日量与系数矩阵：}在任一稳定平衡位置附近设 $r=\frac{\mu}{\lambda}+\rho$、$\phi=\bar\phi+\varphi$（$\bar\phi=0$ 或 $\pi$），保留至扰动二阶项（略去常数势能 $-\frac{\mu^4}{4\lambda^2}$）：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\frac{\mu^2}{\lambda^2}\dot\varphi^2\right)-\mu^2\rho^2-\frac{\mu^4}{4\lambda^2}\varphi^2.}\]
+在广义扰动坐标 $(\rho,\varphi)^{\mathsf{T}}$ 下，动能矩阵 $G$ 与势能矩阵 $W$ 分别为：
+\[\boxed{G=\begin{pmatrix}m & 0 \\ 0 & \frac{m\mu^2}{\lambda^2}\end{pmatrix},\qquad W=\begin{pmatrix}2\mu^2 & 0 \\ 0 & \frac{\mu^4}{2\lambda^2}\end{pmatrix}.}\]
+两自由度已自然解耦，微振动固有频率为 $\omega_\rho=\sqrt{\frac{2\mu^2}{m}}$，$\omega_\varphi=\sqrt{\frac{\mu^2}{2m}}$。
+\end{solution}
+
+% Source PDF pages: [166]
+\begin{problem}{例题 9-8}{ex-9-8}
+考虑开普勒问题在轨道平面上的拉格朗日量
+\[L=\frac m2(\dot r^2+r^2\dot\phi^2)+\frac{\alpha}{r},\qquad\alpha>0.\]
+已知匀速圆周运动背景 $\bar r=\frac{J^2}{m\alpha}$、$\bar\phi(t)=\frac{m\alpha^2}{J^3}t$。记 $r=\bar r+\rho$、$\phi=\bar\phi+\varphi$，求扰动的二次拉格朗日量、运动积分及径向扰动有效势能，分析圆轨道在小扰动下的稳定性与轨道形状。
+\end{problem}
+\begin{solution}
+记圆轨道背景角频率为 $\omega=\dot{\bar\phi}=\frac{m\alpha^2}{J^3}=\frac{J}{m\bar r^2}$。对开普勒势 $V(r)=-\frac{\alpha}{r}$，有
+\[V'(\bar r)=\frac{\alpha}{\bar r^2}=m\bar r\omega^2,\qquad V''(\bar r)=-\frac{2\alpha}{\bar r^3}=-2m\omega^2.\]
+因此
+\[m\omega^2-V''(\bar r)=3m\omega^2=\frac{3\alpha}{\bar r^3}.\]
+
+\textbf{二次拉格朗日量：}直接应用例题 9-3 的一般结果，得
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\omega\rho\dot\varphi+\frac{3}{2}m\omega^2\rho^2.}\]
+
+\textbf{运动积分：}
+\begin{enumerate}
+  \item $L_2$ 不显含 $\varphi$，故共轭扰动角动量守恒：
+  \[\boxed{\delta J=\frac{\partial L_2}{\partial\dot\varphi}=m\bar r^2\dot\varphi+2m\bar r\omega\rho=\mathrm{const},}\]
+  它正是总角动量 $mr^2\dot\phi$ 的一阶扰动。由此解出 $\dot\varphi=\frac{\delta J}{m\bar r^2}-\frac{2\omega}{\bar r}\rho$。
+  \item $L_2$ 不显含时间 $t$，故扰动能量守恒：
+  \[\boxed{E_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)-\frac{3}{2}m\omega^2\rho^2=\mathrm{const}.}\]
+\end{enumerate}
+
+\textbf{径向扰动有效势能：}将 $\dot\varphi=\frac{\delta J}{m\bar r^2}-\frac{2\omega}{\bar r}\rho$ 代入 $E_2$，得
+\[E_2=\frac{m}{2}\dot\rho^2+\frac{m\bar r^2}{2}\left(\frac{\delta J}{m\bar r^2}-\frac{2\omega}{\bar r}\rho\right)^2-\frac{3}{2}m\omega^2\rho^2=\frac{m}{2}\dot\rho^2+V_{\mathrm{eff},2}(\rho),\]
+其中径向扰动有效势能为：
+\[\boxed{V_{\mathrm{eff},2}(\rho)=\frac{1}{2}m\omega^2\rho^2-\frac{2\omega\delta J}{\bar r}\rho+\frac{(\delta J)^2}{2m\bar r^2}=\frac{1}{2}m\omega^2\left(\rho-\frac{2\delta J}{m\bar r\omega}\right)^2-\frac{3(\delta J)^2}{2m\bar r^2}.}\]
+（当扰动不改变角动量即 $\delta J=0$ 时，退化为 $V_{\mathrm{eff},2}(\rho)=\frac{1}{2}m\omega^2\rho^2=\frac{\alpha}{2\bar r^3}\rho^2$，与例题 9-1 一致。）
+
+\textbf{稳定性与轨道形状：}由 $E_2$ 得径向扰动方程
+\[\ddot\rho+\omega^2\rho=\frac{2\omega\delta J}{m\bar r}.\]
+因为二次项系数 $\frac{1}{2}m\omega^2>0$，径向微振动频率 $\omega_r=\omega$ 为实数，故圆轨道在小扰动下\textbf{稳定}（若 $\delta J\neq 0$，振动中心平移 $\Delta\bar r=\frac{2\delta J}{m\bar r\omega}=\frac{2J\delta J}{m\alpha}$，恰为角动量变为 $J+\delta J$ 后的新圆轨道半径增量）。
+
+取 $\delta J=0$（或相对于新圆轨道半径 $\bar r+\Delta\bar r$），一般解为
+\[\rho(t)=A\cos(\omega t+\delta),\qquad \varphi(t)=-\frac{2A}{\bar r}\sin(\omega t+\delta)+\varphi_0\qquad (A\ll\bar r).\]
+由于 $\phi\approx\omega t$，记 $e=A/\bar r\ll 1$，轨道方程可写为
+\[r(\phi)\approx\bar r\bigl[1+e\cos(\phi-\phi_0)\bigr].\]
+这正是小偏心率椭圆轨道 $r=\frac{p}{1-e\cos(\phi-\phi_0)}$ 的一阶近似；且因 $\omega_r=\omega$，径向振动与公转严格同步，轨道闭合而不进动。
+\end{solution}
+
+% Source PDF pages: [167]
+\begin{problem}{例题 9-9}{ex-9-9}
+考虑摆球质量为 $m$、摆杆长为 $l$ 的球面摆，忽略摆杆质量。取球面角坐标 $\{\theta,\phi\}$，$\theta$ 为与竖直向下方向的夹角，拉格朗日量为
+\[L=\frac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta.\]
+求运动常数及 $\theta$ 运动的有效势能；分别对最低点平衡位形和匀速圆周运动背景求扰动的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+\textbf{运动常数与有效势能：}由于 $L$ 不显含方位角 $\phi$ 与时间 $t$，系统有两个运动常数——竖直角动量分量 $J_z$ 与总机械能 $E$：
+\[\boxed{J_z=\frac{\partial L}{\partial\dot\phi}=ml^2\sin^2\theta\,\dot\phi=\mathrm{const},\qquad E=\frac{1}{2}ml^2\dot\theta^2+\frac{J_z^2}{2ml^2\sin^2\theta}-mgl\cos\theta=\mathrm{const}.}\]
+由此得到 $\theta$ 运动的有效势能为：
+\[\boxed{V_{\mathrm{eff}}(\theta)=\frac{J_z^2}{2ml^2\sin^2\theta}-mgl\cos\theta.}\]
+
+\textbf{（1）最低点平衡位形 $\theta=0$ 附近的二次拉格朗日量：}由于球坐标在 $\theta=0$ 处存在坐标奇异性（$\phi$ 无定义），改用摆球在水平面的投影坐标 $(x,y)$ 作为广义坐标。此时 $z=-\sqrt{l^2-x^2-y^2}=-l+\frac{x^2+y^2}{2l}+\mathcal{O}(4)$，$\dot z=\mathcal{O}(2)$，故略去常数势能后二次拉格朗日量为：
+\[\boxed{L_2=\frac{1}{2}m(\dot x^2+\dot y^2)-\frac{mg}{2l}(x^2+y^2).}\]
+这对应两个独立、同频（$\omega_0=\sqrt{g/l}$）的一维简谐振子，小振动轨道为水平投影上的椭圆（含直线与圆）。
+
+\textbf{（2）匀速圆周运动背景（圆锥摆）附近的二次拉格朗日量：}设背景解为 $\theta=\bar\theta\in(0,\pi/2)$、$\dot{\bar\phi}=\omega=\mathrm{const}$。由平衡条件 $V'_{\mathrm{eff}}(\bar\theta)=0$ 得：
+\[-\frac{J_z^2\cos\bar\theta}{ml^2\sin^3\bar\theta}+mgl\sin\bar\theta=0 \implies \cos\bar\theta=\frac{g}{l\omega^2}\qquad \left(\omega>\sqrt{\frac{g}{l}}\right).\]
+记扰动为 $\theta=\bar\theta+\vartheta$、$\phi=\bar\phi+\varphi$，利用
+\[\sin^2(\bar\theta+\vartheta)=\sin^2\bar\theta+\sin(2\bar\theta)\vartheta+\cos(2\bar\theta)\vartheta^2+\mathcal{O}(\vartheta^3),\]
+\[\cos(\bar\theta+\vartheta)=\cos\bar\theta-\sin\bar\theta\,\vartheta-\frac{1}{2}\cos\bar\theta\,\vartheta^2+\mathcal{O}(\vartheta^3),\]
+将 $L$ 展开至二阶（一阶项因背景满足运动方程而仅剩全导数），得
+\[L_2=\frac{1}{2}ml^2\left(\dot\vartheta^2+\sin^2\bar\theta\,\dot\varphi^2\right)+ml^2\omega\sin(2\bar\theta)\vartheta\dot\varphi+\frac{1}{2}ml^2\left[\omega^2\cos(2\bar\theta)-\frac{g}{l}\cos\bar\theta\right]\vartheta^2.\]
+利用 $\frac{g}{l}=\omega^2\cos\bar\theta$ 化简 $\vartheta^2$ 的系数：
+\[\omega^2\cos(2\bar\theta)-\frac{g}{l}\cos\bar\theta=\omega^2(2\cos^2\bar\theta-1)-\omega^2\cos^2\bar\theta=-\omega^2\sin^2\bar\theta.\]
+故圆锥摆背景下的二次拉格朗日量为：
+\[\boxed{L_2=\frac{1}{2}ml^2\left(\dot\vartheta^2+\sin^2\bar\theta\,\dot\varphi^2\right)+ml^2\omega\sin(2\bar\theta)\vartheta\dot\varphi-\frac{1}{2}ml^2\omega^2\sin^2\bar\theta\,\vartheta^2.}\]
+（附注：利用 $\delta J_z=ml^2\sin^2\bar\theta\,\dot\varphi+ml^2\omega\sin(2\bar\theta)\vartheta=0$ 消去 $\dot\varphi$ 后，可得极角微振动有效频率 $\omega_\theta=\omega\sqrt{1+3\cos^2\bar\theta}>0$，表明圆锥摆在小扰动下稳定。）
+\end{solution}
+
+% Source PDF pages: [168]
+\begin{problem}{例题 9-10}{ex-9-10}
+质量为 $m$ 的粒子在二维平面中心势场
+\[V(r)=-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4,\qquad \mu,\lambda>0\]
+中运动。取极坐标，分析匀速圆周运动的背景；对一般背景 $\bar r(t),\bar\phi(t)$ 令 $r=\bar r+\rho$、$\phi=\bar\phi+\varphi$，求扰动的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+对中心势 $V(r)=-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4$，其一阶与二阶导数为
+\[V'(r)=-\mu^2 r+\lambda^2 r^3,\qquad V''(r)=-\mu^2+3\lambda^2 r^2.\]
+
+\textbf{匀速圆周运动背景分析：}设粒子以半径 $\bar r$、角频率 $\omega$ 做匀速圆周运动，角动量为 $J=m\bar r^2\omega$。径向力平衡条件为
+\[m\bar r\omega^2=V'(\bar r)=-\mu^2\bar r+\lambda^2\bar r^3 \implies m\omega^2=\lambda^2\bar r^2-\mu^2.\]
+由于 $m\omega^2\ge 0$，圆轨道存在的条件为：
+\[\boxed{\bar r\ge\frac{\mu}{\lambda},\qquad \omega=\sqrt{\frac{\lambda^2\bar r^2-\mu^2}{m}},\qquad J=\bar r^2\sqrt{m(\lambda^2\bar r^2-\mu^2)}.}\]
+当 $\bar r=\frac{\mu}{\lambda}$ 时 $\omega=0,J=0$，对应势阱底部的静止平衡圆。检验圆轨道的径向稳定性，计算有效势能 $V_{\mathrm{eff}}(r)=V(r)+\frac{J^2}{2mr^2}$ 的二阶导数：
+\[V''_{\mathrm{eff}}(\bar r)=V''(\bar r)+\frac{3J^2}{m\bar r^4}=(-\mu^2+3\lambda^2\bar r^2)+3(\lambda^2\bar r^2-\mu^2)=6\lambda^2\bar r^2-4\mu^2.\]
+在 $\bar r\ge\frac{\mu}{\lambda}$ 的整个存在区间内，都有 $V''_{\mathrm{eff}}(\bar r)\ge 2\mu^2>0$，故所有匀速圆周运动背景均\textbf{稳定}，径向微振动频率为 $\omega_r=\sqrt{\frac{6\lambda^2\bar r^2-4\mu^2}{m}}$。
+
+\textbf{一般背景下的二次拉格朗日量：}将 $V''(\bar r)=-\mu^2+3\lambda^2\bar r^2$ 直接代入例题 9-3 的一般公式，得：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\dot{\bar\phi}\rho\dot\varphi+\frac{1}{2}\left(m\dot{\bar\phi}^2+\mu^2-3\lambda^2\bar r^2\right)\rho^2.}\]
+特别地，当背景为上述匀速圆周运动（$m\dot{\bar\phi}^2=\lambda^2\bar r^2-\mu^2$）时，上式简化为
+\[L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\omega\rho\dot\varphi-\lambda^2\bar r^2\rho^2.\]
+\end{solution}
+
+\section{课后习题}
+% Source PDF pages: [168, 157]
+\begin{problem}{习题 9-1}{hw-9-1}
+某单自由度系统拉格朗日量为 $L(t,q,\dot q)$，已知 $\bar q(t)$ 是运动方程的某个解。记扰动为 $q=\bar q+\delta q$，将 $q$ 的运动方程展开至 $\delta q$ 的线性阶，证明其与扰动的二次拉格朗日量变分得到的运动方程相同。二次拉格朗日量可写成
+\[L_2=\frac12G(\delta\dot q)^2-\frac12W(\delta q)^2,\quad
+G=\left.\frac{\partial^2L}{\partial\dot q^2}\right|_{\bar q},\quad
+W=-\left.\frac{\partial^2L}{\partial q^2}\right|_{\bar q}+\frac{\mathrm d}{\mathrm dt}\left.\frac{\partial^2L}{\partial\dot q\,\partial q}\right|_{\bar q}.\]
+\end{problem}
+\begin{solution}
+为简洁起见，将各阶偏导数在背景解 $\bar q(t)$ 处的值记作 $L_q,L_{\dot q},L_{qq},L_{\dot q q},L_{\dot q\dot q}$。背景解 $\bar q(t)$ 满足欧拉-拉格朗日方程：
+\[\frac{\mathrm{d}}{\mathrm{d}t}L_{\dot q}-L_q=0.\]
+
+\textbf{第一步：直接线性化运动方程。}将 $q=\bar q+\delta q$、$\dot q=\dot{\bar q}+\delta\dot q$ 代入 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0$，展开至 $\delta q,\delta\dot q$ 的一阶项：
+\[\frac{\mathrm{d}}{\mathrm{d}t}\left(L_{\dot q}+L_{\dot q\dot q}\delta\dot q+L_{\dot q q}\delta q\right)-\left(L_q+L_{q\dot q}\delta\dot q+L_{qq}\delta q\right)=0.\]
+利用背景运动方程 $\frac{\mathrm{d}}{\mathrm{d}t}L_{\dot q}-L_q=0$ 以及混合偏导相等 $L_{\dot q q}=L_{q\dot q}$，交叉项 $L_{\dot q q}\delta\dot q$ 与 $-L_{q\dot q}\delta\dot q$ 恰好相消，得线性化扰动方程：
+\[\frac{\mathrm{d}}{\mathrm{d}t}\left(L_{\dot q\dot q}\delta\dot q\right)+\left(\frac{\mathrm{d}L_{\dot q q}}{\mathrm{d}t}-L_{qq}\right)\delta q=0.\]
+代入题给定义 $G=L_{\dot q\dot q}$、$W=-L_{qq}+\frac{\mathrm{d}}{\mathrm{d}t}L_{\dot q q}$，即
+\[\boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(G\,\delta\dot q\right)+W\,\delta q=0.}\]
+
+\textbf{第二步：由二次拉格朗日量变分。}将 $L(t,\bar q+\delta q,\dot{\bar q}+\delta\dot q)$ 泰勒展开至二阶：
+\[L=L(\bar q)+L_q\delta q+L_{\dot q}\delta\dot q+\frac{1}{2}L_{\dot q\dot q}(\delta\dot q)^2+L_{\dot q q}\delta\dot q\delta q+\frac{1}{2}L_{qq}(\delta q)^2+\mathcal{O}(3).\]
+一阶项 $L_q\delta q+L_{\dot q}\delta\dot q=\frac{\mathrm{d}}{\mathrm{d}t}(L_{\dot q}\delta q)-\bigl(\frac{\mathrm{d}}{\mathrm{d}t}L_{\dot q}-L_q\bigr)\delta q=\frac{\mathrm{d}}{\mathrm{d}t}(L_{\dot q}\delta q)$ 为时间全导数。对二阶项中的交叉项作分部积分：
+\[L_{\dot q q}\delta\dot q\delta q=\frac{\mathrm{d}}{\mathrm{d}t}\left[\frac{1}{2}L_{\dot q q}(\delta q)^2\right]-\frac{1}{2}\left(\frac{\mathrm{d}L_{\dot q q}}{\mathrm{d}t}\right)(\delta q)^2.\]
+舍去时间全导数后，二次拉格朗日量化为
+\[\boxed{L_2=\frac{1}{2}L_{\dot q\dot q}(\delta\dot q)^2-\frac{1}{2}\left(-L_{qq}+\frac{\mathrm{d}L_{\dot q q}}{\mathrm{d}t}\right)(\delta q)^2=\frac{1}{2}G(\delta\dot q)^2-\frac{1}{2}W(\delta q)^2.}\]
+以 $\delta q$ 为广义坐标，由 $L_2$ 写出欧拉-拉格朗日方程：
+\[\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L_2}{\partial(\delta\dot q)}-\frac{\partial L_2}{\partial(\delta q)}=0 \implies \frac{\mathrm{d}}{\mathrm{d}t}\left(G\,\delta\dot q\right)+W\,\delta q=0,\]
+与直接展开运动方程所得结果完全一致。证毕。
+\end{solution}
+
+% Source PDF pages: [168]
+\begin{problem}{习题 9-2}{hw-9-2}
+已知非相对论极限下拉格朗日量的一般形式为
+\[L=\frac12G_{ab}\dot q^a\dot q^b+X_a\dot q^a+Y-V(q),\]
+其中 $G_{ab},X_a,Y$ 是广义坐标 $\{q^a\}$ 和时间 $t$ 的函数。记 $q^a=\bar q^a+\delta q^a$，求扰动 $\delta q^a$ 的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+采用爱因斯坦求和约定，因 $\dot q^a\dot q^b$ 对指标 $a,b$ 对称，不失一般性设 $G_{ab}=G_{ba}$。记偏导数 $\partial_c\equiv\frac{\partial}{\partial q^c}$，以下所有系数函数及其导数均在背景解 $\bar q(t)$ 处取值。
+
+将 $q^a=\bar q^a+\delta q^a$、$\dot q^a=\dot{\bar q}^a+\delta\dot q^a$ 代入各项并展开至二阶：
+\begin{enumerate}
+  \item \textbf{动能二次项：}
+  \begin{align*}
+  \left.\frac{1}{2}G_{ab}(q)\dot q^a\dot q^b\right|_2
+  &=\frac{1}{2}G_{ab}\delta\dot q^a\delta\dot q^b+(\partial_c G_{ab})\dot{\bar q}^a\delta\dot q^b\delta q^c+\frac{1}{4}(\partial_c\partial_d G_{ab})\dot{\bar q}^a\dot{\bar q}^b\delta q^c\delta q^d \\
+  &=\frac{1}{2}G_{ab}\delta\dot q^a\delta\dot q^b+(\partial_b G_{ac})\dot{\bar q}^c\delta\dot q^a\delta q^b+\frac{1}{4}(\partial_a\partial_b G_{cd})\dot{\bar q}^c\dot{\bar q}^d\delta q^a\delta q^b.
+  \end{align*}
+  \item \textbf{速度线性项：}
+  \[\left.X_a(q)\dot q^a\right|_2=(\partial_b X_a)\delta\dot q^a\delta q^b+\frac{1}{2}(\partial_b\partial_c X_a)\dot{\bar q}^a\delta q^b\delta q^c=(\partial_b X_a)\delta\dot q^a\delta q^b+\frac{1}{2}(\partial_a\partial_b X_c)\dot{\bar q}^c\delta q^a\delta q^b.\]
+  \item \textbf{势能与标量项：}
+  \[\left.\bigl[Y(q)-V(q)\bigr]\right|_2=\frac{1}{2}\partial_a\partial_b(Y-V)\delta q^a\delta q^b.\]
+\end{enumerate}
+
+将三部分合并，即得扰动 $\delta q^a$ 的二次拉格朗日量：
+\[\boxed{L_2=\frac{1}{2}G_{ab}\delta\dot q^a\delta\dot q^b+N_{ab}\delta\dot q^a\delta q^b+\frac{1}{2}M_{ab}\delta q^a\delta q^b,}\]
+其中系数矩阵分别为：
+\[\boxed{N_{ab}=(\partial_b G_{ac})\dot{\bar q}^c+\partial_b X_a,\qquad M_{ab}=\frac{1}{2}(\partial_a\partial_b G_{cd})\dot{\bar q}^c\dot{\bar q}^d+(\partial_a\partial_b X_c)\dot{\bar q}^c+\partial_a\partial_b(Y-V).}\]
+（进一步利用习题 9-3 的分部积分关系，还可将 $N_{ab}\delta\dot q^a\delta q^b$ 化为反对称磁型耦合项 $\frac{1}{2}F_{ab}\delta\dot q^a\delta q^b$ 并修正势能矩阵 $W_{ab}=\dot N_{(ab)}-M_{ab}$。）
+\end{solution}
+
+% Source PDF pages: [168, 158, 159]
+\begin{problem}{习题 9-3}{hw-9-3}
+（1）对于任意矩阵 $X_{ab}$，证明有分部积分关系
+\[X_{ab}\dot q^a q^b\simeq X_{[ab]}\dot q^a q^b-\frac12\dot X_{(ab)}q^a q^b,\]
+其中 $X_{(ab)}=\frac12(X_{ab}+X_{ba})$、$X_{[ab]}=\frac12(X_{ab}-X_{ba})$；符号 $\simeq$ 表示相差时间全导数。
+
+（2）利用（1）证明二次作用量
+\[S_2=\int\!\mathrm dt\left(\frac12G_{ab}\delta\dot q^a\delta\dot q^b+N_{ab}\delta\dot q^a\delta q^b+\frac12M_{ab}\delta q^a\delta q^b\right)\]
+可以通过分部积分写为 $\int\!\mathrm dt\bigl(\frac12G_{ab}\delta\dot q^a\delta\dot q^b+\frac12F_{ab}\delta\dot q^a\delta q^b-\frac12W_{ab}\delta q^a\delta q^b\bigr)$ 的形式，其中 $F$ 为反对称矩阵，$G,W$ 为对称矩阵。
+\end{problem}
+\begin{solution}
+\textbf{（1）证明：}任何矩阵 $X_{ab}$ 都可以唯一分解为对称部分与反对称部分之和：
+\[X_{ab}=X_{(ab)}+X_{[ab]}.\]
+于是
+\[X_{ab}\dot q^a q^b=X_{[ab]}\dot q^a q^b+X_{(ab)}\dot q^a q^b.\]
+对对称部分，利用 $X_{(ab)}=X_{(ba)}$ 及哑指标互换，有
+\[\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}X_{(ab)}q^a q^b\right)=\frac{1}{2}\dot X_{(ab)}q^a q^b+\frac{1}{2}X_{(ab)}(\dot q^a q^b+q^a\dot q^b)=\frac{1}{2}\dot X_{(ab)}q^a q^b+X_{(ab)}\dot q^a q^b.\]
+移项得
+\[X_{(ab)}\dot q^a q^b=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}X_{(ab)}q^a q^b\right)-\frac{1}{2}\dot X_{(ab)}q^a q^b\simeq -\frac{1}{2}\dot X_{(ab)}q^a q^b.\]
+代回原式即证：
+\[\boxed{X_{ab}\dot q^a q^b\simeq X_{[ab]}\dot q^a q^b-\frac{1}{2}\dot X_{(ab)}q^a q^b.}\]
+
+\textbf{（2）证明：}首先，在二次型 $\frac{1}{2}G_{ab}\delta\dot q^a\delta\dot q^b$ 与 $\frac{1}{2}M_{ab}\delta q^a\delta q^b$ 中，乘积 $\delta\dot q^a\delta\dot q^b$ 和 $\delta q^a\delta q^b$ 均关于指标 $a,b$ 对称，因此 $G_{ab}$ 与 $M_{ab}$ 的反对称部分对求和的贡献恒为零，故可直接将其替换为对称矩阵 $G_{(ab)}$ 与 $M_{(ab)}$。
+
+其次，对交叉项 $N_{ab}\delta\dot q^a\delta q^b$ 应用第（1）问的结果：
+\[N_{ab}\delta\dot q^a\delta q^b=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}N_{(ab)}\delta q^a\delta q^b\right)+N_{[ab]}\delta\dot q^a\delta q^b-\frac{1}{2}\dot N_{(ab)}\delta q^a\delta q^b.\]
+代入 $S_2$ 并舍去边界全导数项 $\left[\frac{1}{2}N_{(ab)}\delta q^a\delta q^b\right]_{t_1}^{t_2}$（在固定端点条件 $\delta q^a(t_1)=\delta q^a(t_2)=0$ 下严格为零），得
+\[S_2=\int\!\mathrm{d}t\left[\frac{1}{2}G_{(ab)}\delta\dot q^a\delta\dot q^b+\frac{1}{2}\bigl(2N_{[ab]}\bigr)\delta\dot q^a\delta q^b-\frac{1}{2}\bigl(\dot N_{(ab)}-M_{(ab)}\bigr)\delta q^a\delta q^b\right].\]
+定义
+\[\boxed{\tilde G_{ab}=G_{(ab)},\qquad F_{ab}=2N_{[ab]}=N_{ab}-N_{ba},\qquad W_{ab}=\dot N_{(ab)}-M_{(ab)},}\]
+则 $F_{ba}=-F_{ab}$ 为反对称矩阵，$\tilde G_{ab}$ 与 $W_{ab}$ 均为对称矩阵（记 $\tilde G$ 仍为 $G$），即得所证形式：
+\[\boxed{S_2=\int\!\mathrm{d}t\left(\frac{1}{2}G_{ab}\delta\dot q^a\delta\dot q^b+\frac{1}{2}F_{ab}\delta\dot q^a\delta q^b-\frac{1}{2}W_{ab}\delta q^a\delta q^b\right).}\]
+\end{solution}
+
+% Source PDF pages: [168, 169]
+\begin{problem}{习题 9-4}{hw-9-4}
+如图所示，长为 $l$ 的杆，一端靠墙，一端置于固定的光滑轨道上。若杆在任何倾斜角度都可以保持平衡，求轨道的形状 $y=y(x)$。
+\begin{center}\input{figures/chapter9/fig_hw_9_4.tex}\end{center}
+\end{problem}
+\begin{solution}
+按题图建立直角坐标系：$x$ 轴水平向右，$y$ 轴沿光滑竖直墙向上。设杆为质量分布均匀的细杆（质心位于杆中点），质量为 $m$，杆与竖直墙（向下方向）的夹角为 $\theta$（$0\le\theta\le\frac{\pi}{2}$）。
+
+设杆与轨道接触的下端坐标为 $(x,y)$，则由几何关系知：
+\[x=l\sin\theta.\]
+杆靠墙的上端纵坐标为 $y_0=y+l\cos\theta$，因此杆质心的纵坐标为：
+\[y_c=\frac{y_0+y}{2}=y+\frac{l}{2}\cos\theta.\]
+系统的重力势能为
+\[V(\theta)=mgy_c=mg\left(y+\frac{l}{2}\cos\theta\right).\]
+要求杆在\textbf{任意}倾斜角度 $\theta$ 都处于平衡（随遇平衡），必有 $\frac{\mathrm{d}V}{\mathrm{d}\theta}\equiv 0$，即质心高度保持为常数 $C$：
+\[y+\frac{l}{2}\cos\theta=C.\]
+利用 $\cos\theta=\sqrt{1-\sin^2\theta}=\sqrt{1-\frac{x^2}{l^2}}$（对于 $0\le\theta\le\frac{\pi}{2}$），消去参数 $\theta$ 得轨道方程：
+\[\boxed{y(x)=C-\frac{l}{2}\sqrt{1-\frac{x^2}{l^2}}\qquad (0\le x\le l),}\]
+即标准下半椭圆弧：
+\[\frac{x^2}{l^2}+\frac{(y-C)^2}{(l/2)^2}=1\qquad (0\le x\le l,\; y\le C),\]
+其中 $C$ 为由初始/最低点高度确定的任意常数（若轨道最低点取在 $y=y_{\min}$，则 $C=y_{\min}+\frac{l}{2}$）。
+
+\textbf{注：}上述解答按通常惯例假设杆为均匀杆（质心位于杆中点）。若质心到轨道接触端的距离为 $\alpha l$（$0<\alpha<1$），则同理可得 $y(x)=C-\alpha l\sqrt{1-x^2/l^2}$。此外，题图中的抛物线仅为未知曲线 $y(x)$ 的示意图。
+\end{solution}
+
+% Source PDF pages: [169]
+\begin{problem}{习题 9-5}{hw-9-5}
+如图所示，质量为 $m_1,m_2$ 的粒子分别带正电荷 $e_1,e_2$，由无质量光滑细杆连接。杆长分别为 $l_1,l_2$，顶端固定。系统处于竖直平面内，除受重力作用，还有水平方向的均匀电场。（1）求系统的稳定平衡位形；（2）求系统相对于稳定平衡位形扰动的二次拉格朗日量。
+\begin{center}\input{figures/chapter9/fig_hw_9_5.tex}\end{center}
+\end{problem}
+\begin{solution}
+按题图建立直角坐标系：顶端固定点 $O$ 为原点，$x$ 轴水平向右（沿电场 $\vec E$ 方向），$y$ 轴竖直向上（重力加速度 $\vec g$ 沿 $-y$ 方向）。以两杆相对竖直向下方向的偏角 $\theta_1,\theta_2$（向 $x>0$ 倾斜为正）为广义坐标，两质点坐标为：
+\[x_1=l_1\sin\theta_1,\qquad y_1=-l_1\cos\theta_1,\]
+\[x_2=l_1\sin\theta_1+l_2\sin\theta_2,\qquad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+系统的动能与总势能（重力势能加电势能 $V_E=-e_1Ex_1-e_2Ex_2$）分别为：
+\begin{align*}
+T&=\frac{1}{2}(m_1+m_2)l_1^2\dot\theta_1^2+\frac{1}{2}m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2), \\
+V&=-l_1\bigl[(m_1+m_2)g\cos\theta_1+(e_1+e_2)E\sin\theta_1\bigr]-l_2\bigl(m_2g\cos\theta_2+e_2E\sin\theta_2\bigr).
+\end{align*}
+
+\textbf{（1）稳定平衡位形：}引入等效合力大小 $F_1,F_2>0$ 及等效倾角 $\bar\theta_1,\bar\theta_2\in(0,\pi/2)$：
+\[F_1=\sqrt{(m_1+m_2)^2g^2+(e_1+e_2)^2E^2},\qquad \tan\bar\theta_1=\frac{(e_1+e_2)E}{(m_1+m_2)g},\]
+\[F_2=\sqrt{m_2^2g^2+e_2^2E^2},\qquad \tan\bar\theta_2=\frac{e_2E}{m_2g}.\]
+则势能可紧凑地写为
+\[V(\theta_1,\theta_2)=-F_1l_1\cos(\theta_1-\bar\theta_1)-F_2l_2\cos(\theta_2-\bar\theta_2).\]
+由平衡条件 $\frac{\partial V}{\partial\theta_i}=F_il_i\sin(\theta_i-\bar\theta_i)=0$，共有四组平衡解 $\theta_i=\bar\theta_i$ 或 $\bar\theta_i+\pi$（$i=1,2$）。二阶偏导为 $V_{11}=F_1l_1\cos(\theta_1-\bar\theta_1)$、$V_{22}=F_2l_2\cos(\theta_2-\bar\theta_2)$、$V_{12}=0$。仅当两余弦均为 $+1$ 时海森矩阵正定，故唯一稳定平衡位形为：
+\[\boxed{\bar\theta_1=\arctan\frac{(e_1+e_2)E}{(m_1+m_2)g},\qquad \bar\theta_2=\arctan\frac{e_2E}{m_2g}\qquad \left(0<\bar\theta_1,\bar\theta_2<\frac{\pi}{2}\right).}\]
+（物理意义清晰：每一根细杆在平衡时均沿其下方所悬挂部分所受总重力与总电场力的合力方向伸展。）
+
+\textbf{（2）扰动的二次拉格朗日量：}令 $\theta_1=\bar\theta_1+\varphi_1$、$\theta_2=\bar\theta_2+\varphi_2$，展开 $T$ 与 $V$ 至扰动二阶项（略去常数势能 $-F_1l_1-F_2l_2$），得：
+\[\boxed{L_2=\frac{1}{2}(m_1+m_2)l_1^2\dot\varphi_1^2+\frac{1}{2}m_2l_2^2\dot\varphi_2^2+m_2l_1l_2\cos(\bar\theta_1-\bar\theta_2)\dot\varphi_1\dot\varphi_2-\frac{1}{2}F_1l_1\varphi_1^2-\frac{1}{2}F_2l_2\varphi_2^2,}\]
+其中 $F_1,F_2,\bar\theta_1,\bar\theta_2$ 由第（1）问给出。当 $E=0$ 时 $\bar\theta_1=\bar\theta_2=0$，退化为例题 9-6 的普通双摆。
+\end{solution}
+
+% Source PDF pages: [169]
+\begin{problem}{习题 9-6}{hw-9-6}
+质量为 $m$ 的粒子在二维平面上运动，取平面极坐标 $\{r,\phi\}$，势能为
+\[V(r,\phi)=-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4-a^2\cos\phi,\qquad a,\mu,\lambda>0.\]
+（1）求粒子的稳定平衡位置；（2）求粒子相对于稳定平衡位置的扰动的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+势能关于径向与角向完全可分离，可写作 $V(r,\phi)=V_r(r)+V_\phi(\phi)$，其中
+\[V_r(r)=-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4,\qquad V_\phi(\phi)=-a^2\cos\phi.\]
+
+\textbf{（1）稳定平衡位置：}分别求一阶与二阶偏导数（混合偏导 $\frac{\partial^2V}{\partial r\partial\phi}\equiv 0$）：
+\[V'_r(r)=r(-\mu^2+\lambda^2 r^2)=0 \implies r=0\quad\mbox{\songti 或}\quad r=\frac{\mu}{\lambda},\]
+\[V'_\phi(\phi)=a^2\sin\phi=0 \implies \phi=0\quad\mbox{\songti 或}\quad \phi=\pi\pmod{2\pi}.\]
+检验二阶导数：
+\[V''_r(r)=-\mu^2+3\lambda^2 r^2,\qquad V''_\phi(\phi)=a^2\cos\phi.\]
+\begin{itemize}
+  \item 在 $r=0$ 处 $V''_r(0)=-\mu^2<0$，不稳定；在 $r=\frac{\mu}{\lambda}$ 处 $V''_r\!\left(\frac{\mu}{\lambda}\right)=2\mu^2>0$；
+  \item 在 $\phi=\pi$ 处 $V''_\phi(\pi)=-a^2<0$，不稳定；在 $\phi=0$ 处 $V''_\phi(0)=a^2>0$。
+\end{itemize}
+因此海森矩阵正定的唯一稳定平衡位置为：
+\[\boxed{(\bar r,\bar\phi)=\left(\frac{\mu}{\lambda},\,0\right).}\]
+
+\textbf{（2）扰动的二次拉格朗日量：}极坐标动能为 $T=\frac{m}{2}(\dot r^2+r^2\dot\phi^2)$。在稳定平衡位置附近设 $r=\frac{\mu}{\lambda}+\rho$、$\phi=\varphi$，保留至二阶项（略去常数势能 $-\frac{\mu^4}{4\lambda^2}-a^2$），得：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\frac{\mu^2}{\lambda^2}\dot\varphi^2\right)-\mu^2\rho^2-\frac{a^2}{2}\varphi^2.}\]
+两个自由度的微振动完全解耦，固有角频率分别为 $\omega_\rho=\sqrt{\frac{2\mu^2}{m}}$ 和 $\omega_\varphi=\frac{\lambda a}{\sqrt{m}\mu}$。
+\end{solution}
+
+% Source PDF pages: [169]
+\begin{problem}{习题 9-7}{hw-9-7}
+如图所示，半径为 $R$ 的光滑半圆环固定于竖直平面内，质量分别为 $m_1,m_2$ 的质点由弹簧连接，粒子 $m_1$ 可以在圆环上无摩擦滑动。假设弹簧始终与圆环处于同一平面内。设弹簧无质量，不可弯曲，劲度系数为 $k$，自然长度为 $l$，重力加速度为 $g$。（1）求系统的稳定平衡位形；（2）求系统相对稳定平衡位形的扰动的二次拉格朗日量。
+\begin{center}\input{figures/chapter9/fig_hw_9_7.tex}\end{center}
+\end{problem}
+\begin{solution}
+系统具有三个广义坐标：取半圆环圆心 $O$ 为原点，$x$ 轴水平向右，$y$ 轴竖直向上。以质点 $m_1$ 相对于竖直向下方向的圆心角 $\theta_1\in(-\pi/2,\pi/2)$、弹簧的瞬时长度 $r>0$、以及弹簧从 $m_1$ 指向 $m_2$ 的方向与竖直向下方向的夹角 $\theta_2$ 作为广义坐标。两质点直角坐标为：
+\[x_1=R\sin\theta_1,\qquad y_1=-R\cos\theta_1,\]
+\[x_2=R\sin\theta_1+r\sin\theta_2,\qquad y_2=-R\cos\theta_1-r\cos\theta_2.\]
+系统的动能和总势能分别为：
+\begin{align*}
+T&=\frac{1}{2}(m_1+m_2)R^2\dot\theta_1^2+\frac{1}{2}m_2(\dot r^2+r^2\dot\theta_2^2)+m_2R\dot\theta_1\bigl[\dot r\sin(\theta_2-\theta_1)+r\dot\theta_2\cos(\theta_2-\theta_1)\bigr], \\
+V&=-(m_1+m_2)gR\cos\theta_1-m_2gr\cos\theta_2+\frac{1}{2}k(r-l)^2.
+\end{align*}
+
+\textbf{（1）稳定平衡位形：}由平衡条件 $\frac{\partial V}{\partial\theta_1}=\frac{\partial V}{\partial\theta_2}=\frac{\partial V}{\partial r}=0$ 得：
+\begin{align*}
+(m_1+m_2)gR\sin\theta_1&=0, \\
+m_2gr\sin\theta_2&=0, \\
+-m_2g\cos\theta_2+k(r-l)&=0.
+\end{align*}
+要使海森矩阵正定，必须有 $\cos\theta_1=+1$、$\cos\theta_2=+1$ 且 $k>0$。此时所有混合二阶偏导数为零，对角二阶偏导分别为
+\[V_{\theta_1\theta_1}=(m_1+m_2)gR>0,\qquad V_{\theta_2\theta_2}=m_2g\bar r>0,\qquad V_{rr}=k>0.\]
+故唯一稳定平衡位形为（$m_1$ 位于半圆环最低点，弹簧竖直下垂悬挂 $m_2$）：
+\[\boxed{\bar\theta_1=0,\qquad \bar\theta_2=0,\qquad \bar r=l+\frac{m_2g}{k}.}\]
+
+\textbf{（2）扰动的二次拉格朗日量：}在稳定平衡位形附近令 $\theta_1=\varphi_1$、$\theta_2=\varphi_2$、$r=\bar r+\rho$。注意到在动能交叉项中，$\dot r\dot\theta_1\sin(\theta_2-\theta_1)\approx\dot\rho\dot\varphi_1(\varphi_2-\varphi_1)$ 属于三阶小量，在二次近似中消失；而 $\cos(\varphi_2-\varphi_1)\approx 1$。因此，略去常数势能后得到扰动的二次拉格朗日量：
+\[\boxed{L_2=\frac{1}{2}(m_1+m_2)R^2\dot\varphi_1^2+\frac{1}{2}m_2\bar r^2\dot\varphi_2^2+m_2R\bar r\dot\varphi_1\dot\varphi_2-\frac{1}{2}(m_1+m_2)gR\varphi_1^2-\frac{1}{2}m_2g\bar r\varphi_2^2+\frac{1}{2}m_2\dot\rho^2-\frac{1}{2}k\rho^2,}\]
+其中 $\bar r=l+\frac{m_2g}{k}$。可见弹簧的径向伸缩扰动 $\rho$ 与两个摆角扰动 $(\varphi_1,\varphi_2)$ 完全解耦，前者作角频率为 $\sqrt{k/m_2}$ 的简谐振动，后者等效于摆长分别为 $R$ 和 $\bar r$ 的平面双摆微振动。
+\end{solution}
+
+% Source PDF pages: [169, 170]
+\begin{problem}{习题 9-8}{hw-9-8}
+如图所示，摆球质量为 $m$、长度为 $l$ 的两个单摆悬挂在同一水平高度、相距为 $d$ 的两个固定点，两个摆锤之间有相互作用势能 $V=\frac{\alpha}{r}$，其中 $\alpha$ 为正的常数，$r$ 是两个摆锤之间的距离。忽略摆杆质量，假定系统在竖直平面内运动。（1）求体系的平衡位形满足的方程；（2）求体系相对平衡位形扰动的二次拉格朗日量。
+\begin{center}\input{figures/chapter9/fig_hw_9_8.tex}\end{center}
+\end{problem}
+\begin{solution}
+如图，由于两球间相互作用为排斥势（$\alpha>0$），平衡时两摆球分别向外张开。取左悬挂点为原点，$x$ 轴水平向右，$y$ 轴竖直向上。定义左摆向\textbf{左}偏离竖直向下方向的角度为 $\theta_1$，右摆向\textbf{右}偏离竖直向下方向的角度为 $\theta_2$，则两摆球坐标为：
+\[x_1=-l\sin\theta_1,\qquad y_1=-l\cos\theta_1,\]
+\[x_2=d+l\sin\theta_2,\qquad y_2=-l\cos\theta_2.\]
+两球间距 $r$ 满足：
+\[r^2=(x_2-x_1)^2+(y_2-y_1)^2=\bigl[d+l(\sin\theta_1+\sin\theta_2)\bigr]^2+l^2(\cos\theta_1-\cos\theta_2)^2\]
+\[=d^2+2l^2+2dl(\sin\theta_1+\sin\theta_2)-2l^2\cos(\theta_1+\theta_2).\]
+系统的总拉格朗日量为 $L=\frac{1}{2}ml^2(\dot\theta_1^2+\dot\theta_2^2)-V(\theta_1,\theta_2)$，其中总势能为
+\[V(\theta_1,\theta_2)=-mgl(\cos\theta_1+\cos\theta_2)+\frac{\alpha}{r}.\]
+
+\textbf{（1）平衡位形满足的方程：}由 $r^2$ 的表达式求偏导得：
+\[\frac{\partial r}{\partial\theta_1}=\frac{l}{r}\bigl[d\cos\theta_1+l\sin(\theta_1+\theta_2)\bigr],\qquad \frac{\partial r}{\partial\theta_2}=\frac{l}{r}\bigl[d\cos\theta_2+l\sin(\theta_1+\theta_2)\bigr].\]
+由 $\frac{\partial V}{\partial\theta_1}=\frac{\partial V}{\partial\theta_2}=0$ 得一般平衡方程：
+\[mg\sin\theta_1=\frac{\alpha}{r^3}\bigl[d\cos\theta_1+l\sin(\theta_1+\theta_2)\bigr],\qquad mg\sin\theta_2=\frac{\alpha}{r^3}\bigl[d\cos\theta_2+l\sin(\theta_1+\theta_2)\bigr].\]
+由对称性，两摆球张开相等角度 $\bar\theta_1=\bar\theta_2=\theta_0\in(0,\pi/2)$（此时两球处于同一水平高度，间距 $\bar r=d+2l\sin\theta_0$），注意到 $d\cos\theta_0+l\sin(2\theta_0)=\bar r\cos\theta_0$，平衡方程简化为：
+\[\boxed{\tan\theta_0=\frac{\alpha}{mg(d+2l\sin\theta_0)^2}\qquad \left(0<\theta_0<\frac{\pi}{2}\right).}\]
+
+\textbf{（2）相对平衡位形扰动的二次拉格朗日量：}在对称平衡位形 $\bar\theta_1=\bar\theta_2=\theta_0$ 附近设 $\theta_1=\theta_0+\varphi_1$、$\theta_2=\theta_0+\varphi_2$，记 $\bar r=d+2l\sin\theta_0$。在平衡点处计算 $r$ 的一、二阶偏导数：
+\begin{align*}
+r_1=r_2&=l\cos\theta_0, \\
+r_{11}=r_{22}&=\frac{1}{\bar r}\left[l\bigl(-d\sin\theta_0+l\cos(2\theta_0)\bigr)-r_1^2\right]=-l\sin\theta_0+\frac{l^2\sin^2\theta_0}{\bar r}, \\
+r_{12}&=\frac{1}{\bar r}\bigl[l^2\cos(2\theta_0)-r_1r_2\bigr]=-\frac{l^2\sin^2\theta_0}{\bar r}.
+\end{align*}
+进而计算总势能 $V$ 在平衡点处的二阶偏导数，并代入平衡条件 $\frac{\alpha}{\bar r^2}=mg\tan\theta_0$：
+\begin{align*}
+V_{11}=V_{22}&=mgl\cos\theta_0+\frac{2\alpha}{\bar r^3}r_1^2-\frac{\alpha}{\bar r^2}r_{11} \\
+&=mgl\cos\theta_0+\frac{\alpha l\sin\theta_0}{\bar r^2}+\frac{\alpha l^2}{\bar r^3}(2\cos^2\theta_0-\sin^2\theta_0) \\
+&=\frac{mgl}{\cos\theta_0}+\frac{\alpha l^2}{\bar r^3}(3\cos^2\theta_0-1), \\
+V_{12}&=\frac{2\alpha}{\bar r^3}r_1r_2-\frac{\alpha}{\bar r^2}r_{12}=\frac{\alpha l^2}{\bar r^3}(2\cos^2\theta_0+\sin^2\theta_0)=\frac{\alpha l^2}{\bar r^3}(1+\cos^2\theta_0).
+\end{align*}
+因此，扰动的二次拉格朗日量为：
+\[\boxed{L_2=\frac{1}{2}ml^2(\dot\varphi_1^2+\dot\varphi_2^2)-\frac{1}{2}V_{11}(\varphi_1^2+\varphi_2^2)-V_{12}\varphi_1\varphi_2,}\]
+其中
+\[V_{11}=\frac{mgl}{\cos\theta_0}+\frac{\alpha l^2}{\bar r^3}(3\cos^2\theta_0-1),\qquad V_{12}=\frac{\alpha l^2}{\bar r^3}(1+\cos^2\theta_0),\qquad \bar r=d+2l\sin\theta_0.\]
+（注：对称模 $\varphi_1=\varphi_2$ 的刚度为 $V_{11}+V_{12}=\frac{mgl}{\cos\theta_0}+\frac{4\alpha l^2\cos^2\theta_0}{\bar r^3}>0$；反对称模 $\varphi_1=-\varphi_2$ 的刚度为 $V_{11}-V_{12}=\frac{mgl}{\cos\theta_0}-\frac{2\alpha l^2\sin^2\theta_0}{\bar r^3}$。利用 $\frac{\alpha}{\bar r^2}=mg\tan\theta_0$ 可知该值大于零等价于 $\bar r>2l\sin^3\theta_0$，由于 $\bar r=d+2l\sin\theta_0>2l\sin\theta_0\ge 2l\sin^3\theta_0$，故反对称模亦恒稳定。）
+\end{solution}
+
+% Source PDF pages: [170]
+\begin{problem}{习题 9-9}{hw-9-9}
+如图所示，一质量为 $m$ 的小球可沿两端固定的硬杆无摩擦滑动。小球连接弹簧，弹簧另一端固定，固定点到杆的垂直距离为 $d$。整个装置处于水平面内。设弹簧无质量，劲度系数为 $k$，松弛长度为 $l$。（1）根据 $d,l$ 的相对大小分析小球的稳定平衡位置；（2）求小球相对于稳定平衡位置扰动的二次拉格朗日量。
+\begin{center}\input{figures/chapter9/fig_hw_9_9.tex}\end{center}
+\end{problem}
+\begin{solution}
+以弹簧固定点向硬杆所作垂线的垂足为原点，沿硬杆方向建立 $x$ 轴。小球坐标为 $x$ 时，弹簧长度为 $r=\sqrt{x^2+d^2}$。系统的拉格朗日量与弹性势能分别为：
+\[L=\frac{1}{2}m\dot x^2-V(x),\qquad V(x)=\frac{1}{2}k\left(\sqrt{x^2+d^2}-l\right)^2.\]
+求势能的一阶与二阶导数：
+\[V'(x)=kx\left(1-\frac{l}{\sqrt{x^2+d^2}}\right),\qquad V''(x)=k\left(1-\frac{l}{\sqrt{x^2+d^2}}\right)+\frac{klx^2}{(x^2+d^2)^{3/2}}.\]
+
+\textbf{（1）稳定平衡位置分析：}
+\begin{itemize}
+  \item \textbf{当 $d>l$ 时：}$\sqrt{x^2+d^2}\ge d>l$，平衡方程 $V'(x)=0$ 仅有唯一解 $\bar x=0$，且 $V''(0)=k\left(1-\frac{l}{d}\right)>0$，为唯一\textbf{稳定平衡位置}。
+  \item \textbf{当 $d=l$ 时：}仅有唯一平衡位置 $\bar x=0$。此时 $V''(0)=0$，但 $V(x)=\frac{1}{2}k\left(\sqrt{x^2+d^2}-d\right)^2\approx\frac{k}{8d^2}x^4>0$（$x\neq 0$），$\bar x=0$ 仍为全局严格极小，故仍为\textbf{稳定平衡位置}（临界分岔点）。
+  \item \textbf{当 $d<l$ 时：}共有三个平衡位置：$\bar x=0$ 以及 $\bar x=\pm x_0$，其中 $x_0=\sqrt{l^2-d^2}$。
+  \begin{itemize}
+    \item 在 $\bar x=0$ 处：$V''(0)=k\left(1-\frac{l}{d}\right)<0$，为\textbf{不稳定平衡位置}（势垒顶）；
+    \item 在 $\bar x=\pm x_0$ 处：$\sqrt{x_0^2+d^2}=l$，故 $V''(\pm x_0)=\frac{kx_0^2}{l^2}=k\left(1-\frac{d^2}{l^2}\right)>0$，均为\textbf{稳定平衡位置}（弹簧恰好处于原长）。
+  \end{itemize}
+\end{itemize}
+
+\textbf{（2）稳定平衡位置附近的二次拉格朗日量：}设扰动坐标为 $\xi=x-\bar x$，分别写出各情况的二次拉格朗日量：
+\begin{itemize}
+  \item \textbf{$d>l$（$\bar x=0$）：}
+  \[\boxed{L_2=\frac{1}{2}m\dot\xi^2-\frac{1}{2}k\left(1-\frac{l}{d}\right)\xi^2,}\]
+  小振动频率为 $\omega=\sqrt{\frac{k}{m}\left(1-\frac{l}{d}\right)}$。
+  \item \textbf{$d=l$（$\bar x=0$）：}二次势能项恰好消失，
+  \[\boxed{L_2=\frac{1}{2}m\dot\xi^2,}\]
+  系统的领头恢复势为四阶非谐项 $V_4(\xi)=\frac{k}{8d^2}\xi^4$。
+  \item \textbf{$d<l$（$\bar x=\pm\sqrt{l^2-d^2}$）：}
+  \[\boxed{L_2=\frac{1}{2}m\dot\xi^2-\frac{1}{2}k\left(1-\frac{d^2}{l^2}\right)\xi^2,}\]
+  小振动频率为 $\omega=\sqrt{\frac{k}{m}\left(1-\frac{d^2}{l^2}\right)}$。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [170, 153]
+\begin{problem}{习题 9-10}{hw-9-10}
+考虑习题 8-3 中质量为 $m$ 的粒子在中心势场 $V(r)=\frac12kr^2$（$k>0$）中的运动。（1）求粒子相对圆周运动小扰动的二次拉格朗日量；（2）分析圆周运动是否稳定；（3）求粒子相对一般椭圆轨道小扰动的二次拉格朗日量。
+\end{problem}
+\begin{solution}
+记各向同性谐振子的固有角频率为 $\omega_0=\sqrt{k/m}$。对于 $V(r)=\frac{1}{2}kr^2$，有
+\[V'(r)=kr=m\omega_0^2 r,\qquad V''(r)=k=m\omega_0^2.\]
+
+\textbf{（1）相对圆周运动小扰动的二次拉格朗日量：}设圆周运动背景半径为 $\bar r$、角频率为 $\omega$，径向力平衡条件为
+\[m\bar r\omega^2=V'(\bar r)=m\omega_0^2\bar r \implies \omega=\omega_0=\sqrt{\frac{k}{m}},\]
+角动量为 $J=m\bar r^2\omega_0$。因 $m\omega^2-V''(\bar r)=m\omega_0^2-m\omega_0^2=0$，代入例题 9-3 的一般公式得：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\omega_0\rho\dot\varphi.}\]
+
+\textbf{（2）稳定性分析：}由 $L_2$ 可得扰动角动量守恒 $\delta J=m\bar r^2\dot\varphi+2m\bar r\omega_0\rho=\mathrm{const}$，即 $\dot\varphi=\frac{\delta J}{m\bar r^2}-\frac{2\omega_0}{\bar r}\rho$。代入扰动能量 $E_2=\frac{m}{2}(\dot\rho^2+\bar r^2\dot\varphi^2)$ 得径向扰动有效势能：
+\[V_{\mathrm{eff},2}(\rho)=\frac{m\bar r^2}{2}\left(\frac{\delta J}{m\bar r^2}-\frac{2\omega_0}{\bar r}\rho\right)^2=2m\omega_0^2\left(\rho-\frac{\delta J}{2m\bar r\omega_0}\right)^2.\]
+（亦可直接由有效势能 $V_{\mathrm{eff}}(r)=\frac{1}{2}kr^2+\frac{J^2}{2mr^2}$ 得 $V''_{\mathrm{eff}}(\bar r)=k+\frac{3J^2}{m\bar r^4}=4k=4m\omega_0^2>0$。）
+
+因为二次项系数 $2m\omega_0^2>0$，故圆周运动在小扰动下\textbf{稳定}。径向微振动的角频率为
+\[\omega_r=\sqrt{\frac{4k}{m}}=2\omega_0,\]
+恰好为公转角频率的两倍，反映各向同性谐振子的有界轨道是中心在原点的闭合椭圆（每公转一周经历两次近日点与两次远日点）。
+
+\textbf{（3）相对一般椭圆轨道小扰动的二次拉格朗日量：}设一般椭圆背景解为 $\bar r(t),\bar\phi(t)$，令 $r=\bar r+\rho$、$\phi=\bar\phi+\varphi$，将 $V''(\bar r)=k=m\omega_0^2$ 代入例题 9-3 的一般公式，得：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\dot{\bar\phi}\rho\dot\varphi+\frac{m}{2}\left(\dot{\bar\phi}^2-\omega_0^2\right)\rho^2.}\]
+\end{solution}
+
+% Source PDF pages: [170, 153]
+\begin{problem}{习题 9-11}{hw-9-11}
+考虑习题 8-9 中质量为 $m$ 的粒子在中心势场 $V(r)=-\alpha\frac{e^{-\lambda r}}{r}$（$\alpha,\lambda>0$）中的运动。（1）求粒子相对圆周运动小扰动的二次拉格朗日量；（2）分析圆周运动是否稳定。
+\end{problem}
+\begin{solution}
+对汤川（Yukawa）势 $V(r)=-\alpha\frac{e^{-\lambda r}}{r}$（$\alpha,\lambda>0$），求一阶与二阶导数：
+\[V'(r)=\alpha\frac{e^{-\lambda r}}{r^2}(1+\lambda r),\qquad V''(r)=-\alpha\frac{e^{-\lambda r}}{r^3}(2+2\lambda r+\lambda^2 r^2).\]
+
+\textbf{（1）相对圆周运动小扰动的二次拉格朗日量：}设匀速圆周运动背景半径为 $\bar r$、角频率为 $\omega$，径向力平衡条件为
+\[m\omega^2=\frac{V'(\bar r)}{\bar r}=\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}(1+\lambda\bar r).\]
+计算二次势能项系数：
+\[m\omega^2-V''(\bar r)=\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}\bigl[(1+\lambda\bar r)+(2+2\lambda\bar r+\lambda^2\bar r^2)\bigr]=\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}(3+3\lambda\bar r+\lambda^2\bar r^2).\]
+代入例题 9-3 的一般公式，得扰动 $\rho=r-\bar r$、$\varphi=\phi-\bar\phi$ 的二次拉格朗日量：
+\[\boxed{L_2=\frac{m}{2}\left(\dot\rho^2+\bar r^2\dot\varphi^2\right)+2m\bar r\omega\rho\dot\varphi+\frac{\alpha e^{-\lambda\bar r}}{2\bar r^3}\left(3+3\lambda\bar r+\lambda^2\bar r^2\right)\rho^2.}\]
+
+\textbf{（2）圆周运动稳定性分析：}利用扰动角动量守恒 $\delta J=m\bar r^2\dot\varphi+2m\bar r\omega\rho$ 消去 $\dot\varphi$（等价于计算固定 $J=m\bar r^2\omega$ 的径向有效势能 $V_{\mathrm{eff}}(r)=V(r)+\frac{J^2}{2mr^2}$ 的二阶导数），得径向微振动恢复系数为：
+\begin{align*}
+V''_{\mathrm{eff}}(\bar r)&=V''(\bar r)+\frac{3J^2}{m\bar r^4}=V''(\bar r)+3m\omega^2 \\
+&=\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}\bigl[3(1+\lambda\bar r)-(2+2\lambda\bar r+\lambda^2\bar r^2)\bigr] \\
+&=\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}\bigl(1+\lambda\bar r-\lambda^2\bar r^2\bigr).
+\end{align*}
+因 $\frac{\alpha e^{-\lambda\bar r}}{\bar r^3}>0$，稳定性条件 $V''_{\mathrm{eff}}(\bar r)>0$ 等价于
+\[1+\lambda\bar r-\lambda^2\bar r^2>0.\]
+解此关于正数 $\lambda\bar r$ 的二次不等式，得：
+\begin{itemize}
+  \item 当 $\boxed{0<\lambda\bar r<\frac{1+\sqrt{5}}{2}\approx 1.618}$ 时，$V''_{\mathrm{eff}}(\bar r)>0$，圆周运动\textbf{稳定}（且径向微振动频率 $\omega_r=\sqrt{\frac{V''_{\mathrm{eff}}(\bar r)}{m}}<\omega$，近圆轨道出现正进动）；
+  \item 当 $\lambda\bar r>\frac{1+\sqrt{5}}{2}$ 时，$V''_{\mathrm{eff}}(\bar r)<0$，圆周运动\textbf{不稳定}；
+  \item 在临界半径 $\lambda\bar r=\frac{1+\sqrt{5}}{2}$ 处，$V''_{\mathrm{eff}}(\bar r)=0$（径向有效势能出现水平拐点），高阶非谐项为负或奇数次，圆周运动处于失稳边界（\textbf{不稳定}）。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [170]
+\begin{problem}{习题 9-12}{hw-9-12}
+质量为 $m$ 的粒子处于 $V=-\alpha/r^n$ 形式的中心势场中，分析其做圆轨道运动稳定性对 $n$ 的要求。
+\end{problem}
+\begin{solution}
+中心势 $V(r)=-\frac{\alpha}{r^n}$ 的一阶和二阶导数为：
+\[V'(r)=\frac{n\alpha}{r^{n+1}},\qquad V''(r)=-\frac{n(n+1)\alpha}{r^{n+2}}.\]
+圆轨道运动的存在要求径向力为吸引力，即
+\[m\omega^2=\frac{V'(\bar r)}{\bar r}=\frac{n\alpha}{\bar r^{n+2}}>0 \implies n\alpha>0.\]
+固定角动量 $J=m\bar r^2\omega$，径向有效势能为 $V_{\mathrm{eff}}(r)=-\frac{\alpha}{r^n}+\frac{J^2}{2mr^2}$。在圆轨道半径 $\bar r$ 处计算有效势能的二阶导数：
+\begin{align*}
+V''_{\mathrm{eff}}(\bar r)&=V''(\bar r)+\frac{3J^2}{m\bar r^4}=V''(\bar r)+3m\omega^2 \\
+&=\frac{n\alpha}{\bar r^{n+2}}\bigl[3-(n+1)\bigr]=(2-n)m\omega^2.
+\end{align*}
+因圆轨道存在时必有 $m\omega^2>0$，故严格稳定的条件 $V''_{\mathrm{eff}}(\bar r)>0$ 等价于
+\[\boxed{n<2\quad(\mbox{\songti 且 }n\alpha>0).}\]
+具体分情形讨论如下：
+\begin{itemize}
+  \item \textbf{通常情形（$\alpha>0$）：}由 $n\alpha>0$ 得 $n>0$，故圆轨道稳定要求 $\boxed{0<n<2}$（例如万有引力/库仑势 $n=1$）。
+  \item \textbf{若允许 $\alpha<0$（即递增吸引势 $V=|\alpha|r^{|n|}$）：}此时 $n<0$ 自动满足 $n<2$，所有圆轨道均稳定（例如各向同性谐振子 $n=-2$）。
+  \item \textbf{临界情形 $n=2$（$V=-\alpha/r^2$）：}$V_{\mathrm{eff}}(r)=\left(\frac{J^2}{2m}-\alpha\right)\frac{1}{r^2}$。仅当 $J^2=2m\alpha$ 时存在圆轨道，此时 $V_{\mathrm{eff}}(r)\equiv 0$，为中性（随遇）平衡，在任意微小径向速度扰动下粒子将单调飘离，故李雅普诺夫意义下\textbf{不稳定}。
+  \item \textbf{情形 $n>2$（$\alpha>0$）：}$V''_{\mathrm{eff}}(\bar r)<0$，圆轨道位于有效势能极大值处，\textbf{不稳定}。
+\end{itemize}
+（在稳定区间内，径向微振动频率与公转频率之比为 $\frac{\omega_r}{\omega}=\sqrt{2-n}$；仅当 $n=1$ 或 $n=-2$ 时该比值为有理数且对所有振幅严格闭合，即伯特兰定理。）
+\end{solution}

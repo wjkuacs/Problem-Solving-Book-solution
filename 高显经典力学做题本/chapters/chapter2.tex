@@ -1,0 +1,749 @@
+\chapter{位形空间}
+
+\section{正文例题}
+
+\begin{problem}{例题 2-1}{ex-2-1}
+如图2.2所示，粒子在固定圆环上无摩擦自由滑动。确定独立广义坐标，并描述系统的位形空间。
+
+\begin{center}\input{figures/chapter2/fig_2_2.tex}\par{\small 图2.2}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 建模与独立广义坐标选取}
+
+粒子原本在二维平面内运动，可用直角坐标 $(x,y)$ 描述，具有 $2$ 个坐标分量。设固定圆环的半径为 $R$、圆心位于 $(x_0,y_0)$，粒子被限制在圆环上滑动这一约束给出了方程
+\[(x-x_0)^2+(y-y_0)^2=R^2.\]
+这是一个与时间无关的完整定常约束，它将自由度减少 $1$ 个，故系统只有 $2-1=1$ 个独立广义坐标。
+
+如图2.2所示，取从圆心指向粒子的径向与水平向右方向之间的逆时针夹角 $\theta$ 作为独立广义坐标，则粒子位置可唯一参数化为
+\[x=x_0+R\cos\theta,\qquad y=y_0+R\sin\theta.\]
+
+\textbf{2. 位形空间的拓扑结构}
+
+由于 $\theta$ 与 $\theta+2\pi k$（$k\in\mathbb{Z}$）对应圆环上的同一个物理位置，需将区间 $[0,2\pi]$ 的两端点 $\theta=0$ 与 $\theta=2\pi$ 等同（即 $\theta\sim\theta+2\pi$），得到商空间 $\mathbb{R}/2\pi\mathbb{Z}$。在拓扑上，它与一维圆周 $S^1$ 同胚。
+
+\textbf{独立广义坐标：}$\boxed{\theta\ (\theta\sim\theta+2\pi)}$，\textbf{位形空间：}$\boxed{Q\cong S^1}$。
+
+\textbf{物理讨论：}虽然用单个坐标 $\theta$ 即可局部描述所有点，但无法用 $\mathbb{R}$ 上的单个连续开区间一一无奇异地覆盖整个 $S^1$；位形空间的全局拓扑是非平凡的（紧致、无边界的一维流形），这与在直线上自由运动的粒子（位形空间为 $\mathbb{R}$）有本质区别。
+\end{solution}
+
+\begin{problem}{例题 2-2}{ex-2-2}
+如图2.3所示，分别考虑：（a）上端固定、限制在竖直平面内运动的单摆；（b）顶端 $A$ 可沿光滑水平杆运动、限制在竖直平面内运动的单摆；（c）不限制在竖直平面内运动的球面摆。分别选取独立广义坐标，并描述各系统的位形空间。
+
+\begin{center}\input{figures/chapter2/fig_2_3.tex}\par{\small 图2.3}\end{center}
+
+\end{problem}
+\begin{solution}
+设摆线（或刚性轻杆）的长度为 $l$，以下均假设摆杆为不可伸缩刚性杆（若为柔软摆绳，则仅在张紧区域内等价）。
+
+\textbf{（a）平面固定单摆}
+
+取悬点为原点，$x$ 轴水平向右，$y$ 轴竖直向上。摆球在竖直平面内满足约束 $x^2+y^2=l^2$，自由度为 $2-1=1$。如图2.3(a)，选取摆杆与竖直向下方向（$-y$ 轴）的逆时针夹角 $\theta\in[0,2\pi)$ 作为独立广义坐标：
+\[x=l\sin\theta,\qquad y=-l\cos\theta.\]
+由于 $\theta\sim\theta+2\pi$，位形空间为圆周 $S^1$：
+\textbf{(a) 结论：}独立广义坐标为 $\boxed{\theta}$，位形空间为 $\boxed{Q_a\cong S^1}$。
+
+\textbf{（b）顶端可沿水平杆滑动的平面单摆}
+
+系统包含顶端滑块 $A$ 和摆球两个部分。滑块 $A$ 沿水平杆（$x$ 轴）自由滑动，坐标为 $x\in\mathbb{R}$；摆球相对于 $A$ 满足 $(x_b-x)^2+y_b^2=l^2$，自由度为 $1+2-1=2$。如图2.3(b)，选取独立广义坐标 $(x,\theta)$，其中 $x\in\mathbb{R}$ 为滑块 $A$ 的横坐标，$\theta\in[0,2\pi)$（$\theta\sim\theta+2\pi$）为摆杆相对竖直向下方向的夹角：
+\[x_b=x+l\sin\theta,\qquad y_b=-l\cos\theta.\]
+两个坐标彼此独立，取值分别为 $\mathbb{R}$ 与 $S^1$，故位形空间为二者的笛卡尔积，拓扑上是一个无限长圆柱面：
+\textbf{(b) 结论：}独立广义坐标为 $\boxed{(x,\theta)}$，位形空间为 $\boxed{Q_b\cong \mathbb{R}\times S^1}$。
+
+\textbf{（c）球面摆}
+
+摆球在三维空间中运动，受刚性摆杆长度约束 $x^2+y^2+z^2=l^2$，自由度为 $3-1=2$。如图2.3(c)，以悬点为原点，选取球坐标中的极角 $\theta\in[0,\pi]$（相对竖直向下方向 $-z$ 的夹角）和方位角 $\phi\in[0,2\pi)$（$\phi\sim\phi+2\pi$）作为广义坐标：
+\[x=l\sin\theta\cos\phi,\qquad y=l\sin\theta\sin\phi,\qquad z=-l\cos\theta.\]
+（注：在两极 $\theta=0$ 和 $\theta=\pi$ 处方位角 $\phi$ 发生坐标奇异性，即不同 $\phi$ 对应同一物理点，需多张坐标卡才能无奇异覆盖整个空间。）所有可能位置构成半径为 $l$ 的二维球面：
+\textbf{(c) 结论：}广义坐标为 $\boxed{(\theta,\phi)}$，位形空间为 $\boxed{Q_c\cong S^2}$。
+
+\textbf{物理讨论：}对比 (b) 与 (c) 可知，二者自由度均为 $2$，但位形空间的全局拓扑完全不同：$Q_b\cong\mathbb{R}\times S^1$ 非紧致，而 $Q_c\cong S^2$ 紧致且单连通。
+\end{solution}
+
+\begin{problem}{例题 2-3}{ex-2-3}
+如图2.4所示，两个粒子在水平面上运动，以刚性杆连接。选取系统的独立广义坐标，并描述其位形空间。
+
+\begin{center}\input{figures/chapter2/fig_2_4.tex}\par{\small 图2.4}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 建模与独立广义坐标选取}
+
+两个粒子在水平面内运动，未受约束时共有 $2\times 2=4$ 个直角坐标 $(x_1,y_1,x_2,y_2)$。长为 $L$ 的刚性杆施加一个完整定常约束
+\[(x_2-x_1)^2+(y_2-y_1)^2=L^2,\]
+故系统的自由度为 $4-1=3$。
+
+如图2.4所示，选取粒子 1 的平面直角坐标 $(x_1,y_1)\in\mathbb{R}^2$ 与刚性杆相对 $+x$ 轴正方向的逆时针夹角 $\theta\in[0,2\pi)$（$\theta\sim\theta+2\pi$）作为独立广义坐标，则粒子 2 的位置为
+\[x_2=x_1+L\cos\theta,\qquad y_2=y_1+L\sin\theta.\]
+（等价地，也可选取系统质心坐标 $(X,Y)\in\mathbb{R}^2$ 与取向角 $\theta\in S^1$。）
+
+\textbf{2. 位形空间的拓扑结构}
+
+平动坐标 $(x_1,y_1)$ 独立取值于 $\mathbb{R}^2$，转动角 $\theta$ 独立取值于 $S^1$，三者构成无耦合的直积空间：
+\textbf{结论：}独立广义坐标为 $\boxed{(x_1,y_1,\theta)}$，位形空间为 $\boxed{Q\cong \mathbb{R}^2\times S^1}$。
+
+\textbf{物理讨论：}当两粒子可区分时，$\theta$ 的周期为 $2\pi$，位形空间即为平面刚体运动群 $SE(2)\cong \mathbb{R}^2\times S^1$。若两粒子完全全同且不可区分，则 $\theta$ 与 $\theta+\pi$ 对应同一物理位形（此时通常用质心坐标 $(X,Y)$ 与 $\theta\sim\theta+\pi$ 描述，拓扑上仍同胚于 $\mathbb{R}^2\times S^1$，但角度覆盖减少一半）。
+\end{solution}
+
+\begin{problem}{例题 2-4}{ex-2-4}
+如图2.5所示，两根刚性杆连接的双摆在竖直平面内运动。选取系统的独立广义坐标，并描述位形空间。
+
+\begin{center}\input{figures/chapter2/fig_2_5.tex}\par{\small 图2.5}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 建模与独立广义坐标选取}
+
+双摆的两个摆球 $m_1$、$m_2$ 限制在竖直平面内运动，共 $4$ 个直角坐标 $(x_1,y_1,x_2,y_2)$。两根长度分别为 $l_1$、$l_2$ 的刚性杆施加了两个独立的完整定常约束，使自由度降为 $4-2=2$。
+
+如图2.5所示，以悬点 $O$ 为原点，$x$ 轴水平向右，$y$ 轴竖直向上。选取第一根杆相对竖直向下方向（$-y$ 轴）的逆时针夹角 $\theta_1$ 和第二根杆相对竖直向下方向的逆时针夹角 $\theta_2$ 作为独立广义坐标，则两摆球的坐标为
+\[x_1=l_1\sin\theta_1,\qquad y_1=-l_1\cos\theta_1,\]
+\[x_2=l_1\sin\theta_1+l_2\sin\theta_2,\qquad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+
+\textbf{2. 位形空间的拓扑结构}
+
+假设两杆互不阻碍（可自由越过 $360^\circ$），则 $\theta_1\sim\theta_1+2\pi$ 与 $\theta_2\sim\theta_2+2\pi$ 彼此独立，各自取值于圆周 $S^1$。因此系统的位形空间是两个圆周的笛卡尔积，即二维环面（甜甜圈表面）：
+\textbf{结论：}独立广义坐标为 $\boxed{(\theta_1,\theta_2)}$，位形空间为 $\boxed{Q\cong S^1\times S^1 = T^2}$。
+
+\textbf{物理讨论：}也可以选取相对转角 $\psi=\theta_2-\theta_1$ 代替 $\theta_2$，用 $(\theta_1,\psi)$ 作为独立广义坐标，这只是环面 $T^2$ 上的坐标变换，并不改变位形空间的拓扑结构。
+\end{solution}
+
+\begin{problem}{例题 2-5}{ex-2-5}
+如图2.4所示，水平面上两个小球由长为 $L$ 的刚性杆连接。取两球的直角坐标 $\{x_1,y_1,x_2,y_2\}$，写出刚性杆带来的约束方程，并求独立广义坐标的个数。
+
+\begin{center}\input{figures/chapter2/fig_2_4.tex}\par{\small 图2.4}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 约束方程}
+
+两个小球在水平面内运动，位置由 $4$ 个直角坐标 $\{x_1,y_1,x_2,y_2\}$ 确定。由于连接两球的杆是刚性的、长度为 $L$，两球间的欧氏距离恒定，即
+\[f(x_1,y_1,x_2,y_2)=(x_2-x_1)^2+(y_2-y_1)^2-L^2=0.\]
+该约束方程仅含位形坐标而不显含速度与时间，故为完整、定常约束。
+
+\textbf{2. 约束独立性与独立广义坐标个数}
+
+计算约束函数的梯度：
+\[\nabla f = \bigl(-2(x_2-x_1),\,-2(y_2-y_1),\,2(x_2-x_1),\,2(y_2-y_1)\bigr).\]
+因为 $L>0$，$(x_2-x_1)$ 与 $(y_2-y_1)$ 不能同时为零，故 $\nabla f\neq \vec{0}$，该约束在位形空间上处处正则且独立（约束数 $k=1$）。
+
+由完整约束系统的自由度公式 $s=N-k$（此处未加约束时的坐标个数 $N=4$），得独立广义坐标的个数为
+\[s = 4 - 1 = 3.\]
+
+\textbf{结论：}约束方程为 $\boxed{(x_2-x_1)^2+(y_2-y_1)^2-L^2=0}$，独立广义坐标个数为 $\boxed{3}$。
+\end{solution}
+
+\begin{problem}{例题 2-6}{ex-2-6}
+如图2.2所示，小球在半径为 $R$、圆心坐标为 $(x_0,y_0)$ 的固定圆环上运动。取平面直角坐标 $\{x,y\}$，写出圆环带来的约束方程，并求独立广义坐标的个数。
+
+\begin{center}\input{figures/chapter2/fig_2_2.tex}\par{\small 图2.2}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 约束方程}
+
+小球在平面内用直角坐标 $\{x,y\}$ 描述，未受约束时的坐标数 $N=2$。小球始终位于圆心为 $(x_0,y_0)$、半径为 $R$ 的固定圆环上，故满足约束方程
+\[f(x,y)=(x-x_0)^2+(y-y_0)^2-R^2=0.\]
+该方程仅依赖坐标而不显含速度与时间，因此是完整、定常约束。
+
+\textbf{2. 约束独立性与独立广义坐标个数}
+
+梯度为
+\[\nabla f = \bigl(2(x-x_0),\,2(y-y_0)\bigr).\]
+在圆环上 $(x-x_0)^2+(y-y_0)^2=R^2>0$，故 $\nabla f\neq \vec{0}$，约束处处独立（$k=1$）。
+
+因此独立广义坐标的个数为
+\[s = N - k = 2 - 1 = 1.\]
+（例如可选取图2.2中的极角 $\theta$ 作为唯一的独立广义坐标。）
+
+\textbf{结论：}约束方程为 $\boxed{(x-x_0)^2+(y-y_0)^2-R^2=0}$，独立广义坐标个数为 $\boxed{1}$。
+\end{solution}
+
+\begin{problem}{例题 2-7}{ex-2-7}
+如图2.5所示，双摆在竖直平面内运动，两根刚性杆长分别为 $l_1$、$l_2$，悬点为坐标原点。用两摆球直角坐标 $\{x_1,y_1,x_2,y_2\}$ 写出约束方程，并选取独立广义坐标。
+
+\begin{center}\input{figures/chapter2/fig_2_5.tex}\par{\small 图2.5}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 约束方程}
+
+两摆球在竖直平面内共有 $N=4$ 个直角坐标 $\{x_1,y_1,x_2,y_2\}$。第一根杆连接悬点 $(0,0)$ 与摆球 $m_1(x_1,y_1)$，第二根杆连接摆球 $m_1(x_1,y_1)$ 与摆球 $m_2(x_2,y_2)$，两根刚性杆给出的约束方程分别为
+\[f_1(x_1,y_1,x_2,y_2) = x_1^2+y_1^2-l_1^2 = 0,\]
+\[f_2(x_1,y_1,x_2,y_2) = (x_2-x_1)^2+(y_2-y_1)^2-l_2^2 = 0.\]
+两个方程均只含坐标、不显含速度与时间，故均为完整、定常约束。
+
+\textbf{2. 独立性检验与独立广义坐标选取}
+
+约束方程的雅可比矩阵为
+\[J = \frac{\partial(f_1,f_2)}{\partial(x_1,y_1,x_2,y_2)} = \begin{pmatrix}
+2x_1 & 2y_1 & 0 & 0 \\
+-2(x_2-x_1) & -2(y_2-y_1) & 2(x_2-x_1) & 2(y_2-y_1)
+\end{pmatrix}.\]
+由于 $l_1>0$ 且 $l_2>0$，第一行的前两分量不同时为零，第二行的后两分量不同时为零，因此 $\operatorname{rank}(J)=2$ 处处成立，两个约束彼此独立（$k=2$）。
+
+系统的自由度为 $s = N - k = 4 - 2 = 2$。如图2.5所示，选取两根杆与竖直向下方向（$-y$ 轴）的逆时针夹角 $(\theta_1,\theta_2)$ 作为独立广义坐标，变换关系为
+\[x_1=l_1\sin\theta_1,\quad y_1=-l_1\cos\theta_1,\]
+\[x_2=l_1\sin\theta_1+l_2\sin\theta_2,\quad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+
+\textbf{结论：}约束方程为 $\boxed{x_1^2+y_1^2-l_1^2=0,\ (x_2-x_1)^2+(y_2-y_1)^2-l_2^2=0}$，独立广义坐标为 $\boxed{(\theta_1,\theta_2)}$。
+\end{solution}
+
+\begin{problem}{例题 2-8}{ex-2-8}
+如图2.9所示，小球穿在光滑细杆上，细杆绕一端以恒定角速度 $\omega$ 旋转。分别在直角坐标和极坐标下写出约束方程，并判断约束是否定常。
+
+\begin{center}\input{figures/chapter2/fig_2_9.tex}\par{\small 图2.9}\end{center}
+
+\end{problem}
+\begin{solution}
+如图2.9所示，设细杆在 $xy$ 平面内绕原点以恒定角速度 $\omega$ 逆时针旋转，且 $t=0$ 时细杆与 $+x$ 轴重合（一般初相可取 $\phi_0$，此时将 $\omega t$ 替换为 $\phi_0+\omega t$）。
+
+\textbf{1. 直角坐标下的约束方程}
+
+小球在平面内的位置 $(x,y)$ 必须落在过原点、倾角为 $\omega t$ 的直线上。写成对所有时刻 $t$ 均无除零奇异性的形式：
+\[f(x,y,t) = y\cos(\omega t) - x\sin(\omega t) = 0.\]
+（若将杆看作仅向一侧延伸的半射线，则还需附带不等式条件 $x\cos(\omega t)+y\sin(\omega t)\ge 0$。）
+
+\textbf{2. 极坐标下的约束方程}
+
+引入平面极坐标 $x=r\cos\phi$、$y=r\sin\phi$（$r\ge 0$），代入直角坐标约束方程可得
+\[r\sin(\phi-\omega t)=0.\]
+对 $r>0$ 的情形（单侧细杆），约束方程简化为
+\[g(r,\phi,t) = \phi - \omega t = 0 \quad (\bmod\,2\pi).\]
+
+\textbf{3. 约束性质判断}
+
+两种坐标系下的约束方程均不含速度分量，因此为\textbf{完整约束}；但由于约束方程显含时间变量 $t$（当 $\omega\neq 0$ 时），所以该约束是\textbf{非定常约束（流变约束，rheonomic）}。系统的自由度为 $2-1=1$（独立广义坐标可取径向坐标 $r$）。
+
+\textbf{结论：}直角坐标下为 $\boxed{y\cos(\omega t)-x\sin(\omega t)=0}$，极坐标下为 $\boxed{\phi-\omega t=0}$ ($r\ge 0$)；约束为完整、非定常约束（$\omega\neq 0$ 时）。
+
+\textbf{注：}若写成 $y=x\tan(\omega t)$，在 $\omega t=(k+\tfrac{1}{2})\pi$ 时会出现 $\tan(\omega t)\to\infty$ 的奇异性，故应优先采用 $y\cos(\omega t)-x\sin(\omega t)=0$ 的无奇异形式。
+\end{solution}
+
+\begin{problem}{例题 2-9}{ex-2-9}
+如图2.10所示，小球穿在半径为 $R$ 的光滑圆环上滑动，圆环绕其中心竖直轴以恒定角速度 $\omega$ 转动。分别在直角坐标和球坐标下写出约束方程，并判断约束是否定常。
+
+\begin{center}\input{figures/chapter2/fig_2_10.tex}\par{\small 图2.10}\end{center}
+
+\end{problem}
+\begin{solution}
+如图2.10所示，取圆环中心为原点、旋转竖直轴为 $z$ 轴，并设 $t=0$ 时圆环所在平面与 $xz$ 平面重合（一般初相为 $\phi_0$ 时将 $\omega t$ 改为 $\phi_0+\omega t$）。
+
+\textbf{1. 直角坐标下的约束方程}
+
+小球需同时满足两个条件：（i）位于以原点为中心、半径为 $R$ 的球面上；（ii）位于绕 $z$ 轴以角速度 $\omega$ 旋转的竖直平面内。故两个约束方程为
+\[f_1(x,y,z) = x^2+y^2+z^2-R^2 = 0,\]
+\[f_2(x,y,z,t) = y\cos(\omega t)-x\sin(\omega t) = 0.\]
+
+\textbf{2. 球坐标下的约束方程}
+
+引入球坐标 $x=r\sin\theta\cos\phi$、$y=r\sin\theta\sin\phi$、$z=r\cos\theta$（其中 $\theta\in[0,\pi]$ 为极角，$\phi\in[0,2\pi)$ 为方位角），约束方程直接化为
+\[g_1(r,\theta,\phi) = r - R = 0,\]
+\[g_2(r,\theta,\phi,t) = \phi - \omega t = 0 \quad (\bmod\,\pi).\]
+（更严格地，若考虑整个圆环包括 $\phi=\omega t$ 与 $\phi=\omega t+\pi$ 两段半圆，可写为 $\sin(\phi-\omega t)=0$。）
+
+\textbf{3. 约束性质判断}
+
+两个约束均只含坐标（或坐标与时间）而不含速度，故均为\textbf{完整约束}。其中：
+- 球面约束 $f_1=0$（即 $r-R=0$）不显含时间，是\textbf{定常约束}；
+- 旋转平面约束 $f_2=0$（即 $\sin(\phi-\omega t)=0$）显含时间 $t$（$\omega\neq 0$），是\textbf{非定常约束}。
+
+由于系统至少含有一个非定常约束，整体而言该系统受\textbf{完整、非定常约束}，自由度为 $3-2=1$（独立广义坐标可取极角 $\theta$）。
+
+\textbf{结论：}直角坐标下为 $\boxed{x^2+y^2+z^2-R^2=0,\ y\cos(\omega t)-x\sin(\omega t)=0}$；球坐标下为 $\boxed{r-R=0,\ \sin(\phi-\omega t)=0}$（单侧半圆可写为 $\phi-\omega t=0$）；约束整体为完整、非定常约束（$\omega\neq 0$ 时）。
+\end{solution}
+
+\begin{problem}{例题 2-10}{ex-2-10}
+如图2.11所示，半径为 $R$ 的轮子在水平面上做纯滚动（不打滑），轮面始终与水平面垂直。以轮心的水平坐标 $x,y$、轮面与 $x$ 轴方向夹角 $\theta$ 及轮子的自转角 $\phi$ 描述位形。写出纯滚动的约束方程，说明它们为何一般不可积；再讨论 $\theta=\theta_0$ 为常数的特殊情形。
+
+\begin{center}\input{figures/chapter2/fig_2_11.tex}\par{\small 图2.11}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 纯滚动的约束方程}
+
+如图2.11所示，轮面竖直（轮心高度恒为 $z=R$，此完整约束已消去 $z$ 及倾角），系统的位形由 $4$ 个广义坐标 $q=(x,y,\theta,\phi)$ 确定，其位形空间为
+\[Q = \mathbb{R}^2\times S^1\times S^1 = \mathbb{R}^2\times T^2.\]
+轮面与水平面的交线方向（轮子前进的单位切向量）为 $\vec{t}=(\cos\theta,\sin\theta)$，垂直于轮面的水平单位法向量为 $\vec{n}=(-\sin\theta,\cos\theta)$。
+
+纯滚动（无滑动）意味着轮子与水平面的瞬时接触点速度为零：
+- \textbf{无侧滑条件}（法向速度为零）：
+  \[-\dot{x}\sin\theta+\dot{y}\cos\theta = 0.\]
+- \textbf{无纵滑条件}（沿轮面方向的质心速度等于滚动线速度）：按图中 $\dot{\phi}$ 的转动方向（右手法则或沿 $+\vec{t}$ 前滚），轮子前进速度为 $v = R\dot{\phi}$，故
+  \[\dot{x}\cos\theta+\dot{y}\sin\theta = R\dot{\phi}.\]
+（若将自转角 $\phi$ 的正方向取为与上述相反，则右边为 $-R\dot{\phi}$，物理内容完全相同。）
+
+联合以上两式，可等价地解出
+\[\dot{x} = R\dot{\phi}\cos\theta,\qquad \dot{y} = R\dot{\phi}\sin\theta,\]
+或写成微分形式（Pfaffian 形式）：
+\[\omega_1 = \mathrm{d}x - R\cos\theta\,\mathrm{d}\phi = 0,\qquad \omega_2 = \mathrm{d}y - R\sin\theta\,\mathrm{d}\phi = 0.\]
+
+\textbf{2. 一般情形下的不可积性证明}
+
+用两种等价方法说明约束方程一般不可积（属于\textbf{非完整约束}）：
+
+\emph{方法一（微分形式 / Frobenius 定理）：}
+若 $\omega_1=0,\omega_2=0$ 可积，则相应的分布（由切向量场 $X_1=\partial_\theta$ 与 $X_2=R\cos\theta\,\partial_x+R\sin\theta\,\partial_y+\partial_\phi$ 张成）必须对李括号封闭。计算二者的李括号：
+\[[X_1,X_2] = [\partial_\theta,\,R\cos\theta\,\partial_x+R\sin\theta\,\partial_y+\partial_\phi] = -R\sin\theta\,\partial_x+R\cos\theta\,\partial_y.\]
+显然 $[X_1,X_2]$ 既不是 $X_1$ 也不是 $X_2$ 的线性组合（因为它在 $\partial_\theta,\partial_\phi$ 方向分量为零，却在侧向 $\vec{n}$ 上有非零分量）。因此该约束分布不可积。
+
+亦可直接检查外微分：
+\[\omega_1\wedge\omega_2\wedge\mathrm{d}\omega_1 = (\mathrm{d}x-R\cos\theta\,\mathrm{d}\phi)\wedge(\mathrm{d}y-R\sin\theta\,\mathrm{d}\phi)\wedge(R\sin\theta\,\mathrm{d}\theta\wedge\mathrm{d}\phi) = R\sin\theta\,\mathrm{d}x\wedge\mathrm{d}y\wedge\mathrm{d}\theta\wedge\mathrm{d}\phi \not\equiv 0,\]
+故不存在积分因子使其化为全微分方程，约束为非完整约束。
+
+\emph{方法二（物理/几何路径依赖）：}
+由 $\mathrm{d}x=R\cos\theta\,\mathrm{d}\phi$ 可见，当 $\theta$ 与 $\phi$ 沿不同闭合路径从同一初态回到同一终态时，积分 $\Delta x = \oint R\cos\theta\,\mathrm{d}\phi$ 与 $\Delta y = \oint R\sin\theta\,\mathrm{d}\phi$ 一般不为零（例如：先转过角度、再滚动一段、转回、再滚回）。因此无法将 $x,y$ 表达为 $(\theta,\phi)$ 的单值函数，约束方程不可积。
+
+一般情形下，系统有 $4$ 个广义坐标和 $2$ 个独立的非完整定常约束，瞬时独立速度数（速度自由度）为 $4-2=2$（如 $\dot{\theta}$ 与 $\dot{\phi}$），而通过非完整机动可到达的位形空间仍为 $4$ 维。
+
+\textbf{3. 特殊情形：$\theta=\theta_0$ 为常数}
+
+若施加额外约束 $\theta=\theta_0$（常数），则 $\dot{\theta}=0$，微分形式立即可以直接积分：
+\[\mathrm{d}x = R\cos\theta_0\,\mathrm{d}\phi \implies x - R\phi\cos\theta_0 = x_0,\]
+\[\mathrm{d}y = R\sin\theta_0\,\mathrm{d}\phi \implies y - R\phi\sin\theta_0 = y_0.\]
+其中 $(x_0,y_0)$ 由初始条件确定。此时所有约束（$\theta-\theta_0=0$ 及上述两式）均化为\textbf{完整、定常约束}！轮子只能沿固定直线做纯滚动，独立广义坐标仅剩 $4-3=1$ 个（如 $\phi$），位形空间降为一维（若计及 $\phi$ 的周期性，或沿无限长直线展开位置 $s=R\phi$，则直线滚动的位置空间为 $\mathbb{R}$）。
+
+\textbf{结论：}一般情形纯滚动约束为 $\boxed{\dot{x}=R\dot{\phi}\cos\theta,\ \dot{y}=R\dot{\phi}\sin\theta}$（非完整、定常）；当 $\theta=\theta_0$ 为常数时可积为 $\boxed{x=x_0+R\phi\cos\theta_0,\ y=y_0+R\phi\sin\theta_0}$（完整、定常，$1$ 自由度）。
+
+\textbf{注：}图2.11中 $\dot{\phi}$ 标示为轮子在竖直面内的转动方向；若按右手定则定义 $\phi$ 的正方向，则沿 $(\cos\theta,\sin\theta)$ 前进时 $\dot{x}=R\dot{\phi}\cos\theta,\dot{y}=R\dot{\phi}\sin\theta$ 与 $\dot{x}=-R\dot{\phi}\cos\theta,\dot{y}=-R\dot{\phi}\sin\theta$ 仅相差 $\phi$ 的符号约定。
+\end{solution}
+
+\begin{problem}{例题 2-11}{ex-2-11}
+如图2.12所示，简化两轮车的轮子半径为 $R$，两轮心距离为 $l$。轮子在水平面上做纯滚动，轮面与水平面垂直，后轮方向固定，通过前轮转向。以后轮水平位置 $x,y$、后轮偏向角 $\phi$、前轮转向角 $\theta$ 及前后轮自转角 $\alpha_A,\alpha_B$ 描述位形。建立纯滚动的约束方程，并分析约束的性质。
+
+\begin{center}\input{figures/chapter2/fig_2_12.tex}\par{\small 图2.12}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 几何关系与位形坐标}
+
+如图2.12所示，设 $B$ 为后轮、$A$ 为前轮，两轮间刚性车架长为 $l$。按照图2.12的标角约定：
+- 后轮 $B$ 的轮轴（即轮面法线 $OB$）与 $+x$ 轴夹角为 $\phi$，因此后轮法向单位向量为 $\vec{n}_B=(\cos\phi,\sin\phi)$，轮面切向（前进）单位向量为 $\vec{t}_B=(-\sin\phi,\cos\phi)$。
+- 前轮 $A$ 的轮轴（即轮面法线 $OA$）与 $+x$ 轴夹角为 $\theta$，因此前轮法向单位向量为 $\vec{n}_A=(\cos\theta,\sin\theta)$，轮面切向（前进）单位向量为 $\vec{t}_A=(-\sin\theta,\cos\theta)$。
+
+系统共 $6$ 个广义坐标 $q=(x,y,\phi,\theta,\alpha_A,\alpha_B)$，位形空间为 $6$ 维流形 $Q\cong\mathbb{R}^2\times T^4$（其中 $(x,y)$ 为后轮 $B$ 的水平坐标）。由于车架刚性且后轮方向固定沿 $BA$，前轮 $A$ 的位置为
+\[x_A = x - l\sin\phi,\qquad y_A = y + l\cos\phi,\]
+求导得前轮速度分量：
+\[\dot{x}_A = \dot{x} - l\dot{\phi}\cos\phi,\qquad \dot{y}_A = \dot{y} - l\dot{\phi}\sin\phi.\]
+
+\textbf{2. 纯滚动约束方程}
+
+每个轮子在水平面上做无滑动纯滚动，需同时满足无侧滑条件（轮心速度在轮面法向上投影为零）与无纵滑条件（轮心速度在轮面切向上投影等于 $R\dot{\alpha}$）：
+
+\emph{后轮 $B$：}
+\begin{align}
+\dot{x}\cos\phi + \dot{y}\sin\phi &= 0, \tag{1}\\
+-\dot{x}\sin\phi + \dot{y}\cos\phi &= R\dot{\alpha}_B. \tag{2}
+\end{align}
+由 (1)、(2) 可直接解出后轮速度：
+\[\dot{x} = -R\dot{\alpha}_B\sin\phi,\qquad \dot{y} = R\dot{\alpha}_B\cos\phi.\]
+
+\emph{前轮 $A$：}
+无侧滑条件 $\dot{x}_A\cos\theta+\dot{y}_A\sin\theta=0$ 展开为
+\begin{equation}
+\dot{x}\cos\theta + \dot{y}\sin\theta - l\dot{\phi}\cos(\theta-\phi) = 0. \tag{3}
+\end{equation}
+无纵滑条件 $-\dot{x}_A\sin\theta+\dot{y}_A\cos\theta=R\dot{\alpha}_A$ 展开为
+\begin{equation}
+-\dot{x}\sin\theta + \dot{y}\cos\theta + l\dot{\phi}\sin(\theta-\phi) = R\dot{\alpha}_A. \tag{4}
+\end{equation}
+
+将 $\dot{x}=-R\dot{\alpha}_B\sin\phi$、$\dot{y}=R\dot{\alpha}_B\cos\phi$ 代入 (3) 和 (4)，并利用三角恒等式，可将四个约束方程整理为等价的简洁形式：
+\begin{align*}
+\dot{x} &= -R\dot{\alpha}_B\sin\phi,\\
+\dot{y} &= R\dot{\alpha}_B\cos\phi,\\
+l\dot{\phi} &= R\dot{\alpha}_B\tan(\theta-\phi),\\
+\dot{\alpha}_A &= \frac{\dot{\alpha}_B}{\cos(\theta-\phi)}.
+\end{align*}
+（几何校验：在直角三角形 $OBA$ 中，瞬心 $O$ 到后轮距离 $r_B = l\cot(\theta-\phi)$，到前轮距离 $r_A = r_B/\cos(\theta-\phi)$，故 $v_B = R\dot{\alpha}_B = r_B\dot{\phi}$、$v_A = R\dot{\alpha}_A = r_A\dot{\phi}$，与上述结果完全一致。）
+
+\textbf{3. 约束性质分析}
+
+- 上述 $4$ 个约束方程均不显含时间 $t$，因此均为\textbf{定常约束}；且都关于广义速度呈线性齐次形式（Pfaffian 约束）。
+- 检查可积性：由 $\dot{x}=-R\dot{\alpha}_B\sin\phi$、$\dot{y}=R\dot{\alpha}_B\cos\phi$ 与 $l\dot{\phi}=R\dot{\alpha}_B\tan(\theta-\phi)$ 可知，两个独立的容许速度方向可取为
+  \[X_1 = \frac{\partial}{\partial\theta},\qquad X_2 = -R\sin\phi\frac{\partial}{\partial x}+R\cos\phi\frac{\partial}{\partial y}+\frac{R}{l}\tan(\theta-\phi)\frac{\partial}{\partial\phi}+\frac{1}{\cos(\theta-\phi)}\frac{\partial}{\partial\alpha_A}+\frac{\partial}{\partial\alpha_B}.\]
+  计算李括号 $[X_1,X_2]$ 会在 $\partial_\phi$ 与 $\partial_{\alpha_A}$ 上产生非零分量（如 $\frac{R}{l}\sec^2(\theta-\phi)\partial_\phi$），不在 $\operatorname{span}\{X_1,X_2\}$ 内；再继续取李括号还会生成 $\partial_x,\partial_y$ 方向。这说明这 $4$ 个约束均为\textbf{不可积的非完整约束}（非完整度为 $4$，可通过反复打方向前后挪车实现任意平面位置与姿态）。
+- 瞬时自由度（独立广义速度个数）为 $6-4=2$（例如可独立控制前轮转向角速度 $\dot{\theta}$ 与后轮转动角速度 $\dot{\alpha}_B$），而系统的位形空间维度仍为 $6$。
+
+\textbf{结论：}四个纯滚动约束方程为
+\[\boxed{\dot{x}=-R\dot{\alpha}_B\sin\phi,\quad \dot{y}=R\dot{\alpha}_B\cos\phi,\quad l\dot{\phi}=R\dot{\alpha}_B\tan(\theta-\phi),\quad \dot{\alpha}_A=\frac{\dot{\alpha}_B}{\cos(\theta-\phi)},}\]
+均为定常、非完整约束，瞬时自由度为 $2$（位形空间 $6$ 维）。
+
+\textbf{注：}若改用相对转向角 $\delta=\theta-\phi$（前轮相对后轮车架的转角），上述后两式变为 $l\dot{\phi}=R\dot{\alpha}_B\tan\delta$ 和 $\dot{\alpha}_A=\dot{\alpha}_B/\cos\delta$；且 $\theta$ 需避开 $\theta-\phi=\pm\pi/2$ 的奇异锁死位形（此时前轮垂直于车架，车辆无法正常前进）。
+\end{solution}
+
+\section{课后习题}
+
+\begin{problem}{习题 2-1}{hw-2-1}
+定性画出沿着操场跑道跑步时你的世界线，并分析其与跑道的关系。
+
+\end{problem}
+\begin{solution}
+\textbf{1. 坐标与世界线描述}
+
+操场跑道位于水平面（记为 $xy$ 平面）内，是一条闭合的平面曲线（通常由两条平行直道和两条半圆形弯道组成，拓扑上同胚于圆周 $S^1$）。引入时间轴 $t$ 作为竖直方向，则在 $(x,y,t)$ 构成的 $(2+1)$ 维时空中，跑步者在任意时刻 $t$ 的位置 $(x(t),y(t))$ 随时间描绘出的曲线就是其\textbf{世界线}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88,>=stealth,font=\small]
+% Base plane and track (ellipse representing stadium track)
+\draw[->](-2.4,0)--(2.6,0)node[right]{$x$};
+\draw[->](0,-0.85)--(0,4.6)node[above]{$t$};
+\draw[->](-1.2,-0.6)--(1.5,0.75)node[right]{$y$};
+% Track on t=0 plane
+\draw[thick,dashed](0,0)ellipse(1.75 and 0.58);
+\node[below]at(0,-0.62){操场跑道（$t=0$ 投影）};
+% Cylinder outline
+\draw[gray!60,thin](-1.75,0)--(-1.75,3.8);
+\draw[gray!60,thin](1.75,0)--(1.75,3.8);
+\draw[gray!60,dashed](0,3.8)ellipse(1.75 and 0.58);
+% Worldline helix (two laps with slight variation in slope)
+\draw[very thick,blue!75!black,domain=0:720,samples=160,smooth]
+  plot({1.75*cos(\x)},{0.58*sin(\x)+0.0049*\x});
+\fill[blue!75!black](1.75,0)circle(2pt)node[right]{$t=0$};
+\fill[blue!75!black](1.75,3.528)circle(2pt)node[right]{两圈后};
+% Tangent vector at some point
+\draw[->,red!75!black,thick]({1.75*cos(130)},{0.58*sin(130)+0.0049*130})
+  --({1.75*cos(130)-0.55*sin(130)},{0.58*sin(130)+0.0049*130+0.65})
+  node[above left]{切线};
+\end{tikzpicture}
+\par{\small 沿着操场跑道跑步的世界线示意图（螺旋上升曲线）}
+\end{center}
+
+\textbf{2. 世界线与跑道的关系}
+
+\begin{enumerate}
+\item \textbf{空间投影关系：}将 $(x,y,t)$ 时空中的世界线沿时间轴 $t$ 竖直投影到 $t=0$ 的空间平面（$xy$ 平面）上，其投影正是操场跑道曲线。
+\item \textbf{柱面约束关系：}跑道在时空中沿时间轴向上平移扫出一个封闭的\textbf{世界管（时空柱面）} $\mathcal{C}\cong S^1\times\mathbb{R}$。跑步者的世界线完全缠绕并位于该柱面上。
+\item \textbf{单调上升与螺旋结构：}由于时间 $t$ 不可逆且严格单调递增，世界线永不自交、也不会折返向下；每跑完一圈，世界线在柱面上绕行一周并上升一个高度 $\Delta t = T$（单圈用时），因此形成一条沿柱面螺旋上升的曲线。
+\item \textbf{切线斜率与速率：}世界线上某点的斜率 $\mathrm{d}t/\mathrm{d}s = 1/v(t)$（其中 $s$ 为跑道弧长）反映了跑步速率的快慢。匀速跑步时螺距均匀；加速时曲线更平缓（切线更偏向水平）；驻足休息时世界线退化为平行于 $t$ 轴的竖直线段。
+\end{enumerate}
+
+\textbf{结论：}世界线是缠绕在柱面 $\boxed{S^1\times\mathbb{R}}$ 上单调上升的螺旋线，其在 $xy$ 平面的投影即为操场跑道。
+\end{solution}
+
+\begin{problem}{习题 2-2}{hw-2-2}
+如图2.14所示，两个粒子由一条无质量、不可拉伸的软绳连接，绳长为 $l$。粒子 $m_2$ 放在固定的水平面上，绳子穿过水平面上的小孔，另一端悬挂粒子 $m_1$。不考虑摩擦，假设 $m_2$ 可以在整个水平面上运动，$m_1$ 只在竖直方向运动。（1）分析这两个粒子和绳子构成的系统的位形和约束，给出约束方程，并分析约束是否是完整、定常约束；（2）求系统的自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_14.tex}\par{\small 图2.14}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{（1）位形、约束方程与约束性质}
+
+以小孔 $O$ 为坐标原点，水平面为 $xy$ 平面，$z$ 轴竖直向上。两个粒子未加约束时共有 $2\times 3=6$ 个直角坐标 $(x_1,y_1,z_1,x_2,y_2,z_2)$。由于题目假定软绳无质量，其自身无独立动力学坐标，仅通过长度条件对两粒子施加约束。
+
+系统受到以下几何约束：
+\begin{enumerate}
+\item 粒子 $m_2$ 始终位于固定水平面上：
+  \[f_1 = z_2 = 0.\]
+\item 粒子 $m_1$ 只在过小孔的竖直线上运动：
+  \[f_2 = x_1 = 0,\qquad f_3 = y_1 = 0.\]
+\item 软绳长为 $l$、不可拉伸（且在常规张紧运动中 $z_1\le 0$，即 $m_1$ 在水平面下方）：
+  \[f_4 = \sqrt{x_2^2+y_2^2} - z_1 - l = 0 \quad (0\le \sqrt{x_2^2+y_2^2}\le l,\ -l\le z_1\le 0).\]
+  （若改用圆柱坐标 $(r_2,\theta_2,z_2)$ 描述 $m_2$，并令 $m_1$ 在孔下方深度为 $d=-z_1\ge 0$，则绳长约束简写为 $r_2+d=l$。）
+\end{enumerate}
+
+\textbf{约束性质分析：}
+- 在绳子保持张紧的物理运动过程中，$f_1,f_2,f_3,f_4$ 均仅含位形坐标，不含速度和时间 $t$，因此全部为\textbf{完整、定常约束}（双侧约束）。
+- 严格地说，由于题目注明是“软绳”，若允许绳子松弛，则 $f_4$ 应写成单侧不等式约束 $\sqrt{x_2^2+y_2^2}-z_1\le l$（此时在松弛瞬间约束不构成等式）。通常在绳子绷紧的假设下将其作为等式完整约束处理。
+
+\textbf{（2）系统自由度}
+
+在 $m_2$ 不落在小孔原点（$r_2>0$）时，四个约束方程 $f_1=f_2=f_3=f_4=0$ 的雅可比矩阵秩为 $4$，彼此独立（$k=4$）。因此系统的自由度为
+\[s = N - k = 6 - 4 = 2.\]
+可选取 $(r_2,\theta_2)$（粒子 $m_2$ 在水平面内的极坐标）作为独立广义坐标，其中 $r_2\in(0,l)$、$\theta_2\sim\theta_2+2\pi$，其余坐标完全由约束确定：$x_2=r_2\cos\theta_2$、$y_2=r_2\sin\theta_2$、$z_2=0$、$x_1=y_1=0$、$z_1=r_2-l$。
+
+\textbf{结论：}（1）约束方程为 $\boxed{z_2=0,\ x_1=0,\ y_1=0,\ \sqrt{x_2^2+y_2^2}-z_1-l=0}$（绳张紧时为完整、定常约束）；（2）系统自由度为 $\boxed{s=6-4=2}$。
+\end{solution}
+
+\begin{problem}{习题 2-3}{hw-2-3}
+如图2.15所示，质量为 $M$ 的楔块放在水平面上，斜角分别为 $\theta_1$ 和 $\theta_2$，底边长 $L$。两个质量分别为 $m_1$ 和 $m_2$ 的粒子由一根无质量、不可拉伸的软绳连接，绳长为 $l$，分别放在楔块的两个斜面上。不考虑摩擦。（1）分析楔块、两个粒子以及绳子组成的系统的位形和约束，给出约束方程，并分析约束是否是完整、定常约束；（2）求系统的自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_15.tex}\par{\small 图2.15}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{（1）位形、约束方程与约束性质}
+
+如图2.15所示，建立固定坐标系：$x$ 轴沿光滑水平面向右，$y$ 轴竖直向上。按题意，系统运动限制在图中竖直平面内（假设楔块不倾覆、不脱离水平面，软绳始终张紧且贴合斜面）。
+
+设楔块左下角坐标为 $(X,0)$，则右下角为 $(X+L,0)$。由几何关系，楔块顶端高度 $h$ 满足 $h\cot\theta_1+h\cot\theta_2=L$，故
+\[h = \frac{L}{\cot\theta_1+\cot\theta_2} = \frac{L\sin\theta_1\sin\theta_2}{\sin(\theta_1+\theta_2)},\]
+顶点水平坐标为 $x_T = X + h\cot\theta_1$。
+
+在二维竖直平面内，楔块水平坐标 $X$ 与两粒子坐标 $(x_1,y_1)$、$(x_2,y_2)$ 组成 $N=1+2+2=5$ 个位形坐标（若从两粒子在三维空间、楔块水平平动出发，则共 $1+3+3=7$ 个坐标，额外增加 $z_1=0,z_2=0$ 两个平面约束，结果完全相同）。
+
+各约束方程如下：
+\begin{enumerate}
+\item 粒子 $m_1$ 位于左斜面上：
+  \[f_1(X,x_1,y_1) = y_1 - (x_1-X)\tan\theta_1 = 0.\]
+\item 粒子 $m_2$ 位于右斜面上：
+  \[f_2(X,x_2,y_2) = y_2 - (X+L-x_2)\tan\theta_2 = 0.\]
+\item 软绳长为 $l$、不可拉伸且始终张紧（两段绳长之和等于 $l$）：
+  \[f_3 = \sqrt{(x_1-x_T)^2+(y_1-h)^2} + \sqrt{(x_2-x_T)^2+(y_2-h)^2} - l = 0.\]
+  利用 $f_1=0$ 与 $f_2=0$，两段绳长分别为 $s_1=\frac{h-y_1}{\sin\theta_1}$、$s_2=\frac{h-y_2}{\sin\theta_2}$，故 $f_3=0$ 可等价地写为
+  \[\frac{h-y_1}{\sin\theta_1} + \frac{h-y_2}{\sin\theta_2} - l = 0.\]
+\end{enumerate}
+
+（注意：使两粒子不越过顶点、不滑出斜面的边界条件为 $0\le s_i \le h/\sin\theta_i$；若考虑软绳可能松弛，则 $f_3$ 为单侧不等式约束 $s_1+s_2\le l$。）
+
+\textbf{约束性质分析：}
+在粒子保持贴合斜面且绳子绷紧的条件下，$f_1,f_2,f_3$ 均只含位形坐标而不显含速度和显式时间 $t$，因此全部为\textbf{完整、定常约束}。
+
+\textbf{（2）系统自由度}
+
+三个约束方程相互独立（$k=3$），故系统自由度为
+\[s = N - k = 5 - 3 = 2.\]
+最方便的独立广义坐标为楔块水平位置 $X$ 与粒子 $m_1$ 沿左斜面距顶端的距离 $s_1$（此时 $s_2=l-s_1$，从而
+\[x_1=X+(h-s_1\sin\theta_1)\cot\theta_1,\qquad y_1=h-s_1\sin\theta_1,\]
+\[x_2=X+L-\bigl(h-(l-s_1)\sin\theta_2\bigr)\cot\theta_2,\qquad y_2=h-(l-s_1)\sin\theta_2.\]
+）。
+
+\textbf{结论：}（1）约束方程为
+\[\boxed{y_1-(x_1-X)\tan\theta_1=0,\quad y_2-(X+L-x_2)\tan\theta_2=0,\quad \frac{h-y_1}{\sin\theta_1}+\frac{h-y_2}{\sin\theta_2}-l=0}\]
+（绳张紧且不脱离斜面时为完整、定常约束）；（2）系统自由度为 $\boxed{s=2}$。
+\end{solution}
+
+\begin{problem}{习题 2-4}{hw-2-4}
+如图2.16所示，$\{z,x\}$ 平面内的一条光滑轨道形状为曲线 $z=z(x)$（$z'(x)>0$），轨道不可变形，绕 $z$ 轴以恒定角速度 $\omega$ 旋转，粒子 $m$ 限制在轨道上运动。（1）分析小球的位形和约束，给出约束方程，并分析约束是否是完整、定常约束；（2）求小球的自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_16.tex}\par{\small 图2.16}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{（1）位形、约束方程与约束性质}
+
+粒子 $m$ 在三维空间中运动，未受约束时具有 $N=3$ 个位置坐标。设 $t=0$ 时轨道曲线位于 $xz$ 平面的 $x\ge 0$ 半平面内（如图2.16所示），并绕 $z$ 轴以恒定角速度 $\omega$ 旋转（若初相为 $\phi_0$，则将 $\omega t$ 替换为 $\phi_0+\omega t$）。
+
+\emph{柱坐标表示：}取柱坐标 $(r,\phi,z)$（其中 $r=\sqrt{x^2+y^2}\ge 0$），约束方程极为简洁：
+\[g_1(r,\phi,z,t) = \phi - \omega t = 0 \quad (\bmod\,2\pi),\]
+\[g_2(r,\phi,z) = z - z(r) = 0.\]
+
+\emph{直角坐标表示：}由 $x=r\cos\phi,y=r\sin\phi$，约束方程为
+\[f_1(x,y,z,t) = y\cos(\omega t) - x\sin(\omega t) = 0 \quad (x\cos(\omega t)+y\sin(\omega t)\ge 0),\]
+\[f_2(x,y,z) = z - z\bigl(\sqrt{x^2+y^2}\bigr) = 0.\]
+
+\textbf{约束性质分析：}
+两个约束方程均不显含速度分量，因此都是\textbf{完整约束}。其中轨道形状约束 $z-z(r)=0$ 不显含时间，为\textbf{定常约束}；旋转平面约束 $\phi-\omega t=0$（$\omega\neq 0$）显含时间 $t$，为\textbf{非定常约束（流变约束）}。因此系统整体受\textbf{完整、非定常约束}（若 $\omega=0$，则退化为完整、定常约束）。
+
+\textbf{（2）自由度}
+
+两个完整约束彼此独立（$k=2$），故小球的自由度为
+\[s = N - k = 3 - 2 = 1.\]
+可选取柱坐标中的径向距离 $r\ge 0$（或高度 $z$，因 $z'(x)>0$ 保证 $z$ 与 $r$ 一一对应）作为唯一的独立广义坐标。
+
+\textbf{结论：}（1）柱坐标约束为 $\boxed{\phi-\omega t=0,\ z-z(r)=0}$，直角坐标约束为 $\boxed{y\cos(\omega t)-x\sin(\omega t)=0,\ z-z(\sqrt{x^2+y^2})=0}$，属于完整、非定常约束（$\omega\neq 0$ 时）；（2）自由度为 $\boxed{s=3-2=1}$。
+\end{solution}
+
+\begin{problem}{习题 2-5}{hw-2-5}
+三原子分子可简化为三个粒子两两之间由弹簧连接，如图2.17所示。（1）该系统的自由度是多少？（2）如果在低温振动自由度被冻结（弹簧变成刚性杆），分析此时系统的约束及自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_17.tex}\par{\small 图2.17}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{（1）弹簧连接时的自由度}
+
+三原子分子由 $3$ 个粒子组成，在三维空间中每个粒子有 $3$ 个独立的直角坐标，故未加刚性约束时共有 $3\times 3 = 9$ 个坐标。弹簧提供的是弹性势能（相互作用力），而非几何约束，不会减少系统的独立坐标数。因此系统的自由度为
+\[s_1 = 3 \times 3 = 9.\]
+（在非共线构型下，这 $9$ 个自由度可分解为：$3$ 个质心平动自由度、$3$ 个整体转动自由度、$3$ 个内部振动自由度。）
+
+\textbf{（2）低温冻结（刚性杆）时的约束与自由度}
+
+当弹簧变成不可伸缩的刚性杆（设杆长分别为 $l_{12},l_{23},l_{31}$）时，系统受到 $3$ 个约束方程：
+\[f_{12} = |\vec{r}_1 - \vec{r}_2|^2 - l_{12}^2 = 0,\]
+\[f_{23} = |\vec{r}_2 - \vec{r}_3|^2 - l_{23}^2 = 0,\]
+\[f_{31} = |\vec{r}_3 - \vec{r}_1|^2 - l_{31}^2 = 0.\]
+这三个方程仅依赖粒子的位形坐标，不显含速度和显式时间 $t$，故全部为\textbf{完整、定常约束}。
+
+- \textbf{非共线三原子分子（一般情形，构成三角形）：}三个距离约束彼此独立（$k=3$），故自由度为
+  \[s_2 = 9 - 3 = 6.\]
+  这对应于三维刚体的 $3$ 个平动自由度与 $3$ 个转动自由度（内部 $3$ 个振动自由度被完全冻结）。
+
+\textbf{结论：}（1）$\boxed{s_1=9}$；（2）受 $3$ 个完整、定常距离约束，非共线情形自由度为 $\boxed{s_2=6}$。
+
+\textbf{注：}若三原子严格共线（线性三原子分子，如 $\mathrm{CO}_2$），在刚性构型下分子绕自身轴线的转动没有物理意义，此时仅有 $3$ 个平动自由度与 $2$ 个转动自由度，共 $5$ 个自由度（即此时三个距离约束恰好满足三角形不等式取等条件，如 $l_{13}=l_{12}+l_{23}$）。
+\end{solution}
+
+\begin{problem}{习题 2-6}{hw-2-6}
+考虑半径为 $R$ 的固定圆环上的小球，取平面直角坐标，求坐标变分 $\delta x$ 和 $\delta y$ 之间的关系，并解释其几何意义。
+
+\end{problem}
+\begin{solution}
+\textbf{1. 推导 $\delta x$ 与 $\delta y$ 的关系}
+
+设固定圆环的圆心在 $(x_0,y_0)$、半径为 $R$，小球在平面直角坐标下满足完整定常约束方程
+\[f(x,y) = (x-x_0)^2 + (y-y_0)^2 - R^2 = 0.\]
+（若取圆心为坐标原点，则 $x_0=y_0=0$，方程为 $x^2+y^2=R^2$。）
+
+对约束方程进行等时虚位移（变分 $\delta$）：
+\[\delta f = \frac{\partial f}{\partial x}\,\delta x + \frac{\partial f}{\partial y}\,\delta y = 2(x-x_0)\,\delta x + 2(y-y_0)\,\delta y = 0.\]
+两边约去 $2$，得坐标变分之间的关系为
+\[(x-x_0)\,\delta x + (y-y_0)\,\delta y = 0.\]
+若圆心在原点，则简写为
+\[x\,\delta x + y\,\delta y = 0 \qquad \Bigl(y\neq 0\Rightarrow \delta y = -\frac{x}{y}\,\delta x\Bigr).\]
+
+\textbf{2. 几何意义}
+
+设从圆心指向小球的径向矢量（位矢）为 $\vec{r}=(x-x_0,y-y_0)$，小球的虚位移矢量为 $\delta\vec{r}=(\delta x,\delta y)$。则上述关系可写成点积形式：
+\[\vec{r}\cdot\delta\vec{r} = 0.\]
+其几何意义是：小球在圆环上的任意虚位移 $\delta\vec{r}$ 必须与径向矢量 $\vec{r}$ 垂直，即\textbf{必须沿圆环在小球所在位置处的切线方向}。这与光滑固定圆环的约束反力（法向力）沿径向、因而约束反力对虚位移不做功（$\vec{F}_c\cdot\delta\vec{r}=0$）是一致的。
+
+\textbf{结论：}$\boxed{(x-x_0)\,\delta x+(y-y_0)\,\delta y=0}$（圆心在原点时 $x\,\delta x+y\,\delta y=0$）；几何意义是虚位移 $\delta\vec{r}$ 沿圆环切线方向。
+\end{solution}
+
+\begin{problem}{习题 2-7}{hw-2-7}
+冰刀在冰面上运动的简化模型如图2.18所示，冰刀质心的速度方向始终平行于冰刀的方向。（1）分析冰刀的位形与约束，并分析约束是否是非完整约束；（2）求冰刀的自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_18.tex}\par{\small 图2.18}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{（1）位形、约束方程与非完整约束判别}
+
+如图2.18所示，冰刀在水平冰面（$xy$ 平面）上运动，其位形可用质心的直角坐标 $(x,y)\in\mathbb{R}^2$ 及冰刀方向与 $+x$ 轴之间的逆时针夹角 $\phi\in[0,2\pi)$（$\phi\sim\phi+2\pi$）确定，故位形空间为 $3$ 维流形
+\[Q \cong \mathbb{R}^2\times S^1 = SE(2).\]
+
+冰刀的单位方向向量为 $\vec{t}=(\cos\phi,\sin\phi)$，垂直于冰刀刀刃的单位法向量为 $\vec{n}=(-\sin\phi,\cos\phi)$。冰刀速度 $\vec{v}=(\dot{x},\dot{y})$ 始终平行于冰刀方向，意味着法向速度分量为零：
+\[\vec{v}\cdot\vec{n} = -\dot{x}\sin\phi + \dot{y}\cos\phi = 0,\]
+等价的微分（Pfaffian）形式为
+\[\omega = -\sin\phi\,\mathrm{d}x + \cos\phi\,\mathrm{d}y = 0.\]
+该约束方程不显含时间 $t$，因此是\textbf{定常约束}。
+
+\textbf{非完整性证明（Frobenius 定理）：}
+计算 $1$-形式 $\omega$ 的外微分：
+\[\mathrm{d}\omega = -\cos\phi\,\mathrm{d}\phi\wedge\mathrm{d}x - \sin\phi\,\mathrm{d}\phi\wedge\mathrm{d}y.\]
+再计算 $\omega\wedge\mathrm{d}\omega$：
+\begin{align*}
+\omega\wedge\mathrm{d}\omega
+&= (-\sin\phi\,\mathrm{d}x + \cos\phi\,\mathrm{d}y)\wedge(-\cos\phi\,\mathrm{d}\phi\wedge\mathrm{d}x - \sin\phi\,\mathrm{d}\phi\wedge\mathrm{d}y) \\
+&= \sin^2\phi\,\mathrm{d}x\wedge\mathrm{d}\phi\wedge\mathrm{d}y - \cos^2\phi\,\mathrm{d}y\wedge\mathrm{d}\phi\wedge\mathrm{d}x \\
+&= (\sin^2\phi+\cos^2\phi)\,\mathrm{d}x\wedge\mathrm{d}\phi\wedge\mathrm{d}y \\
+&= -\mathrm{d}x\wedge\mathrm{d}y\wedge\mathrm{d}\phi \neq 0.
+\end{align*}
+由于 $\omega\wedge\mathrm{d}\omega$ 处处不为零，由 Frobenius 定理可知，不存在任何非零积分因子 $\mu(x,y,\phi)$ 使得 $\mu\omega$ 成为全微分 $\mathrm{d}F$。因此该约束\textbf{不可积}，是典型的\textbf{非完整、定常约束}。
+
+（物理直观：冰刀可以通过前进、转向、再后退的组合机动到达平面上的任意 $(x,y)$ 位置与任意朝向 $\phi$，故其位形空间并未被降维到 $2$ 维曲面上。）
+
+\textbf{（2）自由度}
+
+广义坐标个数为 $3$，独立的非完整速度约束个数为 $1$，因此系统的瞬时自由度（独立广义速度 / 准速度个数，例如沿刀刃速度 $v$ 与转动角速度 $\dot{\phi}$）为
+\[s = 3 - 1 = 2,\]
+而系统的位形空间维度仍为 $3$。
+
+\textbf{结论：}（1）约束方程为 $\boxed{-\dot{x}\sin\phi+\dot{y}\cos\phi=0}$（不可积，定常非完整约束）；（2）瞬时速度自由度为 $\boxed{2}$，位形空间为 $3$ 维 $SE(2)\cong\mathbb{R}^2\times S^1$。
+\end{solution}
+
+\begin{problem}{习题 2-8}{hw-2-8}
+半径为 $R$ 的小球在水平面上做无滑动的滚动。（1）分析小球的位形和约束，并分析约束是否是非完整约束；（2）求小球的自由度。
+
+\end{problem}
+\begin{solution}
+\textbf{（1）位形、约束方程与非完整约束判别}
+
+小球可视为三维刚体，未加约束时有 $6$ 个自由度（质心坐标 $(x,y,z)$ 与确定姿态的三个欧拉角 $(\phi,\theta,\psi)$）。
+
+\emph{约束一（几何接触）：}小球始终与水平面（$z=0$）保持接触，球心高度恒定：
+\[z - R = 0.\]
+这是一个\textbf{完整、定常约束}，将位形空间降为 $5$ 维流形：
+\[Q \cong \mathbb{R}^2\times SO(3),\]
+可由 $5$ 个广义坐标 $(x,y,\phi,\theta,\psi)$ 描述。
+
+\emph{约束二（无滑动纯滚动）：}球与水平面接触点的相对速度为零。设球心平动速度为 $\vec{v}=(\dot{x},\dot{y},0)$，球体瞬时角速度为 $\vec{\omega}=(\omega_x,\omega_y,\omega_z)$，从球心指向接触点的矢量为 $\vec{r}_c=(0,0,-R)$。纯滚动条件为
+\[\vec{v} + \vec{\omega}\times\vec{r}_c = \vec{0},\]
+展开得两个标量方程：
+\[\dot{x} - R\omega_y = 0,\qquad \dot{y} + R\omega_x = 0.\]
+（若用标准 $z$-$x$-$z$ 欧拉角 $(\phi,\theta,\psi)$ 表达空间固定系下的角速度分量：
+\[\omega_x = \dot{\theta}\cos\phi + \dot{\psi}\sin\theta\sin\phi,\qquad \omega_y = \dot{\theta}\sin\phi - \dot{\psi}\sin\theta\cos\phi,\]
+代入即得关于 $(\dot{x},\dot{y},\dot{\phi},\dot{\theta},\dot{\psi})$ 呈线性齐次的 Pfaffian 约束方程。）
+
+\textbf{非完整性分析：}
+- 这两个纯滚动方程不含显式时间 $t$，故为\textbf{定常约束}。
+- 它们不可积：考虑用物理路径直接验证。让小球从原点出发，先绕 $y$ 轴滚转角 $\alpha$（前进 $R\alpha$），再绕 $x$ 轴滚转角 $\beta$（侧移 $R\beta$），再绕 $y$ 轴反转 $-\alpha$，再绕 $x$ 轴反转 $-\beta$。虽然球心 $(x,y)$ 恰好回到了原点，但由于三维转动群 $SO(3)$ 不可交换（$R_x(-\beta)R_y(-\alpha)R_x(\beta)R_y(\alpha)\neq I$），小球的姿态角并未回到初态！因此不存在函数关系 $x(\phi,\theta,\psi)$、$y(\phi,\theta,\psi)$。
+- 用微分形式语言（Frobenius 定理）检查，这两个 $1$-形式张成的分布的李括号会生成 $\omega_z$ 方向（即绕竖直轴的转动），继续取括号会生成全部 $5$ 个方向，说明这两个纯滚动约束是\textbf{不可积的定常非完整约束}。
+
+\textbf{（2）自由度}
+
+综合以上约束：
+- $6$ 个初始坐标减去 $1$ 个完整约束 $z=R$，位形空间维度为 $5$（$\mathbb{R}^2\times SO(3)$）；
+- 再减去 $2$ 个独立的非完整纯滚动约束，系统的\textbf{瞬时自由度（独立广义速度 / 准速度个数）}为
+  \[s = 5 - 2 = 3.\]
+  （可取 $\omega_x,\omega_y,\omega_z$ 三个角速度分量作为独立的广义速度，质心速度 $\dot{x},\dot{y}$ 即由纯滚动条件唯一确定。）
+
+\textbf{结论：}（1）几何接触约束为 $\boxed{z-R=0}$（完整、定常），纯滚动约束为 $\boxed{\dot{x}-R\omega_y=0,\ \dot{y}+R\omega_x=0}$（定常、非完整）；（2）瞬时自由度为 $\boxed{3}$（位形空间为 $5$ 维 $\mathbb{R}^2\times SO(3)$）。
+\end{solution}
+
+\begin{problem}{习题 2-9}{hw-2-9}
+四轮车的简化模型如图2.19所示，前后轮距为 $b$、左右轮距为 $w$，轮子半径为 $R$。假设轮子做无滑动的滚动。为了能运动，任意瞬时四个轮面的垂线必须交于一点，即轨迹切于四个同心圆（这种几何关系即所谓阿克曼几何）。因为后轮固定，所以圆心 $O$ 位于后轴的延长线上。仿照例题2-11，分析四轮车的位形、约束与自由度。
+
+\begin{center}\input{figures/chapter2/fig_2_19.tex}\par{\small 图2.19}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 位形坐标选取}
+
+如图2.19所示，后左轮、后右轮、前左轮、前右轮分别记为 $C$、$D$、$A$、$B$，轮距为 $CD=AB=w$，轴距为 $AC=BD=b$，轮半径为 $R$。车体在水平面内作刚体运动，后轮方向固定。
+
+仿照例题2-11，选取以下 $9$ 个广义坐标描述四轮车的位形：
+- 后轴中点 $M_R$ 的水平坐标 $(x,y)$；
+- 后轴（即后轮法线）与 $+x$ 轴的夹角 $\phi$（故车体前进方向为单位向量 $\vec{t}=(-\sin\phi,\cos\phi)$，后轴向右方向为单位向量 $\vec{n}=(\cos\phi,\sin\phi)$）；
+- 前左轮 $A$ 与前右轮 $B$ 相对车体前进方向的转向角 $\delta_A$、$\delta_B$（向左转时为正，图2.19中两轮均向左偏转）；
+- 四个轮子各自的滚动自转角 $\alpha_A,\alpha_B,\alpha_C,\alpha_D$。
+
+于是未施加约束时的坐标总数为 $N=9$。
+
+\textbf{2. 阿克曼几何约束（完整约束）}
+
+如图2.19所示，设瞬时转动中心 $O$ 位于后轴延长线上、在后轴中点 $M_R$ 左侧距离 $r$ 处（即 $OM_R=r$，向左转时 $r>w/2$）。则四个轮心到 $O$ 的几何距离满足
+\[r_C = r - \frac{w}{2},\qquad r_D = r + \frac{w}{2},\]
+在直角三角形 $OCA$ 与 $ODB$ 中，前轮转向角 $\delta_A,\delta_B$ 分别满足
+\[\tan\delta_A = \frac{b}{r - w/2},\qquad \tan\delta_B = \frac{b}{r + w/2}.\]
+消去瞬时半径 $r$，即得著名的\textbf{阿克曼转向关系}：
+\[\cot\delta_B - \cot\delta_A = \frac{w}{b}.\]
+（几何校验：图2.19中 $O$ 在 $C$ 左侧，$r_C<r_D$，故 $\delta_A>\delta_B>0$，内侧轮转角更大，符合 $\cot\delta_B>\cot\delta_A$。）该方程仅含位形坐标、不显含速度与时间，是一个\textbf{完整、定常约束}。
+
+\textbf{3. 纯滚动约束方程（非完整约束）}
+
+记后轴中点沿车体前进方向的速度为 $v = -\dot{x}\sin\phi+\dot{y}\cos\phi$。
+
+\emph{后轮 $C$、$D$：}
+由于车体为刚体，后轮位置分别为 $\vec{r}_C=\vec{r}_{M_R}-\tfrac{w}{2}\vec{n}$、$\vec{r}_D=\vec{r}_{M_R}+\tfrac{w}{2}\vec{n}$。
+- \textbf{无侧滑条件}：两后轮法向速度均等于后轴中点法向速度，因此给出同一条约束：
+  \[\dot{x}\cos\phi + \dot{y}\sin\phi = 0.\]
+  （后轮 $C,D$ 的无侧滑条件彼此等价，仅提供 $1$ 个独立方程。）
+- \textbf{无纵滑条件}：两后轮前进速度分别为 $v_C = v - \tfrac{w}{2}\dot{\phi}$ 与 $v_D = v + \tfrac{w}{2}\dot{\phi}$，故
+  \[R\dot{\alpha}_C = v - \frac{w}{2}\dot{\phi},\qquad R\dot{\alpha}_D = v + \frac{w}{2}\dot{\phi}.\]
+
+\emph{前轮 $A$、$B$：}
+前轮位置为 $\vec{r}_A = \vec{r}_{M_R} + b\vec{t} - \tfrac{w}{2}\vec{n}$、$\vec{r}_B = \vec{r}_{M_R} + b\vec{t} + \tfrac{w}{2}\vec{n}$，其速度在车体坐标系 $(\vec{n},\vec{t})$ 下的分量为
+\[\vec{v}_A = \Bigl(-b\dot{\phi},\ v-\frac{w}{2}\dot{\phi}\Bigr),\qquad \vec{v}_B = \Bigl(-b\dot{\phi},\ v+\frac{w}{2}\dot{\phi}\Bigr).\]
+两前轮的单位法向向量为 $\vec{n}_i = (\cos\delta_i,\sin\delta_i)$，单位切向向量为 $\vec{t}_i = (-\sin\delta_i,\cos\delta_i)$（$i=A,B$）。
+- \textbf{无侧滑条件}（$\vec{v}_i\cdot\vec{n}_i=0$）：
+  \[-b\dot{\phi}\cos\delta_A + \Bigl(v-\frac{w}{2}\dot{\phi}\Bigr)\sin\delta_A = 0 \implies b\dot{\phi} = \Bigl(v-\frac{w}{2}\dot{\phi}\Bigr)\tan\delta_A,\]
+  \[-b\dot{\phi}\cos\delta_B + \Bigl(v+\frac{w}{2}\dot{\phi}\Bigr)\sin\delta_B = 0 \implies b\dot{\phi} = \Bigl(v+\frac{w}{2}\dot{\phi}\Bigr)\tan\delta_B.\]
+  注意：两式整理为 $v/\dot{\phi} = b\cot\delta_A + \tfrac{w}{2} = b\cot\delta_B - \tfrac{w}{2}$，其相容条件恰好就是阿克曼关系 $\cot\delta_B-\cot\delta_A=w/b$！因此在阿克曼几何已经成立的前提下，这两式只提供 $1$ 个独立的非完整约束，可写为
+  \[\dot{\phi} = \frac{v}{r} = \frac{v}{b\cot\delta_A + w/2}.\]
+- \textbf{无纵滑条件}（$\vec{v}_i\cdot\vec{t}_i=R\dot{\alpha}_i$）：结合 $v_i = r_i\dot{\phi}$ 及 $r_A = \frac{r_C}{\cos\delta_A}$、$r_B = \frac{r_D}{\cos\delta_B}$，得
+  \[R\dot{\alpha}_A = \frac{v - \frac{w}{2}\dot{\phi}}{\cos\delta_A} = \frac{R\dot{\alpha}_C}{\cos\delta_A},\qquad R\dot{\alpha}_B = \frac{v + \frac{w}{2}\dot{\phi}}{\cos\delta_B} = \frac{R\dot{\alpha}_D}{\cos\delta_B}.\]
+
+\textbf{4. 约束独立性统计与自由度}
+
+在 $9$ 个广义坐标 $(x,y,\phi,\delta_A,\delta_B,\alpha_A,\alpha_B,\alpha_C,\alpha_D)$ 中：
+- \textbf{完整定常约束} $1$ 个：阿克曼几何 $\cot\delta_B-\cot\delta_A = w/b$，将位形空间从 $9$ 维降为 $8$ 维；
+- \textbf{独立非完整定常约束} $6$ 个：
+  1. 后轮无侧滑 $\dot{x}\cos\phi+\dot{y}\sin\phi=0$（$1$ 个）；
+  2. 前轮无侧滑 $b\dot{\phi}=(v-\tfrac{w}{2}\dot{\phi})\tan\delta_A$（$1$ 个，因另一前轮已由阿克曼关系自动满足）；
+  3. 四个轮子的无纵滑纯滚动约束分别决定 $\dot{\alpha}_A,\dot{\alpha}_B,\dot{\alpha}_C,\dot{\alpha}_D$（$4$ 个）。
+
+（如同例题2-11，这些关于广义速度线性的 Pfaffian 约束不可积，属非完整约束；车辆仍能通过转向与前后移动的组合到达平面上任意位置与朝向。）
+
+因此，系统的瞬时自由度（独立广义速度个数）为
+\[s = 9 - 1 - 6 = 2\]
+（例如独立控制后轴前进速度 $v$ 与前左轮转向角速度 $\dot{\delta}_A$）。
+
+\textbf{结论：}完整定常约束（$1$ 个，阿克曼几何）为 $\boxed{\cot\delta_B-\cot\delta_A=\frac{w}{b}}$；独立非完整定常约束（$6$ 个）为
+\[\boxed{\dot{x}\cos\phi+\dot{y}\sin\phi=0,\quad \dot{\phi}=\frac{v}{b\cot\delta_A+w/2},\quad R\dot{\alpha}_{C,D}=v\mp\frac{w}{2}\dot{\phi},\quad \dot{\alpha}_A=\frac{\dot{\alpha}_C}{\cos\delta_A},\quad \dot{\alpha}_B=\frac{\dot{\alpha}_D}{\cos\delta_B};}\]
+瞬时自由度为 $\boxed{2}$（受阿克曼约束后的位形空间为 $8$ 维）。
+
+\textbf{注：}若在建模之初即用单一等效转向角 $\delta$（满足 $\cot\delta=\tfrac{1}{2}(\cot\delta_A+\cot\delta_B)=r/b$）代替 $(\delta_A,\delta_B)$，则共有 $8$ 个广义坐标和 $6$ 个独立非完整约束，得到的瞬时自由度同样为 $8-6=2$，与例题2-11的两轮车完全一致。
+\end{solution}

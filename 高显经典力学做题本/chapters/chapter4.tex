@@ -1,0 +1,1180 @@
+\chapter{最小作用量原理}
+
+\section{正文例题}
+
+% 原书 PDF 第 79 页；单摆的拉格朗日量
+
+\begin{problem}{例题 4-1}{ex-4-1}
+
+\textbf{单摆的拉格朗日量}\par
+
+如图所示，质量为 $m$ 的摆球由长为 $l$ 的无质量刚杆悬于固定点，在重力场中作竖直平面内的摆动。取摆杆与竖直向下方向的夹角 $\theta$ 为广义坐标。求其拉格朗日量、共轭动量和运动方程。
+
+\begin{center}\input{figures/chapter4/fig_pendulum.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+以悬点 $O$ 为原点，建立竖直平面内的直角坐标系，$x$ 轴水平向右，$y$ 轴竖直向上。以摆角 $\theta$ 为广义坐标，摆球的位置坐标为
+\[
+x = l\sin\theta, \qquad y = -l\cos\theta.
+\]
+对时间求导，得速度分量为
+\[
+\dot{x} = l\dot{\theta}\cos\theta, \qquad \dot{y} = l\dot{\theta}\sin\theta.
+\]
+因此系统的动能和重力势能（取悬点所在水平面为零势能面）分别为
+\[
+T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) = \frac{1}{2}ml^2\dot{\theta}^2, \qquad V = mgy = -mgl\cos\theta.
+\]
+于是拉格朗日量为
+\[
+\boxed{L = T - V = \frac{1}{2}ml^2\dot{\theta}^2 + mgl\cos\theta.}
+\]
+与广义坐标 $\theta$ 共轭的广义动量（即摆球相对悬点 $O$ 的角动量）为
+\[
+\boxed{p_\theta = \frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta}.}
+\]
+由欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{\theta}}\right) - \frac{\partial L}{\partial \theta} = 0$，计算得
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}(ml^2\dot{\theta}) - (-mgl\sin\theta) = 0 \implies ml^2\ddot{\theta} + mgl\sin\theta = 0.
+\]
+约去 $ml^2$，得单摆的运动方程为
+\[
+\boxed{\ddot{\theta} + \frac{g}{l}\sin\theta = 0.}
+\]
+\textbf{讨论：}当摆角很小时（$|\theta| \ll 1$），$\sin\theta \approx \theta$，运动方程退化为简谐振动方程 $\ddot{\theta} + \frac{g}{l}\theta = 0$，固有角频率为 $\omega = \sqrt{g/l}$。另外，若将零势能面取在最低点，则势能变为 $V = mgl(1-\cos\theta)$，拉格朗日量仅相差一个常数 $-mgl$，不影响共轭动量与运动方程。
+\end{solution}
+
+% 原书 PDF 第 79 页；一维谐振子的拉格朗日量
+
+\begin{problem}{例题 4-2}{ex-4-2}
+
+\textbf{一维谐振子的拉格朗日量}\par
+
+质量为 $m$ 的一维谐振子，其势能为 $V=\frac12kx^2$。求其拉格朗日量、共轭动量和欧拉--拉格朗日运动方程。
+
+\end{problem}
+
+\begin{solution}
+取振子偏离平衡位置的位移 $x$ 为广义坐标。系统的动能为 $T = \frac{1}{2}m\dot{x}^2$，势能为 $V = \frac{1}{2}kx^2$，因此拉格朗日量为
+\[
+\boxed{L = T - V = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2.}
+\]
+与 $x$ 共轭的广义动量为
+\[
+\boxed{p_x = \frac{\partial L}{\partial \dot{x}} = m\dot{x},}
+\]
+它正是粒子在 $x$ 方向上的线动量。计算 $\frac{\partial L}{\partial x} = -kx$，代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0$，得
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}(m\dot{x}) - (-kx) = 0,
+\]
+即一维谐振子的运动方程为
+\[
+\boxed{m\ddot{x} + kx = 0,}
+\]
+或写成 $\ddot{x} + \omega^2 x = 0$，其中 $\omega = \sqrt{k/m}$。
+\textbf{检验：}该方程与牛顿第二定律 $m\ddot{x} = -V'(x) = -kx$ 完全一致；当 $k>0$ 时解为简谐振动。
+\end{solution}
+
+% 原书 PDF 第 80 页；竖直平面内轨道上粒子的拉格朗日量
+
+\begin{problem}{例题 4-3}{ex-4-3}
+
+\textbf{竖直平面内轨道上粒子的拉格朗日量}\par
+
+质量为 $m$ 的粒子约束在光滑轨道上运动，轨道处于竖直平面内，形状为抛物线 $y=ax^2$，其中 $a$ 为常数，$y$ 轴竖直向上。取 $x$ 为广义坐标，求粒子的拉格朗日量及共轭动量。
+
+\end{problem}
+
+\begin{solution}
+粒子受约束方程 $y = ax^2$ 限制，以 $x$ 为广义坐标，对时间求导得
+\[
+\dot{y} = 2ax\dot{x}.
+\]
+因此粒子的动能为
+\[
+T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) = \frac{1}{2}m(1 + 4a^2x^2)\dot{x}^2.
+\]
+取 $y=0$ 为重力零势能面，粒子的重力势能为
+\[
+V = mgy = mgax^2.
+\]
+于是拉格朗日量为
+\[
+\boxed{L = T - V = \frac{1}{2}m(1 + 4a^2x^2)\dot{x}^2 - mgax^2.}
+\]
+与广义坐标 $x$ 共轭的广义动量为
+\[
+\boxed{p_x = \frac{\partial L}{\partial \dot{x}} = m(1 + 4a^2x^2)\dot{x}.}
+\]
+\textbf{讨论：}当 $a=0$ 时，轨道退化为水平直线，$L = \frac{1}{2}m\dot{x}^2$，$p_x = m\dot{x}$。此外，此处的 $p_x$ 不同于粒子直角坐标下的 $x$ 方向动量 $m\dot{x}$，因为它还包含了约束导致的 $\dot{y}$ 对动能的贡献（即有效质量因子 $1+4a^2x^2$）。
+\end{solution}
+
+% 原书 PDF 第 80 页；双摆的拉格朗日量
+
+\begin{problem}{例题 4-4}{ex-4-4}
+
+\textbf{双摆的拉格朗日量}\par
+
+如图所示，双摆在竖直平面内摆动，两无质量摆杆的长度为 $l_1,l_2$，两摆球的质量为 $m_1,m_2$。选取摆杆相对竖直向下方向的夹角 $\theta_1,\theta_2$ 为广义坐标。求系统的动能、势能、拉格朗日量、共轭动量和运动方程。
+
+\begin{center}\input{figures/chapter4/fig_double_pendulum.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+如图建立直角坐标系，悬点 $O$ 为原点，$x$ 轴水平向右，$y$ 轴竖直向上。以 $\theta_1,\theta_2$ 为广义坐标，两摆球的坐标分别为
+\[
+x_1 = l_1\sin\theta_1, \qquad y_1 = -l_1\cos\theta_1,
+\]
+\[
+x_2 = l_1\sin\theta_1 + l_2\sin\theta_2, \qquad y_2 = -l_1\cos\theta_1 - l_2\cos\theta_2.
+\]
+对时间求导，得速度分量：
+\[
+\dot{x}_1 = l_1\dot{\theta}_1\cos\theta_1, \qquad \dot{y}_1 = l_1\dot{\theta}_1\sin\theta_1,
+\]
+\[
+\dot{x}_2 = l_1\dot{\theta}_1\cos\theta_1 + l_2\dot{\theta}_2\cos\theta_2, \qquad \dot{y}_2 = l_1\dot{\theta}_1\sin\theta_1 + l_2\dot{\theta}_2\sin\theta_2.
+\]
+于是两摆球的速度平方为
+\[
+v_1^2 = \dot{x}_1^2 + \dot{y}_1^2 = l_1^2\dot{\theta}_1^2,
+\]
+\[
+v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = l_1^2\dot{\theta}_1^2 + l_2^2\dot{\theta}_2^2 + 2l_1l_2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1 - \theta_2).
+\]
+因此，系统的总动能为
+\[
+\boxed{T = \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2 = \frac{1}{2}(m_1+m_2)l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2l_2^2\dot{\theta}_2^2 + m_2l_1l_2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1 - \theta_2).}
+\]
+取 $y=0$ 为重力零势能面，系统的总势能为
+\[
+\boxed{V = m_1gy_1 + m_2gy_2 = -(m_1+m_2)gl_1\cos\theta_1 - m_2gl_2\cos\theta_2.}
+\]
+由此得系统的拉格朗日量为
+\[
+\boxed{
+\begin{aligned}
+L = T - V ={}& \frac{1}{2}(m_1+m_2)l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2l_2^2\dot{\theta}_2^2 + m_2l_1l_2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1 - \theta_2) \\
+&+ (m_1+m_2)gl_1\cos\theta_1 + m_2gl_2\cos\theta_2.
+\end{aligned}
+}
+\]
+分别对 $\dot{\theta}_1$、$\dot{\theta}_2$ 求偏导，得两个共轭动量为
+\[
+\boxed{
+\begin{aligned}
+p_1 &= \frac{\partial L}{\partial \dot{\theta}_1} = (m_1+m_2)l_1^2\dot{\theta}_1 + m_2l_1l_2\dot{\theta}_2\cos(\theta_1 - \theta_2), \\
+p_2 &= \frac{\partial L}{\partial \dot{\theta}_2} = m_2l_2^2\dot{\theta}_2 + m_2l_1l_2\dot{\theta}_1\cos(\theta_1 - \theta_2).
+\end{aligned}
+}
+\]
+再计算 $\frac{\partial L}{\partial \theta_1}$ 和 $\frac{\partial L}{\partial \theta_2}$：
+\[
+\frac{\partial L}{\partial \theta_1} = -m_2l_1l_2\dot{\theta}_1\dot{\theta}_2\sin(\theta_1 - \theta_2) - (m_1+m_2)gl_1\sin\theta_1,
+\]
+\[
+\frac{\partial L}{\partial \theta_2} = m_2l_1l_2\dot{\theta}_1\dot{\theta}_2\sin(\theta_1 - \theta_2) - m_2gl_2\sin\theta_2.
+\]
+对 $p_1, p_2$ 求时间导数：
+\[
+\dot{p}_1 = (m_1+m_2)l_1^2\ddot{\theta}_1 + m_2l_1l_2\ddot{\theta}_2\cos(\theta_1 - \theta_2) - m_2l_1l_2\dot{\theta}_2(\dot{\theta}_1 - \dot{\theta}_2)\sin(\theta_1 - \theta_2),
+\]
+\[
+\dot{p}_2 = m_2l_2^2\ddot{\theta}_2 + m_2l_1l_2\ddot{\theta}_1\cos(\theta_1 - \theta_2) - m_2l_1l_2\dot{\theta}_1(\dot{\theta}_1 - \dot{\theta}_2)\sin(\theta_1 - \theta_2).
+\]
+由欧拉--拉格朗日方程 $\dot{p}_i = \frac{\partial L}{\partial \theta_i}$（$i=1,2$），交叉项 $\dot{\theta}_1\dot{\theta}_2\sin(\theta_1-\theta_2)$ 相消，分别约去 $l_1$ 和 $m_2l_2$，得运动方程为
+\[
+\boxed{
+\begin{aligned}
+(m_1+m_2)l_1\ddot{\theta}_1 + m_2l_2\ddot{\theta}_2\cos(\theta_1 - \theta_2) + m_2l_2\dot{\theta}_2^2\sin(\theta_1 - \theta_2) + (m_1+m_2)g\sin\theta_1 &= 0, \\
+l_2\ddot{\theta}_2 + l_1\ddot{\theta}_1\cos(\theta_1 - \theta_2) - l_1\dot{\theta}_1^2\sin(\theta_1 - \theta_2) + g\sin\theta_2 &= 0.
+\end{aligned}
+}
+\]
+\textbf{特例检验：}令 $m_2 = 0$，第一个方程退化为单摆方程 $l_1\ddot{\theta}_1 + g\sin\theta_1 = 0$；令 $\theta_1 \equiv 0$，第二个方程退化为单摆方程 $l_2\ddot{\theta}_2 + g\sin\theta_2 = 0$。
+\end{solution}
+
+% 原书 PDF 第 80 页；顶端自由滑动单摆的拉格朗日量
+
+\begin{problem}{例题 4-5}{ex-4-5}
+
+\textbf{顶端自由滑动单摆的拉格朗日量}\par
+
+如图所示，长为 $l$、摆球质量为 $m$ 的单摆，其顶端 $A$ 在水平杆上无摩擦地自由滑动，忽略摆杆质量。取 $A$ 的水平坐标 $x$ 与摆角 $\theta$ 为广义坐标。求拉格朗日量、共轭动量和运动方程，并消去 $\ddot x$ 得到关于 $\theta$ 的方程。若顶端改为在外界控制下以恒速 $\dot x=v$ 运动，分析摆角的运动。
+
+\begin{center}\input{figures/chapter4/fig_sliding_pendulum.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+以水平杆所在直线为 $x$ 轴，竖直向上为 $y$ 轴。顶端 $A$ 的坐标为 $(x,0)$，则摆球的坐标为
+\[
+x_m = x + l\sin\theta, \qquad y_m = -l\cos\theta.
+\]
+对时间求导，得摆球速度分量：
+\[
+\dot{x}_m = \dot{x} + l\dot{\theta}\cos\theta, \qquad \dot{y}_m = l\dot{\theta}\sin\theta.
+\]
+因为摆杆和滑块均无质量，系统动能仅来自摆球：
+\[
+T = \frac{1}{2}m(\dot{x}_m^2 + \dot{y}_m^2) = \frac{1}{2}m\left(\dot{x}^2 + l^2\dot{\theta}^2 + 2l\dot{x}\dot{\theta}\cos\theta\right).
+\]
+取 $y=0$ 为重力零势能面，势能为 $V = mgy_m = -mgl\cos\theta$。故拉格朗日量为
+\[
+\boxed{L = \frac{1}{2}m\left(\dot{x}^2 + l^2\dot{\theta}^2 + 2l\dot{x}\dot{\theta}\cos\theta\right) + mgl\cos\theta.}
+\]
+与 $x,\theta$ 共轭的广义动量分别为
+\[
+\boxed{
+\begin{aligned}
+p_x &= \frac{\partial L}{\partial \dot{x}} = m(\dot{x} + l\dot{\theta}\cos\theta) = m\dot{x}_m, \\
+p_\theta &= \frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta} + ml\dot{x}\cos\theta.
+\end{aligned}
+}
+\]
+由于 $L$ 不显含 $x$，即 $x$ 为循环坐标，$\frac{\partial L}{\partial x} = 0$，故 $p_x$ 守恒；又
+\[
+\frac{\partial L}{\partial \theta} = -ml\dot{x}\dot{\theta}\sin\theta - mgl\sin\theta.
+\]
+于是欧拉--拉格朗日方程为
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}\left[m(\dot{x} + l\dot{\theta}\cos\theta)\right] = 0 \implies \ddot{x} + l\ddot{\theta}\cos\theta - l\dot{\theta}^2\sin\theta = 0,
+\]
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}(ml^2\dot{\theta} + ml\dot{x}\cos\theta) = -ml\dot{x}\dot{\theta}\sin\theta - mgl\sin\theta \implies l\ddot{\theta} + \ddot{x}\cos\theta + g\sin\theta = 0.
+\]
+因此运动方程为
+\[
+\boxed{
+\begin{aligned}
+\ddot{x} + l\ddot{\theta}\cos\theta - l\dot{\theta}^2\sin\theta &= 0, \\
+l\ddot{\theta} + \ddot{x}\cos\theta + g\sin\theta &= 0.
+\end{aligned}
+}
+\]
+将第一式 $\ddot{x} = -l\ddot{\theta}\cos\theta + l\dot{\theta}^2\sin\theta$ 代入第二式，消去 $\ddot{x}$ 得
+\[
+l(1 - \cos^2\theta)\ddot{\theta} + l\dot{\theta}^2\sin\theta\cos\theta + g\sin\theta = 0,
+\]
+即
+\[
+\boxed{\sin\theta\left(l\ddot{\theta}\sin\theta + l\dot{\theta}^2\cos\theta + g\right) = 0.}
+\]
+\textbf{物理讨论：}上述方程等价于 $\sin\theta\,\ddot{y}_m = -g\sin\theta$。当 $\sin\theta \neq 0$ 时，有 $\ddot{y}_m = -g$ 且 $\ddot{x}_m = 0$，即摆球只受重力作用作自由落体或抛体运动（原因是顶端无质量且无水平摩擦力，水平方向力平衡要求轻杆张力的水平分力 $F_T\sin\theta = 0$，从而杆张力 $F_T=0$）。
+
+若顶端 $A$ 改为在外界控制下以恒速 $\dot{x} = v$ 运动，则 $x$ 不再是自由广义坐标，系统仅剩广义坐标 $\theta$。将 $\dot{x} = v$（$\ddot{x} = 0$）代入关于 $\theta$ 的拉格朗日量或运动方程，可得
+\[
+\boxed{l\ddot{\theta} + g\sin\theta = 0.}
+\]
+此时摆角的运动与悬点静止时的普通单摆完全相同。这也可以从拉格朗日量的角度理解：当 $\dot{x}=v$ 为常数时，
+\[
+L(\theta,\dot{\theta}) = \left(\frac{1}{2}ml^2\dot{\theta}^2 + mgl\cos\theta\right) + \frac{\mathrm{d}}{\mathrm{d}t}\left(mlv\sin\theta + \frac{1}{2}mv^2t\right),
+\]
+多出的项是一个全时间导数，不改变欧拉--拉格朗日方程；这正是伽利略相对性原理的体现。
+\end{solution}
+
+% 原书 PDF 第 81 页；有效度规与列维--契维塔联络
+
+\begin{problem}{例题 4-6}{ex-4-6}
+
+\textbf{有效度规与列维--契维塔联络}\par
+
+非相对论性定常系统的拉格朗日量为 $L=\frac12g_{ab}(q)\dot q^a\dot q^b-V(q)$，其中 $g_{ab}$ 为对称、正定矩阵。对作用量变分，求运动方程，并用逆矩阵 $g^{ab}$ 将其写成含列维--契维塔联络的形式；讨论 $V=0$ 的情形。
+
+\end{problem}
+
+\begin{solution}
+作用量为
+\[
+S[q] = \int_{t_1}^{t_2} \mathrm{d}t \left[\frac{1}{2}g_{ab}(q)\dot{q}^a\dot{q}^b - V(q)\right].
+\]
+对路径作满足固定端点条件 $\delta q^a(t_1) = \delta q^a(t_2) = 0$ 的变分 $q^a \to q^a + \delta q^a$（下面采用爱因斯坦求和约定，并记 $\partial_c \equiv \frac{\partial}{\partial q^c}$）：
+\[
+\delta S = \int_{t_1}^{t_2} \mathrm{d}t \left[\frac{1}{2}(\partial_c g_{ab})\dot{q}^a\dot{q}^b\delta q^c + \frac{1}{2}g_{ab}(\delta\dot{q}^a\dot{q}^b + \dot{q}^a\delta\dot{q}^b) - (\partial_c V)\delta q^c\right].
+\]
+利用度规对称性 $g_{ab} = g_{ba}$，中间项合并为 $g_{cb}\dot{q}^b\delta\dot{q}^c$。对其分部积分并利用端点条件 $\delta q^c(t_1) = \delta q^c(t_2) = 0$，得
+\[
+\delta S = \int_{t_1}^{t_2} \mathrm{d}t \left[\frac{1}{2}(\partial_c g_{ab})\dot{q}^a\dot{q}^b - \frac{\mathrm{d}}{\mathrm{d}t}(g_{cb}\dot{q}^b) - \partial_c V\right]\delta q^c.
+\]
+展开 $\frac{\mathrm{d}}{\mathrm{d}t}(g_{cb}\dot{q}^b) = g_{cb}\ddot{q}^b + (\partial_a g_{cb})\dot{q}^a\dot{q}^b$，并由 $\delta S = 0$ 及 $\delta q^c$ 的任意性，得到运动方程：
+\[
+g_{cb}\ddot{q}^b + (\partial_a g_{cb})\dot{q}^a\dot{q}^b - \frac{1}{2}(\partial_c g_{ab})\dot{q}^a\dot{q}^b + \partial_c V = 0.
+\]
+由于 $\dot{q}^a\dot{q}^b$ 对指标 $a,b$ 对称，可将第二项对称化：
+\[
+(\partial_a g_{cb})\dot{q}^a\dot{q}^b = \frac{1}{2}(\partial_a g_{cb} + \partial_b g_{ca})\dot{q}^a\dot{q}^b.
+\]
+代入方程得
+\[
+g_{cb}\ddot{q}^b + \frac{1}{2}(\partial_a g_{cb} + \partial_b g_{ca} - \partial_c g_{ab})\dot{q}^a\dot{q}^b + \partial_c V = 0.
+\]
+因为 $g_{ab}$ 正定对称，其逆矩阵 $g^{dc}$ 存在且满足 $g^{dc}g_{cb} = \delta^d_b$。两边左乘 $g^{dc}$ 并对 $c$ 求和，得
+\[
+\boxed{\ddot{q}^d + \Gamma^d_{ab}\dot{q}^a\dot{q}^b + g^{dc}\frac{\partial V}{\partial q^c} = 0,}
+\]
+其中列维--契维塔联络（克里斯托费尔符号）定义为
+\[
+\boxed{\Gamma^d_{ab} \equiv \frac{1}{2}g^{dc}\left(\frac{\partial g_{cb}}{\partial q^a} + \frac{\partial g_{ca}}{\partial q^b} - \frac{\partial g_{ab}}{\partial q^c}\right).}
+\]
+\textbf{讨论（$V=0$ 的情形）：}当 $V = 0$ 时，运动方程简化为
+\[
+\boxed{\ddot{q}^d + \Gamma^d_{ab}\dot{q}^a\dot{q}^b = 0.}
+\]
+这是位形空间上配备黎曼度规 $\mathrm{d}s^2 = g_{ab}(q)\mathrm{d}q^a\mathrm{d}q^b$ 的测地线方程（此时系统没有势能作用，且动能 $T = \frac{1}{2}g_{ab}\dot{q}^a\dot{q}^b$ 守恒，故时间 $t$ 与弧长 $s$ 成正比，是仿射参数）。系统在位形空间中的运动轨道就是该有效度规空间中的测地线。
+\end{solution}
+
+\section{课后习题}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-1}{hw-4-1}
+
+
+
+考虑习题 2-2 中的系统：两个粒子由长为 $l$ 的无质量、不可伸长软绳连接，绳子穿过固定光滑水平面上的小孔，$m_2$ 在水平面上运动，$m_1$ 仅沿竖直方向悬垂运动，如图所示。选取合适的广义坐标，求系统的拉格朗日量和运动方程。
+
+\begin{center}\input{figures/chapter4/fig_table_string.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+在固定水平面上以小孔 $O$ 为极点建立平面极坐标 $(r,\varphi)$ 来描述 $m_2$ 的位置，其中 $r$ 为 $m_2$ 到小孔的距离（$0 < r \le l$）。由于绳长恒为 $l$，$m_1$ 仅沿竖直方向运动，取水平面为零势能面（$z$ 轴竖直向上），则 $m_1$ 的竖直坐标为
+\[
+z_1 = -(l - r) = r - l, \qquad \dot{z}_1 = \dot{r}.
+\]
+因此选取 $(r,\varphi)$ 作为系统的广义坐标。系统的动能为
+\[
+T = \frac{1}{2}m_1\dot{z}_1^2 + \frac{1}{2}m_2(\dot{r}^2 + r^2\dot{\varphi}^2) = \frac{1}{2}(m_1 + m_2)\dot{r}^2 + \frac{1}{2}m_2r^2\dot{\varphi}^2.
+\]
+系统的重力势能为
+\[
+V = m_1gz_1 = m_1g(r - l).
+\]
+于是拉格朗日量为（常项 $m_1gl$ 不影响运动方程，此处保留完整形式）
+\[
+\boxed{L = \frac{1}{2}(m_1 + m_2)\dot{r}^2 + \frac{1}{2}m_2r^2\dot{\varphi}^2 - m_1g(r - l).}
+\]
+由欧拉--拉格朗日方程分别对 $r$ 和 $\varphi$ 求导：
+\[
+\frac{\partial L}{\partial \dot{r}} = (m_1 + m_2)\dot{r}, \qquad \frac{\partial L}{\partial r} = m_2r\dot{\varphi}^2 - m_1g,
+\]
+\[
+\frac{\partial L}{\partial \dot{\varphi}} = m_2r^2\dot{\varphi}, \qquad \frac{\partial L}{\partial \varphi} = 0.
+\]
+因此运动方程为
+\[
+\boxed{
+\begin{aligned}
+(m_1 + m_2)\ddot{r} - m_2r\dot{\varphi}^2 + m_1g &= 0, \\
+\frac{\mathrm{d}}{\mathrm{d}t}(m_2r^2\dot{\varphi}) &= 0.
+\end{aligned}
+}
+\]
+\textbf{讨论：}$\varphi$ 是循环坐标，故 $m_2$ 绕小孔的角动量 $p_\varphi = m_2r^2\dot{\varphi} = J$ 守恒。将 $\dot{\varphi} = J/(m_2r^2)$ 代入径向方程，可得 $(m_1+m_2)\ddot{r} = \frac{J^2}{m_2r^3} - m_1g$，这表明 $m_2$ 在等效势能 $V_{\mathrm{eff}}(r) = \frac{J^2}{2m_2r^2} + m_1gr$ 中作一维径向运动；圆周运动的平衡半径满足 $r_0 = \left(\frac{J^2}{m_1m_2g}\right)^{1/3}$。
+\end{solution}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-2}{hw-4-2}
+
+
+
+考虑习题 2-3 中的系统：质量为 $M$、底边长为 $L$、两斜面倾角分别为 $\theta_1,\theta_2$ 的楔块置于光滑水平面上；两斜面上分别放有质量为 $m_1,m_2$ 的粒子，由长为 $l$ 的无质量、不可伸长软绳越过楔顶相连。各接触处均无摩擦，如图所示。选取合适的广义坐标，求系统的拉格朗日量和运动方程。
+
+\begin{center}\input{figures/chapter4/fig_wedge.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+在竖直平面内建立固定直角坐标系，$x$ 轴沿光滑水平面向右，$y$ 轴竖直向上。系统有两个自由度，选取楔块顶点的水平坐标 $x$，以及 $m_1$ 沿左斜面距楔顶的距离 $s$ 作为广义坐标。因为绳长恒为 $l$ 且不可伸长，$m_2$ 沿右斜面距楔顶的距离为 $l - s$（绳子保持拉紧状态）。
+
+设楔块的高度为 $H$（常数，由 $L,\theta_1,\theta_2$ 唯一确定），则 $m_1$、$m_2$ 的直角坐标分别为
+\[
+x_1 = x - s\cos\theta_1, \qquad y_1 = H - s\sin\theta_1,
+\]
+\[
+x_2 = x + (l - s)\cos\theta_2, \qquad y_2 = H - (l - s)\sin\theta_2.
+\]
+对时间求导，得速度分量：
+\[
+\dot{x}_1 = \dot{x} - \dot{s}\cos\theta_1, \qquad \dot{y}_1 = -\dot{s}\sin\theta_1,
+\]
+\[
+\dot{x}_2 = \dot{x} - \dot{s}\cos\theta_2, \qquad \dot{y}_2 = \dot{s}\sin\theta_2.
+\]
+由此得两粒子速度平方为
+\[
+v_1^2 = \dot{x}^2 + \dot{s}^2 - 2\dot{x}\dot{s}\cos\theta_1, \qquad v_2^2 = \dot{x}^2 + \dot{s}^2 - 2\dot{x}\dot{s}\cos\theta_2.
+\]
+系统的总动能为
+\[
+T = \frac{1}{2}M\dot{x}^2 + \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2 = \frac{1}{2}(M + m_1 + m_2)\dot{x}^2 + \frac{1}{2}(m_1 + m_2)\dot{s}^2 - (m_1\cos\theta_1 + m_2\cos\theta_2)\dot{x}\dot{s}.
+\]
+取水平面 $y=0$ 为零势能面，楔块重心高度不变，忽略楔块的常数势能后，两粒子的重力势能为
+\[
+V = m_1g(H - s\sin\theta_1) + m_2g[H - (l - s)\sin\theta_2] = (m_2\sin\theta_2 - m_1\sin\theta_1)gs + \mathrm{const}.
+\]
+舍去常数项，系统的拉格朗日量为
+\[
+\boxed{
+\begin{aligned}
+L ={}& \frac{1}{2}(M + m_1 + m_2)\dot{x}^2 + \frac{1}{2}(m_1 + m_2)\dot{s}^2 - (m_1\cos\theta_1 + m_2\cos\theta_2)\dot{x}\dot{s} \\
+&- (m_2\sin\theta_2 - m_1\sin\theta_1)gs.
+\end{aligned}
+}
+\]
+由欧拉--拉格朗日方程分别对 $x$ 和 $s$ 求导。由于 $x$ 是循环坐标，
+\[
+\frac{\partial L}{\partial \dot{x}} = (M + m_1 + m_2)\dot{x} - (m_1\cos\theta_1 + m_2\cos\theta_2)\dot{s} = \mathrm{const},
+\]
+即系统水平总动量守恒；对 $s$ 有
+\[
+\frac{\partial L}{\partial \dot{s}} = (m_1 + m_2)\dot{s} - (m_1\cos\theta_1 + m_2\cos\theta_2)\dot{x}, \qquad \frac{\partial L}{\partial s} = -(m_2\sin\theta_2 - m_1\sin\theta_1)g.
+\]
+因此运动方程为
+\[
+\boxed{
+\begin{aligned}
+(M + m_1 + m_2)\ddot{x} - (m_1\cos\theta_1 + m_2\cos\theta_2)\ddot{s} &= 0, \\
+(m_1 + m_2)\ddot{s} - (m_1\cos\theta_1 + m_2\cos\theta_2)\ddot{x} + (m_2\sin\theta_2 - m_1\sin\theta_1)g &= 0.
+\end{aligned}
+}
+\]
+\textbf{特例检验：}解上述线性方程组可得 $\ddot{s}$ 和 $\ddot{x}$ 均为常数。当 $M \to \infty$（楔块固定）时，由第一式得 $\ddot{x} = 0$，第二式退化为 $(m_1+m_2)\ddot{s} = (m_1\sin\theta_1 - m_2\sin\theta_2)g$，与固定双斜面滑块结论完全一致。
+\end{solution}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-3}{hw-4-3}
+
+
+
+考虑习题 2-4 中的小球：$z,x$ 平面内的一条光滑、不可变形轨道形状为 $z=z(x)$，且 $z^{\prime}(x)>0$；轨道绕竖直 $z$ 轴以恒定角速度 $\omega$ 旋转，质量为 $m$ 的小球限制在轨道上运动，如图所示。选取合适的广义坐标，求小球的拉格朗日量和运动方程。
+
+\begin{center}\input{figures/chapter4/fig_rotating_track.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+在惯性系中建立以竖直旋转轴为 $z$ 轴的柱坐标系 $(\rho, \varphi, z)$。由于轨道绕 $z$ 轴以恒定角速度 $\omega$ 旋转，小球在轨道上的方位角满足 $\varphi = \omega t$（取初相位为零），径向坐标记为 $\rho = x$，竖直坐标由轨道形状约束为 $z = z(x)$。
+
+选取 $x$ 为系统的唯一广义坐标。对时间求导，得
+\[
+\dot{\rho} = \dot{x}, \qquad \dot{\varphi} = \omega, \qquad \dot{z} = z'(x)\dot{x}.
+\]
+小球的动能（在惯性系中计算）为
+\[
+T = \frac{1}{2}m\left(\dot{\rho}^2 + \rho^2\dot{\varphi}^2 + \dot{z}^2\right) = \frac{1}{2}m\left[1 + z'(x)^2\right]\dot{x}^2 + \frac{1}{2}m\omega^2x^2.
+\]
+取 $z=0$ 为重力零势能面，小球的重力势能为
+\[
+V = mgz(x).
+\]
+因此小球的拉格朗日量为
+\[
+\boxed{L = \frac{1}{2}m\left[1 + z'(x)^2\right]\dot{x}^2 + \frac{1}{2}m\omega^2x^2 - mgz(x).}
+\]
+计算各偏导数：
+\[
+\frac{\partial L}{\partial \dot{x}} = m\left[1 + z'(x)^2\right]\dot{x}, \qquad \frac{\partial L}{\partial x} = mz'(x)z''(x)\dot{x}^2 + m\omega^2x - mgz'(x).
+\]
+对 $\frac{\partial L}{\partial \dot{x}}$ 求时间导数：
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{x}}\right) = m\left[1 + z'(x)^2\right]\ddot{x} + 2mz'(x)z''(x)\dot{x}^2.
+\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0$ 并约去 $m$，得小球的运动方程为
+\[
+\boxed{\left[1 + z'(x)^2\right]\ddot{x} + z'(x)z''(x)\dot{x}^2 - \omega^2x + gz'(x) = 0.}
+\]
+\textbf{讨论：}由方程可知，小球平衡位置（$\dot{x} = \ddot{x} = 0$）满足 $\omega^2x = gz'(x)$。特别地，若轨道为抛物线 $z = ax^2$，则 $z'(x) = 2ax$，平衡条件为 $\omega^2 = 2ag$，与小球位置 $x$ 无关（随遇平衡）。
+\end{solution}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-4}{hw-4-4}
+
+
+
+如图所示，长为 $l$、质量为 $m$ 的匀质硬杆，一端置于地面，一端靠在墙上，杆始终处于竖直平面内。忽略摩擦，已知杆相对质心的转动惯量为 $I=\frac1{12}ml^2$。选择合适的广义坐标，写出系统的拉格朗日量并求运动方程。
+
+\begin{center}\input{figures/chapter4/fig_rod_wall.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+在竖直平面内以墙角为原点，水平地面为 $x$ 轴，竖直墙面为 $y$ 轴。只要杆的两端仍分别与墙面和地面接触，系统只有一个自由度。选取杆与竖直墙面的夹角 $\theta$（$0 < \theta < \frac{\pi}{2}$）为广义坐标。
+
+匀质硬杆质心的坐标为
+\[
+x_c = \frac{l}{2}\sin\theta, \qquad y_c = \frac{l}{2}\cos\theta.
+\]
+对时间求导，得质心速度分量：
+\[
+\dot{x}_c = \frac{l}{2}\dot{\theta}\cos\theta, \qquad \dot{y}_c = -\frac{l}{2}\dot{\theta}\sin\theta.
+\]
+于是质心平动动能与绕质心的转动动能之和为
+\[
+T = \frac{1}{2}m(\dot{x}_c^2 + \dot{y}_c^2) + \frac{1}{2}I\dot{\theta}^2 = \frac{1}{2}m\frac{l^2}{4}\dot{\theta}^2 + \frac{1}{2}\left(\frac{1}{12}ml^2\right)\dot{\theta}^2 = \frac{1}{6}ml^2\dot{\theta}^2.
+\]
+取地面 $y=0$ 为重力零势能面，系统的重力势能为
+\[
+V = mgy_c = \frac{1}{2}mgl\cos\theta.
+\]
+因此拉格朗日量为
+\[
+\boxed{L = \frac{1}{6}ml^2\dot{\theta}^2 - \frac{1}{2}mgl\cos\theta.}
+\]
+计算偏导数：
+\[
+\frac{\partial L}{\partial \dot{\theta}} = \frac{1}{3}ml^2\dot{\theta}, \qquad \frac{\partial L}{\partial \theta} = \frac{1}{2}mgl\sin\theta.
+\]
+代入欧拉--拉格朗日方程，得运动方程为
+\[
+\frac{1}{3}ml^2\ddot{\theta} - \frac{1}{2}mgl\sin\theta = 0 \implies \boxed{\ddot{\theta} = \frac{3g}{2l}\sin\theta.}
+\]
+\textbf{注：}上述拉格朗日量和运动方程仅在杆两端始终接触墙面与地面期间有效。若杆由静止从初始角 $\theta_0$ 开始下滑，当墙面正压力降为零时（由能量守恒与质心水平加速度 $\ddot{x}_c = 0$ 可得 $\cos\theta = \frac{2}{3}\cos\theta_0$），杆上端将脱离墙面，之后需按二维刚体自由滑落重新建模。
+\end{solution}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-5}{hw-4-5}
+
+
+
+如图所示，半径为 $R$ 的圆环固定于竖直平面内，两个质量均为 $m$ 的小球由自由长度为 $l$ 的无质量弹簧连接，小球可沿圆环无摩擦滑动。选择合适的广义坐标，写出系统的拉格朗日量并求运动方程。
+
+\begin{center}\input{figures/chapter4/fig_ring_spring.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+设弹簧的劲度系数为 $k$，并按图示假设弹簧沿两小球之间的直线（圆环的弦）连接。以圆环中心为原点，在竖直平面内建立坐标系。选取两小球相对竖直向下方向的角坐标 $\theta_1, \theta_2$ 为广义坐标（两球可绕环运动，不失一般性在计算弦长时令 $0 < \theta_2 - \theta_1 < 2\pi$，使 $\sin\frac{\theta_2 - \theta_1}{2} > 0$）。
+
+两小球之间的直线距离（弦长）为
+\[
+d = \sqrt{\left[R(\sin\theta_2 - \sin\theta_1)\right]^2 + \left[R(\cos\theta_2 - \cos\theta_1)\right]^2} = 2R\sin\frac{\theta_2 - \theta_1}{2}.
+\]
+系统的总动能为
+\[
+T = \frac{1}{2}mR^2\left(\dot{\theta}_1^2 + \dot{\theta}_2^2\right).
+\]
+取圆环中心所在水平面为重力零势能面，重力势能与弹簧弹性势能之和为
+\[
+V = -mgR(\cos\theta_1 + \cos\theta_2) + \frac{1}{2}k\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)^2.
+\]
+于是系统的拉格朗日量为
+\[
+\boxed{L = \frac{1}{2}mR^2\left(\dot{\theta}_1^2 + \dot{\theta}_2^2\right) + mgR(\cos\theta_1 + \cos\theta_2) - \frac{1}{2}k\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)^2.}
+\]
+分别对 $\theta_1$ 和 $\theta_2$ 求偏导：
+\[
+\frac{\partial L}{\partial \dot{\theta}_1} = mR^2\dot{\theta}_1, \qquad \frac{\partial L}{\partial \theta_1} = -mgR\sin\theta_1 + kR\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)\cos\frac{\theta_2 - \theta_1}{2},
+\]
+\[
+\frac{\partial L}{\partial \dot{\theta}_2} = mR^2\dot{\theta}_2, \qquad \frac{\partial L}{\partial \theta_2} = -mgR\sin\theta_2 - kR\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)\cos\frac{\theta_2 - \theta_1}{2}.
+\]
+由欧拉--拉格朗日方程，约去公共因子 $R$，得运动方程为
+\[
+\boxed{
+\begin{aligned}
+mR\ddot{\theta}_1 + mg\sin\theta_1 - k\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)\cos\frac{\theta_2 - \theta_1}{2} &= 0, \\
+mR\ddot{\theta}_2 + mg\sin\theta_2 + k\left(2R\sin\frac{\theta_2 - \theta_1}{2} - l\right)\cos\frac{\theta_2 - \theta_1}{2} &= 0.
+\end{aligned}
+}
+\]
+\textbf{注：}题干未给出弹簧劲度系数符号，解答中设为 $k$；若不限制 $\theta_2 - \theta_1 \in (0, 2\pi)$，则弦长一般写作 $d = 2R\left|\sin\frac{\theta_2-\theta_1}{2}\right|$。在平衡位置附近或两球不能互相穿过时，上述不带绝对值的写法等价且便于求导。
+\end{solution}
+
+% 原书 PDF 第 82 页；
+
+\begin{problem}{习题 4-6}{hw-4-6}
+
+
+
+如图所示，半径为 $R$ 的圆环处于竖直平面内，中心轴固定，圆环可绕中心轴自由转动，其转动惯量为 $I$。质量为 $m$ 的粒子可沿圆环无摩擦滑动。选择合适的广义坐标，写出系统的拉格朗日量并求运动方程。
+
+\begin{center}\input{figures/chapter4/fig_rotating_ring.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+如图所示，圆环绕其固定竖直直径轴自由转动。选取圆环平面相对于某固定参考竖直面的方位角 $\varphi$，以及粒子在圆环上相对竖直向下方向的极角 $\theta$ 作为广义坐标。
+
+以圆环中心为原点、竖直向上为 $z$ 轴建立惯性直角坐标系，粒子的坐标为
+\[
+x = R\sin\theta\cos\varphi, \qquad y = R\sin\theta\sin\varphi, \qquad z = -R\cos\theta.
+\]
+粒子到竖直轴的距离为 $R\sin\theta$，故其速度平方为
+\[
+v^2 = R^2\dot{\theta}^2 + R^2\sin^2\theta\,\dot{\varphi}^2.
+\]
+系统的总动能为圆环转动动能与粒子动能之和：
+\[
+T = \frac{1}{2}I\dot{\varphi}^2 + \frac{1}{2}mR^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2\right) = \frac{1}{2}mR^2\dot{\theta}^2 + \frac{1}{2}(I + mR^2\sin^2\theta)\dot{\varphi}^2.
+\]
+取圆环中心所在水平面为零势能面，系统重力势能仅来自粒子：
+\[
+V = mgz = -mgR\cos\theta.
+\]
+于是系统的拉格朗日量为
+\[
+\boxed{L = \frac{1}{2}mR^2\dot{\theta}^2 + \frac{1}{2}(I + mR^2\sin^2\theta)\dot{\varphi}^2 + mgR\cos\theta.}
+\]
+因 $\varphi$ 为循环坐标，$\frac{\partial L}{\partial \varphi} = 0$，故绕竖直轴的总角动量守恒；对 $\theta$ 有
+\[
+\frac{\partial L}{\partial \dot{\theta}} = mR^2\dot{\theta}, \qquad \frac{\partial L}{\partial \theta} = mR^2\dot{\varphi}^2\sin\theta\cos\theta - mgR\sin\theta.
+\]
+代入欧拉--拉格朗日方程，得运动方程为
+\[
+\boxed{
+\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\left[(I + mR^2\sin^2\theta)\dot{\varphi}\right] &= 0, \\
+\ddot{\theta} - \dot{\varphi}^2\sin\theta\cos\theta + \frac{g}{R}\sin\theta &= 0.
+\end{aligned}
+}
+\]
+\textbf{讨论：}由第一式得常数角动量 $J = (I + mR^2\sin^2\theta)\dot{\varphi}$，当圆环转动惯量 $I \to \infty$ 时，圆环角速度 $\dot{\varphi} = \omega$ 恒定，第二式退化为经典的旋转圆环上小珠的运动方程。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-7}{hw-4-7}
+
+
+
+已知拉格朗日量在广义坐标变换 $q^a\to\widetilde q^a$ 下不变，即 $\widetilde L(t,\widetilde q,\dot{\widetilde q})\equiv L(t,q,\dot q)$。（1）利用广义速度的变换 $\dot{\widetilde q}^a=\frac{\partial\widetilde q^a}{\partial q^b}\dot q^b+\frac{\partial\widetilde q^a}{\partial t}$，根据 $p_a\equiv\frac{\partial L}{\partial\dot q^a}$ 和 $\widetilde p_a\equiv\frac{\partial\widetilde L}{\partial\dot{\widetilde q}^a}$，证明 $\widetilde p_a=\frac{\partial q^b}{\partial\widetilde q^a}p_b$。（2）在平面极坐标下写出非相对论性自由粒子的拉格朗日量，求 $\{p_x,p_y\}$ 与 $\{p_r,p_\varphi\}$ 的关系，以验证上述结论。
+
+\end{problem}
+
+\begin{solution}
+（1）已知点变换 $\widetilde{q}^c = \widetilde{q}^c(t,q)$ 不显含广义速度 $\dot{q}$，因此偏导数 $\frac{\partial\widetilde{q}^c}{\partial q^b}$ 和 $\frac{\partial\widetilde{q}^c}{\partial t}$ 均与 $\dot{q}$ 无关。由题设广义速度变换
+\[
+\dot{\widetilde{q}}^c = \frac{\partial\widetilde{q}^c}{\partial q^b}\dot{q}^b + \frac{\partial\widetilde{q}^c}{\partial t},
+\]
+两边对 $\dot{q}^b$ 求偏导，立即得到
+\[
+\frac{\partial\dot{\widetilde{q}}^c}{\partial\dot{q}^b} = \frac{\partial\widetilde{q}^c}{\partial q^b}.
+\]
+对恒等式 $L(t,q,\dot{q}) \equiv \widetilde{L}(t,\widetilde{q}(t,q),\dot{\widetilde{q}}(t,q,\dot{q}))$ 两边关于 $\dot{q}^b$ 求偏导，并利用 $\frac{\partial\widetilde{q}^c}{\partial\dot{q}^b} = 0$ 及链式法则，有
+\[
+p_b \equiv \frac{\partial L}{\partial\dot{q}^b} = \frac{\partial\widetilde{L}}{\partial\dot{\widetilde{q}}^c}\frac{\partial\dot{\widetilde{q}}^c}{\partial\dot{q}^b} = \widetilde{p}_c\frac{\partial\widetilde{q}^c}{\partial q^b}.
+\]
+两边同时乘以逆变换的雅可比矩阵 $\frac{\partial q^b}{\partial\widetilde{q}^a}$ 并对 $b$ 求和，利用链式法则恒等式 $\frac{\partial\widetilde{q}^c}{\partial q^b}\frac{\partial q^b}{\partial\widetilde{q}^a} = \delta^c_a$，得
+\[
+\frac{\partial q^b}{\partial\widetilde{q}^a}p_b = \widetilde{p}_c\delta^c_a = \widetilde{p}_a,
+\]
+即
+\[
+\boxed{\widetilde{p}_a = \frac{\partial q^b}{\partial\widetilde{q}^a}p_b.}
+\]
+可见广义动量在点变换下像协变矢量一样变换。
+
+（2）对于平面内的非相对论性自由粒子，直角坐标 $(x,y)$ 与极坐标 $(r,\varphi)$ 之间的变换为
+\[
+x = r\cos\varphi, \qquad y = r\sin\varphi.
+\]
+速度变换为 $\dot{x} = \dot{r}\cos\varphi - r\dot{\varphi}\sin\varphi$，$\dot{y} = \dot{r}\sin\varphi + r\dot{\varphi}\cos\varphi$。因此直角坐标和极坐标下的拉格朗日量分别为
+\[
+L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2), \qquad \boxed{\widetilde{L} = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\varphi}^2).}
+\]
+由此得两组广义动量：
+\[
+p_x = \frac{\partial L}{\partial\dot{x}} = m\dot{x}, \qquad p_y = \frac{\partial L}{\partial\dot{y}} = m\dot{y},
+\]
+\[
+p_r = \frac{\partial\widetilde{L}}{\partial\dot{r}} = m\dot{r}, \qquad p_\varphi = \frac{\partial\widetilde{L}}{\partial\dot{\varphi}} = mr^2\dot{\varphi}.
+\]
+另一方面，按（1）中的变换公式计算：
+\[
+\frac{\partial x}{\partial r}p_x + \frac{\partial y}{\partial r}p_y = \cos\varphi\,p_x + \sin\varphi\,p_y = m(\dot{x}\cos\varphi + \dot{y}\sin\varphi) = m\dot{r} = p_r,
+\]
+\[
+\frac{\partial x}{\partial\varphi}p_x + \frac{\partial y}{\partial\varphi}p_y = -r\sin\varphi\,p_x + r\cos\varphi\,p_y = m(-r\dot{x}\sin\varphi + r\dot{y}\cos\varphi) = mr^2\dot{\varphi} = p_\varphi.
+\]
+因此有
+\[
+\boxed{p_r = p_x\cos\varphi + p_y\sin\varphi, \qquad p_\varphi = -rp_x\sin\varphi + rp_y\cos\varphi = xp_y - yp_x,}
+\]
+与（1）中证明的一般协变变换公式完全一致。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-8}{hw-4-8}
+
+
+
+若对自由粒子的世界线取其他参数化，记 $x^\mu=x^\mu(\lambda)$，参数与固有时的关系为 $\lambda=\lambda(\tau)$。写出用 $\lambda$ 表达的自由粒子作用量，并证明其等价于 $S=-mc\int|\mathrm ds|$，即作用量在世界线重参数化下不变。这里 $\mathrm ds^2=\eta_{\mu\nu}\mathrm dx^\mu\mathrm dx^\nu$。
+
+\end{problem}
+
+\begin{solution}
+在采用度规号差 $(-,+,+,+)$ 的约定下（与本章后续习题一致），有质量的自由粒子的世界线是类时的，满足 $\mathrm{d}s^2 = \eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu < 0$，因此固有线元大小为
+\[
+|\mathrm{d}s| = \sqrt{-\eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu}.
+\]
+以任意单调可微参数 $\lambda$（设对应于起点、终点分别为 $\lambda_1,\lambda_2$）参数化世界线 $x^\mu = x^\mu(\lambda)$，则 $\mathrm{d}x^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\mathrm{d}\lambda$，用 $\lambda$ 表达的作用量为
+\[
+\boxed{S = -mc\int_{\lambda_1}^{\lambda_2} \mathrm{d}\lambda \sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda}}.}
+\]
+设新旧参数之间为单调光滑变换 $\lambda = \lambda(\tau)$，且对应固有时区间端点为 $\tau_1,\tau_2$（即 $\lambda_1=\lambda(\tau_1),\lambda_2=\lambda(\tau_2)$）。由链式法则有
+\[
+\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda} = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}\tau}{\mathrm{d}\lambda}.
+\]
+将其代入积分中：
+- 若 $\frac{\mathrm{d}\lambda}{\mathrm{d}\tau} > 0$（保定向重参数化），则 $\mathrm{d}\lambda = \frac{\mathrm{d}\lambda}{\mathrm{d}\tau}\mathrm{d}\tau$，且 $\sqrt{\left(\frac{\mathrm{d}\tau}{\mathrm{d}\lambda}\right)^2} = \frac{\mathrm{d}\tau}{\mathrm{d}\lambda}$，于是
+\[
+S = -mc\int_{\tau_1}^{\tau_2} \left(\frac{\mathrm{d}\lambda}{\mathrm{d}\tau}\mathrm{d}\tau\right) \frac{\mathrm{d}\tau}{\mathrm{d}\lambda}\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}} = -mc\int_{\tau_1}^{\tau_2} \mathrm{d}\tau \sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}} = -mc\int |\mathrm{d}s|.
+\]
+- 若 $\frac{\mathrm{d}\lambda}{\mathrm{d}\tau} < 0$（反定向重参数化），则若保持世界线积分方向从 $\tau_1$ 到 $\tau_2$（即 $\mathrm{d}\lambda = \left|\frac{\mathrm{d}\lambda}{\mathrm{d}\tau}\right|\mathrm{d}\tau$），根号开出 $\left|\frac{\mathrm{d}\tau}{\mathrm{d}\lambda}\right|$，二者同样精确相消，结果仍为 $-mc\int |\mathrm{d}s|$。
+
+由此证明自由粒子作用量在世界线的重参数化下保持不变。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-9}{hw-4-9}
+
+
+
+若自由粒子的作用量取为线元长度的一般函数，即 \[S=-mc\int\mathrm d\tau\,F\!\left(-\eta_{\mu\nu}\frac{\mathrm dx^\mu}{\mathrm d\tau}\frac{\mathrm dx^\nu}{\mathrm d\tau}\right),\] 求其运动方程，证明其等价于自由粒子的方程 $\frac{\mathrm d^2x^\mu}{\mathrm d\tau^2}=0$。
+
+\end{problem}
+
+\begin{solution}
+记四速度 $u^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$ 及标量 $X \equiv -\eta_{\mu\nu}u^\mu u^\nu$，则等效拉格朗日量为
+\[
+\mathcal{L}(x, u) = -mc\,F(X).
+\]
+由于 $\mathcal{L}$ 不显含坐标 $x^\alpha$，有 $\frac{\partial \mathcal{L}}{\partial x^\alpha} = 0$。对 $u^\alpha$ 求偏导得
+\[
+\frac{\partial \mathcal{L}}{\partial u^\alpha} = -mc\,F'(X)\frac{\partial X}{\partial u^\alpha} = -mc\,F'(X)(-2\eta_{\alpha\nu}u^\nu) = 2mc\,F'(X)u_\alpha,
+\]
+其中 $F'(X) = \frac{\mathrm{d}F}{\mathrm{d}X}$，$u_\alpha = \eta_{\alpha\nu}u^\nu$。
+
+由欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}\tau}\left(\frac{\partial \mathcal{L}}{\partial u^\alpha}\right) - \frac{\partial \mathcal{L}}{\partial x^\alpha} = 0$，得运动方程为
+\[
+\boxed{\frac{\mathrm{d}}{\mathrm{d}\tau}\left[F'(-\eta_{\mu\nu}u^\mu u^\nu)\,u_\alpha\right] = 0.}
+\]
+\textbf{等价性证明：}方程表明四矢量 $C_\alpha \equiv F'(X)u_\alpha$ 为与 $\tau$ 无关的常矢量。两端分别与自身作内积，得
+\[
+\eta^{\alpha\beta}C_\alpha C_\beta = [F'(X)]^2(\eta_{\mu\nu}u^\mu u^\nu) = -X[F'(X)]^2 = \mathrm{const}.
+\]
+对非退化的函数 $F$（满足 $F'(X) \neq 0$ 且上述代数方程将 $X$ 确定为常数），可知标量 $X = -\eta_{\mu\nu}u^\mu u^\nu$ 沿运动轨道必为常数（若直接取参数 $\tau$ 为固有时，则 $X = c^2$ 本身就是常数）。因此 $F'(X)$ 为非零常数，可以从导数符号中提出并约去，得到
+\[
+\frac{\mathrm{d}u_\alpha}{\mathrm{d}\tau} = 0.
+\]
+再用常度规逆矩阵 $\eta^{\mu\alpha}$ 升指标，即得自由粒子的运动方程：
+\[
+\boxed{\frac{\mathrm{d}^2x^\mu}{\mathrm{d}\tau^2} = 0.}
+\]
+\textbf{注：}特别地，当 $F(X) = \sqrt{X}$ 时回到标准作用量 $S=-mc\int|\mathrm{d}s|$；当 $F(X) = -\frac{1}{2c}X$ 时回到非重参数化不变的二次型作用量 $S=\frac{m}{2}\int\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu\,\mathrm{d}\tau$，两者给出相同的经典测地线方程。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-10}{hw-4-10}
+
+
+
+考虑作用量 \[S[n,x^\mu]=\frac c2\int\mathrm d\tau\left(\frac1n\eta_{\mu\nu}\frac{\mathrm dx^\mu}{\mathrm d\tau}\frac{\mathrm dx^\nu}{\mathrm d\tau}-nm^2\right),\] 其中除了 $x^\mu$ 之外，还引入独立变量 $n=n(\tau)$。（1）求 $n$ 的运动方程，并从中解出 $n$；（2）将其解代回原作用量，证明所得作用量等价于 $S=-mc\int|\mathrm ds|$。
+
+\end{problem}
+
+\begin{solution}
+（1）记被积函数（等效拉格朗日量）为
+\[
+\mathcal{L}(n, x^\mu, \dot{x}^\mu) = \frac{c}{2}\left(\frac{1}{n}\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu - nm^2\right),
+\]
+其中 $\dot{x}^\mu \equiv \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$。由于 $\mathcal{L}$ 不含 $\dot{n}$，关于辅助变量 $n$ 的欧拉--拉格朗日方程为代数方程 $\frac{\partial \mathcal{L}}{\partial n} = 0$：
+\[
+\frac{c}{2}\left(-\frac{1}{n^2}\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu - m^2\right) = 0 \implies \boxed{n^2 = -\frac{1}{m^2}\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}.}
+\]
+对于有质量的类时粒子，$\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu < 0$，故右端为正。取正根 $n > 0$，解得
+\[
+\boxed{n = \frac{1}{m}\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}.}
+\]
+
+（2）将 $n$ 的解代回原作用量中的括号项，注意到 $\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu = -m^2n^2$：
+\[
+\frac{1}{n}\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu - nm^2 = \frac{-m^2n^2}{n} - nm^2 = -2nm^2 = -2m\sqrt{-\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu}.
+\]
+因此作用量变为
+\[
+S = \frac{c}{2}\int \mathrm{d}\tau\left(-2m\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}\right) = -mc\int \mathrm{d}\tau\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}} = \boxed{-mc\int |\mathrm{d}s|.}
+\]
+由此证明原作用量与自由粒子的相对论作用量等价。
+\textbf{注：}若取负根 $n < 0$，则代入后得到 $+mc\int|\mathrm{d}s|$，仅差整体负号，仍给出相同的运动方程。此外，该形式的作用量在取 $m=0$ 极限时依然良定义，常用于描述无质量粒子。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-11}{hw-4-11}
+
+
+
+考虑与标量场相互作用的粒子，其作用量为 \[S=-mc\int e^{\Phi}|\mathrm ds|,\qquad\Phi=\Phi(t,\vec x),\qquad\mathrm ds^2=\eta_{\mu\nu}\mathrm dx^\mu\mathrm dx^\nu.\] 分别求运动方程的四维和三维形式。
+
+\end{problem}
+
+\begin{solution}
+\textbf{（1）四维形式：}
+
+采用固有时 $\tau$ 作为世界线参数，写作
+\[
+S = \int \mathrm{d}\tau\,\mathcal{L}(x, \dot{x}), \qquad \mathcal{L} = -mc\,e^{\Phi(x)}\sqrt{-\eta_{\mu\nu}\dot{x}^\mu\dot{x}^\nu},
+\]
+其中 $\dot{x}^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$。计算偏导数：
+\[
+\frac{\partial \mathcal{L}}{\partial x^\mu} = -mc\,e^{\Phi}(\partial_\mu\Phi)\sqrt{-\eta_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta},
+\]
+\[
+\frac{\partial \mathcal{L}}{\partial \dot{x}^\mu} = -mc\,e^{\Phi}\frac{-\eta_{\mu\nu}\dot{x}^\nu}{\sqrt{-\eta_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}} = mc\,e^{\Phi}\frac{\dot{x}_\mu}{\sqrt{-\eta_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}}.
+\]
+对变分后的方程取固有时参数化条件 $\sqrt{-\eta_{\alpha\beta}u^\alpha u^\beta} = c$（其中 $u^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$），得
+\[
+\frac{\partial \mathcal{L}}{\partial x^\mu} = -mc^2e^{\Phi}\partial_\mu\Phi, \qquad \frac{\partial \mathcal{L}}{\partial \dot{x}^\mu} = me^{\Phi}u_\mu.
+\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}\tau}\left(\frac{\partial \mathcal{L}}{\partial \dot{x}^\mu}\right) = \frac{\partial \mathcal{L}}{\partial x^\mu}$，得四维运动方程为
+\[
+\boxed{\frac{\mathrm{d}}{\mathrm{d}\tau}\left(me^{\Phi}u_\mu\right) = -mc^2e^{\Phi}\partial_\mu\Phi.}
+\]
+展开左端并约去 $me^{\Phi}$，也可写成等价形式
+\[
+\frac{\mathrm{d}u_\mu}{\mathrm{d}\tau} + (u^\nu\partial_\nu\Phi)u_\mu = -c^2\partial_\mu\Phi.
+\]
+\textbf{检验：}将上式与 $u^\mu$ 缩并，利用 $u^\mu u_\mu = -c^2$ 及 $u^\mu\dot{u}_\mu = 0$，左边为 $-c^2u^\nu\partial_\nu\Phi$，与右边完全一致。
+
+\textbf{（2）三维形式：}
+
+改用坐标时间 $t$ 作为参数，此时 $|\mathrm{d}s| = c\sqrt{1 - v^2/c^2}\,\mathrm{d}t$（其中 $\vec{v} = \frac{\mathrm{d}\vec{x}}{\mathrm{d}t}$，$v = |\vec{v}|$），作用量为 $S = \int L\,\mathrm{d}t$，三维拉格朗日量为
+\[
+L(t, \vec{x}, \vec{v}) = -mc^2e^{\Phi(t,\vec{x})}\sqrt{1 - \frac{v^2}{c^2}}.
+\]
+令洛伦兹因子 $\gamma = \left(1 - \frac{v^2}{c^2}\right)^{-1/2}$，分别计算对 $\vec{v}$ 和 $\vec{x}$ 的偏导：
+\[
+\frac{\partial L}{\partial \vec{v}} = \frac{me^{\Phi}\vec{v}}{\sqrt{1 - v^2/c^2}} = \gamma me^{\Phi}\vec{v}, \qquad \frac{\partial L}{\partial \vec{x}} = -mc^2e^{\Phi}\sqrt{1 - \frac{v^2}{c^2}}\,\nabla\Phi = -\frac{mc^2}{\gamma}e^{\Phi}\nabla\Phi.
+\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \vec{v}}\right) = \frac{\partial L}{\partial \vec{x}}$，得三维运动方程为
+\[
+\boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{me^{\Phi}\vec{v}}{\sqrt{1 - v^2/c^2}}\right) = -mc^2e^{\Phi}\sqrt{1 - \frac{v^2}{c^2}}\,\nabla\Phi.}
+\]
+\textbf{讨论：}这也可以由四维方程的空间分量 $\mu=i$（注意 $\gamma = \frac{\mathrm{d}t}{\mathrm{d}\tau}$，$u^i = \gamma v^i$）两边同乘 $\gamma^{-1}$ 直接得到。在弱场非相对论极限下（$|\Phi|\ll 1$，$v \ll c$），方程简化为 $m\frac{\mathrm{d}\vec{v}}{\mathrm{d}t} \approx -mc^2\nabla\Phi$，可见 $c^2\Phi$ 起到牛顿引力势的作用。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-12}{hw-4-12}
+
+
+
+电磁场中带电粒子的作用量为 \[S=-mc\int|\mathrm ds|+\frac ec\int A_\mu\,\mathrm dx^\mu,\qquad F_{\mu\nu}=\frac{\partial A_\nu}{\partial x^\mu}-\frac{\partial A_\mu}{\partial x^\nu}.\] 推导运动方程 $\frac{\mathrm dp_\mu}{\mathrm d\tau}=\frac ecF_{\mu\nu}u^\nu$，其中 $u^\mu=\frac{\mathrm dx^\mu}{\mathrm d\tau}$，$p_\mu=mu_\mu$。
+
+\end{problem}
+
+\begin{solution}
+以固有时 $\tau$ 参数化粒子世界线 $x^\mu = x^\mu(\tau)$，在号差 $(-,+,+,+)$ 约定下，作用量可写作
+\[
+S = \int \mathrm{d}\tau\,\mathcal{L}(x, \dot{x}), \qquad \mathcal{L} = -mc\sqrt{-\eta_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta} + \frac{e}{c}A_\alpha(x)\dot{x}^\alpha,
+\]
+其中 $\dot{x}^\alpha = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\tau}$。分别对 $\dot{x}^\mu$ 和 $x^\mu$ 求偏导：
+\[
+\frac{\partial \mathcal{L}}{\partial \dot{x}^\mu} = mc\frac{\eta_{\mu\beta}\dot{x}^\beta}{\sqrt{-\eta_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}} + \frac{e}{c}A_\mu(x),
+\]
+\[
+\frac{\partial \mathcal{L}}{\partial x^\mu} = \frac{e}{c}\frac{\partial A_\nu}{\partial x^\mu}\dot{x}^\nu.
+\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}\tau}\left(\frac{\partial \mathcal{L}}{\partial \dot{x}^\mu}\right) = \frac{\partial \mathcal{L}}{\partial x^\mu}$，并利用固有时的定义 $\sqrt{-\eta_{\alpha\beta}u^\alpha u^\beta} = c$ 以及 $p_\mu = mu_\mu = m\eta_{\mu\beta}u^\beta$，得
+\[
+\frac{\mathrm{d}}{\mathrm{d}\tau}\left(p_\mu + \frac{e}{c}A_\mu\right) = \frac{e}{c}\frac{\partial A_\nu}{\partial x^\mu}u^\nu.
+\]
+利用全导数公式 $\frac{\mathrm{d}A_\mu}{\mathrm{d}\tau} = \frac{\partial A_\mu}{\partial x^\nu}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau} = \frac{\partial A_\mu}{\partial x^\nu}u^\nu$，移项整理得
+\[
+\frac{\mathrm{d}p_\mu}{\mathrm{d}\tau} = \frac{e}{c}\left(\frac{\partial A_\nu}{\partial x^\mu} - \frac{\partial A_\mu}{\partial x^\nu}\right)u^\nu.
+\]
+根据电磁场张量的定义 $F_{\mu\nu} = \frac{\partial A_\nu}{\partial x^\mu} - \frac{\partial A_\mu}{\partial x^\nu}$，即得协变形式的洛伦兹力方程：
+\[
+\boxed{\frac{\mathrm{d}p_\mu}{\mathrm{d}\tau} = \frac{e}{c}F_{\mu\nu}u^\nu.}
+\]
+\textbf{检验：}与 $u^\mu$ 缩并时，由 $F_{\mu\nu}$ 的反对称性得 $u^\mu\frac{\mathrm{d}p_\mu}{\mathrm{d}\tau} = \frac{e}{c}F_{\mu\nu}u^\mu u^\nu = 0$，这保证了静质量守恒（$p_\mu p^\mu = -m^2c^2$）。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-13}{hw-4-13}
+
+
+
+由引力场中粒子的作用量 \[S=-mc\int\sqrt{-g_{\mu\nu}\,\mathrm dx^\mu\mathrm dx^\nu}\] 出发，证明运动方程为 $\frac{\mathrm du^\sigma}{\mathrm d\tau}+\Gamma^\sigma_{\mu\nu}u^\mu u^\nu=0$，其中 $u^\mu$ 为四速度，\[\Gamma^\sigma_{\mu\nu}\equiv\frac12g^{\rho\sigma}\left(\frac{\partial g_{\nu\rho}}{\partial x^\mu}+\frac{\partial g_{\mu\rho}}{\partial x^\nu}-\frac{\partial g_{\mu\nu}}{\partial x^\rho}\right)\] 称为列维--契维塔联络。
+
+\end{problem}
+
+\begin{solution}
+以任意参数 $\tau$ 参数化粒子世界线 $x^\mu(\tau)$，作用量写作
+\[
+S = \int \mathrm{d}\tau\,\mathcal{L}(x, \dot{x}), \qquad \mathcal{L} = -mc\sqrt{-g_{\mu\nu}(x)\dot{x}^\mu\dot{x}^\nu},
+\]
+其中 $\dot{x}^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$，$g_{\mu\nu}$ 为对称时空度规。分别计算偏导数（采用爱因斯坦求和约定）：
+\[
+\frac{\partial \mathcal{L}}{\partial \dot{x}^\rho} = -mc\frac{-g_{\rho\nu}\dot{x}^\nu}{\sqrt{-g_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}} = mc\frac{g_{\rho\nu}\dot{x}^\nu}{\sqrt{-g_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}},
+\]
+\[
+\frac{\partial \mathcal{L}}{\partial x^\rho} = -mc\frac{-\frac{\partial g_{\mu\nu}}{\partial x^\rho}\dot{x}^\mu\dot{x}^\nu}{2\sqrt{-g_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}} = \frac{mc}{2}\frac{\frac{\partial g_{\mu\nu}}{\partial x^\rho}\dot{x}^\mu\dot{x}^\nu}{\sqrt{-g_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta}}.
+\]
+现在取 $\tau$ 为固有时，则 $\mathrm{d}s^2 = g_{\alpha\beta}\mathrm{d}x^\alpha\mathrm{d}x^\beta = -c^2\mathrm{d}\tau^2$，即 $\sqrt{-g_{\alpha\beta}u^\alpha u^\beta} = c$（其中 $u^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}$）。代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}\tau}\left(\frac{\partial \mathcal{L}}{\partial \dot{x}^\rho}\right) - \frac{\partial \mathcal{L}}{\partial x^\rho} = 0$ 并约去常数 $m$，得
+\[
+\frac{\mathrm{d}}{\mathrm{d}\tau}(g_{\rho\nu}u^\nu) - \frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu = 0.
+\]
+展开第一项的时间导数：
+\[
+g_{\rho\nu}\frac{\mathrm{d}u^\nu}{\mathrm{d}\tau} + \frac{\partial g_{\rho\nu}}{\partial x^\mu}u^\mu u^\nu - \frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu = 0.
+\]
+因为 $u^\mu u^\nu$ 对指标 $\mu,\nu$ 对称，且 $g_{\rho\nu} = g_{\nu\rho}$，将第二项对称化为
+\[
+\frac{\partial g_{\rho\nu}}{\partial x^\mu}u^\mu u^\nu = \frac{1}{2}\left(\frac{\partial g_{\nu\rho}}{\partial x^\mu} + \frac{\partial g_{\mu\rho}}{\partial x^\nu}\right)u^\mu u^\nu.
+\]
+代入方程得
+\[
+g_{\rho\nu}\frac{\mathrm{d}u^\nu}{\mathrm{d}\tau} + \frac{1}{2}\left(\frac{\partial g_{\nu\rho}}{\partial x^\mu} + \frac{\partial g_{\mu\rho}}{\partial x^\nu} - \frac{\partial g_{\mu\nu}}{\partial x^\rho}\right)u^\mu u^\nu = 0.
+\]
+两边同时乘以逆度规 $g^{\rho\sigma}$ 并对 $\rho$ 求和，利用 $g^{\rho\sigma}g_{\rho\nu} = \delta^\sigma_\nu$ 及列维--契维塔联络的定义，即证得测地线方程：
+\[
+\boxed{\frac{\mathrm{d}u^\sigma}{\mathrm{d}\tau} + \Gamma^\sigma_{\mu\nu}u^\mu u^\nu = 0.}
+\]
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-14}{hw-4-14}
+
+
+
+某非相对论性自由粒子在 $t=0$ 时位于 $x=0$，在 $t_*$ 时位于 $x_*$。（1）三种运动方式 $x=x_*\frac t{t_*}$、$x=x_*\left(\frac t{t_*}\right)^2$ 和 $x=x_*\sin\left(\frac\pi2\frac t{t_*}\right)$ 均满足端点条件，证明匀速直线运动对应的作用量数值最小。（2）考虑 $x=x_*\left(\frac t{t_*}\right)^n$，证明当 $n=1$ 时作用量取最小值。
+
+\end{problem}
+
+\begin{solution}
+非相对论性自由粒子的拉格朗日量为 $L = \frac{1}{2}m\dot{x}^2$，作用量为
+\[
+S = \frac{m}{2}\int_0^{t_*} \dot{x}^2\,\mathrm{d}t.
+\]
+为简化积分，引入无量纲变量 $u = \frac{t}{t_*} \in [0,1]$，则 $\dot{x} = \frac{1}{t_*}\frac{\mathrm{d}x}{\mathrm{d}u}$，作用量可写成
+\[
+S = \frac{m}{2t_*}\int_0^1 \left(\frac{\mathrm{d}x}{\mathrm{d}u}\right)^2 \mathrm{d}u.
+\]
+记特征作用量 $S_0 \equiv \frac{mx_*^2}{2t_*}$。
+
+\textbf{（1）三种运动方式的作用量比较：}
+
+1. 匀速直线运动 $x_1(u) = x_* u$：有 $\frac{\mathrm{d}x_1}{\mathrm{d}u} = x_*$，故
+\[
+S_1 = S_0 \int_0^1 1\,\mathrm{d}u = S_0 = \frac{mx_*^2}{2t_*}.
+\]
+2. 二次运动 $x_2(u) = x_* u^2$：有 $\frac{\mathrm{d}x_2}{\mathrm{d}u} = 2x_* u$，故
+\[
+S_2 = S_0 \int_0^1 4u^2\,\mathrm{d}u = \frac{4}{3}S_0 = \frac{2mx_*^2}{3t_*}.
+\]
+3. 正弦运动 $x_3(u) = x_* \sin\left(\frac{\pi}{2}u\right)$：有 $\frac{\mathrm{d}x_3}{\mathrm{d}u} = \frac{\pi}{2}x_*\cos\left(\frac{\pi}{2}u\right)$，故
+\[
+S_3 = S_0 \int_0^1 \frac{\pi^2}{4}\cos^2\left(\frac{\pi}{2}u\right)\mathrm{d}u = S_0\frac{\pi^2}{4}\cdot\frac{1}{2} = \frac{\pi^2}{8}S_0 = \frac{\pi^2 mx_*^2}{16t_*}.
+\]
+比较系数：$\frac{\pi^2}{8} \approx 1.234$，$\frac{4}{3} \approx 1.333$，因此
+\[
+\boxed{S_1 < S_3 < S_2.}
+\]
+可见匀速直线运动对应的作用量最小。
+
+\textbf{（2）幂函数路径 $x(t) = x_*\left(\frac{t}{t_*}\right)^n$：}
+
+为满足端点条件 $x(0) = 0$，要求 $n > 0$。此时 $\frac{\mathrm{d}x}{\mathrm{d}u} = nx_* u^{n-1}$，作用量为
+\[
+S(n) = S_0 \int_0^1 n^2 u^{2n-2}\,\mathrm{d}u.
+\]
+当 $0 < n \le \frac{1}{2}$ 时，$2n-2 \le -1$，积分在 $u=0$ 处发散至 $+\infty$。当 $n > \frac{1}{2}$ 时，积分收敛：
+\[
+S(n) = S_0 \frac{n^2}{2n - 1}.
+\]
+计算 $S(n)$ 与 $S(1) = S_0$ 之差：
+\[
+S(n) - S(1) = S_0\left(\frac{n^2}{2n - 1} - 1\right) = S_0\frac{n^2 - 2n + 1}{2n - 1} = S_0\frac{(n - 1)^2}{2n - 1}.
+\]
+因为 $S_0 > 0$ 且 $2n - 1 > 0$，故对一切 $n > \frac{1}{2}$ 均有 $S(n) \ge S(1)$，且仅当 $n = 1$ 时取等号。因此当 $\boxed{n = 1}$ 时，作用量取得最小值 $S_{\min} = \frac{mx_*^2}{2t_*}$。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-15}{hw-4-15}
+
+
+
+取竖直向上为 $z$，自由落体小球的拉格朗日量为 $L=\frac12m\dot z^2-mgz$。小球在 $t_1$ 时位于 $z_1$，在 $t_2$ 时位于 $z_2$。（1）求运动方程及满足上述端点条件的解 $z_{\mathrm{cl}}(t)$；（2）求该解对应的作用量 $S_{\mathrm{cl}}$；（3）相对于其他非真实运动，验证 $S_{\mathrm{cl}}$ 是最小还是最大。提示：令 $z=z_{\mathrm{cl}}+\epsilon\delta z$，有 $S-S_{\mathrm{cl}}=\epsilon\delta S+\frac{\epsilon^2}2\delta^2S+\cdots$；由于 $\delta S=0$，只需判断 $\delta^2S$ 的正负。
+
+\end{problem}
+
+\begin{solution}
+（1）由拉格朗日量 $L = \frac{1}{2}m\dot{z}^2 - mgz$，欧拉--拉格朗日方程给出
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}(m\dot{z}) = -mg \implies \boxed{\ddot{z} = -g.}
+\]
+对时间积分两次，得通解 $z(t) = -\frac{1}{2}gt^2 + c_1 t + c_2$。记时间间隔 $T = t_2 - t_1$，改写成以 $t - t_1$ 展开的形式更为方便：
+\[
+z_{\mathrm{cl}}(t) = z_1 + v_0(t - t_1) - \frac{1}{2}g(t - t_1)^2,
+\]
+这已自动满足 $z_{\mathrm{cl}}(t_1) = z_1$。再代入 $z_{\mathrm{cl}}(t_2) = z_2$ 解出初速度 $v_0$：
+\[
+v_0 = \frac{z_2 - z_1}{T} + \frac{1}{2}gT.
+\]
+于是满足端点条件的经典解为
+\[
+\boxed{z_{\mathrm{cl}}(t) = z_1 + \left(\frac{z_2 - z_1}{t_2 - t_1} + \frac{1}{2}g(t_2 - t_1)\right)(t - t_1) - \frac{1}{2}g(t - t_1)^2.}
+\]
+
+（2）作积分变量替换 $\tau = t - t_1 \in [0, T]$，则 $\dot{z}_{\mathrm{cl}} = v_0 - g\tau$。分别计算动能和势能的时间积分：
+\[
+\int_0^T \frac{1}{2}m\dot{z}_{\mathrm{cl}}^2\,\mathrm{d}\tau = \frac{m}{2}\int_0^T (v_0^2 - 2gv_0\tau + g^2\tau^2)\,\mathrm{d}\tau = m\left(\frac{1}{2}v_0^2T - \frac{1}{2}gv_0T^2 + \frac{1}{6}g^2T^3\right),
+\]
+\[
+\int_0^T mgz_{\mathrm{cl}}\,\mathrm{d}\tau = mg\int_0^T \left(z_1 + v_0\tau - \frac{1}{2}g\tau^2\right)\mathrm{d}\tau = m\left(gz_1T + \frac{1}{2}gv_0T^2 - \frac{1}{6}g^2T^3\right).
+\]
+两式相减，得
+\[
+S_{\mathrm{cl}} = m\left(\frac{1}{2}v_0^2T - gv_0T^2 + \frac{1}{3}g^2T^3 - gz_1T\right).
+\]
+将 $v_0 = \frac{z_2 - z_1}{T} + \frac{1}{2}gT$ 代入上式：
+\[
+\begin{aligned}
+\frac{1}{2}v_0^2T - gv_0T^2 &= \frac{(z_2 - z_1)^2}{2T} + \frac{1}{2}g(z_2 - z_1)T + \frac{1}{8}g^2T^3 - g(z_2 - z_1)T - \frac{1}{2}g^2T^3 \\
+&= \frac{(z_2 - z_1)^2}{2T} - \frac{1}{2}g(z_2 - z_1)T - \frac{3}{8}g^2T^3.
+\end{aligned}
+\]
+再与 $\frac{1}{3}g^2T^3 - gz_1T$ 合并（注意到 $-\frac{3}{8} + \frac{1}{3} = -\frac{1}{24}$），得
+\[
+\boxed{S_{\mathrm{cl}} = \frac{m(z_2 - z_1)^2}{2(t_2 - t_1)} - \frac{1}{2}mg(z_1 + z_2)(t_2 - t_1) - \frac{1}{24}mg^2(t_2 - t_1)^3.}
+\]
+
+（3）令偏离经典轨迹的任意路径为 $z(t) = z_{\mathrm{cl}}(t) + \epsilon\,\delta z(t)$，其中 $\delta z(t)$ 不恒为零且满足固定端点条件 $\delta z(t_1) = \delta z(t_2) = 0$。由于 $L$ 是 $z$ 和 $\dot{z}$ 的至多二次多项式，作用量的展开严格终止于二阶项：
+\[
+S[z] - S_{\mathrm{cl}} = \epsilon\int_{t_1}^{t_2} m(\dot{z}_{\mathrm{cl}}\delta\dot{z} - g\delta z)\,\mathrm{d}t + \frac{\epsilon^2}{2}\int_{t_1}^{t_2} m(\delta\dot{z})^2\,\mathrm{d}t.
+\]
+对一阶项分部积分并利用 $\ddot{z}_{\mathrm{cl}} = -g$ 及端点条件，一阶变分为 $\delta S = 0$。二阶变分为
+\[
+\delta^2 S = \int_{t_1}^{t_2} m(\delta\dot{z})^2\,\mathrm{d}t.
+\]
+由于 $m > 0$ 且 $(\delta\dot{z})^2 \ge 0$（又因 $\delta z$ 在端点为零且不恒为零，$\delta\dot{z}$ 不可能恒为零），故必有 $\delta^2 S > 0$。因此，对一切其他非真实运动都有 $S[z] > S_{\mathrm{cl}}$，即 $\boxed{S_{\mathrm{cl}}}$ 是\textbf{全局最小值}。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-16}{hw-4-16}
+
+
+
+地球外部的时空度规近似为 \[\mathrm ds^2=-c^2\left(1-\frac{2GM}{c^2r}\right)\mathrm dt^2+\left(1-\frac{2GM}{c^2r}\right)^{-1}\mathrm dr^2+r^2\mathrm d\theta^2+r^2\sin^2\theta\,\mathrm d\varphi^2.\] 相对论性自由粒子的作用量为 $S=-mc\int|\mathrm ds|$。在地球表面某处附近建立局部直角坐标，取 $r=R+z$、$\theta=\theta_0+\frac xR$、$\varphi=\varphi_0+\frac y{R\sin\theta_0}$，其中 $R$ 为地球半径。非相对论极限下 $\frac{GM}{c^2R}\to0$，$\frac{\dot x}c,\frac{\dot y}c,\frac{\dot z}c\to0$，且 $x,y,z\ll R$。（1）求附近时空度规的近似形式，用 $\mathrm dt,\mathrm dx,\mathrm dy,\mathrm dz$ 表示；（2）验证粒子的作用量具有形式 $S=\int\mathrm dt\left[\frac12m(\dot x^2+\dot y^2+\dot z^2)-mgz\right]$，并用 $G,c,M,R$ 表示 $g$。
+
+\end{problem}
+
+\begin{solution}
+（1）由局部直角坐标替换 $r = R + z$、$\theta = \theta_0 + \frac{x}{R}$、$\varphi = \varphi_0 + \frac{y}{R\sin\theta_0}$，得微分关系：
+\[
+\mathrm{d}r = \mathrm{d}z, \qquad \mathrm{d}\theta = \frac{\mathrm{d}x}{R}, \qquad \mathrm{d}\varphi = \frac{\mathrm{d}y}{R\sin\theta_0}.
+\]
+对时间度规系数中的引力势项按 $z \ll R$ 展开至一阶：
+\[
+\frac{2GM}{c^2r} = \frac{2GM}{c^2R(1 + z/R)} \approx \frac{2GM}{c^2R}\left(1 - \frac{z}{R}\right) = \frac{2GM}{c^2R} - \frac{2GM}{c^2R^2}z.
+\]
+对空间部分，利用 $x,y,z \ll R$ 及 $\frac{GM}{c^2R} \to 0$，保留领头阶项：
+\[
+\left(1 - \frac{2GM}{c^2r}\right)^{-1}\mathrm{d}r^2 \approx \mathrm{d}z^2, \qquad r^2\mathrm{d}\theta^2 \approx R^2\left(\frac{\mathrm{d}x}{R}\right)^2 = \mathrm{d}x^2, \qquad r^2\sin^2\theta\,\mathrm{d}\varphi^2 \approx R^2\sin^2\theta_0\left(\frac{\mathrm{d}y}{R\sin\theta_0}\right)^2 = \mathrm{d}y^2.
+\]
+（注：由于空间微分乘在低速下已为 $O(v^2/c^2)$ 量级，空间度规系数中的 $O(GM/(c^2R))$ 与 $O(x/R, z/R)$ 修正属于更高阶小量，可忽略。）
+
+因此地球表面附近的时空度规近似为
+\[
+\boxed{\mathrm{d}s^2 \approx -c^2\left(1 - \frac{2GM}{c^2R} + \frac{2GM}{c^2R^2}z\right)\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2.}
+\]
+
+（2）将上述度规代入作用量 $S = -mc\int|\mathrm{d}s| = -mc\int\sqrt{-\mathrm{d}s^2}$，并以坐标时 $t$ 为参数：
+\[
+S = -mc^2\int \mathrm{d}t\,\sqrt{1 - \frac{2GM}{c^2R} + \frac{2GM}{c^2R^2}z - \frac{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}{c^2}}.
+\]
+在非相对论弱场极限下，除 $1$ 之外的各项均为小量，利用泰勒展开 $\sqrt{1 + \varepsilon} \approx 1 + \frac{1}{2}\varepsilon$，得
+\[
+\begin{aligned}
+L &\approx -mc^2\left[1 - \frac{GM}{c^2R} + \frac{GM}{c^2R^2}z - \frac{1}{2c^2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2)\right] \\
+&= -mc^2\left(1 - \frac{GM}{c^2R}\right) + \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - m\frac{GM}{R^2}z.
+\end{aligned}
+\]
+第一项 $-mc^2\left(1 - \frac{GM}{c^2R}\right)$ 是与运动无关的常数，不影响欧拉--拉格朗日方程，舍去后即得作用量为
+\[
+\boxed{S = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - mgz\right],}
+\]
+其中重力加速度为
+\[
+\boxed{g = \frac{GM}{R^2}.}
+\]
+\textbf{注：}题干要求“用 $G,c,M,R$ 表示 $g$”；在非相对论极限展开中，光速 $c$ 恰好完全消去，回到牛顿万有引力定律给出的地表重力加速度 $g = GM/R^2$。
+\end{solution}
+
+% 原书 PDF 第 83 页；
+
+\begin{problem}{习题 4-17}{hw-4-17}
+
+
+
+接习题 4-16。自转天体外部的时空轴对称，其度规具有形式 \[\begin{split}\mathrm ds^2={}&-e^{2A(r,\theta)}c^2\mathrm dt^2+e^{2B(r,\theta)}\mathrm dr^2+e^{2C(r,\theta)}r^2\mathrm d\theta^2\\&+e^{2D(r,\theta)}r^2\sin^2\theta\,[\mathrm d\varphi-\omega(r,\theta)\mathrm dt]^2.\end{split}\] 其中 $A,B,C,D,\omega$ 为 $r,\theta$ 的函数。非相对论极限意味着 $A,B,C,D\to0$，同时 $\frac{\dot r}c,\frac{r\dot\theta}c,\frac{r\dot\varphi}c,\frac{r\omega}c\to0$。（1）求粒子在此极限下的作用量；（2）求空间坐标 $r,\theta,\varphi$ 对应的广义动量与运动方程。
+
+\end{problem}
+
+\begin{solution}
+（1）以坐标时 $t$ 作为参数，由给定度规写出
+\[
+-\frac{\mathrm{d}s^2}{c^2\mathrm{d}t^2} = e^{2A} - \frac{1}{c^2}\left[e^{2B}\dot{r}^2 + e^{2C}r^2\dot{\theta}^2 + e^{2D}r^2\sin^2\theta\,(\dot{\varphi} - \omega)^2\right].
+\]
+在非相对论弱场极限下，$A,B,C,D$ 及 $\frac{\dot{r}^2}{c^2}, \frac{r^2\dot{\theta}^2}{c^2}, \frac{r^2\dot{\varphi}^2}{c^2}, \frac{r^2\omega^2}{c^2}$ 均为小量（且牛顿势满足 $A \sim O(v^2/c^2)$）。将指数函数展开并保留到 $O(v^2/c^2)$ 同阶项（$e^{2A} \approx 1 + 2A$，而空间项前的 $e^{2B}, e^{2C}, e^{2D}$ 均近似为 $1$，其高阶修正与速度平方相乘产生可忽略的更高阶小量）：
+\[
+-\frac{\mathrm{d}s^2}{c^2\mathrm{d}t^2} \approx 1 + 2A(r,\theta) - \frac{1}{c^2}\left[\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,(\dot{\varphi} - \omega)^2\right].
+\]
+将其代入作用量 $S = -mc\int|\mathrm{d}s| = -mc^2\int\mathrm{d}t\sqrt{-\frac{\mathrm{d}s^2}{c^2\mathrm{d}t^2}}$，利用 $\sqrt{1 + \varepsilon} \approx 1 + \frac{1}{2}\varepsilon$ 得
+\[
+L \approx -mc^2 + \frac{1}{2}m\left[\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,(\dot{\varphi} - \omega)^2\right] - mc^2A(r,\theta).
+\]
+舍去与运动无关的静止能量常数项 $-mc^2$，得粒子在非相对论极限下的作用量为
+\[
+\boxed{S = \int \mathrm{d}t\left\{\frac{1}{2}m\left[\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,(\dot{\varphi} - \omega)^2\right] - mc^2A(r,\theta)\right\}.}
+\]
+
+（2）以上述非相对论拉格朗日量为基础，分别对 $\dot{r}, \dot{\theta}, \dot{\varphi}$ 求偏导，得广义动量：
+\[
+\boxed{
+\begin{aligned}
+p_r &= \frac{\partial L}{\partial \dot{r}} = m\dot{r}, \\
+p_\theta &= \frac{\partial L}{\partial \dot{\theta}} = mr^2\dot{\theta}, \\
+p_\varphi &= \frac{\partial L}{\partial \dot{\varphi}} = mr^2\sin^2\theta\,(\dot{\varphi} - \omega).
+\end{aligned}
+}
+\]
+再计算 $L$ 对空间坐标 $r, \theta, \varphi$ 的偏导（注意 $A$ 和 $\omega$ 均为 $r,\theta$ 的函数，不依赖 $\varphi$）：
+\[
+\frac{\partial L}{\partial r} = mr\dot{\theta}^2 + mr\sin^2\theta\,(\dot{\varphi} - \omega)^2 - mr^2\sin^2\theta\,(\dot{\varphi} - \omega)\frac{\partial \omega}{\partial r} - mc^2\frac{\partial A}{\partial r},
+\]
+\[
+\frac{\partial L}{\partial \theta} = mr^2\sin\theta\cos\theta\,(\dot{\varphi} - \omega)^2 - mr^2\sin^2\theta\,(\dot{\varphi} - \omega)\frac{\partial \omega}{\partial \theta} - mc^2\frac{\partial A}{\partial \theta},
+\]
+\[
+\frac{\partial L}{\partial \varphi} = 0.
+\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}p_q}{\mathrm{d}t} = \frac{\partial L}{\partial q}$，得运动方程为
+\[
+\boxed{
+\begin{aligned}
+m\ddot{r} &= mr\dot{\theta}^2 + mr\sin^2\theta\,(\dot{\varphi} - \omega)^2 - mr^2\sin^2\theta\,(\dot{\varphi} - \omega)\frac{\partial \omega}{\partial r} - mc^2\frac{\partial A}{\partial r}, \\
+\frac{\mathrm{d}}{\mathrm{d}t}(mr^2\dot{\theta}) &= mr^2\sin\theta\cos\theta\,(\dot{\varphi} - \omega)^2 - mr^2\sin^2\theta\,(\dot{\varphi} - \omega)\frac{\partial \omega}{\partial \theta} - mc^2\frac{\partial A}{\partial \theta}, \\
+\frac{\mathrm{d}}{\mathrm{d}t}\left[mr^2\sin^2\theta\,(\dot{\varphi} - \omega)\right] &= 0.
+\end{aligned}
+}
+\]
+\textbf{讨论：}$\varphi$ 为循环坐标，角动量 $p_\varphi = mr^2\sin^2\theta\,(\dot{\varphi} - \omega)$ 守恒。函数 $c^2A(r,\theta)$ 起到有效引力势的作用，而 $\omega(r,\theta)$ 体现了自转天体引起的参考系拖曳效应（例如，即使粒子初始角动量 $p_\varphi = 0$，它也会随局部惯性系以角速度 $\dot{\varphi} = \omega(r,\theta)$ 一起被拖动）。
+\end{solution}

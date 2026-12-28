@@ -1,0 +1,340 @@
+\chapter{相对论时空观}
+
+\section{正文例题}
+
+\begin{problem}{例题 3-1}{ex-3-1}
+求下列度规的逆，并验证 $g^{ik}g_{kj}=\delta^i{}_j$：
+\[ \text{（1）}\quad g_{ij}=\begin{pmatrix}1&0\\0&1\end{pmatrix};\qquad
+\text{（2）}\quad g_{ij}=\begin{pmatrix}R^2&0\\0&R^2\sin^2\theta\end{pmatrix}. \]
+第二种度规对应半径为 $R$ 的二维球面。
+
+\end{problem}
+\begin{solution}
+逆度规 $g^{ij}$ 定义为度规矩阵 $g_{ij}$ 的逆矩阵，满足 $g^{ik}g_{kj}=\delta^i{}_j$。对于二阶矩阵 $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$（$\det M = ad-bc\neq 0$），其逆矩阵为
+\[M^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.\]
+
+（1）给定 $g_{ij}=\begin{pmatrix}1&0\\0&1\end{pmatrix}$，它是二维单位矩阵，$\det(g_{ij})=1\neq 0$，故其逆度规为
+\[\boxed{g^{ij}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.}\]
+按矩阵乘法验证 $g^{ik}g_{kj}$：
+\[g^{ik}g_{kj}=\begin{pmatrix}1&0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}=\begin{pmatrix}1\cdot 1+0\cdot 0 & 1\cdot 0+0\cdot 1\\0\cdot 1+1\cdot 0 & 0\cdot 0+1\cdot 1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\delta^i{}_j.\]
+
+（2）给定 $g_{ij}=\begin{pmatrix}R^2&0\\0&R^2\sin^2\theta\end{pmatrix}$。在球面非奇异坐标区域（即 $R>0$ 且 $\sin\theta\neq 0$，排除南北极 $\theta=0,\pi$）内，矩阵行列式为
+\[\det(g_{ij})=R^4\sin^2\theta\neq 0.\]
+由于该矩阵为对角矩阵，其逆矩阵只需将各对角元取倒数，即
+\[\boxed{g^{ij}=\begin{pmatrix}\dfrac{1}{R^2}&0\\[8pt]0&\dfrac{1}{R^2\sin^2\theta}\end{pmatrix}.}\]
+验证 $g^{ik}g_{kj}$：
+\[g^{ik}g_{kj}=\begin{pmatrix}\dfrac{1}{R^2}&0\\[8pt]0&\dfrac{1}{R^2\sin^2\theta}\end{pmatrix}\begin{pmatrix}R^2&0\\0&R^2\sin^2\theta\end{pmatrix}=\begin{pmatrix}\dfrac{1}{R^2}\cdot R^2+0 & 0+0\\0+0 & 0+\dfrac{1}{R^2\sin^2\theta}\cdot R^2\sin^2\theta\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\delta^i{}_j.\]
+（逐分量写亦为：$g^{1k}g_{k1}=g^{11}g_{11}=1$，$g^{1k}g_{k2}=g^{11}g_{12}=0$，$g^{2k}g_{k1}=g^{22}g_{21}=0$，$g^{2k}g_{k2}=g^{22}g_{22}=1$，均满足 $g^{ik}g_{kj}=\delta^i{}_j$。）
+\end{solution}
+
+\begin{problem}{例题 3-2}{ex-3-2}
+考虑二维闵氏时空，度规为
+\[g_{\mu\nu}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}.\]
+给定逆变矢量 $A^\mu=\begin{pmatrix}a\\b\end{pmatrix}$ 和 $B^\mu=\begin{pmatrix}c\\d\end{pmatrix}$，求相应协变分量 $A_\mu$、$B_\mu$ 和两矢量内积。
+
+\end{problem}
+\begin{solution}
+在给定度规 $g_{\mu\nu}$ 下，逆变矢量通过度规降指标得到对应的协变矢量：
+\[A_\mu = g_{\mu\nu}A^\nu,\qquad B_\mu = g_{\mu\nu}B^\nu.\]
+这里指标 $\mu,\nu$ 取值 $\{0,1\}$。
+
+计算 $A_\mu$ 的各分量：
+\[\begin{aligned}
+A_0 &= g_{00}A^0 + g_{01}A^1 = (-1)a + 0\cdot b = -a,\\
+A_1 &= g_{10}A^0 + g_{11}A^1 = 0\cdot a + 1\cdot b = b.
+\end{aligned}\]
+写成列矢量形式为
+\[A_\mu = \begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix} = \begin{pmatrix}-a\\b\end{pmatrix}.\]
+同理，计算 $B_\mu$：
+\[B_\mu = \begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}c\\d\end{pmatrix} = \begin{pmatrix}-c\\d\end{pmatrix}.\]
+
+两矢量在闵氏时空中的内积定义为
+\[A\cdot B = A_\mu B^\mu = g_{\mu\nu}A^\mu B^\nu = A^\mu B_\mu.\]
+代入分量展开得
+\[A_\mu B^\mu = A_0 B^0 + A_1 B^1 = (-a)c + bd = -ac + bd.\]
+（作为交叉检查：$A^\mu B_\mu = a(-c)+bd = -ac+bd$，结果一致。）
+
+综上所述：
+\[\boxed{A_\mu=\begin{pmatrix}-a\\b\end{pmatrix},\qquad B_\mu=\begin{pmatrix}-c\\d\end{pmatrix},\qquad A_\mu B^\mu = -ac+bd.}\]
+\end{solution}
+
+\section{课后习题}
+
+\begin{problem}{习题 3-1}{hw-3-1}
+考虑二维欧氏空间，取一般坐标 $\{u,v\}$，与直角坐标关系为 $x=x(u,v)$、$y=y(u,v)$。求二维欧氏空间度规在 $\{u,v\}$ 坐标下的形式。
+
+\end{problem}
+\begin{solution}
+在二维欧氏空间的直角坐标 $\{x,y\}$ 下，线元平方为
+\[\dd s^2 = \dd x^2 + \dd y^2.\]
+利用多元函数的全微分公式，将 $\dd x$ 和 $\dd y$ 用坐标微分 $\dd u$、$\dd v$ 表示：
+\[\dd x = \frac{\partial x}{\partial u}\dd u + \frac{\partial x}{\partial v}\dd v,\qquad \dd y = \frac{\partial y}{\partial u}\dd u + \frac{\partial y}{\partial v}\dd v.\]
+将其平方并相加：
+\[\begin{aligned}
+\dd s^2 &= \left(\frac{\partial x}{\partial u}\dd u + \frac{\partial x}{\partial v}\dd v\right)^2 + \left(\frac{\partial y}{\partial u}\dd u + \frac{\partial y}{\partial v}\dd v\right)^2 \\
+&= \left[\left(\frac{\partial x}{\partial u}\right)^2 + \left(\frac{\partial y}{\partial u}\right)^2\right]\dd u^2 + 2\left(\frac{\partial x}{\partial u}\frac{\partial x}{\partial v} + \frac{\partial y}{\partial u}\frac{\partial y}{\partial v}\right)\dd u\,\dd v + \left[\left(\frac{\partial x}{\partial v}\right)^2 + \left(\frac{\partial y}{\partial v}\right)^2\right]\dd v^2.
+\end{aligned}\]
+记广义坐标 $q^1=u$、$q^2=v$，对照线元的一般定义
+\[\dd s^2 = g_{ij}\dd q^i\dd q^j = g_{11}\dd u^2 + (g_{12}+g_{21})\dd u\,\dd v + g_{22}\dd v^2\]
+（其中度规是对称张量，$g_{12}=g_{21}$），可读出各度规分量：
+\[\begin{aligned}
+g_{11} &= g_{uu} = \left(\frac{\partial x}{\partial u}\right)^2 + \left(\frac{\partial y}{\partial u}\right)^2,\\
+g_{12} &= g_{21} = g_{uv} = g_{vu} = \frac{\partial x}{\partial u}\frac{\partial x}{\partial v} + \frac{\partial y}{\partial u}\frac{\partial y}{\partial v},\\
+g_{22} &= g_{vv} = \left(\frac{\partial x}{\partial v}\right)^2 + \left(\frac{\partial y}{\partial v}\right)^2.
+\end{aligned}\]
+写成矩阵形式为
+\[\boxed{g_{ij} = \begin{pmatrix}
+\left(\dfrac{\partial x}{\partial u}\right)^2 + \left(\dfrac{\partial y}{\partial u}\right)^2 & \dfrac{\partial x}{\partial u}\dfrac{\partial x}{\partial v} + \dfrac{\partial y}{\partial u}\dfrac{\partial y}{\partial v} \\[12pt]
+\dfrac{\partial x}{\partial u}\dfrac{\partial x}{\partial v} + \dfrac{\partial y}{\partial u}\dfrac{\partial y}{\partial v} & \left(\dfrac{\partial x}{\partial v}\right)^2 + \left(\dfrac{\partial y}{\partial v}\right)^2
+\end{pmatrix}.}\]
+（也可简洁地记为 $g_{ij} = \delta_{kl}\dfrac{\partial x^k}{\partial q^i}\dfrac{\partial x^l}{\partial q^j} = (J^{\mathrm{T}}J)_{ij}$，其中 $J$ 为坐标变换的雅可比矩阵。特别地，若 $\{u,v\}$ 为正交曲线坐标，则非对角元 $g_{uv}=0$。）
+\end{solution}
+
+\begin{problem}{习题 3-2}{hw-3-2}
+考虑三维欧氏空间，已知球坐标与直角坐标的关系为 $x=r\sin\theta\cos\phi$、$y=r\sin\theta\sin\phi$、$z=r\cos\theta$。求三维欧氏空间度规在球坐标下的形式。
+
+\end{problem}
+\begin{solution}
+在三维欧氏空间的直角坐标下，线元平方为
+\[\dd s^2 = \dd x^2 + \dd y^2 + \dd z^2.\]
+对球坐标变换式分别求全微分：
+\[\begin{aligned}
+\dd x &= \sin\theta\cos\phi\,\dd r + r\cos\theta\cos\phi\,\dd\theta - r\sin\theta\sin\phi\,\dd\phi,\\
+\dd y &= \sin\theta\sin\phi\,\dd r + r\cos\theta\sin\phi\,\dd\theta + r\sin\theta\cos\phi\,\dd\phi,\\
+\dd z &= \cos\theta\,\dd r - r\sin\theta\,\dd\theta.
+\end{aligned}\]
+先计算 $\dd x^2 + \dd y^2$。注意到前两项含 $\cos\phi$、$\sin\phi$ 同相，第三项与其正交，利用 $\cos^2\phi+\sin^2\phi=1$ 得
+\[\begin{aligned}
+\dd x^2 + \dd y^2 &= (\sin\theta\,\dd r + r\cos\theta\,\dd\theta)^2(\cos^2\phi+\sin^2\phi) + r^2\sin^2\theta\,\dd\phi^2(\sin^2\phi+\cos^2\phi) \\
+&\quad + 2(\sin\theta\,\dd r + r\cos\theta\,\dd\theta)r\sin\theta\,\dd\phi(-\cos\phi\sin\phi+\sin\phi\cos\phi) \\
+&= \sin^2\theta\,\dd r^2 + 2r\sin\theta\cos\theta\,\dd r\,\dd\theta + r^2\cos^2\theta\,\dd\theta^2 + r^2\sin^2\theta\,\dd\phi^2.
+\end{aligned}\]
+再计算 $\dd z^2$：
+\[\dd z^2 = \cos^2\theta\,\dd r^2 - 2r\sin\theta\cos\theta\,\dd r\,\dd\theta + r^2\sin^2\theta\,\dd\theta^2.\]
+将两式相加，交叉项 $\pm 2r\sin\theta\cos\theta\,\dd r\,\dd\theta$ 恰好抵消，再利用 $\sin^2\theta+\cos^2\theta=1$ 合并同类项：
+\[\dd s^2 = \dd r^2 + r^2\dd\theta^2 + r^2\sin^2\theta\,\dd\phi^2.\]
+对照 $\dd s^2 = g_{ij}\dd q^i\dd q^j$（取 $q^1=r$、$q^2=\theta$、$q^3=\phi$），三维欧氏空间度规在球坐标下的矩阵形式为
+\[\boxed{g_{ij} = \begin{pmatrix}1&0&0\\0&r^2&0\\0&0&r^2\sin^2\theta\end{pmatrix}.}\]
+\end{solution}
+
+\begin{problem}{习题 3-3}{hw-3-3}
+如图3.3所示，二维环面参数方程为
+\[\begin{aligned}
+x&=(R+r\cos\theta)\cos\phi,\\
+y&=(R+r\cos\theta)\sin\phi,\\
+z&=r\sin\theta,
+\end{aligned}\]
+其中 $R$ 和 $r$ 是常数，$\{\theta,\phi\}$ 为环面的坐标，取值为 $0$ 到 $2\pi$。求二维环面的度规。
+
+\begin{center}\input{figures/chapter3/fig_3_3.tex}\par{\small 图3.3}\end{center}
+
+\end{problem}
+\begin{solution}
+二维环面嵌入在三维欧氏空间中，其诱导度规由三维欧氏线元 $\dd s^2 = \dd x^2 + \dd y^2 + \dd z^2$ 限制到环面上得到。由于 $R$、$r$ 为常数，对参数方程分别求全微分：
+\[\begin{aligned}
+\dd x &= -r\sin\theta\cos\phi\,\dd\theta - (R+r\cos\theta)\sin\phi\,\dd\phi,\\
+\dd y &= -r\sin\theta\sin\phi\,\dd\theta + (R+r\cos\theta)\cos\phi\,\dd\phi,\\
+\dd z &= r\cos\theta\,\dd\theta.
+\end{aligned}\]
+先计算 $\dd x^2 + \dd y^2$：
+\[\begin{aligned}
+\dd x^2 + \dd y^2 &= r^2\sin^2\theta(\cos^2\phi+\sin^2\phi)\,\dd\theta^2 + (R+r\cos\theta)^2(\sin^2\phi+\cos^2\phi)\,\dd\phi^2 \\
+&\quad + 2r\sin\theta(R+r\cos\theta)(\cos\phi\sin\phi - \sin\phi\cos\phi)\,\dd\theta\,\dd\phi \\
+&= r^2\sin^2\theta\,\dd\theta^2 + (R+r\cos\theta)^2\dd\phi^2.
+\end{aligned}\]
+再加上 $\dd z^2 = r^2\cos^2\theta\,\dd\theta^2$，并利用 $\sin^2\theta+\cos^2\theta=1$：
+\[\dd s^2 = r^2(\sin^2\theta+\cos^2\theta)\,\dd\theta^2 + (R+r\cos\theta)^2\dd\phi^2 = r^2\dd\theta^2 + (R+r\cos\theta)^2\dd\phi^2.\]
+对照 $\dd s^2 = g_{ij}\dd q^i\dd q^j$（取 $q^1=\theta$、$q^2=\phi$），二维环面的度规矩阵及其线元形式为
+\[\boxed{g_{ij} = \begin{pmatrix}r^2 & 0\\0 & (R+r\cos\theta)^2\end{pmatrix},\qquad \dd s^2 = r^2\dd\theta^2 + (R+r\cos\theta)^2\dd\phi^2.}\]
+（注：对于不自交的正则环面，需满足 $R>r>0$，此时 $(R+r\cos\theta)>0$ 处处成立，度规在全环面上正定且非奇异。另外，由 $g_{\theta\phi}=0$ 可知 $\{\theta,\phi\}$ 为正交坐标网。）
+\end{solution}
+
+\begin{problem}{习题 3-4}{hw-3-4}
+某二维空间度规为 $g_{ab}$，考虑协变矢量 $V_a$、逆变矢量 $A^a$ 和二阶张量 $T_{ab}$。默认爱因斯坦求和约定，判断下列表达式中哪些有意义、哪些无意义；对于有意义的表达式，写出其求和的具体展开式（例如 $V_aA^a=V_1A^1+V_2A^2$）：
+\[\begin{gathered}
+\text{（1）}\ V_aT_{ab};\quad
+\text{（2）}\ g^{ab}V_a;\quad
+\text{（3）}\ g^{aa};\\
+\text{（4）}\ A^aT_{ab};\quad
+\text{（5）}\ g^{ab}V_aT_{ab};\quad
+\text{（6）}\ g^{ab}V_bA^cT_{ac}.
+\end{gathered}\]
+
+\end{problem}
+\begin{solution}
+在爱因斯坦求和约定中，有意义的张量表达式必须满足：
+\begin{enumerate}
+\item 每个哑指标（求和指标）在同一个项中**恰好出现两次**，且**一次在上、一次在下**；
+\item 每个自由指标在同一个项中只出现一次。
+\end{enumerate}
+在二维空间中，所有指标取值均为 $\{1,2\}$。逐项判断如下：
+
+（1）$V_aT_{ab}$：**无意义**。指标 $a$ 出现了两次，但两次都在下标位置，没有一上一下配对，违反爱因斯坦求和约定。
+
+（2）$g^{ab}V_a$：**有意义**。哑指标 $a$ 恰好一上一下各出现一次；自由指标 $b$ 为上标（该表达式表示逆变矢量 $V^b$）。其求和展开式为
+\[g^{ab}V_a = g^{1b}V_1 + g^{2b}V_2\]
+（具体地，$b=1$ 时为 $g^{11}V_1+g^{21}V_2$；$b=2$ 时为 $g^{12}V_1+g^{22}V_2$）。
+
+（3）$g^{aa}$：**无意义**。指标 $a$ 出现了两次，但两次都在上标位置，没有一上一下配对。
+
+（4）$A^aT_{ab}$：**有意义**。哑指标 $a$ 恰好一上一下各出现一次；自由指标 $b$ 为下标（该表达式表示协变矢量）。其求和展开式为
+\[A^aT_{ab} = A^1T_{1b} + A^2T_{2b}\]
+（具体地，$b=1$ 时为 $A^1T_{11}+A^2T_{21}$；$b=2$ 时为 $A^1T_{12}+A^2T_{22}$）。
+
+（5）$g^{ab}V_aT_{ab}$：**无意义**。指标 $a$ 出现了三次（一次在上、两次在下），违反了哑指标只能出现两次的规则（尽管指标 $b$ 满足一上一下出现两次）。
+
+（6）$g^{ab}V_bA^cT_{ac}$：**有意义**。指标 $a$、$b$、$c$ 均恰好一上一下各出现一次，无自由指标（该表达式表示一个标量）。其求和展开式共有 $2^3=8$ 项：
+\[\begin{aligned}
+g^{ab}V_bA^cT_{ac} &= g^{11}V_1A^1T_{11} + g^{11}V_1A^2T_{12} + g^{12}V_2A^1T_{11} + g^{12}V_2A^2T_{12} \\
+&\quad + g^{21}V_1A^1T_{21} + g^{21}V_1A^2T_{22} + g^{22}V_2A^1T_{21} + g^{22}V_2A^2T_{22}.
+\end{aligned}\]
+
+综上所述：
+\begin{center}\fbox{有意义：（2）、（4）、（6）；\quad 无意义：（1）、（3）、（5）。}\end{center}
+\end{solution}
+
+\begin{problem}{习题 3-5}{hw-3-5}
+已知闵氏时空中的洛伦兹变换为线性坐标变换 $x^\mu\to\widetilde x^\mu=\Lambda^\mu{}_\nu x^\nu$，其中 $\Lambda^\mu{}_\nu$ 为常矩阵。（1）验证若在洛伦兹变换下度规形式不变，则 $\Lambda^\mu{}_\nu$ 满足 $\eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma=\eta_{\rho\sigma}$；（2）考虑二维情形，度规为
+\[ \eta_{\mu\nu}=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\]
+验证 $\Lambda^\mu{}_\nu=\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}$（$\beta$ 为常数）满足（1）的条件。
+
+\end{problem}
+\begin{solution}
+（1）在坐标变换 $x^\mu \to \widetilde{x}^\mu = \Lambda^\mu{}_\nu x^\nu$ 下，由于变换矩阵 $\Lambda^\mu{}_\nu$ 为常矩阵（即与时空坐标无关），坐标微分按同样的方式变换：
+\[\dd\widetilde{x}^\mu = \Lambda^\mu{}_\rho\,\dd x^\rho,\qquad \dd\widetilde{x}^\nu = \Lambda^\nu{}_\sigma\,\dd x^\sigma.\]
+时空间隔（线元平方）是标量，在坐标变换下保持不变，即 $\dd\widetilde{s}^2 = \dd s^2$。若要求度规形式在洛伦兹变换下保持不变（即 $\widetilde{\eta}_{\mu\nu}=\eta_{\mu\nu}$），则有
+\[\eta_{\mu\nu}\,\dd\widetilde{x}^\mu\,\dd\widetilde{x}^\nu = \eta_{\rho\sigma}\,\dd x^\rho\,\dd x^\sigma.\]
+将 $\dd\widetilde{x}^\mu$、$\dd\widetilde{x}^\nu$ 代入左端，得
+\[\eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma\,\dd x^\rho\,\dd x^\sigma = \eta_{\rho\sigma}\,\dd x^\rho\,\dd x^\sigma.\]
+由于 $\eta_{\mu\nu}$ 对称，左端系数矩阵 $M_{\rho\sigma}\equiv \eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma$ 亦满足对称性 $M_{\sigma\rho}=M_{\rho\sigma}$；又因为 $\dd x^\rho$ 是任意的坐标微分，比较两端关于 $\dd x^\rho\dd x^\sigma$ 的对称系数，立得
+\[\boxed{\eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma = \eta_{\rho\sigma}.}\]
+（写成矩阵形式即为 $\Lambda^{\mathrm{T}}\eta\Lambda = \eta$。）
+
+（2）对于二维情形，给定
+\[\eta = \begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad \Lambda = \begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}.\]
+注意到 $\Lambda$ 为对称矩阵，即 $\Lambda^{\mathrm{T}}=\Lambda$。按矩阵形式计算 $\Lambda^{\mathrm{T}}\eta\Lambda$：
+\[\begin{aligned}
+\Lambda^{\mathrm{T}}\eta\Lambda &= \begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix} \\
+&= \begin{pmatrix}-\cosh\beta&\sinh\beta\\-\sinh\beta&\cosh\beta\end{pmatrix}\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix} \\
+&= \begin{pmatrix}
+-\cosh^2\beta+\sinh^2\beta & -\cosh\beta\sinh\beta+\sinh\beta\cosh\beta \\
+-\sinh\beta\cosh\beta+\cosh\beta\sinh\beta & -\sinh^2\beta+\cosh^2\beta
+\end{pmatrix}.
+\end{aligned}\]
+利用双曲函数恒等式 $\cosh^2\beta-\sinh^2\beta=1$，化简得
+\[\Lambda^{\mathrm{T}}\eta\Lambda = \begin{pmatrix}-1&0\\0&1\end{pmatrix} = \eta.\]
+（逐分量验证亦然：
+$\eta_{\mu\nu}\Lambda^\mu{}_0\Lambda^\nu{}_0 = -\cosh^2\beta+\sinh^2\beta = -1 = \eta_{00}$；
+$\eta_{\mu\nu}\Lambda^\mu{}_0\Lambda^\nu{}_1 = \eta_{\mu\nu}\Lambda^\mu{}_1\Lambda^\nu{}_0 = -\cosh\beta\sinh\beta+\sinh\beta\cosh\beta = 0 = \eta_{01}=\eta_{10}$；
+$\eta_{\mu\nu}\Lambda^\mu{}_1\Lambda^\nu{}_1 = -\sinh^2\beta+\cosh^2\beta = 1 = \eta_{11}$。）
+
+因此，该二维洛伦兹变换矩阵满足（1）的条件。
+\end{solution}
+
+\begin{problem}{习题 3-6}{hw-3-6}
+考虑四维时空，已知闵氏度规 $\eta_{\mu\nu}$ 及其逆 $\eta^{\mu\nu}$ 满足 $\eta^{\mu\rho}\eta_{\rho\nu}=\delta^\mu{}_\nu$，这里 $\delta^\mu{}_\nu$ 为单位矩阵。
+\par（1）求 $\delta_\mu{}^\nu$ 的矩阵形式；（2）求 $\eta^\mu{}_\nu$ 的矩阵形式；（3）默认爱因斯坦求和约定，求 $\eta^\mu{}_\mu$ 和 $\eta_{\mu\nu}\eta^{\mu\nu}$；（4）给定某矢量 $A_\mu$，求
+\[\frac{\partial A^\mu}{\partial A^\nu},\qquad
+\frac{\partial A^\mu}{\partial A_\nu},\qquad
+\frac{\partial A_\mu}{\partial A^\nu},\qquad
+\frac{\partial A_\mu}{\partial A_\nu},\]
+用度规或单位矩阵表示出来（约定 $\nu$ 为行指标、$\mu$ 为列指标）；（5）定义 $A^2\equiv A_\mu A^\mu$，求 $\frac{\partial A^2}{\partial A_\mu}$；（6）求变分 $\delta A$，用 $\delta A_\mu$ 表示。
+
+\end{problem}
+\begin{solution}
+本题所有结论均不依赖于闵氏度规的具体符号约定（无论取 $(-,+,+,+)$ 还是 $(+,-,-,-)$ 均成立，惟第（6）问需注意 $A^2$ 的符号）。这里 $\mu,\nu,\rho\in\{0,1,2,3\}$。
+
+（1）利用闵氏度规对 $\delta^\rho{}_\sigma$ 分别降、升指标：
+\[\delta_\mu{}^\nu = \eta_{\mu\rho}\eta^{\nu\sigma}\delta^\rho{}_\sigma = \eta_{\mu\rho}\eta^{\nu\rho}.\]
+由于 $\eta^{\mu\nu}$ 是对称矩阵（$\eta^{\nu\rho}=\eta^{\rho\nu}$），且为 $\eta_{\mu\nu}$ 的逆矩阵，故
+\[\delta_\mu{}^\nu = \eta_{\mu\rho}\eta^{\rho\nu} = \delta^\nu{}_\mu = \boxed{\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.}\]
+
+（2）用逆度规升起 $\eta_{\rho\nu}$ 的第一个指标：
+\[\eta^\mu{}_\nu = \eta^{\mu\rho}\eta_{\rho\nu} = \delta^\mu{}_\nu = \boxed{\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.}\]
+
+（3）利用（2）的结果及四维时空的维数：
+\[\eta^\mu{}_\mu = \delta^\mu{}_\mu = \delta^0{}_0+\delta^1{}_1+\delta^2{}_2+\delta^3{}_3 = 1+1+1+1 = \boxed{4.}\]
+再利用度规的对称性 $\eta^{\mu\nu}=\eta^{\nu\mu}$：
+\[\eta_{\mu\nu}\eta^{\mu\nu} = \eta_{\mu\nu}\eta^{\nu\mu} = \delta_\mu{}^\mu = 1+1+1+1 = \boxed{4.}\]
+
+（4）四个独立分量 $A^0,A^1,A^2,A^3$（或四个独立分量 $A_0,A_1,A_2,A_3$）满足 $\dfrac{\partial A^\mu}{\partial A^\nu}=\delta^\mu{}_\nu$ 和 $\dfrac{\partial A_\mu}{\partial A_\nu}=\delta_\mu{}^\nu$。再利用 $A^\mu=\eta^{\mu\rho}A_\rho$ 及 $A_\mu=\eta_{\mu\rho}A^\rho$（度规为常量，可提出求导号外），逐一计算如下：
+\[\begin{aligned}
+\frac{\partial A^\mu}{\partial A^\nu} &= \boxed{\delta^\mu{}_\nu},\\[4pt]
+\frac{\partial A^\mu}{\partial A_\nu} &= \frac{\partial(\eta^{\mu\rho}A_\rho)}{\partial A_\nu} = \eta^{\mu\rho}\frac{\partial A_\rho}{\partial A_\nu} = \eta^{\mu\rho}\delta_\rho{}^\nu = \boxed{\eta^{\mu\nu}},\\[4pt]
+\frac{\partial A_\mu}{\partial A^\nu} &= \frac{\partial(\eta_{\mu\rho}A^\rho)}{\partial A^\nu} = \eta_{\mu\rho}\frac{\partial A^\rho}{\partial A^\nu} = \eta_{\mu\rho}\delta^\rho{}_\nu = \boxed{\eta_{\mu\nu}},\\[4pt]
+\frac{\partial A_\mu}{\partial A_\nu} &= \boxed{\delta_\mu{}^\nu}.
+\end{aligned}\]
+（若按“$\nu$ 为行指标、$\mu$ 为列指标”写成矩阵，因 $\eta^{\mu\nu}$、$\eta_{\mu\nu}$ 与单位矩阵均对称，它们对应的矩阵分别为 $I_4$、$(\eta^{\nu\mu})$、$(\eta_{\nu\mu})$、$I_4$。）
+
+（5）将 $A^2\equiv A_\alpha A^\alpha$ 对 $A_\mu$ 求偏导，应用乘积求导法则及第（4）问结论：
+\[\frac{\partial A^2}{\partial A_\mu} = \frac{\partial(A_\alpha A^\alpha)}{\partial A_\mu} = \frac{\partial A_\alpha}{\partial A_\mu}A^\alpha + A_\alpha\frac{\partial A^\alpha}{\partial A_\mu} = \delta_\alpha{}^\mu A^\alpha + A_\alpha\eta^{\alpha\mu} = A^\mu + A^\mu = \boxed{2A^\mu.}\]
+（也可直接写出 $A^2 = \eta^{\alpha\beta}A_\alpha A_\beta$，求导得 $\eta^{\alpha\beta}(\delta_\alpha{}^\mu A_\beta + A_\alpha\delta_\beta{}^\mu) = \eta^{\mu\beta}A_\beta + \eta^{\alpha\mu}A_\alpha = 2A^\mu$。）
+
+（6）按题设 $A^2 = A_\mu A^\mu$，取 $A = \sqrt{A^2}$（假定 $A^2>0$）。对 $A^2$ 两边取变分：
+\[\delta(A^2) = 2A\,\delta A.\]
+另一方面，利用第（5）问的偏导数结果：
+\[\delta(A^2) = \frac{\partial A^2}{\partial A_\mu}\delta A_\mu = 2A^\mu\delta A_\mu.\]
+联立两式并消去因子 $2$，得
+\[2A\,\delta A = 2A^\mu\delta A_\mu \implies \boxed{\delta A = \frac{A^\mu}{A}\,\delta A_\mu.}\]
+\textbf{注：}在闵氏时空中，类时矢量的模方 $A^2$ 在 $(-,+,+,+)$ 度规约定下为负值；若此时定义实模长 $A=\sqrt{-A^2}$，则由 $2A\,\delta A = -\delta(A^2) = -2A^\mu\delta A_\mu$ 可得 $\delta A = -\dfrac{A^\mu}{A}\,\delta A_\mu$。
+\end{solution}
+
+\begin{problem}{习题 3-7}{hw-3-7}
+考虑某二维空间，度规为 $g_{ab}=\begin{pmatrix}g&0\\0&h\end{pmatrix}$，给定某矢量 $V_a=\begin{pmatrix}u\\v\end{pmatrix}$ 和某二阶张量 $T_{ab}=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。（1）求逆度规 $g^{ab}$；（2）求 $V^a$、$T^{ab}$、$T^a{}_b$ 和 $T_a{}^b$ 的矩阵形式；（3）利用上面的结果，写出 $T_{ab}V^aV^b$、$T^{ab}V_aV_b$、$T^a{}_bV_aV^b$ 和 $T_a{}^bV^aV_b$ 的具体矩阵表达式，并证明它们都相等。
+
+\end{problem}
+\begin{solution}
+假定度规非奇异，即 $g\neq 0$ 且 $h\neq 0$。
+
+（1）由于 $g_{ab}=\begin{pmatrix}g&0\\0&h\end{pmatrix}$ 为对角矩阵，其逆矩阵只需将对角元取倒数：
+\[\boxed{g^{ab}=\begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix}.}\]
+显然 $g^{ac}g_{cb}=\delta^a{}_b$。
+
+（2）用逆度规 $g^{ab}$ 逐一升指标（约定第一个指标为行指标、第二个指标为列指标）：
+\begin{itemize}
+\item $V^a = g^{ab}V_b$：
+\[V^a = \begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix} = \boxed{\begin{pmatrix}\dfrac{u}{g}\\[8pt]\dfrac{v}{h}\end{pmatrix}.}\]
+
+\item $T^{ab} = g^{ac}g^{bd}T_{cd} = g^{ac}T_{cd}(g^{\mathrm{T}})^{db}$（因 $g^{ab}$ 对称，矩阵乘积为 $g^{-1}Tg^{-1}$）：
+\[T^{ab} = \begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix} = \begin{pmatrix}\dfrac{a}{g}&\dfrac{b}{g}\\[8pt]\dfrac{c}{h}&\dfrac{d}{h}\end{pmatrix}\begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix} = \boxed{\begin{pmatrix}\dfrac{a}{g^2}&\dfrac{b}{gh}\\[8pt]\dfrac{c}{gh}&\dfrac{d}{h^2}\end{pmatrix}.}\]
+
+\item $T^a{}_b = g^{ac}T_{cb}$（矩阵乘积为 $g^{-1}T$）：
+\[T^a{}_b = \begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix} = \boxed{\begin{pmatrix}\dfrac{a}{g}&\dfrac{b}{g}\\[8pt]\dfrac{c}{h}&\dfrac{d}{h}\end{pmatrix}.}\]
+
+\item $T_a{}^b = T_{ac}g^{cb}$（矩阵乘积为 $Tg^{-1}$）：
+\[T_a{}^b = \begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}\dfrac{1}{g}&0\\[8pt]0&\dfrac{1}{h}\end{pmatrix} = \boxed{\begin{pmatrix}\dfrac{a}{g}&\dfrac{b}{h}\\[8pt]\dfrac{c}{g}&\dfrac{d}{h}\end{pmatrix}.}\]
+\end{itemize}
+（注意：题目未假定 $T_{ab}$ 对称，一般 $b\neq c$，因此 $T^a{}_b$ 与 $T_a{}^b$ 的矩阵形式不同，顺序不可混淆。）
+
+（3）利用（2）中的矩阵形式，将四个标量分别写成行矢量 $\times$ 矩阵 $\times$ 列矢量的形式并展开计算：
+
+\begin{itemize}
+\item 计算 $T_{ab}V^aV^b$：
+\[\begin{aligned}
+T_{ab}V^aV^b &= \begin{pmatrix}\dfrac{u}{g}&\dfrac{v}{h}\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}\dfrac{u}{g}\\[8pt]\dfrac{v}{h}\end{pmatrix} = \begin{pmatrix}\dfrac{u}{g}&\dfrac{v}{h}\end{pmatrix}\begin{pmatrix}\dfrac{au}{g}+\dfrac{bv}{h}\\[8pt]\dfrac{cu}{g}+\dfrac{dv}{h}\end{pmatrix} \\
+&= \frac{au^2}{g^2} + \frac{buv}{gh} + \frac{cuv}{gh} + \frac{dv^2}{h^2} = \frac{au^2}{g^2} + \frac{(b+c)uv}{gh} + \frac{dv^2}{h^2}.
+\end{aligned}\]
+
+\item 计算 $T^{ab}V_aV_b$：
+\[\begin{aligned}
+T^{ab}V_aV_b &= \begin{pmatrix}u&v\end{pmatrix}\begin{pmatrix}\dfrac{a}{g^2}&\dfrac{b}{gh}\\[8pt]\dfrac{c}{gh}&\dfrac{d}{h^2}\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix} = \begin{pmatrix}u&v\end{pmatrix}\begin{pmatrix}\dfrac{au}{g^2}+\dfrac{bv}{gh}\\[8pt]\dfrac{cu}{gh}+\dfrac{dv}{h^2}\end{pmatrix} \\
+&= \frac{au^2}{g^2} + \frac{buv}{gh} + \frac{cuv}{gh} + \frac{dv^2}{h^2} = \frac{au^2}{g^2} + \frac{(b+c)uv}{gh} + \frac{dv^2}{h^2}.
+\end{aligned}\]
+
+\item 计算 $T^a{}_bV_aV^b$：
+\[\begin{aligned}
+T^a{}_bV_aV^b &= \begin{pmatrix}u&v\end{pmatrix}\begin{pmatrix}\dfrac{a}{g}&\dfrac{b}{g}\\[8pt]\dfrac{c}{h}&\dfrac{d}{h}\end{pmatrix}\begin{pmatrix}\dfrac{u}{g}\\[8pt]\dfrac{v}{h}\end{pmatrix} = \begin{pmatrix}u&v\end{pmatrix}\begin{pmatrix}\dfrac{au}{g^2}+\dfrac{bv}{gh}\\[8pt]\dfrac{cu}{gh}+\dfrac{dv}{h^2}\end{pmatrix} \\
+&= \frac{au^2}{g^2} + \frac{buv}{gh} + \frac{cuv}{gh} + \frac{dv^2}{h^2} = \frac{au^2}{g^2} + \frac{(b+c)uv}{gh} + \frac{dv^2}{h^2}.
+\end{aligned}\]
+
+\item 计算 $T_a{}^bV^aV_b$：
+\[\begin{aligned}
+T_a{}^bV^aV_b &= \begin{pmatrix}\dfrac{u}{g}&\dfrac{v}{h}\end{pmatrix}\begin{pmatrix}\dfrac{a}{g}&\dfrac{b}{h}\\[8pt]\dfrac{c}{g}&\dfrac{d}{h}\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix} = \begin{pmatrix}\dfrac{u}{g}&\dfrac{v}{h}\end{pmatrix}\begin{pmatrix}\dfrac{au}{g}+\dfrac{bv}{h}\\[8pt]\dfrac{cu}{g}+\dfrac{dv}{h}\end{pmatrix} \\
+&= \frac{au^2}{g^2} + \frac{buv}{gh} + \frac{cuv}{gh} + \frac{dv^2}{h^2} = \frac{au^2}{g^2} + \frac{(b+c)uv}{gh} + \frac{dv^2}{h^2}.
+\end{aligned}\]
+\end{itemize}
+
+四个标量均等于同一结果，因此
+\[\boxed{T_{ab}V^aV^b = T^{ab}V_aV_b = T^a{}_bV_aV^b = T_a{}^bV^aV_b = \frac{au^2}{g^2} + \frac{(b+c)uv}{gh} + \frac{dv^2}{h^2}.}\]
+（从一般张量代数的角度，这体现了“跷跷板法则”：在任意一对缩并的上下指标间自由升降，缩并结果不变。）
+\end{solution}

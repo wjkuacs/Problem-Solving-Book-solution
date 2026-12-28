@@ -1,0 +1,6 @@
+\begin{tikzpicture}[scale=.9,>=stealth,font=\small]
+\draw[line width=1.2pt](-.4,0)--(3.2,0);\draw[<->](0,.4)--(2.8,.4)node[midway,above]{$d$};
+\coordinate(A)at({-2.2*sin(14)},{-2.2*cos(14)});\coordinate(B)at({2.8+2.2*sin(9)},{-2.2*cos(9)});
+\draw[thick](0,0)--(A)node[midway,left]{$l$};\draw[thick](2.8,0)--(B)node[midway,right]{$l$};\fill(A)circle(3pt)node[below left]{$m$};\fill(B)circle(3pt)node[below right]{$m$};
+\draw[dashed](0,0)--(0,-1.7) (2.8,0)--(2.8,-1.7);
+\end{tikzpicture}

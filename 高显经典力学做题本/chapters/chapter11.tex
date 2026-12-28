@@ -1,0 +1,786 @@
+\chapter{转动理论}
+\section{正文例题}
+
+% 原书PDF第198页
+\begin{problem}{例题 11-1}{ex-11-1}
+考虑二维欧氏平面上的正常转动。坐标作实线性变换
+\[\begin{pmatrix}\widetilde x^1\\\widetilde x^2\end{pmatrix}
+=R\begin{pmatrix}x^1\\x^2\end{pmatrix},\qquad R=\begin{pmatrix}a&b\\c&d\end{pmatrix} .\]
+由转动前后两点距离不变的要求，求 $R$ 的一般形式，并说明主动转动与被动转动的关系。
+\end{problem}
+\begin{solution}
+设平面上任意两点的坐标差为列矢量 $\Delta x=(\Delta x^1,\Delta x^2)^{\mathrm T}$，变换后为 $\Delta\widetilde x=R\Delta x$。转动前后两点距离的平方不变，即对任意 $\Delta x\in\mathbb R^2$ 均有
+\[\Delta\widetilde x^{\mathrm T}\Delta\widetilde x
+=\Delta x^{\mathrm T}R^{\mathrm T}R\Delta x
+=\Delta x^{\mathrm T}\Delta x .\]
+因此变换矩阵 $R$ 必须满足正交条件 $R^{\mathrm T}R=I$（其中 $I$ 为 $2\times 2$ 单位矩阵）。将 $R$ 的矩阵元代入得
+\[\begin{pmatrix}a&c\\b&d\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}a^2+c^2&ab+cd\\ab+cd&b^2+d^2\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix},\]
+即
+\[a^2+c^2=1,\qquad b^2+d^2=1,\qquad ab+cd=0 .\]
+由 $a^2+c^2=1$，可引入实参数 $\varphi\in[0,2\pi)$，令
+\[a=\cos\varphi,\qquad c=\sin\varphi .\]
+代入 $ab+cd=0$ 与 $b^2+d^2=1$，可得
+\[b\cos\varphi+d\sin\varphi=0,\qquad b^2+d^2=1,\]
+其两组解为 $(b,d)=\pm(-\sin\varphi,\cos\varphi)$，对应两种矩阵形式：
+\begin{itemize}
+\item 当 $(b,d)=(-\sin\varphi,\cos\varphi)$ 时，$\det R=ad-bc=\cos^2\varphi+\sin^2\varphi=+1$，属于正常转动群 $SO(2)$；
+\item 当 $(b,d)=(\sin\varphi,-\cos\varphi)$ 时，$\det R=-1$，包含反射操作，属于非正常转动（不在 $SO(2)$ 中）。
+\end{itemize}
+由题设要求为\textbf{正常转动}（$\det R=+1$），故二维平面上正常转动矩阵的一般形式为
+\[\boxed{R(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix},\qquad \varphi\in[0,2\pi).}\]
+
+\medskip
+\noindent\textbf{主动转动与被动转动的关系：}
+\begin{enumerate}
+\item \textbf{主动转动（active transformation）：} 保持坐标系 $\{\vec e_1,\vec e_2\}$ 固定，将平面内的矢量（或点）绕原点逆时针旋转角度 $\varphi$。变换后矢量的新坐标与原坐标满足
+\[\widetilde x=R_{\mathrm{a}}(\varphi)x=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}x .\]
+\item \textbf{被动转动（passive transformation）：} 保持平面内的矢量 $\vec x$ 不动，将坐标系基矢绕原点逆时针旋转角度 $\varphi$，即新基矢为 $\vec{\widetilde e}_1=\cos\varphi\,\vec e_1+\sin\varphi\,\vec e_2$、$\vec{\widetilde e}_2=-\sin\varphi\,\vec e_1+\cos\varphi\,\vec e_2$。由 $\vec x=x^i\vec e_i=\widetilde x^j\vec{\widetilde e}_j$ 可知，同一矢量在新坐标系下的分量满足
+\[\widetilde x=R_{\mathrm{p}}(\varphi)x=\begin{pmatrix}\cos\varphi&\sin\varphi\\-\sin\varphi&\cos\varphi\end{pmatrix}x=R_{\mathrm{a}}(-\varphi)x .\]
+\end{enumerate}
+因此，主动将矢量逆时针转动 $\varphi$ 角与被动将坐标系顺时针转动 $\varphi$ 角（即转动 $-\varphi$）产生完全相同的坐标变换，二者的矩阵互为逆矩阵（也互为转置矩阵）：
+\[R_{\mathrm{p}}(\varphi)=R_{\mathrm{a}}(-\varphi)=R_{\mathrm{a}}^{\mathrm T}(\varphi)=R_{\mathrm{a}}^{-1}(\varphi) .\]
+\end{solution}
+
+% 原书PDF第199页
+\begin{problem}{例题 11-2}{ex-11-2}
+考虑二维欧氏平面上的转动矩阵
+\[R(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix} .\]
+将其在恒等变换附近展开，求无穷小转动的生成元，并讨论有限转动与生成元的矩阵指数之间的关系。
+\end{problem}
+\begin{solution}
+在恒等变换 $\varphi=0$ 附近取无穷小转角 $\delta\varphi$，利用泰勒展开 $\cos\delta\varphi=1+O(\delta\varphi^2)$ 和 $\sin\delta\varphi=\delta\varphi+O(\delta\varphi^3)$，有
+\[R(\delta\varphi)
+=\begin{pmatrix}1&-\delta\varphi\\\delta\varphi&1\end{pmatrix}+O(\delta\varphi^2)
+=I+\delta\varphi\begin{pmatrix}0&-1\\1&0\end{pmatrix}+O(\delta\varphi^2),\]
+其中 $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ 为单位矩阵。定义无穷小转动的生成元为
+\[J=\left.\frac{\dd R(\varphi)}{\dd\varphi}\right|_{\varphi=0},\]
+则二维正常转动的实反对称生成元为
+\[\boxed{J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.}\]
+显然 $J^{\mathrm T}=-J$，它构成李群 $SO(2)$ 的李代数 $\mathfrak{so}(2)$ 的一组基。
+
+\medskip
+\noindent\textbf{有限转动与矩阵指数的关系：}
+任一有限转动角度 $\varphi$ 可等分为 $N$ 个无穷小转角 $\delta\varphi=\varphi/N$ 的连续叠加。由 $R(\varphi_1+\varphi_2)=R(\varphi_1)R(\varphi_2)$，得
+\[R(\varphi)=\left[R\!\left(\frac{\varphi}{N}\right)\right]^N
+=\lim_{N\to\infty}\left[I+\frac{\varphi}{N}J+O\!\left(\frac{1}{N^2}\right)\right]^N
+=e^{\varphi J} .\]
+可直接通过矩阵指数的幂级数验证这一关系。注意到
+\[J^2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I,\]
+因此 $J^{2k}=(-1)^k I$，$J^{2k+1}=(-1)^k J$（$k=0,1,2,\ldots$）。代入矩阵指数定义：
+\[\begin{aligned}
+e^{\varphi J}
+&=\sum_{n=0}^{\infty}\frac{(\varphi J)^n}{n!}
+=\sum_{k=0}^{\infty}\frac{\varphi^{2k}}{(2k)!}J^{2k}
++\sum_{k=0}^{\infty}\frac{\varphi^{2k+1}}{(2k+1)!}J^{2k+1}\\
+&=\left[\sum_{k=0}^{\infty}\frac{(-1)^k\varphi^{2k}}{(2k)!}\right]I
++\left[\sum_{k=0}^{\infty}\frac{(-1)^k\varphi^{2k+1}}{(2k+1)!}\right]J\\
+&=\cos\varphi\,I+\sin\varphi\,J
+=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}=R(\varphi) .
+\end{aligned}\]
+故二维有限转动完全由单一生成元 $J$ 的指数映射给出：$\boxed{R(\varphi)=e^{\varphi J}}$。这一指数映射将李代数 $\mathfrak{so}(2)$ 中的反对称矩阵映为李群 $SO(2)$ 中的正交矩阵（由于 $J^{\mathrm T}=-J$，有 $R^{\mathrm T}R=e^{\varphi J^{\mathrm T}}e^{\varphi J}=e^{-\varphi J}e^{\varphi J}=I$，且 $\det e^{\varphi J}=e^{\varphi\operatorname{tr}J}=e^0=1$）。
+
+\medskip
+\noindent\textbf{注：} 物理文献中也常引入厄密生成元 $\tilde J=-iJ=\begin{pmatrix}0&i\\-i&0\end{pmatrix}$，此时 $R(\varphi)=e^{i\varphi\tilde J}$；两种约定仅相差一个因子 $i$。
+\end{solution}
+
+% 原书PDF第200页
+\begin{problem}{例题 11-3}{ex-11-3}
+考虑二维闵氏时空，坐标为 $(ct,x)$，度规矩阵为 $\eta=\operatorname{diag}(-1,1)$。验证
+\[\Lambda(\beta)=\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}\]
+是洛伦兹变换，并结合 $\tanh\beta=v/c$ 说明参数 $\beta$ 的意义。
+\end{problem}
+\begin{solution}
+在二维闵氏时空中，线元平方 $\Delta s^2=-c^2\Delta t^2+\Delta x^2=\Delta x^{\mathrm T}\eta\Delta x$ 在洛伦兹变换下保持不变，等价于变换矩阵 $\Lambda$ 满足洛伦兹条件
+\[\Lambda^{\mathrm T}\eta\Lambda=\eta .\]
+将 $\Lambda(\beta)$ 与 $\eta=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ 代入左端计算：
+\[\begin{aligned}
+\Lambda^{\mathrm T}(\beta)\eta\Lambda(\beta)
+&=\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}\\
+&=\begin{pmatrix}-\cosh\beta&\sinh\beta\\-\sinh\beta&\cosh\beta\end{pmatrix}
+\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}\\
+&=\begin{pmatrix}
+-\cosh^2\beta+\sinh^2\beta & -\cosh\beta\sinh\beta+\sinh\beta\cosh\beta\\
+-\sinh\beta\cosh\beta+\cosh\beta\sinh\beta & -\sinh^2\beta+\cosh^2\beta
+\end{pmatrix}.
+\end{aligned}\]
+利用双曲恒等式 $\cosh^2\beta-\sinh^2\beta=1$，上式化为
+\[\Lambda^{\mathrm T}(\beta)\eta\Lambda(\beta)=\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\eta .\]
+同时还有 $\det\Lambda(\beta)=\cosh^2\beta-\sinh^2\beta=1$ 且 $\Lambda^0{}_0(\beta)=\cosh\beta\ge 1$，因此 $\Lambda(\beta)$ 确为二维\textbf{正常正时洛伦兹变换}（属于 $SO^+(1,1)$）。
+
+\medskip
+\noindent\textbf{参数 $\beta$ 的物理意义：}
+已知 $\tanh\beta=v/c$（$|v|<c$），利用双曲恒等式可得
+\[\cosh\beta=\frac{1}{\sqrt{1-\tanh^2\beta}}=\frac{1}{\sqrt{1-v^2/c^2}}\equiv\gamma,\qquad
+\sinh\beta=\cosh\beta\tanh\beta=\gamma\frac{v}{c} .\]
+于是变换矩阵化为标准的洛伦兹助推（boost）形式：
+\[\Lambda(\beta)=\begin{pmatrix}\gamma&\gamma v/c\\\gamma v/c&\gamma\end{pmatrix},\]
+对应的坐标变换为
+\[c\widetilde t=\gamma\!\left(ct+\frac{v}{c}x\right),\qquad \widetilde x=\gamma(x+vt) .\]
+（其中新系原点 $\widetilde x=0$ 沿 $x=-vt$ 运动，即新系相对于原系以速度 $-v$ 运动；若把 $v$ 换为 $-v$，则对应沿 $+x$ 方向速度为 $v$ 的惯性系变换。）
+
+参数 $\boxed{\beta=\operatorname{artanh}\!\left(\frac{v}{c}\right)}$ 称为\textbf{快度（rapidity）}，它在几何上等价于闵氏时空中的“双曲转动角”。利用双曲函数的加法公式可直接验证
+\[\Lambda(\beta_1)\Lambda(\beta_2)
+=\begin{pmatrix}
+\cosh\beta_1\cosh\beta_2+\sinh\beta_1\sinh\beta_2 & \cosh\beta_1\sinh\beta_2+\sinh\beta_1\cosh\beta_2\\
+\sinh\beta_1\cosh\beta_2+\cosh\beta_1\sinh\beta_2 & \sinh\beta_1\sinh\beta_2+\cosh\beta_1\cosh\beta_2
+\end{pmatrix}
+=\Lambda(\beta_1+\beta_2) .\]
+因此，两个同一直线上的洛伦兹助推连续作用时，快度满足简单的\textbf{线性可加性} $\beta=\beta_1+\beta_2$（完全类似于二维欧氏转动角度的叠加），并直接导出相对论速度叠加公式：
+\[\frac{v}{c}=\tanh(\beta_1+\beta_2)=\frac{\tanh\beta_1+\tanh\beta_2}{1+\tanh\beta_1\tanh\beta_2}=\frac{v_1/c+v_2/c}{1+v_1v_2/c^2} .\]
+当 $v\ll c$ 时，$\beta\approx v/c$；当 $v\to\pm c$ 时，$\beta\to\pm\infty$。
+\end{solution}
+
+% 原书PDF第211页
+\begin{problem}{例题 11-4}{ex-11-4}
+二维平面的一组正交基矢相对于固定基逆时针转动 $\varphi(t)$ 角，其基矢变换矩阵为
+\[R=\begin{pmatrix}\cos\varphi&\sin\varphi\\-\sin\varphi&\cos\varphi\end{pmatrix} .\]
+利用角速度矩阵的定义 $\Omega=-\dot R R^{\mathrm T}$，求此转动的角速度矩阵，并说明它与通常角速度的关系。
+\end{problem}
+\begin{solution}
+对矩阵 $R(t)$ 关于时间求导，并写出其转置矩阵 $R^{\mathrm T}(t)$：
+\[\dot R=\dot\varphi\begin{pmatrix}-\sin\varphi&\cos\varphi\\-\cos\varphi&-\sin\varphi\end{pmatrix},\qquad
+R^{\mathrm T}=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}.\]
+代入角速度矩阵的定义 $\Omega=-\dot R R^{\mathrm T}$：
+\[\begin{aligned}
+\Omega&=-\dot\varphi\begin{pmatrix}-\sin\varphi&\cos\varphi\\-\cos\varphi&-\sin\varphi\end{pmatrix}
+\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\\
+&=-\dot\varphi\begin{pmatrix}
+-\sin\varphi\cos\varphi+\cos\varphi\sin\varphi & \sin^2\varphi+\cos^2\varphi\\
+-\cos^2\varphi-\sin^2\varphi & \cos\varphi\sin\varphi-\sin\varphi\cos\varphi
+\end{pmatrix}\\
+&=-\dot\varphi\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+=\boxed{\begin{pmatrix}0&-\dot\varphi\\\dot\varphi&0\end{pmatrix}.}
+\end{aligned}\]
+
+\medskip
+\noindent\textbf{与通常角速度的关系：}
+$\Omega$ 是一个实反对称矩阵（$\Omega^{\mathrm T}=-\Omega$），其唯一的独立非零分量大小为 $|\dot\varphi|$，与转角 $\varphi$ 的瞬时取值无关。在转动基矢 $\{\vec e_1,\vec e_2\}$ 中，任意矢量分量的协变时间导数为 $D_t A^i=\dot A^i+\Omega^i{}_j A^j$。对于随转动系固定的基矢 $\vec e_1$（分量为 $(1,0)^{\mathrm T}$）与 $\vec e_2$（分量为 $(0,1)^{\mathrm T}$），有
+\[D_t\begin{pmatrix}1\\0\end{pmatrix}=\Omega\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}0\\\dot\varphi\end{pmatrix}\implies \frac{\dd\vec e_1}{\dd t}=\dot\varphi\,\vec e_2,\]
+\[D_t\begin{pmatrix}0\\1\end{pmatrix}=\Omega\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}-\dot\varphi\\0\end{pmatrix}\implies \frac{\dd\vec e_2}{\dd t}=-\dot\varphi\,\vec e_1 .\]
+将其嵌入三维空间并引入垂直于平面向外的单位矢量 $\vec e_3=\vec e_1\times\vec e_2$，与三维运动学关系 $\frac{\dd\vec e_i}{\dd t}=\vec\omega\times\vec e_i$ 比较，即得 $\vec\omega=\dot\varphi\,\vec e_3$，其大小就是通常的角速度 $\dot\varphi$。同时，矩阵元满足三维一般关系 $\Omega^i{}_j=-\epsilon^i{}_{jk}\omega^k$（例如 $\Omega^1{}_2=-\epsilon_{123}\omega^3=-\dot\varphi$，$\Omega^2{}_1=-\epsilon_{213}\omega^3=\dot\varphi$）。
+\end{solution}
+
+% 原书PDF第215页
+\begin{problem}{例题 11-5}{ex-11-5}
+如图所示，半径为 $R$ 的圆盘在水平面上做纯滚动，盘心轨迹为半径 $L$ 的圆周，盘面始终与水平面垂直，自转角速度大小为常数 $\omega$。取固定于地面的基矢 $\{\vec{\bar e}_x,\vec{\bar e}_y,\vec{\bar e}_z\}$ 和随圆盘转动的基矢 $\{\vec e_1,\vec e_2,\vec e_3\}$，其中 $\vec e_3$ 沿盘面法线，$\vec e_1$ 与竖直方向夹角为 $\varphi$，$\vec e_3$ 与 $x$ 轴夹角为 $\theta$。基矢关系为
+\[\begin{aligned}
+\vec e_1&=-\sin\varphi\sin\theta\,\vec{\bar e}_x+\sin\varphi\cos\theta\,\vec{\bar e}_y+\cos\varphi\,\vec{\bar e}_z,\\
+\vec e_2&=\cos\varphi\sin\theta\,\vec{\bar e}_x-\cos\varphi\cos\theta\,\vec{\bar e}_y+\sin\varphi\,\vec{\bar e}_z,\\
+\vec e_3&=\cos\theta\,\vec{\bar e}_x+\sin\theta\,\vec{\bar e}_y,
+\end{aligned}\]
+且 $\varphi=\omega t+\varphi_0$、$\theta=\omega Rt/L+\theta_0$。求圆盘的转动矩阵、角速度矩阵及角速度矢量在转动基中的分量。
+\begin{center}\input{figures/chapter11/fig_roll.tex}\end{center}
+\end{problem}
+\begin{solution}
+首先验证 $\{\vec e_1,\vec e_2,\vec e_3\}$ 构成右手正交归一基。容易直接检验各基矢单位长度且两两正交，且
+\[\vec e_1\times\vec e_2
+=\begin{vmatrix}
+\vec{\bar e}_x&\vec{\bar e}_y&\vec{\bar e}_z\\
+-\sin\varphi\sin\theta&\sin\varphi\cos\theta&\cos\varphi\\
+\cos\varphi\sin\theta&-\cos\varphi\cos\theta&\sin\varphi
+\end{vmatrix}
+=\cos\theta\,\vec{\bar e}_x+\sin\theta\,\vec{\bar e}_y=\vec e_3 .\]
+
+\medskip
+\noindent\textbf{1. 转动矩阵 $R$：}
+与例题 11-4 采用相同的被动变换约定：空间中任一矢量 $\vec A=\bar A^i\vec{\bar e}_i=A^j\vec e_j$ 的分量满足 $A=R\bar A$，其中矩阵元 $R_{ji}=\vec e_j\cdot\vec{\bar e}_i$。因此 $R$ 的三行依次为 $\vec e_1,\vec e_2,\vec e_3$ 在固定基 $\{\vec{\bar e}_x,\vec{\bar e}_y,\vec{\bar e}_z\}$ 中的分量：
+\[\boxed{R=\begin{pmatrix}
+-\sin\varphi\sin\theta & \sin\varphi\cos\theta & \cos\varphi\\
+\cos\varphi\sin\theta & -\cos\varphi\cos\theta & \sin\varphi\\
+\cos\theta & \sin\theta & 0
+\end{pmatrix}.}\]
+
+\medskip
+\noindent\textbf{2. 角速度矩阵 $\Omega=-\dot R R^{\mathrm T}$：}
+由 $\Omega_{ij}=-(\dot R R^{\mathrm T})_{ij}=-\dot{\vec e}_i\cdot\vec e_j=\vec e_i\cdot\dot{\vec e}_j$，直接计算基矢的时间导数更为简便。已知 $\dot\varphi=\omega$，$\dot\theta=\frac{R}{L}\omega$：
+\[\begin{aligned}
+\dot{\vec e}_1
+&=\dot\varphi(-\cos\varphi\sin\theta\,\vec{\bar e}_x+\cos\varphi\cos\theta\,\vec{\bar e}_y-\sin\varphi\,\vec{\bar e}_z)
++\dot\theta(-\sin\varphi\cos\theta\,\vec{\bar e}_x-\sin\varphi\sin\theta\,\vec{\bar e}_y)\\
+&=-\dot\varphi\,\vec e_2-\dot\theta\sin\varphi\,\vec e_3,\\
+\dot{\vec e}_2
+&=\dot\varphi(-\sin\varphi\sin\theta\,\vec{\bar e}_x+\sin\varphi\cos\theta\,\vec{\bar e}_y+\cos\varphi\,\vec{\bar e}_z)
++\dot\theta(\cos\varphi\cos\theta\,\vec{\bar e}_x+\cos\varphi\sin\theta\,\vec{\bar e}_y)\\
+&=\dot\varphi\,\vec e_1+\dot\theta\cos\varphi\,\vec e_3,\\
+\dot{\vec e}_3
+&=\dot\theta(-\sin\theta\,\vec{\bar e}_x+\cos\theta\,\vec{\bar e}_y)
+=\dot\theta(\sin\varphi\,\vec e_1-\cos\varphi\,\vec e_2).
+\end{aligned}\]
+由此逐项读取 $\Omega_{ij}=\vec e_i\cdot\dot{\vec e}_j$：
+\[\Omega_{12}=\dot\varphi,\qquad
+\Omega_{13}=\dot\theta\sin\varphi,\qquad
+\Omega_{23}=-\dot\theta\cos\varphi,\]
+其余非对角元由反对称性 $\Omega_{ji}=-\Omega_{ij}$ 给出，对角元为零。代入 $\dot\varphi=\omega$、$\dot\theta=\frac{R}{L}\omega$，得
+\[\boxed{\Omega=\begin{pmatrix}
+0 & \dot\varphi & \dot\theta\sin\varphi\\
+-\dot\varphi & 0 & -\dot\theta\cos\varphi\\
+-\dot\theta\sin\varphi & \dot\theta\cos\varphi & 0
+\end{pmatrix}
+=\omega\begin{pmatrix}
+0 & 1 & \dfrac{R}{L}\sin\varphi\\
+-1 & 0 & -\dfrac{R}{L}\cos\varphi\\
+-\dfrac{R}{L}\sin\varphi & \dfrac{R}{L}\cos\varphi & 0
+\end{pmatrix}.}\]
+
+\medskip
+\noindent\textbf{3. 角速度矢量在转动基中的分量：}
+由 $\Omega_{ij}=-\epsilon_{ijk}\omega^k$（即 $\omega^i=-\frac{1}{2}\epsilon^{ijk}\Omega_{jk}$）可得
+\[\begin{aligned}
+\omega^1&=-\Omega_{23}=\dot\theta\cos\varphi=\frac{R}{L}\omega\cos\varphi,\\
+\omega^2&=-\Omega_{31}=\dot\theta\sin\varphi=\frac{R}{L}\omega\sin\varphi,\\
+\omega^3&=-\Omega_{12}=-\dot\varphi=-\omega .
+\end{aligned}\]
+写成列矢量形式为
+\[\boxed{\begin{pmatrix}\omega^1\\\omega^2\\\omega^3\end{pmatrix}
+=\omega\begin{pmatrix}\dfrac{R}{L}\cos\varphi\\\dfrac{R}{L}\sin\varphi\\-1\end{pmatrix}.}\]
+
+\medskip
+\noindent\textbf{物理核验：} 由基矢关系可直接看出 $\cos\varphi\,\vec e_1+\sin\varphi\,\vec e_2=\vec{\bar e}_z$，因此总角速度为
+\[\vec\omega=\omega^1\vec e_1+\omega^2\vec e_2+\omega^3\vec e_3=\dot\theta\,\vec{\bar e}_z-\dot\varphi\,\vec e_3,\]
+即绕竖直轴公转角速度 $\dot\theta\,\vec{\bar e}_z$ 与绕自身对称轴自转角速度 $-\dot\varphi\,\vec e_3$ 之和（如题图所示，$\varphi$ 增大方向绕 $+\vec e_3$ 为顺时针，故自转角速度沿 $-\vec e_3$）。盘心速度 $\vec v_C=L\dot\theta(-\sin\theta\,\vec{\bar e}_x+\cos\theta\,\vec{\bar e}_y)$，与地面接触点 $P$ 满足 $\overrightarrow{CP}=-R\vec{\bar e}_z$，其瞬时速度为
+\[\vec v_P=\vec v_C+\vec\omega\times(-R\vec{\bar e}_z)=(L\dot\theta-R\dot\varphi)(-\sin\theta\,\vec{\bar e}_x+\cos\theta\,\vec{\bar e}_y)=0,\]
+恰与纯滚动条件 $\dot\theta=\frac{R}{L}\dot\varphi=\frac{R}{L}\omega$ 吻合。
+\end{solution}
+\section{课后习题}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-1}{hw-11-1}
+已知在二维欧氏平面上到某点距离固定的点对应圆周，在二维闵氏空间中到某点距离固定的点对应什么曲线？在 $\{t,x\}$ 平面上定性画出来。
+\end{problem}
+\begin{solution}
+设二维闵氏时空中固定点（参考事件）为 $P_0(t_0,x_0)$，度规为 $\eta=\operatorname{diag}(-1,1)$，时空坐标为 $(ct,x)$。任意事件 $P(t,x)$ 到 $P_0$ 的时空间隔平方（广义“距离平方”）定义为
+\[s^2=-c^2(t-t_0)^2+(x-x_0)^2=\text{const}.\]
+因此，在二维闵氏时空中到某点“距离”固定的点对应的轨迹一般为\textbf{双曲线}（退化情况为两条相交直线，即光锥）。具体按 $s^2$ 的符号分为三类：
+\begin{enumerate}
+\item \textbf{类空间隔}（$s^2=+a^2>0$，$a>0$）：方程为
+\[(x-x_0)^2-c^2(t-t_0)^2=a^2,\]
+是中心在 $(t_0,x_0)$、开口沿 $\pm x$ 方向的左右两支双曲线，位于光锥之外；
+\item \textbf{类时间隔}（$s^2=-a^2<0$，$a>0$）：方程为
+\[c^2(t-t_0)^2-(x-x_0)^2=a^2,\]
+是中心在 $(t_0,x_0)$、开口沿 $\pm t$ 方向的上下两支双曲线，分别位于未来与过去光锥之内；
+\item \textbf{类光间隔}（$s^2=0$）：方程为
+\[x-x_0=\pm c(t-t_0),\]
+是过 $P_0(t_0,x_0)$ 的两条斜率为 $\pm 1/c$（以 $ct$ 为纵轴时斜率为 $\pm 1$）的相交直线，即二维光锥，同时也是上述所有双曲线的渐近线。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=stealth,font=\small]
+  % 坐标轴
+  \draw[->] (-3.4,0) -- (3.6,0) node[right] {$x-x_0$};
+  \draw[->] (0,-3.2) -- (0,3.4) node[above] {$c(t-t_0)$};
+  \node[below left] at (0,0) {$P_0$};
+  % 光锥 s^2 = 0
+  \draw[dashed,thick,gray!70!black] (-2.8,-2.8) -- (2.8,2.8) node[above right,black] {$s^2=0$};
+  \draw[dashed,thick,gray!70!black] (-2.8,2.8) -- (2.8,-2.8);
+  % 类空双曲线 x^2 - (ct)^2 = a^2 (a=1)
+  \draw[thick,blue!70!black,domain=-1.65:1.65,samples=80] plot ({cosh(\x)},{sinh(\x)});
+  \draw[thick,blue!70!black,domain=-1.65:1.65,samples=80] plot ({-cosh(\x)},{sinh(\x)});
+  \node[blue!70!black,right] at (1.55,0.6) {$s^2>0$（类空）};
+  \fill[blue!70!black] (1,0) circle (1.5pt) node[below right] {$a$};
+  \fill[blue!70!black] (-1,0) circle (1.5pt) node[below left] {$-a$};
+  % 类时双曲线 (ct)^2 - x^2 = a^2 (a=1)
+  \draw[thick,red!70!black,domain=-1.65:1.65,samples=80] plot ({sinh(\x)},{cosh(\x)});
+  \draw[thick,red!70!black,domain=-1.65:1.65,samples=80] plot ({sinh(\x)},{-cosh(\x)});
+  \node[red!70!black,above] at (0,2.15) {$s^2<0$（类时，未来）};
+  \node[red!70!black,below] at (0,-2.15) {$s^2<0$（类时，过去）};
+  \fill[red!70!black] (0,1) circle (1.5pt) node[above left] {$a$};
+  \fill[red!70!black] (0,-1) circle (1.5pt) node[below left] {$-a$};
+\end{tikzpicture}
+\end{center}
+可见，正如二维欧氏转动使圆周保持不变，二维洛伦兹助推 $\Lambda(\beta)$ 使上述每一支双曲线以及两条光锥线各自保持不变。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-2}{hw-11-2}
+考虑二维闵氏时空，度规矩阵为 $\eta=\operatorname{diag}(-1,1)$。
+（1）考虑无穷小坐标变换矩阵 $1+\Phi$，其中 $1$ 为单位矩阵，$\Phi$ 为无穷小矩阵。利用洛伦兹条件 $\Lambda^{\mathrm T}\eta\Lambda=\eta$，证明该变换在一阶无穷小为洛伦兹变换的条件是 $\Phi^{\mathrm T}=-\eta^{-1}\Phi\eta$。
+（2）证明 $\Phi$ 的一般形式为 $\Phi=\beta J$，其中 $\beta$ 为无穷小参数，$J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。
+（3）求矩阵指数 $\Lambda=e^{\beta J}$ 的具体形式，并验证其满足洛伦兹条件。
+\end{problem}
+\begin{solution}
+\textbf{（1）} 将 $\Lambda=1+\Phi$ 代入洛伦兹条件 $\Lambda^{\mathrm T}\eta\Lambda=\eta$，展开得
+\[(1+\Phi^{\mathrm T})\eta(1+\Phi)
+=\eta+\Phi^{\mathrm T}\eta+\eta\Phi+\Phi^{\mathrm T}\eta\Phi=\eta .\]
+保留至 $\Phi$ 的一阶无穷小项（忽略二阶项 $\Phi^{\mathrm T}\eta\Phi$），得
+\[\Phi^{\mathrm T}\eta+\eta\Phi=0\implies \Phi^{\mathrm T}\eta=-\eta\Phi .\]
+由于 $\eta=\operatorname{diag}(-1,1)$ 满足 $\eta^{-1}=\eta$，在等式右端右乘 $\eta^{-1}$ 并利用 $\eta=\eta^{-1}$，可得
+\[\Phi^{\mathrm T}=-\eta\Phi\eta^{-1}=-\eta^{-1}\Phi\eta .\]
+（注：对于一般的对称度规 $\eta$，严格形式为 $\Phi^{\mathrm T}=-\eta\Phi\eta^{-1}$；此处因 $\eta^{-1}=\eta$，两种写法完全等价。）
+
+\medskip
+\textbf{（2）} 设一般 $2\times 2$ 实矩阵 $\Phi=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。计算两端：
+\[\Phi^{\mathrm T}=\begin{pmatrix}a&c\\b&d\end{pmatrix},\]
+\[-\eta^{-1}\Phi\eta
+=-\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+=-\begin{pmatrix}a&-b\\-c&d\end{pmatrix}
+=\begin{pmatrix}-a&b\\c&-d\end{pmatrix}.\]
+由 $\Phi^{\mathrm T}=-\eta^{-1}\Phi\eta$ 逐元比较得
+\[a=-a,\qquad c=b,\qquad b=c,\qquad d=-d,\]
+即 $a=d=0$ 且 $b=c$。令实无穷小参数 $\beta=b=c$，则
+\[\boxed{\Phi=\beta\begin{pmatrix}0&1\\1&0\end{pmatrix}=\beta J,\qquad J=\begin{pmatrix}0&1\\1&0\end{pmatrix}.}\]
+
+\medskip
+\textbf{（3）} 计算生成元 $J$ 的幂次：
+\[J^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}=1,\]
+故对所有整数 $k\ge 0$ 有 $J^{2k}=1$、$J^{2k+1}=J$。代入矩阵指数的级数定义：
+\[\begin{aligned}
+\Lambda=e^{\beta J}
+&=\sum_{n=0}^{\infty}\frac{(\beta J)^n}{n!}
+=\sum_{k=0}^{\infty}\frac{\beta^{2k}}{(2k)!}1+\sum_{k=0}^{\infty}\frac{\beta^{2k+1}}{(2k+1)!}J\\
+&=\cosh\beta\,1+\sinh\beta\,J
+=\boxed{\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}.}
+\end{aligned}\]
+验证洛伦兹条件：
+\[\begin{aligned}
+\Lambda^{\mathrm T}\eta\Lambda
+&=\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+\begin{pmatrix}\cosh\beta&\sinh\beta\\\sinh\beta&\cosh\beta\end{pmatrix}\\
+&=\begin{pmatrix}-\cosh^2\beta+\sinh^2\beta&0\\0&\cosh^2\beta-\sinh^2\beta\end{pmatrix}
+=\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\eta .
+\end{aligned}\]
+故 $\Lambda=e^{\beta J}$ 严格满足洛伦兹条件。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-3}{hw-11-3}
+利用三维转动的生成元\[J_1=\begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\quad J_2=\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\quad J_3=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}.\]证明
+\[\begin{aligned}
+e^{\theta J_1}&=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix},\\
+e^{\theta J_2}&=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix},\\
+e^{\theta J_3}&=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.
+\end{aligned}\]
+\end{problem}
+\begin{solution}
+分别计算三个生成元的平方与立方：
+\[J_1^2=\begin{pmatrix}0&0&0\\0&-1&0\\0&0&-1\end{pmatrix},\qquad
+J_2^2=\begin{pmatrix}-1&0&0\\0&0&0\\0&0&-1\end{pmatrix},\qquad
+J_3^2=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&0\end{pmatrix}.\]
+继续乘以 $J_i$，可得对每个 $i=1,2,3$ 均有
+\[J_i^3=-J_i .\]
+由数学归纳法可知，对任意正整数 $k\ge 1$：
+\[J_i^{2k-1}=(-1)^{k-1}J_i,\qquad J_i^{2k}=(-1)^{k-1}J_i^2 .\]
+将其代入矩阵指数的幂级数展开中，得到
+\[\begin{aligned}
+e^{\theta J_i}
+&=I+\sum_{k=1}^{\infty}\frac{\theta^{2k-1}}{(2k-1)!}(-1)^{k-1}J_i
++\sum_{k=1}^{\infty}\frac{\theta^{2k}}{(2k)!}(-1)^{k-1}J_i^2\\
+&=I+\sin\theta\,J_i+\left(1-\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k}}{(2k)!}\right)J_i^2\\
+&=I+\sin\theta\,J_i+(1-\cos\theta)J_i^2 .
+\end{aligned}\]
+将 $J_1,J_2,J_3$ 及其平方逐一代入上式：
+\begin{align*}
+e^{\theta J_1}
+&=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
++\sin\theta\begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix}
++(1-\cos\theta)\begin{pmatrix}0&0&0\\0&-1&0\\0&0&-1\end{pmatrix}
+=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix},\\[6pt]
+e^{\theta J_2}
+&=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
++\sin\theta\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix}
++(1-\cos\theta)\begin{pmatrix}-1&0&0\\0&0&0\\0&0&-1\end{pmatrix}
+=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix},\\[6pt]
+e^{\theta J_3}
+&=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
++\sin\theta\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}
++(1-\cos\theta)\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&0\end{pmatrix}
+=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.
+\end{align*}
+证毕。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-4}{hw-11-4}
+验证泡利矩阵\[\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.\]满足：（1）$\det\sigma_i=-1$；（2）对易关系 $[\sigma_i,\sigma_j]=2i\epsilon_{ij}{}^k\sigma_k$；（3）反对易关系 $\{\sigma_i,\sigma_j\}=\sigma_i\sigma_j+\sigma_j\sigma_i=2\delta_{ij}1$；（4）对合关系 $\sigma_1^2=\sigma_2^2=\sigma_3^2=-i\sigma_1\sigma_2\sigma_3=1$。
+\end{problem}
+\begin{solution}
+\textbf{（1）行列式：}
+\[\det\sigma_1=0\cdot 0-1\cdot 1=-1,\quad
+\det\sigma_2=0\cdot 0-(-i)(i)=-1,\quad
+\det\sigma_3=1\cdot(-1)-0\cdot 0=-1 .\]
+故对 $i=1,2,3$ 均有 $\det\sigma_i=-1$。
+
+\medskip
+首先计算各泡利矩阵的平方及两两乘积：
+\[\sigma_1^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=1,\quad
+\sigma_2^2=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=1,\]
+\[\sigma_3^2=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=1 .\]
+非对角乘积为：
+\[\sigma_1\sigma_2=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_3,\qquad
+\sigma_2\sigma_1=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_3,\]
+\[\sigma_2\sigma_3=\begin{pmatrix}0&i\\i&0\end{pmatrix}=i\sigma_1,\qquad
+\sigma_3\sigma_2=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}=-i\sigma_1,\]
+\[\sigma_3\sigma_1=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=i\sigma_2,\qquad
+\sigma_1\sigma_3=\begin{pmatrix}0&-1\\1&0\end{pmatrix}=-i\sigma_2 .\]
+上述结果可统一写为 $\sigma_i\sigma_j=\delta_{ij}1+i\epsilon_{ij}{}^k\sigma_k$（三维欧氏空间中 $\epsilon_{ij}{}^k=\epsilon_{ijk}$）。
+
+\medskip
+\textbf{（2）对易关系：}
+\begin{itemize}
+\item 当 $i=j$ 时，$[\sigma_i,\sigma_i]=0=2i\epsilon_{ii}{}^k\sigma_k$；
+\item 当 $i\ne j$ 时，
+\[[\sigma_1,\sigma_2]=2i\sigma_3,\qquad [\sigma_2,\sigma_3]=2i\sigma_1,\qquad [\sigma_3,\sigma_1]=2i\sigma_2,\]
+交换指标后符号反号（如 $[\sigma_2,\sigma_1]=-2i\sigma_3$）。
+\end{itemize}
+综上，$[\sigma_i,\sigma_j]=2i\epsilon_{ij}{}^k\sigma_k$。
+
+\medskip
+\textbf{（3）反对易关系：}
+\begin{itemize}
+\item 当 $i=j$ 时，$\{\sigma_i,\sigma_i\}=2\sigma_i^2=2\cdot 1$；
+\item 当 $i\ne j$ 时，$\{\sigma_1,\sigma_2\}=i\sigma_3-i\sigma_3=0$，同理 $\{\sigma_2,\sigma_3\}=\{\sigma_3,\sigma_1\}=0$。
+\end{itemize}
+综上，$\{\sigma_i,\sigma_j\}=2\delta_{ij}1$。
+
+\medskip
+\textbf{（4）对合关系：}
+前面已验证 $\sigma_1^2=\sigma_2^2=\sigma_3^2=1$；再计算三重积：
+\[-i\sigma_1\sigma_2\sigma_3=-i(i\sigma_3)\sigma_3=\sigma_3^2=1 .\]
+因此 $\sigma_1^2=\sigma_2^2=\sigma_3^2=-i\sigma_1\sigma_2\sigma_3=1$。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-5}{hw-11-5}
+考虑复矢量空间，两个矢量的内积定义为 $\vec u^{\,\dagger}\vec v$，这里 $\vec u$、$\vec v$ 为列矩阵，$\dagger$ 表示厄密共轭。线性变换记作复方阵 $U$，在此变换下 $\vec{\widetilde u}=U\vec u$、$\vec{\widetilde v}=U\vec v$。无穷小变换记作 $U=1+iH$，其中 $H$ 为无穷小矩阵。若要求变换前后内积不变：
+（1）证明 $U$ 为幺正矩阵，即 $U^\dagger=U^{-1}$；（2）证明 $H$ 为厄密矩阵，即 $H^\dagger=H$；（3）在二维时，$U$ 有几个自由实参数？（4）在二维时，求 $U$ 的一般形式。
+\end{problem}
+\begin{solution}
+\textbf{（1）} 变换前后内积不变，要求对复矢量空间中任意矢量 $\vec u,\vec v$ 均有
+\[\vec{\widetilde u}^{\,\dagger}\vec{\widetilde v}
+=(U\vec u)^\dagger(U\vec v)
+=\vec u^{\,\dagger}(U^\dagger U)\vec v
+=\vec u^{\,\dagger}\vec v .\]
+由此必有 $U^\dagger U=1$（即 $U$ 可逆且 $U^\dagger=U^{-1}$），故 $U$ 为幺正矩阵。
+
+\medskip
+\textbf{（2）} 将无穷小变换 $U=1+iH$ 代入幺正条件 $U^\dagger U=1$，注意 $(iH)^\dagger=-iH^\dagger$，得
+\[(1-iH^\dagger)(1+iH)=1+i(H-H^\dagger)+H^\dagger H=1 .\]
+保留至 $H$ 的一阶无穷小项（忽略二阶项 $H^\dagger H$），可得
+\[H-H^\dagger=0\implies H^\dagger=H .\]
+因此 $H$ 为厄密矩阵。
+
+\medskip
+\textbf{（3）} 在 $n=2$ 维复矢量空间中，一般的 $2\times 2$ 复矩阵 $H=\begin{pmatrix}h_{11}&h_{12}\\h_{21}&h_{22}\end{pmatrix}$ 共有 $4$ 个复元素（$8$ 个实参数）。厄密条件 $H^\dagger=H$ 给出：
+\begin{itemize}
+\item 对角元为实数：$h_{11}^*=h_{11}$、$h_{22}^*=h_{22}$（共 $2$ 个实参数）；
+\item 非对角元互为复共轭：$h_{21}=h_{12}^*$（共 $2$ 个实参数）。
+\end{itemize}
+因此 $H$ 有 $4$ 个独立实参数，从而二维幺正群 $U(2)$ 中矩阵 $U$ 共有 $\boxed{4}$ 个自由实参数（一般地，$U(n)$ 有 $n^2$ 个自由实参数）。
+
+\medskip
+\textbf{（4）} 单位矩阵 $1$ 与三个泡利矩阵 $\sigma_1,\sigma_2,\sigma_3$ 都是厄密且线性无关的 $2\times 2$ 矩阵，构成所有 $2\times 2$ 厄密矩阵的一组实基。因此任意 $2\times 2$ 厄密矩阵可写成
+\[H=\alpha\,1+\sum_{k=1}^3\theta_k\sigma_k=\alpha\,1+\vec\theta\cdot\vec\sigma,\]
+其中 $\alpha,\theta_1,\theta_2,\theta_3\in\mathbb R$。通过指数映射即可得到 $U(2)$ 中矩阵的一般形式：
+\[\boxed{U=e^{i(\alpha\,1+\vec\theta\cdot\vec\sigma)}=e^{i\alpha}e^{i\vec\theta\cdot\vec\sigma}
+=e^{i\alpha}\left(\cos\theta\,1+i\sin\theta\,\hat n\cdot\vec\sigma\right),}\]
+其中 $\theta=|\vec\theta|=\sqrt{\theta_1^2+\theta_2^2+\theta_3^2}$，$\hat n=\vec\theta/\theta$（$\theta\ne 0$ 时；$\theta=0$ 时为 $e^{i\alpha}1$）。等价地，将其写为显式矩阵元（Cayley--Klein 参数化）：
+\[U=e^{i\alpha}\begin{pmatrix}a&b\\-b^*&a^*\end{pmatrix},\qquad a,b\in\mathbb C,\quad |a|^2+|b|^2=1 .\]
+（其中 $a=\cos\theta+in_3\sin\theta$，$b=(n_2+in_1)\sin\theta$，满足 $|a|^2+|b|^2=1$ 且 $\alpha$ 与 $a,b$ 共包含 $4$ 个独立实参数。）
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-6}{hw-11-6}
+已知 $\{\sigma_i\}$ 为泡利矩阵，$J_i$ 为习题 11-3 给出的三维转动生成元。令
+\[P(\vec x)=\sum_{i=1}^3x^i\sigma_i=\begin{pmatrix}x^3&x^1-ix^2\\x^1+ix^2&-x^3\end{pmatrix}.\]
+（1）求 $2\times2$ 幺正矩阵 $U_i(\theta)=e^{i\theta\sigma_i/2}$ 的具体形式；（2）证明它与三维转动的对应关系
+\[U_i(\theta)P(\vec x)U_i^\dagger(\theta)=P(R_i(\theta)\vec x).\]
+其中原题写 $R_i(\theta)=e^{i\theta J_i}$。
+\end{problem}
+\begin{solution}
+\textbf{（1）} 由习题 11-4 知 $\sigma_i^2=1$，故对任意整数 $k\ge 0$ 有 $\sigma_i^{2k}=1$、$\sigma_i^{2k+1}=\sigma_i$。将矩阵指数展开：
+\[\begin{aligned}
+U_i(\theta)=e^{i\theta\sigma_i/2}
+&=\sum_{k=0}^{\infty}\frac{(i\theta/2)^{2k}}{(2k)!}1+\sum_{k=0}^{\infty}\frac{(i\theta/2)^{2k+1}}{(2k+1)!}\sigma_i\\
+&=\sum_{k=0}^{\infty}\frac{(-1)^k(\theta/2)^{2k}}{(2k)!}1+i\sum_{k=0}^{\infty}\frac{(-1)^k(\theta/2)^{2k+1}}{(2k+1)!}\sigma_i\\
+&=\cos\frac{\theta}{2}\,1+i\sin\frac{\theta}{2}\,\sigma_i .
+\end{aligned}\]
+分别代入 $\sigma_1,\sigma_2,\sigma_3$，得三个矩阵的具体形式：
+\[\boxed{U_1(\theta)=\begin{pmatrix}\cos\dfrac{\theta}{2}&i\sin\dfrac{\theta}{2}\\[6pt]i\sin\dfrac{\theta}{2}&\cos\dfrac{\theta}{2}\end{pmatrix},\quad
+U_2(\theta)=\begin{pmatrix}\cos\dfrac{\theta}{2}&\sin\dfrac{\theta}{2}\\[6pt]-\sin\dfrac{\theta}{2}&\cos\dfrac{\theta}{2}\end{pmatrix},\quad
+U_3(\theta)=\begin{pmatrix}e^{i\theta/2}&0\\[6pt]0&e^{-i\theta/2}\end{pmatrix}.}\]
+
+\medskip
+\textbf{（2）} 先计算 $U_i(\theta)\sigma_j U_i^\dagger(\theta)$。注意 $U_i^\dagger(\theta)=e^{-i\theta\sigma_i/2}=\cos\frac{\theta}{2}\,1-i\sin\frac{\theta}{2}\,\sigma_i$：
+\begin{itemize}
+\item 当 $j=i$ 时，$\sigma_i$ 与 $U_i(\theta)$ 对易，故 $U_i(\theta)\sigma_i U_i^\dagger(\theta)=\sigma_i$；
+\item 当 $j\ne i$ 时，由 $\sigma_i\sigma_j=-\sigma_j\sigma_i=i\epsilon_{ij}{}^k\sigma_k$，得
+\[\begin{aligned}
+U_i(\theta)\sigma_j U_i^\dagger(\theta)
+&=\left(\cos\frac{\theta}{2}\,1+i\sin\frac{\theta}{2}\,\sigma_i\right)^2\sigma_j
+=\left(\cos\theta\,1+i\sin\theta\,\sigma_i\right)\sigma_j\\
+&=\cos\theta\,\sigma_j-\sin\theta\,\epsilon_{ij}{}^k\sigma_k .
+\end{aligned}\]
+\end{itemize}
+特别地，对 $i=3$（绕 $z$ 轴）显式计算可得
+\begin{align*}
+U_3(\theta)P(\vec x)U_3^\dagger(\theta)
+&=\begin{pmatrix}e^{i\theta/2}&0\\0&e^{-i\theta/2}\end{pmatrix}
+\begin{pmatrix}x^3&x^1-ix^2\\x^1+ix^2&-x^3\end{pmatrix}
+\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}\\
+&=\begin{pmatrix}x^3&e^{i\theta}(x^1-ix^2)\\e^{-i\theta}(x^1+ix^2)&-x^3\end{pmatrix}.
+\end{align*}
+展开 $e^{i\theta}(x^1-ix^2)=(x^1\cos\theta+x^2\sin\theta)-i(-x^1\sin\theta+x^2\cos\theta)$，故变换后的矢量为
+\[\begin{pmatrix}\widetilde x^1\\\widetilde x^2\\\widetilde x^3\end{pmatrix}
+=\begin{pmatrix}\cos\theta&\sin\theta&0\\-\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}
+\begin{pmatrix}x^1\\x^2\\x^3\end{pmatrix}
+=e^{-\theta J_3}\vec x .\]
+同理，对 $i=1,2$ 直接展开：
+\begin{align*}
+U_1(\theta)P(\vec x)U_1^\dagger(\theta)
+&=x^1\sigma_1+x^2(\cos\theta\,\sigma_2-\sin\theta\,\sigma_3)+x^3(\cos\theta\,\sigma_3+\sin\theta\,\sigma_2)\\
+&=x^1\sigma_1+(x^2\cos\theta+x^3\sin\theta)\sigma_2+(-x^2\sin\theta+x^3\cos\theta)\sigma_3
+=P(e^{-\theta J_1}\vec x),\\[4pt]
+U_2(\theta)P(\vec x)U_2^\dagger(\theta)
+&=x^1(\cos\theta\,\sigma_1+\sin\theta\,\sigma_3)+x^2\sigma_2+x^3(\cos\theta\,\sigma_3-\sin\theta\,\sigma_1)\\
+&=(x^1\cos\theta-x^3\sin\theta)\sigma_1+x^2\sigma_2+(x^1\sin\theta+x^3\cos\theta)\sigma_3
+=P(e^{-\theta J_2}\vec x).
+\end{align*}
+由此得到 $SU(2)$ 与 $SO(3)$ 的二重覆盖对应关系：
+\[\boxed{U_i(\theta)P(\vec x)U_i^\dagger(\theta)=P\!\left(e^{-\theta J_i}\vec x\right),\qquad
+U_i^\dagger(\theta)P(\vec x)U_i(\theta)=P\!\left(e^{\theta J_i}\vec x\right).}\]
+
+\medskip
+\noindent\textbf{注：} 原题表述存在两处笔误/符号约定差异：（a）习题 11-3 给出的 $J_i$ 为实反对称矩阵，实三维转动矩阵应为 $R_i(\theta)=e^{\theta J_i}$，而非 $e^{i\theta J_i}$（后者不是实矩阵）；（b）若取 $U_i(\theta)=e^{+i\theta\sigma_i/2}$，则 $U_i(\theta)P(\vec x)U_i^\dagger(\theta)=P(e^{-\theta J_i}\vec x)$，与 $e^{+\theta J_i}$ 相差一个负号；若改为 $U_i(\theta)=e^{-i\theta\sigma_i/2}$（或将共轭作用写为 $U_i^\dagger P U_i$），则严格满足 $U_i(\theta)P(\vec x)U_i^\dagger(\theta)=P(e^{\theta J_i}\vec x)$。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-7}{hw-11-7}
+三维空间的转动为先绕 $x$ 轴转 $\varphi$ 角，再绕新的 $y$ 轴转 $\theta$ 角，最后绕新的 $z$ 轴转 $\psi$ 角。
+（1）求对应的转动矩阵 $R$；（2）已知角速度矩阵定义为 $\Omega=-\dot R R^{\mathrm T}$，求对应的角速度矢量分量 $\omega^i$，用 $\dot\varphi$、$\dot\theta$、$\dot\psi$ 表示。
+\end{problem}
+\begin{solution}
+沿用例题 11-4、11-5 的被动转动约定（即坐标系依次转动，矢量分量按 $A=R\bar A$ 变换，且 $\Omega=-\dot R R^{\mathrm T}$）。
+
+\medskip
+\textbf{（1）转动矩阵 $R$：}
+三次绕当前坐标轴的被动转动矩阵依次为
+\[R_x(\varphi)=\begin{pmatrix}1&0&0\\0&\cos\varphi&\sin\varphi\\0&-\sin\varphi&\cos\varphi\end{pmatrix},\quad
+R_y(\theta)=\begin{pmatrix}\cos\theta&0&-\sin\theta\\0&1&0\\\sin\theta&0&\cos\theta\end{pmatrix},\quad
+R_z(\psi)=\begin{pmatrix}\cos\psi&\sin\psi&0\\-\sin\psi&\cos\psi&0\\0&0&1\end{pmatrix}.\]
+总转动矩阵为 $R=R_z(\psi)R_y(\theta)R_x(\varphi)$。先计算后两项之积：
+\[R_y(\theta)R_x(\varphi)
+=\begin{pmatrix}
+\cos\theta & \sin\varphi\sin\theta & -\cos\varphi\sin\theta\\
+0 & \cos\varphi & \sin\varphi\\
+\sin\theta & -\sin\varphi\cos\theta & \cos\varphi\cos\theta
+\end{pmatrix}.\]
+再左乘 $R_z(\psi)$，得到
+\[\boxed{R=\begin{pmatrix}
+\cos\theta\cos\psi & \sin\varphi\sin\theta\cos\psi+\cos\varphi\sin\psi & -\cos\varphi\sin\theta\cos\psi+\sin\varphi\sin\psi\\
+-\cos\theta\sin\psi & -\sin\varphi\sin\theta\sin\psi+\cos\varphi\cos\psi & \cos\varphi\sin\theta\sin\psi+\sin\varphi\cos\psi\\
+\sin\theta & -\sin\varphi\cos\theta & \cos\varphi\cos\theta
+\end{pmatrix}.}\]
+
+\medskip
+\textbf{（2）角速度矢量分量 $\omega^i$：}
+对 $R=R_z(\psi)R_y(\theta)R_x(\varphi)$ 求导并右乘 $R^{\mathrm T}=R_x^{\mathrm T}R_y^{\mathrm T}R_z^{\mathrm T}$，得
+\[\Omega=-\dot R R^{\mathrm T}
+=(-\dot R_z R_z^{\mathrm T})
++R_z(-\dot R_y R_y^{\mathrm T})R_z^{\mathrm T}
++R_z R_y(-\dot R_x R_x^{\mathrm T})R_y^{\mathrm T}R_z^{\mathrm T} .\]
+直接计算三个单轴转动的角速度矩阵：
+\[-\dot R_x R_x^{\mathrm T}=\dot\varphi J_1,\qquad
+-\dot R_y R_y^{\mathrm T}=\dot\theta J_2,\qquad
+-\dot R_z R_z^{\mathrm T}=\dot\psi J_3,\]
+其中 $J_1,J_2,J_3$ 为习题 11-3 给出的基矩阵，它们对应的角速度矢量分别为 $(\dot\varphi,0,0)^{\mathrm T}$、$(0,\dot\theta,0)^{\mathrm T}$、$(0,0,\dot\psi)^{\mathrm T}$。利用 $SO(3)$ 的协变变换性质：若反对称矩阵 $\Omega_{\vec v}$ 满足 $(\Omega_{\vec v})^i{}_j=-\epsilon^i{}_{jk}v^k$，则对任意 $M\in SO(3)$ 有 $M\Omega_{\vec v}M^{\mathrm T}=\Omega_{M\vec v}$。因此最终转动系中的角速度矢量分量为
+\[\begin{aligned}
+\begin{pmatrix}\omega^1\\\omega^2\\\omega^3\end{pmatrix}
+&=\dot\psi\begin{pmatrix}0\\0\\1\end{pmatrix}
++\dot\theta\,R_z(\psi)\begin{pmatrix}0\\1\\0\end{pmatrix}
++\dot\varphi\,R_z(\psi)R_y(\theta)\begin{pmatrix}1\\0\\0\end{pmatrix}\\
+&=\dot\psi\begin{pmatrix}0\\0\\1\end{pmatrix}
++\dot\theta\begin{pmatrix}\sin\psi\\\cos\psi\\0\end{pmatrix}
++\dot\varphi\begin{pmatrix}\cos\theta\cos\psi\\-\cos\theta\sin\psi\\\sin\theta\end{pmatrix}.
+\end{aligned}\]
+合并得最终结果：
+\[\boxed{\begin{aligned}
+\omega^1&=\dot\varphi\cos\theta\cos\psi+\dot\theta\sin\psi,\\
+\omega^2&=-\dot\varphi\cos\theta\sin\psi+\dot\theta\cos\psi,\\
+\omega^3&=\dot\varphi\sin\theta+\dot\psi .
+\end{aligned}}\]
+\textbf{几何核验：} 这正对应于瞬时角速度矢量 $\vec\omega=\dot\varphi\,\vec{\bar e}_x+\dot\theta\,\vec e'_y+\dot\psi\,\vec e'''_z$ 在最终坐标基 $\{\vec e'''_1,\vec e'''_2,\vec e'''_3\}$ 上的投影。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-8}{hw-11-8}
+转动基中矢量分量的协变时间导数定义为 $D_tA^i=\dot A^i+\Omega^i{}_jA^j$。验证当作用在标量 $f$（例如 $f=A^iB_i$）时，协变时间导数等同于普通时间导数，即 $D_tf=\dot f$。
+\end{problem}
+\begin{solution}
+在正交归一转动基中，欧氏度规为 $\delta_{ij}$（满足 $\dot\delta_{ij}=0$），角速度矩阵反对称：$\Omega_{ij}=-\Omega_{ji}$，指标由 $\delta_{ij}$ 升降。先由逆变分量 $B^j$ 的协变时间导数求出协变分量 $B_i=\delta_{ij}B^j$ 的协变时间导数：
+\[D_t B_i=\delta_{ij}D_t B^j
+=\delta_{ij}(\dot B^j+\Omega^j{}_k B^k)
+=\dot B_i+\Omega_{ik}B^k
+=\dot B_i-\Omega_{ki}B^k
+=\dot B_i-\Omega^j{}_i B_j .\]
+现在将协变时间导数的莱布尼茨法则应用于标量 $f=A^i B_i$：
+\[\begin{aligned}
+D_t f&=D_t(A^i B_i)=(D_t A^i)B_i+A^i(D_t B_i)\\
+&=(\dot A^i+\Omega^i{}_j A^j)B_i+A^i(\dot B_i-\Omega^j{}_i B_j)\\
+&=\dot A^i B_i+A^i\dot B_i+\Omega^i{}_j A^j B_i-A^i\Omega^j{}_i B_j .
+\end{aligned}\]
+将最后一项中的哑指标 $i$ 与 $j$ 互换，得 $A^i\Omega^j{}_i B_j=\Omega^i{}_j A^j B_i$，于是含 $\Omega$ 的两项精确相消：
+\[D_t f=\dot A^i B_i+A^i\dot B_i=\frac{\dd}{\dd t}(A^i B_i)=\dot f .\]
+等价地，若直接写 $f=\delta_{ij}A^iB^j$ 并利用 $\Omega_{ij}=-\Omega_{ji}$，也有
+\[D_t(\delta_{ij}A^iB^j)=\dot f+(\Omega_{ij}+\Omega_{ji})A^jB^i=\dot f .\]
+故作用在标量 $f$ 上时，协变时间导数恒等于普通时间导数：$\boxed{D_t f=\dot f}$。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-9}{hw-11-9}
+协变时间导数对多个指标的张量也适用，只需对每个指标都作用以角速度矩阵。例如对二阶张量，
+\[D_tT_{ij}=\dot T_{ij}+\Omega^k{}_iT_{kj}+\Omega^k{}_jT_{ik}.\]
+据此证明，若 $T_{ij}=-T_{ji}$，则 $D_tT_{ij}=\dot T_{ij}+[\Omega,T]_{ij}$，其中 $[\Omega,T]$ 为矩阵对易子。
+
+\end{problem}
+\begin{solution}
+在正交归一转动基（欧氏度规 $\delta_{ij}$）中，上、下指标的矩阵元数值相同，且角速度矩阵反对称：$\Omega^k{}_i=\Omega_{ki}=-\Omega_{ik}$。
+
+由习题 11-8，逆变分量的协变时间导数为 $D_t A^i=\dot A^i+\Omega^i{}_k A^k$，协变分量的协变时间导数为 $D_t B_i=\dot B_i-\Omega^k{}_i B_k$。因此，由莱布尼茨法则，二阶\textbf{协变}张量的协变时间导数为
+\[D_t T_{ij}=\dot T_{ij}-\Omega^k{}_i T_{kj}-\Omega^k{}_j T_{ik}\]
+（等价地，二阶\textbf{逆变}张量为 $D_t T^{ij}=\dot T^{ij}+\Omega^i{}_k T^{kj}+\Omega^j{}_k T^{ik}$）。将 $\Omega_{ki}=-\Omega_{ik}$ 代入上式并按矩阵乘法指标顺序重排：
+\begin{itemize}
+\item 第一项：$-\Omega_{ki}T_{kj}=-(-\Omega_{ik})T_{kj}=+\Omega_{ik}T_{kj}=(\Omega T)_{ij}$；
+\item 第二项：$-\Omega_{kj}T_{ik}=-T_{ik}\Omega_{kj}=-(T\Omega)_{ij}$。
+\end{itemize}
+
+因此
+\[\boxed{D_t T_{ij}=\dot T_{ij}+(\Omega T)_{ij}-(T\Omega)_{ij}=\dot T_{ij}+[\Omega,T]_{ij}.}\]
+而且若 $T_{ij}=-T_{ji}$（即 $T^{\mathrm T}=-T$），则
+\[[\Omega,T]^{\mathrm T}=(\Omega T-T\Omega)^{\mathrm T}=T^{\mathrm T}\Omega^{\mathrm T}-\Omega^{\mathrm T}T^{\mathrm T}=(-T)(-\Omega)-(-\Omega)(-T)=-[\Omega,T],\]
+故 $D_t T$ 依然保持反对称性。
+
+\medskip
+\noindent\textbf{注：} 若直接按题干印刷式 $\dot T_{ij}+\Omega^k{}_i T_{kj}+\Omega^k{}_j T_{ik}$ 代入 $\Omega_{ki}=-\Omega_{ik}$，则得到
+\[\dot T_{ij}+\Omega_{ki}T_{kj}+\Omega_{kj}T_{ik}
+=\dot T_{ij}-\Omega_{ik}T_{kj}+T_{ik}\Omega_{kj}
+=\dot T_{ij}-[\Omega,T]_{ij},\]
+与目标式相差一个负号。这是原书笔误：按 $D_t A^i=\dot A^i+\Omega^i{}_j A^j$ 推导，对协变指标应取负号 $D_t T_{ij}=\dot T_{ij}-\Omega^k{}_i T_{kj}-\Omega^k{}_j T_{ik}$，或对逆变指标取 $D_t T^{ij}=\dot T^{ij}+\Omega^i{}_k T^{kj}+\Omega^j{}_k T^{ik}$，二者均给出 $D_t T=\dot T+[\Omega,T]$。
+\end{solution}
+
+% 原书PDF第217页
+\begin{problem}{习题 11-10}{hw-11-10}
+考虑例题 11-5 中的滚动圆盘（采用该题的几何、角度与基矢约定）。
+（1）求角速度 $\vec\omega$ 在固定于地面基矢中的分量形式；（2）求圆盘边缘某点（例如图中满足 $\overrightarrow{CA}=R\vec e_1$ 的 $A$ 点）的速度和加速度，分别写出其在随圆盘转动基矢和固定于地面基矢中的分量形式。
+\begin{center}\input{figures/chapter11/fig_roll.tex}\end{center}
+\end{problem}
+\begin{solution}
+沿用例题 11-5 的全部记号与约定：$\varphi=\omega t+\varphi_0$，$\theta=\frac{R}{L}\omega t+\theta_0$，故 $\dot\varphi=\omega$、$\dot\theta=\frac{R}{L}\omega$（均为常数）。
+
+\medskip
+\noindent\textbf{（1）角速度 $\vec\omega$ 在固定于地面基矢 $\{\vec{\bar e}_x,\vec{\bar e}_y,\vec{\bar e}_z\}$ 中的分量：}
+由例题 11-5 已求得角速度在转动基中的分量为
+\[\omega^1=\frac{R}{L}\omega\cos\varphi,\qquad
+\omega^2=\frac{R}{L}\omega\sin\varphi,\qquad
+\omega^3=-\omega .\]
+直接展开 $\vec\omega=\omega^1\vec e_1+\omega^2\vec e_2+\omega^3\vec e_3$，并注意到
+\[\cos\varphi\,\vec e_1+\sin\varphi\,\vec e_2=\vec{\bar e}_z,\qquad
+\vec e_3=\cos\theta\,\vec{\bar e}_x+\sin\theta\,\vec{\bar e}_y,\]
+立得
+\[\vec\omega=\dot\theta\,\vec{\bar e}_z-\dot\varphi\,\vec e_3
+=-\omega\cos\theta\,\vec{\bar e}_x-\omega\sin\theta\,\vec{\bar e}_y+\frac{R}{L}\omega\,\vec{\bar e}_z .\]
+写成列矢量形式为
+\[\boxed{\begin{pmatrix}\bar\omega_x\\\bar\omega_y\\\bar\omega_z\end{pmatrix}
+=\omega\begin{pmatrix}-\cos\theta\\-\sin\theta\\R/L\end{pmatrix}.}\]
+
+\medskip
+\noindent\textbf{（2）边缘点 $A$ 的速度与加速度：}
+点 $A$ 相对于地面原点 $O$ 的位矢为
+\[\vec r_A=\vec r_C+\overrightarrow{CA}=L\vec e_3+R\vec e_1 .\]
+在转动基中，$A$ 点坐标为常数 $(R,0,L)^{\mathrm T}$；在地面固定基中，
+\[\vec r_A=(L\cos\theta-R\sin\varphi\sin\theta)\vec{\bar e}_x
++(L\sin\theta+R\sin\varphi\cos\theta)\vec{\bar e}_y
++R\cos\varphi\,\vec{\bar e}_z .\]
+
+\smallskip
+\noindent\textbf{(1) 速度 $\vec v_A$：}
+在转动基中，利用协变时间导数 $v_A^i=D_t r_A^i=\dot r_A^i+\Omega^i{}_j r_A^j=\Omega^i{}_j r_A^j$（因 $\dot r_A^i=0$）：
+\[\begin{pmatrix}v_A^1\\v_A^2\\v_A^3\end{pmatrix}
+=\omega\begin{pmatrix}
+0&1&\dfrac{R}{L}\sin\varphi\\
+-1&0&-\dfrac{R}{L}\cos\varphi\\
+-\dfrac{R}{L}\sin\varphi&\dfrac{R}{L}\cos\varphi&0
+\end{pmatrix}
+\begin{pmatrix}R\\0\\L\end{pmatrix}
+=\boxed{\begin{pmatrix}
+R\omega\sin\varphi\\
+-R\omega(1+\cos\varphi)\\
+-\dfrac{R^2}{L}\omega\sin\varphi
+\end{pmatrix}.}\]
+在地面固定基中，直接对 $\vec r_A$ 的各分量关于时间求导（并代入 $\dot\varphi=\omega$、$\dot\theta=\frac{R}{L}\omega$），或由 $\bar v_A=R^{\mathrm T}v_A$ 转换，均得
+\[\begin{aligned}
+\bar v_{Ax}&=-R\omega(1+\cos\varphi)\sin\theta-\frac{R^2}{L}\omega\sin\varphi\cos\theta,\\
+\bar v_{Ay}&=R\omega(1+\cos\varphi)\cos\theta-\frac{R^2}{L}\omega\sin\varphi\sin\theta,\\
+\bar v_{Az}&=-R\omega\sin\varphi,
+\end{aligned}\]
+即
+\[\boxed{\begin{pmatrix}\bar v_{Ax}\\\bar v_{Ay}\\\bar v_{Az}\end{pmatrix}
+=R\omega\begin{pmatrix}
+-(1+\cos\varphi)\sin\theta-\dfrac{R}{L}\sin\varphi\cos\theta\\[6pt]
+(1+\cos\varphi)\cos\theta-\dfrac{R}{L}\sin\varphi\sin\theta\\[6pt]
+-\sin\varphi
+\end{pmatrix}.}\]
+（核验：当 $\varphi=\pi$ 时，$A$ 点恰好位于与地面接触点 $P$ 处，此时 $v_A^1=v_A^2=v_A^3=0$，符合纯滚动条件。）
+
+\smallskip
+\noindent\textbf{(2) 加速度 $\vec a_A$：}
+在转动基中，利用 $a_A^i=D_t v_A^i=\dot v_A^i+\Omega^i{}_j v_A^j$：
+\[\begin{pmatrix}\dot v_A^1\\\dot v_A^2\\\dot v_A^3\end{pmatrix}
+=\begin{pmatrix}
+R\omega^2\cos\varphi\\
+R\omega^2\sin\varphi\\
+-\dfrac{R^2}{L}\omega^2\cos\varphi
+\end{pmatrix},\]
+\begin{align*}
+\Omega\begin{pmatrix}v_A^1\\v_A^2\\v_A^3\end{pmatrix}
+&=\omega\begin{pmatrix}
+0&1&\dfrac{R}{L}\sin\varphi\\
+-1&0&-\dfrac{R}{L}\cos\varphi\\
+-\dfrac{R}{L}\sin\varphi&\dfrac{R}{L}\cos\varphi&0
+\end{pmatrix}
+\begin{pmatrix}
+R\omega\sin\varphi\\
+-R\omega(1+\cos\varphi)\\
+-\dfrac{R^2}{L}\omega\sin\varphi
+\end{pmatrix}\\
+&=\begin{pmatrix}
+-R\omega^2(1+\cos\varphi)-\dfrac{R^3}{L^2}\omega^2\sin^2\varphi\\[6pt]
+-R\omega^2\sin\varphi+\dfrac{R^3}{L^2}\omega^2\sin\varphi\cos\varphi\\[6pt]
+-\dfrac{R^2}{L}\omega^2(1+\cos\varphi)
+\end{pmatrix}.
+\end{align*}
+两者相加，即得加速度在转动基中的分量：
+\[\boxed{\begin{pmatrix}a_A^1\\a_A^2\\a_A^3\end{pmatrix}
+=R\omega^2\begin{pmatrix}
+-\left(1+\dfrac{R^2}{L^2}\sin^2\varphi\right)\\[8pt]
+\dfrac{R^2}{L^2}\sin\varphi\cos\varphi\\[8pt]
+-\dfrac{R}{L}(1+2\cos\varphi)
+\end{pmatrix}.}\]
+
+在地面固定基中，直接对 $\bar v_{Ax},\bar v_{Ay},\bar v_{Az}$ 关于时间求导：
+\[\begin{aligned}
+\bar a_{Ax}
+&=-\frac{R^2}{L}\omega^2(1+\cos\varphi)\cos\theta+R\omega^2\sin\varphi\sin\theta
+-\frac{R^2}{L}\omega^2\cos\varphi\cos\theta+\frac{R^3}{L^2}\omega^2\sin\varphi\sin\theta\\
+&=R\omega^2\!\left(1+\frac{R^2}{L^2}\right)\sin\varphi\sin\theta-\frac{R^2}{L}\omega^2(1+2\cos\varphi)\cos\theta,\\[4pt]
+\bar a_{Ay}
+&=-\frac{R^2}{L}\omega^2(1+\cos\varphi)\sin\theta-R\omega^2\sin\varphi\cos\theta
+-\frac{R^2}{L}\omega^2\cos\varphi\sin\theta-\frac{R^3}{L^2}\omega^2\sin\varphi\cos\theta\\
+&=-R\omega^2\!\left(1+\frac{R^2}{L^2}\right)\sin\varphi\cos\theta-\frac{R^2}{L}\omega^2(1+2\cos\varphi)\sin\theta,\\[4pt]
+\bar a_{Az}&=-R\omega^2\cos\varphi .
+\end{aligned}\]
+写成列矢量形式为
+\[\boxed{\begin{pmatrix}\bar a_{Ax}\\\bar a_{Ay}\\\bar a_{Az}\end{pmatrix}
+=R\omega^2\begin{pmatrix}
+\left(1+\dfrac{R^2}{L^2}\right)\sin\varphi\sin\theta-\dfrac{R}{L}(1+2\cos\varphi)\cos\theta\\[8pt]
+-\left(1+\dfrac{R^2}{L^2}\right)\sin\varphi\cos\theta-\dfrac{R}{L}(1+2\cos\varphi)\sin\theta\\[8pt]
+-\cos\varphi
+\end{pmatrix}.}\]
+\textbf{极限核验：} 当 $L\to\infty$（圆盘沿直线纯滚动，取 $\theta=0$）时，$\vec v_A\to R\omega(1+\cos\varphi)\vec{\bar e}_y-R\omega\sin\varphi\vec{\bar e}_z$（标准摆线速度），$\vec a_A\to -R\omega^2\vec e_1$（纯向心加速度），完全符合预期。
+\end{solution}

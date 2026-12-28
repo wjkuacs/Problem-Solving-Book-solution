@@ -1,0 +1,1196 @@
+\chapter{泊松括号}
+\section{正文例题}
+% source: PDF p.272; original 14.1
+\begin{problem}{例题 14-1}{ex-14-1}
+\textbf{泊松括号的计算。}单自由度系统的相空间坐标记为 $\{q,p\}$。利用泊松括号的性质和基本泊松括号，计算
+\[
+[q^2,p^2],\qquad [q^2p,p^2q],\qquad [q^2+p^2,qp].
+\]
+\end{problem}
+\begin{solution}
+单自由度系统的基本泊松括号为 $[q,p]=1$，$[q,q]=[p,p]=0$。下面依次利用反对称性、双线性与莱布尼茨规则计算。
+
+\textbf{（1）计算 $[q^2,p^2]$}：
+\[
+\begin{aligned}
+[q^2,p^2] &= q[q,p^2]+[q,p^2]q = 2q[q,p^2] \\
+          &= 2q\bigl(p[q,p]+[q,p]p\bigr) = 2q(2p) = 4qp.
+\end{aligned}
+\]
+
+\textbf{（2）计算 $[q^2p,p^2q]$}：先计算辅助括号
+\[
+[q,p^2q] = [q,p^2]q+p^2[q,q] = 2pq[q,p] = 2pq, \qquad
+[p,p^2q] = p^2[p,q] = -p^2.
+\]
+再由莱布尼茨规则得
+\[
+\begin{aligned}
+[q^2p,p^2q] &= [q^2,p^2q]p + q^2[p,p^2q] \\
+            &= 2q[q,p^2q]p + q^2(-p^2) \\
+            &= 2q(2pq)p - q^2p^2 = 3q^2p^2.
+\end{aligned}
+\]
+
+\textbf{（3）计算 $[q^2+p^2,qp]$}：由双线性与莱布尼茨规则得
+\[
+\begin{aligned}
+[q^2+p^2,qp] &= [q^2,qp] + [p^2,qp] \\
+             &= \bigl(q[q^2,p]+[q^2,q]p\bigr) + \bigl(q[p^2,p]+[p^2,q]p\bigr) \\
+             &= q(2q[q,p]) + 0 + 0 + (2p[p,q])p \\
+             &= 2q^2 - 2p^2 = 2(q^2-p^2).
+\end{aligned}
+\]
+
+\textbf{最终结果}：
+\[
+\boxed{[q^2,p^2]=4qp,\qquad [q^2p,p^2q]=3q^2p^2,\qquad [q^2+p^2,qp]=2(q^2-p^2).}
+\]
+可用泊松括号的定义直接求偏导检验：
+$\partial_q(q^2)\partial_p(p^2)=4qp$，
+$(2qp)(2pq)-q^2p^2=3q^2p^2$，
+$(2q)q-(2p)p=2(q^2-p^2)$，均完全一致。
+\end{solution}
+
+% source: PDF p.275; original 14.2
+\begin{problem}{例题 14-2}{ex-14-2}
+\textbf{共形对称性与泊松括号。}考虑单自由度系统，其哈密顿量和另外两个运动常数为
+\[
+H=\frac{p^2}{2m}+\frac{\lambda}{q^2},\qquad
+D=-2tH+qp,\qquad
+K=-t^2H-tD+\frac12mq^2.
+\]
+计算 $H,D,K$ 之间的泊松括号，说明它们构成的代数与 $2\times2$ 无迹矩阵在矩阵对易子下构成的 $\mathfrak{sl}(2,\mathbb R)$ 代数的关系。
+\end{problem}
+\begin{solution}
+泊松括号在固定时刻 $t$ 对相空间变量 $(q,p)$ 求导，因此时间 $t$ 视为常数。首先将 $K$ 显式展开为
+\[
+K = -t^2H - t(-2tH+qp) + \frac12 mq^2 = t^2H - tqp + \frac12 mq^2.
+\]
+
+\textbf{第一步：计算辅助泊松括号。}
+\[
+\begin{aligned}
+[qp,H] &= q[p,H]+[q,H]p = q\left(-\frac{\partial H}{\partial q}\right)+p\frac{\partial H}{\partial p} \\
+       &= q\left(\frac{2\lambda}{q^3}\right)+\frac{p^2}{m} = 2\left(\frac{p^2}{2m}+\frac{\lambda}{q^2}\right) = 2H, \\
+\left[\frac12 mq^2,H\right] &= mq\frac{\partial H}{\partial p} = qp, \\
+\left[qp,\frac12 mq^2\right] &= \frac12 mq[p,q^2] = \frac12 mq(-2q) = -mq^2.
+\end{aligned}
+\]
+由此也可顺带验证 $D,K$ 确为运动常数：
+\[
+\frac{dD}{dt}=\frac{\partial D}{\partial t}+[D,H]=-2H+2H=0,\qquad
+\frac{dK}{dt}=\frac{\partial K}{\partial t}+[K,H]=(2tH-qp)+(-2tH+qp)=0.
+\]
+
+\textbf{第二步：计算 $H,D,K$ 两两之间的泊松括号。}
+\begin{enumerate}
+\item $[D,H]$：
+\[
+[D,H] = [-2tH+qp,H] = [qp,H] = 2H.
+\]
+\item $[K,H]$：
+\[
+[K,H] = \left[-t^2H-tD+\frac12 mq^2,H\right] = -t[D,H]+\left[\frac12 mq^2,H\right] = -2tH+qp = D.
+\]
+\item $[D,K]$：
+\[
+\begin{aligned}
+[D,K] &= \left[D,-t^2H-tD+\frac12 mq^2\right] = -t^2[D,H]+\left[-2tH+qp,\frac12 mq^2\right] \\
+      &= -2t^2H - 2t\left[H,\frac12 mq^2\right] + \left[qp,\frac12 mq^2\right] \\
+      &= -2t^2H + 2tqp - mq^2 = -2\left(t^2H - tqp + \frac12 mq^2\right) = -2K.
+\end{aligned}
+\]
+\end{enumerate}
+（等价地，按反对称性写为 $[H,D]=-2H$，$[H,K]=-D$，$[D,K]=-2K$。）
+
+\textbf{第三步：与 $\mathfrak{sl}(2,\mathbb R)$ 李代数的关系。}
+取 $2\times2$ 实无迹矩阵代数 $\mathfrak{sl}(2,\mathbb R)$ 的标准基
+\[
+h = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+e = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad
+f = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix},
+\]
+直接计算矩阵对易子 $[A,B]=AB-BA$ 可得
+\[
+[h,e] = 2e, \qquad [h,f] = -2f, \qquad [e,f] = h.
+\]
+将其与上述泊松括号关系
+\[
+[D,H] = 2H, \qquad [D,K] = -2K, \qquad [K,H] = D
+\]
+对比，容易验证实线性映射 $\phi:\mathrm{span}_{\mathbb R}\{H,D,K\}\to\mathfrak{sl}(2,\mathbb R)$ 定义为
+\[
+\phi(D)=h=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+\phi(H)=e=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+\phi(K)=-f=\begin{pmatrix}0&0\\-1&0\end{pmatrix}
+\]
+保持李括号不变：
+\begin{align*}
+[\phi(D),\phi(H)]&=[h,e]=2e=2\phi(H),\\
+[\phi(D),\phi(K)]&=[h,-f]=2f=-2\phi(K),\\
+[\phi(K),\phi(H)]&=[-f,e]=[e,f]=h=\phi(D).
+\end{align*}
+又因为 $H,D,K$ 在相空间上线性无关，所以 $\phi$ 是双射的李代数同构。
+
+\textbf{结论}：
+\[
+\boxed{[D,H]=2H,\qquad [D,K]=-2K,\qquad [K,H]=D,}
+\]
+$H,D,K$ 在泊松括号下张成的三维李代数与 $\mathfrak{sl}(2,\mathbb R)$ 李代数\textbf{同构}。
+\end{solution}
+
+% source: PDF p.275; original 14.3
+\begin{problem}{例题 14-3}{ex-14-3}
+\textbf{运动常数与泊松定理。}考虑两自由度系统，哈密顿量为
+\[
+H(q^1,q^2,p_1,p_2)=q^1q^2+p_1p_2.
+\]
+验证 $f=p_1^2+(q^2)^2$ 和 $g=p_2^2+(q^1)^2$ 是运动常数，求 $h=[f,g]$，并利用泊松定理研究由 $f,g,h$ 能否生成新的独立运动常数。讨论 $H,f,g,h$ 的独立性。
+\end{problem}
+\begin{solution}
+由于 $f,g$ 均不显含时间，只需验证它们与 $H$ 的泊松括号为零。
+
+\textbf{第一步：验证 $f,g$ 是运动常数。}
+\[
+\begin{aligned}
+[f,H] &= [p_1^2+(q^2)^2,\,q^1q^2+p_1p_2] = [p_1^2,q^1q^2]+[(q^2)^2,p_1p_2] \\
+      &= 2p_1q^2[p_1,q^1] + 2q^2p_1[q^2,p_2] = -2p_1q^2 + 2q^2p_1 = 0, \\
+[g,H] &= [p_2^2+(q^1)^2,\,q^1q^2+p_1p_2] = [p_2^2,q^1q^2]+[(q^1)^2,p_1p_2] \\
+      &= 2p_2q^1[p_2,q^2] + 2q^1p_2[q^1,p_1] = -2p_2q^1 + 2q^1p_2 = 0.
+\end{aligned}
+\]
+因此 $f$ 和 $g$ 都是该系统的运动常数。
+
+\textbf{第二步：计算 $h=[f,g]$。}
+\[
+\begin{aligned}
+h = [f,g] &= [p_1^2+(q^2)^2,\,p_2^2+(q^1)^2] = [p_1^2,(q^1)^2] + [(q^2)^2,p_2^2] \\
+          &= 4q^1p_1[p_1,q^1] + 4q^2p_2[q^2,p_2] = 4(q^2p_2-q^1p_1).
+\end{aligned}
+\]
+由泊松定理，$h$ 也是系统的运动常数。
+
+\textbf{第三步：利用泊松定理检验是否生成新独立运动常数。}
+继续计算 $h$ 与 $f,g$ 的泊松括号：
+\[
+\begin{aligned}
+[h,f] &= 4[q^2p_2-q^1p_1,\,p_1^2+(q^2)^2] = 4\bigl([q^2p_2,(q^2)^2]-[q^1p_1,p_1^2]\bigr) \\
+      &= 4\bigl(q^2(-2q^2)-p_1(2p_1)\bigr) = -8\bigl(p_1^2+(q^2)^2\bigr) = -8f, \\
+[h,g] &= 4[q^2p_2-q^1p_1,\,p_2^2+(q^1)^2] = 4\bigl([q^2p_2,p_2^2]-[q^1p_1,(q^1)^2]\bigr) \\
+      &= 4\bigl(p_2(2p_2)-q^1(-2q^1)\bigr) = 8\bigl(p_2^2+(q^1)^2\bigr) = 8g.
+\end{aligned}
+\]
+可见 $\{f,g,h\}$ 在泊松括号下已经构成一个封闭的李代数（同构于 $\mathfrak{sl}(2,\mathbb R)$），任何进一步的泊松括号都不会产生新的线性无关量，因此\textbf{不能由 $f,g,h$ 通过泊松定理生成新的独立运动常数}。
+
+\textbf{第四步：讨论 $H,f,g,h$ 的函数独立性。}
+计算 $H^2$ 与 $\frac{1}{16}h^2$：
+\[
+\begin{aligned}
+H^2 &= (q^1q^2+p_1p_2)^2 = (q^1q^2)^2 + p_1^2p_2^2 + 2q^1q^2p_1p_2, \\
+\frac{1}{16}h^2 &= (q^2p_2-q^1p_1)^2 = (q^2p_2)^2 + (q^1p_1)^2 - 2q^1q^2p_1p_2.
+\end{aligned}
+\]
+两式相加并因式分解得
+\[
+H^2 + \frac{1}{16}h^2 = p_1^2p_2^2 + (q^1q^2)^2 + (q^1p_1)^2 + (q^2p_2)^2 = \bigl(p_1^2+(q^2)^2\bigr)\bigl(p_2^2+(q^1)^2\bigr) = fg,
+\]
+即四个运动常数之间满足恒等式
+\[
+h^2 = 16(fg - H^2).
+\]
+因此 $H,f,g,h$ \textbf{不是函数独立的}。另一方面，考察 $H,f,g$ 在相空间坐标 $(q^1,q^2,p_1,p_2)$ 下的梯度：
+\[
+\nabla H = (q^2,q^1,p_2,p_1),\qquad
+\nabla f = (0,2q^2,2p_1,0),\qquad
+\nabla g = (2q^1,0,0,2p_2).
+\]
+例如在点 $(q^1,q^2,p_1,p_2)=(1,0,1,0)$ 处，三个梯度分别为 $(0,1,0,1)$、$(0,0,2,0)$、$(2,0,0,0)$，明显线性无关。因此 $H,f,g$ 函数独立。由于两自由度自治系统最多有 $2s-1=3$ 个不显含时间的函数独立运动常数，$\{H,f,g\}$ 构成完备的独立运动常数集合，而 $h$ 可由它们表出。
+
+\textbf{结论}：
+\[
+\boxed{h = 4(q^2p_2-q^1p_1),\qquad h^2 = 16(fg-H^2).}
+\]
+$f,g,h$ 构成封闭泊松代数，不能再生成新的独立运动常数；$H,f,g,h$ 函数不独立，其中 $H,f,g$ 是 3 个函数独立的运动常数。
+\end{solution}
+
+% source: PDF p.281; original 14.4
+\begin{problem}{例题 14-4}{ex-14-4}
+\textbf{利用时间演化算符求解自由落体粒子的运动。}重力场中自由落体粒子的哈密顿量为
+\[
+H=\frac{p^2}{2m}+mgh,
+\]
+其中 $m$ 为粒子质量，$g$ 为重力加速度，$h(t)$ 为竖直高度，$p$ 为 $h$ 的共轭动量。已知 $h(t_0)=h_0$、$p(t_0)=p_0$。定义 $\widehat H_{\mathrm{cl}}f=[f,H]$，利用时间演化算符 $\exp[(t-t_0)\widehat H_{\mathrm{cl}}]$ 求粒子的运动。
+\end{problem}
+\begin{solution}
+哈密顿量 $H=\frac{p^2}{2m}+mgh$ 不显含时间，时间演化算符作用在任一不显含时间的相空间函数 $f(h,p)$ 上为
+\[
+f(t) = \left.\bigl(\exp[(t-t_0)\widehat H_{\mathrm{cl}}]f\bigr)\right|_{h=h_0,\,p=p_0}
+     = \left.\sum_{n=0}^{\infty}\frac{(t-t_0)^n}{n!}\widehat H_{\mathrm{cl}}^n f\right|_{h=h_0,\,p=p_0}.
+\]
+
+\textbf{第一步：计算 $\widehat H_{\mathrm{cl}}$ 对 $h$ 的各次作用。}
+\[
+\begin{aligned}
+\widehat H_{\mathrm{cl}} h &= [h,H] = \frac{\partial H}{\partial p} = \frac{p}{m}, \\
+\widehat H_{\mathrm{cl}}^2 h &= \widehat H_{\mathrm{cl}}\left(\frac{p}{m}\right) = \frac{1}{m}[p,H] = -\frac{1}{m}\frac{\partial H}{\partial h} = -g, \\
+\widehat H_{\mathrm{cl}}^n h &= 0 \qquad (n\ge 3).
+\end{aligned}
+\]
+因此泰勒级数在二阶截断，代入初值 $(h_0,p_0)$ 得
+\[
+h(t) = \left.\left(h + \frac{p}{m}(t-t_0) - \frac12 g(t-t_0)^2\right)\right|_{h=h_0,\,p=p_0}
+     = h_0 + \frac{p_0}{m}(t-t_0) - \frac12 g(t-t_0)^2.
+\]
+
+\textbf{第二步：计算 $\widehat H_{\mathrm{cl}}$ 对 $p$ 的各次作用。}
+\[
+\begin{aligned}
+\widehat H_{\mathrm{cl}} p &= [p,H] = -\frac{\partial H}{\partial h} = -mg, \\
+\widehat H_{\mathrm{cl}}^n p &= 0 \qquad (n\ge 2).
+\end{aligned}
+\]
+因此级数在一阶截断，代入初值 $(h_0,p_0)$ 得
+\[
+p(t) = p_0 - mg(t-t_0).
+\]
+
+\textbf{最终结果}：
+\[
+\boxed{h(t) = h_0 + \frac{p_0}{m}(t-t_0) - \frac12 g(t-t_0)^2,\qquad p(t) = p_0 - mg(t-t_0).}
+\]
+这正是竖直重力场中初位置为 $h_0$、初速度为 $v_0=p_0/m$ 的匀变速落体运动方程。
+\end{solution}
+
+\section{课后习题}
+% source: PDF p.284; original 14.1
+\begin{problem}{习题 14-1}{hw-14-1}
+由辛矩阵的定义及性质，求下列各式（采用爱因斯坦求和约定）：
+\[
+\begin{gathered}
+\text{(1)}\ \omega^{\alpha\rho}\omega_{\rho\beta};\qquad
+\text{(2)}\ \omega_{\alpha\rho}\omega^{\rho\beta};\\
+\text{(3)}\ \delta_{\rho\sigma}\omega^{\alpha\rho}\omega^{\beta\sigma};\qquad
+\text{(4)}\ \delta^{\rho\sigma}\omega_{\alpha\rho}\omega_{\beta\sigma};\\
+\text{(5)}\ \delta_{\alpha\rho}\delta_{\beta\sigma}\omega^{\rho\sigma};\qquad
+\text{(6)}\ \delta^{\alpha\rho}\delta^{\beta\sigma}\omega_{\rho\sigma}.
+\end{gathered}
+\]
+这里 $\omega^{\alpha\beta}$ 的矩阵为 $\begin{pmatrix}0&I_s\\-I_s&0\end{pmatrix}$，$\omega_{\alpha\beta}$ 为其逆矩阵。
+\end{problem}
+\begin{solution}
+记矩阵 $\Omega = (\omega^{\alpha\beta}) = \begin{pmatrix}0&I_s\\-I_s&0\end{pmatrix}$。直接验证
+\[
+\begin{pmatrix}0&I_s\\-I_s&0\end{pmatrix}\begin{pmatrix}0&-I_s\\I_s&0\end{pmatrix}
+= \begin{pmatrix}I_s&0\\0&I_s\end{pmatrix} = I_{2s},
+\]
+因此逆矩阵为
+\[
+\Omega^{-1} = (\omega_{\alpha\beta}) = \begin{pmatrix}0&-I_s\\I_s&0\end{pmatrix} = -\Omega = \Omega^{\mathrm T}.
+\]
+即辛矩阵满足正交性 $\Omega\Omega^{\mathrm T}=\Omega^{\mathrm T}\Omega=I_{2s}$ 及反对称性 $\omega^{\beta\alpha}=-\omega^{\alpha\beta}$、$\omega_{\beta\alpha}=-\omega_{\alpha\beta}$，且矩阵元数值上满足 $\omega_{\alpha\beta}=-\omega^{\alpha\beta}$。
+
+\begin{enumerate}
+\item[(1)] $\omega^{\alpha\rho}\omega_{\rho\beta}$ 是 $\Omega\Omega^{-1}$ 的 $(\alpha,\beta)$ 元，故
+\[
+\omega^{\alpha\rho}\omega_{\rho\beta} = \delta^{\alpha}_{\beta}.
+\]
+
+\item[(2)] $\omega_{\alpha\rho}\omega^{\rho\beta}$ 是 $\Omega^{-1}\Omega$ 的 $(\alpha,\beta)$ 元，故
+\[
+\omega_{\alpha\rho}\omega^{\rho\beta} = \delta_{\alpha}^{\beta}.
+\]
+
+\item[(3)] $\delta_{\rho\sigma}\omega^{\alpha\rho}\omega^{\beta\sigma} = (\Omega I_{2s}\Omega^{\mathrm T})^{\alpha\beta} = (\Omega\Omega^{\mathrm T})^{\alpha\beta} = I_{2s}^{\alpha\beta}$；也可利用 $\omega^{\beta\sigma}=-\omega^{\sigma\beta}$ 与数值关系 $\delta_{\rho\sigma}\omega^{\beta\sigma}=-\delta_{\rho\sigma}\omega^{\sigma\beta}=\omega_{\rho\beta}$ 得出：
+\[
+\delta_{\rho\sigma}\omega^{\alpha\rho}\omega^{\beta\sigma} = \delta^{\alpha\beta}.
+\]
+
+\item[(4)] 同理，$\delta^{\rho\sigma}\omega_{\alpha\rho}\omega_{\beta\sigma} = \bigl(\Omega^{-1}(\Omega^{-1})^{\mathrm T}\bigr)_{\alpha\beta} = (\Omega^{\mathrm T}\Omega)_{\alpha\beta} = I_{2s,\alpha\beta}$：
+\[
+\delta^{\rho\sigma}\omega_{\alpha\rho}\omega_{\beta\sigma} = \delta_{\alpha\beta}.
+\]
+
+\item[(5)] 克罗内克符号将指标 $\rho,\sigma$ 分别替换为 $\alpha,\beta$，而在数值上 $\omega^{\alpha\beta}=-\omega_{\alpha\beta}=\omega_{\beta\alpha}$：
+\[
+\delta_{\alpha\rho}\delta_{\beta\sigma}\omega^{\rho\sigma} = -\omega_{\alpha\beta}
+\]
+（亦可写作 $\omega_{\beta\alpha}$）。
+
+\item[(6)] 同理，在数值上 $\omega_{\alpha\beta}=-\omega^{\alpha\beta}=\omega^{\beta\alpha}$：
+\[
+\delta^{\alpha\rho}\delta^{\beta\sigma}\omega_{\rho\sigma} = -\omega^{\alpha\beta}
+\]
+（亦可写作 $\omega^{\beta\alpha}$）。
+\end{enumerate}
+
+\textbf{结果汇总}：
+\[
+\boxed{
+\begin{gathered}
+\text{(1)}\ \delta^{\alpha}_{\beta},\qquad
+\text{(2)}\ \delta_{\alpha}^{\beta},\qquad
+\text{(3)}\ \delta^{\alpha\beta},\\
+\text{(4)}\ \delta_{\alpha\beta},\qquad
+\text{(5)}\ -\omega_{\alpha\beta},\qquad
+\text{(6)}\ -\omega^{\alpha\beta}.
+\end{gathered}
+}
+\]
+\end{solution}
+
+% source: PDF p.284; original 14.2
+\begin{problem}{习题 14-2}{hw-14-2}
+如图14.3，在二维平面上，两矢量分别为 $X_\alpha=\{x_1,x_2\}$ 和 $Y_\alpha=\{y_1,y_2\}$。验证其所围成的平行四边形面积为
+\[
+A=x_1y_2-x_2y_1\equiv\omega^{\alpha\beta}X_\alpha Y_\beta,
+\]
+其中 $\omega^{\alpha\beta}$ 为 $2\times2$ 的辛矩阵。
+\begin{center}\input{figures/chapter14/fig_14_3.tex}\\{\small 图14.3}\end{center}
+\end{problem}
+\begin{solution}
+在二维 $q$-$p$ 平面上，将两矢量嵌入三维直角坐标系中，写作 $\vec X=(x_1,x_2,0)$、$\vec Y=(y_1,y_2,0)$。设由 $\vec X$ 逆时针转到 $\vec Y$ 的夹角为 $\theta$。由图14.3 可见 $0<\theta<\pi$，故 $\sin\theta>0$，平行四边形的面积为
+\[
+A = |\vec X||\vec Y|\sin\theta = (\vec X\times\vec Y)_3.
+\]
+计算叉积的第三分量：
+\[
+\vec X\times\vec Y = \begin{vmatrix}
+\vec e_1 & \vec e_2 & \vec e_3 \\
+x_1 & x_2 & 0 \\
+y_1 & y_2 & 0
+\end{vmatrix} = (x_1y_2 - x_2y_1)\vec e_3,
+\]
+因此
+\[
+A = x_1y_2 - x_2y_1.
+\]
+
+另一方面，$2\times2$ 辛矩阵为
+\[
+(\omega^{\alpha\beta}) = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\]
+即 $\omega^{11}=\omega^{22}=0$，$\omega^{12}=1$，$\omega^{21}=-1$。按爱因斯坦求和约定展开得
+\[
+\omega^{\alpha\beta}X_\alpha Y_\beta
+= \omega^{11}X_1Y_1 + \omega^{12}X_1Y_2 + \omega^{21}X_2Y_1 + \omega^{22}X_2Y_2
+= x_1y_2 - x_2y_1 = A.
+\]
+故有
+\[
+\boxed{A = x_1y_2 - x_2y_1 = \omega^{\alpha\beta}X_\alpha Y_\beta,}
+\]
+证毕。这表明二阶辛形式给出了二维相空间上的有向面积元（若 $\vec X,\vec Y$ 构成左手系，则 $\omega^{\alpha\beta}X_\alpha Y_\beta=-|A|$）。
+\end{solution}
+
+% source: PDF p.284; original 14.3
+\begin{problem}{习题 14-3}{hw-14-3}
+已知 $f,g,h$ 为相空间中的函数，$a,b$ 为常数。由泊松括号的定义，证明其性质：
+\begin{enumerate}
+\item $[f,g]=-[g,f]$；
+\item $[af+bg,h]=a[f,h]+b[g,h]$，对于右边亦然；
+\item $[fg,h]=[f,h]g+f[g,h]$，对于右边亦然；
+\item 如果 $f,g$ 依赖于某独立于相空间坐标的参数 $\lambda$，则
+\[
+\frac{\partial[f,g]}{\partial\lambda}
+=\left[\frac{\partial f}{\partial\lambda},g\right]
++\left[f,\frac{\partial g}{\partial\lambda}\right].
+\]
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设系统有 $s$ 个自由度，相空间坐标为 $(q^i,p_i)$（$i=1,\ldots,s$）。泊松括号定义为
+\[
+[f,g] = \sum_{i=1}^{s}\left(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\right).
+\]
+（用辛矩阵记为 $[f,g]=\omega^{\alpha\beta}\frac{\partial f}{\partial\xi^\alpha}\frac{\partial g}{\partial\xi^\beta}$。）
+
+\begin{enumerate}
+\item \textbf{反对称性}：交换 $f$ 与 $g$ 得
+\[
+[g,f] = \sum_{i=1}^{s}\left(\frac{\partial g}{\partial q^i}\frac{\partial f}{\partial p_i} - \frac{\partial g}{\partial p_i}\frac{\partial f}{\partial q^i}\right)
+      = -\sum_{i=1}^{s}\left(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\right)
+      = -[f,g],
+\]
+即 $[f,g]=-[g,f]$。
+
+\item \textbf{双线性}：由偏导数的线性性质得
+\[
+\begin{aligned}
+[af+bg,h] &= \sum_{i=1}^{s}\left[\frac{\partial(af+bg)}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial(af+bg)}{\partial p_i}\frac{\partial h}{\partial q^i}\right] \\
+          &= a\sum_{i=1}^{s}\left(\frac{\partial f}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial h}{\partial q^i}\right)
+           + b\sum_{i=1}^{s}\left(\frac{\partial g}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial g}{\partial p_i}\frac{\partial h}{\partial q^i}\right) \\
+          &= a[f,h] + b[g,h].
+\end{aligned}
+\]
+再利用反对称性，对右边有
+\[
+[h,af+bg] = -[af+bg,h] = -a[f,h]-b[g,h] = a[h,f]+b[h,g].
+\]
+
+\item \textbf{莱布尼茨规则}：由偏导数的乘积求导法则得
+\[
+\begin{aligned}
+[fg,h] &= \sum_{i=1}^{s}\left[\left(\frac{\partial f}{\partial q^i}g + f\frac{\partial g}{\partial q^i}\right)\frac{\partial h}{\partial p_i}
+        - \left(\frac{\partial f}{\partial p_i}g + f\frac{\partial g}{\partial p_i}\right)\frac{\partial h}{\partial q^i}\right] \\
+       &= \sum_{i=1}^{s}\left(\frac{\partial f}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial h}{\partial q^i}\right)g
+        + f\sum_{i=1}^{s}\left(\frac{\partial g}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial g}{\partial p_i}\frac{\partial h}{\partial q^i}\right) \\
+       &= [f,h]g + f[g,h].
+\end{aligned}
+\]
+再利用反对称性，对右边有
+\[
+[h,fg] = -[fg,h] = -[f,h]g - f[g,h] = [h,f]g + f[h,g].
+\]
+
+\item \textbf{对参数的求导法则}：假设 $f,g$ 对 $\lambda$ 与 $(q^i,p_i)$ 的二阶混合偏导数连续（故可交换求导次序），且 $\lambda$ 独立于相空间坐标 $(q^i,p_i)$。对定义式两边关于 $\lambda$ 求偏导并应用乘积法则：
+\[
+\begin{aligned}
+\frac{\partial[f,g]}{\partial\lambda}
+&= \sum_{i=1}^{s}\left(
+   \frac{\partial^2 f}{\partial\lambda\partial q^i}\frac{\partial g}{\partial p_i}
+ + \frac{\partial f}{\partial q^i}\frac{\partial^2 g}{\partial\lambda\partial p_i}
+ - \frac{\partial^2 f}{\partial\lambda\partial p_i}\frac{\partial g}{\partial q^i}
+ - \frac{\partial f}{\partial p_i}\frac{\partial^2 g}{\partial\lambda\partial q^i}
+\right) \\
+&= \sum_{i=1}^{s}\left(
+   \frac{\partial}{\partial q^i}\!\left(\frac{\partial f}{\partial\lambda}\right)\frac{\partial g}{\partial p_i}
+ - \frac{\partial}{\partial p_i}\!\left(\frac{\partial f}{\partial\lambda}\right)\frac{\partial g}{\partial q^i}
+\right) \\
+&\quad + \sum_{i=1}^{s}\left(
+   \frac{\partial f}{\partial q^i}\frac{\partial}{\partial p_i}\!\left(\frac{\partial g}{\partial\lambda}\right)
+ - \frac{\partial f}{\partial p_i}\frac{\partial}{\partial q^i}\!\left(\frac{\partial g}{\partial\lambda}\right)
+\right) \\
+&= \left[\frac{\partial f}{\partial\lambda},g\right] + \left[f,\frac{\partial g}{\partial\lambda}\right].
+\end{aligned}
+\]
+\end{enumerate}
+以上四条性质均证毕。
+\end{solution}
+
+% source: PDF p.285; original 14.4
+\begin{problem}{习题 14-4}{hw-14-4}
+若 $f_i$（$i=1,2,\ldots,n$）为相空间中的函数，$F=F(f_i)$ 和 $G=G(f_i)$ 为复合函数。证明复合函数的泊松括号满足
+\[
+\begin{aligned}
+[F,G]&=\sum_{i=1}^n\frac{\partial F}{\partial f_i}[f_i,G]
+=\sum_{j=1}^n\frac{\partial G}{\partial f_j}[F,f_j]\\
+&=\sum_{i=1}^n\sum_{j=1}^n
+\frac{\partial F}{\partial f_i}\frac{\partial G}{\partial f_j}[f_i,f_j].
+\end{aligned}
+\]
+\end{problem}
+\begin{solution}
+采用相空间坐标 $\xi^\alpha=(q^1,\ldots,q^s,p_1,\ldots,p_s)$ 及辛矩阵 $\omega^{\alpha\beta}$，泊松括号写作
+\[
+[F,G] = \omega^{\alpha\beta}\frac{\partial F}{\partial \xi^\alpha}\frac{\partial G}{\partial \xi^\beta}.
+\]
+对复合函数 $F=F(f_1,\ldots,f_n)$ 和 $G=G(f_1,\ldots,f_n)$ 应用多元链式求导法则：
+\[
+\frac{\partial F}{\partial \xi^\alpha} = \sum_{i=1}^{n}\frac{\partial F}{\partial f_i}\frac{\partial f_i}{\partial \xi^\alpha}, \qquad
+\frac{\partial G}{\partial \xi^\beta} = \sum_{j=1}^{n}\frac{\partial G}{\partial f_j}\frac{\partial f_j}{\partial \xi^\beta}.
+\]
+
+先将 $\frac{\partial F}{\partial \xi^\alpha}$ 代入 $[F,G]$，交换有限求和次序得
+\[
+[F,G] = \omega^{\alpha\beta}\left(\sum_{i=1}^{n}\frac{\partial F}{\partial f_i}\frac{\partial f_i}{\partial \xi^\alpha}\right)\frac{\partial G}{\partial \xi^\beta}
+      = \sum_{i=1}^{n}\frac{\partial F}{\partial f_i}\left(\omega^{\alpha\beta}\frac{\partial f_i}{\partial \xi^\alpha}\frac{\partial G}{\partial \xi^\beta}\right)
+      = \sum_{i=1}^{n}\frac{\partial F}{\partial f_i}[f_i,G].
+\]
+
+再将 $\frac{\partial G}{\partial \xi^\beta}$ 代入 $[F,G]$ 得
+\[
+[F,G] = \omega^{\alpha\beta}\frac{\partial F}{\partial \xi^\alpha}\left(\sum_{j=1}^{n}\frac{\partial G}{\partial f_j}\frac{\partial f_j}{\partial \xi^\beta}\right)
+      = \sum_{j=1}^{n}\frac{\partial G}{\partial f_j}\left(\omega^{\alpha\beta}\frac{\partial F}{\partial \xi^\alpha}\frac{\partial f_j}{\partial \xi^\beta}\right)
+      = \sum_{j=1}^{n}\frac{\partial G}{\partial f_j}[F,f_j].
+\]
+
+最后将上述第二式用于第一式中的 $[f_i,G]$，即得
+\[
+[F,G] = \sum_{i=1}^{n}\frac{\partial F}{\partial f_i}\left(\sum_{j=1}^{n}\frac{\partial G}{\partial f_j}[f_i,f_j]\right)
+      = \sum_{i=1}^{n}\sum_{j=1}^{n}\frac{\partial F}{\partial f_i}\frac{\partial G}{\partial f_j}[f_i,f_j].
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.285; original 14.5
+\begin{problem}{习题 14-5}{hw-14-5}
+对相空间上任意函数 $F$，定义算符 $\widehat F$，使得作用于任意相空间函数 $f$，都有 $\widehat Ff\equiv[f,F]$。证明泊松括号的雅可比恒等式可以写成等价形式
+\[
+\widehat F\widehat G-\widehat G\widehat F=\widehat{[F,G]},
+\]
+其中 $F,G$ 为任意相空间函数，$[F,G]$ 为两者的泊松括号。（提示：将其作用于任意相空间函数 $f$。）\par
+{\small 本题按原书抄录，原式的符号请结合算符定义核对。}
+\end{problem}
+\begin{solution}
+将算符 $\widehat F\widehat G-\widehat G\widehat F$ 作用于任意相空间函数 $f$ 上。根据题设定义 $\widehat F f\equiv[f,F]$：
+\[
+\begin{aligned}
+(\widehat F\widehat G-\widehat G\widehat F)f
+&= \widehat F(\widehat G f) - \widehat G(\widehat F f) \\
+&= \widehat F([f,G]) - \widehat G([f,F]) \\
+&= [[f,G],F] - [[f,F],G].
+\end{aligned}
+\]
+由泊松括号的雅可比恒等式：
+\[
+[[f,G],F] + [[G,F],f] + [[F,f],G] = 0.
+\]
+利用反对称性 $[[F,f],G]=-[[f,F],G]$ 以及 $-[[G,F],f]=[[F,G],f]=-[f,[F,G]]$，整理得
+\[
+[[f,G],F] - [[f,F],G] = -[[G,F],f] = [[F,G],f] = -[f,[F,G]] = -\widehat{[F,G]}f.
+\]
+由于 $f$ 为任意相空间函数，雅可比恒等式等价于算符关系
+\[
+\boxed{\widehat F\widehat G - \widehat G\widehat F = -\widehat{[F,G]} = \widehat{[G,F]}.}
+\]
+
+\textbf{注：}按题设定义 $\widehat F f\equiv[f,F]$，上式右端带有负号（例如取 $F=q^2,G=p,f=p$，有 $(\widehat F\widehat G-\widehat G\widehat F)p = 0 - [-2q,p] = 2$，而 $[F,G]=2q$，$\widehat{[F,G]}p = [p,2q] = -2$，确实满足 $(\widehat F\widehat G-\widehat G\widehat F)f=-\widehat{[F,G]}f$）。若改用相反的算符定义 $\widetilde F f\equiv[F,f]=-\widehat F f$，则有 $\widetilde F\widetilde G-\widetilde G\widetilde F=\widetilde{[F,G]}$（即原书所写的形式）。
+\end{solution}
+
+% source: PDF p.285; original 14.6
+\begin{problem}{习题 14-6}{hw-14-6}
+考虑任意同阶方阵 $A,B,C,\ldots$。
+\begin{enumerate}
+\item 证明矩阵对易子满足莱布尼茨规则，即 $[A,BC]=[A,B]C+B[A,C]$；
+\item 证明矩阵对易子满足雅可比恒等式，即
+\[
+[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0.
+\]
+\end{enumerate}
+\end{problem}
+\begin{solution}
+矩阵对易子定义为 $[X,Y]\equiv XY-YX$。证明仅需利用矩阵乘法的结合律与分配律。
+
+\begin{enumerate}
+\item \textbf{莱布尼茨规则}：在 $[A,BC]$ 中加入并减去 $BAC$：
+\[
+\begin{aligned}
+[A,BC] &= ABC - BCA \\
+       &= (ABC - BAC) + (BAC - BCA) \\
+       &= (AB - BA)C + B(AC - CA) \\
+       &= [A,B]C + B[A,C].
+\end{aligned}
+\]
+
+\item \textbf{雅可比恒等式}：将三项双重对易子逐一展开：
+\[
+\begin{aligned}
+[A,[B,C]] &= A(BC-CB) - (BC-CB)A = ABC - ACB - BCA + CBA, \\
+[B,[C,A]] &= B(CA-AC) - (CA-AC)B = BCA - BAC - CAB + ACB, \\
+[C,[A,B]] &= C(AB-BA) - (AB-BA)C = CAB - CBA - ABC + BAC.
+\end{aligned}
+\]
+三式相加，所有 12 项两两抵消：
+\[
+\begin{aligned}
+[A,[B,C]]+[B,[C,A]]+[C,[A,B]]
+&= (ABC-ABC) + (-ACB+ACB) + (-BCA+BCA) \\
+&\quad + (CBA-CBA) + (-BAC+BAC) + (-CAB+CAB) = 0.
+\end{aligned}
+\]
+\end{enumerate}
+两式均证毕。
+\end{solution}
+
+% source: PDF p.285; original 14.7
+\begin{problem}{习题 14-7}{hw-14-7}
+利用泊松括号的性质和基本泊松括号：
+\begin{enumerate}
+\item 对于单自由度系统，计算 $\left[q^2+p^2,\frac{1}{q^2}+\frac{1}{p^2}\right]$；
+\item 对于双自由度系统，相空间坐标为 $\{q^1,q^2,p_1,p_2\}$，计算
+\[
+\left[q^1p_1^2+q^2p_2^2,q^1p_2+q^2p_1\right].
+\]
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+\item \textbf{单自由度系统}（$[q,p]=1$）：注意到 $[q^2,q^{-2}]=0$ 与 $[p^2,p^{-2}]=0$，并利用复合函数求导法则（习题 14-4）得
+\[
+[q,p^{-2}] = -2p^{-3}[q,p] = -\frac{2}{p^3}, \qquad
+[p,q^{-2}] = -2q^{-3}[p,q] = \frac{2}{q^3}.
+\]
+因此由双线性与莱布尼茨规则有
+\[
+\begin{aligned}
+\left[q^2+p^2,\frac{1}{q^2}+\frac{1}{p^2}\right]
+&= [q^2,p^{-2}] + [p^2,q^{-2}] \\
+&= 2q[q,p^{-2}] + 2p[p,q^{-2}] \\
+&= -\frac{4q}{p^3} + \frac{4p}{q^3} = \frac{4(p^4-q^4)}{q^3p^3}.
+\end{aligned}
+\]
+
+\item \textbf{双自由度系统}（$[q^i,p_j]=\delta^i_j$，$[q^i,q^j]=[p_i,p_j]=0$）：按双线性拆成四项，分别用莱布尼茨规则计算：
+\[
+\begin{aligned}
+[q^1p_1^2,q^1p_2] &= q^1[p_1^2,q^1]p_2 = q^1(2p_1[p_1,q^1])p_2 = -2q^1p_1p_2, \\
+[q^1p_1^2,q^2p_1] &= [q^1,p_1]q^2p_1^2 = q^2p_1^2, \\
+[q^2p_2^2,q^1p_2] &= [q^2,p_2]q^1p_2^2 = q^1p_2^2, \\
+[q^2p_2^2,q^2p_1] &= q^2[p_2^2,q^2]p_1 = q^2(2p_2[p_2,q^2])p_1 = -2q^2p_1p_2.
+\end{aligned}
+\]
+四项相加得
+\[
+\left[q^1p_1^2+q^2p_2^2,q^1p_2+q^2p_1\right]
+= q^2p_1^2 + q^1p_2^2 - 2p_1p_2(q^1+q^2).
+\]
+\end{enumerate}
+
+\textbf{最终结果}：
+\[
+\boxed{
+\text{(1)}\ \frac{4(p^4-q^4)}{q^3p^3},\qquad
+\text{(2)}\ q^2p_1^2 + q^1p_2^2 - 2p_1p_2(q^1+q^2).
+}
+\]
+\end{solution}
+
+% source: PDF p.285; original 14.8
+\begin{problem}{习题 14-8}{hw-14-8}
+某两自由度系统的哈密顿量为
+\[
+H(q^1,q^2,p_1,p_2)=q^1p_1-q^2p_2-a(q^1)^2+b(q^2)^2,
+\]
+其中 $a,b$ 是常数。
+\begin{enumerate}
+\item 利用泊松括号的性质和基本泊松括号，证明 $f_1=(p_1-aq^1)/q^2$、$f_2=q^1q^2$ 和 $f_3=q^1e^{-t}$ 是运动常数；
+\item 利用泊松定理，验证是否存在另外的独立运动常数；
+\item 若找到第四个独立运动常数 $f_4$，将哈密顿正则方程的通解用这四个运动常数表示出来。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+先计算基本变量与哈密顿量 $H=q^1p_1-q^2p_2-a(q^1)^2+b(q^2)^2$ 的泊松括号：
+\[
+\begin{aligned}
+[q^1,H] &= q^1, & [q^2,H] &= -q^2, \\
+[p_1,H] &= -p_1+2aq^1, & [p_2,H] &= p_2-2bq^2.
+\end{aligned}
+\]
+
+\begin{enumerate}
+\item \textbf{证明 $f_1,f_2,f_3$ 是运动常数}：
+\begin{itemize}
+\item 对 $f_1=(p_1-aq^1)/q^2$（不显含时间，假定 $q^2\neq0$），先有
+\[
+[p_1-aq^1,H] = (-p_1+2aq^1) - aq^1 = -(p_1-aq^1).
+\]
+再由莱布尼茨规则得
+\[
+\frac{df_1}{dt} = [f_1,H] = \frac{[p_1-aq^1,H]}{q^2} - \frac{p_1-aq^1}{(q^2)^2}[q^2,H]
+= -\frac{p_1-aq^1}{q^2} + \frac{p_1-aq^1}{q^2} = 0.
+\]
+\item 对 $f_2=q^1q^2$（不显含时间）：
+\[
+\frac{df_2}{dt} = [q^1q^2,H] = [q^1,H]q^2 + q^1[q^2,H] = q^1q^2 - q^1q^2 = 0.
+\]
+\item 对 $f_3=q^1e^{-t}$（显含时间）：
+\[
+\frac{df_3}{dt} = \frac{\partial f_3}{\partial t} + [f_3,H] = -q^1e^{-t} + e^{-t}[q^1,H] = -q^1e^{-t} + q^1e^{-t} = 0.
+\]
+\end{itemize}
+因此 $f_1,f_2,f_3$ 均为系统的运动常数。
+
+\item \textbf{利用泊松定理检验}：计算三者两两之间的泊松括号：
+\[
+\begin{aligned}
+[f_1,f_2] &= \left[\frac{p_1-aq^1}{q^2},q^1q^2\right] = \frac{1}{q^2}[p_1,q^1]q^2 = -1, \\
+[f_2,f_3] &= [q^1q^2,q^1e^{-t}] = 0, \\
+[f_1,f_3] &= \left[\frac{p_1-aq^1}{q^2},q^1e^{-t}\right] = \frac{e^{-t}}{q^2}[p_1,q^1] = -\frac{e^{-t}}{q^2} = -\frac{f_3}{f_2}.
+\end{aligned}
+\]
+所有结果均为常数或 $f_2,f_3$ 的函数，因此\textbf{不能通过泊松定理从 $f_1,f_2,f_3$ 中生成新的独立运动常数}。
+
+\item \textbf{寻找第四个独立运动常数 $f_4$ 并写出正则方程通解}：
+系统哈密顿量 $H$ 不显含时间，本身就是一个运动常数。注意到 $f_1,f_2,f_3$ 均不含 $p_2$，而 $H$ 含 $-q^2p_2$ 项，故取 $f_4 = H$，则 $f_1,f_2,f_3,f_4$ 函数独立（在 $q^1,q^2\neq0$ 区域内可唯一反解全部四个正则变量）。
+
+由 $f_1,f_2,f_3,f_4$ 逐一反解：
+\begin{itemize}
+\item 由 $f_3=q^1e^{-t}$ 得 $q^1(t) = f_3 e^t$；
+\item 由 $f_2=q^1q^2$ 得 $q^2(t) = \dfrac{f_2}{f_3}e^{-t}$；
+\item 由 $f_1=(p_1-aq^1)/q^2$ 得
+\[
+p_1(t) = aq^1 + f_1q^2 = af_3 e^t + \frac{f_1f_2}{f_3}e^{-t};
+\]
+\item 将 $H=q^1(p_1-aq^1)-q^2(p_2-bq^2)=f_1f_2-q^2(p_2-bq^2)=f_4$ 反解出 $p_2$：
+\[
+p_2(t) = bq^2 + \frac{f_1f_2-f_4}{q^2} = \frac{bf_2}{f_3}e^{-t} + \frac{f_3(f_1f_2-f_4)}{f_2}e^t.
+\]
+\end{itemize}
+（亦可选取等价的第四个独立运动常数 $f_4'=(p_2-bq^2)/q^1=f_1-f_4/f_2$，此时 $p_2(t)=\frac{bf_2}{f_3}e^{-t}+f_4'f_3 e^t$。）
+\end{enumerate}
+
+\textbf{正则方程通解}（取 $f_4=H$，$f_2,f_3\neq0$）：
+\[
+\boxed{
+\begin{aligned}
+q^1(t) &= f_3 e^t, & q^2(t) &= \frac{f_2}{f_3}e^{-t}, \\
+p_1(t) &= af_3 e^t + \frac{f_1f_2}{f_3}e^{-t}, &
+p_2(t) &= \frac{bf_2}{f_3}e^{-t} + \frac{f_3(f_1f_2-f_4)}{f_2}e^t.
+\end{aligned}
+}
+\]
+直接求导可验证四式均满足 $\dot q^1=q^1$、$\dot q^2=-q^2$、$\dot p_1=-p_1+2aq^1$、$\dot p_2=p_2-2bq^2$。
+\end{solution}
+
+% source: PDF p.285; original 14.9
+\begin{problem}{习题 14-9}{hw-14-9}
+已知三维欧氏空间中角动量在直角坐标下的分量形式为
+\[
+J_1=x^2p_3-x^3p_2,\quad J_2=x^3p_1-x^1p_3,\quad J_3=x^1p_2-x^2p_1.
+\]
+利用泊松括号的性质和基本泊松括号具体验证：（1）$[J_1,J_2]=J_3$、$[J_2,J_3]=J_1$ 和 $[J_3,J_1]=J_2$；（2）$[J_i,J^2]=0$，其中 $J^2=J_1^2+J_2^2+J_3^2$。
+\end{problem}
+\begin{solution}
+直角坐标下的基本泊松括号为 $[x^i,p_j]=\delta^i_j$，$[x^i,x^j]=[p_i,p_j]=0$。
+
+\textbf{（1）验证角动量分量之间的泊松括号。}
+\[
+\begin{aligned}
+[J_1,J_2] &= [x^2p_3-x^3p_2,\,x^3p_1-x^1p_3] \\
+          &= [x^2p_3,x^3p_1] - [x^2p_3,x^1p_3] - [x^3p_2,x^3p_1] + [x^3p_2,x^1p_3] \\
+          &= x^2[p_3,x^3]p_1 - 0 - 0 + x^1[x^3,p_3]p_2 \\
+          &= -x^2p_1 + x^1p_2 = J_3.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+[J_2,J_3] &= [x^3p_1-x^1p_3,\,x^1p_2-x^2p_1] \\
+          &= [x^3p_1,x^1p_2] + [x^1p_3,x^2p_1] \\
+          &= x^3[p_1,x^1]p_2 + x^2[x^1,p_1]p_3 \\
+          &= -x^3p_2 + x^2p_3 = J_1.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+[J_3,J_1] &= [x^1p_2-x^2p_1,\,x^2p_3-x^3p_2] \\
+          &= [x^1p_2,x^2p_3] + [x^2p_1,x^3p_2] \\
+          &= x^1[p_2,x^2]p_3 + x^3[x^2,p_2]p_1 \\
+          &= -x^1p_3 + x^3p_1 = J_2.
+\end{aligned}
+\]
+三式合写为 $[J_i,J_j]=\epsilon_{ijk}J_k$。
+
+\textbf{（2）验证 $[J_i,J^2]=0$。}
+利用双线性与莱布尼茨规则 $[J_i,J_j^2]=2J_j[J_i,J_j]$，并代入（1）的结果逐一验证：
+\[
+\begin{aligned}
+[J_1,J^2] &= [J_1,J_1^2] + [J_1,J_2^2] + [J_1,J_3^2] \\
+          &= 0 + 2J_2[J_1,J_2] + 2J_3[J_1,J_3] = 2J_2J_3 + 2J_3(-J_2) = 0, \\
+[J_2,J^2] &= 2J_1[J_2,J_1] + 0 + 2J_3[J_2,J_3] = 2J_1(-J_3) + 2J_3J_1 = 0, \\
+[J_3,J^2] &= 2J_1[J_3,J_1] + 2J_2[J_3,J_2] + 0 = 2J_1J_2 + 2J_2(-J_1) = 0.
+\end{aligned}
+\]
+（用指标记号简洁地写为 $[J_i,J^2]=2J_j[J_i,J_j]=2\epsilon_{ijk}J_jJ_k=0$，因 $\epsilon_{ijk}$ 关于 $j,k$ 反对称而 $J_jJ_k$ 对称。）
+
+\[
+\boxed{[J_1,J_2]=J_3,\quad [J_2,J_3]=J_1,\quad [J_3,J_1]=J_2;\qquad [J_i,J^2]=0.}
+\]
+\end{solution}
+
+% source: PDF p.285; original 14.10
+\begin{problem}{习题 14-10}{hw-14-10}
+开普勒问题的哈密顿量为
+\[
+H=\frac{\vec p^{\,2}}{2m}-\frac{\alpha}{r},\qquad r=|\vec x|,
+\]
+角动量 $\vec J=\vec x\times\vec p$，LRL 矢量为
+\[
+\vec A=\vec p\times\vec J-\frac{\alpha m}{r}\vec x.
+\]
+证明：（1）$[A_i,H]=0$；（2）$[A_i,A_j]=-2mH\epsilon_{ijk}J_k$。
+\end{problem}
+\begin{solution}
+在三维直角坐标下，上下指标不作区分，采用爱因斯坦求和约定。基本泊松括号为 $[x_i,p_j]=\delta_{ij}$。先准备几组常用恒等式：
+\[
+\begin{aligned}
+[p_i,r] &= -\frac{\partial r}{\partial x_i} = -\frac{x_i}{r}, &
+\left[p_i,\frac{1}{r}\right] &= -\frac{\partial(r^{-1})}{\partial x_i} = \frac{x_i}{r^3}, \\
+\left[p_m,\frac{x_j}{r}\right] &= -\frac{\partial}{\partial x_m}\!\left(\frac{x_j}{r}\right) = -\frac{\delta_{mj}}{r}+\frac{x_mx_j}{r^3}, &
+[J_i,J_j] &= \epsilon_{ijk}J_k, \\
+[J_i,x_j] &= \epsilon_{ijk}x_k, &
+[J_i,p_j] &= \epsilon_{ijk}p_k, \\
+[J_i,r] &= 0, & [J_i,H] &= 0.
+\end{aligned}
+\]
+其中 $[J_i,x_j]=\epsilon_{imn}x_m[p_n,x_j]=-\epsilon_{imj}x_m=\epsilon_{ijm}x_m$，同理可得 $[J_i,p_j]=\epsilon_{ijk}p_k$，从而标量 $r,\vec p^{\,2},H$ 与 $J_i$ 的泊松括号均为零。
+
+将 LRL 矢量写为 $A_i = B_i + C_i$，其中
+\[
+B_i = (\vec p\times\vec J)_i = \epsilon_{imn}p_mJ_n, \qquad
+C_i = -\frac{\alpha m}{r}x_i.
+\]
+
+\textbf{（1）证明 $[A_i,H]=0$。}
+首先利用 $[J_n,H]=0$ 计算 $[B_i,H]$：
+\[
+[B_i,H] = \epsilon_{imn}[p_m,H]J_n = \epsilon_{imn}\left(-\alpha\left[p_m,\frac{1}{r}\right]\right)J_n = -\frac{\alpha}{r^3}\epsilon_{imn}x_mJ_n.
+\]
+而
+\[
+\epsilon_{imn}x_mJ_n = \epsilon_{imn}\epsilon_{nkl}x_mx_kp_l = (\delta_{ik}\delta_{ml}-\delta_{il}\delta_{mk})x_mx_kp_l = x_i(\vec x\cdot\vec p) - r^2p_i,
+\]
+所以
+\[
+[B_i,H] = \frac{\alpha}{r}p_i - \frac{\alpha(\vec x\cdot\vec p)}{r^3}x_i.
+\]
+其次计算 $[C_i,H]$：
+\[
+[C_i,H] = -\alpha m\left[\frac{x_i}{r},\frac{p_kp_k}{2m}\right] = -\alpha p_k\left[\frac{x_i}{r},p_k\right] = -\alpha p_k\left(\frac{\delta_{ik}}{r}-\frac{x_ix_k}{r^3}\right) = -\frac{\alpha}{r}p_i + \frac{\alpha(\vec x\cdot\vec p)}{r^3}x_i.
+\]
+两式相加即得
+\[
+[A_i,H] = [B_i,H] + [C_i,H] = 0.
+\]
+
+\textbf{（2）证明 $[A_i,A_j]=-2mH\epsilon_{ijk}J_k$。}
+展开为
+\[
+[A_i,A_j] = [B_i,B_j] + [B_i,C_j] + [C_i,B_j] + [C_i,C_j].
+\]
+由于 $C_i$ 仅依赖于坐标 $\vec x$，有 $[C_i,C_j]=0$。
+
+先计算 $[B_i,B_j]$。由于 $\vec B$ 在转动生成元 $\vec J$ 下按矢量变换，有 $[J_n,B_j]=\epsilon_{njk}B_k$；又计算
+\[
+[p_m,B_j] = \epsilon_{jrs}p_r[p_m,J_s] = -\epsilon_{jrs}\epsilon_{smt}p_rp_t = -(\delta_{jm}\delta_{rt}-\delta_{jt}\delta_{rm})p_rp_t = p_jp_m - \vec p^{\,2}\delta_{jm}.
+\]
+于是
+\[
+\begin{aligned}
+[B_i,B_j] &= \epsilon_{imn}[p_m,B_j]J_n + \epsilon_{imn}p_m[J_n,B_j] \\
+          &= \epsilon_{imn}(p_jp_m-\vec p^{\,2}\delta_{jm})J_n + \epsilon_{imn}\epsilon_{njk}p_mB_k \\
+          &= p_jB_i - \vec p^{\,2}\epsilon_{ijn}J_n + (\delta_{ij}\delta_{mk}-\delta_{ik}\delta_{mj})p_mB_k \\
+          &= p_jB_i - \vec p^{\,2}\epsilon_{ijn}J_n + \delta_{ij}(\vec p\cdot\vec B) - p_jB_i.
+\end{aligned}
+\]
+注意到 $\vec p\cdot\vec B=\vec p\cdot(\vec p\times\vec J)=0$，且 $p_jB_i$ 相互抵消，故
+\[
+[B_i,B_j] = -\vec p^{\,2}\epsilon_{ijk}J_k.
+\]
+
+再计算交叉项 $[B_i,C_j]$：
+\[
+\begin{aligned}
+[B_i,C_j] &= -\alpha m\epsilon_{imn}\left(\left[p_m,\frac{x_j}{r}\right]J_n + p_m\left[J_n,\frac{x_j}{r}\right]\right) \\
+          &= -\alpha m\epsilon_{imn}\left(-\frac{\delta_{mj}}{r}+\frac{x_mx_j}{r^3}\right)J_n - \frac{\alpha m}{r}\epsilon_{imn}\epsilon_{njk}p_mx_k \\
+          &= \frac{\alpha m}{r}\epsilon_{ijn}J_n - \frac{\alpha m}{r^3}x_j(\epsilon_{imn}x_mJ_n) - \frac{\alpha m}{r}(\delta_{ij}\delta_{mk}-\delta_{ik}\delta_{mj})p_mx_k \\
+          &= \frac{\alpha m}{r}\epsilon_{ijn}J_n - \frac{\alpha m}{r^3}x_j\bigl(x_i(\vec x\cdot\vec p)-r^2p_i\bigr) - \frac{\alpha m}{r}\delta_{ij}(\vec x\cdot\vec p) + \frac{\alpha m}{r}x_ip_j \\
+          &= \frac{\alpha m}{r}\epsilon_{ijn}J_n - \frac{\alpha m(\vec x\cdot\vec p)}{r^3}x_ix_j - \frac{\alpha m(\vec x\cdot\vec p)}{r}\delta_{ij} + \frac{\alpha m}{r}(x_ip_j+x_jp_i).
+\end{aligned}
+\]
+注意上式右端后三项关于指标 $(i,j)$ 完全对称，而第一项反对称。因此
+\[
+[B_i,C_j] + [C_i,B_j] = [B_i,C_j] - [B_j,C_i] = \frac{2\alpha m}{r}\epsilon_{ijk}J_k.
+\]
+
+最后将各部分相加：
+\[
+[A_i,A_j] = \left(-\vec p^{\,2} + \frac{2\alpha m}{r}\right)\epsilon_{ijk}J_k
+          = -2m\left(\frac{\vec p^{\,2}}{2m}-\frac{\alpha}{r}\right)\epsilon_{ijk}J_k
+          = -2mH\epsilon_{ijk}J_k.
+\]
+\[
+\boxed{[A_i,H]=0,\qquad [A_i,A_j]=-2mH\epsilon_{ijk}J_k.}
+\]
+证毕。
+\end{solution}
+
+% source: PDF p.285; original 14.11
+\begin{problem}{习题 14-11}{hw-14-11}
+已知一维谐振子的哈密顿量为 $H=p^2/(2m)+m\omega^2q^2/2$，假设初始条件 $q(0)=q_0$ 和 $p(0)=p_0$ 已知。利用时间演化算符
+\[
+f(t)=e^{t\widehat H_{\mathrm{cl}}}f(0),\qquad \widehat H_{\mathrm{cl}}f=[f,H],
+\]
+和三角函数的泰勒展开，求 $q(t)$ 和 $p(t)$ 的具体形式。
+\end{problem}
+\begin{solution}
+首先计算 $\widehat H_{\mathrm{cl}}$ 作用于 $q$ 和 $p$ 的结果：
+\[
+\widehat H_{\mathrm{cl}} q = [q,H] = \frac{\partial H}{\partial p} = \frac{p}{m}, \qquad
+\widehat H_{\mathrm{cl}} p = [p,H] = -\frac{\partial H}{\partial q} = -m\omega^2 q.
+\]
+再作用一次得
+\[
+\widehat H_{\mathrm{cl}}^2 q = \frac{1}{m}\widehat H_{\mathrm{cl}} p = -\omega^2 q, \qquad
+\widehat H_{\mathrm{cl}}^2 p = -m\omega^2\widehat H_{\mathrm{cl}} q = -\omega^2 p.
+\]
+由此归纳可得，对任意非负整数 $k=0,1,2,\ldots$：
+\[
+\begin{aligned}
+\widehat H_{\mathrm{cl}}^{2k} q &= (-1)^k \omega^{2k} q, &
+\widehat H_{\mathrm{cl}}^{2k+1} q &= (-1)^k \omega^{2k}\frac{p}{m} = (-1)^k \omega^{2k+1}\frac{p}{m\omega}, \\
+\widehat H_{\mathrm{cl}}^{2k} p &= (-1)^k \omega^{2k} p, &
+\widehat H_{\mathrm{cl}}^{2k+1} p &= -(-1)^k \omega^{2k+1} m\omega q.
+\end{aligned}
+\]
+
+将时间演化算符 $e^{t\widehat H_{\mathrm{cl}}}$ 展开为幂级数并按偶次与奇次分组，作用在 $q$ 上并代入初值 $q(0)=q_0,p(0)=p_0$ 得
+\[
+\begin{aligned}
+q(t) &= \left.\left(\sum_{k=0}^{\infty}\frac{t^{2k}}{(2k)!}\widehat H_{\mathrm{cl}}^{2k}q
+      + \sum_{k=0}^{\infty}\frac{t^{2k+1}}{(2k+1)!}\widehat H_{\mathrm{cl}}^{2k+1}q\right)\right|_{q=q_0,\,p=p_0} \\
+     &= q_0\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k}}{(2k)!}
+      + \frac{p_0}{m\omega}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k+1}}{(2k+1)!} \\
+     &= q_0\cos(\omega t) + \frac{p_0}{m\omega}\sin(\omega t).
+\end{aligned}
+\]
+同理，作用在 $p$ 上得
+\[
+\begin{aligned}
+p(t) &= p_0\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k}}{(2k)!}
+      - m\omega q_0\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k+1}}{(2k+1)!} \\
+     &= p_0\cos(\omega t) - m\omega q_0\sin(\omega t).
+\end{aligned}
+\]
+
+\textbf{最终结果}：
+\[
+\boxed{q(t) = q_0\cos(\omega t) + \frac{p_0}{m\omega}\sin(\omega t),\qquad
+p(t) = p_0\cos(\omega t) - m\omega q_0\sin(\omega t).}
+\]
+\end{solution}
+
+% source: PDF p.285; original 14.12
+\begin{problem}{习题 14-12}{hw-14-12}
+已知质量为 $m$、带电荷 $e$ 的粒子在均匀磁场中的哈密顿量为
+\[
+H=\frac{1}{2m}\left(\vec p-\frac ec\vec A\right)^2,
+\]
+其中 $\vec p=\{p_x,p_y,p_z\}$ 为粒子的动量，$\vec A$ 为矢势，$c$ 为光速。
+\begin{enumerate}
+\item 证明矢势 $\vec A=\tfrac12\vec B\times\vec x$ 对应 $z$ 轴方向的均匀磁场 $\vec B=B\vec e_z$；
+\item 求粒子哈密顿量的具体形式；
+\item 利用时间演化算符 $f(t)=e^{t\widehat H_{\mathrm{cl}}}f(0)$，其中 $\widehat H_{\mathrm{cl}}f=[f,H]$，和三角函数的泰勒展开，求粒子空间坐标 $x(t),y(t),z(t)$ 的具体形式。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+\item \textbf{验证矢势对应的磁场}：将 $\vec B=B\vec e_z$ 与 $\vec x=x\vec e_x+y\vec e_y+z\vec e_z$ 代入得
+\[
+\vec A = \frac12\vec B\times\vec x = \frac B2\bigl(-y\vec e_x + x\vec e_y\bigr).
+\]
+取旋度：
+\[
+\nabla\times\vec A = \begin{vmatrix}
+\vec e_x & \vec e_y & \vec e_z \\
+\partial_x & \partial_y & \partial_z \\
+-\frac B2 y & \frac B2 x & 0
+\end{vmatrix}
+= \left(\frac B2 - \left(-\frac B2\right)\right)\vec e_z = B\vec e_z.
+\]
+证毕。
+
+\item \textbf{哈密顿量的具体形式}：定义回旋频率 $\omega_c = \dfrac{eB}{mc}$。将 $\vec A=\left(-\frac B2 y,\frac B2 x,0\right)$ 代入哈密顿量得
+\[
+\begin{aligned}
+H &= \frac{1}{2m}\left[\left(p_x+\frac{eB}{2c}y\right)^2 + \left(p_y-\frac{eB}{2c}x\right)^2 + p_z^2\right] \\
+  &= \frac{1}{2m}\left[\left(p_x+\frac12 m\omega_c y\right)^2 + \left(p_y-\frac12 m\omega_c x\right)^2 + p_z^2\right] \\
+  &= \frac{p_x^2+p_y^2+p_z^2}{2m} + \frac18 m\omega_c^2(x^2+y^2) - \frac12\omega_c(xp_y-yp_x).
+\end{aligned}
+\]
+
+\item \textbf{用时间演化算符求解 $x(t),y(t),z(t)$}：引入机械动量 $\vec\pi = \vec p - \frac ec\vec A$，即
+\[
+\pi_x = p_x + \frac12 m\omega_c y, \qquad
+\pi_y = p_y - \frac12 m\omega_c x, \qquad
+\pi_z = p_z,
+\]
+此时 $H = \frac{1}{2m}(\pi_x^2+\pi_y^2+\pi_z^2)$。计算机械动量之间的泊松括号：
+\[
+[\pi_x,\pi_y] = \left[p_x+\frac12 m\omega_c y,\,p_y-\frac12 m\omega_c x\right]
+              = -\frac12 m\omega_c[p_x,x] + \frac12 m\omega_c[y,p_y] = m\omega_c,
+\]
+且 $[\pi_x,\pi_z]=[\pi_y,\pi_z]=0$。由此得 $\widehat H_{\mathrm{cl}}$ 对机械动量与坐标的作用：
+\[
+\widehat H_{\mathrm{cl}}\pi_x = [\pi_x,H] = \frac{\pi_y}{m}[\pi_x,\pi_y] = \omega_c\pi_y,\qquad
+\widehat H_{\mathrm{cl}}\pi_y = [\pi_y,H] = \frac{\pi_x}{m}[\pi_y,\pi_x] = -\omega_c\pi_x,\qquad
+\widehat H_{\mathrm{cl}}\pi_z = 0,
+\]
+\[
+\widehat H_{\mathrm{cl}}x = \frac{\pi_x}{m},\qquad
+\widehat H_{\mathrm{cl}}y = \frac{\pi_y}{m},\qquad
+\widehat H_{\mathrm{cl}}z = \frac{\pi_z}{m}.
+\]
+对 $z$ 有 $\widehat H_{\mathrm{cl}}^n z=0$（$n\ge2$），故直接得
+\[
+z(t) = z_0 + \frac{p_{z0}}{m}t.
+\]
+对 $\pi_x,\pi_y$ 有 $\widehat H_{\mathrm{cl}}^2\pi_x=-\omega_c^2\pi_x$、$\widehat H_{\mathrm{cl}}^2\pi_y=-\omega_c^2\pi_y$，于是对任意非负整数 $k=0,1,2,\ldots$：
+\[
+\begin{aligned}
+\widehat H_{\mathrm{cl}}^{2k+1} x &= \frac{1}{m}(-1)^k\omega_c^{2k}\pi_x, &
+\widehat H_{\mathrm{cl}}^{2k+2} x &= \frac{1}{m}(-1)^k\omega_c^{2k+1}\pi_y, \\
+\widehat H_{\mathrm{cl}}^{2k+1} y &= \frac{1}{m}(-1)^k\omega_c^{2k}\pi_y, &
+\widehat H_{\mathrm{cl}}^{2k+2} y &= -\frac{1}{m}(-1)^k\omega_c^{2k+1}\pi_x.
+\end{aligned}
+\]
+代入 $e^{t\widehat H_{\mathrm{cl}}}=\sum_{n=0}^{\infty}\frac{t^n}{n!}\widehat H_{\mathrm{cl}}^n$ 并利用三角函数泰勒展开 $\sin u=\sum_{k=0}^\infty\frac{(-1)^k u^{2k+1}}{(2k+1)!}$ 与 $1-\cos u=\sum_{k=0}^\infty\frac{(-1)^k u^{2k+2}}{(2k+2)!}$：
+\[
+\begin{aligned}
+x(t) &= x_0 + \frac{\pi_{x0}}{m\omega_c}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega_c t)^{2k+1}}{(2k+1)!}
+      + \frac{\pi_{y0}}{m\omega_c}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega_c t)^{2k+2}}{(2k+2)!} \\
+     &= x_0 + \frac{\pi_{x0}}{m\omega_c}\sin(\omega_c t) + \frac{\pi_{y0}}{m\omega_c}\bigl(1-\cos(\omega_c t)\bigr), \\
+y(t) &= y_0 + \frac{\pi_{y0}}{m\omega_c}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega_c t)^{2k+1}}{(2k+1)!}
+      - \frac{\pi_{x0}}{m\omega_c}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega_c t)^{2k+2}}{(2k+2)!} \\
+     &= y_0 + \frac{\pi_{y0}}{m\omega_c}\sin(\omega_c t) - \frac{\pi_{x0}}{m\omega_c}\bigl(1-\cos(\omega_c t)\bigr).
+\end{aligned}
+\]
+\end{enumerate}
+
+\textbf{最终结果}（记初始时刻坐标与正则动量为 $x_0,y_0,z_0$ 与 $p_{x0},p_{y0},p_{z0}$，且 $\omega_c=\frac{eB}{mc}$，$\pi_{x0}=p_{x0}+\frac12 m\omega_c y_0$，$\pi_{y0}=p_{y0}-\frac12 m\omega_c x_0$）：
+\[
+\boxed{
+\begin{aligned}
+x(t) &= x_0 + \frac{\pi_{x0}}{m\omega_c}\sin(\omega_c t) + \frac{\pi_{y0}}{m\omega_c}\bigl(1-\cos(\omega_c t)\bigr), \\
+y(t) &= y_0 + \frac{\pi_{y0}}{m\omega_c}\sin(\omega_c t) - \frac{\pi_{x0}}{m\omega_c}\bigl(1-\cos(\omega_c t)\bigr), \\
+z(t) &= z_0 + \frac{p_{z0}}{m}t.
+\end{aligned}
+}
+\]
+粒子在垂直于磁场的 $xy$ 平面内作半径 $R=\frac{\sqrt{\pi_{x0}^2+\pi_{y0}^2}}{m|\omega_c|}$ 的匀速圆周运动，同时沿 $z$ 轴作匀速直线运动，合成轨迹为螺旋线。
+\end{solution}
+
+% source: PDF p.285; original 14.13
+\begin{problem}{习题 14-13}{hw-14-13}
+力学量的演化方程可改写成
+\[
+\left[\frac{d}{dt}-\widehat H_{\mathrm{cl}}\right]f(t)=0,\qquad
+\widehat H_{\mathrm{cl}}f=[f,H].
+\]
+定义 $\widehat U_{\mathrm{cl}}(t,t_0)=\Theta(t-t_0)e^{(t-t_0)\widehat H_{\mathrm{cl}}}$，其中 $\Theta(t-t_0)$ 为 Heaviside 阶跃函数。证明
+\[
+\left[\frac{d}{dt}-\widehat H_{\mathrm{cl}}\right]\widehat U_{\mathrm{cl}}(t,t_0)=\delta(t-t_0),
+\]
+即 $\widehat U_{\mathrm{cl}}$ 是 $f$ 的方程的格林函数。
+\end{problem}
+\begin{solution}
+在广义函数意义下，Heaviside 阶跃函数的导数为狄拉克 $\delta$ 函数：
+\[
+\frac{d}{dt}\Theta(t-t_0) = \delta(t-t_0).
+\]
+这里假定哈密顿量 $H$ 不显含时间，因此算符 $\widehat H_{\mathrm{cl}}$ 与时间 $t$ 无关，且满足
+\[
+\frac{d}{dt}e^{(t-t_0)\widehat H_{\mathrm{cl}}} = \widehat H_{\mathrm{cl}}e^{(t-t_0)\widehat H_{\mathrm{cl}}}.
+\]
+对 $\widehat U_{\mathrm{cl}}(t,t_0)=\Theta(t-t_0)e^{(t-t_0)\widehat H_{\mathrm{cl}}}$ 求时间导数并应用乘积法则：
+\[
+\begin{aligned}
+\frac{d}{dt}\widehat U_{\mathrm{cl}}(t,t_0)
+&= \left[\frac{d}{dt}\Theta(t-t_0)\right]e^{(t-t_0)\widehat H_{\mathrm{cl}}}
+ + \Theta(t-t_0)\frac{d}{dt}e^{(t-t_0)\widehat H_{\mathrm{cl}}} \\
+&= \delta(t-t_0)e^{(t-t_0)\widehat H_{\mathrm{cl}}}
+ + \Theta(t-t_0)\widehat H_{\mathrm{cl}}e^{(t-t_0)\widehat H_{\mathrm{cl}}}.
+\end{aligned}
+\]
+由 $\delta$ 函数的筛选性质，第一项为
+\[
+\delta(t-t_0)e^{(t-t_0)\widehat H_{\mathrm{cl}}} = \delta(t-t_0)e^{0} = \delta(t-t_0),
+\]
+（这里右端省略了单位算符 $\widehat I$）。而在第二项中，$\Theta(t-t_0)$ 只是时间的标量函数，与仅对相空间变量求偏导的算符 $\widehat H_{\mathrm{cl}}$ 对易，因此
+\[
+\Theta(t-t_0)\widehat H_{\mathrm{cl}}e^{(t-t_0)\widehat H_{\mathrm{cl}}}
+= \widehat H_{\mathrm{cl}}\bigl[\Theta(t-t_0)e^{(t-t_0)\widehat H_{\mathrm{cl}}}\bigr]
+= \widehat H_{\mathrm{cl}}\widehat U_{\mathrm{cl}}(t,t_0).
+\]
+将两项合并并移项即得
+\[
+\boxed{\left[\frac{d}{dt}-\widehat H_{\mathrm{cl}}\right]\widehat U_{\mathrm{cl}}(t,t_0) = \delta(t-t_0).}
+\]
+故 $\widehat U_{\mathrm{cl}}(t,t_0)$ 是上述线性演化方程的（推迟）格林函数。
+\end{solution}
+
+% source: PDF p.285; original 14.14
+\begin{problem}{习题 14-14}{hw-14-14}
+考虑一维自由粒子，拉格朗日量为 $L=m\dot q^2/2$。引入新坐标 $\widetilde q$ 满足 $q=a\widetilde q^{\,2}/2$，其中 $a$ 是常数。
+\begin{enumerate}
+\item 求 $\dot q$ 与 $\dot{\widetilde q}$ 的关系；
+\item 求 $\widetilde q$ 的共轭动量 $\widetilde p$，用 $q,p$ 表示出来；
+\item 证明新坐标和新动量满足 $[\widetilde q,\widetilde p]=1$，即同样满足基本泊松括号。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+假定 $a\neq0$ 且 $q/a>0$（从而 $\widetilde q\neq0$，变换局部可逆）。
+
+\begin{enumerate}
+\item \textbf{速度关系}：对 $q=\frac12 a\widetilde q^{\,2}$ 关于时间 $t$ 求导得
+\[
+\dot q = a\widetilde q\dot{\widetilde q}.
+\]
+
+\item \textbf{新坐标的共轭动量}：将 $\dot q=a\widetilde q\dot{\widetilde q}$ 代入拉格朗日量 $L=\frac12 m\dot q^2$：
+\[
+L(\widetilde q,\dot{\widetilde q}) = \frac12 ma^2\widetilde q^{\,2}\dot{\widetilde q}^{\,2}.
+\]
+按正则动量定义，
+\[
+\widetilde p = \frac{\partial L}{\partial\dot{\widetilde q}} = ma^2\widetilde q^{\,2}\dot{\widetilde q} = a\widetilde q\,(ma\widetilde q\dot{\widetilde q}) = a\widetilde q\,(m\dot q) = a\widetilde q\,p.
+\]
+这里 $p=\frac{\partial L}{\partial\dot q}=m\dot q$ 为原坐标的共轭动量。由 $q=\frac12 a\widetilde q^{\,2}$ 解出 $\widetilde q=\sigma\sqrt{\dfrac{2q}{a}}$（其中 $\sigma=\pm1$ 取与 $\widetilde q$ 相同的符号），代入得
+\[
+\widetilde p = \sigma a\sqrt{\frac{2q}{a}}\,p = \sigma\sqrt{2aq}\,p.
+\]
+（当 $a>0$ 且取正支 $\widetilde q>0$ 时，即 $\widetilde p=\sqrt{2aq}\,p$。）
+
+\item \textbf{验证基本泊松括号}：在任一单值分支（$\sigma=+1$ 或 $\sigma=-1$）上，分别对 $q,p$ 求偏导：
+\[
+\frac{\partial\widetilde q}{\partial q} = \frac{\sigma}{\sqrt{2aq}}, \qquad
+\frac{\partial\widetilde q}{\partial p} = 0, \qquad
+\frac{\partial\widetilde p}{\partial q} = \sigma\frac{ap}{\sqrt{2aq}}, \qquad
+\frac{\partial\widetilde p}{\partial p} = \sigma\sqrt{2aq}.
+\]
+代入泊松括号定义得
+\[
+[\widetilde q,\widetilde p] = \frac{\partial\widetilde q}{\partial q}\frac{\partial\widetilde p}{\partial p} - \frac{\partial\widetilde q}{\partial p}\frac{\partial\widetilde p}{\partial q}
+= \left(\frac{\sigma}{\sqrt{2aq}}\right)\left(\sigma\sqrt{2aq}\right) - 0 = \sigma^2 = 1.
+\]
+因此 $[\widetilde q,\widetilde p]=1$，且显然 $[\widetilde q,\widetilde q]=[\widetilde p,\widetilde p]=0$。
+\end{enumerate}
+
+\textbf{结果汇总}：
+\[
+\boxed{\dot q = a\widetilde q\dot{\widetilde q},\qquad
+\widetilde p = \sigma\sqrt{2aq}\,p\ \ (\sigma=\mathrm{sgn}(\widetilde q)=\pm1),\qquad
+[\widetilde q,\widetilde p]=1.}
+\]
+\end{solution}
+
+% source: PDF p.285; original 14.15
+\begin{problem}{习题 14-15}{hw-14-15}
+对于显含时间的力学量 $f(t)\equiv f(t,\xi(t))$，若定义
+\[
+\widehat H_{\mathrm{cl}}\,\bullet=[\bullet,H]+\frac{\partial\bullet}{\partial t},
+\]
+证明时间演化算符表达式 $f(t)=e^{(t-t_0)\widehat H_{\mathrm{cl}}}f(t_0)$ 的形式仍然成立。
+\end{problem}
+\begin{solution}
+沿哈密顿正则方程确定的相空间轨线 $\xi(t)=\bigl(q^i(t),p_i(t)\bigr)$，力学量 $f(t)\equiv f(t,\xi(t))$ 对时间的全导数为
+\[
+\frac{df}{dt} = \frac{\partial f}{\partial t} + \sum_{\alpha}\frac{\partial f}{\partial\xi^\alpha}\dot\xi^\alpha
+             = \frac{\partial f}{\partial t} + [f,H]
+             = \widehat H_{\mathrm{cl}}f.
+\]
+假定 $f$ 足够光滑（在 $t_0$ 附近可展开为收敛的泰勒级数）。对上述方程反复关于时间 $t$ 求全导数：
+\[
+\frac{d^2 f}{dt^2} = \frac{d}{dt}\bigl(\widehat H_{\mathrm{cl}}f\bigr) = \widehat H_{\mathrm{cl}}\bigl(\widehat H_{\mathrm{cl}}f\bigr) = \widehat H_{\mathrm{cl}}^2 f.
+\]
+由数学归纳法，对任意非负整数 $n=0,1,2,\ldots$，若假定 $\frac{d^n f}{dt^n}=\widehat H_{\mathrm{cl}}^n f$ 成立，则将 $\widehat H_{\mathrm{cl}}^n f$ 视作新的相空间显含时间函数，同样有
+\[
+\frac{d^{n+1} f}{dt^{n+1}} = \frac{d}{dt}\bigl(\widehat H_{\mathrm{cl}}^n f\bigr) = \widehat H_{\mathrm{cl}}\bigl(\widehat H_{\mathrm{cl}}^n f\bigr) = \widehat H_{\mathrm{cl}}^{n+1} f.
+\]
+将 $f(t)$ 在 $t=t_0$ 处作泰勒展开，并将各阶全导数代入：
+\[
+\begin{aligned}
+f(t) &= \sum_{n=0}^{\infty}\frac{(t-t_0)^n}{n!}\left.\frac{d^n f}{dt^n}\right|_{t=t_0} \\
+     &= \sum_{n=0}^{\infty}\frac{(t-t_0)^n}{n!}\left.\bigl(\widehat H_{\mathrm{cl}}^n f(t',\xi)\bigr)\right|_{t'=t_0,\,\xi=\xi(t_0)} \\
+     &= e^{(t-t_0)\widehat H_{\mathrm{cl}}}f(t_0).
+\end{aligned}
+\]
+证毕。
+
+\textbf{注：}式中的写法 $e^{(t-t_0)\widehat H_{\mathrm{cl}}}f(t_0)$ 应理解为先将 $\widehat H_{\mathrm{cl}}^n=\bigl([\cdot,H]+\frac{\partial}{\partial t'}\bigr)^n$ 作用在函数 $f(t',\xi)$ 上（其中 $\frac{\partial}{\partial t'}$ 对显含时间自变量求偏导），再代入初始时刻 $t'=t_0$ 与初值 $\xi=\xi(t_0)$；当哈密顿量 $H$ 不显含时间时，两算符 $[\cdot,H]$ 与 $\frac{\partial}{\partial t'}$ 对易，由二项式定理还可分解为
+\[
+e^{(t-t_0)\widehat H_{\mathrm{cl}}} = e^{(t-t_0)\frac{\partial}{\partial t'}}e^{(t-t_0)[\cdot,H]},
+\]
+分别实现显含时间参数平移 $t_0\mapsto t$ 与相空间坐标演化 $\xi(t_0)\mapsto\xi(t)$。
+\end{solution}
+

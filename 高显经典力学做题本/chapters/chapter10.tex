@@ -1,0 +1,752 @@
+\chapter{小振动}
+\section{正文例题}
+% Source PDF pages: [175, 176, 177]
+\begin{problem}{例题 10-1}{ex-10-1}
+如图所示，两个全同的单摆由无质量弹簧连接，摆杆长为 $l$、摆球质量为 $m$，单摆顶端相距 $d$，弹簧自然长度也为 $d$，劲度系数为 $k$。忽略摆杆质量及摩擦，系统在竖直平面内运动。求系统在稳定平衡位形附近小振动的特征频率、简正模式和通解，并解释简正模式的物理意义。
+\begin{center}\input{figures/chapter10/fig_ex_10_1.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{1. 广义坐标与拉格朗日量}
+
+如图选取两摆杆相对竖直向下方向的摆角 $\theta_1,\theta_2$（向右偏为正）作为广义坐标，建立原点在左悬点、$x$ 轴水平向右、$y$ 轴竖直向上的坐标系，则两摆球坐标为
+\[x_1=l\sin\theta_1,\quad y_1=-l\cos\theta_1;\qquad x_2=d+l\sin\theta_2,\quad y_2=-l\cos\theta_2.\]
+系统的动能为
+\[T=\frac12ml^2(\dot\theta_1^2+\dot\theta_2^2).\]
+弹簧的长度为
+\[s=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}=\sqrt{\bigl[d+l(\sin\theta_2-\sin\theta_1)\bigr]^2+l^2(\cos\theta_2-\cos\theta_1)^2}.\]
+系统的势能为
+\[V(\theta_1,\theta_2)=-mgl(\cos\theta_1+\cos\theta_2)+\frac12k(s-d)^2.\]
+显然 $\bar\theta_1=\bar\theta_2=0$（此时 $s=d$）是系统的稳定平衡位形。
+
+\textbf{2. 二次拉格朗日量与系数矩阵}
+
+设小振动扰动为 $\theta_1=\varphi_1,\theta_2=\varphi_2$（$|\varphi_1|,|\varphi_2|\ll1$）。保留到二阶小量：
+\[\cos\varphi_i\approx 1-\frac12\varphi_i^2,\qquad s-d\approx l(\varphi_2-\varphi_1).\]
+忽略常数势能 $-2mgl$ 后，系统的二次拉格朗日量为
+\[L_2=\frac12ml^2(\dot\varphi_1^2+\dot\varphi_2^2)-\frac12mgl(\varphi_1^2+\varphi_2^2)-\frac12kl^2(\varphi_2-\varphi_1)^2.\]
+写成矩阵形式 $L_2=\frac12\dot{\vec{\varphi}}^{\,\mathrm T}T\dot{\vec{\varphi}}-\frac12\vec{\varphi}^{\,\mathrm T}V\vec{\varphi}$，其中 $\vec{\varphi}=(\varphi_1,\varphi_2)^{\mathrm T}$，动能与势能矩阵分别为
+\[T=ml^2\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad V=\begin{pmatrix}mgl+kl^2&-kl^2\\-kl^2&mgl+kl^2\end{pmatrix}.\]
+
+\textbf{3. 特征频率与简正模式}
+
+设试探解 $\vec{\varphi}(t)=\vec{a}e^{-i\omega t}$，代入运动方程 $T\ddot{\vec{\varphi}}+V\vec{\varphi}=0$ 得广义特征值方程
+\[(V-\omega^2T)\vec{a}=0.\]
+其存在非零解的条件是久期方程
+\[\det(V-\omega^2T)=\det\begin{pmatrix}mgl+kl^2-ml^2\omega^2&-kl^2\\-kl^2&mgl+kl^2-ml^2\omega^2\end{pmatrix}=0.\]
+展开得
+\[(mgl+kl^2-ml^2\omega^2)^2-k^2l^4=(mgl-ml^2\omega^2)(mgl+2kl^2-ml^2\omega^2)=0.\]
+由此解得两个特征频率：
+\[\boxed{\omega_1=\sqrt{\frac{g}{l}},\qquad \omega_2=\sqrt{\frac{g}{l}+\frac{2k}{m}}.}\]
+分别代回 $(V-\omega_r^2T)\vec{a}^{(r)}=0$：
+\begin{itemize}
+\item 对 $\omega_1=\sqrt{g/l}$，有 $kl^2(a_1^{(1)}-a_2^{(1)})=0$，即 $a_1^{(1)}=a_2^{(1)}$，可取特征矢量
+\[\boxed{\vec{a}^{(1)}=\begin{pmatrix}1\\1\end{pmatrix}.}\]
+\item 对 $\omega_2=\sqrt{g/l+2k/m}$，有 $-kl^2(a_1^{(2)}+a_2^{(2)})=0$，即 $a_1^{(2)}=-a_2^{(2)}$，可取特征矢量
+\[\boxed{\vec{a}^{(2)}=\begin{pmatrix}1\\-1\end{pmatrix}.}\]
+\end{itemize}
+
+\textbf{4. 通解与物理意义}
+
+系统小振动的通解为两个简正模式的线性叠加：
+\[\boxed{\begin{pmatrix}\varphi_1(t)\\\varphi_2(t)\end{pmatrix}=A_1\begin{pmatrix}1\\1\end{pmatrix}\cos(\omega_1t+\delta_1)+A_2\begin{pmatrix}1\\-1\end{pmatrix}\cos(\omega_2t+\delta_2),}\]
+即
+\[\varphi_1(t)=A_1\cos(\omega_1t+\delta_1)+A_2\cos(\omega_2t+\delta_2),\qquad \varphi_2(t)=A_1\cos(\omega_1t+\delta_1)-A_2\cos(\omega_2t+\delta_2),\]
+其中实常数 $A_1,A_2,\delta_1,\delta_2$ 由初始条件决定。
+
+\textbf{物理意义：}
+\begin{itemize}
+\item 第一简正模式（$\omega_1=\sqrt{g/l}$，$\varphi_1=\varphi_2$）：两单摆同幅同相摆动，运动过程中弹簧长度始终保持为原长 $d$，不对摆球产生弹力，故频率与自由单摆完全相同。
+\item 第二简正模式（$\omega_2=\sqrt{g/l+2k/m}$，$\varphi_1=-\varphi_2$）：两单摆同幅反相摆动，弹簧周期性地对称伸缩，其附加回复力使系统振动频率高于单个自由单摆。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [177, 178]
+\begin{problem}{例题 10-2}{ex-10-2}
+考虑由无质量摆杆 $l_1,l_2$ 和摆球 $m_1,m_2$ 构成的平面双摆。取最低点平衡位形附近的两个摆角扰动为广义坐标。求特征频率、简正模式和小振动的通解，并讨论 $m_1=m_2=m$、$l_1=l_2=l$ 的特殊情况。
+\end{problem}
+\begin{solution}
+\textbf{1. 二次拉格朗日量与系数矩阵}
+
+取两根摆杆相对竖直向下方向的摆角 $\theta_1,\theta_2$ 为广义坐标，建立原点在固定悬点、$y$ 轴竖直向上的直角坐标系，则两摆球位置为
+\[x_1=l_1\sin\theta_1,\quad y_1=-l_1\cos\theta_1;\qquad x_2=l_1\sin\theta_1+l_2\sin\theta_2,\quad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+系统的动能和势能为
+\[T=\frac12(m_1+m_2)l_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2,\]
+\[V=-(m_1+m_2)gl_1\cos\theta_1-m_2gl_2\cos\theta_2.\]
+在稳定平衡位形 $\bar\theta_1=\bar\theta_2=0$ 附近设扰动 $\theta_1=\varphi_1,\theta_2=\varphi_2$，保留至二阶小量并略去势能常数项，得二次拉格朗日量
+\[L_2=\frac12Ml_1^2\dot\varphi_1^2+\frac12m_2l_2^2\dot\varphi_2^2+m_2l_1l_2\dot\varphi_1\dot\varphi_2-\frac12Mgl_1\varphi_1^2-\frac12m_2gl_2\varphi_2^2,\]
+其中记总质量 $M=m_1+m_2$。动能矩阵和势能矩阵为
+\[T=\begin{pmatrix}Ml_1^2&m_2l_1l_2\\m_2l_1l_2&m_2l_2^2\end{pmatrix},\qquad V=\begin{pmatrix}Mgl_1&0\\0&m_2gl_2\end{pmatrix}.\]
+
+\textbf{2. 特征频率与简正模式}
+
+由久期方程 $\det(V-\omega^2T)=0$ 得
+\[\det\begin{pmatrix}Mgl_1-Ml_1^2\omega^2&-m_2l_1l_2\omega^2\\-m_2l_1l_2\omega^2&m_2gl_2-m_2l_2^2\omega^2\end{pmatrix}=0.\]
+展开并除以 $m_2l_1l_2$，整理为关于 $\omega^2$ 的一元二次方程：
+\[m_1l_1l_2\omega^4-Mg(l_1+l_2)\omega^2+Mg^2=0.\]
+解得两个正的特征频率平方：
+\[\boxed{\omega_{1,2}^2=\frac{g}{2m_1l_1l_2}\left[(m_1+m_2)(l_1+l_2)\mp\sqrt{(m_1+m_2)^2(l_1+l_2)^2-4m_1(m_1+m_2)l_1l_2}\right].}\]
+其中根号下恒为正，因为
+\[(m_1+m_2)^2(l_1+l_2)^2-4m_1(m_1+m_2)l_1l_2=(m_1+m_2)\bigl[(m_1+m_2)(l_1-l_2)^2+4m_2l_1l_2\bigr]>0,\]
+且 $\omega_1^2\omega_2^2=\frac{Mg^2}{m_1l_1l_2}>0$，$\omega_1^2+\omega_2^2=\frac{Mg(l_1+l_2)}{m_1l_1l_2}>0$，因此 $0<\omega_1<\omega_2$。
+
+将 $\omega_r$（$r=1,2$）代入 $(V-\omega_r^2T)\vec{a}^{(r)}=0$ 的第二行，得
+\[-m_2l_1l_2\omega_r^2a_1^{(r)}+m_2l_2(g-l_2\omega_r^2)a_2^{(r)}=0\implies \frac{a_2^{(r)}}{a_1^{(r)}}=\frac{l_1\omega_r^2}{g-l_2\omega_r^2}.\]
+故两个简正模式可取为
+\[\boxed{\vec{a}^{(r)}=\begin{pmatrix}g-l_2\omega_r^2\\l_1\omega_r^2\end{pmatrix}\quad(r=1,2).}\]
+（等价地也可写成 $\vec{a}^{(r)}\propto\bigl(1,\ \frac{M(g-l_1\omega_r^2)}{m_2l_2\omega_r^2}\bigr)^{\mathrm T}$.)
+
+\textbf{3. 通解}
+
+小振动的通解为
+\[\boxed{\begin{pmatrix}\varphi_1(t)\\\varphi_2(t)\end{pmatrix}=A_1\begin{pmatrix}g-l_2\omega_1^2\\l_1\omega_1^2\end{pmatrix}\cos(\omega_1t+\delta_1)+A_2\begin{pmatrix}g-l_2\omega_2^2\\l_1\omega_2^2\end{pmatrix}\cos(\omega_2t+\delta_2),}\]
+其中实常数 $A_1,A_2,\delta_1,\delta_2$ 由初始条件确定。
+
+\textbf{4. 特殊情况：$m_1=m_2=m$，$l_1=l_2=l$}
+
+此时 $M=2m$，久期方程简化为
+\[l^2\omega^4-4gl\omega^2+2g^2=0.\]
+解得特征频率为
+\[\boxed{\omega_1=\sqrt{(2-\sqrt2)\frac{g}{l}},\qquad \omega_2=\sqrt{(2+\sqrt2)\frac{g}{l}}.}\]
+对应的振幅比为
+\[\frac{a_2^{(1)}}{a_1^{(1)}}=\frac{2-\sqrt2}{1-(2-\sqrt2)}=\sqrt2,\qquad \frac{a_2^{(2)}}{a_1^{(2)}}=\frac{2+\sqrt2}{1-(2+\sqrt2)}=-\sqrt2.\]
+因此简正模式为
+\[\vec{a}^{(1)}=\begin{pmatrix}1\\\sqrt2\end{pmatrix},\qquad \vec{a}^{(2)}=\begin{pmatrix}1\\-\sqrt2\end{pmatrix}.\]
+通解为
+\[\boxed{\varphi_1(t)=A_1\cos(\omega_1t+\delta_1)+A_2\cos(\omega_2t+\delta_2),\qquad \varphi_2(t)=\sqrt2A_1\cos(\omega_1t+\delta_1)-\sqrt2A_2\cos(\omega_2t+\delta_2).}\]
+可见低频模式 $\omega_1$ 中两摆同相摆动，下摆摆幅是上摆的 $\sqrt2$ 倍；高频模式 $\omega_2$ 中两摆反相摆动，下摆摆幅仍为上摆的 $\sqrt2$ 倍。
+\end{solution}
+
+% Source PDF pages: [181, 182]
+\begin{problem}{例题 10-3}{ex-10-3}
+考虑例题 10-1 中由弹簧连接的两个全同单摆。每个摆球质量为 $m$、摆杆长为 $l$，弹簧劲度系数为 $k$，自然长度等于两个悬点间距 $d$。取两个摆角扰动为 $\varphi_1,\varphi_2$。求归一化特征矢量、模态矩阵及简正坐标，并解释简正坐标的物理意义。
+\end{problem}
+\begin{solution}
+\textbf{1. 已知矩阵与特征结果}
+
+由例题 10-1，系统的动能矩阵和势能矩阵为
+\[T=ml^2\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad V=\begin{pmatrix}mgl+kl^2&-kl^2\\-kl^2&mgl+kl^2\end{pmatrix}.\]
+特征频率与未归一化特征矢量为
+\[\omega_1=\sqrt{\frac{g}{l}},\quad \tilde{\vec{a}}^{(1)}=\begin{pmatrix}1\\1\end{pmatrix};\qquad \omega_2=\sqrt{\frac{g}{l}+\frac{2k}{m}},\quad \tilde{\vec{a}}^{(2)}=\begin{pmatrix}1\\-1\end{pmatrix}.\]
+
+\textbf{2. 归一化特征矢量与模态矩阵}
+
+按照动能度规归一化条件 $\vec{a}^{(r)\mathrm T}T\vec{a}^{(s)}=\delta_{rs}$：
+\[\tilde{\vec{a}}^{(1)\mathrm T}T\tilde{\vec{a}}^{(1)}=ml^2(1^2+1^2)=2ml^2,\qquad \tilde{\vec{a}}^{(2)\mathrm T}T\tilde{\vec{a}}^{(2)}=ml^2\bigl[1^2+(-1)^2\bigr]=2ml^2.\]
+因此归一化特征矢量为
+\[\boxed{\vec{a}^{(1)}=\frac{1}{\sqrt{2ml^2}}\begin{pmatrix}1\\1\end{pmatrix},\qquad \vec{a}^{(2)}=\frac{1}{\sqrt{2ml^2}}\begin{pmatrix}1\\-1\end{pmatrix}.}\]
+由两个归一化特征矢量按列构成的模态矩阵为
+\[\boxed{A=\begin{pmatrix}\vec{a}^{(1)}&\vec{a}^{(2)}\end{pmatrix}=\frac{1}{\sqrt{2ml^2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.}\]
+直接验证对角化关系：
+\[A^{\mathrm T}TA=\frac{1}{2ml^2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}(ml^2I)\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix},\]
+\[A^{\mathrm T}VA=\frac{1}{2ml^2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}mgl+kl^2&-kl^2\\-kl^2&mgl+kl^2\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}\frac{g}{l}&0\\0&\frac{g}{l}+\frac{2k}{m}\end{pmatrix}=\begin{pmatrix}\omega_1^2&0\\0&\omega_2^2\end{pmatrix}.\]
+
+\textbf{3. 简正坐标}
+
+定义简正坐标 $\vec{\eta}=(\eta_1,\eta_2)^{\mathrm T}$，使坐标变换为 $\vec{\varphi}=A\vec{\eta}$。由于 $A^{\mathrm T}TA=I$，有 $A^{-1}=A^{\mathrm T}T$，因此
+\[\vec{\eta}=A^{\mathrm T}T\vec{\varphi}=\frac{1}{\sqrt{2ml^2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}(ml^2)\begin{pmatrix}\varphi_1\\\varphi_2\end{pmatrix}=\sqrt{\frac{ml^2}{2}}\begin{pmatrix}\varphi_1+\varphi_2\\\varphi_1-\varphi_2\end{pmatrix}.\]
+即简正坐标为
+\[\boxed{\eta_1=\sqrt{\frac{ml^2}{2}}(\varphi_1+\varphi_2),\qquad \eta_2=\sqrt{\frac{ml^2}{2}}(\varphi_1-\varphi_2).}\]
+用简正坐标表示的二次拉格朗日量完全解耦为两个独立的谐振子：
+\[L_2=\frac12(\dot\eta_1^2+\dot\eta_2^2)-\frac12(\omega_1^2\eta_1^2+\omega_2^2\eta_2^2),\]
+相应的运动方程为 $\ddot\eta_1+\omega_1^2\eta_1=0$ 与 $\ddot\eta_2+\omega_2^2\eta_2=0$。
+
+\textbf{4. 物理意义}
+\begin{itemize}
+\item $\eta_1\propto\frac{\varphi_1+\varphi_2}{2}$ 正比于两摆角的平均值，即体系质心相对中点位置的水平角位移；当仅激发 $\eta_1$（$\eta_2=0$）时，$\varphi_1=\varphi_2$，两摆同相摆动，弹簧不受力。
+\item $\eta_2\propto\varphi_1-\varphi_2$ 正比于两摆角之差，即两摆球相对距离（弹簧形变量 $s-d\approx l(\varphi_2-\varphi_1)$）的度量；当仅激发 $\eta_2$（$\eta_1=0$）时，$\varphi_1=-\varphi_2$，两摆反相摆动，质心水平位置保持不动，弹簧伸缩提供额外回复力。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [182, 183]
+\begin{problem}{例题 10-4}{ex-10-4}
+如图所示，三个粒子由弹簧连接，中间粒子质量为 $M$，两端粒子质量为 $m$。弹簧劲度系数为 $k$，自由长度为 $l$。考虑系统沿连线方向在稳定平衡位形附近的小振动。求特征频率、归一化特征矢量和简正坐标，并说明各简正模式的物理意义。
+\begin{center}\input{figures/chapter10/fig_ex_10_4.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{1. 二次拉格朗日量与系数矩阵}
+
+如图取三个粒子相对各自平衡位置的位移 $x_1,x_2,x_3$ 作为广义坐标（两弹簧伸长量分别为 $x_2-x_1$ 与 $x_3-x_2$）。系统沿连线方向运动的拉格朗日量为
+\[L=\frac12m\dot x_1^2+\frac12M\dot x_2^2+\frac12m\dot x_3^2-\frac12k(x_2-x_1)^2-\frac12k(x_3-x_2)^2.\]
+该拉格朗日量本身即为关于位移的二次型。写成矩阵形式 $\vec{x}=(x_1,x_2,x_3)^{\mathrm T}$，动能与势能矩阵为
+\[T=\begin{pmatrix}m&0&0\\0&M&0\\0&0&m\end{pmatrix},\qquad V=k\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}.\]
+
+\textbf{2. 特征频率}
+
+由久期方程 $\det(V-\omega^2T)=0$ 得
+\[\det\begin{pmatrix}k-m\omega^2&-k&0\\-k&2k-M\omega^2&-k\\0&-k&k-m\omega^2\end{pmatrix}=0.\]
+将第 3 列加到第 1 列，再将第 1 行减到第 3 行，或直接按第一行展开：
+\begin{align*}
+\det(V-\omega^2T)&=(k-m\omega^2)\bigl[(2k-M\omega^2)(k-m\omega^2)-k^2\bigr]-k^2(k-m\omega^2)\\
+&=(k-m\omega^2)\bigl[mM\omega^4-k(M+2m)\omega^2\bigr]\\
+&=-\omega^2(k-m\omega^2)\bigl[mM\omega^2-k(M+2m)\bigr]=0.
+\end{align*}
+因此三个特征频率为
+\[\boxed{\omega_1=0,\qquad \omega_2=\sqrt{\frac{k}{m}},\qquad \omega_3=\sqrt{\frac{k(M+2m)}{mM}}=\sqrt{k\left(\frac{1}{m}+\frac{2}{M}\right)}.}\]
+
+\textbf{3. 归一化特征矢量}
+
+对每个 $\omega_r$ 求解 $(V-\omega_r^2T)\vec{a}^{(r)}=0$，并按 $\vec{a}^{(r)\mathrm T}T\vec{a}^{(s)}=\delta_{rs}$ 归一化：
+\begin{itemize}
+\item $\omega_1=0$：得 $a_1^{(1)}=a_2^{(1)}=a_3^{(1)}$，归一化因子满足 $\alpha_1^2(m+M+m)=1$，故
+\[\boxed{\vec{a}^{(1)}=\frac{1}{\sqrt{M+2m}}\begin{pmatrix}1\\1\\1\end{pmatrix}.}\]
+\item $\omega_2=\sqrt{k/m}$：得 $k-m\omega_2^2=0$，由第一、三行得 $a_2^{(2)}=0$，由第二行得 $a_1^{(2)}+a_3^{(2)}=0$，故 $a_1^{(2)}=-a_3^{(2)}$。归一化因子满足 $2m\alpha_2^2=1$，故
+\[\boxed{\vec{a}^{(2)}=\frac{1}{\sqrt{2m}}\begin{pmatrix}1\\0\\-1\end{pmatrix}.}\]
+\item $\omega_3=\sqrt{k(M+2m)/(mM)}$：此时 $k-m\omega_3^2=-\frac{2km}{M}$，代入第一、三行得
+\[-\frac{2km}{M}a_1^{(3)}-ka_2^{(3)}=0,\quad -ka_2^{(3)}-\frac{2km}{M}a_3^{(3)}=0\implies a_1^{(3)}=a_3^{(3)},\quad a_2^{(3)}=-\frac{2m}{M}a_1^{(3)}.\]
+归一化条件为
+\[\alpha_3^2\left[m+M\left(\frac{2m}{M}\right)^2+m\right]=\alpha_3^2\frac{2m(M+2m)}{M}=1,\]
+故
+\[\boxed{\vec{a}^{(3)}=\sqrt{\frac{M}{2m(M+2m)}}\begin{pmatrix}1\\-2m/M\\1\end{pmatrix}.}\]
+\end{itemize}
+模态矩阵为 $A=(\vec{a}^{(1)},\vec{a}^{(2)},\vec{a}^{(3)})$。
+
+\textbf{4. 简正坐标}
+
+由 $\vec{\eta}=A^{\mathrm T}T\vec{x}$ 计算各个简正坐标：
+\[\eta_1=\vec{a}^{(1)\mathrm T}T\vec{x}=\frac{mx_1+Mx_2+mx_3}{\sqrt{M+2m}},\]
+\[\eta_2=\vec{a}^{(2)\mathrm T}T\vec{x}=\sqrt{\frac{m}{2}}(x_1-x_3),\]
+\[\eta_3=\vec{a}^{(3)\mathrm T}T\vec{x}=\sqrt{\frac{M}{2m(M+2m)}}\bigl(mx_1-2mx_2+mx_3\bigr)=\sqrt{\frac{mM}{2(M+2m)}}(x_1-2x_2+x_3).\]
+即
+\[\boxed{\eta_1=\frac{mx_1+Mx_2+mx_3}{\sqrt{M+2m}},\quad \eta_2=\sqrt{\frac{m}{2}}(x_1-x_3),\quad \eta_3=\sqrt{\frac{mM}{2(M+2m)}}(x_1-2x_2+x_3).}\]
+系统的拉格朗日量解耦为 $L=\frac12(\dot\eta_1^2+\dot\eta_2^2+\dot\eta_3^2)-\frac12(\omega_2^2\eta_2^2+\omega_3^2\eta_3^2)$。
+
+\textbf{5. 物理意义}
+\begin{itemize}
+\item $\omega_1=0$（$\eta_1$）：对应整个三粒子系统的匀速平动（$\eta_1$ 正比于质心坐标 $X_{\mathrm{cm}}=\frac{mx_1+Mx_2+mx_3}{M+2m}$），两弹簧均不变形。
+\item $\omega_2=\sqrt{k/m}$（$\eta_2$）：对称伸缩（呼吸）模式。中间粒子 $M$ 保持静止（$x_2=0$），两端粒子等幅反向运动（$x_1=-x_3$），系统质心不动。
+\item $\omega_3=\sqrt{k(M+2m)/(mM)}$（$\eta_3$）：反对称振动模式。两端粒子同向等幅运动（$x_1=x_3$），中间粒子反向运动（$x_2=-\frac{2m}{M}x_1$），总动量与质心位置保持不变。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [191]
+\begin{problem}{例题 10-5}{ex-10-5}
+考虑变频谐振子
+\[\ddot q+\omega_0^2\bigl(1+h\cos(\gamma t)\bigr)q=0,\qquad0<h\ll1,\]
+其中 $\omega_0,h,\gamma$ 为常数。用逐阶近似的微扰方法，保留到 $h$ 的线性阶，定性分析参数共振发生的条件。
+\end{problem}
+\begin{solution}
+\textbf{1. 逐阶微扰展开}
+
+因为 $0<h\ll1$，将解按小参数 $h$ 的幂次展开为
+\[q(t)=q_0(t)+q_1(t)+\mathcal O(h^2),\]
+其中 $q_0(t)=\mathcal O(1)$，$q_1(t)=\mathcal O(h)$。代入原微分方程并按 $h$ 的阶数归并：
+\begin{itemize}
+\item 零阶方程（$\mathcal O(h^0)$）：
+\[\ddot q_0+\omega_0^2q_0=0.\]
+\item 一阶方程（$\mathcal O(h^1)$）：
+\[\ddot q_1+\omega_0^2q_1=-h\omega_0^2\cos(\gamma t)\,q_0(t).\]
+\end{itemize}
+
+\textbf{2. 求解零阶与一阶方程}
+
+零阶通解可写为
+\[q_0(t)=A\cos(\omega_0t+\delta),\]
+其中 $A,\delta$ 为实常数。代入一阶方程右端并利用积化和差公式：
+\begin{align*}
+\ddot q_1+\omega_0^2q_1&=-h\omega_0^2A\cos(\gamma t)\cos(\omega_0t+\delta)\\
+&=-\frac{h\omega_0^2A}{2}\Bigl[\cos\bigl((\omega_0+\gamma)t+\delta\bigr)+\cos\bigl((\omega_0-\gamma)t+\delta\bigr)\Bigr].
+\end{align*}
+一阶方程是一个受两个简谐外力驱动的固有频率为 $\omega_0$ 的谐振子。当驱动频率不等于固有频率（即 $|\omega_0\pm\gamma|\ne\omega_0$）时，特解保持有界：
+\[q_1(t)=-\frac{h\omega_0^2A}{2}\left[\frac{\cos\bigl((\omega_0+\gamma)t+\delta\bigr)}{\omega_0^2-(\omega_0+\gamma)^2}+\frac{\cos\bigl((\omega_0-\gamma)t+\delta\bigr)}{\omega_0^2-(\omega_0-\gamma)^2}\right],\]
+微扰修正始终维持在 $\mathcal O(h)$ 量级，系统运动稳定。
+
+\textbf{3. 参数共振条件}
+
+当右端任一驱动项的频率等于系统固有频率 $\omega_0$ 时，分母为零，特解中将出现随时间线性增长的久期项（$t\cos(\omega_0t)$ 或 $t\sin(\omega_0t)$），表明微扰展开失效、振幅迅速增大，即发生\textbf{参数共振}。求解条件 $|\omega_0\pm\gamma|=\omega_0$（取 $\gamma>0,\omega_0>0$）：
+\begin{itemize}
+\item $\omega_0+\gamma=\omega_0$ 给出平庸解 $\gamma=0$；
+\item $|\omega_0-\gamma|=\omega_0$ 给出非平庸共振条件 $\gamma-\omega_0=\omega_0$，即
+\[\boxed{\gamma=2\omega_0.}\]
+\end{itemize}
+（对于任意符号的 $\gamma$，一阶微扰下的主参数共振条件为 $|\gamma|=2\omega_0$。）
+
+\textbf{4. 主共振附近的不稳定区（补充讨论）}
+
+为了进一步看出共振并非只发生在严格点 $\gamma=2\omega_0$ 上，令 $\gamma=2\omega_0+\epsilon$（$|\epsilon|\ll\omega_0$），并设缓变振幅解
+\[q(t)=a(t)\cos\left(\frac{\gamma}{2}t\right)+b(t)\sin\left(\frac{\gamma}{2}t\right).\]
+代入原方程，忽略二阶导数 $\ddot a,\ddot b$ 及高频 $3\gamma/2$ 项，比较 $\cos(\frac{\gamma}{2}t)$ 与 $\sin(\frac{\gamma}{2}t)$ 的系数得
+\[\gamma\dot b-\left(\epsilon\omega_0-\frac{h\omega_0^2}{2}\right)a=0,\qquad -\gamma\dot a-\left(\epsilon\omega_0+\frac{h\omega_0^2}{2}\right)b=0.\]
+设 $a,b\propto e^{st}$，由特征方程可得指数增长率
+\[s^2\approx\left(\frac{h\omega_0}{4}\right)^2-\left(\frac{\epsilon}{2}\right)^2=\frac14\left[\left(\frac{h\omega_0}{2}\right)^2-\epsilon^2\right].\]
+因此当参数调制频率落在区间
+\[\boxed{|\gamma-2\omega_0|<\frac{h\omega_0}{2}}\]
+内时，存在实正增长率 $s>0$，振幅按指数规律发散，发生参数共振。
+\end{solution}
+
+\section{课后习题}
+% Source PDF pages: [193]
+\begin{problem}{习题 10-1}{hw-10-1}
+已知 $n$ 个函数 $\{u_1(t),\ldots,u_n(t)\}$ 线性无关的充分条件是其朗斯基行列式非零，定义为
+\[\mathcal W(u_1,\ldots,u_n)=\det\begin{pmatrix}u_1&u_2&\cdots&u_n\\u_1'&u_2'&\cdots&u_n'\\\vdots&\vdots&\ddots&\vdots\\u_1^{(n-1)}&u_2^{(n-1)}&\cdots&u_n^{(n-1)}\end{pmatrix},\]
+其中 $u^{(i)}$ 代表对 $t$ 的 $i$ 阶导数。（1）证明 $e^{-i\omega t}$ 和其复共轭 $e^{+i\omega t}$ 是线性无关的，即 $\mathcal W(e^{-i\omega t},e^{+i\omega t})\ne0$；（2）证明任意复函数 $u(t)$ 及其复共轭的朗斯基行列式 $\mathcal W(u,u^*)$ 只有虚部，并讨论其非零的条件。
+\end{problem}
+\begin{solution}
+\textbf{（1）证明 $\mathcal W(e^{-i\omega t},e^{+i\omega t})\ne0$}
+
+假设 $\omega$ 为非零实常数。按朗斯基行列式的定义直接计算：
+\begin{align*}
+\mathcal W(e^{-i\omega t},e^{+i\omega t})&=\det\begin{pmatrix}e^{-i\omega t}&e^{+i\omega t}\\-i\omega e^{-i\omega t}&i\omega e^{+i\omega t}\end{pmatrix}\\
+&=e^{-i\omega t}(i\omega e^{+i\omega t})-e^{+i\omega t}(-i\omega e^{-i\omega t})\\
+&=i\omega+i\omega=2i\omega.
+\end{align*}
+当 $\omega\ne0$ 时，有
+\[\boxed{\mathcal W(e^{-i\omega t},e^{+i\omega t})=2i\omega\ne0,}\]
+因此 $e^{-i\omega t}$ 与 $e^{+i\omega t}$ 线性无关。
+
+\textbf{（2）证明 $\mathcal W(u,u^*)$ 只有虚部并讨论其非零条件}
+
+设 $u(t)$ 为任意可微复函数，其朗斯基行列式为
+\[\mathcal W(u,u^*)=\det\begin{pmatrix}u&u^*\\\dot u&\dot u^*\end{pmatrix}=u\dot u^*-u^*\dot u.\]
+两边取复共轭：
+\[\bigl[\mathcal W(u,u^*)\bigr]^*=(u\dot u^*-u^*\dot u)^*=u^*\dot u-u\dot u^*=-\mathcal W(u,u^*).\]
+故 $\operatorname{Re}\mathcal W(u,u^*)=\frac12(\mathcal W+\mathcal W^*)=0$，即
+\[\boxed{\mathcal W(u,u^*)=2i\operatorname{Im}(u\dot u^*)=-2i\operatorname{Im}(u^*\dot u)}\]
+只有虚部（为纯虚数或零）。
+
+\textbf{非零条件讨论：}
+
+将复函数 $u(t)$ 写为极坐标形式 $u(t)=\rho(t)e^{i\theta(t)}$，其中实函数 $\rho(t)=|u(t)|\ge0$ 为模长，$\theta(t)=\arg u(t)$ 为辐角。计算导数：
+\[\dot u=(\dot\rho+i\rho\dot\theta)e^{i\theta},\qquad \dot u^*=(\dot\rho-i\rho\dot\theta)e^{-i\theta}.\]
+代入朗斯基行列式得
+\[\mathcal W(u,u^*)=\rho(\dot\rho-i\rho\dot\theta)-\rho(\dot\rho+i\rho\dot\theta)=-2i\rho^2\dot\theta.\]
+等价地，若写为直角坐标形式 $u(t)=x(t)+iy(t)$（$x,y\in\mathbb R$），则
+\[\mathcal W(u,u^*)=2i(y\dot x-x\dot y).\]
+因此 $\mathcal W(u,u^*)\ne0$ 的充要条件是：
+\[\boxed{\rho(t)\ne0\quad\mbox{\songti 且}\quad\dot\theta(t)\ne0\qquad\mbox{\songti （等价地，}x\dot y-y\dot x\ne0\mbox{\songti ）}.}\]
+物理与几何上，这意味着复函数 $u(t)$ 的模长不能为零，且其相位 $\theta(t)$ 不能为常数（即在复平面上 $u(t)$ 不能恒沿过原点的某条直线运动，否则 $u(t)$ 与 $u^*(t)$ 相差一个常相因子而线性相关）。
+
+\textbf{注：}第（1）问中结论 $\mathcal W(e^{-i\omega t},e^{+i\omega t})\ne0$ 隐含前提 $\omega\ne0$；若 $\omega=0$，两函数退化为常数 $1$，显然线性相关且 $\mathcal W=0$。
+\end{solution}
+
+% Source PDF pages: [193]
+\begin{problem}{习题 10-2}{hw-10-2}
+某单自由度系统广义坐标为 $q$，拉格朗日量为 $L=\frac12G(t)\dot q^2-\frac12W(t)q^2$，其中 $G(t),W(t)$ 都是时间的函数。（1）若 $q_1(t),q_2(t)$ 为系统运动方程任意两个线性无关的特解，证明其朗斯基行列式 $\mathcal W(t)=\mathcal W(q_1,q_2)$ 满足 $\dot{\mathcal W}+f(t)\mathcal W=0$ 形式的微分方程，并给出 $f(t)$ 的表达式；（2）根据（1）分析当 $G(t),W(t)$ 满足什么条件时，$\mathcal W$ 为常数。
+\end{problem}
+\begin{solution}
+\textbf{（1）朗斯基行列式满足的微分方程}
+
+由欧拉—拉格朗日方程 $\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0$，得系统运动方程为
+\[\frac{\mathrm d}{\mathrm dt}\bigl(G(t)\dot q\bigr)+W(t)q=0\implies G(t)\ddot q+\dot G(t)\dot q+W(t)q=0.\]
+假设 $G(t)\ne0$，可将方程化为标准二阶线性齐次形式：
+\[\ddot q+\frac{\dot G(t)}{G(t)}\dot q+\frac{W(t)}{G(t)}q=0.\]
+因 $q_1(t),q_2(t)$ 均为该方程的解，故
+\[\ddot q_1=-\frac{\dot G}{G}\dot q_1-\frac{W}{G}q_1,\qquad \ddot q_2=-\frac{\dot G}{G}\dot q_2-\frac{W}{G}q_2.\]
+对朗斯基行列式 $\mathcal W(t)=q_1\dot q_2-q_2\dot q_1$ 求时间导数：
+\begin{align*}
+\dot{\mathcal W}&=\dot q_1\dot q_2+q_1\ddot q_2-\dot q_2\dot q_1-q_2\ddot q_1\\
+&=q_1\left(-\frac{\dot G}{G}\dot q_2-\frac{W}{G}q_2\right)-q_2\left(-\frac{\dot G}{G}\dot q_1-\frac{W}{G}q_1\right)\\
+&=-\frac{\dot G}{G}(q_1\dot q_2-q_2\dot q_1)=-\frac{\dot G(t)}{G(t)}\mathcal W.
+\end{align*}
+整理得（阿贝尔恒等式的特例）
+\[\boxed{\dot{\mathcal W}+f(t)\mathcal W=0,\qquad f(t)=\frac{\dot G(t)}{G(t)}.}\]
+直接积分该方程还可得到 $\mathcal W(t)=\frac{C}{G(t)}$（$C$ 为非零积分常数）。
+
+\textbf{（2）$\mathcal W$ 为常数的条件}
+
+由于 $q_1,q_2$ 线性无关，$\mathcal W(t)\not\equiv0$。由 $\dot{\mathcal W}=-\frac{\dot G(t)}{G(t)}\mathcal W$ 可知，
+\[\dot{\mathcal W}(t)\equiv0\iff \dot G(t)\equiv0\iff G(t)=\mbox{\songti 非零常数}.\]
+而该条件\textbf{对 $W(t)$ 无任何限制}（$W(t)$ 可以是任意连续时间函数）。即：
+\[\boxed{G(t)=\mbox{\songti 非零常数},\quad W(t)\mbox{\songti 为任意时间函数。}}\]
+\end{solution}
+
+% Source PDF pages: [193]
+\begin{problem}{习题 10-3}{hw-10-3}
+设实方阵 $Q$ 是时间的函数，且 $Q(t)\equiv Au(t)+A^*u^*(t)$，其中 $u(t)$ 是任一复函数，$A$ 为常复方阵。已知矩阵对易子定义为 $[A,B]\equiv AB-BA$。证明
+\[[Q,\dot Q]=\mathcal W(u,u^*)[A,A^*],\]
+其中 $\mathcal W(u,u^*)$ 是 $u,u^*$ 的朗斯基行列式。
+\end{problem}
+\begin{solution}
+\textbf{证明：}
+
+因为 $A$（及 $A^*$）为常复方阵，对 $Q(t)=Au(t)+A^*u^*(t)$ 求时间导数得
+\[\dot Q(t)=A\dot u(t)+A^*\dot u^*(t).\]
+利用对易子的双线性性质 $[X+Y,Z+W]=[X,Z]+[X,W]+[Y,Z]+[Y,W]$，以及任意方阵与自身对易（$[A,A]=0$，$[A^*,A^*]=0$）和反对易性（$[A^*,A]=-[A,A^*]$），展开 $[Q,\dot Q]$：
+\begin{align*}
+[Q,\dot Q]&=\bigl[Au+A^*u^*,\ A\dot u+A^*\dot u^*\bigr]\\
+&=u\dot u[A,A]+u\dot u^*[A,A^*]+u^*\dot u[A^*,A]+u^*\dot u^*[A^*,A^*]\\
+&=u\dot u^*[A,A^*]-u^*\dot u[A,A^*]\\
+&=(u\dot u^*-u^*\dot u)[A,A^*].
+\end{align*}
+注意到二阶朗斯基行列式为
+\[\mathcal W(u,u^*)=\det\begin{pmatrix}u&u^*\\\dot u&\dot u^*\end{pmatrix}=u\dot u^*-u^*\dot u,\]
+代入即得
+\[\boxed{[Q,\dot Q]=\mathcal W(u,u^*)[A,A^*].}\]
+证毕。
+\end{solution}
+
+% Source PDF pages: [193, 169]
+\begin{problem}{习题 10-4}{hw-10-4}
+求习题 9-5 中系统做小振动的特征频率与简正模式，并分析简正模式的物理意义。系统由顶端固定的两个无质量细杆依次连接两粒子组成，杆长为 $l_1,l_2$，粒子质量为 $m_1,m_2$，正电荷为 $e_1,e_2$；系统在竖直平面内受重力及水平匀强电场作用。
+\end{problem}
+\begin{solution}
+\textbf{1. 平衡位形与二次拉格朗日量}
+
+取原点在顶端固定点 $O$，$x$ 轴水平向右（沿电场 $\vec E$ 方向），$y$ 轴竖直向上，两摆杆相对竖直向下方向向右偏转的摆角为 $\theta_1,\theta_2$。两粒子坐标为
+\[x_1=l_1\sin\theta_1,\quad y_1=-l_1\cos\theta_1;\qquad x_2=l_1\sin\theta_1+l_2\sin\theta_2,\quad y_2=-l_1\cos\theta_1-l_2\cos\theta_2.\]
+记总质量 $M=m_1+m_2$，总电荷 $e=e_1+e_2$。动能和势能为
+\[T=\frac12Ml_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2,\]
+\[V=-Mgl_1\cos\theta_1-eEl_1\sin\theta_1-m_2gl_2\cos\theta_2-e_2El_2\sin\theta_2.\]
+引入两根摆杆所受等效重力的大小及方向角：
+\[F_1=\sqrt{M^2g^2+e^2E^2},\quad \tan\bar\theta_1=\frac{eE}{Mg};\qquad F_2=\sqrt{m_2^2g^2+e_2^2E^2},\quad \tan\bar\theta_2=\frac{e_2E}{m_2g},\]
+其中 $\bar\theta_1,\bar\theta_2\in(0,\pi/2)$。则势能可写为
+\[V=-F_1l_1\cos(\theta_1-\bar\theta_1)-F_2l_2\cos(\theta_2-\bar\theta_2).\]
+由此立得唯一稳定平衡位形为 $\theta_1=\bar\theta_1$，$\theta_2=\bar\theta_2$。
+
+令扰动 $\theta_1=\bar\theta_1+\varphi_1$，$\theta_2=\bar\theta_2+\varphi_2$，并记两平衡角之差 $\Delta=\bar\theta_1-\bar\theta_2$（因 $\bar\theta_1,\bar\theta_2\in(0,\pi/2)$，恒有 $|\Delta|<\pi/2$，$\cos\Delta>0$）。保留至扰动二阶项并略去势能常数项，得二次拉格朗日量
+\[L_2=\frac12Ml_1^2\dot\varphi_1^2+\frac12m_2l_2^2\dot\varphi_2^2+m_2l_1l_2\cos\Delta\,\dot\varphi_1\dot\varphi_2-\frac12F_1l_1\varphi_1^2-\frac12F_2l_2\varphi_2^2.\]
+动能矩阵与势能矩阵为
+\[T=\begin{pmatrix}Ml_1^2&m_2l_1l_2\cos\Delta\\m_2l_1l_2\cos\Delta&m_2l_2^2\end{pmatrix},\qquad V=\begin{pmatrix}F_1l_1&0\\0&F_2l_2\end{pmatrix}.\]
+
+\textbf{2. 特征频率}
+
+由久期方程 $\det(V-\omega^2T)=0$ 得
+\[(F_1l_1-Ml_1^2\omega^2)(F_2l_2-m_2l_2^2\omega^2)-m_2^2l_1^2l_2^2\cos^2\Delta\,\omega^4=0.\]
+展开并除以 $l_1l_2$：
+\[m_2(M-m_2\cos^2\Delta)l_1l_2\omega^4-(MF_2l_1+m_2F_1l_2)\omega^2+F_1F_2=0.\]
+记 $D=M-m_2\cos^2\Delta=m_1+m_2\sin^2\Delta>0$，解得两个正的特征频率平方：
+\[\boxed{\omega_{1,2}^2=\frac{MF_2l_1+m_2F_1l_2\mp\sqrt{(MF_2l_1-m_2F_1l_2)^2+4m_2^2F_1F_2l_1l_2\cos^2\Delta}}{2m_2(m_1+m_2\sin^2\Delta)l_1l_2}.}\]
+因为根号下第一项非负、第二项为正，两根均为正且满足 $0<\omega_1<\omega_2$。
+
+\textbf{3. 简正模式}
+
+由 $(V-\omega_r^2T)\vec{a}^{(r)}=0$ 的第二行得振幅比
+\[\frac{a_2^{(r)}}{a_1^{(r)}}=\frac{m_2l_1\cos\Delta\,\omega_r^2}{F_2-m_2l_2\omega_r^2}\qquad(r=1,2).\]
+故简正模式可写为
+\[\boxed{\vec{a}^{(r)}=\begin{pmatrix}F_2-m_2l_2\omega_r^2\\m_2l_1\cos\Delta\,\omega_r^2\end{pmatrix}\qquad(r=1,2).}\]
+由 $\omega_1^2<\frac{F_2}{m_2l_2}<\omega_2^2$ 可知：
+\begin{itemize}
+\item 低频模式（$\omega_1$）：$F_2-m_2l_2\omega_1^2>0$，两分量同号（$a_1^{(1)}a_2^{(1)}>0$），两摆杆相对各自平衡位置同相摆动。
+\item 高频模式（$\omega_2$）：$F_2-m_2l_2\omega_2^2<0$，两分量异号（$a_1^{(2)}a_2^{(2)}<0$），两摆杆相对各自平衡位置反相摆动。
+\end{itemize}
+
+\textbf{4. 物理意义与特例}
+
+该系统等效于一个处于“各摆球等效重力方向不同”的耦合双摆：上杆在平衡时承受两球总重力与总电场力，下杆仅承受第二球的重力与电场力。两个简正模式分别是两摆杆绕各自倾斜平衡位置的同相低频摆动和反相高频摆动。特别地，当两球荷质比相等（$e_1/m_1=e_2/m_2$）时，$\bar\theta_1=\bar\theta_2$（$\Delta=0$），系统完全退化为置于等效均匀重力场 $g_{\mathrm{eff}}=\sqrt{g^2+(e_1E/m_1)^2}$ 中的普通平面双摆（例题 10-2）。
+\end{solution}
+
+% Source PDF pages: [193, 169]
+\begin{problem}{习题 10-5}{hw-10-5}
+求习题 9-6 中系统做小振动的特征频率与简正模式，并分析简正模式的物理意义。该系统为质量 $m$ 的粒子在二维平面势场
+\[V(r,\phi)=-\frac{\mu^2}{2}r^2+\frac{\lambda^2}{4}r^4-a^2\cos\phi,\qquad a,\mu,\lambda>0\]
+中的运动。
+\end{problem}
+\begin{solution}
+\textbf{1. 稳定平衡位置与二次拉格朗日量}
+
+系统在平面极坐标下的拉格朗日量为
+\[L=\frac12m(\dot r^2+r^2\dot\phi^2)+\frac{\mu^2}{2}r^2-\frac{\lambda^2}{4}r^4+a^2\cos\phi.\]
+平衡条件为
+\[\frac{\partial V}{\partial r}=(-\mu^2+\lambda^2r^2)r=0,\qquad \frac{\partial V}{\partial\phi}=a^2\sin\phi=0.\]
+在 $r>0$ 区域，唯一满足二阶导数为正的驻点为
+\[\bar r=\frac{\mu}{\lambda},\qquad \bar\phi=0.\]
+检验稳定性：
+\[\left.\frac{\partial^2V}{\partial r^2}\right|_{\bar r,\bar\phi}=-\mu^2+3\lambda^2\bar r^2=2\mu^2>0,\qquad \left.\frac{\partial^2V}{\partial\phi^2}\right|_{\bar r,\bar\phi}=a^2>0,\qquad \left.\frac{\partial^2V}{\partial r\,\partial\phi}\right|_{\bar r,\bar\phi}=0.\]
+（注：$r=0$ 为径向不稳定点。）
+
+令小扰动 $r=\bar r+\rho$，$\phi=\varphi$，保留至二阶小量并忽略常数势能，得二次拉格朗日量
+\[L_2=\frac12m\dot\rho^2+\frac12m\bar r^2\dot\varphi^2-\frac12(2\mu^2)\rho^2-\frac12a^2\varphi^2.\]
+以 $\vec{q}=(\rho,\varphi)^{\mathrm T}$ 表示，动能矩阵和势能矩阵均为对角阵：
+\[T=\begin{pmatrix}m&0\\0&m\mu^2/\lambda^2\end{pmatrix},\qquad V=\begin{pmatrix}2\mu^2&0\\0&a^2\end{pmatrix}.\]
+
+\textbf{2. 特征频率与简正模式}
+
+由 $\det(V-\omega^2T)=(2\mu^2-m\omega^2)(a^2-m\bar r^2\omega^2)=0$，直接得到两个特征频率：
+\[\boxed{\omega_1=\mu\sqrt{\frac{2}{m}},\qquad \omega_2=\frac{a}{\bar r\sqrt{m}}=\frac{a\lambda}{\mu\sqrt{m}}.}\]
+按 $\vec{a}^{(r)\mathrm T}T\vec{a}^{(s)}=\delta_{rs}$ 归一化的简正模式为
+\[\boxed{\vec{a}^{(1)}=\begin{pmatrix}1/\sqrt{m}\\0\end{pmatrix},\qquad \vec{a}^{(2)}=\begin{pmatrix}0\\\lambda/(\mu\sqrt{m})\end{pmatrix}.}\]
+对应的简正坐标为
+\[\eta_1=\sqrt{m}\,\rho,\qquad \eta_2=\frac{\mu\sqrt{m}}{\lambda}\varphi.\]
+
+\textbf{3. 物理意义}
+
+因为势能可完全分离为径向部分与角向部分之和，且平衡点处动能与势能矩阵同时对角化，径向运动与角向运动在谐振近似下完全解耦：
+\begin{itemize}
+\item 模式 1（$\omega_1=\mu\sqrt{2/m}$）：纯径向振动。粒子保持 $\phi=0$，沿 $x$ 轴在 $r=\mu/\lambda$ 附近做简谐振动，频率仅由径向墨西哥帽势阱曲率决定。
+\item 模式 2（$\omega_2=a\lambda/(\mu\sqrt{m})$）：纯角向振动。粒子保持在圆周 $r=\mu/\lambda$ 上，在 $\phi=0$ 附近做小幅摆动，相当于摆长为 $\bar r=\mu/\lambda$、受回复力矩 $a^2\varphi$ 作用的平面摆。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [193, 169]
+\begin{problem}{习题 10-6}{hw-10-6}
+求习题 9-7 中系统做小振动的特征频率与简正模式，并分析简正模式的物理意义。该系统为竖直平面内固定的光滑半圆环（半径 $R$）上质点 $m_1$ 与另一质点 $m_2$ 通过无质量、不可弯曲的弹簧连接；弹簧与圆环共面，劲度系数为 $k$、自然长度为 $l$。
+\end{problem}
+\begin{solution}
+\textbf{1. 广义坐标与二次拉格朗日量}
+
+取半圆环圆心为原点，$x$ 轴水平向右，$y$ 轴竖直向上。系统有 3 个自由度，选取：
+\begin{itemize}
+\item $\theta$：质点 $m_1$ 与圆心连线相对竖直向下方向的夹角；
+\item $r$：弹簧的瞬时长度；
+\item $\phi$：弹簧（由 $m_1$ 指向 $m_2$）相对竖直向下方向的夹角。
+\end{itemize}
+两质点坐标为
+\[x_1=R\sin\theta,\quad y_1=-R\cos\theta;\qquad x_2=R\sin\theta+r\sin\phi,\quad y_2=-R\cos\theta-r\cos\phi.\]
+系统动能与势能为
+\[T=\frac12(m_1+m_2)R^2\dot\theta^2+\frac12m_2(\dot r^2+r^2\dot\phi^2)+m_2R\bigl[\dot r\sin(\phi-\theta)+r\dot\phi\cos(\phi-\theta)\bigr]\dot\theta,\]
+\[V=-(m_1+m_2)gR\cos\theta-m_2gr\cos\phi+\frac12k(r-l)^2.\]
+显然稳定平衡位形为
+\[\bar\theta=0,\qquad \bar\phi=0,\qquad \bar r=l+\frac{m_2g}{k}.\]
+引入扰动 $\theta=\varphi_1$，$\phi=\varphi_2$，$r=\bar r+\rho$，保留至二阶小量并忽略势能常数项，得二次拉格朗日量
+\[L_2=\frac12(m_1+m_2)R^2\dot\varphi_1^2+\frac12m_2\bar r^2\dot\varphi_2^2+m_2R\bar r\dot\varphi_1\dot\varphi_2+\frac12m_2\dot\rho^2-\frac12(m_1+m_2)gR\varphi_1^2-\frac12m_2g\bar r\varphi_2^2-\frac12k\rho^2.\]
+以 $\vec{q}=(\varphi_1,\varphi_2,\rho)^{\mathrm T}$ 排列，动能与势能矩阵为块对角形式：
+\[T=\begin{pmatrix}MR^2&m_2R\bar r&0\\m_2R\bar r&m_2\bar r^2&0\\0&0&m_2\end{pmatrix},\qquad V=\begin{pmatrix}MgR&0&0\\0&m_2g\bar r&0\\0&0&k\end{pmatrix},\]
+其中 $M=m_1+m_2$。
+
+\textbf{2. 特征频率}
+
+因为 $T,V$ 均为块对角阵，径向伸缩自由度 $\rho$ 与两个摆角自由度 $(\varphi_1,\varphi_2)$ 完全解耦。久期方程 $\det(V-\omega^2T)=0$ 分解为
+\[(k-m_2\omega^2)\bigl[m_1R\bar r\omega^4-Mg(R+\bar r)\omega^2+Mg^2\bigr]=0.\]
+因此系统的三个特征频率为
+\[\boxed{\omega_{1,2}^2=\frac{g}{2m_1R\bar r}\left[M(R+\bar r)\mp\sqrt{M^2(R+\bar r)^2-4m_1MR\bar r}\right],\qquad \omega_3=\sqrt{\frac{k}{m_2}},}\]
+其中 $M=m_1+m_2$，$\bar r=l+\frac{m_2g}{k}$。
+
+\textbf{3. 简正模式}
+
+\begin{itemize}
+\item 对 $\omega_3=\sqrt{k/m_2}$：纯弹簧伸缩模式，
+\[\boxed{\vec{a}^{(3)}=\begin{pmatrix}0\\0\\1\end{pmatrix}\quad\left(\mbox{\songti 归一化为 }\frac{1}{\sqrt{m_2}}(0,0,1)^{\mathrm T}\right).}\]
+\item 对 $\omega_1,\omega_2$：由 $(\varphi_1,\varphi_2)$ 子块的第二行得 $-m_2R\bar r\omega_r^2a_1^{(r)}+m_2\bar r(g-\bar r\omega_r^2)a_2^{(r)}=0$，故
+\[\boxed{\vec{a}^{(r)}=\begin{pmatrix}g-\bar r\omega_r^2\\R\omega_r^2\\0\end{pmatrix}\qquad(r=1,2).}\]
+\end{itemize}
+
+\textbf{4. 物理意义}
+\begin{itemize}
+\item 模式 3（$\omega_3=\sqrt{k/m_2}$）：质点 $m_1$ 静止在半圆环最低点，弹簧保持竖直，质点 $m_2$ 仅做竖直方向的弹簧振子简谐振动，完全不受半圆环与摆动影响。
+\item 模式 1（$\omega_1$，低频）：弹簧长度保持平衡长度 $\bar r$ 不变，系统等效于摆长分别为 $l_1=R$ 和 $l_2=\bar r$ 的平面双摆做同相摆动。
+\item 模式 2（$\omega_2$，高频）：弹簧长度保持为 $\bar r$ 不变，等效双摆做反相摆动。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [193]
+\begin{problem}{习题 10-7}{hw-10-7}
+如图所示，半径为 $R$、质量为 $M$ 的匀质圆环，其上某点固定悬挂于某处，圆环可在其盘面的竖直平面内摆动，设绕固定点的转动惯量为 $I$。一质量为 $m$ 的粒子在圆环上运动。忽略所有摩擦。（1）求系统相对平衡位形扰动的二次拉格朗日量；（2）求系统做小振动的特征频率与简正模式，并分析简正模式的物理意义；（3）求小振动的通解。
+\begin{center}\input{figures/chapter10/fig_hw_10_7.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{（1）二次拉格朗日量}
+
+如图取固定悬挂点 $A$ 为坐标原点，$x$ 轴水平向右，$y$ 轴竖直向上。选取两个广义坐标：
+\begin{itemize}
+\item $\theta_1$：悬挂点 $A$ 到圆环圆心 $O$ 的连线相对竖直向下方向的夹角；
+\item $\theta_2$：圆心 $O$ 到粒子 $m$ 的连线相对竖直向下方向的夹角。
+\end{itemize}
+圆心 $O$ 和粒子 $m$ 的坐标分别为
+\[x_O=R\sin\theta_1,\quad y_O=-R\cos\theta_1;\qquad x_m=R\sin\theta_1+R\sin\theta_2,\quad y_m=-R\cos\theta_1-R\cos\theta_2.\]
+圆环动能为绕固定点 $A$ 的定轴转动动能 $\frac12I\dot\theta_1^2$，粒子动能为 $\frac12m(\dot x_m^2+\dot y_m^2)$。因此系统总动能和总势能为
+\[T=\frac12(I+mR^2)\dot\theta_1^2+\frac12mR^2\dot\theta_2^2+mR^2\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2,\]
+\[V=-MgR\cos\theta_1-mgR(\cos\theta_1+\cos\theta_2)=-(M+m)gR\cos\theta_1-mgR\cos\theta_2.\]
+稳定平衡位形为 $\bar\theta_1=\bar\theta_2=0$。令扰动 $\theta_1=\varphi_1,\theta_2=\varphi_2$，保留至二阶小量并忽略势能常数项，得二次拉格朗日量
+\[\boxed{L_2=\frac12(I+mR^2)\dot\varphi_1^2+\frac12mR^2\dot\varphi_2^2+mR^2\dot\varphi_1\dot\varphi_2-\frac12(M+m)gR\varphi_1^2-\frac12mgR\varphi_2^2.}\]
+对应的动能矩阵和势能矩阵为
+\[T=\begin{pmatrix}I+mR^2&mR^2\\mR^2&mR^2\end{pmatrix},\qquad V=gR\begin{pmatrix}M+m&0\\0&m\end{pmatrix}.\]
+
+\textbf{（2）特征频率与简正模式}
+
+由久期方程 $\det(V-\omega^2T)=0$ 得
+\[\bigl[(M+m)gR-(I+mR^2)\omega^2\bigr](mgR-mR^2\omega^2)-m^2R^4\omega^4=0.\]
+展开并除以 $mR$，整理得
+\[IR\omega^4-g\bigl[I+(M+2m)R^2\bigr]\omega^2+(M+m)g^2R=0.\]
+解得两个正的特征频率平方：
+\[\boxed{\omega_{1,2}^2=\frac{g}{2IR}\left[I+(M+2m)R^2\mp\sqrt{\bigl(I+(M+2m)R^2\bigr)^2-4I(M+m)R^2}\right].}\]
+将 $\omega_r$ 代入 $(V-\omega_r^2T)\vec{a}^{(r)}=0$ 的第二行：
+\[-mR^2\omega_r^2a_1^{(r)}+mR(g-R\omega_r^2)a_2^{(r)}=0\implies \frac{a_2^{(r)}}{a_1^{(r)}}=\frac{R\omega_r^2}{g-R\omega_r^2}.\]
+因此两个简正模式为
+\[\boxed{\vec{a}^{(r)}=\begin{pmatrix}g-R\omega_r^2\\R\omega_r^2\end{pmatrix}\qquad(r=1,2).}\]
+
+\textbf{物理意义：}将 $\omega^2=g/R$ 代入久期方程左端，得 $-mR^2g^2/R=-mg^2R<0$，故两特征频率满足 $\omega_1^2<\frac{g}{R}<\omega_2^2$。因此：
+\begin{itemize}
+\item 低频模式（$\omega_1$）：$g-R\omega_1^2>0$，两分量同号，圆环的摆动与粒子相对圆心的摆动同相，整体接近一个联合刚体摆。
+\item 高频模式（$\omega_2$）：$g-R\omega_2^2<0$，两分量异号，圆环与粒子做反相摆动，相互牵制使回复作用增强，频率更高。
+\end{itemize}
+
+\textbf{（3）通解}
+
+系统小振动的通解为
+\[\boxed{\begin{pmatrix}\varphi_1(t)\\\varphi_2(t)\end{pmatrix}=A_1\begin{pmatrix}g-R\omega_1^2\\R\omega_1^2\end{pmatrix}\cos(\omega_1t+\delta_1)+A_2\begin{pmatrix}g-R\omega_2^2\\R\omega_2^2\end{pmatrix}\cos(\omega_2t+\delta_2),}\]
+其中实常数 $A_1,A_2,\delta_1,\delta_2$ 由初始条件决定。
+
+\textbf{注：}对于题设的匀质圆环，由平行轴定理其绕圆环上固定点 $A$ 的转动惯量为 $I=MR^2+MR^2=2MR^2$。代入后久期方程简化为
+\[2MR\omega^4-(3M+2m)g\omega^2+(M+m)\frac{g^2}{R}=0,\]
+特征频率为
+\[\omega_{1,2}^2=\frac{g}{4MR}\left[3M+2m\mp\sqrt{(M+2m)^2+4mM}\right]=\frac{g}{4MR}\left[3M+2m\mp\sqrt{M^2+8mM+4m^2}\right].\]
+\end{solution}
+
+% Source PDF pages: [193, 194]
+\begin{problem}{习题 10-8}{hw-10-8}
+如图所示，一质量为 $M$ 的滑块可沿某水平硬杆滑动，滑块上悬挂一摆长为 $l$、质量为 $m$ 的单摆。系统在竖直平面内运动，忽略摩擦和摆杆的质量。（1）求体系相对平衡位形的扰动的二次拉格朗日量；（2）求系统做小振动的特征频率与简正模式，并分析简正模式的物理意义；（3）求小振动的通解。
+\begin{center}\input{figures/chapter10/fig_hw_10_8.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{（1）二次拉格朗日量}
+
+取硬杆为 $x$ 轴，$y$ 轴竖直向上。设滑块 $M$ 的水平坐标为 $x$，摆杆相对竖直向下方向的摆角为 $\theta$，则摆球坐标为
+\[x_m=x+l\sin\theta,\qquad y_m=-l\cos\theta.\]
+系统的动能和势能为
+\[T=\frac12M\dot x^2+\frac12m\bigl[(\dot x+l\dot\theta\cos\theta)^2+l^2\dot\theta^2\sin^2\theta\bigr]=\frac12(M+m)\dot x^2+\frac12ml^2\dot\theta^2+ml\cos\theta\,\dot x\dot\theta,\]
+\[V=-mgl\cos\theta.\]
+系统在 $\theta=0$（$x$ 任意）处处于中性平衡。取摆角扰动 $\theta=\varphi$（$|\varphi|\ll1$），保留至二阶小量并忽略势能常数项，得二次拉格朗日量
+\[\boxed{L_2=\frac12(M+m)\dot x^2+\frac12ml^2\dot\varphi^2+ml\dot x\dot\varphi-\frac12mgl\varphi^2.}\]
+以 $\vec{q}=(x,\varphi)^{\mathrm T}$ 表示，动能矩阵和势能矩阵为
+\[T=\begin{pmatrix}M+m&ml\\ml&ml^2\end{pmatrix},\qquad V=\begin{pmatrix}0&0\\0&mgl\end{pmatrix}.\]
+
+\textbf{（2）特征频率与简正模式}
+
+由久期方程 $\det(V-\omega^2T)=0$ 得
+\[\det\begin{pmatrix}-(M+m)\omega^2&-ml\omega^2\\-ml\omega^2&mgl-ml^2\omega^2\end{pmatrix}=0.\]
+展开：
+\[-\omega^2(M+m)(mgl-ml^2\omega^2)-m^2l^2\omega^4=ml\omega^2\bigl[Ml\omega^2-(M+m)g\bigr]=0.\]
+因此两个特征频率为
+\[\boxed{\omega_1=0,\qquad \omega_2=\sqrt{\frac{(M+m)g}{Ml}}.}\]
+分别代入 $(V-\omega_r^2T)\vec{a}^{(r)}=0$ 求简正模式：
+\begin{itemize}
+\item 对 $\omega_1=0$：第二行给出 $mgl a_2^{(1)}=0$，即 $a_2^{(1)}=0$，$a_1^{(1)}$ 任意，故
+\[\boxed{\vec{a}^{(1)}=\begin{pmatrix}1\\0\end{pmatrix}.}\]
+\item 对 $\omega_2=\sqrt{\frac{(M+m)g}{Ml}}$：第一行给出 $-(M+m)a_1^{(2)}-mla_2^{(2)}=0$，即 $a_1^{(2)}=-\frac{ml}{M+m}a_2^{(2)}$，故
+\[\boxed{\vec{a}^{(2)}=\begin{pmatrix}-ml\\M+m\end{pmatrix}\quad\left(\mbox{\songti 或写成 }\begin{pmatrix}-ml/(M+m)\\1\end{pmatrix}\right).}\]
+\end{itemize}
+
+\textbf{物理意义：}
+\begin{itemize}
+\item 零频模式（$\omega_1=0$）：对应系统沿水平硬杆的整体匀速平移，摆杆保持竖直（$\varphi=0$）。这是体系沿 $x$ 方向平移不变性导致的必然结果（$x$ 为循环坐标，水平总动量守恒）。
+\item 振动模式（$\omega_2=\sqrt{\frac{(M+m)g}{Ml}}$）：满足 $(M+m)x+ml\varphi=0$，即体系质心的水平坐标保持不动，滑块与摆球做反相水平运动。由于滑块随摆球反方向移动，等效摆长缩短为 $l_{\mathrm{eff}}=\frac{M}{M+m}l<l$，故振动频率高于固定悬点单摆 $\sqrt{g/l}$。当 $M\to\infty$ 时，$\omega_2\to\sqrt{g/l}$。
+\end{itemize}
+
+\textbf{（3）通解}
+
+由于 $\omega_1=0$ 为二重根（零频自由平移模式），对应的时间演化为匀速直线运动 $v_0t+x_0$。系统的通解为
+\[\boxed{\begin{pmatrix}x(t)\\\varphi(t)\end{pmatrix}=\begin{pmatrix}v_0t+x_0\\0\end{pmatrix}+A\begin{pmatrix}-ml/(M+m)\\1\end{pmatrix}\cos(\omega_2t+\delta),}\]
+即
+\[x(t)=x_0+v_0t-\frac{ml}{M+m}A\cos(\omega_2t+\delta),\qquad \varphi(t)=A\cos(\omega_2t+\delta),\]
+其中 $x_0,v_0,A,\delta$ 为由初始条件决定的实常数。
+\end{solution}
+
+% Source PDF pages: [194]
+\begin{problem}{习题 10-9}{hw-10-9}
+如图所示，三个质量同为 $m$ 的小球由弹簧连接，小球穿在平行硬杆上。弹簧两端固定，连线与硬杆垂直。硬杆之间、硬杆到两端的距离都为 $l$。设弹簧自由长度也为 $l$，劲度系数为 $k$。不考虑重力和摩擦。（1）求体系相对平衡位形的扰动的二次拉格朗日量；（2）求系统做小振动的特征频率与简正模式，并分析简正模式的物理意义；（3）求小振动的通解。
+\begin{center}\input{figures/chapter10/fig_hw_10_9.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{（1）二次拉格朗日量}
+
+设三个小球相对垂直平衡连线沿各自平行硬杆方向的位移分别为 $y_1,y_2,y_3$（取向上为正）。系统的动能为
+\[T=\frac12m(\dot y_1^2+\dot y_2^2+\dot y_3^2).\]
+由于相邻硬杆之间以及两端硬杆到固定点的水平距离均为 $l$，四根弹簧的长度分别为
+\[s_1=\sqrt{l^2+y_1^2},\quad s_2=\sqrt{l^2+(y_2-y_1)^2},\quad s_3=\sqrt{l^2+(y_3-y_2)^2},\quad s_4=\sqrt{l^2+y_3^2}.\]
+每根弹簧的自由长度也等于 $l$，因此系统的精确弹性势能为
+\[V(y_1,y_2,y_3)=\frac12k\Bigl[(s_1-l)^2+(s_2-l)^2+(s_3-l)^2+(s_4-l)^2\Bigr].\]
+对小位移 $\Delta y\ll l$，利用泰勒展开
+\[\sqrt{l^2+(\Delta y)^2}-l=l\left[\sqrt{1+\left(\frac{\Delta y}{l}\right)^2}-1\right]=\frac{(\Delta y)^2}{2l}+\mathcal O\!\left(\frac{(\Delta y)^4}{l^3}\right),\]
+可得每根弹簧的势能为
+\[\frac12k\bigl(\sqrt{l^2+(\Delta y)^2}-l\bigr)^2=\frac{k}{8l^2}(\Delta y)^4+\mathcal O\!\left(\frac{(\Delta y)^6}{l^4}\right).\]
+因此，势能的二阶展开严格为零（$V_2=0$），领头非零势能项为四次项：
+\[V_4=\frac{k}{8l^2}\Bigl[y_1^4+(y_2-y_1)^4+(y_3-y_2)^4+y_3^4\Bigr].\]
+严格按照题目给定参数，系统相对平衡位形扰动的二次拉格朗日量仅含动能项：
+\[\boxed{L_2=\frac12m(\dot y_1^2+\dot y_2^2+\dot y_3^2).}\]
+
+\textbf{（2）特征频率与简正模式}
+
+在二次近似下，动能矩阵为 $T=mI$，势能矩阵为 $V=0$。久期方程 $\det(V-\omega^2T)=-m^3\omega^6=0$ 给出三重简并的零频率：
+\[\boxed{\omega_1=\omega_2=\omega_3=0.}\]
+由于 $V=0$，任意三个线性无关且满足 $T$-正交的向量均可作为简正模式。物理上，这是因为弹簧处于自然长度（无预应力），小球沿硬杆发生一阶小位移时弹簧伸长量仅为二阶小量，回复力为三阶小量（$F\propto -(\Delta y)^3$），线性近似下系统没有回复力，无法形成简谐振动（需保留四阶势能 $V_4$ 才能描述非线性振荡）。
+
+\textbf{（3）通解}
+
+在二次拉格朗日量 $L_2$ 下，运动方程为 $\ddot y_i=0$（$i=1,2,3$），通解为
+\[\boxed{y_i(t)=y_{i0}+v_{i0}t\qquad(i=1,2,3),}\]
+其中 $y_{i0},v_{i0}$ 为积分常数。
+
+\textbf{注（若弹簧存在预张力或做纵向振动）：}本题是经典“横向无预应力弹簧”情形（$l_0=l\implies V_2=0$）。若原题意图为\textbf{弹簧存在预张力}（即自由长度 $l_0<l$，平衡张力 $F_0=k(l-l_0)>0$，则 $k_{\mathrm{eff}}=F_0/l$），或者小球沿弹簧连线做纵向振动（$k_{\mathrm{eff}}=k$），则二次势能为
+\[V_2=\frac12k_{\mathrm{eff}}\Bigl[y_1^2+(y_2-y_1)^2+(y_3-y_2)^2+y_3^2\Bigr]=\frac12\vec{y}^{\,\mathrm T}V\vec{y},\quad V=k_{\mathrm{eff}}\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}.\]
+此时久期方程 $\det(V-\omega^2mI)=0$ 令 $\lambda=\frac{m\omega^2}{k_{\mathrm{eff}}}$，得 $(2-\lambda)\bigl[(2-\lambda)^2-2\bigr]=0$，三个特征频率与归一化特征矢量为：
+\begin{itemize}
+\item $\omega_1=\sqrt{(2-\sqrt2)\frac{k_{\mathrm{eff}}}{m}}$，$\vec{a}^{(1)}=\frac{1}{2\sqrt{m}}(1,\sqrt2,1)^{\mathrm T}$（三球同相振动，中间球振幅最大）；
+\item $\omega_2=\sqrt{\frac{2k_{\mathrm{eff}}}{m}}$，$\vec{a}^{(2)}=\frac{1}{\sqrt{2m}}(1,0,-1)^{\mathrm T}$（中间球静止，两侧球反相振动）；
+\item $\omega_3=\sqrt{(2+\sqrt2)\frac{k_{\mathrm{eff}}}{m}}$，$\vec{a}^{(3)}=\frac{1}{2\sqrt{m}}(1,-\sqrt2,1)^{\mathrm T}$（相邻两球反相振动）。
+\end{itemize}
+\end{solution}
+
+% Source PDF pages: [194]
+\begin{problem}{习题 10-10}{hw-10-10}
+考虑摆杆长为 $l$、摆球质量为 $m$ 的单摆，摆球带正电荷 $e$。系统处于重力场中，且受水平方向均匀电场作用。（1）若电场强度 $E_0$ 固定不变，求系统在平衡位置附近小振动的运动方程和振动频率；（2）若电场强度在外界控制下随时间变化，$E=E_0(1+a\sin(\omega t))$，$|a|\ll1$ 为常数，分析此时系统的运动。
+\end{problem}
+\begin{solution}
+\textbf{（1）恒定电场下的运动方程与频率}
+
+取摆杆相对竖直向下方向偏向电场 $\vec E$ 一侧的摆角 $\theta$ 为广义坐标，摆球坐标为 $x=l\sin\theta,y=-l\cos\theta$。系统的拉格朗日量为
+\[L=\frac12ml^2\dot\theta^2+mgl\cos\theta+eE_0l\sin\theta.\]
+定义等效重力大小与平衡摆角：
+\[F_0=\sqrt{(mg)^2+(eE_0)^2},\qquad \tan\theta_0=\frac{eE_0}{mg}\quad\bigl(\theta_0\in(0,\pi/2)\bigr),\]
+则势能可写为 $V(\theta)=-F_0l\cos(\theta-\theta_0)$，稳定平衡位置为 $\theta=\theta_0$。
+
+设小扰动 $\theta=\theta_0+\varphi$（$|\varphi|\ll1$），保留至二阶项并忽略常数势能得
+\[L_2=\frac12ml^2\dot\varphi^2-\frac12F_0l\varphi^2.\]
+因此运动方程和振动频率分别为
+\[\boxed{\ddot\varphi+\omega_0^2\varphi=0,\qquad \omega_0=\sqrt{\frac{F_0}{ml}}=\left[\frac{g^2+(eE_0/m)^2}{l^2}\right]^{1/4}.}\]
+
+\textbf{（2）交变电场 $E(t)=E_0(1+a\sin(\omega t))$ 下的运动分析}
+
+此时系统的拉格朗日量为
+\[L=\frac12ml^2\dot\theta^2+mgl\cos\theta+eE_0l\bigl[1+a\sin(\omega t)\bigr]\sin\theta.\]
+由欧拉—拉格朗日方程得精确运动方程：
+\[ml^2\ddot\theta=-mgl\sin\theta+eE_0l\cos\theta+aeE_0l\sin(\omega t)\cos\theta.\]
+仍以恒定电场下的平衡位置 $\theta_0$ 为参考，令 $\theta=\theta_0+\varphi$。利用
+\[-mgl\sin(\theta_0+\varphi)+eE_0l\cos(\theta_0+\varphi)=-F_0l\sin\varphi,\]
+并对 $\varphi$ 线性化（$\sin\varphi\approx\varphi$，$\cos(\theta_0+\varphi)\approx\cos\theta_0-\varphi\sin\theta_0$），得
+\[\ddot\varphi+\left[\frac{F_0}{ml}+a\frac{eE_0}{ml}\sin\theta_0\sin(\omega t)\right]\varphi=a\frac{eE_0}{ml}\cos\theta_0\sin(\omega t).\]
+注意到 $\omega_0^2=\frac{F_0}{ml}$，$\sin\theta_0=\frac{eE_0}{F_0}$，$\cos\theta_0=\frac{mg}{F_0}$，上式可写成标准形式
+\[\boxed{\ddot\varphi+\omega_0^2\bigl[1+h\sin(\omega t)\bigr]\varphi=f_0\sin(\omega t),}\]
+其中参数调制深度和外驱动幅值分别为
+\[h=a\sin^2\theta_0=\frac{a(eE_0)^2}{(mg)^2+(eE_0)^2},\qquad f_0=a\omega_0^2\sin\theta_0\cos\theta_0=\frac{a}{2}\omega_0^2\sin(2\theta_0).\]
+
+系统同时受到\textbf{周期外力驱动}（右端 $f_0\sin(\omega t)$）和\textbf{周期参数调制}（左端 $h\omega_0^2\sin(\omega t)\varphi$）作用，按频率 $\omega$ 的取值可分为以下情形：
+\begin{enumerate}
+\item \textbf{一般非共振情况}（$\omega$ 远离 $\omega_0$ 和 $2\omega_0$）：系统在 $\theta=\theta_0$ 附近做小幅稳定运动，由频率为 $\omega_0$ 的自由振动和频率为 $\omega$ 的受迫振动（领头阶 $\varphi_p\approx\frac{f_0}{\omega_0^2-\omega^2}\sin(\omega t)$）叠加而成，参数调制仅产生 $\mathcal O(a)$ 量级的和频、差频微扰。
+\item \textbf{通常受迫共振}（$\omega\approx\omega_0$）：右端简谐驱动项频率接近系统固有频率 $\omega_0$，产生普通共振，振幅随时间线性增长（实际受阻尼或非线性限制而趋于较大稳态振幅）。
+\item \textbf{主参数共振}（$\omega\approx2\omega_0$）：左端调制项 $\omega_0^2h\sin(\omega t)\varphi$ 引起参数共振。由例题 10-5 的分析可知，当调制频率满足
+\[\boxed{|\omega-2\omega_0|<\frac{|h|\omega_0}{2}=\frac{|a|\omega_0}{2}\sin^2\theta_0}\]
+时，齐次方程的解存在指数增长模式，系统在 $\theta_0$ 附近失稳，振幅按指数规律迅速增大。
+\end{enumerate}
+\end{solution}
+
+% Source PDF pages: [194]
+\begin{problem}{习题 10-11}{hw-10-11}
+如图所示，质量为 $m$ 的小球用无质量软绳悬挂于 $O$ 点，绳长为 $4l$，两侧固定光滑屏障，边缘形状为摆线，参数方程为
+\[x=l(\theta-\sin\theta),\qquad y=l(1-\cos\theta),\]
+其中 $\theta=0$ 对应 $O$ 点。在任意瞬时，摆绳与屏障边缘相切（例如图中 $A$ 点）。（1）选择合适的广义坐标，写出系统的拉格朗日量；（2）求系统的振动频率，并证明其与摆动幅度无关。
+\begin{center}\input{figures/chapter10/fig_hw_10_11.tex}\end{center}
+\end{problem}
+\begin{solution}
+\textbf{（1）广义坐标与拉格朗日量}
+
+如图选取 $O$ 点为原点，$x$ 轴水平向右，$y$ 轴竖直向下。设任意瞬时摆绳与右侧摆线屏障相切于点 $A$，对应参数为 $\theta$（$\theta\in[0,\pi]$；当小球摆到左侧时，$\theta\in[-\pi,0]$，由对称性下述坐标式完全适用）。切点 $A$ 的坐标为
+\[x_A=l(\theta-\sin\theta),\qquad y_A=l(1-\cos\theta).\]
+沿摆线从原点 $O$（$u=0$）到切点 $A$（$u=\theta$）的弧长为
+\[s_A=\int_0^\theta\sqrt{\left(\frac{\mathrm dx_A}{\mathrm du}\right)^2+\left(\frac{\mathrm dy_A}{\mathrm du}\right)^2}\,\mathrm du=\int_0^\theta l\sqrt{(1-\cos u)^2+\sin^2u}\,\mathrm du=\int_0^\theta 2l\sin\frac{u}{2}\,\mathrm du=4l\left(1-\cos\frac{\theta}{2}\right).\]
+因此摆绳伸直部分 $AP$ 的长度为
+\[L_{AP}=4l-s_A=4l\cos\frac{\theta}{2}.\]
+摆线在 $A$ 点的切线斜率方向由
+\[\frac{\mathrm dx_A}{\mathrm d\theta}=l(1-\cos\theta)=2l\sin^2\frac{\theta}{2},\qquad \frac{\mathrm dy_A}{\mathrm d\theta}=l\sin\theta=2l\sin\frac{\theta}{2}\cos\frac{\theta}{2}\]
+给出，故切向单位矢量为 $\bigl(\sin\frac{\theta}{2},\cos\frac{\theta}{2}\bigr)$（即图中 $AP$ 与竖直向下方向的夹角 $\phi=\frac{\theta}{2}$）。于是小球 $P$ 的坐标为
+\begin{align*}
+x&=x_A+L_{AP}\sin\frac{\theta}{2}=l(\theta-\sin\theta)+4l\cos\frac{\theta}{2}\sin\frac{\theta}{2}=l(\theta+\sin\theta),\\
+y&=y_A+L_{AP}\cos\frac{\theta}{2}=l(1-\cos\theta)+4l\cos^2\frac{\theta}{2}=l(3+\cos\theta).
+\end{align*}
+对时间求导：
+\[\dot x=l(1+\cos\theta)\dot\theta=2l\cos^2\frac{\theta}{2}\,\dot\theta,\qquad \dot y=-l\sin\theta\,\dot\theta=-2l\sin\frac{\theta}{2}\cos\frac{\theta}{2}\,\dot\theta.\]
+故小球速度平方为
+\[v^2=\dot x^2+\dot y^2=4l^2\cos^2\frac{\theta}{2}\left(\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}\right)\dot\theta^2=4l^2\cos^2\frac{\theta}{2}\,\dot\theta^2.\]
+因 $y$ 轴竖直向下，势能为 $V=-mgy=-mgl(3+\cos\theta)=-mgl\bigl(4-2\sin^2\frac{\theta}{2}\bigr)$。以 $\theta$ 为广义坐标时，系统的拉格朗日量为
+\[L=2ml^2\cos^2\frac{\theta}{2}\,\dot\theta^2-2mgl\sin^2\frac{\theta}{2}+4mgl.\]
+为凸显系统内在的简谐性，选取新广义坐标（即小球相对最低点 $(0,4l)$ 的摆线弧长）
+\[s=4l\sin\frac{\theta}{2}\qquad(|s|\le4l),\]
+注意到 $\dot s=2l\cos\frac{\theta}{2}\,\dot\theta$，忽略常数势能 $4mgl$ 后，系统的拉格朗日量化为极为简洁的二次形式：
+\[\boxed{L=\frac12m\dot s^2-\frac{mg}{8l}s^2.}\]
+
+\textbf{（2）振动频率与等时性证明}
+
+对拉格朗日量 $L=\frac12m\dot s^2-\frac{mg}{8l}s^2$ 写出欧拉—拉格朗日方程：
+\[m\ddot s+\frac{mg}{4l}s=0\implies \ddot s+\frac{g}{4l}s=0.\]
+该方程在\textbf{任意摆动幅度}（$|\theta|\le\pi$，即 $|s|\le4l$）下都是\textbf{严格线性}的简谐振动方程，不含任何高阶非线性修正。其振动圆频率（角频率）和周期分别为
+\[\boxed{\omega=\frac12\sqrt{\frac{g}{l}},\qquad T=4\pi\sqrt{\frac{l}{g}},}\]
+与摆动幅度完全无关，这就是著名的惠更斯摆线等时摆。
+\end{solution}

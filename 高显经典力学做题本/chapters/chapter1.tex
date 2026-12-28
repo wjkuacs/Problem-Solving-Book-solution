@@ -1,0 +1,562 @@
+\chapter{变分法}
+
+\section{正文例题}
+
+\begin{problem}{例题 1-1}{ex-1-1}
+考虑泛函
+\[ S[f]=\int \mathrm{d}t\,\frac12\left[\bigl(f'(t)\bigr)^2-\bigl(f(t)\bigr)^2\right]. \]
+求其一阶泛函导数。
+
+\end{problem}
+\begin{solution}
+设积分区间为 $[t_1,t_2]$，对函数 $f(t)$ 作无穷小变分
+\[ f(t)\longrightarrow f(t)+\delta f(t), \]
+并按变分法的标准约定要求端点处变分为零：$\delta f(t_1)=\delta f(t_2)=0$（若积分区间为 $(-\infty,+\infty)$，则要求 $\delta f(t)$ 在无穷远处趋于零）。
+
+泛函 $S[f]$ 的一阶变分为
+\[\begin{aligned}
+\delta S &= \int_{t_1}^{t_2}\mathrm{d}t\,\frac12\left[2f'(t)\,\delta f'(t)-2f(t)\,\delta f(t)\right] \\
+&= \int_{t_1}^{t_2}\mathrm{d}t\,\left[f'(t)\frac{\mathrm{d}}{\mathrm{d}t}\bigl(\delta f(t)\bigr)-f(t)\,\delta f(t)\right].
+\end{aligned}\]
+对第一项作分部积分：
+\[ \int_{t_1}^{t_2}\mathrm{d}t\,f'(t)\frac{\mathrm{d}}{\mathrm{d}t}\bigl(\delta f(t)\bigr) = \Bigl[f'(t)\,\delta f(t)\Bigr]_{t_1}^{t_2}-\int_{t_1}^{t_2}\mathrm{d}t\,f''(t)\,\delta f(t). \]
+由于边界条件 $\delta f(t_1)=\delta f(t_2)=0$，边界项为零，于是
+\[ \delta S = \int_{t_1}^{t_2}\mathrm{d}t\,\bigl[-f''(t)-f(t)\bigr]\,\delta f(t). \]
+根据一阶泛函导数的定义 $\delta S=\int\mathrm{d}t\,\frac{\delta S}{\delta f(t)}\,\delta f(t)$，得
+\[ \boxed{\frac{\delta S}{\delta f(t)} = -f''(t)-f(t).} \]
+\textbf{交叉检验：}由拉格朗日量 $L(f,f')=\frac12(f'^2-f^2)$ 直接代入公式，亦有
+\[ \frac{\delta S}{\delta f}=\frac{\partial L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial f'}=-f(t)-\frac{\mathrm{d}}{\mathrm{d}t}f'(t)=-f''(t)-f(t). \]
+\end{solution}
+
+\begin{problem}{例题 1-2}{ex-1-2}
+考虑泛函 $S[f]=\int\mathrm{d}t\,f(t)f'(t)$，求其一阶泛函导数。
+
+\end{problem}
+\begin{solution}
+设积分区间为 $[t_1,t_2]$，对 $f(t)$ 作固定端点的无穷小变分 $f(t)\to f(t)+\delta f(t)$，满足 $\delta f(t_1)=\delta f(t_2)=0$。泛函的一阶变分为
+\[\begin{aligned}
+\delta S &= \int_{t_1}^{t_2}\mathrm{d}t\,\bigl[\delta f(t)\,f'(t)+f(t)\,\delta f'(t)\bigr] \\
+&= \int_{t_1}^{t_2}\mathrm{d}t\,\frac{\mathrm{d}}{\mathrm{d}t}\bigl[f(t)\,\delta f(t)\bigr] \\
+&= \Bigl[f(t)\,\delta f(t)\Bigr]_{t_1}^{t_2} = 0.
+\end{aligned}\]
+由于对任意满足边界条件的 $\delta f(t)$ 都有 $\delta S=0$，因此一阶泛函导数恒为零：
+\[ \boxed{\frac{\delta S}{\delta f(t)} = 0.} \]
+\textbf{讨论：}被积函数恰好是全导数 $f(t)f'(t)=\frac{\mathrm{d}}{\mathrm{d}t}\bigl[\frac12 f^2(t)\bigr]$，因此泛函 $S[f]=\frac12\bigl[f^2(t_2)-f^2(t_1)\bigr]$ 仅依赖于端点值，而与中间路径无关。直接代入公式也可验证：
+\[ \frac{\delta S}{\delta f}=\frac{\partial L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial f'}=f'(t)-\frac{\mathrm{d}}{\mathrm{d}t}f(t)=0. \]
+\end{solution}
+
+\begin{problem}{例题 1-3}{ex-1-3}
+平面上两固定点之间由任意光滑曲线连接，曲线方程记作 $y=f(x)$。用变分法证明两点之间直线距离最短。
+
+\end{problem}
+\begin{solution}
+设两固定点坐标分别为 $P_1(x_1,y_1)$ 和 $P_2(x_2,y_2)$（不妨设 $x_1<x_2$；若 $x_1=x_2$，可交换 $x,y$ 轴后作相同处理）。连接两点的光滑曲线 $y=f(x)$ 满足边界条件 $f(x_1)=y_1$，$f(x_2)=y_2$，其弧长微元为
+\[ \mathrm{d}s=\sqrt{\mathrm{d}x^2+\mathrm{d}y^2}=\sqrt{1+\bigl(f'(x)\bigr)^2}\,\mathrm{d}x. \]
+因此曲线总长度为泛函
+\[ S[f]=\int_{x_1}^{x_2}\mathrm{d}x\,\sqrt{1+\bigl(f'(x)\bigr)^2}. \]
+被积函数 $L(f,f')=\sqrt{1+f'^2}$ 不显含 $f(x)$，即 $\frac{\partial L}{\partial f}=0$。曲线取极值所满足的欧拉--拉格朗日方程为
+\[ \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial L}{\partial f'}\right)=\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{f'(x)}{\sqrt{1+\bigl(f'(x)\bigr)^2}}\right)=0. \]
+积分得
+\[ \frac{f'(x)}{\sqrt{1+\bigl(f'(x)\bigr)^2}}=C, \]
+其中 $C$ 为积分常数（且 $|C|<1$）。反解出 $f'(x)$：
+\[ \bigl(f'(x)\bigr)^2=\frac{C^2}{1-C^2}\implies f'(x)=k=\text{const}, \]
+再积分一次，得到直线方程：
+\[ \boxed{y=f(x)=kx+b,} \]
+其中斜率 $k$ 和截距 $b$ 由两端点条件唯一确定：
+\[ k=\frac{y_2-y_1}{x_2-x_1},\qquad b=y_1-\frac{y_2-y_1}{x_2-x_1}x_1. \]
+
+\textbf{极小性验证：}欧拉--拉格朗日方程仅给出取极值的必要条件。为证明该直线确实给出最小值，计算泛函的二阶变分。对任意满足 $\delta f(x_1)=\delta f(x_2)=0$ 且不恒为零的变分 $\delta f(x)$，有
+\[ \frac{\partial^2 L}{\partial f'^2}=\frac{1}{(1+f'^2)^{3/2}}>0, \]
+且 $\frac{\partial^2 L}{\partial f^2}=\frac{\partial^2 L}{\partial f\partial f'}=0$，故
+\[ \delta^2 S=\int_{x_1}^{x_2}\mathrm{d}x\,\frac{\bigl(\delta f'(x)\bigr)^2}{\bigl(1+(f'(x))^2\bigr)^{3/2}}>0. \]
+实际上，由于 $L(f')=\sqrt{1+f'^2}$ 是关于 $f'$ 的严格凸函数（$\frac{\mathrm{d}^2 L}{\mathrm{d}f'^2}>0$ 处处成立），对任意不同于直线的光滑曲线 $f(x)+\eta(x)$（$\eta(x_1)=\eta(x_2)=0$），由一阶泰勒余项可知 $L(k+\eta')>L(k)+L'(k)\eta'$，积分后 $\int_{x_1}^{x_2}L'(k)\eta'\,\mathrm{d}x=L'(k)[\eta]_{x_1}^{x_2}=0$，从而严格有 $S[f+\eta]>S[f]$。
+
+因此，平面上两固定点之间直线距离最短。
+\end{solution}
+
+\begin{problem}{例题 1-4}{ex-1-4}
+如图1.7所示，两端固定的光滑轨道处于有重力场的竖直平面内。质量为 $m$ 的小球限制在轨道上运动，初始时刻从轨道顶端由静止开始滑落。轨道为何种形状时，小球从轨道顶端下降到底端用时最短？重力加速度为 $g$。
+
+\begin{center}\input{figures/chapter1/fig_1_7.tex}\par{\small 图1.7}\end{center}
+
+\end{problem}
+\begin{solution}
+沿用图1.7所示的坐标系：取轨道顶端为原点 $O(0,0)$，$x$ 轴水平向右，$y$ 轴竖直向下，轨道底端为 $A(x_A,y_A)$（$x_A>0$，$y_A>0$）。
+
+\textbf{1. 建立时间泛函}
+
+小球在光滑轨道上运动时机械能守恒。以 $y=0$ 为重力势能零点，初始时刻小球在 $O$ 点静止，故任意高度 $y$ 处小球满足
+\[ \frac12 mv^2 - mgy = 0 \implies v = \sqrt{2gy}. \]
+轨道的弧长微元为 $\mathrm{d}s=\sqrt{1+y'^2}\,\mathrm{d}x$（其中 $y'=\frac{\mathrm{d}y}{\mathrm{d}x}$），小球从 $O$ 滑到 $A$ 的总时间为
+\[ T[y]=\int_0^{x_A}\frac{\mathrm{d}s}{v}=\frac{1}{\sqrt{2g}}\int_0^{x_A}\mathrm{d}x\,\sqrt{\frac{1+y'^2}{y}}. \]
+
+\textbf{2. 利用贝尔特拉米恒等式求解}
+
+记被积函数为 $L(y,y')=\sqrt{\frac{1+y'^2}{y}}$。由于 $L$ 不显含自变量 $x$（$\frac{\partial L}{\partial x}=0$），欧拉--拉格朗日方程存在第一积分（贝尔特拉米恒等式）：
+\[ L - y'\frac{\partial L}{\partial y'} = C \quad (C\mbox{\songti\ 为正常数}). \]
+计算偏导数：
+\[ \frac{\partial L}{\partial y'} = \frac{y'}{\sqrt{y(1+y'^2)}}. \]
+代入第一积分得
+\[ \sqrt{\frac{1+y'^2}{y}}-\frac{y'^2}{\sqrt{y(1+y'^2)}}=\frac{1}{\sqrt{y(1+y'^2)}}=C. \]
+两边平方，并引入正常数 $a=\frac{1}{2C^2}$，得到微分方程
+\[ y(1+y'^2)=2a \implies \frac{\mathrm{d}y}{\mathrm{d}x}=\sqrt{\frac{2a-y}{y}}. \]
+分离变量（取上升参数方向，即从 $O$ 点出发沿轨道 $x$ 递增）：
+\[ \mathrm{d}x=\sqrt{\frac{y}{2a-y}}\,\mathrm{d}y. \]
+
+\textbf{3. 参数化积分}
+
+作三角代换
+\[ y = a(1-\cos\theta) = 2a\sin^2\frac{\theta}{2}, \qquad \mathrm{d}y = a\sin\theta\,\mathrm{d}\theta \quad (\theta\ge 0). \]
+由于 $2a-y=a(1+\cos\theta)$，且 $\theta\in(0,2\pi)$ 时 $\sin\frac{\theta}{2}>0$，有
+\[ \sqrt{\frac{y}{2a-y}}=\frac{\sin(\theta/2)}{\sqrt{\cos^2(\theta/2)}}=\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}=\frac{1-\cos\theta}{\sin\theta}. \]
+（注意：当 $\theta>\pi$ 时 $\cos(\theta/2)<0$，此时曲线经过最低点后上升，$\mathrm{d}y/\mathrm{d}x$ 取负号，与 $\sin\theta<0$ 自动匹配。）因此对所有 $\theta\in(0,2\pi)$ 均有
+\[ \mathrm{d}x = a(1-\cos\theta)\,\mathrm{d}\theta. \]
+积分得 $x = a(\theta-\sin\theta)+x_0$。由初始条件 $\theta=0$ 时 $(x,y)=(0,0)$，得 $x_0=0$。
+
+故用时最短的轨道（最速降线）为\textbf{摆线（旋轮线）}，其参数方程为
+\[ \boxed{\begin{cases} x(\theta) = a(\theta - \sin\theta), \\ y(\theta) = a(1 - \cos\theta), \end{cases}} \]
+其中常数 $a>0$ 与终值参数 $\theta_A\in(0,2\pi)$ 由底端坐标条件
+\[ x_A = a(\theta_A - \sin\theta_A), \qquad y_A = a(1 - \cos\theta_A) \]
+唯一确定。
+
+\textbf{物理讨论：}在起点 $\theta=0$ 处，$\frac{\mathrm{d}y}{\mathrm{d}x}=\cot\frac{\theta}{2}\to+\infty$，即摆线从原点竖直切下，使小球在最初阶段尽快获得较大的重力加速度和速度；若终点满足 $\frac{x_A}{y_A}>\frac{\pi}{2}$，则 $\theta_A>\pi$，小球会先降至比 $A$ 点更低的位置再上升到达 $A$ 点，这仍比直线轨道用时更短。
+\end{solution}
+
+\begin{problem}{例题 1-5}{ex-1-5}
+考虑依赖于两个独立函数 $f(t)$ 和 $n(t)$ 的泛函
+\[ S[f,n]=\int\mathrm{d}t\,\frac12\left[\frac{1}{n(t)}\bigl(f'(t)\bigr)^2-n(t)\bigl(f(t)\bigr)^2\right]. \]
+分别对两函数做变分，求泛函取极值的必要条件。
+
+\end{problem}
+\begin{solution}
+记拉格朗日量为
+\[ L(f,f',n)=\frac12\left[\frac{1}{n(t)}\bigl(f'(t)\bigr)^2-n(t)\bigl(f(t)\bigr)^2\right], \]
+默认 $n(t)\ne 0$。由于 $f(t)$ 和 $n(t)$ 是两个独立函数，分别对其作满足固定端点条件的变分 $\delta f(t)$ 和 $\delta n(t)$，泛函取极值的必要条件为它们各自满足欧拉--拉格朗日方程。
+
+\textbf{1. 对 $f(t)$ 变分}
+
+计算偏导数：
+\[ \frac{\partial L}{\partial f}=-n(t)f(t),\qquad \frac{\partial L}{\partial f'}=\frac{f'(t)}{n(t)}. \]
+代入欧拉--拉格朗日方程 $\frac{\partial L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial f'}=0$，得
+\[ \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{f'(t)}{n(t)}\right)+n(t)f(t)=0. \]
+（展开也可写为 $f''(t)-\frac{n'(t)}{n(t)}f'(t)+n^2(t)f(t)=0$。）
+
+\textbf{2. 对 $n(t)$ 变分}
+
+由于 $L$ 中不含 $n'(t)$，有 $\frac{\partial L}{\partial n'}=0$，故欧拉--拉格朗日方程退化为代数约束方程 $\frac{\partial L}{\partial n}=0$：
+\[ \frac{\partial L}{\partial n}=\frac12\left[-\frac{\bigl(f'(t)\bigr)^2}{n^2(t)}-\bigl(f(t)\bigr)^2\right]=0, \]
+即
+\[ \frac{\bigl(f'(t)\bigr)^2}{n^2(t)}+\bigl(f(t)\bigr)^2=0. \]
+
+综合两式，泛函取极值的必要条件为
+\[ \boxed{\begin{cases} \dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{f'(t)}{n(t)}\right)+n(t)f(t)=0, \\[1.2ex] \dfrac{\bigl(f'(t)\bigr)^2}{n^2(t)}+\bigl(f(t)\bigr)^2=0. \end{cases}} \]
+
+\textbf{讨论：}
+\begin{enumerate}
+\item 若引入新参数 $\tau$ 满足 $\mathrm{d}\tau=n(t)\,\mathrm{d}t$，则两方程分别化为 $\frac{\mathrm{d}^2 f}{\mathrm{d}\tau^2}+f=0$ 与能量约束 $\bigl(\frac{\mathrm{d}f}{\mathrm{d}\tau}\bigr)^2+f^2=0$。这是因为原泛函具有时间重参数化不变性，$n(t)$ 起到“固有时密度（失时函数/拉普拉斯乘子）”的作用。
+\item 对于\textbf{实函数} $f(t)$ 和 $n(t)$，第二个方程是两个非负实数之和为零，因此只能有 $f(t)\equiv 0$（从而 $f'(t)\equiv 0$），第一个方程自动满足；若允许复函数 $f(t)$，则非平凡解为 $f(t)=C e^{\pm i\int n(t)\,\mathrm{d}t}$。
+\end{enumerate}
+\end{solution}
+
+\section{课后习题}
+
+\begin{problem}{习题 1-1}{hw-1-1}
+给定 $f(t)$ 的泛函
+\[ S[f]=-\int\mathrm{d}t\,e^{-V(f(t))}\sqrt{1-\bigl(f'(t)\bigr)^2}, \]
+其中 $V$ 是 $f$ 的任意函数。求 $S[f]$ 取极值时 $f(t)$ 的欧拉--拉格朗日方程。
+
+\end{problem}
+\begin{solution}
+被积函数（拉格朗日量）为
+\[ L(f,f')=-e^{-V(f)}\sqrt{1-f'^2} \qquad (|f'|<1). \]
+分别计算 $L$ 对 $f$ 和 $f'$ 的偏导数：
+\[\begin{aligned}
+\frac{\partial L}{\partial f} &= -\bigl(-V'(f)e^{-V(f)}\bigr)\sqrt{1-f'^2} = V'(f)e^{-V(f)}\sqrt{1-f'^2}, \\
+\frac{\partial L}{\partial f'} &= -e^{-V(f)}\cdot\frac{-f'}{\sqrt{1-f'^2}} = \frac{e^{-V(f)}f'}{\sqrt{1-f'^2}},
+\end{aligned}\]
+其中 $V'(f)=\frac{\mathrm{d}V}{\mathrm{d}f}$。对 $\frac{\partial L}{\partial f'}$ 求关于 $t$ 的全导数：
+\[\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)
+&= \frac{-V'(f)f'e^{-V(f)}\cdot f'}{\sqrt{1-f'^2}} + e^{-V(f)}\frac{f''\sqrt{1-f'^2}-f'\cdot\frac{-f'f''}{\sqrt{1-f'^2}}}{1-f'^2} \\
+&= -\frac{V'(f)e^{-V(f)}f'^2}{\sqrt{1-f'^2}} + \frac{e^{-V(f)}f''}{(1-f'^2)^{3/2}}.
+\end{aligned}\]
+代入欧拉--拉格朗日方程 $\frac{\partial L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial f'}=0$：
+\[ e^{-V(f)}\left[V'(f)\sqrt{1-f'^2}+\frac{V'(f)f'^2}{\sqrt{1-f'^2}}-\frac{f''}{(1-f'^2)^{3/2}}\right]=0. \]
+合并前两项：
+\[ V'(f)\frac{(1-f'^2)+f'^2}{\sqrt{1-f'^2}}=\frac{V'(f)}{\sqrt{1-f'^2}}, \]
+故方程化为
+\[ e^{-V(f)}\left[\frac{V'(f)}{\sqrt{1-f'^2}}-\frac{f''}{(1-f'^2)^{3/2}}\right]=0. \]
+由于 $e^{-V(f)}>0$ 且 $1-f'^2>0$，两边同乘 $e^{V(f)}(1-f'^2)^{3/2}$ 得最终的欧拉--拉格朗日方程：
+\[ \boxed{f'' - V'(f)\bigl(1-f'^2\bigr) = 0} \]
+（也可等价地写作 $\dfrac{f''}{1-f'^2}=V'(f)$）。
+
+\textbf{交叉检验：}
+\begin{enumerate}
+\item 因为 $L$ 不显含 $t$，由贝尔特拉米恒等式可得第一积分 $f'\frac{\partial L}{\partial f'}-L=\frac{e^{-V(f)}}{\sqrt{1-f'^2}}=E$（常数）。对该式两边对 $t$ 求导：$\frac{-V'f'e^{-V}}{\sqrt{1-f'^2}}+\frac{e^{-V}f'f''}{(1-f'^2)^{3/2}}=0$，约去 $\frac{e^{-V}f'}{(1-f'^2)^{3/2}}$ 即得 $f''=V'(f)(1-f'^2)$，结果一致。
+\item 当 $V(f)=0$ 时，方程退化为 $f''=0$，即自由相对论粒子的匀速直线运动；当 $|f'|\ll 1$ 时，方程近似为 $f''\approx V'(f)$。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 1-2}{hw-1-2}
+给定 $f(t)$ 的泛函 $S[f]=\int\mathrm{d}t\,L$，其中
+\[ L=\bigl(f'(t)\bigr)^2+f(t)f'(t)+\frac12f(t)f''(t). \]
+（1）求一阶泛函导数 $\frac{\delta S}{\delta f}$；（2）将 $L$ 改写成 $L=\widetilde L+\frac{\mathrm{d}F}{\mathrm{d}t}$ 的形式，要求 $\widetilde L$ 中不包含 $f''(t)$，求 $\widetilde L$ 和 $F$；（3）求泛函 $\widetilde S[f]=\int\mathrm{d}t\,\widetilde L$ 的一阶泛函导数，并比较其和 $\frac{\delta S}{\delta f}$ 的异同。
+
+\end{problem}
+\begin{solution}
+设积分区间为 $[t_1,t_2]$，变分 $\delta f(t)$ 在端点处满足 $\delta f(t_1)=\delta f(t_2)=0$ 以及 $\delta f'(t_1)=\delta f'(t_2)=0$（因为 $L$ 含有二阶导数 $f''$）。
+
+\textbf{（1）求一阶泛函导数 $\dfrac{\delta S}{\delta f}$}
+
+泛函的一阶变分为
+\[ \delta S = \int_{t_1}^{t_2}\mathrm{d}t\,\left[\frac{\partial L}{\partial f}\delta f+\frac{\partial L}{\partial f'}\delta f'+\frac{\partial L}{\partial f''}\delta f''\right]. \]
+分别对第二项分部积分一次、对第三项分部积分两次，并利用边界条件 $\delta f=\delta f'=0$ 消去边界项，得到高阶泛函导数公式：
+\[ \frac{\delta S}{\delta f}=\frac{\partial L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)+\frac{\mathrm{d}^2}{\mathrm{d}t^2}\left(\frac{\partial L}{\partial f''}\right). \]
+逐项计算：
+\[\begin{aligned}
+\frac{\partial L}{\partial f} &= f'(t)+\frac12 f''(t), \\
+\frac{\partial L}{\partial f'} &= 2f'(t)+f(t) \implies \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)=2f''(t)+f'(t), \\
+\frac{\partial L}{\partial f''} &= \frac12 f(t) \implies \frac{\mathrm{d}^2}{\mathrm{d}t^2}\left(\frac{\partial L}{\partial f''}\right)=\frac12 f''(t).
+\end{aligned}\]
+代入上式：
+\[ \frac{\delta S}{\delta f}=\left(f'+\frac12 f''\right)-(2f''+f')+\frac12 f''=-f''(t). \]
+故
+\[ \boxed{\frac{\delta S}{\delta f}=-f''(t).} \]
+
+\textbf{（2）将 $L$ 改写为 $L=\widetilde L+\dfrac{\mathrm{d}F}{\mathrm{d}t}$}
+
+利用乘积求导法则处理含 $f''(t)$ 的项：
+\[ \frac12 f(t)f''(t)=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac12 f(t)f'(t)\right)-\frac12\bigl(f'(t)\bigr)^2. \]
+同时注意 $f(t)f'(t)=\frac{\mathrm{d}}{\mathrm{d}t}\bigl(\frac12 f^2(t)\bigr)$ 本身也是全导数。将其一并归入全导数项，得最简形式：
+\[ L=\frac12\bigl(f'(t)\bigr)^2+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac12 f^2(t)+\frac12 f(t)f'(t)\right), \]
+即
+\[ \boxed{\widetilde L=\frac12\bigl(f'(t)\bigr)^2,\qquad F=\frac12\bigl(f(t)\bigr)^2+\frac12 f(t)f'(t).} \]
+\textbf{注：}$F$ 与 $\widetilde L$ 的分解并非唯一。若只将 $f''$ 项分出，也可取 $\widetilde L=\frac12(f')^2+ff'$，$F=\frac12 ff'$，同样满足题目要求。
+
+\textbf{（3）求 $\dfrac{\delta\widetilde S}{\delta f}$ 并比较异同}
+
+对于 $\widetilde S[f]=\int_{t_1}^{t_2}\mathrm{d}t\,\frac12\bigl(f'(t)\bigr)^2$，其一阶泛函导数为
+\[ \boxed{\frac{\delta\widetilde S}{\delta f}=\frac{\partial\widetilde L}{\partial f}-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial\widetilde L}{\partial f'}\right)=0-\frac{\mathrm{d}}{\mathrm{d}t}f'(t)=-f''(t).} \]
+\textbf{比较：}$\dfrac{\delta\widetilde S}{\delta f}$ 与 $\dfrac{\delta S}{\delta f}$ \textbf{完全相同}。原因在于两个泛函仅相差一个边界项：
+\[ S[f]-\widetilde S[f]=\int_{t_1}^{t_2}\mathrm{d}t\,\frac{\mathrm{d}F}{\mathrm{d}t}=F(t_2)-F(t_1). \]
+在固定边界条件（端点处 $\delta f=0$、$\delta f'=0$）下，边界项的变分恒为零，因此给拉格朗日量加上任意函数 $F(f,f',t)$ 的全时间导数不会改变泛函的一阶泛函导数及对应的欧拉--拉格朗日方程。
+\end{solution}
+
+\begin{problem}{习题 1-3}{hw-1-3}
+给定两个函数 $n(t)$ 和 $a(t)$ 的泛函
+\[ S[n,a]=\int_{t_1}^{t_2}\mathrm{d}t\,na^3\left(A(n)+3B(n)\frac{a'^2}{n^2a^2}\right), \]
+其中 $A$、$B$ 是 $n(t)$ 的任意函数。求泛函取极值时 $n(t)$ 和 $a(t)$ 的欧拉--拉格朗日方程。
+
+\end{problem}
+\begin{solution}
+将拉格朗日量展开整理为（假设 $n(t)\ne 0$，$a(t)\ne 0$）
+\[ L(n,a,a')=na^3A(n)+\frac{3B(n)aa'^2}{n}. \]
+分别对独立函数 $n(t)$ 和 $a(t)$ 写出欧拉--拉格朗日方程。
+
+\textbf{1. 对 $n(t)$ 的欧拉--拉格朗日方程}
+
+由于 $L$ 不含 $n'(t)$，有 $\frac{\partial L}{\partial n'}=0$，方程简化为 $\frac{\partial L}{\partial n}=0$：
+\[ \frac{\partial L}{\partial n}=a^3\bigl[A(n)+nA'(n)\bigr]+3aa'^2\frac{nB'(n)-B(n)}{n^2}=0, \]
+其中 $A'(n)=\frac{\mathrm{d}A}{\mathrm{d}n}$，$B'(n)=\frac{\mathrm{d}B}{\mathrm{d}n}$。两边同除以 $a^3$，得
+\[ \boxed{A(n)+nA'(n)+3\bigl[nB'(n)-B(n)\bigr]\frac{a'^2}{n^2a^2}=0.} \]
+
+\textbf{2. 对 $a(t)$ 的欧拉--拉格朗日方程}
+
+计算偏导数：
+\[ \frac{\partial L}{\partial a}=3na^2A(n)+\frac{3B(n)a'^2}{n},\qquad \frac{\partial L}{\partial a'}=\frac{6B(n)aa'}{n}. \]
+对 $\frac{\partial L}{\partial a'}$ 求关于 $t$ 的全导数：
+\[\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial a'}\right)
+&= 6\left[\frac{\mathrm{d}}{\mathrm{d}n}\!\left(\frac{B(n)}{n}\right)n'aa'+\frac{B(n)}{n}(a'^2+aa'')\right] \\
+&= 6\frac{nB'(n)-B(n)}{n^2}n'aa'+\frac{6B(n)}{n}(a'^2+aa'').
+\end{aligned}\]
+代入欧拉--拉格朗日方程 $\frac{\partial L}{\partial a}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial a'}=0$：
+\[ 3na^2A(n)+\frac{3B(n)a'^2}{n}-\frac{6B(n)}{n}(a'^2+aa'')-6\frac{nB'(n)-B(n)}{n^2}n'aa'=0. \]
+合并同类项并同除以 $3$，得
+\[ na^2A(n)-\frac{B(n)}{n}(a'^2+2aa'')-2\frac{nB'(n)-B(n)}{n^2}n'aa'=0. \]
+两边同除以 $na^2$，可整理为更紧凑的形式：
+\[ \boxed{A(n)-B(n)\left(\frac{a'^2}{n^2a^2}+\frac{2a''}{n^2a}\right)-2\bigl[nB'(n)-B(n)\bigr]\frac{n'a'}{n^3a}=0.} \]
+
+\textbf{特例检验：}在含宇宙学常数 $\Lambda$ 的平直 FLRW 宇宙学中，取 $A(n)=-\Lambda$、$B(n)=-1$（常数），$n(t)$ 为失时函数，$a(t)$ 为标度因子。此时第一个方程给出弗里德曼约束方程 $\frac{a'^2}{n^2a^2}=\frac{\Lambda}{3}$；第二个方程给出 $\frac{a'^2}{n^2a^2}+\frac{2a''}{n^2a}-\frac{2n'a'}{n^3a}=\Lambda$，在规范 $n=1$ 下化为 $2\frac{a''}{a}+\frac{a'^2}{a^2}=\Lambda$，与德西特解 $a(t)\propto e^{\sqrt{\Lambda/3}\,t}$ 严格相符。
+\end{solution}
+
+\begin{problem}{习题 1-4}{hw-1-4}
+给定二元函数 $f(t,x)$ 的泛函
+\[ S[f]=\iint\mathrm{d}t\,\mathrm{d}x\,\frac12\left[\left(\frac{\partial f}{\partial t}\right)^2-\left(\frac{\partial f}{\partial x}\right)^2-m^2f^2\right], \]
+其中 $m$ 是常数。求泛函取极值时 $f(t,x)$ 的欧拉--拉格朗日方程。
+
+\end{problem}
+\begin{solution}
+记拉格朗日密度为
+\[ \mathcal{L}(f,f_t,f_x)=\frac12\bigl(f_t^2-f_x^2-m^2f^2\bigr), \]
+其中 $f_t\equiv\frac{\partial f}{\partial t}$，$f_x\equiv\frac{\partial f}{\partial x}$。设积分区域为二维区域 $\Omega$，边界为 $\partial\Omega$，在 $\partial\Omega$ 上要求变分 $\delta f(t,x)=0$。
+
+泛函的一阶变分为
+\[ \delta S=\iint_\Omega\mathrm{d}t\,\mathrm{d}x\,\left[f_t\,\frac{\partial(\delta f)}{\partial t}-f_x\,\frac{\partial(\delta f)}{\partial x}-m^2f\,\delta f\right]. \]
+利用散度定理（或对 $t$、$x$ 分别作分部积分）：
+\[\begin{aligned}
+f_t\,\frac{\partial(\delta f)}{\partial t} &= \frac{\partial}{\partial t}(f_t\,\delta f)-f_{tt}\,\delta f, \\
+-f_x\,\frac{\partial(\delta f)}{\partial x} &= -\frac{\partial}{\partial x}(f_x\,\delta f)+f_{xx}\,\delta f.
+\end{aligned}\]
+边界全散度项积分后转化为 $\partial\Omega$ 上的线积分，由 $\delta f|_{\partial\Omega}=0$ 知其为零，于是
+\[ \delta S=\iint_\Omega\mathrm{d}t\,\mathrm{d}x\,\left(-\frac{\partial^2 f}{\partial t^2}+\frac{\partial^2 f}{\partial x^2}-m^2f\right)\delta f. \]
+泛函取极值要求 $\delta S=0$ 对区域内任意光滑 $\delta f$ 成立，故欧拉--拉格朗日方程为
+\[ \boxed{\frac{\partial^2 f}{\partial t^2}-\frac{\partial^2 f}{\partial x^2}+m^2f=0.} \]
+\textbf{注：}利用二元泛函的欧拉--拉格朗日方程通用形式
+\[ \frac{\partial\mathcal{L}}{\partial f}-\frac{\partial}{\partial t}\frac{\partial\mathcal{L}}{\partial f_t}-\frac{\partial}{\partial x}\frac{\partial\mathcal{L}}{\partial f_x}=0 \]
+也可直接得到 $-m^2f-\partial_t^2 f+\partial_x^2 f=0$。此即 $(1+1)$ 维实标量场的克莱因--高登（Klein--Gordon）方程。
+\end{solution}
+
+\begin{problem}{习题 1-5}{hw-1-5}
+考虑一条不可拉伸、质量均匀的柔软细绳，长为 $l$，质量为 $m$。细绳两端点悬挂于相同高度，水平距离为 $a$（$a<l$）。（1）选择合适的坐标，求细绳总的重力势能 $V$ 作为细绳形状的泛函；（2）求细绳重力势能取极值时，细绳形状所满足的欧拉--拉格朗日方程。
+
+\end{problem}
+\begin{solution}
+\textbf{（1）坐标系选取与重力势能泛函}
+
+取细绳所在竖直平面为 $xy$ 平面，$x$ 轴水平向右，$y$ 轴竖直向上，两个悬挂点位于同一水平线上，坐标分别为 $\bigl(-\frac{a}{2},0\bigr)$ 和 $\bigl(\frac{a}{2},0\bigr)$（以悬挂点所在水平线为重力势能零点）。细绳形状记为 $y=y(x)$，满足边界条件
+\[ y\left(-\frac{a}{2}\right)=y\left(\frac{a}{2}\right)=0. \]
+细绳线密度均匀，为 $\lambda=\frac{m}{l}$。弧长微元为 $\mathrm{d}s=\sqrt{1+y'^2}\,\mathrm{d}x$（其中 $y'=\frac{\mathrm{d}y}{\mathrm{d}x}$），对应质量元为 $\mathrm{d}m=\lambda\,\mathrm{d}s$，其重力势能为 $\mathrm{d}V=gy\,\mathrm{d}m$。
+
+对整条细绳积分，得总重力势能泛函：
+\[ \boxed{V[y]=\frac{mg}{l}\int_{-a/2}^{a/2}y(x)\sqrt{1+\bigl(y'(x)\bigr)^2}\,\mathrm{d}x.} \]
+此外，由于细绳不可拉伸，其总长度固定为 $l$，故 $y(x)$ 还必须满足等周约束条件：
+\[ L_{\mbox{\songti 绳}}[y]=\int_{-a/2}^{a/2}\sqrt{1+\bigl(y'(x)\bigr)^2}\,\mathrm{d}x=l. \]
+
+\textbf{（2）极值条件与欧拉--拉格朗日方程}
+
+为处理固定长度的约束，引入常数拉格朗日乘子 $\mu$，构造增广泛函：
+\[ \widetilde V[y]=V[y]+\mu\bigl(L_{\mbox{\songti 绳}}[y]-l\bigr)=\frac{mg}{l}\int_{-a/2}^{a/2}\bigl[y(x)-c\bigr]\sqrt{1+\bigl(y'(x)\bigr)^2}\,\mathrm{d}x-\mu l, \]
+其中定义了常参量 $c\equiv-\frac{\mu l}{mg}$（物理上等价于平移重力势能零点）。记有效拉格朗日量为
+\[ \widetilde L(y,y')=(y-c)\sqrt{1+y'^2}. \]
+计算偏导数：
+\[ \frac{\partial\widetilde L}{\partial y}=\sqrt{1+y'^2},\qquad \frac{\partial\widetilde L}{\partial y'}=\frac{(y-c)y'}{\sqrt{1+y'^2}}. \]
+代入欧拉--拉格朗日方程 $\frac{\partial\widetilde L}{\partial y}-\frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial\widetilde L}{\partial y'}=0$：
+\[ \sqrt{1+y'^2}-\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{(y-c)y'}{\sqrt{1+y'^2}}\right)=0. \]
+展开全导数：
+\[\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{(y-c)y'}{\sqrt{1+y'^2}}\right)
+&= \frac{y'^2}{\sqrt{1+y'^2}}+(y-c)\frac{y''\sqrt{1+y'^2}-y'\cdot\frac{y'y''}{\sqrt{1+y'^2}}}{1+y'^2} \\
+&= \frac{y'^2}{\sqrt{1+y'^2}}+\frac{(y-c)y''}{(1+y'^2)^{3/2}}.
+\end{aligned}\]
+代回方程得
+\[ \frac{1}{\sqrt{1+y'^2}}-\frac{(y-c)y''}{(1+y'^2)^{3/2}}=0, \]
+两边同乘 $(1+y'^2)^{3/2}$ 化简，即得细绳形状满足的欧拉--拉格朗日方程：
+\[ \boxed{(y-c)y''-\bigl(1+y'^2\bigr)=0.} \]
+
+\textbf{补充说明：}由于 $\widetilde L$ 不显含 $x$，利用贝尔特拉米恒等式可得第一积分 $\frac{y-c}{\sqrt{1+y'^2}}=k$（常数）。结合对称边界条件 $y(\pm a/2)=0$ 积分，即得著名的\textbf{悬链线}解 $y(x)=c+k\cosh\frac{x}{k}$，其中常数 $c,k$ 由 $y(a/2)=0$ 与绳长约束 $2k\sinh\frac{a}{2k}=l$ 确定。
+\end{solution}
+
+\begin{problem}{习题 1-6}{hw-1-6}
+考虑3维欧氏空间中的任意2维曲面，取直角坐标，曲面方程为 $z=z(x,y)$。曲面上任意两固定点由曲面上的任一曲线连接，曲线方程为 $x=x(\lambda)$、$y=y(\lambda)$，这里 $\lambda$ 是曲线的参数。（1）求曲线长度 $S$ 作为 $x(\lambda)$ 和 $y(\lambda)$ 的泛函 $S[x,y]$；（2）求曲线长度取极值时 $x(\lambda)$ 和 $y(\lambda)$ 的欧拉--拉格朗日方程；（3）当曲面为以下情况时，求解 $x(\lambda)$ 和 $y(\lambda)$：
+\[\begin{aligned}
+&\text{（3.1）}\quad z=ax+by+c,\\
+&\text{（3.2）}\quad z=\sqrt{R^2-x^2-y^2},\\
+&\text{（3.3）}\quad z=H\left(1-\frac1R\sqrt{x^2+y^2}\right).
+\end{aligned}\]
+其中 $a,b,c,R,H$ 均为常数。
+
+\end{problem}
+\begin{solution}
+下文中用点表示对参数 $\lambda$ 求导，即 $\dot x=\frac{\mathrm{d}x}{\mathrm{d}\lambda}$，$\dot y=\frac{\mathrm{d}y}{\mathrm{d}\lambda}$，$\dot z=\frac{\mathrm{d}z}{\mathrm{d}\lambda}$，并用 $z_x\equiv\frac{\partial z}{\partial x}$，$z_y\equiv\frac{\partial z}{\partial y}$ 表示曲面偏导数。
+
+\textbf{（1）曲线长度泛函 $S[x,y]$}
+
+沿曲面曲线 $x(\lambda),y(\lambda),z(x(\lambda),y(\lambda))$，有
+\[ \mathrm{d}z=z_x\,\mathrm{d}x+z_y\,\mathrm{d}y=(z_x\dot x+z_y\dot y)\,\mathrm{d}\lambda. \]
+故弧长微元为
+\[ \mathrm{d}s=\sqrt{\mathrm{d}x^2+\mathrm{d}y^2+\mathrm{d}z^2}=\sqrt{\dot x^2+\dot y^2+(z_x\dot x+z_y\dot y)^2}\,\mathrm{d}\lambda. \]
+设两端点对应参数为 $\lambda_1,\lambda_2$，曲线长度泛函为
+\[ \boxed{S[x,y]=\int_{\lambda_1}^{\lambda_2}\mathrm{d}\lambda\,\sqrt{(1+z_x^2)\dot x^2+2z_xz_y\dot x\dot y+(1+z_y^2)\dot y^2}.} \]
+
+\textbf{（2）欧拉--拉格朗日方程}
+
+记被积函数为 $L=\sqrt{\dot x^2+\dot y^2+\dot z^2}$，其中 $\dot z=z_x\dot x+z_y\dot y$。先对 $x(\lambda)$ 计算偏导数：
+\[ \frac{\partial L}{\partial\dot x}=\frac{\dot x+z_x\dot z}{L}, \]
+\[ \frac{\partial L}{\partial x}=\frac{\dot z}{L}\left(\frac{\partial z_x}{\partial x}\dot x+\frac{\partial z_y}{\partial x}\dot y\right)=\frac{\dot z}{L}\left(z_{xx}\dot x+z_{xy}\dot y\right)=\frac{\dot z}{L}\frac{\mathrm{d}z_x}{\mathrm{d}\lambda}. \]
+另一方面，
+\[ \frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{\partial L}{\partial\dot x}\right)=\frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{\dot x}{L}\right)+\frac{\dot z}{L}\frac{\mathrm{d}z_x}{\mathrm{d}\lambda}+z_x\frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{\dot z}{L}\right). \]
+两式相减，$\frac{\dot z}{L}\frac{\mathrm{d}z_x}{\mathrm{d}\lambda}$ 恰好抵消！同理可写出对 $y(\lambda)$ 的方程。因此欧拉--拉格朗日方程为
+\[ \boxed{\begin{cases} \dfrac{\mathrm{d}}{\mathrm{d}\lambda}\!\left(\dfrac{\dot x}{L}\right)+z_x\dfrac{\mathrm{d}}{\mathrm{d}\lambda}\!\left(\dfrac{\dot z}{L}\right)=0, \\[1.2ex] \dfrac{\mathrm{d}}{\mathrm{d}\lambda}\!\left(\dfrac{\dot y}{L}\right)+z_y\dfrac{\mathrm{d}}{\mathrm{d}\lambda}\!\left(\dfrac{\dot z}{L}\right)=0, \end{cases}} \]
+其中 $L=\sqrt{\dot x^2+\dot y^2+(z_x\dot x+z_y\dot y)^2}$，$\dot z=z_x\dot x+z_y\dot y$。
+
+\textbf{几何意义：}由于长度泛函具有参数重标度不变性，可选择弧长作为参数（即 $\lambda=s$，此时 $L=1$），方程化为
+\[ \ddot x+z_x\ddot z=0,\qquad \ddot y+z_y\ddot z=0, \]
+表明曲线加速度矢量 $\ddot{\vec{r}}=(\ddot x,\ddot y,\ddot z)=\ddot z(-z_x,-z_y,1)$ 平行于曲面法矢量 $\vec{n}=(-z_x,-z_y,1)$，即测地线方程。
+
+\textbf{（3）三种曲面的测地线求解}
+
+以下均利用重参数化不变性选取弧长参数 $\lambda=s$（即 $L=1$，满足 $\dot x^2+\dot y^2+\dot z^2=1$；若用一般单调参数 $\lambda$，只需作变量替换 $s=s(\lambda)$ 即可）。
+
+\textbf{（3.1）平面} $z=ax+by+c$
+
+此时 $z_x=a$，$z_y=b$ 均为常数，故 $\ddot z=a\ddot x+b\ddot y$。由测地线方程得
+\[ \ddot x=-a\ddot z,\qquad \ddot y=-b\ddot z. \]
+代入 $\ddot z=a\ddot x+b\ddot y$ 得 $(1+a^2+b^2)\ddot z=0$。因 $1+a^2+b^2>0$，故 $\ddot z=0$，从而 $\ddot x=0$，$\ddot y=0$。积分得
+\[ \boxed{x(\lambda)=u\lambda+x_0,\qquad y(\lambda)=v\lambda+y_0,} \]
+其中 $u,v,x_0,y_0$ 为积分常数（若 $\lambda$ 取弧长，则满足 $(1+a^2)u^2+2abuv+(1+b^2)v^2=1$）。这表示平面上的直线。
+
+\textbf{（3.2）上半球面} $z=\sqrt{R^2-x^2-y^2}$
+
+此时 $z_x=-\frac{x}{z}$，$z_y=-\frac{y}{z}$。曲面法矢量 $\vec{n}=\bigl(\frac{x}{z},\frac{y}{z},1\bigr)=\frac{1}{z}\vec{r}$ 平行于位置矢量 $\vec{r}=(x,y,z)$。故测地线方程写作矢量形式：
+\[ \ddot{\vec{r}}=\frac{\ddot z}{z}\vec{r}. \]
+两边左叉乘 $\vec{r}$：
+\[ \frac{\mathrm{d}}{\mathrm{d}s}\bigl(\vec{r}\times\dot{\vec{r}}\bigr)=\dot{\vec{r}}\times\dot{\vec{r}}+\vec{r}\times\ddot{\vec{r}}=\vec{0}\implies \vec{r}\times\dot{\vec{r}}=\vec{C}\quad(\mbox{\songti 常矢量}). \]
+由此得 $\vec{r}\cdot\vec{C}=0$，说明测地线是过球心 $O$ 的平面与球面的交线，即\textbf{大圆弧}。
+
+进一步由球面约束 $\vec{r}\cdot\vec{r}=R^2$ 求导两次，得 $\vec{r}\cdot\dot{\vec{r}}=0$ 与 $\vec{r}\cdot\ddot{\vec{r}}+\dot{\vec{r}}^2=0$。因弧长参数下 $\dot{\vec{r}}^2=1$，故 $\frac{\ddot z}{z}R^2=-1$，即
+\[ \ddot{\vec{r}}+\frac{1}{R^2}\vec{r}=\vec{0}. \]
+求解此简谐方程得参数解：
+\[ \boxed{\begin{cases} x(\lambda)=A_1\cos\dfrac{\lambda}{R}+B_1\sin\dfrac{\lambda}{R}, \\[1ex] y(\lambda)=A_2\cos\dfrac{\lambda}{R}+B_2\sin\dfrac{\lambda}{R}, \end{cases}} \]
+其中 $\lambda=s$ 为弧长，常矢量 $\vec{A}=(A_1,A_2,A_3)$、$\vec{B}=(B_1,B_2,B_3)$ 满足 $|\vec{A}|=|\vec{B}|=R$ 及 $\vec{A}\cdot\vec{B}=0$（对应的 $z(\lambda)=A_3\cos\frac{\lambda}{R}+B_3\sin\frac{\lambda}{R}>0$）。若消去参数，则轨迹满足大圆在 $xy$ 平面的投影方程：
+\[ (C_x x+C_y y)^2=C_z^2(R^2-x^2-y^2). \]
+
+\textbf{（3.3）圆锥面} $z=H\left(1-\dfrac{1}{R}\sqrt{x^2+y^2}\right)$
+
+在 $xy$ 平面改用极坐标 $x=r\cos\theta$，$y=r\sin\theta$（$r\ge 0$），则 $z=H\bigl(1-\frac{r}{R}\bigr)$，$\mathrm{d}z=-\frac{H}{R}\mathrm{d}r$。曲线长度泛函变为
+\[ S=\int_{\lambda_1}^{\lambda_2}\mathrm{d}\lambda\,\sqrt{\left(1+\frac{H^2}{R^2}\right)\dot r^2+r^2\dot\theta^2}. \]
+引入常数 $\alpha\equiv\dfrac{R}{\sqrt{R^2+H^2}}$（等于圆锥半顶角的正弦），并作变量替换：
+\[ \rho=\frac{r}{\alpha}=r\sqrt{1+\frac{H^2}{R^2}},\qquad \varphi=\alpha\theta. \]
+（$\rho$ 为到锥顶的母线距离，$\varphi$ 为将圆锥沿母线剪开铺平后的极角。）于是泛函化为二维欧氏平面极坐标下的弧长泛函：
+\[ S=\int_{\lambda_1}^{\lambda_2}\mathrm{d}\lambda\,\sqrt{\dot\rho^2+\rho^2\dot\varphi^2}. \]
+由例题 1-3，展开平面上连接两点的极值曲线是直线。
+\begin{itemize}
+\item 若测地线\textbf{经过锥顶}，则 $\varphi=\text{const}$，即 $\theta=\theta_0$（圆锥母线），$r(\lambda)=\alpha(\lambda-\lambda_0)$。
+\item 若测地线\textbf{不经过锥顶}，设直线到原点的垂距为 $\rho_0>0$、垂足极角为 $\varphi_0=\alpha\theta_0$，则直线极坐标方程为
+\[ \rho\cos(\varphi-\varphi_0)=\rho_0 \implies r\cos\bigl[\alpha(\theta-\theta_0)\bigr]=r_0, \]
+其中 $r_0=\alpha\rho_0$ 为常数。取弧长参数 $\lambda=s$（以最近点处为 $s=s_0$），有
+\[ \rho(s)=\sqrt{\rho_0^2+(s-s_0)^2},\qquad \varphi(s)=\varphi_0+\arctan\frac{s-s_0}{\rho_0}. \]
+\end{itemize}
+代回直角坐标 $x=r\cos\theta$、$y=r\sin\theta$，得到不经过锥顶的一般参数解：
+\[ \boxed{\begin{cases} x(\lambda)=\alpha\sqrt{\rho_0^2+(\lambda-\lambda_0)^2}\,\cos\!\left[\theta_0+\dfrac{1}{\alpha}\arctan\dfrac{\lambda-\lambda_0}{\rho_0}\right], \\[1.5ex] y(\lambda)=\alpha\sqrt{\rho_0^2+(\lambda-\lambda_0)^2}\,\sin\!\left[\theta_0+\dfrac{1}{\alpha}\arctan\dfrac{\lambda-\lambda_0}{\rho_0}\right], \end{cases}} \]
+其中 $\alpha=\dfrac{R}{\sqrt{R^2+H^2}}$，$\rho_0>0$、$\theta_0$、$\lambda_0$ 为积分常数。当 $H\to 0$ 时 $\alpha\to 1$，退化为平面直线方程 $r\cos(\theta-\theta_0)=r_0$，结果自洽。
+\end{solution}
+
+\begin{problem}{习题 1-7}{hw-1-7}
+假设地球质量均匀分布，密度为 $\rho$，半径为 $R$。如图1.9所示，在地球内部钻一个光滑隧道，隧道处于过球心的大圆平面内。一个物体从 $A$ 点静止滑入，最终由 $B$ 点滑出。在轨道平面取极坐标 $\{r,\phi\}$，求轨道形状 $r(\phi)$ 满足什么方程时物体穿过隧道的时间最短。
+\par 提示：地球内部距离中心 $r$ 处质量为 $m$ 的粒子的牛顿引力势能为 $U(r)=\frac23\pi Gm\rho r^2$，其中 $G$ 为牛顿引力常数。
+
+\begin{center}\input{figures/chapter1/fig_1_9.tex}\par{\small 图1.9}\end{center}
+
+\end{problem}
+\begin{solution}
+\textbf{1. 机械能守恒与时间泛函}
+
+物体从地表 $A$ 点（$r=R$）由静止滑入光滑隧道，机械能守恒。由引力势能 $U(r)=\frac23\pi Gm\rho r^2$ 得
+\[ \frac12 mv^2+\frac23\pi Gm\rho r^2=\frac23\pi Gm\rho R^2. \]
+解出速率 $v$：
+\[ v(r)=\omega\sqrt{R^2-r^2},\qquad \omega\equiv\sqrt{\frac43\pi G\rho}. \]
+在极坐标 $\{r,\phi\}$ 下，隧道的弧长微元为 $\mathrm{d}s=\sqrt{r^2+r'^2}\,\mathrm{d}\phi$（其中 $r'\equiv\frac{\mathrm{d}r}{\mathrm{d}\phi}$；适当选取 $\phi$ 方向使沿轨道 $\mathrm{d}\phi>0$）。于是物体穿过隧道的总时间为泛函
+\[ T[r]=\int_{\phi_1}^{\phi_2}\frac{\mathrm{d}s}{v}=\frac{1}{\omega}\int_{\phi_1}^{\phi_2}\mathrm{d}\phi\,\sqrt{\frac{r^2+r'^2}{R^2-r^2}}. \]
+
+\textbf{2. 利用贝尔特拉米恒等式求轨道方程}
+
+记被积函数为 $L(r,r')=\sqrt{\frac{r^2+r'^2}{R^2-r^2}}$。由于 $L$ 不显含极角 $\phi$（$\frac{\partial L}{\partial\phi}=0$），欧拉--拉格朗日方程存在第一积分：
+\[ L-r'\frac{\partial L}{\partial r'}=C \qquad (C\mbox{\songti\ 为常数}). \]
+计算偏导数：
+\[ \frac{\partial L}{\partial r'}=\frac{r'}{\sqrt{(R^2-r^2)(r^2+r'^2)}}. \]
+代入第一积分：
+\[ \sqrt{\frac{r^2+r'^2}{R^2-r^2}}-\frac{r'^2}{\sqrt{(R^2-r^2)(r^2+r'^2)}}=\frac{r^2}{\sqrt{(R^2-r^2)(r^2+r'^2)}}=C. \]
+（若隧道恰好为通过球心的直径，对应 $C=0$、$\phi=\text{const}$。）对于不通过球心的一般情形（$C>0$），设轨道距地心的最近距离为 $r_0$（$0<r_0<R$），在该点处 $r'=0$，代入上式定出常数：
+\[ C=\frac{r_0}{\sqrt{R^2-r_0^2}}. \]
+将第一积分两边平方并解出 $r'^2$：
+\[ r'^2=\frac{r^4}{C^2(R^2-r^2)}-r^2=r^2\frac{r^2(R^2-r_0^2)-r_0^2(R^2-r^2)}{r_0^2(R^2-r^2)}=\frac{R^2}{r_0^2}\frac{r^2(r^2-r_0^2)}{R^2-r^2}. \]
+因此，用时最短的隧道形状 $r(\phi)$ 满足微分方程：
+\[ \boxed{\left(\frac{\mathrm{d}r}{\mathrm{d}\phi}\right)^2=\frac{R^2}{r_0^2}\frac{r^2(r^2-r_0^2)}{R^2-r^2},} \]
+或等价地写作
+\[ \boxed{\frac{\mathrm{d}r}{\mathrm{d}\phi}=\pm\frac{R}{r_0}\,r\sqrt{\frac{r^2-r_0^2}{R^2-r^2}},} \]
+其中常数 $r_0$ 由端点 $A$、$B$ 的夹角 $\Delta\phi=|\phi_A-\phi_B|$ 唯一确定（在最近点两侧分别取负号与正号）。
+
+\textbf{物理讨论：}
+\begin{enumerate}
+\item 在地表端点 $r=R$ 处，$\left|\frac{\mathrm{d}r}{\mathrm{d}\phi}\right|\to+\infty$，表明隧道从 $A$ 点沿地球径向竖直向下切入，再从 $B$ 点沿径向竖直穿出。
+\item 积分上述微分方程可得著名的\textbf{内摆线（次摆线）}轨道，即一个半径为 $\frac{R-r_0}{2}$ 的小圆在半径为 $R$ 的地球大圆内部作无滑滚动时，小圆圆周上一点描出的轨迹。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 1-8}{hw-1-8}
+数学上将面积取极值的曲面称作极小曲面。如图1.10所示，$\{x,y\}$ 平面上给定的 $A$ 点和 $B$ 点之间有曲线 $y(x)$，此曲线绕 $x$ 轴旋转而成旋转曲面。（1）求此旋转曲面面积取极小值时 $y(x)$ 满足的微分方程；（2）求 $y(x)$ 的解。
+
+\begin{center}\input{figures/chapter1/fig_1_10.tex}\par{\small 图1.10}\end{center}
+
+\end{problem}
+\begin{solution}
+设 $A(x_A,y_A)$、$B(x_B,y_B)$ 满足 $x_A<x_B$ 且 $y(x)>0$。曲线 $y(x)$ 绕 $x$ 轴旋转一周所得旋转曲面的面积元为 $\mathrm{d}S=2\pi y\,\mathrm{d}s=2\pi y\sqrt{1+y'^2}\,\mathrm{d}x$，因此总面积泛函为
+\[ S[y]=2\pi\int_{x_A}^{x_B}y(x)\sqrt{1+\bigl(y'(x)\bigr)^2}\,\mathrm{d}x. \]
+
+\textbf{（1）$y(x)$ 满足的微分方程}
+
+去掉常数因子 $2\pi$，记 $L(y,y')=y\sqrt{1+y'^2}$。计算偏导数：
+\[ \frac{\partial L}{\partial y}=\sqrt{1+y'^2},\qquad \frac{\partial L}{\partial y'}=\frac{yy'}{\sqrt{1+y'^2}}. \]
+欧拉--拉格朗日方程 $\frac{\partial L}{\partial y}-\frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial L}{\partial y'}=0$ 给出
+\[ \sqrt{1+y'^2}-\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{yy'}{\sqrt{1+y'^2}}\right)=0. \]
+展开导数项：
+\[ \sqrt{1+y'^2}-\frac{y'^2}{\sqrt{1+y'^2}}-\frac{yy''}{(1+y'^2)^{3/2}}=0 \implies \frac{1}{\sqrt{1+y'^2}}-\frac{yy''}{(1+y'^2)^{3/2}}=0. \]
+两边同乘 $(1+y'^2)^{3/2}$，得微分方程
+\[ \boxed{yy''-\bigl(1+y'^2\bigr)=0.} \]
+
+\textbf{（2）求解 $y(x)$}
+
+由于 $L(y,y')=y\sqrt{1+y'^2}$ 不显含 $x$，由贝尔特拉米恒等式得第一积分：
+\[ L-y'\frac{\partial L}{\partial y'}=\frac{y}{\sqrt{1+y'^2}}=c_1, \]
+其中 $c_1>0$ 为积分常数。反解出 $y'$：
+\[ 1+y'^2=\frac{y^2}{c_1^2}\implies \frac{\mathrm{d}y}{\mathrm{d}x}=\pm\sqrt{\frac{y^2}{c_1^2}-1}. \]
+分离变量：
+\[ \frac{\mathrm{d}y}{\sqrt{y^2-c_1^2}}=\pm\frac{\mathrm{d}x}{c_1}. \]
+作双曲三角代换 $y=c_1\cosh u$（$\mathrm{d}y=c_1\sinh u\,\mathrm{d}u$，$\sqrt{y^2-c_1^2}=c_1\sinh u$），积分得
+\[ u=\pm\frac{x-c_2}{c_1}, \]
+其中 $c_2$ 为第二个积分常数。利用 $\cosh$ 为偶函数，得到 $y(x)$ 的通解为\textbf{悬链线}：
+\[ \boxed{y(x)=c_1\cosh\!\left(\frac{x-c_2}{c_1}\right),} \]
+其中常数 $c_1>0$ 与 $c_2$ 由两端点条件 $y(x_A)=y_A$、$y(x_B)=y_B$ 确定（对应的旋转极小曲面称为\textbf{悬链面}）。
+\end{solution}
+
+\begin{problem}{习题 1-9}{hw-1-9}
+并不是所有的微分方程都是欧拉--拉格朗日方程。（1）证明 $f''(t)+2\lambda f'(t)+\omega^2f(t)=0$（$\lambda,\omega$ 为常数）在 $\lambda\ne0$ 时不是欧拉--拉格朗日方程，即不存在泛函 $S[f]$ 使得 $\frac{\delta S}{\delta f}$ 等于方程左边；（2）引入新变量 $q=e^{\lambda t}f$，求 $q$ 所满足的方程；（3）求 $q$ 的方程作为欧拉--拉格朗日方程所对应的泛函 $\widetilde S[q]$。
+
+\end{problem}
+\begin{solution}
+\textbf{（1）证明 $\lambda\ne 0$ 时不是欧拉--拉格朗日方程}
+
+用反证法。假设存在泛函 $S[f]=\int\mathrm{d}t\,L(f,f',t)$，使得对任意二阶光滑函数 $f(t)$ 都有
+\[ \frac{\delta S}{\delta f}=\epsilon\bigl[f''(t)+2\lambda f'(t)+\omega^2f(t)\bigr] \qquad (\epsilon=\pm 1). \]
+（取 $\epsilon=+1$ 对应题干“等于方程左边”，同时包含 $\epsilon=-1$ 以排除仅差一个总负号的可能。）
+
+将左边欧拉--拉格朗日表达式按导数阶数完全展开：
+\[ \frac{\partial L}{\partial f}-\frac{\partial^2 L}{\partial f'^2}f''-\frac{\partial^2 L}{\partial f\partial f'}f'-\frac{\partial^2 L}{\partial t\partial f'}=\epsilon\bigl(f''+2\lambda f'+\omega^2f\bigr). \]
+因为该等式对任意函数 $f(t)$ 恒成立，在任一时刻 $t$ 处 $f,f',f''$ 可独立取值，故两边 $f''$ 的系数必须相等：
+\[ -\frac{\partial^2 L}{\partial f'^2}=\epsilon. \]
+关于 $f'$ 连续积分两次，得到 $L$ 的最一般形式为
+\[ L(f,f',t)=-\frac{\epsilon}{2}f'^2+g(f,t)f'+h(f,t), \]
+其中 $g(f,t)$ 和 $h(f,t)$ 是仅依赖于 $f$ 和 $t$ 的任意光滑函数。
+
+将此 $L$ 代回 $\frac{\delta S}{\delta f}$：
+\[\begin{aligned}
+\frac{\partial L}{\partial f} &= \frac{\partial g}{\partial f}f'+\frac{\partial h}{\partial f}, \\
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) &= \frac{\mathrm{d}}{\mathrm{d}t}\bigl(-\epsilon f'+g(f,t)\bigr)=-\epsilon f''+\frac{\partial g}{\partial f}f'+\frac{\partial g}{\partial t}.
+\end{aligned}\]
+两式相减，含 $f'$ 的项 $\frac{\partial g}{\partial f}f'$ 恒等抵消：
+\[ \frac{\delta S}{\delta f}=\epsilon f''+\left(\frac{\partial h}{\partial f}-\frac{\partial g}{\partial t}\right). \]
+比较等式两边的 $f'$ 项，必须有 $2\epsilon\lambda f'(t)=0$ 对所有函数 $f(t)$ 成立，这只有 $\lambda=0$ 才可能。因此当 $\lambda\ne 0$ 时，不存在泛函 $S[f]$ 使得 $\frac{\delta S}{\delta f}$ 等于（或负等于）方程左边。证毕。
+
+\textbf{（2）变量代换 $q=e^{\lambda t}f$ 后的方程}
+
+由 $f(t)=e^{-\lambda t}q(t)$，依次求一阶和二阶导数：
+\[\begin{aligned}
+f'(t) &= e^{-\lambda t}\bigl[q'(t)-\lambda q(t)\bigr], \\
+f''(t) &= e^{-\lambda t}\bigl[q''(t)-2\lambda q'(t)+\lambda^2 q(t)\bigr].
+\end{aligned}\]
+代入原方程 $f''+2\lambda f'+\omega^2f=0$：
+\[ e^{-\lambda t}\Bigl[\bigl(q''-2\lambda q'+\lambda^2 q\bigr)+2\lambda\bigl(q'-\lambda q\bigr)+\omega^2 q\Bigr]=0. \]
+合并同类项（$-2\lambda q'$ 与 $+2\lambda q'$ 抵消），并约去非零因子 $e^{-\lambda t}$，得
+\[ \boxed{q''(t)+\bigl(\omega^2-\lambda^2\bigr)q(t)=0.} \]
+
+\textbf{（3）对应的泛函 $\widetilde S[q]$}
+
+$q$ 满足的是无阻尼线性谐振子方程，其对应的标准泛函为
+\[ \boxed{\widetilde S[q]=\int\mathrm{d}t\,\frac12\Bigl[\bigl(q'(t)\bigr)^2-\bigl(\omega^2-\lambda^2\bigr)\bigl(q(t)\bigr)^2\Bigr]} \]
+（可在整体上乘以任意非零常数并加上全时间导数；按此形式有 $\frac{\delta\widetilde S}{\delta q}=-\bigl[q''+(\omega^2-\lambda^2)q\bigr]=0$）。
+
+\textbf{注：}若将 $q=e^{\lambda t}f$ 代回 $\widetilde S[q]$ 并分离全导数 $\frac{\mathrm{d}}{\mathrm{d}t}(\lambda e^{2\lambda t}f^2)$，可得
+\[ \widetilde S=\int\mathrm{d}t\,\frac12 e^{2\lambda t}\Bigl[\bigl(f'(t)\bigr)^2-\omega^2\bigl(f(t)\bigr)^2\Bigr]+\mbox{\songti 边界项}, \]
+这就是著名的 Caldirola--Kanai 作用量。可见阻尼振子方程虽不能直接写作 $\frac{\delta S}{\delta f}=0$，但乘以积分因子 $e^{2\lambda t}$ 后仍可纳入变分原理。
+\end{solution}

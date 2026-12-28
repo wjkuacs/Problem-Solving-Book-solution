@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=.95,>=stealth,font=\small]
+\def\a{26.565}\coordinate(C)at(0,.93852549);\coordinate(P)at(-.33541020,.26770510);
+\draw[thick](-1.8,1.0)--(2.1,-.95);\draw[fill=gray!12,thick](C)circle(.75);\fill(C)circle(1.3pt);
+\draw[dashed](C)--(P);\draw[dashed](C)--(0,.18852549);\node[right]at(-.06,.59){$R$};
+\draw[domain=-116.565:-90,samples=20]plot({.43*cos(\x)},{.93852549+.43*sin(\x)});\node[left]at(-.26,.49){$\phi$};
+\draw[->]($(C)+(47:.55)$)arc(47:-25:.55);\draw[dashed](.9,-.95)--(2.1,-.95);
+\draw(1.47,-.95)arc(180:153.435:.63);\node at(1.2,-.72){$\alpha$};
+\begin{scope}[shift={(-1.65,-.65)}]\draw[->](0,0)--(.85,0)node[right]{$x$};\draw[->](0,0)--(0,.9)node[above]{$y$};\end{scope}
+\end{tikzpicture}

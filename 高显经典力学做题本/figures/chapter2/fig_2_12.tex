@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+\coordinate(O)at(0,0);\coordinate(B)at(3.1,.55);\coordinate(A)at(2.55,2.3);
+\draw[dashed,domain=-1:61,samples=45]plot({3.1484*cos(\x)},{3.1484*sin(\x)});
+\draw[dashed,domain=4:65,samples=45]plot({3.434*cos(\x)},{3.434*sin(\x)});
+\draw[dashed](O)--(B) (O)--(A);\draw[thick](A)--(B)node[midway,right]{$l$};
+\draw[line width=1.2pt]($(B)+(-80:.38)$)--($(B)+(100:.38)$);
+\draw[line width=1.2pt]($(A)+(-48:.38)$)--($(A)+(132:.38)$);
+\fill(O)circle(1.3pt)node[below left]{$O$};\node[right]at(B){$B$};\node[above left]at(A){$A$};
+\draw[dashed](O)--(2.1,0);\draw[->](1.25,0)arc(0:10.06:1.25);\node at(1.6,.12){$\phi$};
+\draw[->](.83,0)arc(0:42.05:.83);\node at(.85,.6){$\theta$};
+\begin{scope}[shift={(-.15,2)}]\draw[->](0,0)--(.9,0)node[right]{$x$};\draw[->](0,0)--(0,.85)node[above]{$y$};\end{scope}
+\end{tikzpicture}

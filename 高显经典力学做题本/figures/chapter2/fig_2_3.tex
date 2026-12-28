@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+\begin{scope}
+\draw[->](-.18,0)--(1.8,0)node[right]{$x$};\draw[->](0,-2.1)--(0,.4)node[above]{$y$};
+\draw[thick](0,0)--(1.1,-1.65)node[midway,right]{$l$};\fill(1.1,-1.65)circle(3pt);
+\draw[dashed](0,-.65)arc(-90:-56.31:.65);\node at(.26,-.9){$\theta$};\node at(.6,-2.4){(a)};
+\end{scope}
+\begin{scope}[xshift=3.1cm]
+\draw[->](-.18,0)--(2,0);\draw[->](0,-2.1)--(0,.4)node[left]{$y$};\node[right]at(2,0){$x$};
+\coordinate(A)at(.65,0);\draw[dashed](A)--(.65,-2);\draw[<->](0,.65)--(.65,.65)node[midway,above]{$x$};
+\draw[thick](A)--(1.75,-1.65)node[midway,right]{$l$};\fill(1.75,-1.65)circle(3pt);\draw[dashed](.65,-.65)arc(-90:-56.31:.65);\node at(.91,-.9){$\theta$};\node at(.8,-2.4){(b)};
+\end{scope}
+\begin{scope}[xshift=7cm,x={(-.65cm,-.3cm)},y={(.85cm,-.12cm)},z={(0cm,1cm)}]
+\def\rho{1.2}\def\h{1.6}\def\az{55}
+\draw[->](0,0,0)--(1.1,0,0)node[below left]{$y$};\draw[->](0,0,0)--(0,1.7,0)node[right]{$x$};\draw[dashed](0,0,0)--(0,0,-2.1);
+\draw[dashed,domain=0:360,samples=70]plot({\rho*cos(\x)},{\rho*sin(\x)},-\h);
+\coordinate(P)at({\rho*cos(\az)},{\rho*sin(\az)},-\h);\draw[thick](0,0,0)--(P)node[midway,right]{$l$};\fill(P)circle(3pt);
+\draw[dashed](0,0,-\h)--(P);\draw[dashed](0,0,-\h)--(\rho,0,-\h) (0,0,-\h)--(0,\rho,-\h);
+\draw[domain=90:\az,samples=25]plot({.68*cos(\x)},{.68*sin(\x)},-\h);\node[left]at(0,0,-2.2){$\phi$};
+\draw[domain=0:36.87,samples=20]plot({.65*sin(\x)*cos(\az)},{.65*sin(\x)*sin(\az)},{-.65*cos(\x)});\node[left]at(0,0,-.9){$\theta$};
+\node at(0,.5,-2.4){(c)};
+\end{scope}
+\end{tikzpicture}

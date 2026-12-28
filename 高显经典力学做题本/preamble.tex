@@ -1,0 +1,44 @@
+\usepackage[a4paper,left=20mm,right=20mm,top=22mm,bottom=21mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,esint,bm,enumitem,graphicx,booktabs,array,tabularx}
+\usepackage{siunitx,fancyhdr,tcolorbox,tikz,pgfplots,circuitikz}
+\tcbuselibrary{skins,breakable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,positioning,angles,quotes,shapes.geometric,intersections,3d}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksopenlevel=1,pdftitle={高显经典力学做题本详细解答}]{hyperref}
+\usepackage{bookmark}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\everymath{\displaystyle}
+\setlength{\lineskiplimit}{5pt}
+\setlength{\lineskip}{5pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.10}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.3em,itemsep=.25em,topsep=.3em,parsep=0pt}
+\setlist[itemize]{nosep,leftmargin=2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 高显《经典力学》做题本详细解答}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\ctexset{chapter={beforeskip=0pt,afterskip=10pt,format=\Large\bfseries},section={beforeskip=6pt,afterskip=6pt,format=\large\bfseries}}
+\newif\ifprobnewpage
+\probnewpagetrue
+\let\stdchapter\chapter
+\renewcommand{\chapter}[1]{\stdchapter{#1}\global\probnewpagefalse}
+\let\stdsection\section
+\renewcommand{\section}[1]{\ifprobnewpage\clearpage\fi\stdsection{#1}\global\probnewpagefalse}
+\newcounter{probidx}
+\newenvironment{problem}[2]{%
+ \ifprobnewpage\clearpage\else\global\probnewpagetrue\par\vspace{4pt}\fi
+ \stepcounter{probidx}\pdfbookmark[2]{#1}{#2}\noindent%
+ \begin{tcolorbox}[enhanced,colback=gray!7,colframe=gray!65,boxrule=.5pt,leftrule=2.5pt,arc=1pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=0pt,after skip=8pt,nobeforeafter=false]
+ \textbf{\large #1}\end{tcolorbox}\par\noindent
+}{\par\vspace{0.3em}}
+\newenvironment{solution}{%
+ \begin{tcolorbox}[enhanced,breakable,colback=blue!2!white,colframe=blue!40!black,boxrule=0pt,leftrule=2pt,arc=0pt,left=8pt,right=4pt,top=4pt,bottom=4pt,before skip=4pt,after skip=10pt]
+ \noindent\textbf{\color{blue!50!black}【解】}\enspace
+}{\end{tcolorbox}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\tikzset{>=Latex,axis/.style={->,thin},vec/.style={->,thick},wall/.style={pattern=north east lines,pattern color=gray!60},spring/.style={decorate,decoration={coil,aspect=.4,segment length=2.5mm,amplitude=1.5mm}}}

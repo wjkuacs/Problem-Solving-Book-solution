@@ -1,0 +1,767 @@
+\chapter{辅助变量}
+
+\section{正文例题}
+
+% 原书 PDF 第 117 页；用拉格朗日乘子法求解单摆
+
+\begin{problem}{例题 6-1}{ex-6-1}
+
+\textbf{用拉格朗日乘子法求解单摆}\par
+
+如图所示，质量为 $m$ 的单摆在竖直平面内摆动，无质量摆杆长为 $l$。取直角坐标 $x,y$，$y$ 轴竖直向上，杆的约束为 $x^2+y^2-l^2=0$。用拉格朗日乘子法写出扩展作用量，求 $x,y$ 及乘子的运动方程。
+
+\begin{center}\input{figures/chapter6/fig_pendulum.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+取悬点 $O$ 为坐标原点，$y$ 轴竖直向上，$x$ 轴水平向右。摆球在直角坐标下的动能与重力势能分别为
+\[T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2), \qquad V = mgy.\]
+故未引入约束时的拉格朗日量为 $L = T - V = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) - mgy$。
+
+摆杆的完整约束方程为
+\[f(x,y) = x^2 + y^2 - l^2 = 0.\]
+引入拉格朗日乘子 $\lambda(t)$，构造扩展拉格朗日量与扩展作用量：
+\[S_{\mathrm{ext}}[x,y,\lambda] = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{x}^2 + \dot{y}^2) - mgy + \lambda(x^2 + y^2 - l^2)\right].\]
+分别对 $x$、$y$、$\lambda$ 作变分并令 $\delta S_{\mathrm{ext}} = 0$，得到欧拉--拉格朗日方程（即运动方程与约束方程）：
+\begin{align*}
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L_{\mathrm{ext}}}{\partial \dot{x}} - \frac{\partial L_{\mathrm{ext}}}{\partial x} = 0 &\implies m\ddot{x} = 2\lambda x, \\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L_{\mathrm{ext}}}{\partial \dot{y}} - \frac{\partial L_{\mathrm{ext}}}{\partial y} = 0 &\implies m\ddot{y} = -mg + 2\lambda y, \\
+\frac{\partial L_{\mathrm{ext}}}{\partial \lambda} = 0 &\implies x^2 + y^2 - l^2 = 0.
+\end{align*}
+
+\textbf{求解乘子与物理意义：}将约束方程 $x^2+y^2=l^2$ 对时间连续求导两次，得
+\[x\dot{x} + y\dot{y} = 0, \qquad x\ddot{x} + y\ddot{y} + \dot{x}^2 + \dot{y}^2 = 0.\]
+把 $m\ddot{x} = 2\lambda x$ 与 $m\ddot{y} = -mg + 2\lambda y$ 代入上式，利用 $x^2+y^2=l^2$ 可得
+\[2\lambda l^2 - mgy + m(\dot{x}^2 + \dot{y}^2) = 0 \implies \lambda = \frac{mgy - m(\dot{x}^2 + \dot{y}^2)}{2l^2}.\]
+若引入摆角 $\theta$（如题图所示，$x = l\sin\theta$，$y = -l\cos\theta$），则 $\dot{x}^2+\dot{y}^2 = l^2\dot{\theta}^2$，于是
+\[\lambda = -\frac{m}{2l}\left(g\cos\theta + l\dot{\theta}^2\right).\]
+约束力 $\vec{F}_c = \lambda\nabla f = (2\lambda x, 2\lambda y)$ 沿摆杆指向悬点 $O$，其大小（即杆的张力）为 $T = -2\lambda l = mg\cos\theta + ml\dot{\theta}^2$，正是重力沿杆分量与向心力之和。同时，由 $x\ddot{y} - y\ddot{x} = -gx$ 可消去 $\lambda$，还原出标准单摆方程 $\ddot{\theta} + \frac{g}{l}\sin\theta = 0$。
+
+最终结果为：
+\[\boxed{m\ddot{x} = 2\lambda x, \qquad m\ddot{y} = -mg + 2\lambda y, \qquad x^2 + y^2 - l^2 = 0.}\]
+
+\textbf{注：}题图沿用极角 $\theta$ 标示摆角，未画出题干中的直角坐标轴 $x,y$，对应关系为 $x = l\sin\theta$，$y = -l\cos\theta$。
+\end{solution}
+
+% 原书 PDF 第 118 页；用拉格朗日乘子法求解二维球面上自由粒子
+
+\begin{problem}{例题 6-2}{ex-6-2}
+
+\textbf{用拉格朗日乘子法求解二维球面上自由粒子}\par
+
+质量为 $m$ 的自由粒子约束在半径为 $R$ 的光滑球面上运动。取三维直角坐标，约束为 $x^2+y^2+z^2-R^2=0$。用拉格朗日乘子法写出作用量并求运动方程，分析速度、运动轨迹与自由度。
+
+\end{problem}
+
+\begin{solution}
+粒子在光滑球面上不受主动力，拉格朗日量仅为动能 $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2)$。引入拉格朗日乘子 $\lambda(t)$ 施加球面约束 $f(\vec{r}) = x^2 + y^2 + z^2 - R^2 = 0$，得扩展作用量：
+\[S_{\mathrm{ext}}[x,y,z,\lambda] = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + \lambda(x^2 + y^2 + z^2 - R^2)\right].\]
+
+分别对 $x,y,z,\lambda$ 变分，得运动方程及约束方程：
+\[\boxed{m\ddot{x} = 2\lambda x, \quad m\ddot{y} = 2\lambda y, \quad m\ddot{z} = 2\lambda z, \quad x^2+y^2+z^2-R^2 = 0.}\]
+写成矢量形式即 $m\ddot{\vec{r}} = 2\lambda \vec{r}$，$\vec{r}^{\,2} = R^2$。
+
+\textbf{速度分析：}将运动方程点乘速度 $\dot{\vec{r}}$：
+\[m\dot{\vec{r}}\cdot\ddot{\vec{r}} = 2\lambda \vec{r}\cdot\dot{\vec{r}} = \lambda\frac{\mathrm{d}}{\mathrm{d}t}(\vec{r}^{\,2}) = 0.\]
+于是 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}m\dot{\vec{r}}^{\,2}\right) = 0$，表明粒子的速率守恒：
+\[|\dot{\vec{r}}| = v_0 = \mathrm{const}.\]
+再将 $\vec{r}^{\,2} = R^2$ 对时间求导两次得 $\vec{r}\cdot\ddot{\vec{r}} + \dot{\vec{r}}^{\,2} = 0$，代入 $m\ddot{\vec{r}} = 2\lambda\vec{r}$ 即可解出乘子：
+\[2\lambda R^2 + mv_0^2 = 0 \implies \lambda = -\frac{mv_0^2}{2R^2}.\]
+可见约束力 $\vec{F}_c = 2\lambda\vec{r} = -\frac{mv_0^2}{R^2}\vec{r}$ 始终指向球心，大小恒为 $\frac{mv_0^2}{R}$，恰好提供匀速率圆周运动的向心力。
+
+\textbf{运动轨迹：}计算粒子对球心的角动量 $\vec{L} = \vec{r}\times m\dot{\vec{r}}$ 的时间导数：
+\[\frac{\mathrm{d}\vec{L}}{\mathrm{d}t} = \vec{r}\times m\ddot{\vec{r}} = 2\lambda(\vec{r}\times\vec{r}) = \vec{0}.\]
+因此 $\vec{L}$ 为常矢量，粒子始终在过球心且垂直于 $\vec{L}$ 的固定平面内运动。该平面与球面 $|\vec{r}|=R$ 的交线是一个\textbf{大圆}（测地线）。代入常值 $\lambda$ 得 $\ddot{\vec{r}} + \omega^2\vec{r} = \vec{0}$（其中 $\omega = v_0/R$），通解为
+\[\vec{r}(t) = \vec{r}_0\cos(\omega t) + \frac{\vec{v}_0}{\omega}\sin(\omega t),\]
+其中初始位置与速度满足 $|\vec{r}_0|=R$、$\vec{r}_0\cdot\vec{v}_0=0$、$|\vec{v}_0|=v_0$。粒子沿球面大圆作匀速率圆周运动。
+
+\textbf{自由度：}体系使用 3 个直角坐标 $(x,y,z)$ 描述，受 1 个完整几何约束 $x^2+y^2+z^2-R^2=0$ 限制，因此独立自由度为
+\[s = 3 - 1 = 2.\]
+\end{solution}
+
+% 原书 PDF 第 119 页；拉格朗日乘子法求解一维无滑滚动的圆盘
+
+\begin{problem}{例题 6-3}{ex-6-3}
+
+\textbf{拉格朗日乘子法求解一维无滑滚动的圆盘}\par
+
+如图所示，质量均匀分布、质量为 $m$、半径为 $R$ 的圆盘在倾角为 $\alpha$ 的固定斜面上无滑动滚动。取滚动距离 $x$ 与圆盘转角 $\varphi$ 为广义坐标。已知绕垂直盘面的中心轴的转动惯量为 $\frac12mR^2$，用拉格朗日乘子法求运动方程。
+
+\begin{center}\input{figures/chapter6/fig_rolling_disk.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+取沿斜面向下为滚动距离 $x$ 的正方向，圆盘沿该方向滚转的转角 $\varphi$ 为正（即顺时针转动），以 $x=0$ 处为重力势能零点。系统的动能与势能分别为
+\[T = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}I\dot{\varphi}^2 = \frac{1}{2}m\dot{x}^2 + \frac{1}{4}mR^2\dot{\varphi}^2, \qquad V = -mgx\sin\alpha.\]
+因此拉格朗日量为
+\[L = \frac{1}{2}m\dot{x}^2 + \frac{1}{4}mR^2\dot{\varphi}^2 + mgx\sin\alpha.\]
+
+无滑动纯滚动条件要求圆盘与斜面接触点的瞬时速度为零，即微分约束
+\[\dot{x} - R\dot{\varphi} = 0.\]
+该约束实际上是可积的完整约束 $x - R\varphi = C$（$C$ 为常数）。按拉格朗日乘子法，对约束 $A_x\dot{x} + A_\varphi\dot{\varphi} = 0$（这里 $A_x = 1$，$A_\varphi = -R$）引入乘子 $\lambda(t)$，写出运动方程 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^a} - \frac{\partial L}{\partial q^a} = \lambda A_a$：
+\begin{align*}
+m\ddot{x} - mg\sin\alpha &= \lambda, \\
+\frac{1}{2}mR^2\ddot{\varphi} &= -\lambda R, \\
+\dot{x} - R\dot{\varphi} &= 0.
+\end{align*}
+（若直接将完整约束 $x - R\varphi = C$ 写入扩展作用量 $L_{\mathrm{ext}} = L + \mu(x - R\varphi)$，所得方程完全相同，且 $\mu = \lambda$。）
+
+\textbf{求解运动方程：}将约束方程对时间求导得 $\ddot{x} = R\ddot{\varphi}$。由第二个方程解出
+\[\lambda = -\frac{1}{2}mR\ddot{\varphi} = -\frac{1}{2}m\ddot{x}.\]
+代入第一个方程：
+\[m\ddot{x} - mg\sin\alpha = -\frac{1}{2}m\ddot{x} \implies \frac{3}{2}m\ddot{x} = mg\sin\alpha.\]
+由此解得加速度、角加速度与乘子：
+\[\boxed{\ddot{x} = \frac{2}{3}g\sin\alpha, \qquad \ddot{\varphi} = \frac{2g\sin\alpha}{3R}, \qquad \lambda = -\frac{1}{3}mg\sin\alpha.}\]
+这里 $\lambda$ 的物理意义正是斜面对圆盘的静摩擦力，负号表示其方向沿斜面向上，大小为 $\frac{1}{3}mg\sin\alpha$。
+
+\textbf{注：}题图中转角标记为 $\phi$（与题干中的 $\varphi$ 为同一角），且左下角所绘为水平/竖直直角坐标轴，本题解答按题干定义取 $x$ 为沿斜面向下的滚动距离。
+\end{solution}
+
+% 原书 PDF 第 120 页；拉格朗日乘子法求解水平面上纯滚动的轮子
+
+\begin{problem}{例题 6-4}{ex-6-4}
+
+\textbf{拉格朗日乘子法求解水平面上纯滚动的轮子}\par
+
+如图所示，质量为 $m$、半径为 $R$ 的圆盘保持竖直，在水平面上无滑动滚动。取圆心平面坐标 $x,y$、盘面方向角 $\theta$ 与滚动角 $\varphi$；绕平行盘面的中心轴的转动惯量为 $\frac14mR^2$，绕垂直盘面的中心轴的转动惯量为 $\frac12mR^2$。约束为 $\dot x-R\dot\varphi\cos\theta=0$、$\dot y-R\dot\varphi\sin\theta=0$。用拉格朗日乘子法求运动方程并分析运动。
+
+\begin{center}\input{figures/chapter6/fig_wheel.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+圆盘保持竖直并在水平面上滚动，质心高度恒定，故重力势能为常数，可取 $V=0$。系统的动能包含质心平动动能、绕竖直中心轴（平行于盘面）的转动动能以及绕水平中心轴（垂直于盘面）的自转动能：
+\[L = T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{2}\left(\frac{1}{4}mR^2\right)\dot{\theta}^2 + \frac{1}{2}\left(\frac{1}{2}mR^2\right)\dot{\varphi}^2 = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{8}mR^2\dot{\theta}^2 + \frac{1}{4}mR^2\dot{\varphi}^2.\]
+
+两条无滑动纯滚动约束均为关于广义速度的线性齐次方程（且为非完整约束）：
+\begin{align*}
+A_{1a}\dot{q}^a &= \dot{x} - R\dot{\varphi}\cos\theta = 0, \\
+A_{2a}\dot{q}^a &= \dot{y} - R\dot{\varphi}\sin\theta = 0,
+\end{align*}
+其中广义坐标为 $(q^1,q^2,q^3,q^4) = (x,y,\theta,\varphi)$，约束系数矩阵为
+\[A_1 = (1,\; 0,\; 0,\; -R\cos\theta), \qquad A_2 = (0,\; 1,\; 0,\; -R\sin\theta).\]
+按非完整系统的拉格朗日乘子方程（达朗贝尔--拉格朗日原理）$\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial \dot{q}^a} - \frac{\partial L}{\partial q^a} = \lambda_1 A_{1a} + \lambda_2 A_{2a}$，得到运动方程组：
+\begin{align*}
+m\ddot{x} &= \lambda_1, \\
+m\ddot{y} &= \lambda_2, \\
+\frac{1}{4}mR^2\ddot{\theta} &= 0, \\
+\frac{1}{2}mR^2\ddot{\varphi} &= -R(\lambda_1\cos\theta + \lambda_2\sin\theta).
+\end{align*}
+（注意：非完整约束不能直接当作完整约束写进作用量后对 $\theta$ 求偏导，否则会得到错误的瓦科诺米（vakonomic）方程。）
+
+\textbf{求解与运动分析：}
+\begin{enumerate}
+\item 由第三个方程知 $\ddot{\theta} = 0$，故
+\[\theta(t) = \omega t + \theta_0,\]
+其中 $\omega$ 与 $\theta_0$ 为积分常数，盘面方向角以恒定角速度 $\omega$ 转动。
+
+\item 将两条约束方程对时间求导：
+\[\ddot{x} = R\ddot{\varphi}\cos\theta - R\dot{\varphi}\dot{\theta}\sin\theta, \qquad \ddot{y} = R\ddot{\varphi}\sin\theta + R\dot{\varphi}\dot{\theta}\cos\theta.\]
+计算 $\lambda_1\cos\theta + \lambda_2\sin\theta = m(\ddot{x}\cos\theta + \ddot{y}\sin\theta) = mR\ddot{\varphi}$，代入第四个方程：
+\[\frac{1}{2}mR^2\ddot{\varphi} = -mR^2\ddot{\varphi} \implies \frac{3}{2}mR^2\ddot{\varphi} = 0 \implies \ddot{\varphi} = 0.\]
+故滚动角速度亦为常数：
+\[\dot{\varphi} = \Omega = \mathrm{const}, \qquad \varphi(t) = \Omega t + \varphi_0.\]
+
+\item 将 $\theta(t)$ 与 $\dot{\varphi}=\Omega$ 代回约束方程，得质心速度为
+\[\dot{x} = R\Omega\cos(\omega t + \theta_0), \qquad \dot{y} = R\Omega\sin(\omega t + \theta_0).\]
+据此分两种情况讨论：
+\begin{itemize}
+\item \textbf{情形一（$\omega = 0$）：}盘面方向固定为 $\theta = \theta_0$，圆盘沿直线作匀速纯滚动，
+\[x(t) = x_0 + R\Omega\cos\theta_0\,t, \qquad y(t) = y_0 + R\Omega\sin\theta_0\,t.\]
+此时 $\lambda_1 = \lambda_2 = 0$，不需要水平摩擦力。
+\item \textbf{情形二（$\omega \neq 0$）：}对速度积分得
+\[x(t) = x_c + \frac{R\Omega}{\omega}\sin(\omega t + \theta_0), \qquad y(t) = y_c - \frac{R\Omega}{\omega}\cos(\omega t + \theta_0).\]
+可见圆心轨迹满足 $(x - x_c)^2 + (y - y_c)^2 = \left(\frac{R\Omega}{\omega}\right)^2$，圆盘在水平面上绕定点 $(x_c, y_c)$ 作半径为 $\rho = R|\Omega/\omega|$、速率为 $v = R|\Omega|$ 的\textbf{匀速圆周滚动}。此时约束力（静摩擦力）为
+\[(\lambda_1, \lambda_2) = mR\Omega\omega(-\sin\theta,\, \cos\theta),\]
+其方向始终垂直于盘面并指向圆心 $(x_c, y_c)$，提供向心力。
+\end{itemize}
+\end{enumerate}
+
+运动方程汇总为：
+\[\boxed{m\ddot{x} = \lambda_1,\quad m\ddot{y} = \lambda_2,\quad \ddot{\theta} = 0,\quad \frac{1}{2}mR^2\ddot{\varphi} = -R(\lambda_1\cos\theta + \lambda_2\sin\theta),}\]
+配合约束 $\dot{x} - R\dot{\varphi}\cos\theta = 0$ 与 $\dot{y} - R\dot{\varphi}\sin\theta = 0$；通解为匀速直线滚动（$\omega=0$）或匀速圆周滚动（$\omega\neq 0$）。
+
+\textbf{注：}题图中滚动角标为 $\phi$，与题干中的 $\varphi$ 一致。
+\end{solution}
+
+% 原书 PDF 第 121 页；包围最大面积的定长封闭曲线为圆周
+
+\begin{problem}{例题 6-5}{ex-6-5}
+
+\textbf{包围最大面积的定长封闭曲线为圆周}\par
+
+平面上的封闭曲线参数化为 $x=x(s)$、$y=y(s)$，长度固定为 $C$，所围面积为 $A=\frac12\oint(x\,\mathrm dy-y\,\mathrm dx)$。用拉格朗日乘子法求面积取极值时的曲线形状，证明其为圆周。
+
+\end{problem}
+
+\begin{solution}
+将封闭曲线的参数记为 $s$（不预先假定 $s$ 为弧长，以便对 $x(s)$、$y(s)$ 自由变分），记 $x' = \mathrm{d}x/\mathrm{d}s$，$y' = \mathrm{d}y/\mathrm{d}s$。假设曲线按逆时针方向绕行，所围面积与曲线长度分别为
+\[A = \frac{1}{2}\oint(xy' - yx')\,\mathrm{d}s, \qquad L = \oint\sqrt{x'^2 + y'^2}\,\mathrm{d}s = C.\]
+引入常数拉格朗日乘子 $\lambda$，构造扩展泛函
+\[J[x,y,\lambda] = \oint \mathcal{L}(x,y,x',y')\,\mathrm{d}s - \lambda C, \qquad \mathcal{L} = \frac{1}{2}(xy' - yx') + \lambda\sqrt{x'^2 + y'^2}.\]
+
+分别对 $x(s)$ 与 $y(s)$ 写出欧拉--拉格朗日方程（由于曲线封闭，边界项自动抵消）：
+\begin{enumerate}
+\item 对 $x$：$\frac{\partial \mathcal{L}}{\partial x} = \frac{1}{2}y'$，$\frac{\partial \mathcal{L}}{\partial x'} = -\frac{1}{2}y + \frac{\lambda x'}{\sqrt{x'^2+y'^2}}$，故
+\[\frac{\mathrm{d}}{\mathrm{d}s}\left(-\frac{1}{2}y + \frac{\lambda x'}{\sqrt{x'^2+y'^2}}\right) = \frac{1}{2}y' \implies \frac{\mathrm{d}}{\mathrm{d}s}\left(\frac{\lambda x'}{\sqrt{x'^2+y'^2}}\right) = y'.\]
+积分得
+\[\frac{\lambda x'}{\sqrt{x'^2+y'^2}} = y - y_0,\]
+其中 $y_0$ 为积分常数。
+
+\item 对 $y$：$\frac{\partial \mathcal{L}}{\partial y} = -\frac{1}{2}x'$，$\frac{\partial \mathcal{L}}{\partial y'} = \frac{1}{2}x + \frac{\lambda y'}{\sqrt{x'^2+y'^2}}$，故
+\[\frac{\mathrm{d}}{\mathrm{d}s}\left(\frac{\lambda y'}{\sqrt{x'^2+y'^2}}\right) = -x'.\]
+积分得
+\[\frac{\lambda y'}{\sqrt{x'^2+y'^2}} = -(x - x_0),\]
+其中 $x_0$ 为积分常数。
+\end{enumerate}
+
+将上面两式平方后相加：
+\[(x - x_0)^2 + (y - y_0)^2 = \lambda^2\frac{x'^2 + y'^2}{x'^2 + y'^2} = \lambda^2.\]
+因此，使面积取极值的封闭曲线是以 $(x_0, y_0)$ 为圆心、半径为 $R = |\lambda|$ 的\textbf{圆周}：
+\[\boxed{(x - x_0)^2 + (y - y_0)^2 = R^2, \qquad R = |\lambda| = \frac{C}{2\pi}.}\]
+此时所围最大面积为 $A_{\max} = \pi R^2 = \frac{C^2}{4\pi}$。
+\end{solution}
+
+% 原书 PDF 第 122 页；最大熵概率分布
+
+\begin{problem}{例题 6-6}{ex-6-6}
+
+\textbf{最大熵概率分布}\par
+
+设系统处于能量 $E$ 的概率密度为 $\rho(E)$，熵泛函写作 $S[\rho]=\int\mathrm dE\,\rho\ln\rho$。约束为 $\int\mathrm dE\,\rho E=\overline E$（常数）与 $\int\mathrm dE\,\rho=1$。用拉格朗日乘子法求使上述泛函取极值的概率分布。
+
+\end{problem}
+
+\begin{solution}
+引入两个常数拉格朗日乘子 $\alpha$ 与 $\beta$，分别对应归一化约束 $\int\mathrm{d}E\,\rho = 1$ 与平均能量约束 $\int\mathrm{d}E\,\rho E = \overline{E}$，构造扩展泛函：
+\[J[\rho,\alpha,\beta] = \int \mathrm{d}E\left(\rho\ln\rho + \beta\rho E + \alpha\rho\right) - \beta\overline{E} - \alpha.\]
+对概率密度 $\rho(E)$ 作变分 $\rho \to \rho + \delta\rho$，一阶变分为
+\[\delta J = \int \mathrm{d}E\left(\ln\rho + 1 + \beta E + \alpha\right)\delta\rho = 0.\]
+由于 $\delta\rho(E)$ 在定义域内任意，被积括号必须恒为零：
+\[\ln\rho(E) + 1 + \beta E + \alpha = 0.\]
+解得
+\[\rho(E) = \mathrm{e}^{-(1+\alpha)}\mathrm{e}^{-\beta E} = \frac{1}{Z}\mathrm{e}^{-\beta E},\]
+其中配分函数 $Z = \mathrm{e}^{1+\alpha}$ 由归一化条件确定：
+\[Z(\beta) = \int \mathrm{d}E\,\mathrm{e}^{-\beta E}.\]
+乘子 $\beta$ 由平均能量约束确定：
+\[\overline{E} = \frac{\int \mathrm{d}E\,E\,\mathrm{e}^{-\beta E}}{\int \mathrm{d}E\,\mathrm{e}^{-\beta E}} = -\frac{\partial \ln Z}{\partial \beta}.\]
+计算二阶变分可见 $\delta^2 J = \int \mathrm{d}E\,\frac{(\delta\rho)^2}{\rho} > 0$，故该分布使 $\int\mathrm{d}E\,\rho\ln\rho$ 取得极小值（即物理熵 $-\int\mathrm{d}E\,\rho\ln\rho$ 取得极大值）。
+
+最终得到的即为正则系综的玻尔兹曼分布：
+\[\boxed{\rho(E) = \frac{1}{Z}\mathrm{e}^{-\beta E}, \qquad Z = \int \mathrm{d}E\,\mathrm{e}^{-\beta E}, \qquad -\frac{\partial \ln Z}{\partial \beta} = \overline{E}.}\]
+
+\textbf{注：}通常物理熵定义为 $S_{\mathrm{phys}} = -k_B\int\mathrm{d}E\,\rho\ln\rho$；题干将熵泛函写作 $S[\rho] = \int\mathrm{d}E\,\rho\ln\rho$（省去了负号与玻尔兹曼常数），其极小值与 $S_{\mathrm{phys}}$ 的极大值给出完全相同的概率分布。
+\end{solution}
+
+% 原书 PDF 第 123 页；辅助变量与有效拉格朗日量
+
+\begin{problem}{例题 6-7}{ex-6-7}
+
+\textbf{辅助变量与有效拉格朗日量}\par
+
+考虑 $L(q,\dot q;\chi)=\frac12m\dot q^2-\frac12kq^2+a\dot q\chi+b\chi^2$，其中 $m,k,a,b$ 为常数，$q$ 为动力学变量，$\chi$ 为辅助变量。求二者的运动方程；在 $b\ne0$ 时消去 $\chi$，得到 $q$ 的有效运动方程与有效拉格朗日量，并说明辅助变量的影响。
+
+\end{problem}
+
+\begin{solution}
+由于拉格朗日量中不含 $\dot{\chi}$，$\chi$ 是一个非动力学的辅助变量。分别对 $q$ 和 $\chi$ 写出欧拉--拉格朗日方程：
+\begin{align*}
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial \dot{q}} - \frac{\partial L}{\partial q} = 0 &\implies m\ddot{q} + a\dot{\chi} + kq = 0, \\
+\frac{\partial L}{\partial \chi} = 0 &\implies a\dot{q} + 2b\chi = 0.
+\end{align*}
+
+当 $b \neq 0$ 时，由辅助变量的代数方程可直接解出 $\chi$：
+\[\chi = -\frac{a}{2b}\dot{q}.\]
+将其代入 $q$ 的运动方程，得到 $q$ 的有效运动方程：
+\[\boxed{\left(m - \frac{a^2}{2b}\right)\ddot{q} + kq = 0.}\]
+
+再将 $\chi = -\frac{a}{2b}\dot{q}$ 代回原拉格朗日量 $L$，得到有效拉格朗日量：
+\begin{align*}
+L_{\mathrm{eff}}(q,\dot{q}) &= \frac{1}{2}m\dot{q}^2 - \frac{1}{2}kq^2 + a\dot{q}\left(-\frac{a}{2b}\dot{q}\right) + b\left(-\frac{a}{2b}\dot{q}\right)^2 \\
+&= \frac{1}{2}m\dot{q}^2 - \frac{a^2}{2b}\dot{q}^2 + \frac{a^2}{4b}\dot{q}^2 - \frac{1}{2}kq^2 \\
+&= \boxed{\frac{1}{2}\left(m - \frac{a^2}{2b}\right)\dot{q}^2 - \frac{1}{2}kq^2.}
+\end{align*}
+显然，直接对 $L_{\mathrm{eff}}$ 求欧拉--拉格朗日方程同样得到 $\left(m - \frac{a^2}{2b}\right)\ddot{q} + kq = 0$。
+
+\textbf{辅助变量的影响：}由于 $\chi$ 的运动方程是纯代数方程，不包含新的初始条件，因此引入 $\chi$ 并不会增加系统的独立自由度（仍为 1 个自由度）。它的作用在于重整化系统的有效质量（惯性系数）：
+\[m_{\mathrm{eff}} = m - \frac{a^2}{2b}.\]
+当 $m_{\mathrm{eff}} > 0$ 且 $k > 0$ 时，系统仍是一维谐振子，但振动圆频率改变为 $\omega_{\mathrm{eff}} = \sqrt{k/m_{\mathrm{eff}}}$（若 $b < 0$，有效质量增大、频率降低；若 $b > a^2/(2m)$，有效质量减小、频率升高）。若 $0 < b < a^2/(2m)$，则 $m_{\mathrm{eff}} < 0$，动能项变号，系统失去稳定性（出现指数增长解）。
+\end{solution}
+
+% 原书 PDF 第 124 页；宇宙的膨胀与时间重参数化对称性
+
+\begin{problem}{例题 6-8}{ex-6-8}
+
+\textbf{宇宙的膨胀与时间重参数化对称性}\par
+
+空间均匀、各向同性宇宙的时空度规为 $\mathrm ds^2=-n^2(t)\mathrm dt^2+a^2(t)\mathrm d\vec x^{\,2}$，尺度因子为 $a(t)$，时移函数为 $n(t)$。其作用量为 \[S[n,a,\phi]=\int\mathrm dt\left(-\frac{3a\dot a^2}{n}+\frac{a^3\dot\phi^2}{2n}-na^3V(\phi)\right).\] 求 $n,a,\phi$ 的运动方程与能量函数，分析时间重参数化对称性及运动方程的独立性。
+
+\end{problem}
+
+\begin{solution}
+记拉格朗日量为 $L = -\frac{3a\dot{a}^2}{n} + \frac{a^3\dot{\phi}^2}{2n} - na^3V(\phi)$。
+
+\textbf{1. 运动方程：}
+\begin{itemize}
+\item 对时移函数 $n$ 变分（因不含 $\dot{n}$，得到约束方程）：
+\[\frac{\partial L}{\partial n} = \frac{3a\dot{a}^2}{n^2} - \frac{a^3\dot{\phi}^2}{2n^2} - a^3V(\phi) = 0,\]
+即弗里德曼约束方程：
+\[\boxed{3\left(\frac{\dot{a}}{na}\right)^2 = \frac{\dot{\phi}^2}{2n^2} + V(\phi).}\]
+
+\item 对尺度因子 $a$ 变分：
+\[\frac{\partial L}{\partial \dot{a}} = -\frac{6a\dot{a}}{n}, \qquad \frac{\partial L}{\partial a} = -\frac{3\dot{a}^2}{n} + \frac{3a^2\dot{\phi}^2}{2n} - 3na^2V(\phi).\]
+由 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{a}} - \frac{\partial L}{\partial a} = 0$，整理得：
+\[\boxed{\frac{2a\ddot{a}}{n} + \frac{\dot{a}^2}{n} - \frac{2a\dot{a}\dot{n}}{n^2} = -\frac{a^2\dot{\phi}^2}{2n} + na^2V(\phi).}\]
+
+\item 对标量场 $\phi$ 变分：
+\[\frac{\partial L}{\partial \dot{\phi}} = \frac{a^3\dot{\phi}}{n}, \qquad \frac{\partial L}{\partial \phi} = -na^3V'(\phi),\]
+得标量场运动方程：
+\[\boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{a^3\dot{\phi}}{n}\right) + na^3V'(\phi) = 0.}\]
+\end{itemize}
+若选取宇宙时规范 $n(t)=1$，并记哈勃参数 $H = \dot{a}/a$，上述三式即化为标准宇宙学方程：
+\[3H^2 = \frac{1}{2}\dot{\phi}^2 + V(\phi), \qquad 2\dot{H} + 3H^2 = -\frac{1}{2}\dot{\phi}^2 + V(\phi), \qquad \ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0.\]
+
+\textbf{2. 能量函数：}由定义计算系统的广义能量函数（哈密顿量）：
+\begin{align*}
+E &= \dot{n}\frac{\partial L}{\partial \dot{n}} + \dot{a}\frac{\partial L}{\partial \dot{a}} + \dot{\phi}\frac{\partial L}{\partial \dot{\phi}} - L \\
+&= \left(-\frac{6a\dot{a}^2}{n} + \frac{a^3\dot{\phi}^2}{n}\right) - \left(-\frac{3a\dot{a}^2}{n} + \frac{a^3\dot{\phi}^2}{2n} - na^3V(\phi)\right) \\
+&= \boxed{-\frac{3a\dot{a}^2}{n} + \frac{a^3\dot{\phi}^2}{2n} + na^3V(\phi) = -n\frac{\partial L}{\partial n}.}
+\end{align*}
+结合 $n$ 的运动方程 $\frac{\partial L}{\partial n} = 0$，可见系统总能量恒为零：$E = 0$。
+
+\textbf{3. 时间重参数化对称性与方程独立性：}
+在任意光滑单调的时间坐标变换 $t \to \widetilde{t}(t)$ 下，保持线元 $\mathrm{d}s^2$ 不变要求 $n(t)\mathrm{d}t = \widetilde{n}(\widetilde{t})\mathrm{d}\widetilde{t}$，且 $\widetilde{a}(\widetilde{t}) = a(t)$、$\widetilde{\phi}(\widetilde{t}) = \phi(t)$。由于 $\frac{1}{n}\frac{\mathrm{d}}{\mathrm{d}t} = \frac{1}{\widetilde{n}}\frac{\mathrm{d}}{\mathrm{d}\widetilde{t}}$，作用量 $S[n,a,\phi]$ 的形式严格不变（具体验证见习题 6-5）。
+
+由诺特第二定理，无限小时间重参数化 $\delta t = \varepsilon(t)$ 对应 $\delta a = \varepsilon\dot{a}$、$\delta\phi = \varepsilon\dot{\phi}$、$\delta n = \frac{\mathrm{d}}{\mathrm{d}t}(\varepsilon n)$。将此代入作用量变分 $\delta S = \int \mathrm{d}t\left(\frac{\delta S}{\delta n}\delta n + \frac{\delta S}{\delta a}\delta a + \frac{\delta S}{\delta\phi}\delta\phi\right) = 0$ 并分部积分，得恒等式：
+\[-n\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\delta S}{\delta n}\right) + \dot{a}\frac{\delta S}{\delta a} + \dot{\phi}\frac{\delta S}{\delta\phi} \equiv 0.\]
+这表明三条运动方程\textbf{并不独立}：只有其中两条独立。例如当 $\dot{a}\neq 0$ 时，由 $n$ 的约束方程和 $\phi$ 的方程对时间求导即可推导出 $a$ 的方程。同时，没有任何方程用于确定时移函数 $n(t)$，它完全是一个规范自由度，可人为固定（如宇宙时 $n=1$ 或共形时 $n=a$）。
+\end{solution}
+
+% 原书 PDF 第 126 页；一维谐振子拉格朗日量的等价形式
+
+\begin{problem}{例题 6-9}{ex-6-9}
+
+\textbf{一维谐振子拉格朗日量的等价形式}\par
+
+一维谐振子的拉格朗日量为 $L=\frac12m\dot q^2-\frac12kq^2$。引入辅助变量 $\chi$ 与拉格朗日乘子 $\lambda$，将广义速度线性化，写出等价拉格朗日量；再将 $\lambda$ 消去，得到只含动力学变量 $q$ 与辅助变量 $\chi$ 的等价形式。
+
+\end{problem}
+
+\begin{solution}
+引入辅助变量 $\chi$ 满足约束 $\dot{q} - \chi = 0$，并引入拉格朗日乘子 $\lambda$。在原拉格朗日量中用 $\chi$ 替换 $\dot{q}$，得到广义速度 $\dot{q}$ 仅以线性形式出现的等价拉格朗日量：
+\[\boxed{L_1(q,\dot{q};\chi,\lambda) = \frac{1}{2}m\chi^2 - \frac{1}{2}kq^2 + \lambda(\dot{q} - \chi).}\]
+检验其运动方程：
+\begin{align*}
+\frac{\partial L_1}{\partial \lambda} = 0 &\implies \dot{q} - \chi = 0 \implies \chi = \dot{q}, \\
+\frac{\partial L_1}{\partial \chi} = 0 &\implies m\chi - \lambda = 0 \implies \lambda = m\chi, \\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L_1}{\partial \dot{q}} - \frac{\partial L_1}{\partial q} = 0 &\implies \dot{\lambda} + kq = 0.
+\end{align*}
+将前两式代入第三式即还原出谐振子方程 $m\ddot{q} + kq = 0$，且物理上 $\lambda = m\dot{q} = p$ 正是正则动量。
+
+\textbf{消去拉格朗日乘子 $\lambda$：}由辅助变量 $\chi$ 的方程解得 $\lambda = m\chi$，将其代回 $L_1$ 中：
+\begin{align*}
+L_2(q,\dot{q};\chi) &= \frac{1}{2}m\chi^2 - \frac{1}{2}kq^2 + m\chi(\dot{q} - \chi) \\
+&= \boxed{m\chi\dot{q} - \frac{1}{2}m\chi^2 - \frac{1}{2}kq^2.}
+\end{align*}
+检验 $L_2$ 的运动方程：
+\[\frac{\partial L_2}{\partial \chi} = m\dot{q} - m\chi = 0 \implies \chi = \dot{q}, \qquad \frac{\mathrm{d}}{\mathrm{d}t}(m\chi) + kq = 0 \implies m\ddot{q} + kq = 0.\]
+与原一维谐振子完全等价。（若将 $\chi$ 写为 $p/m$，则 $L_2 = p\dot{q} - \left(\frac{p^2}{2m} + \frac{1}{2}kq^2\right) = p\dot{q} - H(q,p)$，恰为相空间拉格朗日量。）
+\end{solution}
+
+% 原书 PDF 第 126 页；高阶导数拉格朗日量的降阶
+
+\begin{problem}{例题 6-10}{ex-6-10}
+
+\textbf{高阶导数拉格朗日量的降阶}\par
+
+考虑 $L=\frac12\ddot q^{\,2}-V(q)$。引入拉格朗日乘子与新的变量，将其改写为仅含变量及一阶时间导数的等价拉格朗日量；进一步将其写为两个动力学变量的形式，并分析自由度与动能项的符号。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 降为一阶导数形式：}引入新变量 $Q$ 与拉格朗日乘子 $\lambda$，施加约束 $\dot{q} - Q = 0$，于是 $\ddot{q} = \dot{Q}$。等价的一阶导数拉格朗日量为
+\[\boxed{L_1(q,\dot{q},Q,\dot{Q};\lambda) = \frac{1}{2}\dot{Q}^2 - V(q) + \lambda(\dot{q} - Q).}\]
+检验其运动方程：
+\begin{align*}
+\delta\lambda:&\quad \dot{q} - Q = 0 \implies Q = \dot{q}, \\
+\delta Q:&\quad \ddot{Q} + \lambda = 0 \implies \lambda = -\ddot{Q}, \\
+\delta q:&\quad \dot{\lambda} + V'(q) = 0.
+\end{align*}
+消去 $Q$ 与 $\lambda$ 得四阶微分方程 $q^{(4)} - V'(q) = 0$，与高阶欧拉--拉格朗日方程 $\frac{\partial L}{\partial q} - \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}} + \frac{\mathrm{d}^2}{\mathrm{d}t^2}\frac{\partial L}{\partial\ddot{q}} = -V'(q) + q^{(4)} = 0$ 完全一致。
+
+\textbf{2. 改写为两个动力学变量的形式：}在 $L_1$ 中再引入辅助变量 $\chi$ 将 $\dot{Q}$ 线性化，即用 $\chi\dot{Q} - \frac{1}{2}\chi^2$ 替换 $\frac{1}{2}\dot{Q}^2$：
+\[L_2 = \chi\dot{Q} - \frac{1}{2}\chi^2 - V(q) + \lambda(\dot{q} - Q).\]
+对 $\chi\dot{Q}$ 分部积分并舍去全时间导数项 $\frac{\mathrm{d}}{\mathrm{d}t}(\chi Q)$，得
+\[L_2' = -Q\dot{\chi} - \frac{1}{2}\chi^2 - V(q) + \lambda(\dot{q} - Q).\]
+此时 $Q$ 成为非动力学变量，对其变分得 $-\dot{\chi} - \lambda = 0 \implies \lambda = -\dot{\chi}$。将 $\lambda = -\dot{\chi}$ 代回 $L_2'$（含 $Q$ 的项自动抵消），得到仅含两个动力学变量 $q$ 与 $\chi$ 的等价拉格朗日量：
+\[\boxed{L_{\mathrm{eff}}(q,\dot{q},\chi,\dot{\chi}) = -\dot{q}\dot{\chi} - \frac{1}{2}\chi^2 - V(q).}\]
+验证其运动方程：$\delta\chi$ 给出 $-\ddot{q} + \chi = 0$（即 $\chi = \ddot{q}$），$\delta q$ 给出 $-\ddot{\chi} + V'(q) = 0$，合起来仍为 $q^{(4)} - V'(q) = 0$。
+
+为使动能项对角化，作正交线性变换：
+\[q = \frac{x + y}{\sqrt{2}}, \qquad \chi = \frac{x - y}{\sqrt{2}},\]
+则 $-\dot{q}\dot{\chi} = \frac{1}{2}\dot{y}^2 - \frac{1}{2}\dot{x}^2$，拉格朗日量化为
+\[\boxed{L_{\mathrm{eff}}(x,\dot{x},y,\dot{y}) = \frac{1}{2}\dot{y}^2 - \frac{1}{2}\dot{x}^2 - \frac{1}{4}(x - y)^2 - V\!\left(\frac{x + y}{\sqrt{2}}\right).}\]
+
+\textbf{3. 自由度与动能项符号分析：}
+\begin{itemize}
+\item \textbf{自由度：}体系等价于由两个常规二阶动力学变量 $(x,y)$（或 $(q,\chi)$）描述的系统，因此具有\textbf{2 个自由度}（需要 4 个初始条件，与原四阶方程 $q^{(4)} - V'(q) = 0$ 相符）。
+\item \textbf{动能项符号：}对角化后的两个动能项一正一负（$+\frac{1}{2}\dot{y}^2$ 与 $-\frac{1}{2}\dot{x}^2$）。负动能项表明其中一个自由度是“鬼自由度”（ghost），系统的总能量没有下界，存在著名的奥斯特罗格拉德斯基不稳定性（Ostrogradsky instability）。
+\end{itemize}
+\end{solution}
+
+\section{课后习题}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-1}{hw-6-1}
+
+
+
+质量为 $m$ 的粒子置于长、宽、高分别为 $a,b,c$ 的方盒子中，量子力学给出其能量为 $E=\frac{h^2}{8m}\left(\frac1{a^2}+\frac1{b^2}+\frac1{c^2}\right)$，$h$ 为普朗克常数。若盒子体积固定为 $V$，证明当 $a=b=c$ 时能量取极值。
+
+\end{problem}
+
+\begin{solution}
+盒子边长满足 $a,b,c > 0$，且受体积约束 $g(a,b,c) = abc - V = 0$。引入拉格朗日乘子 $\lambda$，构造辅助函数：
+\[F(a,b,c,\lambda) = \frac{h^2}{8m}\left(\frac{1}{a^2} + \frac{1}{b^2} + \frac{1}{c^2}\right) + \lambda(abc - V).\]
+分别对 $a,b,c,\lambda$ 求偏导并令其为零：
+\begin{align*}
+\frac{\partial F}{\partial a} &= -\frac{h^2}{4ma^3} + \lambda bc = 0 \implies \lambda abc = \frac{h^2}{4ma^2}, \\
+\frac{\partial F}{\partial b} &= -\frac{h^2}{4mb^3} + \lambda ac = 0 \implies \lambda abc = \frac{h^2}{4mb^2}, \\
+\frac{\partial F}{\partial c} &= -\frac{h^2}{4mc^3} + \lambda ab = 0 \implies \lambda abc = \frac{h^2}{4mc^2}, \\
+\frac{\partial F}{\partial \lambda} &= abc - V = 0.
+\end{align*}
+由前三式得
+\[\frac{1}{a^2} = \frac{1}{b^2} = \frac{1}{c^2}.\]
+因为 $a,b,c > 0$，必有
+\[\boxed{a = b = c = V^{1/3}.}\]
+进一步由均值不等式（AM--GM）可知：
+\[E = \frac{h^2}{8m}\left(\frac{1}{a^2} + \frac{1}{b^2} + \frac{1}{c^2}\right) \ge \frac{3h^2}{8m}(abc)^{-2/3} = \frac{3h^2}{8mV^{2/3}},\]
+等号当且仅当 $a = b = c = V^{1/3}$ 时成立。故 $a=b=c$ 时能量取得\textbf{极小值}（也是全局最小值）。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-2}{hw-6-2}
+
+
+
+考虑习题 1-5 中不可伸长、质量均匀的柔软细绳：长为 $l$、质量为 $m$，两端悬挂在相同高度，水平距离为 $a<l$。绳长固定，是等周约束问题。（1）用拉格朗日乘子法求形状所满足的欧拉--拉格朗日方程；（2）求解形状，证明其为悬链线。
+
+\end{problem}
+
+\begin{solution}
+建立直角坐标系，使两个悬挂点位于 $\left(-\frac{a}{2}, 0\right)$ 与 $\left(\frac{a}{2}, 0\right)$，$y$ 轴竖直向上。细绳线密度为 $\mu = m/l$，形状函数记为 $y = y(x)$，弧长微元为 $\mathrm{d}s = \sqrt{1 + y'^2}\,\mathrm{d}x$。
+
+系统的重力势能与绳长约束分别为
+\[U[y] = \int_{-a/2}^{a/2} \mu g y\sqrt{1 + y'^2}\,\mathrm{d}x, \qquad L[y] = \int_{-a/2}^{a/2} \sqrt{1 + y'^2}\,\mathrm{d}x = l.\]
+引入常数拉格朗日乘子 $-\mu g\lambda$，构造扩展泛函（平衡时 $U$ 取极小值）：
+\[J[y,\lambda] = \mu g\int_{-a/2}^{a/2} (y - \lambda)\sqrt{1 + y'^2}\,\mathrm{d}x + \mu g\lambda l.\]
+
+\textbf{（1）欧拉--拉格朗日方程：}被积函数（除去常系数 $\mu g$）为 $\mathcal{L}(y,y') = (y - \lambda)\sqrt{1 + y'^2}$。计算偏导数：
+\[\frac{\partial \mathcal{L}}{\partial y} = \sqrt{1 + y'^2}, \qquad \frac{\partial \mathcal{L}}{\partial y'} = \frac{(y - \lambda)y'}{\sqrt{1 + y'^2}}.\]
+代入欧拉--拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial \mathcal{L}}{\partial y'} - \frac{\partial \mathcal{L}}{\partial y} = 0$，得
+\[\boxed{\frac{\mathrm{d}}{\mathrm{d}x}\left[\frac{(y - \lambda)y'}{\sqrt{1 + y'^2}}\right] - \sqrt{1 + y'^2} = 0.}\]
+
+\textbf{（2）求解形状：}由于 $\mathcal{L}$ 不显含自变量 $x$，存在贝尔特拉米（Beltrami）第一积分：
+\[\mathcal{L} - y'\frac{\partial \mathcal{L}}{\partial y'} = (y - \lambda)\sqrt{1 + y'^2} - \frac{(y - \lambda)y'^2}{\sqrt{1 + y'^2}} = \frac{y - \lambda}{\sqrt{1 + y'^2}} = c,\]
+其中 $c$ 为积分常数。整理得
+\[1 + y'^2 = \left(\frac{y - \lambda}{c}\right)^2 \implies \frac{\mathrm{d}y}{\mathrm{d}x} = \pm\sqrt{\left(\frac{y - \lambda}{c}\right)^2 - 1}.\]
+为使绳子自然下垂（在平衡位置处凹向上，$y'' > 0$），取 $c > 0$ 并作双曲代换 $y - \lambda = c\cosh u$，则 $\mathrm{d}y = c\sinh u\,\mathrm{d}u$，而 $\sqrt{\cosh^2 u - 1} = |\sinh u|$。代入微分方程：
+\[\frac{\mathrm{d}u}{\mathrm{d}x} = \frac{1}{c} \implies u = \frac{x - x_0}{c},\]
+故通解为
+\[y(x) = \lambda + c\cosh\!\left(\frac{x - x_0}{c}\right).\]
+利用对称边界条件 $y\!\left(-\frac{a}{2}\right) = y\!\left(\frac{a}{2}\right) = 0$，可得 $x_0 = 0$ 及 $\lambda = -c\cosh\!\left(\frac{a}{2c}\right)$。因此形状方程为
+\[\boxed{y(x) = c\left[\cosh\!\left(\frac{x}{c}\right) - \cosh\!\left(\frac{a}{2c}\right)\right].}\]
+其中正常数 $c$ 由绳长约束唯一确定：
+\[l = \int_{-a/2}^{a/2} \sqrt{1 + \sinh^2\!\left(\frac{x}{c}\right)}\,\mathrm{d}x = \int_{-a/2}^{a/2} \cosh\!\left(\frac{x}{c}\right)\mathrm{d}x = 2c\sinh\!\left(\frac{a}{2c}\right).\]
+因 $a < l$，令 $w = \frac{a}{2c} > 0$，方程 $\frac{\sinh w}{w} = \frac{l}{a} > 1$ 有唯一正实根（因 $\frac{\sinh w}{w}$ 在 $(0,\infty)$ 上严格递增且值域为 $(1,\infty)$），故 $c > 0$ 唯一存在。这证明了细绳的平衡形状为\textbf{悬链线}。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-3}{hw-6-3}
+
+
+
+质量为 $m$ 的粒子连接于无质量弹簧一端，另一端悬于固定点，系统在竖直平面内运动。弹簧松弛长度为 $l$、劲度系数为 $k$，取弹簧长度 $r$ 与竖直方向夹角 $\theta$ 为广义坐标。（1）写出作用量 $S[r,\theta]$，求运动常数；（2）在 $k\to\infty$ 且总能量保持不变的极限下，证明 $r$ 约束为常值，即该自由度被冻结；（3）说明系统在此极限下等价于杆长固定为 $l$ 的单摆，此时 $k$ 在原作用量中起到完整约束的拉格朗日乘子的作用。
+
+\end{problem}
+
+\begin{solution}
+取固定悬点为极点、竖直向下为 $\theta=0$ 方向，则粒子的平面极坐标为 $(r,\theta)$，势能零点取在悬点所在水平面。
+
+\textbf{（1）作用量与运动常数：}动能为 $T = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2)$，重力势能与弹性势能之和为 $V = -mgr\cos\theta + \frac{1}{2}k(r - l)^2$。因此作用量为
+\[\boxed{S[r,\theta] = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) + mgr\cos\theta - \frac{1}{2}k(r - l)^2\right].}\]
+由于拉格朗日量 $L$ 不显含时间 $t$，系统总机械能守恒，是唯一的明显运动常数（$\theta$ 因重力项 $-mgr\cos\theta$ 而不是循环坐标，角动量不守恒）：
+\[\boxed{E = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - mgr\cos\theta + \frac{1}{2}k(r - l)^2 = \mathrm{const}.}\]
+
+\textbf{（2）$k \to \infty$ 极限下径向自由度被冻结：}由于动能非负，且 $-\cos\theta \ge -1$，由能量守恒式得
+\[\frac{1}{2}k(r - l)^2 = E - \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) + mgr\cos\theta \le E + mgr.\]
+记 $r = l + \delta r$，则有
+\[\frac{1}{2}k(\delta r)^2 - mg\,\delta r \le E + mgl.\]
+当 $k \to \infty$ 且 $E$ 保持有限定值时，上式左侧由二次项 $\frac{1}{2}k(\delta r)^2$ 主导，因此必有
+\[|\delta r| = |r - l| \le O(k^{-1/2}) \xrightarrow{k\to\infty} 0.\]
+即在 $k\to\infty$ 极限下，弹簧长度被严格约束为常值 $r(t) \equiv l$，径向自由度被冻结。
+
+\textbf{（3）与单摆的等价性及拉格朗日乘子解释：}由作用量得到的两条欧拉--拉格朗日方程为
+\begin{align*}
+m\ddot{r} - mr\dot{\theta}^2 - mg\cos\theta &= -k(r - l), \\
+\frac{\mathrm{d}}{\mathrm{d}t}(mr^2\dot{\theta}) + mgr\sin\theta &= 0.
+\end{align*}
+将极限 $r \to l$ 代入 $\theta$ 的方程，直接得到杆长为 $l$ 的单摆运动方程：
+\[ml^2\ddot{\theta} + mgl\sin\theta = 0 \implies \ddot{\theta} + \frac{g}{l}\sin\theta = 0.\]
+再看径向方程：当不激发高频径向振动（频率 $\omega_r = \sqrt{k/m} \to \infty$）时，有 $\ddot{r} = O(k^{-1}) \to 0$，于是 $r - l = O(k^{-1})$，但乘积
+\[\lambda(t) \equiv -\frac{1}{2}k(r - l) \xrightarrow{k\to\infty} -\frac{1}{2}m(l\dot{\theta}^2 + g\cos\theta)\]
+保持有限。将原作用量中的弹性势能项写作
+\[-\frac{1}{2}k(r - l)^2 = \lambda(t)(r - l),\]
+与完整约束 $r - l = 0$ 的拉格朗日乘子项完全同形（此处 $2\lambda = -k(r-l) = -(mg\cos\theta + ml\dot{\theta}^2)$ 正是摆杆提供的径向张力）。可见在 $k\to\infty$ 极限下，刚性弹簧退化为长度为 $l$ 的单摆杆，劲度系数 $k$ 通过组合 $-k(r-l)$ 起到了完整约束拉格朗日乘子的作用。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-4}{hw-6-4}
+
+
+
+对 $S[q;\chi]=\int\mathrm dt\,L(t,q,\dot q;\chi)$，其中辅助变量 $\chi$ 的方程为 $\frac{\partial L}{\partial\chi}=0$，设可解得 $\chi=\chi(t,q,\dot q)$。证明有效作用量 \[S_{\mathrm{eff}}[q]=\int\mathrm dt\,L(t,q,\dot q;\chi(t,q,\dot q))\] 给出的运动方程，等价于将辅助变量的解代入原先 $q$ 的运动方程 \[\left.\frac{\partial L}{\partial q}\right|_{\chi=\chi(t,q,\dot q)}-\frac{\mathrm d}{\mathrm dt}\left(\left.\frac{\partial L}{\partial\dot q}\right|_{\chi=\chi(t,q,\dot q)}\right)=0.\]
+
+\end{problem}
+
+\begin{solution}
+记辅助变量方程 $\frac{\partial L}{\partial\chi} = 0$ 的解为 $\bar{\chi} = \bar{\chi}(t,q,\dot{q})$，并定义有效拉格朗日量
+\[L_{\mathrm{eff}}(t,q,\dot{q}) = L\big(t,q,\dot{q};\bar{\chi}(t,q,\dot{q})\big).\]
+注意在 $\chi = \bar{\chi}(t,q,\dot{q})$ 处恒有
+\[\left.\frac{\partial L}{\partial \chi}\right|_{\chi=\bar{\chi}} = 0.\]
+
+利用复合函数求导的链式法则，计算 $L_{\mathrm{eff}}$ 对 $q$ 和 $\dot{q}$ 的偏导数：
+\begin{align*}
+\frac{\partial L_{\mathrm{eff}}}{\partial q} &= \left.\frac{\partial L}{\partial q}\right|_{\chi=\bar{\chi}} + \left.\frac{\partial L}{\partial \chi}\right|_{\chi=\bar{\chi}}\frac{\partial \bar{\chi}}{\partial q} = \left.\frac{\partial L}{\partial q}\right|_{\chi=\bar{\chi}}, \\
+\frac{\partial L_{\mathrm{eff}}}{\partial \dot{q}} &= \left.\frac{\partial L}{\partial \dot{q}}\right|_{\chi=\bar{\chi}} + \left.\frac{\partial L}{\partial \chi}\right|_{\chi=\bar{\chi}}\frac{\partial \bar{\chi}}{\partial \dot{q}} = \left.\frac{\partial L}{\partial \dot{q}}\right|_{\chi=\bar{\chi}}.
+\end{align*}
+由于两式中的附加项均因 $\left.\frac{\partial L}{\partial\chi}\right|_{\chi=\bar{\chi}} = 0$ 而严格为零，将它们代入有效作用量 $S_{\mathrm{eff}}[q] = \int\mathrm{d}t\,L_{\mathrm{eff}}(t,q,\dot{q})$ 的欧拉--拉格朗日方程，即得
+\[\frac{\partial L_{\mathrm{eff}}}{\partial q} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L_{\mathrm{eff}}}{\partial \dot{q}}\right) = \left.\frac{\partial L}{\partial q}\right|_{\chi=\bar{\chi}(t,q,\dot{q})} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\left.\frac{\partial L}{\partial \dot{q}}\right|_{\chi=\bar{\chi}(t,q,\dot{q})}\right) = 0.\]
+证毕。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-5}{hw-6-5}
+
+
+
+对于作用量 \[S[n,a,\phi]=\int\mathrm dt\left(-\frac{3a\dot a^2}{n}+\frac{a^3\dot\phi^2}{2n}-na^3V(\phi)\right),\] 证明在时间重参数化 $t\to\widetilde t$ 下，若 $n(t)\mathrm dt=\widetilde n(\widetilde t)\mathrm d\widetilde t$，同时 $\widetilde a(\widetilde t)=a(t)$、$\widetilde\phi(\widetilde t)=\phi(t)$，则作用量形式不变。
+
+\end{problem}
+
+\begin{solution}
+设时间重参数化 $t \to \widetilde{t}(t)$ 为保持时间方向的光滑可逆映射（$\mathrm{d}\widetilde{t}/\mathrm{d}t > 0$），并满足题设变换规则：
+\[n(t)\,\mathrm{d}t = \widetilde{n}(\widetilde{t})\,\mathrm{d}\widetilde{t}, \qquad \widetilde{a}(\widetilde{t}) = a(t), \qquad \widetilde{\phi}(\widetilde{t}) = \phi(t).\]
+由第一式可得导数算符的变换关系：
+\[\frac{1}{\widetilde{n}(\widetilde{t})}\frac{\mathrm{d}}{\mathrm{d}\widetilde{t}} = \frac{1}{\widetilde{n}(\widetilde{t})}\frac{\mathrm{d}t}{\mathrm{d}\widetilde{t}}\frac{\mathrm{d}}{\mathrm{d}t} = \frac{1}{n(t)}\frac{\mathrm{d}}{\mathrm{d}t}.\]
+将该算符分别作用于 $a$ 与 $\phi$，得
+\[\frac{1}{\widetilde{n}}\frac{\mathrm{d}\widetilde{a}}{\mathrm{d}\widetilde{t}} = \frac{1}{n}\frac{\mathrm{d}a}{\mathrm{d}t} = \frac{\dot{a}}{n}, \qquad \frac{1}{\widetilde{n}}\frac{\mathrm{d}\widetilde{\phi}}{\mathrm{d}\widetilde{t}} = \frac{1}{n}\frac{\mathrm{d}\phi}{\mathrm{d}t} = \frac{\dot{\phi}}{n}.\]
+
+据此逐项变换作用量的被积微元：
+\begin{align*}
+-\frac{3\widetilde{a}}{\widetilde{n}}\left(\frac{\mathrm{d}\widetilde{a}}{\mathrm{d}\widetilde{t}}\right)^2\mathrm{d}\widetilde{t} &= -3\widetilde{a}\left(\frac{1}{\widetilde{n}}\frac{\mathrm{d}\widetilde{a}}{\mathrm{d}\widetilde{t}}\right)^2(\widetilde{n}\,\mathrm{d}\widetilde{t}) = -3a\left(\frac{\dot{a}}{n}\right)^2(n\,\mathrm{d}t) = -\frac{3a\dot{a}^2}{n}\,\mathrm{d}t, \\
+\frac{\widetilde{a}^3}{2\widetilde{n}}\left(\frac{\mathrm{d}\widetilde{\phi}}{\mathrm{d}\widetilde{t}}\right)^2\mathrm{d}\widetilde{t} &= \frac{1}{2}\widetilde{a}^3\left(\frac{1}{\widetilde{n}}\frac{\mathrm{d}\widetilde{\phi}}{\mathrm{d}\widetilde{t}}\right)^2(\widetilde{n}\,\mathrm{d}\widetilde{t}) = \frac{1}{2}a^3\left(\frac{\dot{\phi}}{n}\right)^2(n\,\mathrm{d}t) = \frac{a^3\dot{\phi}^2}{2n}\,\mathrm{d}t, \\
+-\widetilde{n}\widetilde{a}^3V(\widetilde{\phi})\,\mathrm{d}\widetilde{t} &= -\widetilde{a}^3V(\widetilde{\phi})(\widetilde{n}\,\mathrm{d}\widetilde{t}) = -a^3V(\phi)(n\,\mathrm{d}t) = -na^3V(\phi)\,\mathrm{d}t.
+\end{align*}
+三项相加并积分（相应变换积分上下限），立即得到
+\[S[\widetilde{n},\widetilde{a},\widetilde{\phi}] = \int \mathrm{d}\widetilde{t}\left[-\frac{3\widetilde{a}}{\widetilde{n}}\left(\frac{\mathrm{d}\widetilde{a}}{\mathrm{d}\widetilde{t}}\right)^2 + \frac{\widetilde{a}^3}{2\widetilde{n}}\left(\frac{\mathrm{d}\widetilde{\phi}}{\mathrm{d}\widetilde{t}}\right)^2 - \widetilde{n}\widetilde{a}^3V(\widetilde{\phi})\right] = S[n,a,\phi].\]
+可见作用量在时间重参数化下形式严格不变。证毕。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-6}{hw-6-6}
+
+
+
+质量为 $m$ 的粒子在水平面上运动，受约束 $\dot x-\alpha y=0$，$\alpha$ 为常数。（1）利用拉格朗日乘子法写出运动方程；（2）求运动方程的通解。
+
+\end{problem}
+
+\begin{solution}
+粒子在水平面上无外势场，拉格朗日量为 $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2)$。约束方程 $\dot{x} - \alpha y = 0$ 为关于广义速度的线性非完整约束（$\alpha\neq 0$ 时不可积），其对应的虚位移满足
+\[A_x\delta x + A_y\delta y = 0, \qquad A_x = 1, \quad A_y = 0.\]
+
+\textbf{（1）运动方程：}按拉格朗日乘子方程 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^a} - \frac{\partial L}{\partial q^a} = \lambda A_a$，引入乘子 $\lambda(t)$，得
+\[\boxed{m\ddot{x} = \lambda, \qquad m\ddot{y} = 0, \qquad \dot{x} - \alpha y = 0.}\]
+
+\textbf{（2）通解：}由 $m\ddot{y} = 0$ 积分两次得
+\[y(t) = c_1 t + c_2,\]
+其中 $c_1, c_2$ 为积分常数。将其代入约束方程 $\dot{x} = \alpha y = \alpha c_1 t + \alpha c_2$，再积分一次得
+\[x(t) = \frac{1}{2}\alpha c_1 t^2 + \alpha c_2 t + c_3,\]
+其中 $c_3$ 为积分常数。相应的拉格朗日乘子（约束力）为 $\lambda = m\ddot{x} = m\alpha c_1$（常数）。
+
+因此通解为
+\[\boxed{x(t) = \frac{1}{2}\alpha c_1 t^2 + \alpha c_2 t + c_3, \qquad y(t) = c_1 t + c_2, \qquad \lambda = m\alpha c_1,}\]
+其中 $c_1, c_2, c_3$ 为 3 个独立积分常数（与 2 个坐标、2 个速度减去 1 个约束得到的独立初始条件数相符）。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-7}{hw-6-7}
+
+
+
+考虑习题 2-7 中的冰刀运动：冰刀在水平冰面上运动，质心速度方向始终平行冰刀方向。质量为 $m$，绕质心的转动惯量为 $I$；取质心坐标 $x,y$ 与冰刀对 $x$ 轴的方向角 $\theta$。（1）利用拉格朗日乘子法求运动方程；（2）求通解。
+
+\end{problem}
+
+\begin{solution}
+冰刀在水平冰面上自由滑行，势能为零，拉格朗日量为
+\[L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{2}I\dot{\theta}^2.\]
+质心速度 $(\dot{x},\dot{y})$ 始终平行于冰刀方向 $(\cos\theta,\sin\theta)$，即垂直于冰刀方向的速度分量为零，给出非完整约束：
+\[\dot{x}\sin\theta - \dot{y}\cos\theta = 0.\]
+其约束系数为 $A_x = \sin\theta$，$A_y = -\cos\theta$，$A_\theta = 0$。
+
+\textbf{（1）运动方程：}引入拉格朗日乘子 $\lambda(t)$，写出拉格朗日乘子方程 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^a} - \frac{\partial L}{\partial q^a} = \lambda A_a$：
+\[\boxed{m\ddot{x} = \lambda\sin\theta, \qquad m\ddot{y} = -\lambda\cos\theta, \qquad I\ddot{\theta} = 0, \qquad \dot{x}\sin\theta - \dot{y}\cos\theta = 0.}\]
+
+\textbf{（2）通解：}
+\begin{enumerate}
+\item 由第三个方程得 $\ddot{\theta} = 0$，故
+\[\theta(t) = \omega t + \theta_0,\]
+其中 $\omega$ 与 $\theta_0$ 为积分常数。
+
+\item 引入沿冰刀方向的速度分量 $v(t) = \dot{x}\cos\theta + \dot{y}\sin\theta$。结合约束方程 $\dot{x}\sin\theta - \dot{y}\cos\theta = 0$，可反解出
+\[\dot{x} = v\cos\theta, \qquad \dot{y} = v\sin\theta.\]
+对时间求导得
+\[\ddot{x} = \dot{v}\cos\theta - v\dot{\theta}\sin\theta, \qquad \ddot{y} = \dot{v}\sin\theta + v\dot{\theta}\cos\theta.\]
+将运动方程 $m\ddot{x}=\lambda\sin\theta$、$m\ddot{y}=-\lambda\cos\theta$ 分别乘以 $\cos\theta$ 与 $\sin\theta$ 后相加，消去 $\lambda$：
+\[m(\ddot{x}\cos\theta + \ddot{y}\sin\theta) = 0 \implies m\dot{v} = 0 \implies v(t) = v_0 = \mathrm{const}.\]
+同时可解得乘子（冰面对冰刀的侧向反力）为 $\lambda = m(\ddot{x}\sin\theta - \ddot{y}\cos\theta) = mv_0\omega$。
+
+\item 对 $\dot{x} = v_0\cos(\omega t + \theta_0)$ 与 $\dot{y} = v_0\sin(\omega t + \theta_0)$ 积分，分两种情况：
+\begin{itemize}
+\item \textbf{$\omega = 0$（匀速直线滑行）：}
+\[\boxed{x(t) = x_0 + v_0\cos\theta_0\,t, \qquad y(t) = y_0 + v_0\sin\theta_0\,t, \qquad \theta(t) = \theta_0.}\]
+\item \textbf{$\omega \neq 0$（匀速圆周滑行）：}
+\[\boxed{x(t) = x_c + \frac{v_0}{\omega}\sin(\omega t + \theta_0), \qquad y(t) = y_c - \frac{v_0}{\omega}\cos(\omega t + \theta_0), \qquad \theta(t) = \omega t + \theta_0.}\]
+此时冰刀绕定点 $(x_c, y_c)$ 作半径为 $|v_0/\omega|$ 的匀速圆周运动，侧向反力 $\lambda = mv_0\omega$ 提供向心力。
+\end{itemize}
+\end{enumerate}
+两种情形均包含 5 个独立积分常数，与 3 个坐标、3 个速度减去 1 个约束得到的独立初始条件数一致。
+\end{solution}
+
+% 原书 PDF 第 127 页；
+
+\begin{problem}{习题 6-8}{hw-6-8}
+
+
+
+在拉格朗日乘子法中，运动方程 $\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=\lambda A_a$ 的右边可视为约束导致的广义力。如图所示，小球从半径为 $R$ 的固定光滑圆环上滑落，初速度为零。取平面极坐标 $r,\varphi$，圆环约束为 $r-R=0$。（1）用拉格朗日乘子法求运动方程；（2）求圆环对小球的约束力；（3）小球下落至何处时约束力消失？
+
+\begin{center}\input{figures/chapter6/fig_falling_ball.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+取圆心 $O$ 为极点、竖直向上为 $\varphi = 0$ 方向，圆环最高点为小球初始位置（如题图所示，顺时针偏角为 $\varphi$）。
+
+\textbf{（1）运动方程：}系统的拉格朗日量为
+\[L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\varphi}^2) - mgr\cos\varphi.\]
+完整约束为 $f(r) = r - R = 0$，对应的约束系数为 $A_r = 1$，$A_\varphi = 0$。引入拉格朗日乘子 $\lambda(t)$，写出运动方程：
+\[\boxed{m\ddot{r} - mr\dot{\varphi}^2 + mg\cos\varphi = \lambda, \qquad \frac{\mathrm{d}}{\mathrm{d}t}(mr^2\dot{\varphi}) - mgr\sin\varphi = 0, \qquad r - R = 0.}\]
+
+\textbf{（2）圆环对小球的约束力：}由 $r = R$ 知 $\dot{r} = \ddot{r} = 0$。第二个方程化为
+\[R\ddot{\varphi} = g\sin\varphi.\]
+两边同乘 $\dot{\varphi}$ 并积分，利用初条件 $\varphi=0$ 时 $\dot{\varphi}=0$（或直接由机械能守恒 $\frac{1}{2}mR^2\dot{\varphi}^2 + mgR\cos\varphi = mgR$）：
+\[\frac{1}{2}R\dot{\varphi}^2 = g(1 - \cos\varphi) \implies mR\dot{\varphi}^2 = 2mg(1 - \cos\varphi).\]
+将其代入径向方程，得圆环对小球的广义约束力（即沿径向向外的法向支持力 $Q_r$）：
+\[Q_r = \lambda = mg\cos\varphi - mR\dot{\varphi}^2 = mg\cos\varphi - 2mg(1 - \cos\varphi) = \boxed{mg(3\cos\varphi - 2).}\]
+
+\textbf{（3）约束力消失的位置：}令 $Q_r = 0$，得
+\[3\cos\varphi - 2 = 0 \implies \boxed{\cos\varphi = \frac{2}{3}}\]
+即 $\boxed{\varphi = \arccos\!\left(\frac{2}{3}\right) \approx 48.2^\circ}$。
+此时小球相对最高点下落的高度为 $h = R(1 - \cos\varphi) = \frac{1}{3}R$，此后小球脱离圆环做抛体运动。
+
+\textbf{注：}题图中极角标记为 $\phi$，与题干中的 $\varphi$ 为同一角；图中标出的 $Q_r$ 即径向向外的支持力 $\lambda$。
+\end{solution}
+
+% 原书 PDF 第 128 页；
+
+\begin{problem}{习题 6-9}{hw-6-9}
+
+
+
+考虑习题 2-2 中的系统：长为 $l$ 的无质量、不可伸长软绳穿过光滑水平面上的小孔，将水平面上运动的 $m_2$ 与仅竖直悬垂运动的 $m_1$ 连接。在水平面上取极坐标，将软绳视为约束。（1）用拉格朗日乘子法求系统运动方程；（2）求绳的拉力。
+
+\end{problem}
+
+\begin{solution}
+以水平面上的小孔为原点，在水平面上对 $m_2$ 取极坐标 $(r,\varphi)$；对悬垂的 $m_1$ 取竖直向下的坐标 $z$（$z > 0$ 表示位于桌面下方），以水平面为重力势能零点。
+
+\textbf{（1）运动方程：}系统的动能为 $T = \frac{1}{2}m_1\dot{z}^2 + \frac{1}{2}m_2(\dot{r}^2 + r^2\dot{\varphi}^2)$，势能为 $V = -m_1gz$，故拉格朗日量为
+\[L = \frac{1}{2}m_1\dot{z}^2 + \frac{1}{2}m_2(\dot{r}^2 + r^2\dot{\varphi}^2) + m_1gz.\]
+软绳不可伸长的约束方程为
+\[f(r,z) = r + z - l = 0,\]
+其约束系数为 $A_r = 1$，$A_z = 1$，$A_\varphi = 0$。引入拉格朗日乘子 $\lambda(t)$，写出运动方程：
+\[\boxed{m_1\ddot{z} - m_1g = \lambda, \qquad m_2\ddot{r} - m_2r\dot{\varphi}^2 = \lambda, \qquad \frac{\mathrm{d}}{\mathrm{d}t}(m_2r^2\dot{\varphi}) = 0, \qquad r + z - l = 0.}\]
+其中第三个方程表明 $m_2$ 的角动量守恒：$L_z = m_2r^2\dot{\varphi} = \mathrm{const}$。
+
+\textbf{（2）绳的拉力：}由约束方程得 $\ddot{z} = -\ddot{r}$，代入前两个方程：
+\begin{align*}
+-m_1\ddot{r} - m_1g &= \lambda, \\
+m_2\ddot{r} - m_2r\dot{\varphi}^2 &= \lambda.
+\end{align*}
+消去 $\ddot{r}$（将第一式乘以 $m_2$，第二式乘以 $m_1$ 后相加）：
+\[(m_1 + m_2)\lambda = -m_1m_2g - m_1m_2r\dot{\varphi}^2 \implies \lambda = -\frac{m_1m_2}{m_1 + m_2}\left(g + r\dot{\varphi}^2\right).\]
+由于 $\lambda$ 是沿 $+r$（远离小孔）和 $+z$（竖直向下）方向的广义约束力，而绳子对 $m_2$ 指向小孔（$-r$）、对 $m_1$ 竖直向上（$-z$），负号说明绳子处于张紧状态，其拉力大小为
+\[\boxed{T = -\lambda = \frac{m_1m_2}{m_1 + m_2}\left(g + r\dot{\varphi}^2\right) = \frac{m_1}{m_1 + m_2}\left(m_2g + \frac{L_z^2}{m_2r^3}\right).}\]
+检验特例：当 $L_z = 0$（无转动）时，$T = \frac{m_1m_2g}{m_1+m_2}$，还原为经典阿特伍德机的绳张力。
+\end{solution}
+
+% 原书 PDF 第 128 页；
+
+\begin{problem}{习题 6-10}{hw-6-10}
+
+
+
+考虑习题 4-4 中长为 $l$、质量为 $m$ 的均匀硬杆：一端在光滑水平地面上，另一端靠光滑竖直墙，始终在竖直平面内运动，相对质心的转动惯量为 $I=\frac1{12}ml^2$。取直角坐标，将墙壁与地面视为约束。（1）用拉格朗日乘子法求运动方程；（2）求下滑过程中墙壁和地面对杆的支持力。
+
+\end{problem}
+
+\begin{solution}
+取墙角为坐标原点，$x$ 轴沿光滑水平地面向右，$y$ 轴沿光滑竖直墙向上。以质心直角坐标 $(x,y)$ 和杆与竖直墙的夹角 $\theta$ 为广义坐标（杆贴靠墙与地面时，上端坐标为 $\left(x - \frac{l}{2}\sin\theta,\, y + \frac{l}{2}\cos\theta\right)$，下端坐标为 $\left(x + \frac{l}{2}\sin\theta,\, y - \frac{l}{2}\cos\theta\right)$）。
+
+\textbf{（1）运动方程：}系统的拉格朗日量为
+\[L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{2}I\dot{\theta}^2 - mgy, \qquad I = \frac{1}{12}ml^2.\]
+墙壁与地面的两个完整约束方程分别为
+\[f_1(x,y,\theta) = x - \frac{l}{2}\sin\theta = 0, \qquad f_2(x,y,\theta) = y - \frac{l}{2}\cos\theta = 0.\]
+分别引入拉格朗日乘子 $\lambda_1(t)$（对应墙面沿 $+x$ 方向的支持力 $N_w = \lambda_1$）和 $\lambda_2(t)$（对应地面沿 $+y$ 方向的支持力 $N_f = \lambda_2$），写出扩展拉格朗日量
+\[L_{\mathrm{ext}} = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{24}ml^2\dot{\theta}^2 - mgy + \lambda_1\left(x - \frac{l}{2}\sin\theta\right) + \lambda_2\left(y - \frac{l}{2}\cos\theta\right).\]
+分别对 $x,y,\theta,\lambda_1,\lambda_2$ 变分，得运动方程组：
+\begin{align*}
+m\ddot{x} &= \lambda_1, \\
+m\ddot{y} + mg &= \lambda_2, \\
+\frac{1}{12}ml^2\ddot{\theta} &= -\frac{l}{2}\lambda_1\cos\theta + \frac{l}{2}\lambda_2\sin\theta, \\
+x &= \frac{l}{2}\sin\theta, \qquad y = \frac{l}{2}\cos\theta.
+\end{align*}
+
+\textbf{（2）下滑过程中墙壁和地面对杆的支持力：}将约束方程对时间求导两次：
+\begin{align*}
+\dot{x} &= \frac{l}{2}\dot{\theta}\cos\theta, & \ddot{x} &= \frac{l}{2}\left(\ddot{\theta}\cos\theta - \dot{\theta}^2\sin\theta\right), \\
+\dot{y} &= -\frac{l}{2}\dot{\theta}\sin\theta, & \ddot{y} &= -\frac{l}{2}\left(\ddot{\theta}\sin\theta + \dot{\theta}^2\cos\theta\right).
+\end{align*}
+将 $\lambda_1 = m\ddot{x}$、$\lambda_2 = mg + m\ddot{y}$ 代入 $\theta$ 的方程：
+\[\frac{1}{12}ml^2\ddot{\theta} = -\frac{ml^2}{4}\cos\theta(\ddot{\theta}\cos\theta - \dot{\theta}^2\sin\theta) + \frac{mgl}{2}\sin\theta - \frac{ml^2}{4}\sin\theta(\ddot{\theta}\sin\theta + \dot{\theta}^2\cos\theta).\]
+其中 $\dot{\theta}^2\sin\theta\cos\theta$ 项相消，利用 $\cos^2\theta + \sin^2\theta = 1$ 得
+\[\frac{1}{3}ml^2\ddot{\theta} = \frac{mgl}{2}\sin\theta \implies \ddot{\theta} = \frac{3g}{2l}\sin\theta.\]
+设硬杆从初始角 $\theta = \theta_0$ 处由静止开始下滑（$\dot{\theta}_0 = 0$），将上式乘以 $\dot{\theta}$ 并积分（等价于机械能守恒 $\frac{1}{6}ml^2\dot{\theta}^2 + \frac{1}{2}mgl\cos\theta = \frac{1}{2}mgl\cos\theta_0$），得
+\[\dot{\theta}^2 = \frac{3g}{l}(\cos\theta_0 - \cos\theta).\]
+
+将 $\ddot{\theta}$ 与 $\dot{\theta}^2$ 代回 $\lambda_1$ 与 $\lambda_2$，即可求出杆贴靠墙壁与地面下滑期间的支持力：
+\begin{align*}
+N_w &= \lambda_1 = \frac{ml}{2}\left[\frac{3g}{2l}\sin\theta\cos\theta - \frac{3g}{l}(\cos\theta_0 - \cos\theta)\sin\theta\right] = \frac{3}{4}mg\sin\theta\,(3\cos\theta - 2\cos\theta_0), \\
+N_f &= \lambda_2 = mg - \frac{ml}{2}\left[\frac{3g}{2l}\sin^2\theta + \frac{3g}{l}(\cos\theta_0 - \cos\theta)\cos\theta\right] = \frac{1}{4}mg\left(1 - 6\cos\theta\cos\theta_0 + 9\cos^2\theta\right).
+\end{align*}
+最终结果为：
+\[\boxed{N_w = \frac{3}{4}mg\sin\theta\,(3\cos\theta - 2\cos\theta_0), \qquad N_f = \frac{1}{4}mg\left(1 - 6\cos\theta\cos\theta_0 + 9\cos^2\theta\right).}\]
+可见当 $\cos\theta = \frac{2}{3}\cos\theta_0$ 时 $N_w = 0$，此后硬杆上端将脱离光滑竖直墙，上述表达式仅适用于 $\theta_0 \le \theta \le \arccos\!\left(\frac{2}{3}\cos\theta_0\right)$ 的贴墙下滑阶段。
+\end{solution}

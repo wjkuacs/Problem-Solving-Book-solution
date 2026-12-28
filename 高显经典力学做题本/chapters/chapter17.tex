@@ -1,0 +1,988 @@
+% Source: 经典力学 高显.pdf; PDF page numbers in provenance JSON.
+
+\chapter{可积系统}
+
+\section{正文例题}
+
+% PDF page 339
+
+\begin{problem}{例题 17-1}{ex-17-1}
+
+一维谐振子的哈密顿量为 $H=p^2/(2m)+\tfrac12m\omega^2q^2$。考虑变换
+\[q=\sqrt{\frac{2J}{m\omega}}\sin\phi,\qquad p=\sqrt{2Jm\omega}\cos\phi.\]
+验证 $\{\phi,J\}$ 为正则变量，求变换后的哈密顿量及新变量的运动，说明其作为作用-角变量的意义。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 验证正则性。}
+
+该变换不含显含时间。用新变量 $(\phi,J)$ 计算旧变量 $(q,p)$ 的基本泊松括号：
+\[
+\begin{aligned}
+\{q,p\}_{(\phi,J)} &= \frac{\partial q}{\partial\phi}\frac{\partial p}{\partial J}-\frac{\partial q}{\partial J}\frac{\partial p}{\partial\phi}\\
+&= \left(\sqrt{\frac{2J}{m\omega}}\cos\phi\right)\left(\sqrt{\frac{m\omega}{2J}}\cos\phi\right)
+-\left(\frac{1}{\sqrt{2Jm\omega}}\sin\phi\right)\left(-\sqrt{2Jm\omega}\sin\phi\right)\\
+&= \cos^2\phi+\sin^2\phi = 1.
+\end{aligned}
+\]
+同时显见 $\{q,q\}_{(\phi,J)}=\{p,p\}_{(\phi,J)}=0$。也可以通过反解新变量直接验证：
+\[J=\frac{p^2}{2m\omega}+\frac12m\omega q^2,\qquad \tan\phi=\frac{m\omega q}{p},\]
+于是
+\[
+\begin{aligned}
+\{\phi,J\}_{(q,p)} &= \frac{\partial\phi}{\partial q}\frac{\partial J}{\partial p}-\frac{\partial\phi}{\partial p}\frac{\partial J}{\partial q}\\
+&= \frac{m\omega p}{p^2+m^2\omega^2 q^2}\cdot\frac{p}{m\omega}
+-\left(-\frac{m\omega q}{p^2+m^2\omega^2 q^2}\right)\cdot m\omega q = 1.
+\end{aligned}
+\]
+因此 $(\phi,J)$ 为一组正则变量。
+
+\textbf{2. 变换后的哈密顿量与运动方程。}
+
+由于变换不含时间，新的哈密顿量直接由代入得到：
+\[K(\phi,J) = H(q(\phi,J),p(\phi,J)) = \frac{2Jm\omega\cos^2\phi}{2m}+\frac12m\omega^2\cdot\frac{2J}{m\omega}\sin^2\phi = \omega J.\]
+正则方程给出新变量的运动：
+\[\dot\phi = \frac{\partial K}{\partial J} = \omega,\qquad \dot J = -\frac{\partial K}{\partial\phi} = 0.\]
+积分得
+\[\boxed{K(\phi,J)=\omega J,\qquad J(t)=J_0=\frac{E}{\omega},\qquad \phi(t)=\omega t+\phi_0,}\]
+其中 $J_0$ 与 $\phi_0$ 为由初始条件确定的常数。代回原变量即得熟悉的简谐振动 $q(t)=\sqrt{2J_0/(m\omega)}\sin(\omega t+\phi_0)$。
+
+\textbf{3. 作用-角变量的物理意义。}
+
+在 $(q,p)$ 相空间中，谐振子的等能面 $p^2/(2m)+\tfrac12m\omega^2q^2=E$ 是一个椭圆，半轴分别为 $a=\sqrt{2E/(m\omega^2)}$ 与 $b=\sqrt{2mE}$。其包围的相空间面积为 $\pi ab = 2\pi E/\omega$，故
+\[J = \frac{1}{2\pi}\oint p\,\dd q = \frac{E}{\omega},\]
+正是相轨迹所围面积除以 $2\pi$，是系统的作用变量，也是守恒量（新哈密顿量 $K$ 不显含 $\phi$）。角变量 $\phi$ 是循环坐标，随时间以恒定角频率 $\omega=\partial K/\partial J$ 线性增加；当 $\phi$ 增加 $2\pi$ 时，粒子在相空间沿椭圆恰好绕行一周，对应运动周期 $T=2\pi/\omega$。
+\end{solution}
+
+% PDF page 340
+
+\begin{problem}{例题 17-2}{ex-17-2}
+
+说明中心势场中粒子的运动是可积系统，并找出3个互相独立且泊松对易的运动常数。对于对称刚体的定点转动，取欧拉角 $\theta,\phi,\psi$，说明其可积性并找出相应的运动常数。
+
+\end{problem}
+
+\begin{solution}
+根据刘维尔（Arnold--Liouville）可积性定理，一个具有 $n$ 个自由度的哈密顿系统若存在 $n$ 个彼此独立且两两泊松对易（处于对合状态）的运动常数 $f_1,\dots,f_n$，即 $\{f_i,H\}=0$ 且 $\{f_i,f_j\}=0$，则该系统是完全可积的。
+
+\textbf{1. 中心势场中的粒子（$n=3$）。}
+
+取球坐标 $(r,\theta,\phi)$，系统的哈密顿量为
+\[H = \frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+\frac{p_\phi^2}{2mr^2\sin^2\theta}+V(r).\]
+选取3个函数：能量 $H$、角动量平方 $L^2$ 与角动量 $z$ 分量 $L_z$，
+\[\boxed{f_1 = H,\qquad f_2 = L^2 = p_\theta^2+\frac{p_\phi^2}{\sin^2\theta},\qquad f_3 = L_z = p_\phi.}\]
+验证其对易性与守恒性：
+\begin{itemize}
+\item 由于 $\phi$ 为循环坐标，$\partial H/\partial\phi=0$ 且 $\partial L^2/\partial\phi=0$，因此
+\[\{f_1,f_3\}=\{H,p_\phi\}=-\frac{\partial H}{\partial\phi}=0,\qquad \{f_2,f_3\}=\{L^2,p_\phi\}=-\frac{\partial L^2}{\partial\phi}=0.\]
+\item 将哈密顿量改写为 $H=\dfrac{p_r^2}{2m}+\dfrac{L^2}{2mr^2}+V(r)$。由于 $L^2$ 与 $(r,p_r)$ 无关，
+\[\{f_1,f_2\} = \{H,L^2\} = \frac{1}{2mr^2}\{L^2,L^2\} = 0.\]
+\end{itemize}
+验证独立性：计算 $(f_1,f_2,f_3)$ 对 $(p_r,p_\theta,p_\phi)$ 的雅可比行列式，
+\[\frac{\partial(f_1,f_2,f_3)}{\partial(p_r,p_\theta,p_\phi)} = \begin{vmatrix} p_r/m & p_\theta/(mr^2) & p_\phi/(mr^2\sin^2\theta) \\ 0 & 2p_\theta & 2p_\phi/\sin^2\theta \\ 0 & 0 & 1 \end{vmatrix} = \frac{2p_r p_\theta}{m}.\]
+该行列式在相空间中除低维退化集外恒不为零，故 $f_1,f_2,f_3$ 函数独立。因此中心势场中的粒子是完全可积系统。
+
+\textbf{2. 对称刚体的定点转动（$n=3$）。}
+
+对于轴对称刚体（转动惯量 $I_1=I_2\neq I_3$），以欧拉角 $(\theta,\phi,\psi)$ 为广义坐标，外力势能仅依赖于章动角 $\theta$（如自由转动时 $V=0$，重力场中的拉格朗日陀螺时 $V(\theta)=mgl\cos\theta$），拉格朗日量为
+\[L = \frac12 I_1(\dot\theta^2+\dot\phi^2\sin^2\theta)+\frac12 I_3(\dot\psi+\dot\phi\cos\theta)^2-V(\theta).\]
+相应的正则动量为
+\[p_\theta = I_1\dot\theta,\qquad p_\phi = I_1\dot\phi\sin^2\theta+I_3(\dot\psi+\dot\phi\cos\theta)\cos\theta,\qquad p_\psi = I_3(\dot\psi+\dot\phi\cos\theta).\]
+反解广义速度后做勒让德变换，得到哈密顿量：
+\[H = \frac{p_\theta^2}{2I_1}+\frac{(p_\phi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+V(\theta).\]
+可以看到 $\phi$ 和 $\psi$ 都是循环坐标，因此选取3个运动常数：
+\[\boxed{f_1 = H,\qquad f_2 = p_\phi,\qquad f_3 = p_\psi.}\]
+显见它们两两泊松对易：
+\[\{f_2,f_3\}=\{p_\phi,p_\psi\}=0,\qquad \{f_1,f_2\}=-\frac{\partial H}{\partial\phi}=0,\qquad \{f_1,f_3\}=-\frac{\partial H}{\partial\psi}=0.\]
+其关于 $(p_\theta,p_\phi,p_\psi)$ 的雅可比行列式为
+\[\frac{\partial(H,p_\phi,p_\psi)}{\partial(p_\theta,p_\phi,p_\psi)} = \frac{p_\theta}{I_1},\]
+一般情形下不为零，故三者独立。由刘维尔定理，对称刚体的定点转动是完全可积系统。
+\end{solution}
+
+% PDF page 342
+
+\begin{problem}{例题 17-3}{ex-17-3}
+
+考虑二维谐振子，哈密顿量为
+\[H=\frac{p_1^2+p_2^2}{2m}+\frac12m\omega_1^2(q^1)^2+\frac12m\omega_2^2(q^2)^2.\]
+用分离变量法讨论其两个自由度各自的周期运动，以及系统整体做周期运动的条件。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 分离变量与各自的周期运动。}
+
+哈密顿量不含显含时间，且可分解为两个互不耦合的一维谐振子之和：$H=H_1+H_2$，其中
+\[H_i(q^i,p_i)=\frac{p_i^2}{2m}+\frac12m\omega_i^2(q^i)^2,\qquad i=1,2.\]
+利用定态哈密顿--雅可比方程，设特征函数 $W(q^1,q^2)=W_1(q^1)+W_2(q^2)$，则
+\[\left[\frac{1}{2m}\left(\frac{\dd W_1}{\dd q^1}\right)^2+\frac12m\omega_1^2(q^1)^2\right]+\left[\frac{1}{2m}\left(\frac{\dd W_2}{\dd q^2}\right)^2+\frac12m\omega_2^2(q^2)^2\right]=E.\]
+引入分离常数 $E_1,E_2$（满足 $E_1+E_2=E$，$E_i\ge0$），得到两个独立方程：
+\[\frac{\dd W_i}{\dd q^i}=\pm\sqrt{2mE_i-m^2\omega_i^2(q^i)^2},\qquad i=1,2.\]
+由 $\beta_i=\partial W/\partial E_i$ 并令 $\beta_i=t-t_{0i}$，有
+\[t-t_{0i}=\int\frac{\dd q^i}{\sqrt{\dfrac{2E_i}{m}-\omega_i^2(q^i)^2}}=\frac{1}{\omega_i}\arcsin\!\left(\sqrt{\frac{m\omega_i^2}{2E_i}}\,q^i\right),\]
+从而解得两个自由度各自的运动为
+\[q^i(t)=A_i\sin\bigl(\omega_i(t-t_{0i})\bigr),\qquad p_i(t)=m\omega_i A_i\cos\bigl(\omega_i(t-t_{0i})\bigr),\qquad A_i=\sqrt{\frac{2E_i}{m\omega_i^2}}.\]
+可见两个自由度各自在相空间 $(q^i,p_i)$ 中沿椭圆做简谐周期运动，周期分别为
+\[T_1=\frac{2\pi}{\omega_1},\qquad T_2=\frac{2\pi}{\omega_2}.\]
+
+\textbf{2. 系统整体做周期运动的条件。}
+
+系统整体在4维相空间（或2维位形空间）中经过时间 $T>0$ 回到初始状态，要求同时满足
+\[q^1(t+T)=q^1(t),\quad p_1(t+T)=p_1(t),\qquad q^2(t+T)=q^2(t),\quad p_2(t+T)=p_2(t).\]
+即必须存在正整数 $n_1,n_2\in\mathbb{Z}^+$，使得
+\[T = n_1 T_1 = n_2 T_2 \iff \boxed{\frac{\omega_1}{\omega_2}=\frac{n_1}{n_2}\in\mathbb{Q}.}\]
+即两个角频率成有理数比（可公度）时，系统整体做周期运动，此时相轨迹在不变二维环面 $\mathbb{T}^2$ 上闭合（在位形空间中投影为闭合的李萨如图形），最小周期为互质 $n_1,n_2$ 对应的 $T=n_1T_1=n_2T_2$。
+
+若 $\omega_1/\omega_2$ 为无理数（不可公度），则不存在这样的 $T>0$，系统做准周期运动，相轨迹永不闭合，并最终稠密地遍历整个不变环面 $\mathbb{T}^2$（在位形空间中稠密填满矩形 $[-A_1,A_1]\times[-A_2,A_2]$）。
+\end{solution}
+
+% PDF page 345
+
+\begin{problem}{例题 17-4}{ex-17-4}
+
+考虑在势场
+\[V(q)=V_0\tan^2\!\left(\frac{\pi q}{2q_0}\right)\]
+中做一维运动的质量为 $m$ 的非相对论性粒子，其中 $V_0,q_0$ 都是正的常数。如图17.6所示，势能有左右对称的两条渐近线 $q=\pm q_0$。给定能量 $E\geq0$，求粒子的作用-角变量及周期运动的频率，分别讨论 $V_0\gg E$ 与 $V_0\ll E$ 两种极限。
+
+\begin{center}\input{figures/chapter17/fig_17_6.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 作用变量 $J$ 与哈密顿量 $H(J)$。}
+
+由对称性，粒子的转折点为 $\pm q_m$，满足
+\[V_0\tan^2\!\left(\frac{\pi q_m}{2q_0}\right)=E \implies \tan\!\left(\frac{\pi q_m}{2q_0}\right)=\sqrt{\frac{E}{V_0}}\equiv a.\]
+作用变量为
+\[J = \frac{1}{2\pi}\oint p\,\dd q = \frac{2}{\pi}\int_0^{q_m}\sqrt{2m\left(E-V_0\tan^2\frac{\pi q}{2q_0}\right)}\,\dd q.\]
+作代换 $u=\tan\!\left(\frac{\pi q}{2q_0}\right)$，则 $\dd q=\dfrac{2q_0}{\pi}\dfrac{\dd u}{1+u^2}$，积分化为
+\[J = \frac{4q_0\sqrt{2mV_0}}{\pi^2}\int_0^a \frac{\sqrt{a^2-u^2}}{1+u^2}\,\dd u.\]
+再作代换 $u=a\sin\alpha$（$\alpha\in[0,\pi/2]$）：
+\[
+\begin{aligned}
+I(a) &= \int_0^a \frac{\sqrt{a^2-u^2}}{1+u^2}\,\dd u = \int_0^{\pi/2}\frac{a^2\cos^2\alpha}{1+a^2\sin^2\alpha}\,\dd\alpha \\
+&= \int_0^{\pi/2}\left(\frac{1+a^2}{1+a^2\sin^2\alpha}-1\right)\dd\alpha.
+\end{aligned}
+\]
+利用标准积分（令 $s=\tan\alpha$）
+\[\int_0^{\pi/2}\frac{\dd\alpha}{1+a^2\sin^2\alpha} = \int_0^\infty\frac{\dd s}{1+(1+a^2)s^2} = \frac{\pi}{2\sqrt{1+a^2}},\]
+得到
+\[I(a) = \frac{\pi}{2}\left(\sqrt{1+a^2}-1\right).\]
+代回 $a=\sqrt{E/V_0}$，求得作用变量：
+\[\boxed{J = \frac{2q_0\sqrt{2m}}{\pi}\left(\sqrt{E+V_0}-\sqrt{V_0}\right).}\]
+反解出用作用变量表示的哈密顿量：
+\[\boxed{H(J) = E = \left(\frac{\pi J}{2q_0\sqrt{2m}}+\sqrt{V_0}\right)^2-V_0 = \frac{\pi^2 J^2}{8mq_0^2}+\frac{\pi}{q_0}\sqrt{\frac{V_0}{2m}}\,J.}\]
+
+\textbf{2. 频率与角变量。}
+
+周期运动的角频率为
+\[\boxed{\omega(J) = \frac{\partial H}{\partial J} = \frac{\pi^2 J}{4mq_0^2}+\frac{\pi}{q_0}\sqrt{\frac{V_0}{2m}} = \frac{\pi}{q_0}\sqrt{\frac{E+V_0}{2m}}.}\]
+由第二类生成函数 $W(q,J)=\int_0^q p(q',E(J))\,\dd q'$ 求角变量 $\phi$（取 $p>0$ 分支）：
+\[
+\begin{aligned}
+\phi &= \frac{\partial W}{\partial J} = \omega\int_0^q \frac{m\,\dd q'}{\sqrt{2m(E-V(q'))}} \\
+&= \frac{\pi}{2q_0}\sqrt{E+V_0}\int_0^q \frac{\cos\!\left(\frac{\pi q'}{2q_0}\right)\dd q'}{\sqrt{E-(E+V_0)\sin^2\!\left(\frac{\pi q'}{2q_0}\right)}}.
+\end{aligned}
+\]
+注意到 $\dd\!\left[\sqrt{\frac{E+V_0}{E}}\sin\!\left(\frac{\pi q'}{2q_0}\right)\right] = \frac{\pi}{2q_0}\sqrt{\frac{E+V_0}{E}}\cos\!\left(\frac{\pi q'}{2q_0}\right)\dd q'$，立即积分得
+\[\boxed{\phi = \arcsin\!\left(\sqrt{\frac{E+V_0}{E}}\sin\frac{\pi q}{2q_0}\right),}\]
+反解坐标（取与 $\phi$ 延拓一致的全周期表达）：
+\[q(\phi,J) = \frac{2q_0}{\pi}\arcsin\!\left(\sqrt{\frac{E(J)}{E(J)+V_0}}\sin\phi\right).\]
+相应的动量由 $p=\sqrt{2m(E-V(q))}$ 给出：
+\[p(\phi,J) = \frac{\sqrt{2mE(J)}\cos\phi}{\sqrt{1-\dfrac{E(J)}{E(J)+V_0}\sin^2\phi}}.\]
+
+\textbf{3. 两种极限情况讨论。}
+\begin{itemize}
+\item \textbf{深阱小振动极限（$V_0\gg E$）}：粒子局限于 $q=0$ 附近，$V(q)\approx \dfrac{\pi^2 V_0}{4q_0^2}q^2$，退化为谐振子。此时
+\[H(J)\approx \omega_0 J,\qquad \omega\approx \omega_0 = \frac{\pi}{q_0}\sqrt{\frac{V_0}{2m}},\]
+频率与能量（振幅）无关；并且 $q\approx \dfrac{2q_0}{\pi}\sqrt{\dfrac{E}{V_0}}\sin\phi = \sqrt{\dfrac{2J}{m\omega_0}}\sin\phi$，与例题17-1一致。
+\item \textbf{浅阱高能极限（$V_0\ll E$）}：势阱除靠近 $q=\pm q_0$ 极窄区域外几乎为零，系统近似于宽度为 $L=2q_0$ 的一维无限深方势阱。此时
+\[H(J)\approx \frac{\pi^2 J^2}{8mq_0^2}=\frac{\pi^2 J^2}{2mL^2},\qquad J\approx \frac{2q_0}{\pi}\sqrt{2mE}=\frac{Lp}{\pi},\]
+\[\omega\approx \frac{\pi}{q_0}\sqrt{\frac{E}{2m}}=\frac{\pi v}{2q_0}=\frac{2\pi}{2L/v},\]
+而 $q(\phi)\approx \dfrac{2q_0}{\pi}\arcsin(\sin\phi)$ 成为在 $-q_0$ 与 $+q_0$ 之间匀速往返的三角波。
+\end{itemize}
+\end{solution}
+
+% PDF page 348
+
+\begin{problem}{例题 17-5}{ex-17-5}
+
+一维谐振子势能为 $V(q)=\tfrac12m\omega^2q^2$。求作用变量 $J(E)$、用 $J$ 表示的哈密顿量、周期运动的频率，以及作用-角变量正则变换的第1型和第2型生成函数。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 作用变量、哈密顿量与频率。}
+
+给定能量 $E\ge0$，转折点为 $\pm q_m$，其中 $q_m=\sqrt{2E/(m\omega^2)}$。作用变量为
+\[J(E) = \frac{1}{2\pi}\oint p\,\dd q = \frac{1}{2\pi}\oint\sqrt{2mE-m^2\omega^2q^2}\,\dd q.\]
+利用椭圆面积公式，或作代换 $q=q_m\sin\alpha$：
+\[J(E) = \frac{2}{\pi}\int_0^{\pi/2} m\omega q_m^2\cos^2\alpha\,\dd\alpha = \frac12 m\omega q_m^2 = \frac{E}{\omega}.\]
+反解出用 $J$ 表示的哈密顿量及周期运动的频率：
+\[\boxed{J(E)=\frac{E}{\omega},\qquad H(J)=\omega J,\qquad \omega_J = \frac{\partial H}{\partial J} = \omega\quad\left(\mbox{或 }\nu=\frac{\omega}{2\pi}\right).}\]
+
+\textbf{2. 第2型生成函数 $F_2(q,J)$。}
+
+作用-角变换的第2型生成函数即为哈密顿特征函数 $W(q,J)=\int_0^q p(q',J)\,\dd q'$。取 $p\ge0$ 分支，并代入 $E=\omega J$：
+\[F_2(q,J) = \int_0^q \sqrt{2m\omega J - m^2\omega^2(q')^2}\,\dd q'.\]
+作代换 $q'=\sqrt{\dfrac{2J}{m\omega}}\sin\alpha$，则
+\[\int_0^\alpha 2J\cos^2\alpha'\,\dd\alpha' = J\left(\alpha+\frac12\sin2\alpha\right) = J\left(\alpha+\sin\alpha\cos\alpha\right).\]
+代回 $\sin\alpha=q\sqrt{\dfrac{m\omega}{2J}}$，得到第2型生成函数：
+\[\boxed{F_2(q,J) = J\arcsin\!\left(q\sqrt{\frac{m\omega}{2J}}\right)+\frac{q}{2}\sqrt{2m\omega J-m^2\omega^2q^2}.}\]
+验算：
+\[\frac{\partial F_2}{\partial q}=\sqrt{2m\omega J-m^2\omega^2q^2}=p,\qquad \phi=\frac{\partial F_2}{\partial J}=\arcsin\!\left(q\sqrt{\frac{m\omega}{2J}}\right),\]
+反解即得 $q=\sqrt{2J/(m\omega)}\sin\phi$ 与 $p=\sqrt{2Jm\omega}\cos\phi$。
+
+\textbf{3. 第1型生成函数 $F_1(q,\phi)$。}
+
+由勒让德变换关系 $F_1(q,\phi)=F_2(q,J)-J\phi$，其中需用 $(q,\phi)$ 表示 $J$。由 $\sin\phi=q\sqrt{\frac{m\omega}{2J}}$ 得
+\[J = \frac{m\omega q^2}{2\sin^2\phi},\]
+代入得
+\[F_1(q,\phi) = \frac{q}{2}\sqrt{2m\omega J-m^2\omega^2q^2} = \frac12 J\sin(2\phi) = \frac12 m\omega q^2\cot\phi.\]
+\[\boxed{F_1(q,\phi)=\frac12 m\omega q^2\cot\phi.}\]
+验算：$p=\partial F_1/\partial q=m\omega q\cot\phi$，$J=-\partial F_1/\partial\phi=\frac{m\omega q^2}{2\sin^2\phi}$，与前述变换完全一致。
+\end{solution}
+
+% PDF page 348
+
+\begin{problem}{例题 17-6}{ex-17-6}
+
+单摆的哈密顿量为
+\[H=\frac{p_\theta^2}{2ml^2}-mgl\cos\theta.\]
+给定能量 $E$，分别对摆动 $(-mgl<E<mgl)$ 和转动 $(E>mgl)$ 求作用-角变量及频率。结果可以用椭圆积分表示，并讨论小摆角与高速转动的极限。
+
+\end{problem}
+
+\begin{solution}
+记小摆角固有角频率 $\omega_0=\sqrt{g/l}$，并引入无量纲能量参数
+\[k^2 = \frac{E+mgl}{2mgl} = \frac12\left(1+\frac{E}{mgl}\right).\]
+由能量守恒，正则动量为
+\[p_\theta = \pm\sqrt{2ml^2(E+mgl\cos\theta)} = \pm 2ml^2\omega_0\sqrt{k^2-\sin^2\frac{\theta}{2}}.\]
+以下分别用 $\mathcal{K}(k)=\int_0^{\pi/2}\frac{\dd\psi}{\sqrt{1-k^2\sin^2\psi}}$、$\mathcal{E}(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2\psi}\,\dd\psi$ 与 $F(\psi,k)=\int_0^\psi\frac{\dd\alpha}{\sqrt{1-k^2\sin^2\alpha}}$ 表示第一、二类完全椭圆积分和第一类不完全椭圆积分（以免与能量 $E$ 混淆）。
+
+\textbf{1. 摆动情形（$-mgl<E<mgl$，即 $0<k<1$）。}
+
+最大摆角 $\theta_0\in(0,\pi)$ 满足 $\sin(\theta_0/2)=k$。作用变量为
+\[J = \frac{1}{2\pi}\oint p_\theta\,\dd\theta = \frac{2}{\pi}\int_0^{\theta_0}2ml^2\omega_0\sqrt{k^2-\sin^2\frac{\theta}{2}}\,\dd\theta.\]
+作代换 $\sin(\theta/2)=k\sin\psi$（$\psi\in[0,\pi/2]$），则 $\dd\theta=\dfrac{2k\cos\psi\,\dd\psi}{\sqrt{1-k^2\sin^2\psi}}$，故
+\[
+\begin{aligned}
+J &= \frac{8ml^2\omega_0}{\pi}\int_0^{\pi/2}\frac{k^2\cos^2\psi}{\sqrt{1-k^2\sin^2\psi}}\,\dd\psi \\
+&= \frac{8ml^2\omega_0}{\pi}\int_0^{\pi/2}\left(\sqrt{1-k^2\sin^2\psi}-\frac{1-k^2}{\sqrt{1-k^2\sin^2\psi}}\right)\dd\psi \\
+&= \frac{8ml^2\omega_0}{\pi}\bigl[\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)\bigr].
+\end{aligned}
+\]
+利用完全椭圆积分的导数公式 $\dfrac{\dd\mathcal{E}}{\dd k}=\dfrac{\mathcal{E}-\mathcal{K}}{k}$ 与 $\dfrac{\dd\mathcal{K}}{\dd k}=\dfrac{\mathcal{E}-(1-k^2)\mathcal{K}}{k(1-k^2)}$，有
+\[\frac{\dd}{\dd k}\bigl[\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)\bigr] = \frac{\mathcal{E}-\mathcal{K}}{k}+2k\mathcal{K}-\frac{\mathcal{E}-(1-k^2)\mathcal{K}}{k} = k\mathcal{K}(k).\]
+再由 $\dd(k^2)/\dd E=1/(2ml^2\omega_0^2)$，得 $\dd k/\dd E=1/(4kml^2\omega_0^2)$，从而
+\[\frac{\dd J}{\dd E} = \frac{8ml^2\omega_0}{\pi}\cdot k\mathcal{K}(k)\cdot\frac{1}{4kml^2\omega_0^2} = \frac{2\mathcal{K}(k)}{\pi\omega_0}.\]
+因此摆动频率与角变量分别为（$\sin(\theta/2)=k\sin\psi$）：
+\[\boxed{J=\frac{8ml^2\omega_0}{\pi}\bigl[\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)\bigr],\quad \omega=\frac{\pi\omega_0}{2\mathcal{K}(k)},\quad \phi=\frac{\pi}{2\mathcal{K}(k)}F(\psi,k).}\]
+（验算：$\phi=\omega\int_0^\theta\frac{ml^2\,\dd\theta'}{p_\theta}=\omega\cdot\frac{1}{\omega_0}\int_0^\psi\frac{\dd\alpha}{\sqrt{1-k^2\sin^2\alpha}}=\frac{\pi}{2\mathcal{K}(k)}F(\psi,k)$。当 $\theta$ 由 $0$ 增至 $\theta_0$ 时 $\psi$ 由 $0$ 增至 $\pi/2$，$\phi$ 恰由 $0$ 增至 $\pi/2$。）
+
+\textbf{小摆角极限（$k\ll1$）：}利用展开式
+\[\mathcal{K}(k)=\frac{\pi}{2}\left(1+\frac{k^2}{4}+\cdots\right),\qquad \mathcal{E}(k)=\frac{\pi}{2}\left(1-\frac{k^2}{4}+\cdots\right),\]
+得 $\mathcal{E}-(1-k^2)\mathcal{K}\approx\dfrac{\pi}{4}k^2$，于是
+\[J\approx 2ml^2\omega_0 k^2 = \frac{E+mgl}{\omega_0},\qquad \omega\approx \omega_0\left(1-\frac{k^2}{4}\right)\approx \omega_0\left(1-\frac{\theta_0^2}{16}\right).\]
+在最低阶，$H(J)\approx \omega_0 J-mgl$，$\phi\approx\psi\approx\arcsin(\theta/\theta_0)$，退化为谐振子。
+
+\textbf{2. 转动情形（$E>mgl$，即 $k>1$）。}
+
+此时摆锤做单向连续转动（不妨设 $p_\theta>0$），$\theta$ 在一个周期内由 $0$ 增至 $2\pi$。令 $\kappa=1/k=\sqrt{\dfrac{2mgl}{E+mgl}}\in(0,1)$，作代换 $\psi=\theta/2$（$\psi\in[0,\pi]$）：
+\[
+\begin{aligned}
+J &= \frac{1}{2\pi}\int_0^{2\pi}2ml^2\omega_0 k\sqrt{1-\kappa^2\sin^2\frac{\theta}{2}}\,\dd\theta \\
+&= \frac{2ml^2\omega_0 k}{\pi}\int_0^\pi\sqrt{1-\kappa^2\sin^2\psi}\,\dd\psi = \frac{4ml^2\omega_0}{\pi\kappa}\mathcal{E}(\kappa).
+\end{aligned}
+\]
+由 $\dfrac{\dd}{\dd\kappa}\left(\dfrac{\mathcal{E}(\kappa)}{\kappa}\right)=-\dfrac{\mathcal{K}(\kappa)}{\kappa^2}$ 与 $\dfrac{\dd\kappa}{\dd E}=-\dfrac{\kappa^3}{4ml^2\omega_0^2}$，得
+\[\frac{\dd J}{\dd E} = \frac{4ml^2\omega_0}{\pi}\left(-\frac{\mathcal{K}(\kappa)}{\kappa^2}\right)\left(-\frac{\kappa^3}{4ml^2\omega_0^2}\right) = \frac{\kappa\mathcal{K}(\kappa)}{\pi\omega_0}.\]
+因此转动频率与角变量分别为：
+\[\boxed{J=\frac{4ml^2\omega_0}{\pi\kappa}\mathcal{E}(\kappa),\qquad \omega=\frac{\pi\omega_0}{\kappa\mathcal{K}(\kappa)},\qquad \phi=\frac{\pi}{\mathcal{K}(\kappa)}F\!\left(\frac{\theta}{2},\kappa\right).}\]
+（验算：当 $\theta$ 增加 $2\pi$ 时，$\psi=\theta/2$ 增加 $\pi$，$F(\psi,\kappa)$ 增加 $2\mathcal{K}(\kappa)$，故 $\phi$ 恰增加 $2\pi$。）
+
+\textbf{高速转动极限（$E\gg mgl$，即 $\kappa\ll1$）：}此时 $\mathcal{K}(\kappa)\approx\mathcal{E}(\kappa)\approx\pi/2$，重力势能可忽略，
+\[J\approx \frac{2ml^2\omega_0}{\kappa} \approx \sqrt{2ml^2 E} = p_\theta,\qquad H(J)\approx \frac{J^2}{2ml^2},\]
+\[\omega\approx \frac{2\omega_0}{\kappa}\approx \sqrt{\frac{2E}{ml^2}}=\frac{J}{ml^2},\qquad \phi\approx\theta,\]
+退化为无重力下的自由定轴圆周运动。
+\end{solution}
+
+% PDF page 351
+
+\begin{problem}{例题 17-7}{ex-17-7}
+
+考虑二维谐振子
+\[H=\frac{p_1^2+p_2^2}{2m}+\frac12m\omega_1^2(q^1)^2+\frac12m\omega_2^2(q^2)^2.\]
+求其作用-角变量、用作用变量表示的哈密顿量及两个自由度的基本频率。
+
+\end{problem}
+
+\begin{solution}
+二维谐振子的哈密顿量已完全分离为两个独立的一维谐振子之和：
+\[H = H_1(q^1,p_1)+H_2(q^2,p_2),\qquad H_i=\frac{p_i^2}{2m}+\frac12m\omega_i^2(q^i)^2\quad(i=1,2).\]
+记两个分离常数（即各自的分能量）为 $E_1,E_2$（满足 $E_1+E_2=E$）。直接应用例题17-1与例题17-5的一维结果，两个自由度的作用变量分别为
+\[J_i = \frac{1}{2\pi}\oint p_i\,\dd q^i = \frac{E_i}{\omega_i} = \frac{p_i^2}{2m\omega_i}+\frac12m\omega_i(q^i)^2,\qquad i=1,2.\]
+相应的角变量为
+\[\phi_i = \arctan\!\left(\frac{m\omega_i q^i}{p_i}\right),\qquad i=1,2,\]
+其逆变换为
+\[q^i = \sqrt{\frac{2J_i}{m\omega_i}}\sin\phi_i,\qquad p_i = \sqrt{2J_i m\omega_i}\cos\phi_i,\qquad i=1,2.\]
+用作用变量表示的哈密顿量为
+\[\boxed{H(J_1,J_2) = \omega_1 J_1 + \omega_2 J_2.}\]
+两个自由度的基本频率分别为
+\[\boxed{\frac{\partial H}{\partial J_1} = \omega_1,\qquad \frac{\partial H}{\partial J_2} = \omega_2.}\]
+显然 $\{\phi_i,J_j\}=\delta_{ij}$，$\{\phi_i,\phi_j\}=\{J_i,J_j\}=0$，且角变量随时间线性演化：$\phi_i(t)=\omega_i t+\phi_{i0}$。
+\end{solution}
+
+% PDF page 351
+
+\begin{problem}{例题 17-8}{ex-17-8}
+
+开普勒问题的三维哈密顿量为
+\[H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+\frac{p_\phi^2}{2mr^2\sin^2\theta}-\frac{\alpha}{r},\qquad\alpha>0.\]
+考虑给定能量 $E<0$ 的有界运动。求作用-角变量、用作用变量表示的哈密顿量及基本频率，并讨论运动的周期性。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 变量分离。}
+
+哈密顿量不含 $\phi$ 与 $t$，故存在三个彼此对易的守恒量：能量 $E<0$、角动量大小 $L$ 与角动量 $z$ 分量 $L_z$：
+\[p_\phi = L_z,\qquad p_\theta^2+\frac{p_\phi^2}{\sin^2\theta}=L^2,\qquad \frac{p_r^2}{2m}+\frac{L^2}{2mr^2}-\frac{\alpha}{r}=E.\]
+对应的哈密顿特征函数可分离为 $W(r,\theta,\phi)=W_r(r)+W_\theta(\theta)+W_\phi(\phi)$。
+
+\textbf{2. 计算三个作用变量。}
+
+（i）方位角作用变量 $J_\phi$：$\phi$ 在 $[0,2\pi]$ 上连续变化，$p_\phi=L_z$ 为常数，故
+\[J_\phi = \frac{1}{2\pi}\int_0^{2\pi}p_\phi\,\dd\phi = p_\phi = L_z.\]
+
+（ii）极角作用变量 $J_\theta$：令倾角 $i\in[0,\pi/2]$ 满足 $\cos i=|L_z|/L$，则 $\theta$ 在 $[\frac{\pi}{2}-i,\frac{\pi}{2}+i]$ 之间往复摆动：
+\[J_\theta = \frac{1}{2\pi}\oint\sqrt{L^2-\frac{L_z^2}{\sin^2\theta}}\,\dd\theta = \frac{L}{\pi}\int_{\pi/2-i}^{\pi/2+i}\frac{\sqrt{\sin^2 i-\cos^2\theta}}{\sin\theta}\,\dd\theta.\]
+作代换 $\cos\theta=\sin i\sin\chi$（$\chi\in[-\pi/2,\pi/2]$），则 $\sin\theta\,\dd\theta=-\sin i\cos\chi\,\dd\chi$，于是
+\[
+\begin{aligned}
+J_\theta &= \frac{L}{\pi}\int_{-\pi/2}^{\pi/2}\frac{\sin^2 i\cos^2\chi}{1-\sin^2 i\sin^2\chi}\,\dd\chi \\
+&= \frac{L}{\pi}\int_{-\pi/2}^{\pi/2}\left(1-\frac{\cos^2 i}{1-\sin^2 i\sin^2\chi}\right)\dd\chi.
+\end{aligned}
+\]
+利用标准积分（令 $s=\tan\chi$）$\int_{-\pi/2}^{\pi/2}\frac{\dd\chi}{1-\sin^2 i\sin^2\chi}=\int_{-\infty}^\infty\frac{\dd s}{1+s^2\cos^2 i}=\frac{\pi}{\cos i}$，得到
+\[J_\theta = L(1-\cos i) = L - |L_z|.\]
+从而总角动量可表为 $L = J_\theta + |J_\phi|$。
+
+（iii）径向作用变量 $J_r$：由于 $E=-|E|<0$，径向转折点 $r_1,r_2$（$0<r_1\le r_2$）是方程 $r^2-\dfrac{\alpha}{|E|}r+\dfrac{L^2}{2m|E|}=0$ 的两根，满足韦达定理
+\[r_1+r_2=\frac{\alpha}{|E|},\qquad r_1 r_2=\frac{L^2}{2m|E|}.\]
+于是
+\[J_r = \frac{1}{2\pi}\oint\sqrt{2m|E|\frac{(r-r_1)(r_2-r)}{r^2}}\,\dd r = \frac{\sqrt{2m|E|}}{\pi}\int_{r_1}^{r_2}\frac{\sqrt{(r-r_1)(r_2-r)}}{r}\,\dd r.\]
+利用标准积分 $\int_{r_1}^{r_2}\frac{\sqrt{(r-r_1)(r_2-r)}}{r}\,\dd r=\frac{\pi}{2}\left(r_1+r_2-2\sqrt{r_1 r_2}\right)$（也可由围道积分残差定理或三角代换直接得到），代回韦达定理即得
+\[J_r = \frac{\sqrt{2m|E|}}{2}\left(\frac{\alpha}{|E|}-2\frac{L}{\sqrt{2m|E|}}\right) = \alpha\sqrt{\frac{m}{2|E|}} - L.\]
+
+\textbf{3. 哈密顿量、基本频率与角变量。}
+
+将 $L=J_\theta+|J_\phi|$ 代入 $J_r$ 得
+\[J_r + J_\theta + |J_\phi| = \alpha\sqrt{\frac{m}{2|E|}},\]
+反解出用作用变量表示的哈密顿量：
+\[\boxed{H(J_r,J_\theta,J_\phi) = -\frac{m\alpha^2}{2\left(J_r+J_\theta+|J_\phi|\right)^2}.}\]
+三个基本频率为
+\[\boxed{\omega_r = \frac{\partial H}{\partial J_r} = \frac{m\alpha^2}{\left(J_r+J_\theta+|J_\phi|\right)^3} = \frac{(2|E|)^{3/2}}{\alpha\sqrt{m}},\qquad \omega_\theta = \omega_r,\qquad \omega_\phi = \mathrm{sgn}(J_\phi)\,\omega_r.}\]
+相应的角变量由正则变换 $\phi_i=\partial W/\partial J_i$（$i=r,\theta,\phi$）给出，其中 $W(r,\theta,\phi;J_r,J_\theta,J_\phi)=J_\phi\phi+\int_{\pi/2}^\theta p_\theta\,\dd\theta'+\int_{r_1}^r p_r\,\dd r'$。特别地，记轨道偏心率 $e=\sqrt{1-\frac{L^2}{(J_r+L)^2}}$、半长轴 $a=\frac{(J_r+L)^2}{m\alpha}$，引入偏近点角 $u$ 满足 $r=a(1-e\cos u)$，则径向角变量满足开普勒方程：
+\[\phi_r = u - e\sin u = \omega_r t + \phi_{r0}.\]
+同理 $\phi_\theta = \omega_\theta t+\phi_{\theta0}$ 与 $\phi_\phi = \omega_\phi t+\phi_{\phi0}$。
+
+\textbf{4. 运动周期性讨论。}
+
+三个基本频率的绝对值完全相等：$\omega_r=\omega_\theta=|\omega_\phi|$，这是三维开普勒问题高度简并（与拉普拉斯--龙格--楞次矢量守恒等价）的直接体现。由于所有频率的比值均为 $1$，粒子在三维空间中的有界轨道严格闭合（为固定平面上的椭圆，近心点不进动），周期为
+\[T = \frac{2\pi}{\omega_r} = \pi\alpha\sqrt{\frac{m}{2|E|^3}} = 2\pi\sqrt{\frac{ma^3}{\alpha}},\]
+这正是开普勒第三定律。
+\end{solution}
+
+% PDF page 355
+
+\begin{problem}{例题 17-9}{ex-17-9}
+
+一维谐振子的哈密顿量为 $H=p^2/(2m)+\tfrac12m\omega^2(t)q^2$，角频率 $\omega(t)$ 在外界影响下随时间缓慢变化。将不含时情形的第1型生成函数形式上推广为
+\[F_1(t,q,\phi)=\frac12m\omega(t)q^2\cot\phi.\]
+求变换后的哈密顿量及新变量的运动方程。在 $\omega(t)=\bar\omega+\epsilon t$、$|\epsilon|\ll\bar\omega^2$ 时，定性讨论粒子坐标、动量和相流随时间的变化。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 正则变换与新哈密顿量。}
+
+由第1型生成函数 $F_1(t,q,\phi)=\dfrac12m\omega(t)q^2\cot\phi$ 给出变换关系：
+\[p = \frac{\partial F_1}{\partial q} = m\omega(t)q\cot\phi,\qquad J = -\frac{\partial F_1}{\partial\phi} = \frac{m\omega(t)q^2}{2\sin^2\phi}.\]
+反解出旧变量：
+\[q = \sqrt{\frac{2J}{m\omega(t)}}\sin\phi,\qquad p = \sqrt{2Jm\omega(t)}\cos\phi.\]
+由于 $F_1$ 显含时间，新的哈密顿量为
+\[K(t,\phi,J) = H + \frac{\partial F_1}{\partial t} = \omega(t)J + \frac12 m\dot\omega(t)q^2\cot\phi.\]
+将 $q^2=\dfrac{2J}{m\omega(t)}\sin^2\phi$ 代入，得到
+\[\boxed{K(t,\phi,J) = \omega(t)J + \frac{\dot\omega(t)}{2\omega(t)}J\sin(2\phi).}\]
+
+\textbf{2. 新变量的运动方程。}
+
+由正则方程 $\dot\phi=\partial K/\partial J$ 与 $\dot J=-\partial K/\partial\phi$ 得到：
+\[\boxed{\dot\phi = \omega(t)+\frac{\dot\omega(t)}{2\omega(t)}\sin(2\phi),\qquad \dot J = -\frac{\dot\omega(t)}{\omega(t)}J\cos(2\phi).}\]
+
+\textbf{3. $\omega(t)=\bar\omega+\epsilon t$、$|\epsilon|\ll\bar\omega^2$ 时的定性讨论。}
+
+此时 $\dot\omega=\epsilon$，绝热参数 $\dfrac{|\dot\omega|}{\omega^2}=\dfrac{|\epsilon|}{\omega^2}\ll1$。在一个振荡周期 $T\approx 2\pi/\omega$ 内，$\omega(t)$ 变化极小，而 $\cos(2\phi)$ 在一个周期内正负相消，因此作用变量 $J$ 仅做幅度约为 $\dfrac{|\epsilon|}{2\omega^2}J$ 的微小高频振荡，其周期平均值近似不变（即 $J\approx \bar J$ 是绝热不变量）。
+
+由此得到粒子坐标、动量与能量的近似演化规律：
+\[q(t)\approx \sqrt{\frac{2\bar J}{m\omega(t)}}\sin\phi(t),\qquad p(t)\approx \sqrt{2\bar J m\omega(t)}\cos\phi(t),\qquad E(t)\approx \omega(t)\bar J.\]
+\begin{itemize}
+\item 当 $\epsilon>0$（频率缓慢增大）时：坐标振幅 $A(t)\propto \omega(t)^{-1/2}$ 缓慢减小，动量振幅 $p_m(t)\propto \omega(t)^{1/2}$ 缓慢增大，能量 $E(t)\propto \omega(t)$ 近似线性增加。在 $(q,p)$ 相空间中，相流表现为一条沿着面积近似恒定（$S=2\pi\bar J$）的一族椭圆缓慢演变、在 $q$ 方向压缩而在 $p$ 方向拉长的紧密螺线。
+\item 当 $\epsilon<0$（频率缓慢减小）时：演化趋势相反，坐标振幅缓慢增大，动量振幅缓慢减小，能量缓慢降低，相流在 $q$ 方向拉伸而在 $p$ 方向压缩，但相轨线每圈所围面积仍近似守恒。
+\end{itemize}
+\end{solution}
+
+% PDF page 357
+
+\begin{problem}{例题 17-10}{ex-17-10}
+
+如图17.14所示，单摆上端穿过小孔，在外界牵引下缓慢拉升，使摆长 $l(t)$ 缓慢变化。如果摆长缓慢变化，单摆的动能将如何变化？取
+\[H=\frac{p_\theta^2}{2ml^2(t)}-mgl(t)\cos\theta,\]
+讨论 $l(t)=l_0-vt$ 时的绝热演化及相流的性质，其中 $l_0,v$ 为常数。比较小摆角与大摆角时频率、能量及作用变量的变化。
+
+\begin{center}\input{figures/chapter17/fig_17_14.tex}\end{center}
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 动能与能量的变化率。}
+
+单摆的哈密顿量为 $H(t,\theta,p_\theta)=T+U$，其中动能 $T=\dfrac{p_\theta^2}{2ml^2(t)}$，势能 $U=-mgl(t)\cos\theta$。根据哈密顿方程，系统总机械能 $E=H$ 的变化率等于哈密顿量对时间的偏导数：
+\[\frac{\dd E}{\dd t} = \frac{\partial H}{\partial t} = -\frac{\dot l}{ml^3}p_\theta^2 - mg\dot l\cos\theta = -\frac{\dot l}{l}(2T-U).\]
+当 $l(t)=l_0-vt$（$\dot l=-v$）时，
+\[\frac{\dd E}{\dd t} = \frac{v}{l}(2T-U).\]
+若以最低点为势能零点，定义 $\tilde E = E+mgl = T+\tilde U$（其中 $\tilde U=mgl(1-\cos\theta)\ge0$），则
+\[\frac{\dd\tilde E}{\dd t} = \frac{v}{l}(2T-\tilde U).\]
+在缓慢拉升（$v>0$，$l$ 减小）过程中，以小摆角为例，由位力定理有周期平均 $\avg{T}=\avg{\tilde U}=\frac12\tilde E$，故 $\avg{\dd\tilde E/\dd t}=\frac{v}{2l}\tilde E>0$，从而 $\tilde E\propto l^{-1/2}$。因此平均动能 $\avg{T}=\frac12\tilde E\propto l^{-1/2}$ 随摆长缩短而增大（外界拉力克服摆锤重力及向心加速度做正功）。反之，若缓慢放长摆线（$v<0$），动能和能量均减小。
+
+\textbf{2. 绝热演化与相流性质。}
+
+当 $|v|\ll\sqrt{gl}$ 时，在一个振动周期内摆长变化远小于 $l$，因此作用变量 $J=\dfrac{1}{2\pi}\oint p_\theta\,\dd\theta$ 是绝热不变量。由例题17-6，引入 $\omega_0(t)=\sqrt{g/l(t)}$ 与 $k^2=\dfrac{E+mgl}{2mgl}$，在摆动区（$0<k<1$）有
+\[J = \frac{8ml^2\omega_0}{\pi}\bigl[\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)\bigr] = \frac{8m\sqrt{g}}{\pi}\,l^{3/2}\bigl[\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)\bigr]\approx \text{const}.\]
+记 $f(k)=\mathcal{E}(k)-(1-k^2)\mathcal{K}(k)$，该函数在 $k\in(0,1)$ 上单调递增且 $f(0)=0,f(1)=1$。
+
+在 $(\theta,p_\theta)$ 相空间中，相流绕原点盘旋演化，每绕行一周所围面积 $S=2\pi J$ 近似保持不变。当 $v>0$（$l=l_0-vt$ 缓慢缩短）时，$l^{3/2}$ 减小，为维持 $J$ 近似不变，$f(k)$ 必须按 $l^{-3/2}$ 增大，即无量纲能量参数 $k$（亦即最大摆角 $\theta_0$）必然不断增大！
+
+\textbf{3. 小摆角与大摆角的比较。}
+
+\begin{itemize}
+\item \textbf{小摆角（$k\ll1$）}：此时 $f(k)\approx\frac{\pi}{4}k^2\approx\frac{\pi}{16}\theta_0^2$。由 $J\approx\text{const}$ 得：
+\begin{itemize}
+\item 作用变量：$J\approx \dfrac12 m\sqrt{g}\,l^{3/2}\theta_0^2\approx\text{const}$；
+\item 频率：$\omega\approx\omega_0=\sqrt{g/l}\propto l^{-1/2}$，随 $l$ 缩短而单调增大；
+\item 能量：$\tilde E\approx\omega J\propto l^{-1/2}$，随 $l$ 缩短而增大（平均动能同步增大）；
+\item 摆角振幅：$\theta_0\propto l^{-3/4}$，随 $l$ 缩短而增大。
+\end{itemize}
+\item \textbf{大摆角（$k$ 接近 $1$）}：虽然作用变量在绝热条件下仍近似守恒，但随着 $l$ 不断减小，摆角持续增大使 $k\to 1^-$，相轨线逼近分界线（separatrix）。此时：
+\begin{itemize}
+\item 频率 $\omega=\dfrac{\pi\omega_0}{2\mathcal{K}(k)}$ 中，分母 $\mathcal{K}(k)\sim \ln\frac{4}{\sqrt{1-k^2}}$ 的对数发散效应会压过分子 $\omega_0\propto l^{-1/2}$ 的增长，导致频率不再单调增大，而是在逼近分界线时急剧下降至 $0$；
+\item 能量 $\tilde E=2mglk^2$ 仍随 $k$ 增大而演化，但 $\tilde E/\omega$ 不再等于 $J$（非线性项破坏了谐振子比例关系）；
+\item 当 $l$ 小到使 $l^{3/2}<\dfrac{\pi J}{8m\sqrt{g}}$ 时，单摆无法再通过增大摆角来维持摆动区的绝热面积，必将穿越分界线由\textbf{摆动转为连续转动}。穿越分界线附近时周期趋于无穷，绝热条件失效；进入转动区（$\kappa=1/k<1$）后，$J=\dfrac{4m\sqrt{g}}{\pi}l^{3/2}\dfrac{\mathcal{E}(\kappa)}{\kappa}$ 再次成为绝热不变量，随着 $l$ 继续缩短，$\kappa$ 减小，转动频率 $\omega=\dfrac{\pi\omega_0}{\kappa\mathcal{K}(\kappa)}$ 单调升高。
+\end{itemize}
+\end{itemize}
+\end{solution}
+
+% PDF page 361
+
+\begin{problem}{例题 17-11}{ex-17-11}
+
+对于频率缓变的一维谐振子，作用-角变量满足
+\[\dot\phi=\omega(t)+\frac{\dot\omega(t)}{2\omega(t)}\sin(2\phi),\qquad
+\dot J=-\frac{\dot\omega(t)}{\omega(t)}J\cos(2\phi).\]
+取 $\omega(t)=\bar\omega+\epsilon t$，在绝热近似下论证作用变量的周期平均值近似不变，并讨论平均能量随时间的变化。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 作用变量周期平均值的近似不变性。}
+
+代入 $\omega(t)=\bar\omega+\epsilon t$，则 $\dot\omega=\epsilon$。绝热近似条件为 $|\epsilon|/\omega^2\ll1$，这意味着在一个振动周期 $T\approx 2\pi/\omega$ 内，频率相对变化量 $|\Delta\omega|/\omega=|\epsilon|T/\omega\approx 2\pi|\epsilon|/\omega^2\ll1$。
+
+对 $\dot J$ 的方程在一个周期 $[t,t+T]$ 内积分，计算 $J$ 的净变化：
+\[\Delta J = J(t+T)-J(t) = -\int_t^{t+T}\frac{\epsilon}{\omega(t')}J(t')\cos\bigl(2\phi(t')\bigr)\,\dd t'.\]
+由 $\dot\phi=\omega(t)\left[1+\dfrac{\epsilon}{2\omega^2(t)}\sin(2\phi)\right]$，可改换积分变量为 $\phi$：
+\[\frac{\Delta J}{\bar J} \approx -\int_{\phi(t)}^{\phi(t)+2\pi}\frac{\epsilon}{\omega^2}\cos(2\phi)\left[1+\frac{\epsilon}{2\omega^2}\sin(2\phi)\right]^{-1}\dd\phi.\]
+在领头阶绝热近似下，周期内 $\omega(t')\approx\omega(t)$、$J(t')\approx \bar J$ 均可近似视为常数提到积分号外，于是：
+\begin{itemize}
+\item $O(\epsilon/\omega^2)$ 阶项：
+\[-\frac{\epsilon}{\omega^2}\int_{\phi(t)}^{\phi(t)+2\pi}\cos(2\phi)\,\dd\phi = 0.\]
+\item $O(\epsilon^2/\omega^4)$ 阶的 $\phi$ 调制项：
+\[\frac{\epsilon^2}{2\omega^4}\int_{\phi(t)}^{\phi(t)+2\pi}\cos(2\phi)\sin(2\phi)\,\dd\phi = \frac{\epsilon^2}{4\omega^4}\int_{\phi(t)}^{\phi(t)+2\pi}\sin(4\phi)\,\dd\phi = 0.\]
+\end{itemize}
+更直观地，在 $O(\epsilon/\omega^2)$ 阶直接积分微分方程得
+\[\ln\frac{J(t)}{J_0} = -\frac{\epsilon}{2\omega^2(t)}\sin\bigl(2\phi(t)\bigr) + O\!\left(\frac{\epsilon^2}{\omega^4}\right) \implies J(t) = J_0\left[1-\frac{\epsilon}{2\omega^2(t)}\sin\bigl(2\phi(t)\bigr)+O\!\left(\frac{\epsilon^2}{\omega^4}\right)\right].\]
+对该式在一个周期上取平均，因为 $\avg{\sin(2\phi)}_T=0$，所以
+\[\boxed{\avg{J}_T = J_0 + O\!\left(\frac{\epsilon^2}{\omega^4}\right) \approx \text{const}.}\]
+即作用变量只围绕一个常数 $J_0$ 做幅度为 $O(|\epsilon|/\omega^2)$ 的微小周期振荡，其周期平均值在绝热近似下没有长期漂移，近似保持不变。
+
+\textbf{2. 平均能量随时间的变化。}
+
+系统的瞬时能量为 $E(t)=\omega(t)J(t)$。在一个周期内，$\omega(t)$ 变化极小，取周期平均得
+\[\avg{E}_T = \avg{\omega(t)J(t)}_T \approx \omega(t)\avg{J}_T \approx (\bar\omega+\epsilon t)J_0.\]
+因此
+\[\boxed{\frac{\avg{E}_T}{\omega(t)} \approx J_0 = \text{const},\qquad \avg{E}_T \approx \bar E\left(1+\frac{\epsilon}{\bar\omega}t\right),}\]
+其中 $\bar E=\bar\omega J_0$ 为初始平均能量。平均能量随时间近似线性变化：当 $\epsilon>0$（频率缓慢增大）时，外界做正功，平均能量随 $\omega(t)$ 按比例增大；当 $\epsilon<0$（频率缓慢减小）时，系统对外做功，平均能量随 $\omega(t)$ 按比例减小。
+\end{solution}
+
+% PDF page 363
+
+\begin{problem}{例题 17-12}{ex-17-12}
+
+小摆角时，傅科摆可近似为二维水平面上的各向同性谐振子，两个自由度角频率均为 $\omega$。设转动参考系相对于惯性系的角速度为常数 $\Omega$，且 $\Omega\ll\omega$。在转动系取极坐标 $\{r,\phi\}$，拉格朗日量为
+\[L=\frac12m\left[\dot r^2+r^2(\dot\phi-\Omega)^2\right]-\frac12m\omega^2r^2.\]
+求其哈密顿量、作用变量及相应角变量的运动，说明傅科摆摆面附加转动与哈内角的关系。
+
+\end{problem}
+
+\begin{solution}
+\textbf{1. 哈密顿量。}
+
+由拉格朗日量计算正则动量：
+\[p_r = \frac{\partial L}{\partial\dot r} = m\dot r,\qquad p_\phi = \frac{\partial L}{\partial\dot\phi} = mr^2(\dot\phi-\Omega).\]
+反解广义速度得 $\dot r=p_r/m$，$\dot\phi=\dfrac{p_\phi}{mr^2}+\Omega$。作勒让德变换：
+\[
+\begin{aligned}
+H &= p_r\dot r + p_\phi\dot\phi - L \\
+&= \frac{p_r^2}{m}+p_\phi\left(\frac{p_\phi}{mr^2}+\Omega\right)-\left(\frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}-\frac12m\omega^2r^2\right) \\
+&= \frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}+\frac12m\omega^2r^2+\Omega p_\phi.
+\end{aligned}
+\]
+\[\boxed{H = \frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}+\frac12m\omega^2r^2+\Omega p_\phi.}\]
+
+\textbf{2. 作用变量与角变量的运动。}
+
+显然 $\phi$ 为循环坐标，因此角动量 $p_\phi$ 守恒，方位角作用变量为
+\[J_\phi = \frac{1}{2\pi}\int_0^{2\pi}p_\phi\,\dd\phi = p_\phi.\]
+记系统总能量为 $E$，径向作用变量为
+\[J_r = \frac{1}{2\pi}\oint\sqrt{2m(E-\Omega J_\phi)-\frac{J_\phi^2}{r^2}-m^2\omega^2r^2}\,\dd r.\]
+作代换 $u=r^2$（$\dd u=2r\,\dd r$），积分化为
+\[J_r = \frac{m\omega}{4\pi}\oint\frac{\sqrt{(u-u_1)(u_2-u)}}{u}\,\dd u = \frac{m\omega}{2}\cdot\frac{1}{2}\left(u_1+u_2-2\sqrt{u_1 u_2}\right),\]
+其中 $u_1,u_2$ 为二次方程 $m^2\omega^2 u^2-2m(E-\Omega J_\phi)u+J_\phi^2=0$ 的两正根，满足
+\[u_1+u_2 = \frac{2(E-\Omega J_\phi)}{m\omega^2},\qquad \sqrt{u_1 u_2}=\frac{|J_\phi|}{m\omega}.\]
+代入得
+\[\boxed{J_r = \frac{E-\Omega J_\phi}{2\omega}-\frac{|J_\phi|}{2},\qquad J_\phi = p_\phi.}\]
+反解出用作用变量表示的哈密顿量：
+\[\boxed{H(J_r,J_\phi) = \omega(2J_r+|J_\phi|)+\Omega J_\phi.}\]
+由此得到两个基本频率及角变量的运动方程：
+\[\boxed{\dot\theta_r = \frac{\partial H}{\partial J_r} = 2\omega,\qquad \dot\theta_\phi = \frac{\partial H}{\partial J_\phi} = \mathrm{sgn}(J_\phi)\,\omega+\Omega.}\]
+积分得 $\theta_r(t)=2\omega t+\theta_{r0}$，$\theta_\phi(t)=(\mathrm{sgn}(J_\phi)\,\omega+\Omega)t+\theta_{\phi0}$。
+
+\textbf{3. 傅科摆摆面附加转动与哈内角的关系。}
+
+在惯性系中（$\Omega=0$），二维各向同性谐振子的径向频率为 $\omega_r=2\omega$（每半个摆动周期完成一次径向往返），角向频率为 $\pm\omega$，轨道为固定在惯性平面上的椭圆（线偏振时 $J_\phi=0$，退化为通过原点的直线）。
+
+在缓慢转动的参考系中，由于科里奥利力引入的 $\Omega J_\phi$ 项，角变量 $\theta_\phi$ 的频率产生了一个统一的附加偏移 $\Omega$。在时间 $t$ 内，除了原本的振动相位变化外，摆动平面相对于转动参考系额外转过角度
+\[\Delta\Phi = \int_0^t \Omega\,\dd t' = \Omega t.\]
+这一附加转动正是经典绝热过程中的\textbf{哈内角（Hannay angle）}（经典几何相位）的体现：在慢变参数（这里是随地球自转而缓慢改变的本地参考架方位）沿闭合回路缓慢演化一周后，可积系统的作用变量保持不变，而角变量除了动力学相位外还会获得一个仅依赖于参数空间回路几何形状的附加相移。对于地球上纬度为 $\lambda$ 处的傅科摆，局地竖直方向绕地轴的等效转动角速度为 $\Omega=\Omega_\oplus\sin\lambda$，经过一个恒星日（参数回路闭合），摆面转过 $\Delta\theta_H=-2\pi\cos\!\left(\frac{\pi}{2}-\lambda\right)=-2\pi\sin\lambda$（模 $2\pi$ 后常写作 $-2\pi(1-\sin\lambda)$，等于纬度圈在单位球面上所张的立体角），这正是哈内角的经典实例。
+\end{solution}
+
+\section{课后习题}
+
+% PDF page 364
+
+\begin{problem}{习题 17-1}{hw-17-1}
+
+某2自由度系统哈密顿量为
+\[H=\frac12p_1^2+\frac12p_2^2+\frac14(q^1)^4+\frac14(q^2)^4+\frac\lambda2(q^1)^2(q^2)^2.\]
+验证 $\lambda$ 取下列常数时，存在运动常数 $f$，从而系统是可积的。
+\begin{enumerate}
+\item $\lambda=0$，$f=\tfrac12p_1^2-\tfrac12p_2^2+\tfrac14(q^1)^4-\tfrac14(q^2)^4$；
+\item $\lambda=1$，$f=p_1q^2-p_2q^1$；
+\item $\lambda=3$，$f=p_1p_2+(q^1)^3q^2+q^1(q^2)^3$。
+\end{enumerate}
+
+\end{problem}
+
+\begin{solution}
+对于2自由度哈密顿系统，由刘维尔定理，只需验证给定函数 $f$ 与 $H$ 泊松对易（$\{f,H\}=0$，即 $f$ 为运动常数）且两者函数独立，即可证明系统完全可积。下面逐一计算泊松括号
+\[\{f,H\} = \sum_{i=1}^2\left(\frac{\partial f}{\partial q^i}\frac{\partial H}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial H}{\partial q^i}\right).\]
+注意到 $\dfrac{\partial H}{\partial p_i}=p_i$，而
+\[\frac{\partial H}{\partial q^1}=(q^1)^3+\lambda q^1(q^2)^2,\qquad \frac{\partial H}{\partial q^2}=(q^2)^3+\lambda(q^1)^2q^2.\]
+
+\begin{enumerate}
+\item \textbf{$\lambda=0$，$f=\tfrac12p_1^2-\tfrac12p_2^2+\tfrac14(q^1)^4-\tfrac14(q^2)^4$。}
+
+此时 $H=H_1+H_2$，$f=H_1-H_2$，其中 $H_i=\tfrac12p_i^2+\tfrac14(q^i)^4$。直接计算：
+\[
+\begin{aligned}
+\{f,H\} &= (q^1)^3 p_1 - (q^2)^3 p_2 - p_1(q^1)^3 - (-p_2)(q^2)^3 = 0.
+\end{aligned}
+\]
+独立性检验：
+\[\frac{\partial(H,f)}{\partial(p_1,p_2)} = \begin{vmatrix} p_1 & p_2 \\ p_1 & -p_2 \end{vmatrix} = -2p_1p_2 \not\equiv 0.\]
+故 $H$ 与 $f$ 独立且对易，系统可积。
+
+\item \textbf{$\lambda=1$，$f=p_1q^2-p_2q^1$。}
+
+此时 $H=\tfrac12(p_1^2+p_2^2)+\tfrac14\bigl((q^1)^2+(q^2)^2\bigr)^2$ 为二维中心势场，$f$ 为角动量的负值。直接计算：
+\[
+\begin{aligned}
+\{f,H\} &= (-p_2)p_1 + p_1 p_2 - q^2\bigl[(q^1)^3+q^1(q^2)^2\bigr] - (-q^1)\bigl[(q^2)^3+(q^1)^2q^2\bigr] \\
+&= 0 - q^1q^2\bigl[(q^1)^2+(q^2)^2\bigr] + q^1q^2\bigl[(q^1)^2+(q^2)^2\bigr] = 0.
+\end{aligned}
+\]
+独立性检验：
+\[\frac{\partial(H,f)}{\partial(p_1,p_2)} = \begin{vmatrix} p_1 & p_2 \\ q^2 & -q^1 \end{vmatrix} = -(p_1q^1+p_2q^2) \not\equiv 0.\]
+故 $H$ 与 $f$ 独立且对易，系统可积。
+
+\item \textbf{$\lambda=3$，$f=p_1p_2+(q^1)^3q^2+q^1(q^2)^3$。}
+
+计算 $f$ 的偏导数：
+\[\frac{\partial f}{\partial p_1}=p_2,\quad \frac{\partial f}{\partial p_2}=p_1,\quad \frac{\partial f}{\partial q^1}=3(q^1)^2q^2+(q^2)^3,\quad \frac{\partial f}{\partial q^2}=(q^1)^3+3q^1(q^2)^2.\]
+而当 $\lambda=3$ 时，$\dfrac{\partial H}{\partial q^1}=(q^1)^3+3q^1(q^2)^2$，$\dfrac{\partial H}{\partial q^2}=(q^2)^3+3(q^1)^2q^2$。代入得
+\[
+\begin{aligned}
+\{f,H\} &= \bigl[3(q^1)^2q^2+(q^2)^3\bigr]p_1 + \bigl[(q^1)^3+3q^1(q^2)^2\bigr]p_2 \\
+&\quad - p_2\bigl[(q^1)^3+3q^1(q^2)^2\bigr] - p_1\bigl[(q^2)^3+3(q^1)^2q^2\bigr] = 0.
+\end{aligned}
+\]
+独立性检验：
+\[\frac{\partial(H,f)}{\partial(p_1,p_2)} = \begin{vmatrix} p_1 & p_2 \\ p_2 & p_1 \end{vmatrix} = p_1^2-p_2^2 \not\equiv 0.\]
+故 $H$ 与 $f$ 独立且对易，系统可积。
+\end{enumerate}
+\end{solution}
+
+% PDF page 364
+
+\begin{problem}{习题 17-2}{hw-17-2}
+
+质量为 $m$ 的粒子在势场 $V=\lambda|x|$ 中做一维运动，其中 $\lambda$ 为正的常数。（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率。
+
+\end{problem}
+
+\begin{solution}
+\textbf{（1）作用-角变量。}
+
+给定能量 $E>0$，由对称性，粒子的左右转折点为 $\pm x_m$，其中 $x_m=E/\lambda$。作用变量为
+\[
+\begin{aligned}
+J &= \frac{1}{2\pi}\oint p\,\dd x = \frac{2}{\pi}\int_0^{E/\lambda}\sqrt{2m(E-\lambda x)}\,\dd x \\
+&= \frac{2\sqrt{2m}}{\pi}\left[-\frac{2}{3\lambda}(E-\lambda x)^{3/2}\right]_0^{E/\lambda} = \frac{4\sqrt{2m}}{3\pi\lambda}E^{3/2}.
+\end{aligned}
+\]
+反解出用 $J$ 表示的哈密顿量：
+\[\boxed{J = \frac{4\sqrt{2m}}{3\pi\lambda}E^{3/2},\qquad H(J) = E = \left(\frac{3\pi\lambda J}{4\sqrt{2m}}\right)^{2/3}.}\]
+由此先算出角频率 $\omega=\partial H/\partial J$：
+\[\omega = \frac{2}{3}\left(\frac{3\pi\lambda}{4\sqrt{2m}}\right)^{2/3}J^{-1/3} = \frac{\pi\lambda}{2\sqrt{2mE}}.\]
+再由特征函数 $W(x,J)=\int_0^x p(x',E(J))\,\dd x'$ 计算角变量 $\phi=\partial W/\partial J$。对 $0\le x\le x_m$ 且 $p\ge0$ 的四分之一周期分支：
+\[
+\begin{aligned}
+\phi &= \omega\int_0^x\frac{m\,\dd x'}{\sqrt{2m(E-\lambda x')}} = \frac{\pi\lambda}{2\sqrt{2mE}}\cdot\frac{\sqrt{2m}}{\lambda}\left(\sqrt{E}-\sqrt{E-\lambda x}\right) \\
+&= \frac{\pi}{2}\left(1-\sqrt{1-\frac{\lambda x}{E}}\right).
+\end{aligned}
+\]
+检验端点：$x=0$ 时 $\phi=0$；$x=x_m=E/\lambda$ 时 $\phi=\pi/2$。利用势场对称性延拓到全周期 $\phi\in[-\pi/2,3\pi/2)$：
+\begin{itemize}
+\item 当 $p\ge0$（$\phi\in[-\pi/2,\pi/2]$）：$\phi=\dfrac{\pi}{2}\mathrm{sgn}(x)\left(1-\sqrt{1-\dfrac{\lambda|x|}{E}}\right)$；
+\item 当 $p\le0$（$\phi\in[\pi/2,3\pi/2]$）：$\phi=\pi-\dfrac{\pi}{2}\mathrm{sgn}(x)\left(1-\sqrt{1-\dfrac{\lambda|x|}{E}}\right)$。
+\end{itemize}
+也可反解为分段抛物线形式：$x(\phi,J)=\dfrac{E(J)}{\lambda}\left[1-\left(1-\dfrac{2|\phi|}{\pi}\right)^2\right]\mathrm{sgn}(\phi)$（$\phi\in[-\pi/2,\pi/2]$），以及 $x(\phi,J)=x(\pi-\phi,J)$（$\phi\in[\pi/2,3\pi/2]$）。
+
+\textbf{（2）周期运动的频率。}
+
+由上述结果，周期运动的角频率与频率分别为
+\[\boxed{\omega = \frac{\partial H}{\partial J} = \frac{\pi\lambda}{2\sqrt{2mE}} = \left(\frac{\pi^2\lambda^2}{6mJ}\right)^{1/3},\qquad \nu = \frac{\omega}{2\pi} = \frac{\lambda}{4\sqrt{2mE}}.}\]
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-3}{hw-17-3}
+
+质量为 $m$ 的粒子在势能场 $V=-\lambda/|x|$ 中做一维运动，其中 $\lambda$ 为正的常数，粒子能量为负。（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率。
+
+\end{problem}
+
+\begin{solution}
+\textbf{（1）作用-角变量。}
+
+给定能量 $E=-|E|<0$，势场关于 $x=0$ 对称，粒子的左右转折点为 $\pm x_m$，其中 $x_m=\lambda/|E|$。粒子在 $[-x_m,x_m]$ 内做周期运动（形式上穿过原点奇点）。作用变量为
+\[J = \frac{1}{2\pi}\oint p\,\dd x = \frac{2}{\pi}\int_0^{x_m}\sqrt{2m\left(\frac{\lambda}{x}-|E|\right)}\,\dd x.\]
+作代换 $x=x_m\sin^2\alpha$（$\alpha\in[0,\pi/2]$），则 $\dd x=2x_m\sin\alpha\cos\alpha\,\dd\alpha$，且 $\sqrt{\lambda/x-|E|}=\sqrt{|E|}\cot\alpha$，于是
+\[
+\begin{aligned}
+J &= \frac{2}{\pi}\int_0^{\pi/2}\sqrt{2m|E|}\frac{\cos\alpha}{\sin\alpha}\cdot 2x_m\sin\alpha\cos\alpha\,\dd\alpha \\
+&= \frac{4x_m\sqrt{2m|E|}}{\pi}\int_0^{\pi/2}\cos^2\alpha\,\dd\alpha = x_m\sqrt{2m|E|} = \lambda\sqrt{\frac{2m}{|E|}}.
+\end{aligned}
+\]
+反解出用 $J$ 表示的哈密顿量：
+\[\boxed{J = \lambda\sqrt{\frac{2m}{|E|}},\qquad H(J) = E = -\frac{2m\lambda^2}{J^2}.}\]
+由此角频率为
+\[\omega = \frac{\partial H}{\partial J} = \frac{4m\lambda^2}{J^3} = \frac{(2|E|)^{3/2}}{2\lambda\sqrt{m}}.\]
+求角变量 $\phi=\partial W/\partial J$（取 $0\le x\le x_m$、$p>0$ 分支）：
+\[
+\begin{aligned}
+\phi &= \omega\int_0^x\frac{m\,\dd x'}{\sqrt{2m(\lambda/x'-|E|)}} = \omega\sqrt{\frac{m}{2|E|}}\int_0^\alpha 2x_m\sin^2\alpha'\,\dd\alpha' \\
+&= 2\left(\frac{\alpha}{2}-\frac{\sin 2\alpha}{4}\right) = \alpha-\frac12\sin(2\alpha),
+\end{aligned}
+\]
+其中 $\sin^2\alpha=\dfrac{|E|x}{\lambda}=\dfrac{2m\lambda x}{J^2}$。因此
+\[\boxed{\phi = \arcsin\!\left(\sqrt{\frac{|E|x}{\lambda}}\right) - \sqrt{\frac{|E|x}{\lambda}\left(1-\frac{|E|x}{\lambda}\right)}\qquad(0\le x\le x_m,\;p>0).}\]
+其余四分之三周期由对称性延拓：当 $x=0$ 时 $\phi=0$，当 $x=x_m$ 时 $\phi=\pi/2$；返回 $x=0$（$p<0$）时 $\phi=\pi-\bigl(\alpha-\frac12\sin 2\alpha\bigr)$；进入 $x<0$ 侧同理延拓至 $\phi\in[\pi,2\pi]$。
+
+\textbf{（2）周期运动的频率。}
+
+\[\boxed{\omega = \frac{\partial H}{\partial J} = \frac{4m\lambda^2}{J^3} = \frac{(2|E|)^{3/2}}{2\lambda\sqrt{m}},\qquad \nu = \frac{\omega}{2\pi} = \frac{(2|E|)^{3/2}}{4\pi\lambda\sqrt{m}}.}\]
+\textbf{注：}势场 $V=-\lambda/|x|$ 在 $x=0$ 处发散，严格的一维经典运动会落入奇点；题目按通常教材惯例默认对 $x=0$ 作对称正则化延拓（粒子往返于 $[-x_m,x_m]$ 之间，其频率恰为三维开普勒问题零角动量径向频率的一半）。
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-4}{hw-17-4}
+
+粒子在中心势场
+\[V(r)=-\frac\alpha r-\frac\beta{r^2}\]
+中运动，其中 $\alpha,\beta$ 是正的常数。取平面极坐标 $\{r,\phi\}$。
+
+（1）若粒子径向做周期运动，则能量 $E$ 和相对中心的角动量 $J$ 需满足什么条件？（2）求粒子的作用-角变量；（3）分别求粒子径向和角向周期运动的频率；（4）若 $\beta$ 很小，粒子轨道近似为椭圆，求近心点的进动速率，近似到 $\beta$ 的一阶。
+
+\end{problem}
+
+\begin{solution}
+由于题目已用 $J$ 表示角动量 $p_\phi$，为避免混淆，下文用 $I_r,I_\phi$ 表示径向和角向的作用变量。系统的哈密顿量为
+\[H = \frac{p_r^2}{2m}+\frac{J^2}{2mr^2}-\frac{\alpha}{r}-\frac{\beta}{r^2} = \frac{p_r^2}{2m}+V_{\mathrm{eff}}(r),\]
+其中有效势能为
+\[V_{\mathrm{eff}}(r) = \frac{J^2-2m\beta}{2mr^2}-\frac{\alpha}{r}.\]
+
+\textbf{（1）径向做周期运动的条件。}
+
+为防止粒子坠入中心 $r=0$，有效势能在 $r\to0$ 时必须趋于 $+\infty$，即要求
+\[J^2-2m\beta > 0 \iff |J| > \sqrt{2m\beta}.\]
+此时有效势能在 $r_0=\dfrac{J^2-2m\beta}{m\alpha}$ 处取得极小值
+\[V_{\min} = -\frac{m\alpha^2}{2(J^2-2m\beta)},\]
+而在 $r\to\infty$ 时 $V_{\mathrm{eff}}\to0$。因此粒子存在两个有限正转折点 $0<r_1\le r_2<\infty$（做有界径向周期运动）的充要条件为
+\[\boxed{|J| > \sqrt{2m\beta},\qquad -\frac{m\alpha^2}{2(J^2-2m\beta)} \le E < 0.}\]
+（取等号时退化为圆轨道。）
+
+\textbf{（2）作用-角变量。}
+
+角向作用变量为
+\[I_\phi = \frac{1}{2\pi}\int_0^{2\pi}p_\phi\,\dd\phi = J.\]
+径向作用变量与三维开普勒问题（例题17-8）形式完全相同，只需将角动量 $L$ 替换为等效角动量 $\tilde L=\sqrt{J^2-2m\beta}$：
+\[I_r = \frac{1}{2\pi}\oint\sqrt{2mE+\frac{2m\alpha}{r}-\frac{J^2-2m\beta}{r^2}}\,\dd r = -\sqrt{J^2-2m\beta}+\alpha\sqrt{\frac{m}{2|E|}}.\]
+因此用作用变量表示的哈密顿量为
+\[\boxed{H(I_r,I_\phi) = -\frac{m\alpha^2}{2\left(I_r+\sqrt{I_\phi^2-2m\beta}\right)^2}.}\]
+对应的角变量由特征函数 $W(r,\phi;I_r,I_\phi)=I_\phi\phi+\int_{r_1}^r p_r\,\dd r'$ 的偏导数 $\theta_r=\partial W/\partial I_r$ 与 $\theta_\phi=\partial W/\partial I_\phi$ 给出：
+\[\theta_r = u - e\sin u,\qquad \theta_\phi = \phi - \frac{I_\phi}{\sqrt{I_\phi^2-2m\beta}}\left[\arccos\!\left(\frac{\tilde p/r-1}{e}\right)-\theta_r\right],\]
+其中 $u$ 为偏近点角，满足 $r=a(1-e\cos u)$，而 $a=\dfrac{\alpha}{2|E|}$，$e=\sqrt{1+\dfrac{2E(I_\phi^2-2m\beta)}{m\alpha^2}}$，$\tilde p=\dfrac{I_\phi^2-2m\beta}{m\alpha}=a(1-e^2)$。
+
+\textbf{（3）径向和角向周期运动的频率。}
+
+由 $\omega_i=\partial H/\partial I_i$ 直接求得：
+\[\boxed{\omega_r = \frac{m\alpha^2}{\left(I_r+\sqrt{I_\phi^2-2m\beta}\right)^3} = \frac{(2|E|)^{3/2}}{\alpha\sqrt{m}},}\]
+\[\boxed{\omega_\phi = \frac{m\alpha^2}{\left(I_r+\sqrt{I_\phi^2-2m\beta}\right)^3}\cdot\frac{I_\phi}{\sqrt{I_\phi^2-2m\beta}} = \frac{\omega_r J}{\sqrt{J^2-2m\beta}}.}\]
+可见当 $\beta>0$ 时，$|\omega_\phi|>\omega_r$，轨道不再闭合。
+
+\textbf{（4）近心点的进动速率。}
+
+近心点进动角速率为角向频率与径向频率之差（沿转动方向）：
+\[\Omega_p = \omega_\phi - \mathrm{sgn}(J)\,\omega_r = \mathrm{sgn}(J)\,\omega_r\left(\frac{|J|}{\sqrt{J^2-2m\beta}}-1\right).\]
+当 $\beta$ 很小（$2m\beta\ll J^2$）时，展开到 $\beta$ 的一阶：
+\[\frac{|J|}{\sqrt{J^2-2m\beta}} = \left(1-\frac{2m\beta}{J^2}\right)^{-1/2} = 1+\frac{m\beta}{J^2}+O(\beta^2),\]
+因此近心点进动速率为
+\[\boxed{\Omega_p \approx \mathrm{sgn}(J)\,\frac{m\beta}{J^2}\,\omega_r = \mathrm{sgn}(J)\,\frac{m\beta}{J^2}\frac{(2|E|)^{3/2}}{\alpha\sqrt{m}},}\]
+（每径向周期进动角度为 $\Delta\phi_p=\Omega_p T_r\approx \mathrm{sgn}(J)\dfrac{2\pi m\beta}{J^2}$，方向与粒子角动量方向相同）。
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-5}{hw-17-5}
+
+一小球在两块弹性板之间来回反弹，设左板固定，右板以匀速 $v$ 缓慢向右移动。小球初始速度远大于 $v$，小球与板的碰撞是完全弹性、且瞬间完成。
+
+（1）在相图上定性画出小球的相流；（2）求每次碰撞前后的动量和往返距离的变化，并证明经过每个反弹周期，相流所围成的面积近似不变。
+
+\end{problem}
+
+\begin{solution}
+\textbf{（1）相流定性示意图。}
+
+设左板位于 $x=0$，右板位于 $x=L(t)$（$\dot L=v>0$）。小球在两板间做匀速直线运动（$p$ 恒定），在两板处发生弹性碰撞（$p$ 反向，且与右板碰撞时 $|p|$ 减小 $2mv$）。因此在 $(x,p)$ 相平面上，相流呈顺时针方向绕行的阶梯状螺旋矩形：每经过一次循环，矩形在 $x$ 方向缓慢向右拉长（$L$ 增大），而在 $p$ 方向缓慢上下压缩（$|p|$ 减小），如下图所示。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+\draw[->] (-0.4,0)--(6.4,0) node[right]{$x$};
+\draw[->] (0,-2.8)--(0,2.8) node[above]{$p$};
+% 初始周期矩形
+\draw[thick,blue!75!black,->] (0,2.2)--(2.0,2.2);
+\draw[thick,blue!75!black] (2.0,2.2)--(3.8,2.2)--(3.8,-1.85);
+\draw[thick,blue!75!black,->] (3.8,-1.85)--(1.9,-1.85);
+\draw[thick,blue!75!black] (1.9,-1.85)--(0,-1.85)--(0,1.85);
+% 后续周期矩形
+\draw[thick,blue!55!black,->] (0,1.85)--(2.3,1.85);
+\draw[thick,blue!55!black] (2.3,1.85)--(4.55,1.85)--(4.55,-1.5);
+\draw[thick,blue!55!black,->] (4.55,-1.5)--(2.25,-1.5);
+\draw[thick,blue!55!black] (2.25,-1.5)--(0,-1.5)--(0,1.5);
+% 第三周期矩形
+\draw[thick,blue!35!black,dashed] (0,1.5)--(5.5,1.5)--(5.5,-1.18)--(0,-1.18);
+% 标注
+\draw[dotted] (3.8,0)--(3.8,0) node[below left]{$L_n$};
+\draw[dotted] (4.55,0)--(4.55,0) node[below left]{$L_{n+1}$};
+\draw[dotted] (5.5,0)--(5.5,0) node[below right]{$L_{n+2}$};
+\node[left] at (0,2.2) {$p_n$};
+\node[left] at (0,1.5) {$p_{n+2}$};
+\node[left] at (0,-1.85) {$-p_{n+1}$};
+\node[below left] at (0,0) {$0$};
+\draw[->,red!70!black] (4.0,2.4)--(5.2,2.4) node[midway,above]{$v$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{（2）动量、往返距离的变化及相面积近似守恒的证明。}
+
+设小球质量为 $m$。在第 $n$ 次从左板出发时，小球位置为 $x=0$，右板位置为 $L_n$，小球动量为 $p_n>0$，速度为 $u_n=p_n/m\gg v$。
+
+\begin{itemize}
+\item \textbf{向右飞行并碰撞右板：}经过时间 $\Delta t_1$ 小球追上右板，满足 $u_n\Delta t_1 = L_n + v\Delta t_1$，故
+\[\Delta t_1 = \frac{L_n}{u_n-v},\qquad L_n' = L_n + v\Delta t_1 = L_n\frac{u_n}{u_n-v}.\]
+在随右板以速度 $v$ 运动的参考系中，弹性碰撞使小球相对速度反向：$u_n-v \mapsto -(u_n-v)$。变换回实验室参考系，碰后速度与动量大小为
+\[u_{n+1} = |-(u_n-v)+v| = u_n-2v,\qquad p_{n+1} = p_n - 2mv.\]
+可见每次与右板碰撞，动量大小减少 $\Delta p = p_{n+1}-p_n = -2mv$（与左板碰撞时动量反向、大小不变）。
+
+\item \textbf{向左返回左板：}小球以速度 $u_{n+1}=u_n-2v$ 从 $L_n'$ 返回 $x=0$，所需时间为
+\[\Delta t_2 = \frac{L_n'}{u_n-2v} = \frac{u_n L_n}{(u_n-v)(u_n-2v)}.\]
+在这一个完整反弹周期 $T_n=\Delta t_1+\Delta t_2$ 内，右板总共移动的距离（往返距离的增量）为
+\[
+\begin{aligned}
+\Delta L_n &= L_{n+1}-L_n = v(\Delta t_1+\Delta t_2) \\
+&= vL_n\left[\frac{1}{u_n-v}+\frac{u_n}{(u_n-v)(u_n-2v)}\right] = \frac{2vL_n}{u_n-2v}.
+\end{aligned}
+\]
+当 $v\ll u_n$ 时，展开到一阶有
+\[\Delta p = -2mv,\qquad \Delta L_n \approx \frac{2v}{u_n}L_n = \frac{2mv}{p_n}L_n.\]
+
+\item \textbf{相流所围面积的近似不变性：}第 $n$ 个反弹周期内相流所围成的矩形面积为 $S_n = 2p_n L_n$。经过一个反弹周期后，新面积为
+\[
+\begin{aligned}
+S_{n+1} &= 2p_{n+1}L_{n+1} = 2(p_n-2mv)\cdot L_n\left(1+\frac{2v}{u_n-2v}\right) \\
+&= 2p_n L_n\left(1-\frac{2v}{u_n}\right)\left(1+\frac{2v}{u_n}+\frac{4v^2}{u_n^2}+\cdots\right) \\
+&= S_n\left[1+O\!\left(\frac{v^3}{u_n^3}\right)\right].
+\end{aligned}
+\]
+可见一阶（乃至二阶）相对变化量完全抵消，即
+\[\frac{\Delta S_n}{S_n} = \frac{\Delta p}{p_n}+\frac{\Delta L_n}{L_n} + O\!\left(\frac{v^2}{u_n^2}\right) = -\frac{2v}{u_n}+\frac{2v}{u_n} + O\!\left(\frac{v^2}{u_n^2}\right) \approx 0.\]
+\end{itemize}
+因此，在 $v\ll u_n$ 的缓慢移动条件下，每个反弹周期相流所围成的面积 $S=2pL$（以及作用变量 $J=pL/\pi$）近似保持不变，是一个绝热不变量。
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-6}{hw-17-6}
+
+某质量为 $m$ 粒子在势场 $V=-V_0/\cosh^2(\lambda x)$ 中做一维运动，其中 $\lambda$ 为正的常数，$V_0>0$，粒子能量为负。若 $V_0(t)$ 随时间缓慢变化，证明 $\sqrt{V_0}-\sqrt{-E}$ 是绝热不变量。
+
+\end{problem}
+
+\begin{solution}
+粒子做有界周期运动要求 $-V_0<E<0$。由对称性，左右转折点 $\pm x_m$ 满足
+\[\frac{V_0}{\cosh^2(\lambda x_m)} = -E \implies \cosh^2(\lambda x_m) = \frac{V_0}{-E}.\]
+计算系统的作用变量：
+\[J = \frac{1}{2\pi}\oint p\,\dd x = \frac{2}{\pi}\int_0^{x_m}\sqrt{2m\left(\frac{V_0}{\cosh^2(\lambda x)}+E\right)}\,\dd x.\]
+作代换 $u=\sinh(\lambda x)$，则 $\cosh^2(\lambda x)=1+u^2$，$\dd u=\lambda\cosh(\lambda x)\,\dd x$，故
+\[\dd x = \frac{\dd u}{\lambda\sqrt{1+u^2}},\qquad \frac{V_0}{\cosh^2(\lambda x)}+E = \frac{V_0+E(1+u^2)}{1+u^2} = \frac{(-E)(a^2-u^2)}{1+u^2},\]
+其中 $a=\sinh(\lambda x_m)=\sqrt{\dfrac{V_0}{-E}-1}$。代回作用变量积分：
+\[J = \frac{2\sqrt{2m(-E)}}{\pi\lambda}\int_0^a\frac{\sqrt{a^2-u^2}}{1+u^2}\,\dd u.\]
+该积分已在例题17-4中算出，结果为 $\dfrac{\pi}{2}\left(\sqrt{1+a^2}-1\right)$。因此
+\[J = \frac{\sqrt{2m(-E)}}{\lambda}\left(\sqrt{1+a^2}-1\right) = \frac{\sqrt{2m(-E)}}{\lambda}\left(\sqrt{\frac{V_0}{-E}}-1\right) = \frac{\sqrt{2m}}{\lambda}\left(\sqrt{V_0}-\sqrt{-E}\right).\]
+当势阱深度 $V_0(t)$ 随时间缓慢变化时，作用变量 $J$ 是绝热不变量。由于系数 $\sqrt{2m}/\lambda$ 为常数，故
+\[\boxed{\sqrt{V_0}-\sqrt{-E} = \text{const}\quad(\text{adiabatic invariant}).}\]
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-7}{hw-17-7}
+
+考虑例题17-10中摆长缓慢变化的单摆。在摆角很小的近似下，求频率和振幅与摆长的关系。
+
+\end{problem}
+
+\begin{solution}
+在摆角很小（$|\theta|\ll1$）时，$\cos\theta\approx 1-\theta^2/2$，单摆的哈密顿量可近似为（忽略与动力学无关的零点势能 $-mgl(t)$）：
+\[\tilde H = \frac{p_\theta^2}{2ml^2(t)}+\frac12mgl(t)\theta^2.\]
+这相当于一个“质量”为 $M(t)=ml^2(t)$、“劲度系数”为 $k(t)=mgl(t)$ 的缓变一维谐振子。因此其角频率与摆长的关系为
+\[\omega(t) = \sqrt{\frac{k(t)}{M(t)}} = \sqrt{\frac{g}{l(t)}} \propto l^{-1/2}.\]
+当摆长缓慢变化时，谐振子的作用变量 $J=\tilde E/\omega$ 是绝热不变量。设最大摆角（振幅）为 $\theta_0$，则振动能量为 $\tilde E=\frac12mgl\theta_0^2$，于是
+\[J = \frac{\tilde E}{\omega} = \frac{\frac12mgl\theta_0^2}{\sqrt{g/l}} = \frac12m\sqrt{g}\,l^{3/2}\theta_0^2 \approx \text{const}.\]
+因此频率和角振幅与摆长的关系为
+\[\boxed{\omega \propto l^{-1/2},\qquad \theta_0 \propto l^{-3/4}.}\]
+（若指弧长/水平线振幅 $A=l\theta_0$，则有 $A\propto l^{1/4}$；振动能量则满足 $\tilde E=\omega J\propto l^{-1/2}$。）
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-8}{hw-17-8}
+
+考虑习题16-7中处于均匀磁场中的带电粒子，其质量为 $m$、电荷为 $e$，磁场 $\vec B=B\vec e_z$，矢势取 $\vec A=\tfrac B2\{-y,x,0\}$，哈密顿量为 $H=(\vec p-e\vec A/c)^2/(2m)$。
+
+（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率；（3）若磁感应强度 $B(t)$ 缓慢变化，讨论粒子的运动变化。
+
+\end{problem}
+
+\begin{solution}
+由于 $z$ 方向为自由匀速直线运动（$H_z=p_z^2/(2m)$，非周期运动），以下讨论垂直于磁场的 $xy$ 平面内的周期运动。在平面极坐标 $\{r,\phi\}$ 下，矢势只有角向分量 $A_\phi=Br/2$，故横向哈密顿量为
+\[H_\perp = \frac{p_r^2}{2m}+\frac{1}{2m}\left(\frac{p_\phi}{r}-\frac{eB}{2c}r\right)^2 = \frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}+\frac12m\omega_L^2r^2-\omega_L p_\phi,\]
+其中 $\omega_L=\dfrac{eB}{2mc}$ 为拉莫尔频率，回旋角频率为 $\omega_c=2|\omega_L|=\dfrac{|eB|}{mc}$。
+
+\textbf{（1）作用-角变量。}
+
+显然 $\phi$ 为循环坐标，角向作用变量为
+\[J_\phi = \frac{1}{2\pi}\int_0^{2\pi}p_\phi\,\dd\phi = p_\phi.\]
+注意到 $H_\perp$ 与例题17-12中的哈密顿量形式完全相同（只需将 $\omega$ 换为 $|\omega_L|$、$\Omega$ 换为 $-\omega_L$）。直接沿用例题17-12的积分结果（令 $u=r^2$），径向作用变量为
+\[J_r = \frac{E_\perp+\omega_L J_\phi}{2|\omega_L|}-\frac{|J_\phi|}{2},\]
+其中 $E_\perp$ 为横向动能。反解出用作用变量表示的横向哈密顿量：
+\[\boxed{H_\perp(J_r,J_\phi) = |\omega_L|(2J_r+|J_\phi|)-\omega_L J_\phi = \frac{|eB|}{2mc}\bigl(2J_r+|J_\phi|-\mathrm{sgn}(eB)\,J_\phi\bigr).}\]
+相应的角变量为
+\[\theta_r = \frac{\partial W}{\partial J_r},\qquad \theta_\phi = \frac{\partial W}{\partial J_\phi},\]
+其中 $W(r,\phi;J_r,J_\phi)=J_\phi\phi+\int_{r_1}^r p_r\,\dd r'$（$r_1,r_2$ 为径向转折点）。具体地，若记粒子圆轨道的回旋半径为 $r_c$、引导中心到原点的距离为 $R$，则可验证 $J_\phi=\dfrac{eB}{2c}(R^2-r_c^2)$，且回旋运动能量满足 $E_\perp=\omega_c J_c$（$J_c=\dfrac{eB}{2c}r_c^2\,\mathrm{sgn}(eB)=\dfrac{m\omega_c r_c^2}{2}$）。当 $eBJ_\phi>0$（轨道不包围原点）时 $J_r=J_c$；当 $eBJ_\phi<0$（轨道包围原点）时 $J_r=J_c-|J_\phi|$。
+
+\textbf{（2）周期运动的频率。}
+
+由 $\omega_i=\partial H_\perp/\partial J_i$ 求得：
+\[\boxed{\omega_r = \frac{|eB|}{mc} = \omega_c,\qquad \omega_\phi = \begin{cases} 0, & eBJ_\phi > 0\;\mbox{（轨道不包围原点）}, \\[4pt] -\mathrm{sgn}(eB)\,\omega_c, & eBJ_\phi < 0\;\mbox{（轨道包围原点）}. \end{cases}}\]
+两种情形下粒子在平面内均以回旋频率 $\omega_c=|eB|/(mc)$ 做闭合圆周运动。
+
+\textbf{（3）磁感应强度 $B(t)$ 缓慢变化时粒子运动的变化。}
+
+当 $B(t)$ 随时间缓慢变化（$|\dot B|/|B|\ll\omega_c$）时，作用变量 $J_r$、$J_\phi$ 以及回旋作用变量 $J_c=E_\perp/\omega_c$ 均为绝热不变量。由此立即得到以下物理量的演化规律：
+\begin{itemize}
+\item \textbf{横向动能与磁矩：}$E_\perp=\omega_c J_c\propto |B(t)|$，即粒子轨道磁矩 $\mu=\dfrac{E_\perp}{|B|}=\dfrac{|e|}{mc}J_c$ 为绝热不变量；横向速率 $v_\perp\propto |B|^{1/2}$。
+\item \textbf{回旋半径与磁通量：}由 $r_c=\dfrac{v_\perp}{\omega_c}=\sqrt{\dfrac{2cJ_c}{|eB|}}\propto |B|^{-1/2}$，轨道所包围的磁通量 $\Phi_c=\pi r_c^2 B=\pm\dfrac{2\pi cJ_c}{e}$ 保持不变。
+\item \textbf{引导中心距离：}由于 $J_\phi=\dfrac{eB}{2c}(R^2-r_c^2)$ 与 $\dfrac{eB}{2c}r_c^2$ 均近似不变，引导中心到原点的距离也满足 $R\propto |B|^{-1/2}$。
+\end{itemize}
+因此，若磁场缓慢增强，粒子的回旋频率增大、速率增大，而回旋半径和引导中心到原点的距离按 $|B|^{-1/2}$ 缓慢收缩（磁压缩/绝热加速）；反之，若磁场缓慢减弱，则轨道半径扩大、粒子速率降低。$z$ 方向动量 $p_z$ 不受影响，保持匀速运动。
+\end{solution}
+
+% PDF page 365
+
+\begin{problem}{习题 17-9}{hw-17-9}
+
+若恒星的质量缓慢减少，分析行星运动的变化。
+
+\end{problem}
+
+\begin{solution}
+设恒星质量 $M(t)$ 随时间缓慢减少（$\dot M<0$，且 $|\dot M|/M\ll\omega_r$），行星质量为 $m$（$m\ll M$）。忽略恒星反冲，行星在引力耦合参数 $\alpha(t)=GmM(t)$ 缓慢减小的开普勒势场 $V(r,t)=-\alpha(t)/r$ 中运动。
+
+由例题17-8，三维开普勒有界运动的三个作用变量分别为
+\[J_\phi = L_z,\qquad J_\theta = L-|L_z|,\qquad J_r = \alpha(t)\sqrt{\frac{m}{2|E|}}-L.\]
+当 $\alpha(t)$ 缓慢变化时，这三个作用变量均为绝热不变量。由此逐项分析行星轨道要素的演化：
+
+\begin{itemize}
+\item \textbf{角动量与轨道平面：}因为 $J_\phi$ 与 $J_\theta$ 守恒，所以 $L_z=J_\phi$ 与总角动量 $L=J_\theta+|J_\phi|$ 保持不变（中心力场中二者甚至严格守恒）。因此行星的轨道平面和角动量大小不发生改变。
+
+\item \textbf{偏心率（轨道形状）：}记绝热不变量常数 $C=J_r+L=\alpha(t)\sqrt{\dfrac{m}{2|E|}}$。椭圆轨道的偏心率为
+\[e = \sqrt{1+\frac{2EL^2}{m\alpha^2}} = \sqrt{1-\frac{L^2}{\alpha^2 m/(2|E|)}} = \sqrt{1-\frac{L^2}{C^2}} = \text{const}.\]
+可见行星轨道的偏心率近似不变，即轨道保持几何相似。
+
+\item \textbf{半长轴（轨道大小）：}
+\[a = \frac{\alpha(t)}{2|E(t)|} = \frac{C^2}{m\alpha(t)} = \frac{C^2}{Gm^2 M(t)} \propto \frac{1}{M(t)}.\]
+随着恒星质量 $M(t)$ 缓慢减少，行星轨道半长轴 $a$ 按 $M^{-1}$ 缓慢增大（轨道向外膨胀）。
+
+\item \textbf{能量与轨道周期：}
+\[E(t) = -|E(t)| = -\frac{m\alpha^2(t)}{2C^2} \propto -M^2(t),\]
+\[\omega_r(t) = \frac{m\alpha^2(t)}{C^3} \propto M^2(t),\qquad T(t) = \frac{2\pi}{\omega_r(t)} \propto \frac{1}{M^2(t)}.\]
+（验算开普勒第三定律：$T^2\propto a^3/M\propto M^{-3}/M=M^{-4}\implies T\propto M^{-2}$，完全一致。）
+\end{itemize}
+
+\textbf{总结：}当恒星质量缓慢减少时，行星轨道保持原平面且偏心率不变，同时按 $a\propto M^{-1}$ 缓慢向外膨胀，束缚能 $|E|\propto M^2$ 减小，公转周期按 $T\propto M^{-2}$ 逐渐变长（若恒星质量减少到接近零，行星最终将摆脱引力束缚，但整个缓慢演化过程中 $e$ 始终近似维持初值）。
+\end{solution}

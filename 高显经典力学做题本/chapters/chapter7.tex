@@ -1,0 +1,397 @@
+\chapter{达朗贝尔原理}
+\section{正文例题}
+% Source PDF pages: [130, 131]
+\begin{problem}{例题 7-1}{ex-7-1}
+如图所示，四根长度同为 $l$ 的硬杆用无摩擦的铰链连接，系统的位形由广义坐标 $\theta$ 完全确定。左右方向受到力 $F_1$ 的挤压，上下方向受到力 $F_2$ 的挤压。用虚功原理求系统的平衡位形。
+\begin{center}\input{figures/chapter7/fig_ex_7_1.tex}\end{center}
+\end{problem}
+\begin{solution}
+以菱形中心 $O$ 为原点建立平面直角坐标系，$x$ 轴水平向右（沿 $AB$ 方向），$y$ 轴竖直向上（沿 $DC$ 方向）。由题图可知，广义坐标 $\theta$ 为硬杆 $AC$ 与水平对角线 $AB$ 之间的夹角（$0 < \theta < \frac{\pi}{2}$）。
+
+四个铰链 $A, B, C, D$ 的坐标分别为
+\[
+\begin{aligned}
+x_A &= -l\cos\theta, & y_A &= 0,\\
+x_B &= l\cos\theta,  & y_B &= 0,\\
+x_C &= 0,            & y_C &= l\sin\theta,\\
+x_D &= 0,            & y_D &= -l\sin\theta.
+\end{aligned}
+\]
+当广义坐标发生虚变动 $\delta\theta$ 时，各铰链的虚位移为
+\[
+\begin{aligned}
+\delta x_A &= l\sin\theta\,\delta\theta,  & \delta y_A &= 0,\\
+\delta x_B &= -l\sin\theta\,\delta\theta, & \delta y_B &= 0,\\
+\delta x_C &= 0,                          & \delta y_C &= l\cos\theta\,\delta\theta,\\
+\delta x_D &= 0,                          & \delta y_D &= -l\cos\theta\,\delta\theta.
+\end{aligned}
+\]
+
+系统由刚性轻杆和无摩擦铰链构成，所有内部约束力均为理想约束力，虚功之和为零。作用在四个顶点上的主动力分别为
+\[
+\vec{F}_A = (F_1,\,0),\quad \vec{F}_B = (-F_1,\,0),\quad \vec{F}_C = (0,\,-F_2),\quad \vec{F}_D = (0,\,F_2).
+\]
+因此主动力所作的总虚功为
+\[
+\begin{aligned}
+\delta W &= \vec{F}_A\cdot\delta\vec{r}_A + \vec{F}_B\cdot\delta\vec{r}_B + \vec{F}_C\cdot\delta\vec{r}_C + \vec{F}_D\cdot\delta\vec{r}_D\\
+&= F_1(l\sin\theta\,\delta\theta) + (-F_1)(-l\sin\theta\,\delta\theta) + (-F_2)(l\cos\theta\,\delta\theta) + F_2(-l\cos\theta\,\delta\theta)\\
+&= 2l\left(F_1\sin\theta - F_2\cos\theta\right)\delta\theta.
+\end{aligned}
+\]
+相应的广义力为
+\[
+Q_\theta = 2l\left(F_1\sin\theta - F_2\cos\theta\right).
+\]
+
+根据虚功原理，系统处于平衡状态的充要条件是对任意虚位移 $\delta\theta$ 均有 $\delta W = 0$，即 $Q_\theta = 0$：
+\[
+F_1\sin\theta - F_2\cos\theta = 0 \implies \tan\theta = \frac{F_2}{F_1}.
+\]
+于是系统的平衡位形为
+\[
+\boxed{\theta = \arctan\frac{F_2}{F_1} \qquad \left(0 < \theta < \frac{\pi}{2}\right).}
+\]
+
+\textbf{讨论}：对应的势能函数（满足 $Q_\theta = -\frac{\mathrm{d}V}{\mathrm{d}\theta}$）为 $V(\theta) = 2l(F_1\cos\theta + F_2\sin\theta)$。在平衡位形处，
+\[
+\frac{\mathrm{d}^2 V}{\mathrm{d}\theta^2} = -2l\left(F_1\cos\theta + F_2\sin\theta\right) = -2l\sqrt{F_1^2 + F_2^2} < 0 \qquad (F_1, F_2 > 0),
+\]
+故当 $F_1, F_2$ 为恒定大小的挤压力时，该平衡位形是\textbf{不稳定平衡}：若 $\theta$ 略大于平衡值，$F_1$ 的作用占优，菱形将沿水平方向被压扁至竖直直线（$\theta \to \frac{\pi}{2}$）；若 $\theta$ 略小于平衡值，$F_2$ 的作用占优，菱形将沿竖直方向被压扁至水平直线（$\theta \to 0$）。反之，若两力均为拉力，则该位形为稳定平衡。
+\end{solution}
+
+% Source PDF pages: [134]
+\begin{problem}{例题 7-2}{ex-7-2}
+如图所示，一质量为 $m$ 的滑块沿倾角为 $\theta$ 的固定光滑斜面下滑。重力为主动力，取沿斜面向下的坐标 $x$ 和垂直斜面向上的坐标 $y$，用约尔当原理求滑块的运动方程。
+\begin{center}\input{figures/chapter7/fig_ex_7_2.tex}\end{center}
+\end{problem}
+\begin{solution}
+按题图建立坐标系，$x$ 轴沿斜面向下，$y$ 轴垂直斜面向上。滑块受到的主动力为重力 $\vec{F} = m\vec{g}$，在该坐标系下的分量为
+\[
+F_x = mg\sin\theta, \qquad F_y = -mg\cos\theta.
+\]
+滑块的加速度为 $\vec{a} = (\ddot{x},\,\ddot{y})$。
+
+约尔当原理（微分变分原理）表述为：对于理想约束系统，在真实运动中，任意保持时刻 $t$ 与位形 $\vec{r}$ 不变、仅对速度作符合约束的变分 $\delta\vec{v}$ 时，有
+\[
+\left(\vec{F} - m\vec{a}\right)\cdot\delta\vec{v} = 0.
+\]
+滑块沿斜面运动的完整约束方程为
+\[
+y = 0.
+\]
+对时间求导得速度约束方程 $\dot{y} = 0$，因此在固定位形和时刻下，容许的速度变分满足
+\[
+\delta\dot{y} = 0,
+\]
+而 $\delta\dot{x}$ 是完全独立的任意变分。
+
+将各分量代入约尔当原理：
+\[
+\left(mg\sin\theta - m\ddot{x}\right)\delta\dot{x} + \left(-mg\cos\theta - m\ddot{y}\right)\delta\dot{y} = 0.
+\]
+利用 $\delta\dot{y} = 0$，上式化简为
+\[
+\left(mg\sin\theta - m\ddot{x}\right)\delta\dot{x} = 0.
+\]
+由于 $\delta\dot{x}$ 任意，其系数必为零，即
+\[
+mg\sin\theta - m\ddot{x} = 0 \implies \ddot{x} = g\sin\theta.
+\]
+结合约束方程，滑块的运动方程为
+\[
+\boxed{\ddot{x} = g\sin\theta, \qquad y = 0.}
+\]
+若给定初始条件 $x(0) = x_0$、$\dot{x}(0) = v_0$，积分即得 $x(t) = x_0 + v_0 t + \frac{1}{2}g\sin\theta\,t^2$。
+\end{solution}
+
+% Source PDF pages: [135]
+\begin{problem}{例题 7-3}{ex-7-3}
+考虑重力场中的自由落体粒子，重力为主动力。取直角坐标，$x$ 方向为水平方向，$z$ 方向竖直向上。用高斯最小约束原理求粒子的运动方程。
+\end{problem}
+\begin{solution}
+设自由落体粒子的质量为 $m$，在直角坐标系 $(x, y, z)$ 中（$x$、$y$ 为水平方向，$z$ 方向竖直向上），粒子受到的主动力（重力）为
+\[
+\vec{F} = (0,\,0,\,-mg),
+\]
+其加速度为
+\[
+\vec{a} = (\ddot{x},\,\ddot{y},\,\ddot{z}).
+\]
+
+高斯最小约束原理指出：在所有满足约束条件的可能加速度中，真实运动所对应的加速度使约束量（高斯约束）
+\[
+Z = \frac{1}{2m}\left(\vec{F} - m\vec{a}\right)^2 = \frac{m}{2}\left(\vec{a} - \frac{\vec{F}}{m}\right)^2
+\]
+取极小值（此处保持时刻 $t$、位置 $\vec{r}$ 和速度 $\vec{v}$ 不变，仅对加速度变分）。
+
+代入 $\vec{F}$ 与 $\vec{a}$ 的分量，得
+\[
+Z = \frac{1}{2m}\left[\left(-m\ddot{x}\right)^2 + \left(-m\ddot{y}\right)^2 + \left(-mg - m\ddot{z}\right)^2\right]
+= \frac{m}{2}\left[\ddot{x}^2 + \ddot{y}^2 + \left(\ddot{z} + g\right)^2\right].
+\]
+（若仅在 $x$-$z$ 平面内考虑二维自由落体，则去掉 $\ddot{y}^2$ 项即可。）
+
+由于粒子为自由粒子，不存在任何约束，加速度分量 $\ddot{x}, \ddot{y}, \ddot{z}$ 彼此独立且可任意取值。令 $Z$ 对各加速度分量的偏导数为零：
+\[
+\frac{\partial Z}{\partial \ddot{x}} = m\ddot{x} = 0,\qquad
+\frac{\partial Z}{\partial \ddot{y}} = m\ddot{y} = 0,\qquad
+\frac{\partial Z}{\partial \ddot{z}} = m\left(\ddot{z} + g\right) = 0.
+\]
+又因 $Z$ 是各平方项的加权和且 $m > 0$，上述驻点确实对应全局极小值 $Z_{\min} = 0$。于是得到自由落体粒子的运动方程：
+\[
+\boxed{\ddot{x} = 0, \qquad \ddot{y} = 0, \qquad \ddot{z} = -g.}
+\]
+\end{solution}
+
+\section{课后习题}
+% Source PDF pages: [135]
+\begin{problem}{习题 7-1}{hw-7-1}
+如图所示，半径为 $R$ 的光滑半球形碗固定于桌面上，长为 $l$（$2R<l<4R$）的筷子放在碗中，一端在碗外。用虚功原理求筷子静止时位于碗内部分的长度 $a$。
+\begin{center}\input{figures/chapter7/fig_hw_7_1.tex}\end{center}
+\end{problem}
+\begin{solution}
+设碗口圆心为 $O$，建立竖直平面内的直角坐标系：$x$ 轴水平向右指向筷子与碗沿的接触点 $B(R,0)$，$y$ 轴竖直向上。记筷子与水平方向的夹角为 $\alpha$（$0 < \alpha < \frac{\pi}{2}$），筷子下端与碗内壁的接触点为 $A$，碗外端点为 $C$，总长度 $AC = l$，碗内部分长度 $AB = a$。
+
+在等腰三角形 $\triangle OAB$ 中，$OA = OB = R$，底角 $\angle OAB = \angle OBA = \alpha$，由几何关系得
+\[
+a = 2R\cos\alpha.
+\]
+因此下端 $A$ 点的纵坐标为
+\[
+y_A = y_B - a\sin\alpha = -2R\cos\alpha\sin\alpha = -R\sin 2\alpha.
+\]
+筷子为均匀细杆，质心 $G$ 距 $A$ 端 $\frac{l}{2}$，其纵坐标为
+\[
+y_G = y_A + \frac{l}{2}\sin\alpha = \frac{l}{2}\sin\alpha - R\sin 2\alpha.
+\]
+
+由于碗面光滑，碗内壁在 $A$ 点和碗沿在 $B$ 点对筷子的支持力均为理想约束力，虚功为零。唯一作虚功的主动力是作用在质心 $G$ 处、竖直向下的重力 $mg$。当 $\alpha$ 发生虚变动 $\delta\alpha$ 时，总虚功为
+\[
+\delta W = -mg\,\delta y_G = -mg\left(\frac{l}{2}\cos\alpha - 2R\cos 2\alpha\right)\delta\alpha.
+\]
+由虚功原理，静止平衡时 $\delta W = 0$，即
+\[
+2R\cos 2\alpha - \frac{l}{2}\cos\alpha = 0.
+\]
+利用倍角公式 $\cos 2\alpha = 2\cos^2\alpha - 1$，整理得
+\[
+8R\cos^2\alpha - l\cos\alpha - 4R = 0.
+\]
+将 $\cos\alpha = \frac{a}{2R}$ 代入上式：
+\[
+8R\left(\frac{a}{2R}\right)^2 - l\left(\frac{a}{2R}\right) - 4R = 0
+\implies 4a^2 - la - 8R^2 = 0.
+\]
+解此一元二次方程得
+\[
+a = \frac{l \pm \sqrt{l^2 + 128R^2}}{8}.
+\]
+由于长度 $a > 0$ 且 $\sqrt{l^2 + 128R^2} > l$，舍去负根，得
+\[
+\boxed{a = \frac{l + \sqrt{l^2 + 128R^2}}{8}.}
+\]
+
+\textbf{讨论}：在题目条件 $2R < l < 4R$ 下，
+\[
+a < 2R \iff \sqrt{l^2 + 128R^2} < 16R - l \iff 32Rl < 128R^2 \iff l < 4R,
+\]
+且由 $4(l/2)^2 - l(l/2) - 8R^2 = \frac{l^2}{2} - 8R^2 < 0$ 可知 $a > \frac{l}{2}$（质心位于碗内，不致翻出），又由 $4l^2 - l^2 - 8R^2 = 3l^2 - 8R^2 > 0$ 可知 $a < l$（一端确实在碗外）。此外，在平衡位形处
+\[
+\frac{\mathrm{d}^2 y_G}{\mathrm{d}\alpha^2} = -\frac{l}{2}\sin\alpha + 4R\sin 2\alpha = \sin\alpha\left(4a - \frac{l}{2}\right) > 0,
+\]
+说明质心高度取极小值，该静止位形为稳定平衡。
+\end{solution}
+
+% Source PDF pages: [135, 34]
+\begin{problem}{习题 7-2}{hw-7-2}
+用达朗贝尔原理导出如图所示平面双摆的运动方程。两根无质量摆杆长分别为 $l_1,l_2$，摆球质量分别为 $m_1,m_2$，摆角 $\theta_1,\theta_2$ 均相对竖直向下方向定义。
+\begin{center}\input{figures/chapter7/fig_hw_7_2.tex}\end{center}
+\end{problem}
+\begin{solution}
+按题图以悬点 $O$ 为原点建立平面直角坐标系，$x$ 轴水平向右，$y$ 轴竖直向上。选取两个广义坐标 $\theta_1, \theta_2$，分别表示两根摆杆相对竖直向下方向逆时针偏转的角度。
+
+两摆球的位置坐标为
+\[
+\begin{cases}
+x_1 = l_1\sin\theta_1, & y_1 = -l_1\cos\theta_1,\\
+x_2 = l_1\sin\theta_1 + l_2\sin\theta_2, & y_2 = -l_1\cos\theta_1 - l_2\cos\theta_2.
+\end{cases}
+\]
+相应的虚位移为
+\[
+\begin{cases}
+\delta x_1 = l_1\cos\theta_1\,\delta\theta_1, & \delta y_1 = l_1\sin\theta_1\,\delta\theta_1,\\
+\delta x_2 = l_1\cos\theta_1\,\delta\theta_1 + l_2\cos\theta_2\,\delta\theta_2, & \delta y_2 = l_1\sin\theta_1\,\delta\theta_1 + l_2\sin\theta_2\,\delta\theta_2.
+\end{cases}
+\]
+对时间求二阶导数，得两摆球的加速度分量：
+\[
+\begin{aligned}
+\ddot{x}_1 &= l_1\ddot{\theta}_1\cos\theta_1 - l_1\dot{\theta}_1^2\sin\theta_1,\\
+\ddot{y}_1 &= l_1\ddot{\theta}_1\sin\theta_1 + l_1\dot{\theta}_1^2\cos\theta_1,\\
+\ddot{x}_2 &= l_1\ddot{\theta}_1\cos\theta_1 - l_1\dot{\theta}_1^2\sin\theta_1 + l_2\ddot{\theta}_2\cos\theta_2 - l_2\dot{\theta}_2^2\sin\theta_2,\\
+\ddot{y}_2 &= l_1\ddot{\theta}_1\sin\theta_1 + l_1\dot{\theta}_1^2\cos\theta_1 + l_2\ddot{\theta}_2\sin\theta_2 + l_2\dot{\theta}_2^2\cos\theta_2.
+\end{aligned}
+\]
+
+系统所受主动力为两摆球的重力：$\vec{F}_1 = (0,\,-m_1 g)$，$\vec{F}_2 = (0,\,-m_2 g)$；摆杆提供的约束力为理想约束力。由达朗贝尔原理：
+\[
+\left(\vec{F}_1 - m_1\vec{a}_1\right)\cdot\delta\vec{r}_1 + \left(\vec{F}_2 - m_2\vec{a}_2\right)\cdot\delta\vec{r}_2 = 0.
+\]
+由于 $\delta\theta_1$ 与 $\delta\theta_2$ 相互独立，它们的系数必须分别等于零。
+
+\textbf{1. $\delta\theta_1$ 的系数}：注意到 $\frac{\partial\vec{r}_1}{\partial\theta_1} = \frac{\partial\vec{r}_2}{\partial\theta_1} = l_1(\cos\theta_1,\,\sin\theta_1)$，故
+\[
+\begin{aligned}
+\vec{F}_1\cdot\frac{\partial\vec{r}_1}{\partial\theta_1} + \vec{F}_2\cdot\frac{\partial\vec{r}_2}{\partial\theta_1} &= -(m_1 + m_2)gl_1\sin\theta_1,\\
+\vec{a}_1\cdot\frac{\partial\vec{r}_1}{\partial\theta_1} &= l_1^2\ddot{\theta}_1,\\
+\vec{a}_2\cdot\frac{\partial\vec{r}_2}{\partial\theta_1} &= l_1^2\ddot{\theta}_1 + l_1 l_2\ddot{\theta}_2\left(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\right)\\
+&\quad + l_1 l_2\dot{\theta}_2^2\left(\sin\theta_1\cos\theta_2 - \cos\theta_1\sin\theta_2\right)\\
+&= l_1^2\ddot{\theta}_1 + l_1 l_2\ddot{\theta}_2\cos(\theta_1 - \theta_2) + l_1 l_2\dot{\theta}_2^2\sin(\theta_1 - \theta_2).
+\end{aligned}
+\]
+代入达朗贝尔原理并令 $\delta\theta_1$ 的系数为零，再两边同除以 $l_1$，得
+\[
+(m_1 + m_2)l_1\ddot{\theta}_1 + m_2 l_2\ddot{\theta}_2\cos(\theta_1 - \theta_2) + m_2 l_2\dot{\theta}_2^2\sin(\theta_1 - \theta_2) + (m_1 + m_2)g\sin\theta_1 = 0.
+\]
+
+\textbf{2. $\delta\theta_2$ 的系数}：注意到 $\frac{\partial\vec{r}_1}{\partial\theta_2} = \vec{0}$，$\frac{\partial\vec{r}_2}{\partial\theta_2} = l_2(\cos\theta_2,\,\sin\theta_2)$，故
+\[
+\begin{aligned}
+\vec{F}_2\cdot\frac{\partial\vec{r}_2}{\partial\theta_2} &= -m_2 gl_2\sin\theta_2,\\
+\vec{a}_2\cdot\frac{\partial\vec{r}_2}{\partial\theta_2} &= l_2^2\ddot{\theta}_2 + l_1 l_2\ddot{\theta}_1\left(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\right)\\
+&\quad + l_1 l_2\dot{\theta}_1^2\left(\cos\theta_1\sin\theta_2 - \sin\theta_1\cos\theta_2\right)\\
+&= l_2^2\ddot{\theta}_2 + l_1 l_2\ddot{\theta}_1\cos(\theta_1 - \theta_2) - l_1 l_2\dot{\theta}_1^2\sin(\theta_1 - \theta_2).
+\end{aligned}
+\]
+代入达朗贝尔原理并令 $\delta\theta_2$ 的系数为零，再两边同除以 $m_2 l_2$，得
+\[
+l_2\ddot{\theta}_2 + l_1\ddot{\theta}_1\cos(\theta_1 - \theta_2) - l_1\dot{\theta}_1^2\sin(\theta_1 - \theta_2) + g\sin\theta_2 = 0.
+\]
+
+综上，平面双摆的运动方程为
+\[
+\boxed{
+\begin{aligned}
+(m_1 + m_2)l_1\ddot{\theta}_1 + m_2 l_2\ddot{\theta}_2\cos(\theta_1 - \theta_2) + m_2 l_2\dot{\theta}_2^2\sin(\theta_1 - \theta_2) + (m_1 + m_2)g\sin\theta_1 &= 0,\\
+l_2\ddot{\theta}_2 + l_1\ddot{\theta}_1\cos(\theta_1 - \theta_2) - l_1\dot{\theta}_1^2\sin(\theta_1 - \theta_2) + g\sin\theta_2 &= 0.
+\end{aligned}
+}
+\]
+\end{solution}
+
+% Source PDF pages: [135, 82]
+\begin{problem}{习题 7-3}{hw-7-3}
+用达朗贝尔原理导出习题 4-5 中系统的运动方程：半径为 $R$ 的圆环固定于竖直平面内，两个质量均为 $m$ 的小球由自由长度为 $l$ 的无质量弹簧连接，小球可沿圆环无摩擦滑动（弹簧劲度系数记为 $k$）。
+\end{problem}
+\begin{solution}
+以圆环中心 $O$ 为原点建立竖直平面内的直角坐标系，$x$ 轴水平向右，$y$ 轴竖直向上。选取两小球相对竖直向下方向逆时针偏转的极角 $\theta_1, \theta_2$ 为广义坐标。
+
+两小球的位置矢量为
+\[
+\vec{r}_1 = R(\sin\theta_1,\,-\cos\theta_1),\qquad \vec{r}_2 = R(\sin\theta_2,\,-\cos\theta_2).
+\]
+相应的虚位移与加速度分别为（$i = 1, 2$）
+\[
+\delta\vec{r}_i = R(\cos\theta_i,\,\sin\theta_i)\,\delta\theta_i,\qquad
+\vec{a}_i = R\ddot{\theta}_i(\cos\theta_i,\,\sin\theta_i) - R\dot{\theta}_i^2(\sin\theta_i,\,-\cos\theta_i).
+\]
+因此惯性力所作的虚功为
+\[
+-m\vec{a}_1\cdot\delta\vec{r}_1 - m\vec{a}_2\cdot\delta\vec{r}_2 = -mR^2\ddot{\theta}_1\,\delta\theta_1 - mR^2\ddot{\theta}_2\,\delta\theta_2.
+\]
+
+系统所受的主动力包括重力和弹簧弹力（光滑圆环提供的法向约束力为理想约束力，虚功为零）：
+\begin{enumerate}
+\item \textbf{重力虚功}：$\vec{F}_{i,\mathrm{g}} = (0,\,-mg)$，故
+\[
+\delta W_{\mathrm{g}} = \vec{F}_{1,\mathrm{g}}\cdot\delta\vec{r}_1 + \vec{F}_{2,\mathrm{g}}\cdot\delta\vec{r}_2 = -mgR\sin\theta_1\,\delta\theta_1 - mgR\sin\theta_2\,\delta\theta_2.
+\]
+\item \textbf{弹簧弹力虚功}：两球之间的弦长为
+\[
+d = |\vec{r}_1 - \vec{r}_2| = \sqrt{2R^2\left[1 - \cos(\theta_1 - \theta_2)\right]} = 2R\left|\sin\frac{\theta_1 - \theta_2}{2}\right|.
+\]
+弹簧对球 1 和球 2 的弹力分别为
+\[
+\vec{F}_{1,\mathrm{s}} = -k(d - l)\frac{\vec{r}_1 - \vec{r}_2}{d},\qquad \vec{F}_{2,\mathrm{s}} = -\vec{F}_{1,\mathrm{s}}.
+\]
+因此弹力所作的总虚功为
+\[
+\delta W_{\mathrm{s}} = \vec{F}_{1,\mathrm{s}}\cdot\left(\delta\vec{r}_1 - \delta\vec{r}_2\right) = -k(d - l)\,\delta d.
+\]
+由 $d^2 = 2R^2[1 - \cos(\theta_1 - \theta_2)]$ 变分可得
+\[
+\delta d = \frac{R^2\sin(\theta_1 - \theta_2)}{d}\left(\delta\theta_1 - \delta\theta_2\right),
+\]
+故
+\[
+\delta W_{\mathrm{s}} = -kR^2\left(1 - \frac{l}{d}\right)\sin(\theta_1 - \theta_2)\left(\delta\theta_1 - \delta\theta_2\right).
+\]
+\end{enumerate}
+
+由达朗贝尔原理 $\delta W_{\mathrm{g}} + \delta W_{\mathrm{s}} - m\vec{a}_1\cdot\delta\vec{r}_1 - m\vec{a}_2\cdot\delta\vec{r}_2 = 0$，整理得
+\[
+\begin{aligned}
+&\left[-mR^2\ddot{\theta}_1 - mgR\sin\theta_1 - kR^2\left(1 - \frac{l}{d}\right)\sin(\theta_1 - \theta_2)\right]\delta\theta_1\\
+&\quad + \left[-mR^2\ddot{\theta}_2 - mgR\sin\theta_2 + kR^2\left(1 - \frac{l}{d}\right)\sin(\theta_1 - \theta_2)\right]\delta\theta_2 = 0.
+\end{aligned}
+\]
+由于 $\delta\theta_1, \delta\theta_2$ 相互独立，两项系数分别等于零。两边同除以 $mR^2$，得一般运动方程：
+\[
+\begin{cases}
+\ddot{\theta}_1 = -\dfrac{g}{R}\sin\theta_1 - \dfrac{k}{m}\left(1 - \dfrac{l}{d}\right)\sin(\theta_1 - \theta_2),\\[8pt]
+\ddot{\theta}_2 = -\dfrac{g}{R}\sin\theta_2 + \dfrac{k}{m}\left(1 - \dfrac{l}{d}\right)\sin(\theta_1 - \theta_2).
+\end{cases}
+\]
+当两小球不互相穿过、满足 $0 < \theta_1 - \theta_2 < 2\pi$ 时，$d = 2R\sin\frac{\theta_1 - \theta_2}{2} > 0$，从而 $\frac{\sin(\theta_1 - \theta_2)}{d} = \frac{1}{R}\cos\frac{\theta_1 - \theta_2}{2}$。此时运动方程化简为
+\[
+\boxed{
+\begin{aligned}
+\ddot{\theta}_1 &= -\frac{g}{R}\sin\theta_1 - \frac{k}{m}\sin(\theta_1 - \theta_2) + \frac{kl}{mR}\cos\frac{\theta_1 - \theta_2}{2},\\
+\ddot{\theta}_2 &= -\frac{g}{R}\sin\theta_2 + \frac{k}{m}\sin(\theta_1 - \theta_2) - \frac{kl}{mR}\cos\frac{\theta_1 - \theta_2}{2}.
+\end{aligned}
+}
+\]
+
+\textbf{注：}将两式相加得 $\ddot{\theta}_1 + \ddot{\theta}_2 = -\frac{g}{R}(\sin\theta_1 + \sin\theta_2)$，弹簧弹力作为内力相互抵消，与系统总角动量变化率仅由重力外力矩决定的物理结论一致。若采用 $0 < \theta_2 - \theta_1 < 2\pi$ 的编号约定，则 $\cos\frac{\theta_1 - \theta_2}{2}$ 项前符号相应反号，上式含 $d$ 的一般形式不受编号顺序影响。
+\end{solution}
+
+% Source PDF pages: [135]
+\begin{problem}{习题 7-4}{hw-7-4}
+选取合适的坐标，用高斯最小约束原理导出平面单摆的运动方程。
+\end{problem}
+\begin{solution}
+设平面单摆摆长为 $l$、摆球质量为 $m$。以悬点 $O$ 为原点，在摆动所在的竖直平面内选取极坐标 $(r, \theta)$，其中 $\theta$ 为摆线相对竖直向下方向逆时针偏转的角度。记极坐标正交单位矢量为 $(\vec{e}_r, \vec{e}_\theta)$。
+
+摆球所受的主动力为重力 $\vec{F} = m\vec{g}$，在极坐标基下的分解为
+\[
+\vec{F} = mg\cos\theta\,\vec{e}_r - mg\sin\theta\,\vec{e}_\theta.
+\]
+摆球在极坐标中的一般加速度为
+\[
+\vec{a} = \left(\ddot{r} - r\dot{\theta}^2\right)\vec{e}_r + \left(r\ddot{\theta} + 2\dot{r}\dot{\theta}\right)\vec{e}_\theta.
+\]
+单摆的约束条件为 $r = l$，对时间求一阶和二阶导数得 $\dot{r} = 0$、$\ddot{r} = 0$。将其代入加速度表达式，得符合约束的可能加速度：
+\[
+\vec{a} = -l\dot{\theta}^2\,\vec{e}_r + l\ddot{\theta}\,\vec{e}_\theta.
+\]
+
+构造高斯约束量：
+\[
+\begin{aligned}
+Z &= \frac{1}{2m}\left(\vec{F} - m\vec{a}\right)^2\\
+&= \frac{m}{2}\left[\left(g\cos\theta + l\dot{\theta}^2\right)^2 + \left(-g\sin\theta - l\ddot{\theta}\right)^2\right].
+\end{aligned}
+\]
+根据高斯最小约束原理，在固定时刻 $t$、位形 $\theta$ 与速度 $\dot{\theta}$ 的条件下，真实运动使 $Z$ 对可自由变分的加速度 $\ddot{\theta}$ 取极小值。令 $\frac{\partial Z}{\partial \ddot{\theta}} = 0$：
+\[
+\frac{\partial Z}{\partial \ddot{\theta}} = ml\left(g\sin\theta + l\ddot{\theta}\right) = 0.
+\]
+又因 $\frac{\partial^2 Z}{\partial \ddot{\theta}^2} = ml^2 > 0$，确实取得极小值。于是得到平面单摆的运动方程：
+\[
+\boxed{\ddot{\theta} + \frac{g}{l}\sin\theta = 0.}
+\]
+
+\textbf{讨论}：在真实运动处，高斯约束的极小值为 $Z_{\min} = \frac{m}{2}(g\cos\theta + l\dot{\theta}^2)^2 = \frac{T^2}{2m}$，其中 $T = m(g\cos\theta + l\dot{\theta}^2)$ 正是摆线（约束）提供的张力大小。这直观体现了高斯最小约束原理中“真实运动使约束力的平方和最小”的物理意义。
+\end{solution}
