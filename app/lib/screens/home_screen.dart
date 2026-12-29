@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('物理做题本'),
+        title: const Text('物理学考研竞赛做题'),
         actions: [
           IconButton(
             tooltip: widget.isDark ? '切换浅色' : '切换深色',

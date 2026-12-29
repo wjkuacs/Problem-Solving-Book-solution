@@ -28,7 +28,7 @@ class _PhysicsProblemAppState extends State<PhysicsProblemApp> {
   Widget build(BuildContext context) {
     final seed = const Color(0xFF2563EB);
     return MaterialApp(
-      title: '物理做题本',
+      title: '物理学考研竞赛做题',
       debugShowCheckedModeBanner: false,
       themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(

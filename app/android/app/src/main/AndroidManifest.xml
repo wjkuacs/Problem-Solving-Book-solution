@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="physics_problem_book"
+        android:label="物理学考研竞赛做题"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
