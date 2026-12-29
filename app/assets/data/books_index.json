@@ -1,0 +1,26 @@
+{
+  "books": [
+    {
+      "id": "landau_mechanics",
+      "title": "朗道《力学》（第五版）",
+      "author": "朗道、栗弗席兹",
+      "subtitle": "理论物理学教程第一卷 · 全部习题与详细解答",
+      "asset": "assets/data/landau_mechanics.json",
+      "chapterCount": 7,
+      "problemCount": 96,
+      "solvedCount": 96,
+      "figureCount": 23
+    },
+    {
+      "id": "gao_classical_mechanics",
+      "title": "高显《经典力学》",
+      "author": "高显",
+      "subtitle": "第 1–17 章 · 例题与习题详细解答",
+      "asset": "assets/data/gao_classical_mechanics.json",
+      "chapterCount": 17,
+      "problemCount": 329,
+      "solvedCount": 329,
+      "figureCount": 60
+    }
+  ]
+}

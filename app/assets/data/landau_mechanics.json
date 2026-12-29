@@ -1,0 +1,1560 @@
+{
+  "id": "landau_mechanics",
+  "title": "朗道《力学》（第五版）",
+  "author": "朗道、栗弗席兹",
+  "subtitle": "理论物理学教程第一卷 · 全部习题与详细解答",
+  "chapterCount": 7,
+  "problemCount": 96,
+  "solvedCount": 96,
+  "figureCount": 23,
+  "chapters": [
+    {
+      "number": "1",
+      "title": "运动方程",
+      "problemCount": 4,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0001",
+          "index": 1,
+          "chapterNumber": "1",
+          "section": "习题",
+          "label": "§5 习题 1",
+          "title": "平面双摆",
+          "preview": "在均匀重力场（重力加速度为 g）中，试求平面双摆（图 1）的拉格朗日函数。",
+          "statementTex": "在均匀重力场（重力加速度为 $g$）中，试求平面双摆（图 1）的拉格朗日函数。\n\n\n[[FIG:chapter1_fig_1_1|图 1]]\n\n",
+          "solutionTex": "取摆 $l_1$、$l_2$ 分别与竖直向下方向的夹角 $\\varphi_1$、$\\varphi_2$ 作为广义坐标。设坐标原点位于悬挂点 $O$，$x$ 轴水平向右，$y$ 轴竖直向下（势能零点取在 $y=0$）。\n\n质点 $m_1$ 的坐标与速度分量满足\n\\[\nx_1 = l_1\\sin\\varphi_1,\\qquad y_1 = l_1\\cos\\varphi_1,\n\\]\n故其动能与势能为\n\\[\nT_1 = \\frac{1}{2}m_1(\\dot{x}_1^2 + \\dot{y}_1^2) = \\frac{1}{2}m_1 l_1^2 \\dot{\\varphi}_1^2,\\qquad\nU_1 = -m_1 g l_1\\cos\\varphi_1.\n\\]\n\n质点 $m_2$ 的坐标为\n\\[\nx_2 = l_1\\sin\\varphi_1 + l_2\\sin\\varphi_2,\\qquad\ny_2 = l_1\\cos\\varphi_1 + l_2\\cos\\varphi_2.\n\\]\n对时间求导得\n\\[\n\\dot{x}_2 = l_1\\dot{\\varphi}_1\\cos\\varphi_1 + l_2\\dot{\\varphi}_2\\cos\\varphi_2,\\qquad\n\\dot{y}_2 = -l_1\\dot{\\varphi}_1\\sin\\varphi_1 - l_2\\dot{\\varphi}_2\\sin\\varphi_2.\n\\]\n于是速度平方为\n\\[\n\\dot{x}_2^2 + \\dot{y}_2^2\n= l_1^2\\dot{\\varphi}_1^2 + l_2^2\\dot{\\varphi}_2^2\n+ 2l_1l_2\\dot{\\varphi}_1\\dot{\\varphi}_2\\bigl(\\cos\\varphi_1\\cos\\varphi_2 + \\sin\\varphi_1\\sin\\varphi_2\\bigr)\n= l_1^2\\dot{\\varphi}_1^2 + l_2^2\\dot{\\varphi}_2^2\n+ 2l_1l_2\\dot{\\varphi}_1\\dot{\\varphi}_2\\cos(\\varphi_1 - \\varphi_2).\n\\]\n因此质点 $m_2$ 的动能和势能为\n\\[\nT_2 = \\frac{1}{2}m_2\\bigl[l_1^2\\dot{\\varphi}_1^2 + l_2^2\\dot{\\varphi}_2^2 + 2l_1l_2\\dot{\\varphi}_1\\dot{\\varphi}_2\\cos(\\varphi_1 - \\varphi_2)\\bigr],\n\\]\n\\[\nU_2 = -m_2 g(l_1\\cos\\varphi_1 + l_2\\cos\\varphi_2).\n\\]\n\n合并得到系统的拉格朗日函数 $L = (T_1 + T_2) - (U_1 + U_2)$：\n\\[\n\\boxed{\nL = \\frac{m_1 + m_2}{2}l_1^2\\dot{\\varphi}_1^2\n+ \\frac{m_2}{2}l_2^2\\dot{\\varphi}_2^2\n+ m_2 l_1 l_2 \\dot{\\varphi}_1\\dot{\\varphi}_2\\cos(\\varphi_1 - \\varphi_2)\n+ (m_1 + m_2)g l_1\\cos\\varphi_1\n+ m_2 g l_2\\cos\\varphi_2.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_1",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_1.svg",
+              "caption": "图 1"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0002",
+          "index": 2,
+          "chapterNumber": "1",
+          "section": "习题",
+          "label": "§5 习题 2",
+          "title": "悬挂点可水平运动的平面摆",
+          "preview": "在均匀重力场（重力加速度为 g）中，质量为 m_2 的平面摆，其悬挂点（质量为 m_1）可以沿着位于 m_2 运动平面内的水平直线运动（图 2）…",
+          "statementTex": "在均匀重力场（重力加速度为 $g$）中，质量为 $m_2$ 的平面摆，其悬挂点（质量为 $m_1$）可以沿着位于 $m_2$ 运动平面内的水平直线运动（图 2），试求该系统的拉格朗日函数。\n\n\n[[FIG:chapter1_fig_1_2|图 2]]\n\n",
+          "solutionTex": "取悬挂点 $m_1$ 的水平坐标 $x$ 和摆线与竖直向下方向的夹角 $\\varphi$ 为广义坐标。设 $x$ 轴水平向右，$y$ 轴竖直向下（原点位于 $m_1$ 的初始位置，势能零点取在 $y=0$）。\n\n质点 $m_1$ 的动能与势能为\n\\[\nT_1 = \\frac{1}{2}m_1\\dot{x}^2,\\qquad U_1 = 0.\n\\]\n质点 $m_2$ 的笛卡儿坐标为\n\\[\nx_2 = x + l\\sin\\varphi,\\qquad y_2 = l\\cos\\varphi.\n\\]\n对时间求导：\n\\[\n\\dot{x}_2 = \\dot{x} + l\\dot{\\varphi}\\cos\\varphi,\\qquad \\dot{y}_2 = -l\\dot{\\varphi}\\sin\\varphi.\n\\]\n故\n\\[\n\\dot{x}_2^2 + \\dot{y}_2^2 = \\dot{x}^2 + l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi.\n\\]\n质点 $m_2$ 的动能和势能为\n\\[\nT_2 = \\frac{1}{2}m_2\\bigl(\\dot{x}^2 + l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi\\bigr),\\qquad\nU_2 = -m_2 g l\\cos\\varphi.\n\\]\n\n因此系统的拉格朗日函数为\n\\[\n\\boxed{\nL = \\frac{m_1 + m_2}{2}\\dot{x}^2\n+ \\frac{m_2}{2}\\bigl(l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi\\bigr)\n+ m_2 g l\\cos\\varphi.\n}\n\\]\n注意 $x$ 为循环坐标，系统的水平总动量 $p_x = \\partial L/\\partial\\dot{x}$ 守恒。",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_2",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_2.svg",
+              "caption": "图 2"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0003",
+          "index": 3,
+          "chapterNumber": "1",
+          "section": "习题",
+          "label": "§5 习题 3",
+          "title": "悬挂点作圆周运动或振动的平面摆",
+          "preview": "在均匀重力场（重力加速度为 g）中，设有一平面摆，其悬挂点： 沿着竖直圆以定常圆频率 运动（图 3）， 按规律 at 在摆的运动平面内水平振动，…",
+          "statementTex": "在均匀重力场（重力加速度为 $g$）中，设有一平面摆，其悬挂点：\n\\begin{enumerate}\n\\item 沿着竖直圆以定常圆频率 $\\gamma$ 运动（图 3），\n\\item 按规律 $a\\cos\\gamma t$ 在摆的运动平面内水平振动，\n\\item 按规律 $a\\cos\\gamma t$ 竖直振动。\n\\end{enumerate}\n试求该系统的拉格朗日函数。\n\n\n[[FIG:chapter1_fig_1_3|图 3]]\n\n",
+          "solutionTex": "设摆长为 $l$、摆锤质量为 $m$，取摆线与竖直向下方向的夹角 $\\varphi$ 为广义坐标。建立平面直角坐标系，$x$ 轴水平向右，$y$ 轴竖直向下。若悬挂点运动规律为 $(X(t), Y(t))$，则摆锤坐标为\n\\[\nx = X(t) + l\\sin\\varphi,\\qquad y = Y(t) + l\\cos\\varphi,\n\\]\n速度平方为\n\\[\n\\dot{x}^2 + \\dot{y}^2 = \\dot{X}^2 + \\dot{Y}^2 + l^2\\dot{\\varphi}^2 + 2l\\dot{\\varphi}\\bigl(\\dot{X}\\cos\\varphi - \\dot{Y}\\sin\\varphi\\bigr),\n\\]\n势能为 $U = -mgy = -mgY(t) - mgl\\cos\\varphi$。去掉仅依赖时间 $t$ 的项（它们不影响运动方程），拉格朗日函数可统一写为\n\\[\nL = \\frac{ml^2}{2}\\dot{\\varphi}^2 + ml\\dot{\\varphi}\\bigl(\\dot{X}\\cos\\varphi - \\dot{Y}\\sin\\varphi\\bigr) + mgl\\cos\\varphi.\n\\]\n利用全时间导数项可以进一步化简。\n\n\\begin{enumerate}\n\\item 悬挂点沿半径为 $a$ 的竖直圆以角频率 $\\gamma$ 匀速运动，设\n\\[\nX(t) = a\\cos\\gamma t,\\qquad Y(t) = a\\sin\\gamma t.\n\\]\n（若取 $Y(t) = -a\\sin\\gamma t$ 仅改变初相或旋转方向。）求导得\n\\[\n\\dot{X} = -a\\gamma\\sin\\gamma t,\\qquad \\dot{Y} = a\\gamma\\cos\\gamma t.\n\\]\n代入交叉项：\n\\[\n\\dot{X}\\cos\\varphi - \\dot{Y}\\sin\\varphi\n= -a\\gamma\\bigl(\\sin\\gamma t\\cos\\varphi + \\cos\\gamma t\\sin\\varphi\\bigr)\n= -a\\gamma\\sin(\\varphi + \\gamma t).\n\\]\n（若按图 3 取 $X = a\\cos\\gamma t,\\, Y = -a\\sin\\gamma t$，则 $\\dot{X}\\cos\\varphi - \\dot{Y}\\sin\\varphi = -a\\gamma\\sin(\\gamma t - \\varphi) = a\\gamma\\sin(\\varphi - \\gamma t)$。）取与图 3 一致的 $X = a\\cos\\gamma t,\\, Y = -a\\sin\\gamma t$：\n\\[\nml\\dot{\\varphi}\\cdot a\\gamma\\sin(\\varphi - \\gamma t)\n= ml a\\gamma(\\dot{\\varphi} - \\gamma)\\sin(\\varphi - \\gamma t) + ml a\\gamma^2\\sin(\\varphi - \\gamma t).\n\\]\n其中第一项是 $-\\frac{\\mathrm{d}}{\\mathrm{d} t}\\bigl[mla\\gamma\\cos(\\varphi - \\gamma t)\\bigr]$，为全时间导数，略去后得\n\\[\n\\boxed{L = \\frac{ml^2}{2}\\dot{\\varphi}^2 + mla\\gamma^2\\sin(\\varphi - \\gamma t) + mgl\\cos\\varphi.}\n\\]\n（若使用另一种绕行方向 $Y = a\\sin\\gamma t$，则第二项为 $mla\\gamma^2\\cos(\\varphi+\\gamma t)$ 或相应相位平移 $mla\\gamma^2\\sin(\\varphi+\\gamma t)$ 的写法，即若取 $X=a\\sin\\gamma t,\\,Y=-a\\cos\\gamma t$，则得 $L=\\frac{ml^2}{2}\\dot\\varphi^2 + mla\\gamma^2\\cos(\\varphi-\\gamma t) + mgl\\cos\\varphi$。）\n\n\\item 悬挂点水平振动：$X(t) = a\\cos\\gamma t,\\, Y(t) = 0$。则 $\\dot{X} = -a\\gamma\\sin\\gamma t$，交叉项为\n\\[\n-mla\\gamma\\dot{\\varphi}\\sin\\gamma t\\cos\\varphi\n= -\\frac{\\mathrm{d}}{\\mathrm{d} t}\\bigl(mla\\gamma\\sin\\gamma t\\sin\\varphi\\bigr) + mla\\gamma^2\\cos\\gamma t\\sin\\varphi.\n\\]\n略去全时间导数项得\n\\[\n\\boxed{L = \\frac{ml^2}{2}\\dot{\\varphi}^2 + mla\\gamma^2\\cos\\gamma t\\sin\\varphi + mgl\\cos\\varphi.}\n\\]\n\n\\item 悬挂点竖直振动：$X(t) = 0,\\, Y(t) = a\\cos\\gamma t$。则 $\\dot{Y} = -a\\gamma\\sin\\gamma t$，交叉项为\n\\[\nmla\\gamma\\dot{\\varphi}\\sin\\gamma t\\sin\\varphi\n= -\\frac{\\mathrm{d}}{\\mathrm{d} t}\\bigl(mla\\gamma\\sin\\gamma t\\cos\\varphi\\bigr) + mla\\gamma^2\\cos\\gamma t\\cos\\varphi.\n\\]\n略去全时间导数项得\n\\[\n\\boxed{L = \\frac{ml^2}{2}\\dot{\\varphi}^2 + mla\\gamma^2\\cos\\gamma t\\cos\\varphi + mgl\\cos\\varphi.}\n\\]\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_3",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_3.svg",
+              "caption": "图 3"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0004",
+          "index": 4,
+          "chapterNumber": "1",
+          "section": "习题",
+          "label": "§5 习题 4",
+          "title": "转动菱形连杆系统",
+          "preview": "在均匀重力场（重力加速度为 g）中，在图 4 所示的力学系统中，质点 m_2 沿着竖直轴运动，整个系统以常角速度 绕该轴转动，试求该系统的拉格朗…",
+          "statementTex": "在均匀重力场（重力加速度为 $g$）中，在图 4 所示的力学系统中，质点 $m_2$ 沿着竖直轴运动，整个系统以常角速度 $\\Omega$ 绕该轴转动，试求该系统的拉格朗日函数。\n\n\n[[FIG:chapter1_fig_1_4|图 4]]\n\n",
+          "solutionTex": "如图 4 所示，菱形四根轻杆长度均为 $a$，上端点 $A$ 固定在竖直轴上，两侧各有一个质量为 $m_1$ 的质点，下端点挂有质量为 $m_2$ 的质点，整个系统绕竖直轴以恒定角速度 $\\Omega$ 转动。\n\n取连杆与竖直轴的夹角 $\\theta$ 为唯一的广义坐标。设原点在 $A$ 点，$z$ 轴竖直向下。采用柱坐标 $(\\rho, \\varphi, z)$，因系统绕轴匀速转动，$\\dot{\\varphi} = \\Omega$。\n\n每个质点 $m_1$ 的位置为\n\\[\n\\rho_1 = a\\sin\\theta,\\qquad z_1 = a\\cos\\theta.\n\\]\n其速度平方为\n\\[\nv_1^2 = \\dot{\\rho}_1^2 + \\rho_1^2\\dot{\\varphi}^2 + \\dot{z}_1^2\n= a^2\\dot{\\theta}^2 + a^2\\Omega^2\\sin^2\\theta.\n\\]\n故两个质点 $m_1$ 的总动能与总势能分别为\n\\[\nT_1 = 2\\times \\frac{1}{2}m_1 v_1^2 = m_1 a^2\\bigl(\\dot{\\theta}^2 + \\Omega^2\\sin^2\\theta\\bigr),\\qquad\nU_1 = -2m_1 g a\\cos\\theta.\n\\]\n\n质点 $m_2$ 位于竖直轴上，$\\rho_2 = 0$，$z_2 = 2a\\cos\\theta$。其速度为 $\\dot{z}_2 = -2a\\dot{\\theta}\\sin\\theta$，故其动能与势能为\n\\[\nT_2 = \\frac{1}{2}m_2\\dot{z}_2^2 = 2m_2 a^2\\dot{\\theta}^2\\sin^2\\theta,\\qquad\nU_2 = -2m_2 g a\\cos\\theta.\n\\]\n\n因此，整个系统的拉格朗日函数 $L = (T_1 + T_2) - (U_1 + U_2)$ 为\n\\[\n\\boxed{\nL = a^2\\bigl(m_1 + 2m_2\\sin^2\\theta\\bigr)\\dot{\\theta}^2\n+ m_1 a^2\\Omega^2\\sin^2\\theta\n+ 2(m_1 + m_2)ga\\cos\\theta.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_4",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_4.svg",
+              "caption": "图 4"
+            }
+          ],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "守恒定律",
+      "problemCount": 7,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0005",
+          "index": 5,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§7 习题",
+          "title": "势能阶跃面处的折射",
+          "preview": "质量为 m 的质点以速度 v_1 从一个势能为常数 U_1 的半空间运动到另一个势能为常数 U_2 的半空间。求质点运动方向的改变。",
+          "statementTex": "质量为 $m$ 的质点以速度 $\\vec{v}_1$ 从一个势能为常数 $U_1$ 的半空间运动到另一个势能为常数 $U_2$ 的半空间。求质点运动方向的改变。",
+          "solutionTex": "取两个半空间的分界面为 $yz$ 平面，法线沿 $x$ 轴方向，质点从 $x < 0$（势能 $U_1$）运动到 $x > 0$（势能 $U_2$）。\n\n由于势能 $U$ 仅依赖于 $x$，系统沿 $y$、$z$ 方向具有平移不变性，因此动量平行于分界面的分量守恒：\n\\[\nm v_{1y} = m v_{2y},\\qquad m v_{1z} = m v_{2z}.\n\\]\n记入射角和折射角（速度矢量与界面法线 $x$ 轴的夹角）分别为 $\\theta_1$ 和 $\\theta_2$，则切向速度分量守恒给出\n\\[\nv_1\\sin\\theta_1 = v_2\\sin\\theta_2.\n\\]\n又由能量守恒：\n\\[\n\\frac{1}{2}m v_1^2 + U_1 = \\frac{1}{2}m v_2^2 + U_2\n\\implies v_2 = \\sqrt{v_1^2 + \\frac{2(U_1 - U_2)}{m}}.\n\\]\n（当 $U_2 - U_1 > \\frac{1}{2}mv_1^2\\cos^2\\theta_1$ 时，质点无法进入第二半空间，发生全反射。）\n\n代入切向速度守恒式，得到折射定律（斯涅耳定律的力学形式）：\n\\[\n\\boxed{\n\\frac{\\sin\\theta_1}{\\sin\\theta_2}\n= \\frac{v_2}{v_1}\n= \\sqrt{1 + \\frac{2(U_1 - U_2)}{mv_1^2}}.\n}\n\\]\n因此运动方向相对于界面法线的偏转角为 $\\Delta\\theta = \\theta_2 - \\theta_1$，其中\n\\[\n\\sin\\theta_2 = \\frac{\\sin\\theta_1}{\\sqrt{1 + \\frac{2(U_1 - U_2)}{mv_1^2}}}.\n\\]\n若 $U_2 > U_1$ 且 $\\sin\\theta_1 > \\sqrt{1 - \\frac{2(U_2 - U_1)}{mv_1^2}}$（即 $v_{1x}^2 < \\frac{2(U_2 - U_1)}{m}$），质点在分界面处被反射，满足 $\\theta_2 = \\pi - \\theta_1$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0006",
+          "index": 6,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§8 习题",
+          "title": "不同惯性参考系下作用量的变换关系",
+          "preview": "求相对两个不同惯性参考系的作用量之间的变换关系。",
+          "statementTex": "求相对两个不同惯性参考系的作用量之间的变换关系。",
+          "solutionTex": "设惯性参考系 $K'$ 相对于惯性参考系 $K$ 以恒定速度 $\\vec{V}$ 作匀速直线运动。对于任意质点系（总质量 $M = \\sum m_a$），两参考系中质点速度满足伽利略变换 $\\vec{v}_a = \\vec{v}_a' + \\vec{V}$。\n\n根据朗道《力学》§4，两个参考系中的拉格朗日函数只差一个关于时间的全导数。具体地，动能变换为\n\\[\nT = \\sum_a \\frac{1}{2}m_a(\\vec{v}_a' + \\vec{V})^2\n= T' + \\vec{V}\\cdot\\sum_a m_a\\vec{v}_a' + \\frac{1}{2}M V^2\n= T' + \\frac{\\mathrm{d}}{\\mathrm{d} t}\\!\\left(M\\vec{R}'\\cdot\\vec{V} + \\frac{1}{2}M V^2 t\\right),\n\\]\n其中 $\\vec{R}' = \\frac{1}{M}\\sum_a m_a\\vec{r}_a'$ 为质点系在 $K'$ 系中的质心矢径。势能 $U$ 仅依赖于质点间的相对位置，在伽利略变换下不变，故 $L = L' + \\frac{\\mathrm{d}}{\\mathrm{d} t}\\bigl(M\\vec{R}'\\cdot\\vec{V} + \\frac{1}{2}M V^2 t\\bigr)$。\n\n对时间从 $t_1$ 到 $t_2$ 积分，即得作用量 $S = \\int_{t_1}^{t_2} L\\,\\mathrm{d} t$ 的变换关系：\n\\[\n\\boxed{\nS = S' + M\\vec{V}\\cdot\\bigl(\\vec{R}_2' - \\vec{R}_1'\\bigr) + \\frac{1}{2}M V^2 (t_2 - t_1),\n}\n\\]\n若写为作用量作为末端坐标与时间的函数（并取固定起点），则可将常数项吸收或写为\n\\[\n\\boxed{\nS(\\vec{r}, t) = S'(\\vec{r}', t) + M\\vec{V}\\cdot\\vec{R}' + \\frac{1}{2}M V^2 t + \\mathrm{const},\n}\n\\]\n也可以用 $K$ 系坐标 $\\vec{R} = \\vec{R}' + \\vec{V}t$ 等价地表示：\n\\[\nS = S' + M\\vec{V}\\cdot\\vec{R} - \\frac{1}{2}M V^2 t + \\mathrm{const}.\n\\]\n对单个质量为 $m$ 的自由质点，即 $S = S' + m\\vec{V}\\cdot\\vec{r}' + \\frac{1}{2}mV^2 t + \\mathrm{const}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0007",
+          "index": 7,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§9 习题 1",
+          "title": "柱坐标下的角动量表示",
+          "preview": "用柱坐标 r, , z 表示质点角动量的笛卡儿坐标分量以及角动量的大小。",
+          "statementTex": "用柱坐标 $r, \\varphi, z$ 表示质点角动量的笛卡儿坐标分量以及角动量的大小。",
+          "solutionTex": "柱坐标 $(r, \\varphi, z)$ 与笛卡儿坐标 $(x, y, z)$ 的关系为\n\\[\nx = r\\cos\\varphi,\\qquad y = r\\sin\\varphi,\\qquad z = z.\n\\]\n对时间求导得笛卡儿速度分量：\n\\[\n\\dot{x} = \\dot{r}\\cos\\varphi - r\\dot{\\varphi}\\sin\\varphi,\\qquad\n\\dot{y} = \\dot{r}\\sin\\varphi + r\\dot{\\varphi}\\cos\\varphi,\\qquad\n\\dot{z} = \\dot{z}.\n\\]\n\n角动量 $\\vec{M} = m(\\vec{r} \\times \\vec{v})$ 的三个笛卡儿分量分别为：\n\\begin{align*}\nM_x &= m(y\\dot{z} - z\\dot{y}) = m\\bigl[r\\dot{z}\\sin\\varphi - z(\\dot{r}\\sin\\varphi + r\\dot{\\varphi}\\cos\\varphi)\\bigr]\n= m\\bigl[(r\\dot{z} - z\\dot{r})\\sin\\varphi - zr\\dot{\\varphi}\\cos\\varphi\\bigr],\\\\[4pt]\nM_y &= m(z\\dot{x} - x\\dot{z}) = m\\bigl[z(\\dot{r}\\cos\\varphi - r\\dot{\\varphi}\\sin\\varphi) - r\\dot{z}\\cos\\varphi\\bigr]\n= m\\bigl[(z\\dot{r} - r\\dot{z})\\cos\\varphi - zr\\dot{\\varphi}\\sin\\varphi\\bigr],\\\\[4pt]\nM_z &= m(x\\dot{y} - y\\dot{x}) = m r^2\\dot{\\varphi}.\n\\end{align*}\n\n由 $M_x^2 + M_y^2 = m^2\\bigl[(r\\dot{z} - z\\dot{r})^2 + z^2 r^2\\dot{\\varphi}^2\\bigr]$，得角动量大小：\n\\[\n\\boxed{\nM = \\sqrt{M_x^2 + M_y^2 + M_z^2}\n= m\\sqrt{r^2\\dot{\\varphi}^2(r^2 + z^2) + (r\\dot{z} - z\\dot{r})^2}.\n}\n\\]\n也可记为 $M_x = m\\bigl[(r\\dot{z}-z\\dot{r})\\sin\\varphi - rz\\dot{\\varphi}\\cos\\varphi\\bigr]$、$M_y = m\\bigl[(z\\dot{r}-r\\dot{z})\\cos\\varphi - rz\\dot{\\varphi}\\sin\\varphi\\bigr]$、$M_z = mr^2\\dot{\\varphi}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0008",
+          "index": 8,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§9 习题 2",
+          "title": "球坐标下的角动量表示",
+          "preview": "用球坐标 r, , 表示质点角动量的笛卡儿坐标分量以及角动量的大小。",
+          "statementTex": "用球坐标 $r, \\theta, \\varphi$ 表示质点角动量的笛卡儿坐标分量以及角动量的大小。",
+          "solutionTex": "球坐标 $(r, \\theta, \\varphi)$ 与笛卡儿坐标的关系为\n\\[\nx = r\\sin\\theta\\cos\\varphi,\\qquad y = r\\sin\\theta\\sin\\varphi,\\qquad z = r\\cos\\theta.\n\\]\n对时间求导：\n\\begin{align*}\n\\dot{x} &= \\dot{r}\\sin\\theta\\cos\\varphi + r\\dot{\\theta}\\cos\\theta\\cos\\varphi - r\\dot{\\varphi}\\sin\\theta\\sin\\varphi,\\\\\n\\dot{y} &= \\dot{r}\\sin\\theta\\sin\\varphi + r\\dot{\\theta}\\cos\\theta\\sin\\varphi + r\\dot{\\varphi}\\sin\\theta\\cos\\varphi,\\\\\n\\dot{z} &= \\dot{r}\\cos\\theta - r\\dot{\\theta}\\sin\\theta.\n\\end{align*}\n\n代入角动量分量定义 $\\vec{M} = m(\\vec{r}\\times\\vec{v})$：\n\\begin{align*}\nM_x &= m(y\\dot{z} - z\\dot{y}) = -m r^2\\bigl(\\dot{\\theta}\\sin\\varphi + \\dot{\\varphi}\\sin\\theta\\cos\\theta\\cos\\varphi\\bigr),\\\\[4pt]\nM_y &= m(z\\dot{x} - x\\dot{z}) = m r^2\\bigl(\\dot{\\theta}\\cos\\varphi - \\dot{\\varphi}\\sin\\theta\\cos\\theta\\sin\\varphi\\bigr),\\\\[4pt]\nM_z &= m(x\\dot{y} - y\\dot{x}) = m r^2\\dot{\\varphi}\\sin^2\\theta.\n\\end{align*}\n\n注意到\n\\[\nM_x^2 + M_y^2 = m^2 r^4\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\cos^2\\theta\\bigr),\n\\]\n再与 $M_z^2 = m^2 r^4\\dot{\\varphi}^2\\sin^4\\theta$ 相加，得\n\\[\nM^2 = m^2 r^4\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta(\\cos^2\\theta + \\sin^2\\theta)\\bigr)\n= m^2 r^4\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr).\n\\]\n因此角动量大小为\n\\[\n\\boxed{M = m r^2\\sqrt{\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta}.}\n\\]\n（这也直接对应于球坐标下速度的横向分量 $v_\\perp = r\\sqrt{\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta}$ 与 $M = m r v_\\perp$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0009",
+          "index": 9,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§9 习题 3",
+          "title": "对称场中的动量与角动量守恒分量",
+          "preview": "在下列场中运动时，动量 P 和角动量 M 的哪些分量守恒？ 无限大均匀平面场； 无限长均匀圆柱场； 无限长均匀棱柱场； 两个点场； 无限大均匀半…",
+          "statementTex": "在下列场中运动时，动量 $\\vec{P}$ 和角动量 $\\vec{M}$ 的哪些分量守恒？\n\\begin{enumerate}\n\\item 无限大均匀平面场；\n\\item 无限长均匀圆柱场；\n\\item 无限长均匀棱柱场；\n\\item 两个点场；\n\\item 无限大均匀半平面场；\n\\item 均匀圆锥场；\n\\item 均匀圆环场；\n\\item 无限长均匀圆柱形螺旋线场。\n\\end{enumerate}",
+          "solutionTex": "根据诺特定理，力学系统在某方向上具有连续平移不变性，则该方向上的动量分量守恒；绕某轴具有连续转动不变性，则绕该轴的角动量分量守恒。在螺旋对称变换（同时平移和转动）下，动量与角动量的相应线性组合守恒。\n\n逐项分析如下：\n\\begin{enumerate}\n\\item \\textbf{无限大均匀平面场}（设平面为 $xy$ 平面，法线沿 $z$ 轴）：场沿 $x$、$y$ 方向平移不变，绕任意平行于 $z$ 轴的直线转动不变。故守恒量为：$P_x$、$P_y$、$M_z$。\n\\item \\textbf{无限长均匀圆柱场}（设圆柱轴为 $z$ 轴）：场沿 $z$ 轴平移不变，绕 $z$ 轴转动不变。故守恒量为：$P_z$、$M_z$。\n\\item \\textbf{无限长均匀棱柱场}（设棱柱轴为 $z$ 轴）：仅沿 $z$ 轴连续平移不变（绕 $z$ 轴仅有离散转动对称）。故守恒量为：$P_z$。\n\\item \\textbf{两个点场}（设两点连线为 $z$ 轴）：绕两点连线 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。\n\\item \\textbf{无限大均匀半平面场}（设半平面边界直线为 $z$ 轴）：沿边界直线 $z$ 轴平移不变，无连续转动对称。故守恒量为：$P_z$。\n\\item \\textbf{均匀圆锥场}（设对称轴为 $z$ 轴）：绕圆锥轴 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。\n\\item \\textbf{均匀圆环场}（设过圆心垂直于环面的轴为 $z$ 轴）：绕 $z$ 轴连续转动不变，无连续平移对称。故守恒量为：$M_z$。\n\\item \\textbf{无限长均匀圆柱形螺旋线场}（设螺旋轴为 $z$ 轴，螺距为 $h$）：系统在沿 $z$ 轴平移 $\\delta z$ 同时绕 $z$ 轴转动 $\\delta\\varphi = \\frac{2\\pi}{h}\\delta z$ 的联合变换下不变。相应无穷小变换引起的拉格朗日量不变性给出守恒组合：\n\\[\n\\boxed{M_z + \\frac{h}{2\\pi}P_z = \\mathrm{const}}\n\\]\n（符号取决于螺旋线的旋向；对右旋螺旋线，坐标增量为 $\\delta z$ 与 $\\delta\\varphi = +\\frac{2\\pi}{h}\\delta z$，故 $\\delta L = \\frac{\\mathrm{d}}{\\mathrm{d} t}\\bigl(P_z\\delta z + M_z\\delta\\varphi\\bigr) = 0$，即 $M_z + \\frac{h}{2\\pi}P_z = \\mathrm{const}$）。单独的 $P_z$ 和 $M_z$ 都不守恒。\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0010",
+          "index": 10,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§10 习题 1",
+          "title": "力学相似律：不同质量的运动时间关系",
+          "preview": "质量不同、势能相同的质点沿着相同轨道运动，它们的运动时间满足什么关系？",
+          "statementTex": "质量不同、势能相同的质点沿着相同轨道运动，它们的运动时间满足什么关系？",
+          "solutionTex": "按力学相似变换，设坐标缩放因子 $\\alpha = 1$（轨道相同），时间缩放因子为 $\\beta$，质量由 $m$ 变为 $m' = \\gamma m$。势能相同意味着势能标度因子为 $1$（即 $U' = U$）。\n\n动能变换为\n\\[\nT' = \\frac{1}{2}m'\\left(\\frac{\\mathrm{d}\\vec{r}'}{\\mathrm{d} t'}\\right)^2 = \\frac{\\gamma}{\\beta^2}T.\n\\]\n为了使运动方程保持不变，动能与势能必须乘以相同的常数因子。因势能不变，故要求\n\\[\n\\frac{\\gamma}{\\beta^2} = 1 \\implies \\beta = \\sqrt{\\gamma}.\n\\]\n因此运动时间与质量的平方根成正比：\n\\[\n\\boxed{\\frac{t'}{t} = \\sqrt{\\frac{m'}{m}}.}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0011",
+          "index": 11,
+          "chapterNumber": "2",
+          "section": "习题",
+          "label": "§10 习题 2",
+          "title": "力学相似律：不同势能标度的运动时间之比",
+          "preview": "质点有相同的质量但势能相差一个常数因子，试求沿着相同轨道运动的时间之比。",
+          "statementTex": "质点有相同的质量但势能相差一个常数因子，试求沿着相同轨道运动的时间之比。",
+          "solutionTex": "设两质点质量相同（$m' = m$），轨道相同（$\\vec{r}' = \\vec{r}$），势能满足 $U'(\\vec{r}) = k\\,U(\\vec{r})$（常数因子 $k > 0$）。设时间变换为 $t' = \\beta t$。\n\n此时动能变换为\n\\[\nT' = \\frac{1}{2}m\\left(\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} t'}\\right)^2 = \\frac{1}{\\beta^2}T,\n\\]\n势能变换为 $U' = k\\,U$。要使拉格朗日函数 $L' = T' - U'$ 仅为原 $L = T - U$ 的常数倍（从而保持轨道方程不变），须有\n\\[\n\\frac{1}{\\beta^2} = k \\implies \\beta = \\frac{1}{\\sqrt{k}}.\n\\]\n因此沿着相同轨道运动的时间之比为\n\\[\n\\boxed{\\frac{t'}{t} = \\frac{1}{\\sqrt{k}} = \\sqrt{\\frac{U}{U'}}.}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "运动方程的积分",
+      "problemCount": 9,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0012",
+          "index": 12,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§11 习题 1",
+          "title": "平面单摆的周期与振幅关系",
+          "preview": "试求平面单摆（质量为 m，摆长为 l，在重力场中运动）振动周期和振幅之间的函数关系。",
+          "statementTex": "试求平面单摆（质量为 $m$，摆长为 $l$，在重力场中运动）振动周期和振幅之间的函数关系。",
+          "solutionTex": "取摆角 $\\varphi$ 为广义坐标，势能零点取在最低点 $\\varphi = 0$。机械能守恒给出\n\\[\nE = \\frac{1}{2}m l^2\\dot{\\varphi}^2 + mgl(1 - \\cos\\varphi) = mgl(1 - \\cos\\varphi_0),\n\\]\n其中 $\\varphi_0$ 为最大摆角（振幅，$0 < \\varphi_0 < \\pi$）。由此解得\n\\[\n\\dot{\\varphi} = \\pm\\sqrt{\\frac{2g}{l}(\\cos\\varphi - \\cos\\varphi_0)}.\n\\]\n利用半角公式 $\\cos\\varphi - \\cos\\varphi_0 = 2\\bigl(\\sin^2\\frac{\\varphi_0}{2} - \\sin^2\\frac{\\varphi}{2}\\bigr)$，由对称性，一个完整周期为从 $0$ 到 $\\varphi_0$ 所需时间的 4 倍：\n\\[\nT = 4\\sqrt{\\frac{l}{4g}}\\int_0^{\\varphi_0} \\frac{\\mathrm{d}\\varphi}{\\sqrt{\\sin^2(\\varphi_0/2) - \\sin^2(\\varphi/2)}}.\n\\]\n作变量代换\n\\[\n\\sin\\frac{\\varphi}{2} = \\sin\\frac{\\varphi_0}{2}\\sin\\xi \\qquad \\bigl(0 \\le \\xi \\le \\frac{\\pi}{2}\\bigr),\n\\]\n记模数 $k = \\sin\\frac{\\varphi_0}{2}$，则 $\\frac{1}{2}\\cos\\frac{\\varphi}{2}\\,\\mathrm{d}\\varphi = k\\cos\\xi\\,\\mathrm{d}\\xi$，即\n\\[\n\\mathrm{d}\\varphi = \\frac{2k\\cos\\xi\\,\\mathrm{d}\\xi}{\\sqrt{1 - k^2\\sin^2\\xi}},\n\\qquad\n\\sqrt{k^2 - \\sin^2(\\varphi/2)} = k\\cos\\xi.\n\\]\n代入周期积分得\n\\[\n\\boxed{\nT = 4\\sqrt{\\frac{l}{g}}\\int_0^{\\pi/2}\\frac{\\mathrm{d}\\xi}{\\sqrt{1 - \\sin^2(\\varphi_0/2)\\sin^2\\xi}}\n= 4\\sqrt{\\frac{l}{g}}\\,K\\!\\left(\\sin\\frac{\\varphi_0}{2}\\right),\n}\n\\]\n其中 $K(k)$ 为第一类完全椭圆积分。对于小振幅（$\\varphi_0 \\ll 1$），展开被积函数可得\n\\[\nT = 2\\pi\\sqrt{\\frac{l}{g}}\\left(1 + \\frac{\\varphi_0^2}{16} + \\cdots\\right).\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0013",
+          "index": 13,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§11 习题 2",
+          "title": "不同势能下振动周期对能量的依赖关系",
+          "preview": "试求质量为 m 的质点振动周期对能量的依赖关系，其中质点所处力场的势能为： U = A|x|^n； U = -U_0 / ^2 x（-U_0 <…",
+          "statementTex": "试求质量为 $m$ 的质点振动周期对能量的依赖关系，其中质点所处力场的势能为：\n\\begin{enumerate}\n\\item $U = A|x|^n$；\n\\item $U = -U_0 / \\cosh^2 \\alpha x$（$-U_0 < E < 0$）；\n\\item $U = U_0 \\tan^2 \\alpha x$。\n\\end{enumerate}",
+          "solutionTex": "一维保守系统在转折点 $x_1, x_2$ 之间作周期运动的周期为\n\\[\nT(E) = \\sqrt{2m}\\int_{x_1}^{x_2}\\frac{\\mathrm{d} x}{\\sqrt{E - U(x)}}.\n\\]\n以下三个势能均为偶函数，转折点对称于原点（$x_1 = -a,\\, x_2 = a$），故 $T(E) = 2\\sqrt{2m}\\int_0^a \\frac{\\mathrm{d} x}{\\sqrt{E - U(x)}}$。\n\n\\begin{enumerate}\n\\item $U(x) = A|x|^n$（$A>0, n>0, E>0$）。正转折点 $a = (E/A)^{1/n}$。令 $x = a u$（$0\\le u\\le 1$）：\n\\[\nT(E) = 2\\sqrt{\\frac{2m}{E}}\\,a\\int_0^1 \\frac{\\mathrm{d} u}{\\sqrt{1 - u^n}}\n= 2\\sqrt{2m}\\,A^{-1/n} E^{\\frac{1}{n}-\\frac{1}{2}} \\int_0^1 \\frac{\\mathrm{d} u}{\\sqrt{1 - u^n}}.\n\\]\n再令 $u^n = t$，则 $\\mathrm{d} u = \\frac{1}{n}t^{\\frac{1}{n}-1}\\mathrm{d} t$，利用 Beta 函数 $\\mathrm{B}(p,q) = \\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}$：\n\\[\n\\int_0^1 \\frac{\\mathrm{d} u}{\\sqrt{1 - u^n}} = \\frac{1}{n}\\int_0^1 t^{\\frac{1}{n}-1}(1-t)^{-1/2}\\mathrm{d} t\n= \\frac{1}{n}\\frac{\\Gamma(1/n)\\Gamma(1/2)}{\\Gamma(1/2 + 1/n)}\n= \\frac{\\sqrt{\\pi}\\,\\Gamma(1/n)}{n\\,\\Gamma(1/2 + 1/n)}.\n\\]\n故\n\\[\n\\boxed{\nT(E) = \\frac{2}{n}\\sqrt{\\frac{2\\pi m}{E}}\\left(\\frac{E}{A}\\right)^{1/n}\n\\frac{\\Gamma(1/n)}{\\Gamma(1/2 + 1/n)}.\n}\n\\]\n\n\\item $U(x) = -\\dfrac{U_0}{\\cosh^2\\alpha x}$（$U_0>0,\\, -U_0 < E < 0$）。令 $|E| = -E > 0$。转折点满足 $\\cosh^2\\alpha a = U_0 / |E|$。于是\n\\[\nT = 2\\sqrt{2m}\\int_0^a \\frac{\\cosh\\alpha x\\,\\mathrm{d} x}{\\sqrt{U_0 - |E|\\cosh^2\\alpha x}}\n= 2\\sqrt{\\frac{2m}{|E|}}\\int_0^a \\frac{\\cosh\\alpha x\\,\\mathrm{d} x}{\\sqrt{(U_0/|E| - 1) - \\sinh^2\\alpha x}}.\n\\]\n作代换 $u = \\sinh\\alpha x$（$\\mathrm{d} u = \\alpha\\cosh\\alpha x\\,\\mathrm{d} x$），上限为 $u_{\\max} = \\sqrt{U_0/|E| - 1}$：\n\\[\nT = \\frac{2}{\\alpha}\\sqrt{\\frac{2m}{|E|}}\\int_0^{u_{\\max}}\\frac{\\mathrm{d} u}{\\sqrt{u_{\\max}^2 - u^2}}\n= \\frac{2}{\\alpha}\\sqrt{\\frac{2m}{|E|}}\\cdot\\frac{\\pi}{2}.\n\\]\n因此\n\\[\n\\boxed{T(E) = \\frac{\\pi}{\\alpha}\\sqrt{\\frac{2m}{|E|}} = \\frac{\\pi}{\\alpha}\\sqrt{\\frac{2m}{-E}}.}\n\\]\n\n\\item $U(x) = U_0\\tan^2\\alpha x$（$U_0>0,\\, E>0$，运动限制在 $|x| < \\frac{\\pi}{2\\alpha}$ 内）。转折点满足 $\\tan\\alpha a = \\sqrt{E/U_0}$。\n\\[\nT = 2\\sqrt{2m}\\int_0^a \\frac{\\mathrm{d} x}{\\sqrt{E - U_0\\tan^2\\alpha x}}.\n\\]\n作代换 $u = \\sin\\alpha x$，由于 $\\tan^2\\alpha x = \\frac{u^2}{1-u^2}$ 且 $\\mathrm{d} x = \\frac{\\mathrm{d} u}{\\alpha\\sqrt{1-u^2}}$，有\n\\[\nT = \\frac{2\\sqrt{2m}}{\\alpha}\\int_0^{u_{\\max}}\\frac{\\mathrm{d} u}{\\sqrt{E - (E+U_0)u^2}},\n\\qquad u_{\\max} = \\sqrt{\\frac{E}{E+U_0}}.\n\\]\n积分即得 $\\arcsin(u/u_{\\max})\\big|_0^{u_{\\max}} = \\frac{\\pi}{2}$，故\n\\[\n\\boxed{T(E) = \\frac{\\pi}{\\alpha}\\sqrt{\\frac{2m}{E + U_0}}.}\n\\]\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0014",
+          "index": 14,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§13 习题",
+          "title": "消去质心运动化为 $n$ 体问题",
+          "preview": "质点系由一个质量为 M 的质点和 n 个质量同为 m 的质点组成。试消去质心运动并将该质点系的运动化为 n 体问题。",
+          "statementTex": "质点系由一个质量为 $M$ 的质点和 $n$ 个质量同为 $m$ 的质点组成。试消去质心运动并将该质点系的运动化为 $n$ 体问题。",
+          "solutionTex": "设质量为 $M$ 的质点矢径为 $\\vec{R}_0$，其余 $n$ 个质量为 $m$ 的质点矢径为 $\\vec{R}_i$（$i=1,2,\\dots,n$）。总质量为 $M_{\\mathrm{tot}} = M + nm$。\n\n令质心位于坐标原点：\n\\[\nM\\vec{R}_0 + m\\sum_{i=1}^n \\vec{R}_i = 0.\n\\]\n引入各质点 $m$ 相对于质点 $M$ 的相对矢径\n\\[\n\\vec{r}_i = \\vec{R}_i - \\vec{R}_0 \\qquad (i = 1, 2, \\dots, n).\n\\]\n将 $\\vec{R}_i = \\vec{R}_0 + \\vec{r}_i$ 代入质心条件，解得\n\\[\n(M + nm)\\vec{R}_0 + m\\sum_{i=1}^n \\vec{r}_i = 0\n\\implies\n\\vec{R}_0 = -\\frac{m}{M + nm}\\sum_{i=1}^n \\vec{r}_i.\n\\]\n对时间求导：\n\\[\n\\vec{v}_0 = \\dot{\\vec{R}}_0 = -\\frac{m}{M + nm}\\sum_{i=1}^n \\dot{\\vec{r}}_i,\n\\qquad\n\\vec{v}_i = \\vec{v}_0 + \\dot{\\vec{r}}_i.\n\\]\n\n计算总动能 $T = \\frac{1}{2}M\\vec{v}_0^2 + \\frac{1}{2}m\\sum_{i=1}^n (\\vec{v}_0 + \\dot{\\vec{r}}_i)^2$：\n\\begin{align*}\nT &= \\frac{1}{2}(M + nm)\\vec{v}_0^2 + m\\vec{v}_0\\cdot\\sum_{i=1}^n\\dot{\\vec{r}}_i + \\frac{1}{2}m\\sum_{i=1}^n\\dot{\\vec{r}}_i^2\\\\\n  &= \\frac{1}{2}m\\sum_{i=1}^n\\dot{\\vec{r}}_i^2 - \\frac{m^2}{2(M + nm)}\\left(\\sum_{i=1}^n\\dot{\\vec{r}}_i\\right)^2.\n\\end{align*}\n势能仅依赖于质点间相对距离，即 $U = U(\\vec{r}_1,\\dots,\\vec{r}_n)$。因此，消去质心运动后系统的拉格朗日函数为\n\\[\n\\boxed{\nL = \\frac{m}{2}\\sum_{i=1}^n \\dot{\\vec{r}}_i^2\n- \\frac{m^2}{2(M + nm)}\\left(\\sum_{i=1}^n \\dot{\\vec{r}}_i\\right)^2\n- U(\\vec{r}_1, \\dots, \\vec{r}_n),\n}\n\\]\n这样就化为了以相对坐标 $\\vec{r}_1,\\dots,\\vec{r}_n$ 描述的 $n$ 体问题（包含质量为 $m$ 的有效粒子间的动能耦合项）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0015",
+          "index": 15,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§14 习题 1",
+          "title": "球面摆的运动方程",
+          "preview": "试求解球面摆的运动方程。球面摆是指质量为 m 的质点沿着半径为 l 的球面在重力场中运动。",
+          "statementTex": "试求解球面摆的运动方程。球面摆是指质量为 $m$ 的质点沿着半径为 $l$ 的球面在重力场中运动。",
+          "solutionTex": "取球心为坐标原点，$z$ 轴竖直向上，使用球坐标中的极角 $\\theta$（与竖直向下方向或竖直向上方向均可；此处取与竖直向下方向的夹角 $\\theta$，则 $z = -l\\cos\\theta$）和方位角 $\\varphi$ 作为广义坐标。\n\n系统的拉格朗日函数为\n\\[\nL = \\frac{ml^2}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr) + mgl\\cos\\theta.\n\\]\n因为 $\\varphi$ 为循环坐标，角动量的竖直分量守恒：\n\\[\nM_z = \\frac{\\partial L}{\\partial\\dot{\\varphi}} = ml^2\\dot{\\varphi}\\sin^2\\theta = \\mathrm{const}\n\\implies \\dot{\\varphi} = \\frac{M_z}{ml^2\\sin^2\\theta}.\n\\]\n系统又满足机械能守恒：\n\\[\nE = \\frac{ml^2}{2}\\dot{\\theta}^2 + \\frac{M_z^2}{2ml^2\\sin^2\\theta} - mgl\\cos\\theta = \\mathrm{const}.\n\\]\n定义有效势能\n\\[\nU_{\\mathrm{eff}}(\\theta) = \\frac{M_z^2}{2ml^2\\sin^2\\theta} - mgl\\cos\\theta,\n\\]\n由能量方程解出 $\\dot{\\theta}$：\n\\[\n\\dot{\\theta} = \\pm\\sqrt{\\frac{2}{ml^2}\\bigl[E - U_{\\mathrm{eff}}(\\theta)\\bigr]}.\n\\]\n积分即得时间与 $\\theta$ 的关系以及轨道方程 $\\varphi(\\theta)$：\n\\[\n\\boxed{\nt = \\int \\frac{\\mathrm{d}\\theta}{\\sqrt{\\frac{2}{ml^2}(E + mgl\\cos\\theta) - \\frac{M_z^2}{m^2l^4\\sin^2\\theta}}},\n}\n\\]\n\\[\n\\boxed{\n\\varphi = \\frac{M_z}{ml^2}\\int \\frac{\\mathrm{d}\\theta}{\\sin^2\\theta\\sqrt{\\frac{2}{ml^2}(E + mgl\\cos\\theta) - \\frac{M_z^2}{m^2l^4\\sin^2\\theta}}}.\n}\n\\]\n（若取 $\\theta$ 为与竖直向上 $z$ 轴的夹角，仅需将上述公式中的 $\\cos\\theta$ 换为 $-\\cos\\theta$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0016",
+          "index": 16,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§14 习题 2",
+          "title": "圆锥面上的质点运动方程",
+          "preview": "在重力场中质点沿着圆锥表面运动，圆锥顶角为 2，竖直放置，顶点向下。试求解该质点的运动方程。",
+          "statementTex": "在重力场中质点沿着圆锥表面运动，圆锥顶角为 $2\\alpha$，竖直放置，顶点向下。试求解该质点的运动方程。",
+          "solutionTex": "取圆锥顶点为原点，$z$ 轴竖直向上，使用柱坐标 $(r, \\varphi, z)$。圆锥面的约束方程为\n\\[\nz = r\\cot\\alpha \\implies \\dot{z} = \\dot{r}\\cot\\alpha.\n\\]\n代入拉格朗日函数 $L = \\frac{m}{2}(\\dot{r}^2 + r^2\\dot{\\varphi}^2 + \\dot{z}^2) - mgz$，利用 $1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$ 得\n\\[\nL = \\frac{m}{2}\\left(\\frac{\\dot{r}^2}{\\sin^2\\alpha} + r^2\\dot{\\varphi}^2\\right) - mgr\\cot\\alpha.\n\\]\n\n$\\varphi$ 为循环坐标，竖直角动量守恒：\n\\[\nM_z = mr^2\\dot{\\varphi} = \\mathrm{const} \\implies \\dot{\\varphi} = \\frac{M_z}{mr^2}.\n\\]\n机械能守恒：\n\\[\nE = \\frac{m\\dot{r}^2}{2\\sin^2\\alpha} + \\frac{M_z^2}{2mr^2} + mgr\\cot\\alpha = \\mathrm{const}.\n\\]\n由此解出 $\\dot{r}$ 并积分，得到运动方程的积分形式：\n\\[\n\\boxed{\nt = \\frac{1}{\\sin\\alpha}\\int\\frac{\\mathrm{d} r}{\\sqrt{\\frac{2}{m}(E - mgr\\cot\\alpha) - \\frac{M_z^2}{m^2r^2}}},\n}\n\\]\n\\[\n\\boxed{\n\\varphi = \\frac{M_z}{m\\sin\\alpha}\\int\\frac{\\mathrm{d} r}{r^2\\sqrt{\\frac{2}{m}(E - mgr\\cot\\alpha) - \\frac{M_z^2}{m^2r^2}}}.\n}\n\\]\n（若以母线长 $s = r/\\sin\\alpha$ 为变量，式子形式完全等价。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0017",
+          "index": 17,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§14 习题 3",
+          "title": "悬挂点可水平运动的平面摆的运动方程",
+          "preview": "试求解质量为 m_2 的平面摆的运动方程，摆的悬挂点质量为 m_1，可以沿着 m_2 运动的平面内的水平线运动（见图 2）。",
+          "statementTex": "试求解质量为 $m_2$ 的平面摆的运动方程，摆的悬挂点质量为 $m_1$，可以沿着 $m_2$ 运动的平面内的水平线运动（见图 2）。\n\n\n[[FIG:chapter1_fig_1_2|图 2]]\n\n",
+          "solutionTex": "由 §5 习题 2，系统的拉格朗日函数为\n\\[\nL = \\frac{m_1 + m_2}{2}\\dot{x}^2 + \\frac{m_2}{2}\\bigl(l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi\\bigr) + m_2 gl\\cos\\varphi.\n\\]\n$x$ 为循环坐标，水平总动量守恒。不妨设质心水平速度为零（即选质心静止的参考系），则\n\\[\np_x = (m_1 + m_2)\\dot{x} + m_2 l\\dot{\\varphi}\\cos\\varphi = 0\n\\implies \\dot{x} = -\\frac{m_2 l}{m_1 + m_2}\\dot{\\varphi}\\cos\\varphi,\n\\]\n积分得\n\\[\nx = -\\frac{m_2 l}{m_1 + m_2}\\sin\\varphi + \\mathrm{const}.\n\\]\n代入机械能守恒式 $E = \\frac{m_1+m_2}{2}\\dot{x}^2 + \\frac{m_2}{2}(l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi) - m_2gl\\cos\\varphi$：\n\\[\nE = \\frac{m_2 l^2}{2}\\dot{\\varphi}^2\\left(1 - \\frac{m_2}{m_1 + m_2}\\cos^2\\varphi\\right) - m_2 gl\\cos\\varphi\n= \\frac{m_2 l^2}{2}\\frac{m_1 + m_2\\sin^2\\varphi}{m_1 + m_2}\\dot{\\varphi}^2 - m_2 gl\\cos\\varphi.\n\\]\n由此解出 $\\dot{\\varphi}$ 并积分，得到运动方程的积分形式：\n\\[\n\\boxed{\nt = l\\sqrt{\\frac{m_2}{2(m_1 + m_2)}}\\int\\sqrt{\\frac{m_1 + m_2\\sin^2\\varphi}{E + m_2 gl\\cos\\varphi}}\\,\\mathrm{d}\\varphi,\n}\n\\]\n\\[\n\\boxed{\nx = -\\frac{m_2 l}{m_1 + m_2}\\sin\\varphi + \\mathrm{const}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_2",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_2.svg",
+              "caption": "图 2"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0018",
+          "index": 18,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§15 习题 1",
+          "title": "开普勒抛物线轨道的参数方程",
+          "preview": "质点在场 U = -/ r 内沿着抛物线运动，能量 E = 0，试求质点坐标对时间的依赖关系。",
+          "statementTex": "质点在场 $U = -\\alpha / r$ 内沿着抛物线运动，能量 $E = 0$，试求质点坐标对时间的依赖关系。",
+          "solutionTex": "在极坐标 $(r, \\varphi)$ 中，能量 $E = 0$ 的轨道方程为抛物线：\n\\[\n\\frac{p}{r} = 1 + \\cos\\varphi = 2\\cos^2\\frac{\\varphi}{2},\n\\qquad p = \\frac{M^2}{m\\alpha}.\n\\]\n利用角动量守恒 $M = mr^2\\dot{\\varphi}$，有\n\\[\n\\mathrm{d} t = \\frac{mr^2}{M}\\,\\mathrm{d}\\varphi\n= \\frac{mp^2}{4M}\\frac{\\mathrm{d}\\varphi}{\\cos^4(\\varphi/2)}.\n\\]\n引入参数 $\\eta = \\tan\\frac{\\varphi}{2}$，则 $\\mathrm{d}\\varphi = \\frac{2\\,\\mathrm{d}\\eta}{1+\\eta^2}$，$\\frac{1}{\\cos^2(\\varphi/2)} = 1 + \\eta^2$。代入得\n\\[\n\\mathrm{d} t = \\frac{mp^2}{2M}(1 + \\eta^2)\\,\\mathrm{d}\\eta.\n\\]\n选择时间零点使 $t = 0$ 时质点经过近心点（$\\varphi = 0, \\eta = 0$），积分得（注意 $\\frac{mp^2}{2M} = \\sqrt{\\frac{m p^3}{4\\alpha}}$）：\n\\[\n\\boxed{\nt = \\sqrt{\\frac{mp^3}{4\\alpha}}\\left(\\eta + \\frac{\\eta^3}{3}\\right).\n}\n\\]\n同时坐标用参数 $\\eta$ 表示为：\n\\[\nr = \\frac{p}{2\\cos^2(\\varphi/2)} = \\frac{p}{2}(1 + \\eta^2),\n\\]\n\\[\n\\boxed{\nx = r\\cos\\varphi = \\frac{p}{2}(1 - \\eta^2),\\qquad\ny = r\\sin\\varphi = p\\eta.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0019",
+          "index": 19,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§15 习题 2",
+          "title": "反平方吸引势下的运动方程积分",
+          "preview": "质点在有心力场 U = -r^2（> 0）内运动，试积分运动方程。",
+          "statementTex": "质点在有心力场 $U = -\\frac{\\alpha}{r^2}$（$\\alpha > 0$）内运动，试积分运动方程。",
+          "solutionTex": "在极坐标中，有效势能为\n\\[\nU_{\\mathrm{eff}}(r) = \\frac{M^2}{2mr^2} - \\frac{\\alpha}{r^2} = \\frac{M^2 - 2m\\alpha}{2mr^2}.\n\\]\n能量方程给出\n\\[\n\\dot{r}^2 = \\frac{2E}{m} - \\frac{M^2 - 2m\\alpha}{m^2 r^2},\n\\qquad\n\\dot{\\varphi} = \\frac{M}{mr^2}.\n\\]\n因此 $r\\dot{r} = \\pm\\sqrt{\\frac{2E}{m}r^2 - \\frac{M^2 - 2m\\alpha}{m^2}}$。令 $s = r^2$，则 $\\dot{s} = 2r\\dot{r}$，可直接积分得出 $r(t)$；再由 $\\frac{\\mathrm{d}\\varphi}{\\mathrm{d} r} = \\frac{M}{mr^2\\dot{r}}$ 求出轨道方程。按 $M^2$ 与 $2m\\alpha$ 的大小分三种情形（取 $t=0$ 时到达最近点或相应参考点）：\n\n\\textbf{情况一：$M^2 > 2m\\alpha$（必然 $E > 0$）。} 记 $\\gamma = \\sqrt{1 - \\frac{2m\\alpha}{M^2}} \\in (0, 1)$，最小距离 $r_0 = \\frac{\\gamma M}{\\sqrt{2mE}}$。积分得\n\\[\n\\boxed{\nr^2 = \\frac{2E}{m}t^2 + \\frac{M^2 - 2m\\alpha}{2mE},\n\\qquad\n\\frac{1}{r} = \\frac{1}{r_0}\\cos(\\gamma\\varphi).\n}\n\\]\n\n\\textbf{情况二：$M^2 = 2m\\alpha$。}\n- 若 $E = 0$，则 $\\dot{r} = 0$，质点作匀速圆周运动：$r = r_0 = \\mathrm{const}$，$\\varphi = \\frac{M}{mr_0^2}t$。\n- 若 $E > 0$，则 $\\dot{r} = \\pm\\sqrt{2E/m}$，即\n\\[\n\\boxed{\nr = \\pm\\sqrt{\\frac{2E}{m}}\\,t + r_0,\n\\qquad\n\\varphi = \\mp\\frac{M}{\\sqrt{2mE}}\\frac{1}{r} + \\mathrm{const}.\n}\n\\]\n\n\\textbf{情况三：$M^2 < 2m\\alpha$（质点会“坠落”到中心）。} 记 $\\beta = \\sqrt{\\frac{2m\\alpha}{M^2} - 1} > 0$。\n- 若 $E > 0$：\n\\[\nr^2 = \\frac{2E}{m}t^2 - \\frac{2m\\alpha - M^2}{2mE}\n\\quad \\bigl(|t| > t_0\\bigr),\n\\qquad\n\\frac{1}{r} = \\frac{\\sqrt{2mE}}{\\beta M}\\cosh(\\beta\\varphi)\n\\quad (\\text{或}\\ \\sinh(\\beta\\varphi)).\n\\]\n- 若 $E = 0$：\n\\[\nr^2 = \\pm\\frac{2\\sqrt{2m\\alpha - M^2}}{m}\\,t,\n\\qquad\n\\varphi = \\mp\\frac{1}{\\beta}\\ln r + \\mathrm{const}\\quad(\\text{对数螺线}).\n\\]\n- 若 $E < 0$（记 $|E| = -E$，最大距离 $r_{\\max} = \\frac{\\beta M}{\\sqrt{2m|E|}}$）：\n\\[\n\\boxed{\nr^2 = \\frac{2m\\alpha - M^2}{2m|E|} - \\frac{2|E|}{m}t^2,\n\\qquad\n\\frac{1}{r} = \\frac{\\sqrt{2m|E|}}{\\beta M}\\cosh(\\beta\\varphi).\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0020",
+          "index": 20,
+          "chapterNumber": "3",
+          "section": "习题",
+          "label": "§15 习题 3",
+          "title": "微扰开普勒轨道的近心点进动",
+          "preview": "在势能 U = -/ r 上增加一个小的修正 U，有限运动的轨道不再封闭，并且每运动一圈轨道的近心点都有很小的角度改变量 。在下面情况下求 ：…",
+          "statementTex": "在势能 $U = -\\alpha / r$ 上增加一个小的修正 $\\delta U$，有限运动的轨道不再封闭，并且每运动一圈轨道的近心点都有很小的角度改变量 $\\delta\\varphi$。在下面情况下求 $\\delta\\varphi$：\n\\begin{enumerate}\n\\item $\\delta U = \\beta / r^2$；\n\\item $\\delta U = \\gamma / r^3$。\n\\end{enumerate}",
+          "solutionTex": "在有心力场 $U(r) = -\\frac{\\alpha}{r} + \\delta U(r)$ 中，质点在一个径向周期内极角的变化量为\n\\[\n\\Delta\\varphi = 2\\int_{r_{\\min}}^{r_{\\max}}\\frac{M/r^2}{\\sqrt{2m\\bigl(E - U(r)\\bigr) - M^2/r^2}}\\,\\mathrm{d} r\n= -2\\frac{\\partial}{\\partial M}\\int_{r_{\\min}}^{r_{\\max}}\\sqrt{2m\\bigl(E - U(r)\\bigr) - \\frac{M^2}{r^2}}\\,\\mathrm{d} r.\n\\]\n将上式对小微扰 $\\delta U$ 作一阶展开（未微扰开普勒轨道的 $\\Delta\\varphi_0 = 2\\pi$），得近心点进动角公式（朗道 §15）：\n\\[\n\\delta\\varphi = \\Delta\\varphi - 2\\pi\n= \\frac{\\partial}{\\partial M}\\left(\\frac{2m}{M}\\int_0^\\pi r^2\\,\\delta U(r)\\,\\mathrm{d}\\varphi\\right),\n\\]\n其中积分沿未微扰的椭圆轨道 $\\frac{p}{r} = 1 + e\\cos\\varphi$（$p = \\frac{M^2}{m\\alpha}$）进行。\n\n\\begin{enumerate}\n\\item $\\delta U(r) = \\dfrac{\\beta}{r^2}$。代入积分公式：\n\\[\n\\frac{2m}{M}\\int_0^\\pi r^2\\cdot\\frac{\\beta}{r^2}\\,\\mathrm{d}\\varphi = \\frac{2\\pi m\\beta}{M}.\n\\]\n对 $M$ 求偏导得\n\\[\n\\boxed{\n\\delta\\varphi = \\frac{\\partial}{\\partial M}\\left(\\frac{2\\pi m\\beta}{M}\\right)\n= -\\frac{2\\pi m\\beta}{M^2}\n= -\\frac{2\\pi\\beta}{\\alpha p}.\n}\n\\]\n\n\\item $\\delta U(r) = \\dfrac{\\gamma}{r^3}$。沿未微扰椭圆轨道 $\\frac{1}{r} = \\frac{1 + e\\cos\\varphi}{p}$ 积分：\n\\[\n\\frac{2m}{M}\\int_0^\\pi r^2\\cdot\\frac{\\gamma}{r^3}\\,\\mathrm{d}\\varphi\n= \\frac{2m\\gamma}{Mp}\\int_0^\\pi (1 + e\\cos\\varphi)\\,\\mathrm{d}\\varphi\n= \\frac{2\\pi m\\gamma}{Mp}\n= \\frac{2\\pi m^2\\alpha\\gamma}{M^3}.\n\\]\n对 $M$ 求偏导得\n\\[\n\\boxed{\n\\delta\\varphi = \\frac{\\partial}{\\partial M}\\left(\\frac{2\\pi m^2\\alpha\\gamma}{M^3}\\right)\n= -\\frac{6\\pi m^2\\alpha\\gamma}{M^4}\n= -\\frac{6\\pi\\gamma}{\\alpha p^2}.\n}\n\\]\n\\end{enumerate}\n（当 $\\beta < 0$ 或 $\\gamma < 0$ 时，$\\delta\\varphi > 0$，近心点沿质点运动方向顺行进动。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "质点碰撞",
+      "problemCount": 15,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0021",
+          "index": 21,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§16 习题 1",
+          "title": "质点分裂后的飞出角关系",
+          "preview": "试求质点分裂后两个质点飞出角 _1 和 _2 之间的关系（在实验室参考系中）。",
+          "statementTex": "试求质点分裂后两个质点飞出角 $\\theta_1$ 和 $\\theta_2$ 之间的关系（在实验室参考系中）。",
+          "solutionTex": "设母质点在实验室参考系（$L$ 系）中的速度为 $\\vec{V}$，分裂后两子质点质量为 $m_1, m_2$。在质心参考系（$C$ 系）中，两子质点沿相反方向飞出，速度大小分别为 $v_{10}, v_{20}$，方向与 $\\vec{V}$ 的夹角分别为 $\\theta_{10}$ 和 $\\theta_{20} = \\pi - \\theta_{10}$。\n\n在 $L$ 系中，两子质点飞出角 $\\theta_1, \\theta_2$ 与 $\\theta_{10}, \\theta_{20}$ 的关系为（朗道 (16.4)）：\n\\[\n\\tan\\theta_1 = \\frac{v_{10}\\sin\\theta_{10}}{V + v_{10}\\cos\\theta_{10}},\n\\qquad\n\\tan\\theta_2 = \\frac{v_{20}\\sin\\theta_{10}}{V - v_{20}\\cos\\theta_{10}}.\n\\]\n由此反解 $\\cos\\theta_{10}$ 和 $\\sin\\theta_{10}$（记 $\\theta_0 = \\theta_{10}$、$u_1 = V/v_{10}$、$u_2 = V/v_{20}$）：\n\\[\n\\cos\\theta_0 = -u_1\\sin^2\\theta_1 \\pm \\cos\\theta_1\\sqrt{1 - u_1^2\\sin^2\\theta_1},\n\\]\n\\[\n\\cos\\theta_0 = u_2\\sin^2\\theta_2 \\mp \\cos\\theta_2\\sqrt{1 - u_2^2\\sin^2\\theta_2}.\n\\]\n两式消去 $\\cos\\theta_0$ 即得实验室系中两个飞出角 $\\theta_1$ 与 $\\theta_2$ 之间的精确关系：\n\\[\n\\boxed{\n\\cos\\theta_1\\sqrt{1 - u_1^2\\sin^2\\theta_1} - u_1\\sin^2\\theta_1\n= -\\cos\\theta_2\\sqrt{1 - u_2^2\\sin^2\\theta_2} + u_2\\sin^2\\theta_2\n}\n\\]\n（当 $u_i > 1$ 时根号前可取 $\\pm$）。\n\n等价地，也可由 $\\cot\\theta_1 = \\frac{V}{v_{10}\\sin\\theta_0} + \\cot\\theta_0$ 与 $\\cot\\theta_2 = \\frac{V}{v_{20}\\sin\\theta_0} - \\cot\\theta_0$（结合 $m_1 v_{10} = m_2 v_{20}$）消去 $\\theta_0$ 得到：\n\\[\n\\cot\\theta_0 = \\frac{m_2\\cot\\theta_1 - m_1\\cot\\theta_2}{m_1 + m_2},\n\\qquad\n\\sin\\theta_0 = \\frac{V}{v_{10}}\\frac{m_1 + m_2}{m_1}\\frac{\\sin\\theta_1\\sin\\theta_2}{\\sin(\\theta_1 + \\theta_2)},\n\\]\n代入 $1 + \\cot^2\\theta_0 = \\sin^{-2}\\theta_0$ 即得\n\\[\n\\boxed{\n\\frac{V^2}{v_{10}^2}\\frac{(m_1 + m_2)^2}{m_1^2}\\sin^2\\theta_1\\sin^2\\theta_2\n= \\frac{\\sin^2(\\theta_1 + \\theta_2)}{1 + \\left(\\frac{m_2\\cot\\theta_1 - m_1\\cot\\theta_2}{m_1 + m_2}\\right)^2}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0022",
+          "index": 22,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§16 习题 2",
+          "title": "质点分裂后的飞出方向分布",
+          "preview": "试求实验室参考系中分裂后的质点的飞出方向分布。",
+          "statementTex": "试求实验室参考系中分裂后的质点的飞出方向分布。",
+          "solutionTex": "在质心参考系（$C$ 系）中，若分裂是各向同性的，则质点飞入立体角元 $\\mathrm{d} o_0 = 2\\pi\\sin\\theta_0\\,\\mathrm{d}\\theta_0$ 的概率为\n\\[\n\\mathrm{d} w = \\frac{\\mathrm{d} o_0}{4\\pi} = \\frac{1}{2}\\sin\\theta_0\\,\\mathrm{d}\\theta_0 = -\\frac{1}{2}\\,\\mathrm{d}(\\cos\\theta_0).\n\\]\n在实验室参考系（$L$ 系）中，由于绕 $\\vec{V}$ 轴对称，方位角不变，仅极角 $\\theta$（这里略去下标 1）与 $\\theta_0$ 满足\n\\[\n\\tan\\theta = \\frac{v_0\\sin\\theta_0}{V + v_0\\cos\\theta_0}\n\\implies \\cos\\theta_0 = -\\frac{V}{v_0}\\sin^2\\theta \\pm \\cos\\theta\\sqrt{1 - \\frac{V^2}{v_0^2}\\sin^2\\theta}.\n\\]\n对 $\\cos\\theta$ 求导得 $\\frac{\\mathrm{d}(\\cos\\theta_0)}{\\mathrm{d}(\\cos\\theta)}$：\n\\[\n\\frac{\\mathrm{d}(\\cos\\theta_0)}{\\mathrm{d}(\\cos\\theta)}\n= \\frac{2V}{v_0}\\cos\\theta \\pm \\frac{1 - 2\\frac{V^2}{v_0^2}\\sin^2\\theta + \\frac{V^2}{v_0^2}}{\\sqrt{1 - \\frac{V^2}{v_0^2}\\sin^2\\theta}}\n= \\frac{2V}{v_0}\\cos\\theta \\pm \\frac{1 + \\frac{V^2}{v_0^2}\\cos 2\\theta}{\\sqrt{1 - \\frac{V^2}{v_0^2}\\sin^2\\theta}}.\n\\]\n令 $\\gamma = V/v_0$，则概率密度为 $\\mathrm{d} w = \\frac{1}{2}\\left|\\frac{\\mathrm{d}(\\cos\\theta_0)}{\\mathrm{d}(\\cos\\theta)}\\right|\\frac{\\mathrm{d} o}{2\\pi}$：\n\n\\begin{enumerate}\n\\item 当 $V < v_0$（$\\gamma < 1$）时，$\\theta$ 可取 $[0, \\pi]$ 全部角度，且每个 $\\theta$ 仅对应一个 $\\theta_0$（取正号）：\n\\[\n\\boxed{\n\\mathrm{d} w = \\frac{\\mathrm{d} o}{4\\pi}\\left[2\\gamma\\cos\\theta + \\frac{1 + \\gamma^2\\cos 2\\theta}{\\sqrt{1 - \\gamma^2\\sin^2\\theta}}\\right].\n}\n\\]\n\n\\item 当 $V > v_0$（$\\gamma > 1$）时，$\\theta$ 限制在 $0 \\le \\theta \\le \\theta_{\\max}$（$\\sin\\theta_{\\max} = 1/\\gamma = v_0/V$）内，且每个 $\\theta$ 对应两个 $\\theta_0$ 值（分别取 $+$、$-$ 号），概率分布为两支贡献之和（$2\\gamma\\cos\\theta$ 项相消）：\n\\[\n\\boxed{\n\\mathrm{d} w = \\frac{\\mathrm{d} o}{2\\pi}\\frac{1 + \\gamma^2\\cos 2\\theta}{\\sqrt{1 - \\gamma^2\\sin^2\\theta}}\n\\qquad \\left(\\sin\\theta \\le \\frac{v_0}{V}\\right).\n}\n\\]\n注意在最大角 $\\theta = \\theta_{\\max}$ 处分布发散，但积分仍然收敛。\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0023",
+          "index": 23,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§16 习题 3",
+          "title": "质点分裂后飞出夹角的取值范围",
+          "preview": "试求在实验室参考系中两个分裂后的质点飞出方向之间夹角 的取值范围。",
+          "statementTex": "试求在实验室参考系中两个分裂后的质点飞出方向之间夹角 $\\theta$ 的取值范围。",
+          "solutionTex": "设两子质点在 $C$ 系中的速度大小为 $v_{10}, v_{20}$，母质点在 $L$ 系中的速度为 $V$。两个子质点在 $L$ 系中的速度为\n\\[\n\\vec{v}_1 = \\vec{V} + \\vec{v}_{10},\\qquad \\vec{v}_2 = \\vec{V} + \\vec{v}_{20},\n\\]\n其中 $\\vec{v}_{10}$ 与 $\\vec{v}_{20}$ 反向（夹角为 $\\pi$）。令 $\\theta_0$ 为 $\\vec{v}_{10}$ 与 $\\vec{V}$ 的夹角，夹角 $\\theta = \\theta_1 + \\theta_2$ 满足\n\\[\n\\cos\\theta = \\frac{\\vec{v}_1\\cdot\\vec{v}_2}{v_1 v_2}\n= \\frac{V^2 - v_{10}v_{20} + V(v_{10} - v_{20})\\cos\\theta_0}{\\sqrt{(V^2 + v_{10}^2 + 2Vv_{10}\\cos\\theta_0)(V^2 + v_{20}^2 - 2Vv_{20}\\cos\\theta_0)}}.\n\\]\n记夹角 $\\theta = \\theta_1 + \\theta_2$，利用叉乘 $|\\vec{v}_1 \\times \\vec{v}_2| = V(v_{10} + v_{20})\\sin\\theta_0$ 与点乘 $\\vec{v}_1\\cdot\\vec{v}_2$，令 $u = \\cos\\theta_0 \\in [-1, 1]$，则\n\\[\n\\tan\\theta = \\frac{V(v_{10} + v_{20})\\sqrt{1 - u^2}}{V^2 - v_{10}v_{20} + V(v_{10} - v_{20})u}.\n\\]\n记 $a = V^2 - v_{10}v_{20}$、$b = V(v_{10} - v_{20})$。对 $u$ 求导并令分子为零，得驻点：\n\\[\n\\frac{-u}{1-u^2}(a + bu) - b = 0 \\implies u_* = -\\frac{b}{a} = \\frac{V(v_{20} - v_{10})}{V^2 - v_{10}v_{20}}.\n\\]\n注意到 $a^2 - b^2 = (V^2 - v_{10}^2)(V^2 - v_{20}^2)$，故 $|u_*| \\le 1$ 当且仅当 $V < \\min(v_{10}, v_{20})$ 或 $V > \\max(v_{10}, v_{20})$。将 $u_* = -b/a$ 代回 $\\tan\\theta$，得到极值满足\n\\[\n\\tan\\theta_* = \\frac{V(v_{10} + v_{20})\\,\\mathrm{sgn}(a)}{\\sqrt{(V^2 - v_{10}^2)(V^2 - v_{20}^2)}}.\n\\]\n\n据此可以完整地分类写出 $\\theta$ 的取值范围（不妨设 $v_{10} < v_{20}$）：\n\\begin{enumerate}\n\\item 若 $V < v_{10} < v_{20}$：有 $a < 0$，$u_* \\in (-1,1)$，夹角取钝角区间\n\\[\n\\boxed{\n\\theta_{\\min} \\le \\theta \\le \\pi,\n\\qquad \\text{其中}\\ \\tan\\theta_{\\min} = -\\frac{V(v_{10} + v_{20})}{\\sqrt{(v_{10}^2 - V^2)(v_{20}^2 - V^2)}}\\quad\\bigl(\\frac{\\pi}{2} < \\theta_{\\min} < \\pi\\bigr).\n}\n\\]\n\\item 若 $v_{10} < V < v_{20}$：此时 $|u_*| > 1$，$\\tan\\theta$ 单调变化，当 $u = -1$ 时 $\\theta = \\pi$，当 $u = +1$ 时 $\\theta = 0$，故\n\\[\n\\boxed{0 \\le \\theta \\le \\pi.}\n\\]\n\\item 若 $V > v_{20} > v_{10}$：有 $a > 0$，$u_* \\in (-1,1)$，夹角取锐角区间\n\\[\n\\boxed{\n0 \\le \\theta \\le \\theta_{\\max},\n\\qquad \\text{其中}\\ \\tan\\theta_{\\max} = \\frac{V(v_{10} + v_{20})}{\\sqrt{(V^2 - v_{10}^2)(V^2 - v_{20}^2)}}\\quad\\bigl(0 < \\theta_{\\max} < \\frac{\\pi}{2}\\bigr).\n}\n\\]\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0024",
+          "index": 24,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§17 习题",
+          "title": "弹性碰撞后的速度表示",
+          "preview": "运动质点 m_1 和静止质点 m_2 发生碰撞，试用实验室参考系中的偏角表示两个质点碰撞后的速度。",
+          "statementTex": "运动质点 $m_1$ 和静止质点 $m_2$ 发生碰撞，试用实验室参考系中的偏角表示两个质点碰撞后的速度。",
+          "solutionTex": "设碰撞前质点 $m_1$ 的速度为 $v_{10}$，$m_2$ 静止。碰撞后在实验室参考系中，两质点的速度分别为 $v_1', v_2'$，它们与入射方向（$\\vec{v}_{10}$）的偏转角分别为 $\\theta_1, \\theta_2$。\n\n由动量守恒和能量守恒：\n\\[\nm_1 v_1'\\sin\\theta_1 = m_2 v_2'\\sin\\theta_2,\n\\]\n\\[\nm_1 v_1'\\cos\\theta_1 + m_2 v_2'\\cos\\theta_2 = m_1 v_{10},\n\\]\n\\[\n\\frac{1}{2}m_1 v_1'^2 + \\frac{1}{2}m_2 v_2'^2 = \\frac{1}{2}m_1 v_{10}^2.\n\\]\n\n\\textbf{求 $v_2'$（用 $\\theta_2$ 表示）：} 质心系中两质点速度为 $V = \\frac{m_1}{m_1+m_2}v_{10}$，故 $m_2$ 在质心系中的碰撞前后速度大小均等于 $V$，其实验室系速度满足几何关系（等腰三角形）\n\\[\n\\boxed{v_2' = \\frac{2m_1}{m_1 + m_2}v_{10}\\cos\\theta_2.}\n\\]\n（也可将前两式写为 $m_1\\vec{v}_1' = m_1\\vec{v}_{10} - m_2\\vec{v}_2'$，平方后代入能量守恒直接得到 $m_2 v_2'^2\\bigl(\\frac{m_2}{m_1} + 1\\bigr) = 2m_2 v_{10}v_2'\\cos\\theta_2$，同样立即得上式。）\n\n\\textbf{求 $v_1'$（用 $\\theta_1$ 表示）：} 将前两式改写为 $m_2\\vec{v}_2' = m_1(\\vec{v}_{10} - \\vec{v}_1')$，平方后代入能量守恒 $m_2 v_2'^2 = m_1(v_{10}^2 - v_1'^2)$：\n\\[\nm_1^2(v_{10}^2 + v_1'^2 - 2v_{10}v_1'\\cos\\theta_1) = m_1 m_2(v_{10}^2 - v_1'^2).\n\\]\n整理为关于 $v_1'$ 的二次方程：\n\\[\n(m_1 + m_2)v_1'^2 - 2m_1 v_{10}\\cos\\theta_1\\,v_1' + (m_1 - m_2)v_{10}^2 = 0.\n\\]\n解得\n\\[\n\\boxed{\nv_1' = v_{10}\\frac{m_1\\cos\\theta_1 \\pm \\sqrt{m_2^2 - m_1^2\\sin^2\\theta_1}}{m_1 + m_2}.\n}\n\\]\n当 $m_1 < m_2$ 时，只取正号（使 $v_1' > 0$）；当 $m_1 > m_2$ 时，偏角满足 $\\sin\\theta_1 \\le m_2/m_1$，根号前可取正号或负号（对应两个可能的质心系散射角）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0025",
+          "index": 25,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 1",
+          "title": "刚性球散射的有效截面",
+          "preview": "试求质点在半径为 a 的刚性球上散射的有效截面（即作用规律是当 r < a 时 U = ，当 r > a 时 U = 0）。",
+          "statementTex": "试求质点在半径为 $a$ 的刚性球上散射的有效截面（即作用规律是当 $r < a$ 时 $U = \\infty$，当 $r > a$ 时 $U = 0$）。",
+          "solutionTex": "质点与半径为 $a$ 的固定刚性球作弹性碰撞，碰撞时遵循反射定律（入射角等于反射角）。若瞄准距离为 $\\rho$，则当 $\\rho > a$ 时质点不与球碰撞，散射角 $\\chi = 0$。当 $\\rho \\le a$ 时，入射角 $\\alpha$ 满足\n\\[\n\\sin\\alpha = \\frac{\\rho}{a}.\n\\]\n由反射定律，入射方向与出射方向的夹角（散射角 $\\chi$）为\n\\[\n\\chi = \\pi - 2\\alpha \\implies \\alpha = \\frac{\\pi - \\chi}{2}.\n\\]\n因此瞄准距离与散射角的关系为\n\\[\n\\rho = a\\sin\\frac{\\pi - \\chi}{2} = a\\cos\\frac{\\chi}{2}.\n\\]\n求导得\n\\[\n\\left|\\frac{\\mathrm{d}\\rho}{\\mathrm{d}\\chi}\\right| = \\frac{a}{2}\\sin\\frac{\\chi}{2}.\n\\]\n代入微分有效截面公式 $\\mathrm{d}\\sigma = 2\\pi\\rho\\left|\\frac{\\mathrm{d}\\rho}{\\mathrm{d}\\chi}\\right|\\mathrm{d}\\chi = \\frac{\\rho}{\\sin\\chi}\\left|\\frac{\\mathrm{d}\\rho}{\\mathrm{d}\\chi}\\right|\\mathrm{d} o$：\n\\[\n\\mathrm{d}\\sigma = 2\\pi\\left(a\\cos\\frac{\\chi}{2}\\right)\\left(\\frac{a}{2}\\sin\\frac{\\chi}{2}\\right)\\mathrm{d}\\chi\n= \\frac{\\pi a^2}{2}\\sin\\chi\\,\\mathrm{d}\\chi\n= \\frac{a^2}{4}\\,\\mathrm{d} o.\n\\]\n即刚性球散射是\\textbf{各向同性}的：\n\\[\n\\boxed{\\mathrm{d}\\sigma = \\frac{a^2}{4}\\,\\mathrm{d} o,\\qquad \\sigma = \\int \\mathrm{d}\\sigma = \\pi a^2.}\n\\]\n总散射截面正好等于球的截面积 $\\pi a^2$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0026",
+          "index": 26,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 2",
+          "title": "刚性球散射截面与能量损失的关系",
+          "preview": "在 §18 习题 1 同样情况下，试将有效截面表示为散射质点损失能量 的函数。",
+          "statementTex": "在 §18 习题 1 同样情况下，试将有效截面表示为散射质点损失能量 $\\varepsilon$ 的函数。",
+          "solutionTex": "设入射质点质量为 $m_1$、初动能为 $E_0 = \\frac{1}{2}m_1 v_\\infty^2$，刚性球（靶粒子）质量为 $m_2$ 且碰撞前静止。记约化质量 $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$。\n\n在质心系中，刚性球散射为各向同性散射，微分截面为\n\\[\n\\mathrm{d}\\sigma = \\frac{a^2}{4}\\,\\mathrm{d} o = \\frac{\\pi a^2}{2}\\sin\\chi\\,\\mathrm{d}\\chi.\n\\]\n碰撞后质点 $m_1$ 损失的能量 $\\varepsilon$（即靶粒子 $m_2$ 获得的动能）由朗道 (17.6) 给出：\n\\[\n\\varepsilon = \\frac{2m_1 m_2}{(m_1 + m_2)^2}E_0(1 - \\cos\\chi)\n= \\varepsilon_{\\max}\\sin^2\\frac{\\chi}{2},\n\\]\n其中最大可能能量损失为\n\\[\n\\varepsilon_{\\max} = \\frac{4m_1 m_2}{(m_1 + m_2)^2}E_0.\n\\]\n对上式微分得\n\\[\n\\mathrm{d}\\varepsilon = \\frac{\\varepsilon_{\\max}}{2}\\sin\\chi\\,\\mathrm{d}\\chi\n\\implies \\sin\\chi\\,\\mathrm{d}\\chi = \\frac{2\\,\\mathrm{d}\\varepsilon}{\\varepsilon_{\\max}}.\n\\]\n代入微分截面表达式即得\n\\[\n\\boxed{\n\\mathrm{d}\\sigma = \\pi a^2\\frac{\\mathrm{d}\\varepsilon}{\\varepsilon_{\\max}}\n= \\frac{\\pi a^2(m_1 + m_2)^2}{4m_1 m_2 E_0}\\,\\mathrm{d}\\varepsilon\n\\qquad \\bigl(0 \\le \\varepsilon \\le \\varepsilon_{\\max}\\bigr).\n}\n\\]\n可见能量损失在 $[0, \\varepsilon_{\\max}]$ 内均匀分布。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0027",
+          "index": 27,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 3",
+          "title": "幂律势散射截面对速度的依赖关系",
+          "preview": "在场 U r^-n 内散射的质点，其有效截面对速度 v_ 的依赖关系是什么？",
+          "statementTex": "在场 $U \\sim r^{-n}$ 内散射的质点，其有效截面对速度 $v_\\infty$ 的依赖关系是什么？",
+          "solutionTex": "利用 §10 的力学相似律。设坐标缩放因子为 $\\alpha$，时间缩放因子为 $\\beta$，则势能 $U \\sim r^{-n}$ 的变换因子为 $\\alpha^{-n}$，动能 $T \\sim (\\alpha/\\beta)^2$ 的变换因子为 $\\alpha^2/\\beta^2$。\n\n要使运动方程保持不变，须有\n\\[\n\\frac{\\alpha^2}{\\beta^2} = \\alpha^{-n} \\implies \\beta = \\alpha^{1 + n/2}.\n\\]\n此时无穷远处速度 $v_\\infty \\sim \\alpha/\\beta$ 与有效截面 $\\sigma \\sim \\alpha^2$ 分别按如下规律缩放：\n\\[\n\\frac{v_\\infty'}{v_\\infty} = \\frac{\\alpha}{\\beta} = \\alpha^{-n/2} \\implies \\alpha \\propto v_\\infty^{-2/n}.\n\\]\n因此有效截面（与长度的平方成正比）对速度的依赖关系为\n\\[\n\\boxed{\\sigma \\propto \\alpha^2 \\propto v_\\infty^{-4/n}.}\n\\]\n例如对库仑场 $n = 1$，有 $\\sigma \\propto v_\\infty^{-4}$（与卢瑟福公式一致）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0028",
+          "index": 28,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 4",
+          "title": "反平方吸引势的坠落截面",
+          "preview": "试求“坠落”至场 U = -/ r^2 中心的质点的有效截面。",
+          "statementTex": "试求“坠落”至场 $U = -\\alpha / r^2$ 中心的质点的有效截面。",
+          "solutionTex": "设质点质量为 $m$，从无穷远处以速度 $v_\\infty$ 和瞄准距离 $\\rho$ 射入吸引势场 $U(r) = -\\frac{\\alpha}{r^2}$（$\\alpha > 0$）。其能量与角动量分别为\n\\[\nE = \\frac{1}{2}mv_\\infty^2,\\qquad M = mv_\\infty\\rho.\n\\]\n有效势能为\n\\[\nU_{\\mathrm{eff}}(r) = \\frac{M^2}{2mr^2} - \\frac{\\alpha}{r^2} = \\frac{M^2 - 2m\\alpha}{2mr^2}.\n\\]\n由 §15 习题 2 的分析可知，质点能够“坠落”到中心（$r \\to 0$）的充要条件是 $U_{\\mathrm{eff}}(r) \\le 0$，即\n\\[\nM^2 < 2m\\alpha \\implies m^2 v_\\infty^2\\rho^2 < 2m\\alpha \\implies \\rho < \\rho_{\\max} = \\sqrt{\\frac{2\\alpha}{mv_\\infty^2}}.\n\\]\n因此，发生坠落的有效截面为\n\\[\n\\boxed{\\sigma = \\pi\\rho_{\\max}^2 = \\frac{2\\pi\\alpha}{mv_\\infty^2} = \\frac{\\pi\\alpha}{E}.}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0029",
+          "index": 29,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 5",
+          "title": "高次反幂吸引势的坠落截面",
+          "preview": "试求“坠落”至场 U = -/ r^n（n > 2，> 0）中心的质点的有效截面。",
+          "statementTex": "试求“坠落”至场 $U = -\\alpha / r^n$（$n > 2$，$\\alpha > 0$）中心的质点的有效截面。",
+          "solutionTex": "有效势能为\n\\[\nU_{\\mathrm{eff}}(r) = \\frac{M^2}{2mr^2} - \\frac{\\alpha}{r^n},\n\\qquad M = mv_\\infty\\rho = \\sqrt{2mE}\\,\\rho.\n\\]\n因为 $n > 2$，当 $r \\to 0$ 时 $U_{\\mathrm{eff}} \\to -\\infty$，当 $r \\to \\infty$ 时 $U_{\\mathrm{eff}} \\to 0^+$，中间存在一个极大值（势垒顶）。质点发生坠落的条件是入射能量 $E > U_{\\mathrm{eff}}(r_0)$，临界瞄准距离 $\\rho_{\\max}$ 对应势垒顶恰好等于 $E$，即同时满足：\n\\[\nU_{\\mathrm{eff}}(r_0) = E,\\qquad U_{\\mathrm{eff}}'(r_0) = 0.\n\\]\n由第二个方程：\n\\[\n-\\frac{M^2}{mr_0^3} + \\frac{n\\alpha}{r_0^{n+1}} = 0 \\implies \\frac{M^2}{mr_0^2} = \\frac{n\\alpha}{r_0^n}.\n\\]\n代入第一个方程：\n\\[\n\\frac{n\\alpha}{2r_0^n} - \\frac{\\alpha}{r_0^n} = E \\implies \\frac{(n-2)\\alpha}{2r_0^n} = E\n\\implies r_0 = \\left(\\frac{n-2}{2}\\frac{\\alpha}{E}\\right)^{1/n}.\n\\]\n再代回 $M_{\\max}^2 = 2mE\\rho_{\\max}^2 = n m\\alpha r_0^{2-n}$，得\n\\[\n\\rho_{\\max}^2 = \\frac{n\\alpha}{2E}\\,r_0^{2-n}\n= \\frac{n}{2}\\frac{\\alpha}{E}\\left(\\frac{n-2}{2}\\frac{\\alpha}{E}\\right)^{\\frac{2}{n}-1}\n= \\frac{n}{n-2}\\left(\\frac{n-2}{2}\\frac{\\alpha}{E}\\right)^{2/n}.\n\\]\n因此坠落有效截面为\n\\[\n\\boxed{\n\\sigma = \\pi\\rho_{\\max}^2\n= \\pi\\,\\frac{n}{n-2}\\left[\\frac{(n-2)\\alpha}{2E}\\right]^{2/n}\n= \\pi\\,\\frac{n}{n-2}\\left[\\frac{(n-2)\\alpha}{mv_\\infty^2}\\right]^{2/n}.\n}\n\\]\n（当 $n \\to 2^+$ 时，$\\left(\\frac{n-2}{2}\\right)^{2/n - 1} \\to 1$，退化为 §18 习题 4 的结果 $\\sigma = \\pi\\alpha/E$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0030",
+          "index": 30,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 6",
+          "title": "质点落向引力球体表面的有效截面",
+          "preview": "质点（质量为 m_1）落向球体（质量为 m_2，半径为 R）表面，它们之间的引力符合牛顿定律，试求有效截面。",
+          "statementTex": "质点（质量为 $m_1$）落向球体（质量为 $m_2$，半径为 $R$）表面，它们之间的引力符合牛顿定律，试求有效截面。",
+          "solutionTex": "在质心系中，问题等价于约化质量为 $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$ 的质点在牛顿引力势 $U(r) = -\\frac{\\alpha}{r}$（$\\alpha = G m_1 m_2$）中运动，并要求其最小距离 $r_{\\min} \\le R$。\n\n质点从无穷远处以相对速度 $v_\\infty$ 和瞄准距离 $\\rho$ 射入，能量与角动量为\n\\[\nE = \\frac{1}{2}\\mu v_\\infty^2,\\qquad M = \\mu v_\\infty \\rho.\n\\]\n临界情况为轨道恰好与球面相切，即 $r_{\\min} = R$ 且 $\\dot{r}(R) = 0$。由能量守恒：\n\\[\n\\frac{M_{\\max}^2}{2\\mu R^2} - \\frac{\\alpha}{R} = E\n\\implies \\frac{\\mu v_\\infty^2 \\rho_{\\max}^2}{2R^2} - \\frac{G m_1 m_2}{R} = \\frac{1}{2}\\mu v_\\infty^2.\n\\]\n两边同除以 $\\frac{1}{2}\\mu v_\\infty^2$（注意 $\\frac{m_1 m_2}{\\mu} = m_1 + m_2$），解得\n\\[\n\\rho_{\\max}^2 = R^2\\left(1 + \\frac{2G(m_1 + m_2)}{R v_\\infty^2}\\right).\n\\]\n因此落向球体表面的有效截面为\n\\[\n\\boxed{\n\\sigma = \\pi\\rho_{\\max}^2 = \\pi R^2\\left(1 + \\frac{2G(m_1 + m_2)}{R v_\\infty^2}\\right).\n}\n\\]\n当 $m_1 \\ll m_2$ 时，即退化为 $\\sigma = \\pi R^2\\bigl(1 + \\frac{2Gm_2}{Rv_\\infty^2}\\bigr)$（“引力聚焦”效应）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0031",
+          "index": 31,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§18 习题 7",
+          "title": "由有效截面反推散射势场（飞尔萨夫公式）",
+          "preview": "给定能量 E 时，已知有效截面与散射角的函数关系，试求散射场的形式 U(r)。假设 U(r) 是 r 的单调递减函数（排斥场），并且 U(0)…",
+          "statementTex": "给定能量 $E$ 时，已知有效截面与散射角的函数关系，试求散射场的形式 $U(r)$。假设 $U(r)$ 是 $r$ 的单调递减函数（排斥场），并且 $U(0) > E$，$U(\\infty) = 0$（O.~B.~飞尔萨夫，1953）。",
+          "solutionTex": "由于 $U(r)$ 是单调递减的排斥势，$\\rho(\\chi)$ 也是单调递减函数，故已知截面 $\\sigma(\\chi) = \\int_\\chi^\\pi \\mathrm{d}\\sigma = \\pi\\rho^2(\\chi)$ 即可唯一确定反函数 $\\chi(\\rho)$。\n\n由朗道 (18.4)，散射角 $\\chi(\\rho)$ 为\n\\[\n\\chi(\\rho) = \\pi - 2\\int_{r_{\\min}}^\\infty \\frac{\\rho\\,\\mathrm{d} r}{r^2\\sqrt{1 - \\frac{U(r)}{E} - \\frac{\\rho^2}{r^2}}}.\n\\]\n引入变量 $s = r\\sqrt{1 - \\frac{U(r)}{E}}$（由假设，当 $r$ 从 $r_{\\min}$ 增至 $\\infty$ 时，$s$ 从 $\\rho$ 单调增至 $\\infty$），并将 $r$ 视为 $s$ 的函数，即写为 $\\ln\\frac{r}{s}$ 的形式。\n\n利用阿贝尔积分变换，将 $\\chi(\\rho)$ 两边乘以 $\\frac{\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}}$ 并对 $\\rho$ 从 $s$ 到 $\\infty$ 积分：\n\\[\n\\int_s^\\infty \\frac{\\chi(\\rho)\\,\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}}\n= \\int_s^\\infty \\frac{\\pi\\,\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}}\n- 2\\int_s^\\infty \\frac{\\rho\\,\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}}\\int_{r_{\\min}(\\rho)}^\\infty \\frac{\\mathrm{d} r}{r^2\\sqrt{1 - \\frac{U(r)}{E} - \\frac{\\rho^2}{r^2}}}.\n\\]\n（为避免上界发散，取上限 $R \\gg s$ 后再令 $R \\to \\infty$。）交换积分次序，对内层 $\\rho$ 积分：设 $u = \\rho^2$，令 $a = s^2$，$b = r^2\\bigl(1 - U(r)/E\\bigr)$，则\n\\[\n\\int_a^b \\frac{\\mathrm{d} u}{\\sqrt{(u - a)(b - u)}} = \\pi.\n\\]\n（具体计算：$2\\int_{\\sqrt{a}}^{\\sqrt{b}}\\frac{\\rho\\,\\mathrm{d}\\rho}{\\sqrt{(\\rho^2-a)(b-\\rho^2)}} = \\pi$。）于是当 $R \\gg s$ 时，第一项为\n\\[\n\\pi\\int_s^R \\frac{\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}} = \\pi\\operatorname{arccosh}\\frac{R}{s} \\simeq \\pi\\ln\\frac{2R}{s}.\n\\]\n在第二项中，对于 $r < R$（即 $b < R^2$）的部分，内层积分给出 $\\pi$，贡献为 $-\\pi\\int_{r(s)}^R \\frac{\\mathrm{d} r}{r} = -\\pi\\ln\\frac{R}{r(s)}$；对于 $r > R$ 的尾部（$U(r)\\to 0$，故 $b \\simeq r^2$），内层积分为 $\\arcsin\\sqrt{\\frac{R^2-s^2}{r^2-s^2}} \\simeq \\arcsin(R/r)$，作代换 $x = R/r$ 后贡献为\n\\[\n-2\\int_0^1 \\frac{\\arcsin x}{x}\\,\\mathrm{d} x = -\\pi\\ln 2,\n\\]\n恰好与第一项中的 $+\\pi\\ln 2$ 抵消。合并并令 $R \\to \\infty$，得到\n\\[\n\\int_s^\\infty \\frac{\\chi(\\rho)\\,\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}} = \\pi\\ln\\frac{r(s)}{s}.\n\\]\n\n因此，我们严格证得飞尔萨夫公式：\n\\[\n\\boxed{\n\\frac{r(s)}{s} = \\exp\\!\\left[\\frac{1}{\\pi}\\int_s^\\infty \\frac{\\chi(\\rho)\\,\\mathrm{d}\\rho}{\\sqrt{\\rho^2 - s^2}}\\right],\n\\qquad\nU(r) = E\\left(1 - \\frac{s^2}{r^2}\\right).\n}\n\\]\n由上式即可参数化（以 $s$ 为参数）唯一确定散射势场 $U(r)$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0032",
+          "index": 32,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§19 习题 1",
+          "title": "反平方排斥势的有效散射截面",
+          "preview": "试求在场 U = / r^2（> 0）中散射的有效截面。",
+          "statementTex": "试求在场 $U = \\alpha / r^2$（$\\alpha > 0$）中散射的有效截面。",
+          "solutionTex": "由朗道 (18.4)，散射角 $\\chi$ 与瞄准距离 $\\rho$ 的关系为\n\\[\n\\chi = \\pi - 2\\int_{r_{\\min}}^\\infty \\frac{\\rho\\,\\mathrm{d} r}{r^2\\sqrt{1 - \\frac{\\alpha}{Er^2} - \\frac{\\rho^2}{r^2}}}.\n\\]\n作代换 $u = \\frac{1}{r}$（$\\mathrm{d} u = -\\frac{\\mathrm{d} r}{r^2}$），上限为 $u_{\\max} = \\frac{1}{\\sqrt{\\rho^2 + \\alpha/E}}$：\n\\[\n\\int_0^{u_{\\max}} \\frac{\\rho\\,\\mathrm{d} u}{\\sqrt{1 - (\\rho^2 + \\alpha/E)u^2}}\n= \\frac{\\rho}{\\sqrt{\\rho^2 + \\alpha/E}}\\arcsin(1)\n= \\frac{\\pi}{2}\\frac{\\rho}{\\sqrt{\\rho^2 + \\alpha/E}}.\n\\]\n代入散射角公式得\n\\[\n\\chi = \\pi\\left(1 - \\frac{\\rho}{\\sqrt{\\rho^2 + \\alpha/E}}\\right).\n\\]\n由此反解 $\\rho^2$：\n\\[\n\\frac{\\rho^2}{\\rho^2 + \\alpha/E} = \\left(1 - \\frac{\\chi}{\\pi}\\right)^2\n\\implies\n\\rho^2 = \\frac{\\alpha}{E}\\frac{(\\pi - \\chi)^2}{\\pi^2 - (\\pi - \\chi)^2}\n= \\frac{\\alpha}{E}\\frac{(\\pi - \\chi)^2}{\\chi(2\\pi - \\chi)}.\n\\]\n对 $\\chi$ 求导：\n\\[\n\\frac{\\mathrm{d}(\\rho^2)}{\\mathrm{d}\\chi}\n= \\frac{\\alpha}{E}\\frac{-2\\pi^2(\\pi - \\chi)}{\\chi^2(2\\pi - \\chi)^2}.\n\\]\n代入有效截面公式 $\\mathrm{d}\\sigma = \\frac{\\pi}{\\sin\\chi}\\left|\\frac{\\mathrm{d}(\\rho^2)}{\\mathrm{d}\\chi}\\right|\\mathrm{d} o$（注意到 $2\\pi\\rho\\,\\mathrm{d}\\rho = \\pi\\,\\mathrm{d}(\\rho^2)$）：\n\\[\n\\boxed{\n\\mathrm{d}\\sigma = \\frac{2\\pi^3\\alpha}{E}\\frac{\\pi - \\chi}{\\chi^2(2\\pi - \\chi)^2\\sin\\chi}\\,\\mathrm{d} o.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0033",
+          "index": 33,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§19 习题 2",
+          "title": "球形势阱散射的有效截面",
+          "preview": "试求被半径为 a、深度为 U_0 的球形势阱（即当 r > a 时 U = 0，当 r < a 时 U = -U_0 的势场）散射的有效截面。",
+          "statementTex": "试求被半径为 $a$、深度为 $U_0$ 的球形势阱（即当 $r > a$ 时 $U = 0$，当 $r < a$ 时 $U = -U_0$ 的势场）散射的有效截面。",
+          "solutionTex": "球形势阱对质点运动的作用等价于光在半径为 $a$、折射率为\n\\[\nn = \\frac{v_{\\mathrm{in}}}{v_{\\infty}} = \\sqrt{1 + \\frac{U_0}{E}} > 1\n\\]\n的透明介质球中的折射（见 §7 习题）。\n\n当瞄准距离 $\\rho > a$ 时，质点不进入势阱，散射角 $\\chi = 0$。当 $\\rho \\le a$ 时，设在球面处的入射角为 $\\alpha$、折射角为 $\\beta$，则\n\\[\n\\sin\\alpha = \\frac{\\rho}{a},\\qquad \\sin\\beta = \\frac{\\sin\\alpha}{n} = \\frac{\\rho}{na}.\n\\]\n质点在球内沿直线穿过，出射时在另一边界再次发生折射，总偏转角（散射角 $\\chi$）为\n\\[\n\\chi = 2(\\alpha - \\beta) \\implies \\frac{\\chi}{2} = \\alpha - \\beta.\n\\]\n由于 $n > 1$，$\\alpha > \\beta$，故 $\\chi > 0$。当 $\\rho$ 从 $0$ 增至 $a$ 时，$\\chi$ 从 $0$ 单调增至 $\\chi_{\\max} = 2\\bigl(\\frac{\\pi}{2} - \\arcsin\\frac{1}{n}\\bigr) = 2\\arccos\\frac{1}{n}$。\n\n由 $\\sin\\beta = \\frac{1}{n}\\sin\\alpha$ 与 $\\beta = \\alpha - \\frac{\\chi}{2}$ 展开：\n\\[\n\\sin\\alpha\\cos\\frac{\\chi}{2} - \\cos\\alpha\\sin\\frac{\\chi}{2} = \\frac{1}{n}\\sin\\alpha\n\\implies\n\\tan\\alpha = \\frac{\\sin(\\chi/2)}{\\cos(\\chi/2) - 1/n}.\n\\]\n由此得到 $\\rho^2 = a^2\\sin^2\\alpha$：\n\\[\n\\rho^2 = a^2\\frac{\\sin^2(\\chi/2)}{\\sin^2(\\chi/2) + \\bigl(\\cos(\\chi/2) - 1/n\\bigr)^2}\n= a^2\\frac{n^2\\sin^2(\\chi/2)}{n^2 + 1 - 2n\\cos(\\chi/2)}.\n\\]\n对 $\\chi$ 求导（记 $D = n^2 + 1 - 2n\\cos(\\chi/2)$）：\n\\[\n\\frac{\\mathrm{d}(\\rho^2)}{\\mathrm{d}\\chi}\n= a^2 n^2 \\frac{\\sin(\\chi/2)\\cos(\\chi/2)\\,D - n\\sin^3(\\chi/2)}{D^2}\n= a^2 n^2 \\frac{\\sin(\\chi/2)\\bigl[n\\cos(\\chi/2) - 1\\bigr]\\bigl[n - \\cos(\\chi/2)\\bigr]}{D^2}.\n\\]\n代入微分有效截面公式 $\\mathrm{d}\\sigma = \\frac{\\pi}{\\sin\\chi}\\left|\\frac{\\mathrm{d}(\\rho^2)}{\\mathrm{d}\\chi}\\right|\\mathrm{d} o$（利用 $\\sin\\chi = 2\\sin\\frac{\\chi}{2}\\cos\\frac{\\chi}{2}$）：\n\\[\n\\boxed{\n\\mathrm{d}\\sigma = \\frac{\\pi a^2 n^2}{2\\cos(\\chi/2)}\n\\frac{\\bigl[n\\cos(\\chi/2) - 1\\bigr]\\bigl[n - \\cos(\\chi/2)\\bigr]}{\\bigl[n^2 + 1 - 2n\\cos(\\chi/2)\\bigr]^2}\\,\\mathrm{d} o,\n}\n\\]\n其中 $n = \\sqrt{1 + U_0/E}$，散射角范围为 $0 \\le \\chi \\le 2\\arccos(1/n)$。（总截面显然为 $\\sigma = \\pi a^2$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0034",
+          "index": 34,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§20 习题 1",
+          "title": "小角度散射公式的推导",
+          "preview": "试由公式 (18.4) 推导公式 (20.3)。",
+          "statementTex": "试由公式 (18.4) 推导公式 (20.3)。",
+          "solutionTex": "朗道 (18.4) 给出的精确散射角公式为\n\\[\n\\chi(\\rho) = \\pi - 2\\int_{r_{\\min}}^\\infty \\frac{\\rho\\,\\mathrm{d} r}{r^2\\sqrt{1 - \\frac{\\rho^2}{r^2} - \\frac{U(r)}{E}}}.\n\\]\n在小角度散射情况下，$|U(r)| \\ll E$，故 $r_{\\min} \\approx \\rho$。直接对被积函数按 $U/E$ 展开会导致在 $r = \\rho$ 处出现不可积的奇点。为避免奇点，将 $r$ 改为以 $u = \\sqrt{r^2 - \\rho^2}$ 或直接按 $\\delta = \\rho/r$ 的方式分部处理。\n\n将积分写成关于 $U$ 的微商形式：\n\\[\n\\int_{r_{\\min}}^\\infty \\frac{\\rho\\,\\mathrm{d} r}{r^2\\sqrt{1 - \\frac{\\rho^2}{r^2} - \\frac{U(r)}{E}}}\n= \\int_{r_{\\min}}^\\infty \\frac{\\rho\\,\\mathrm{d} r}{r\\sqrt{r^2 - \\rho^2 - r^2 U/E}}.\n\\]\n作变量替换 $y = r\\sqrt{1 - U(r)/E}$（使积分下限恰为 $y_{\\min} = \\rho$），在一阶近似（$U/E \\ll 1$）下有\n\\[\nr \\approx y\\left(1 + \\frac{U(y)}{2E}\\right),\n\\qquad\n\\frac{\\mathrm{d} r}{r} \\approx \\frac{\\mathrm{d} y}{y} + \\frac{U'(y)}{2E}\\,\\mathrm{d} y.\n\\]\n代入精确公式（注意到此时被积函数分母变为 $\\sqrt{y^2 - \\rho^2}$，不再依赖 $U$！）：\n\\[\n\\chi(\\rho) \\approx \\pi - 2\\int_\\rho^\\infty \\frac{\\rho\\,\\mathrm{d} y}{y\\sqrt{y^2 - \\rho^2}}\n- \\frac{\\rho}{E}\\int_\\rho^\\infty \\frac{U'(y)\\,\\mathrm{d} y}{\\sqrt{y^2 - \\rho^2}}.\n\\]\n计算第一项积分：\n\\[\n2\\int_\\rho^\\infty \\frac{\\rho\\,\\mathrm{d} y}{y\\sqrt{y^2 - \\rho^2}}\n= 2\\operatorname{arcsec}\\frac{y}{\\rho}\\Big|_\\rho^\\infty\n= 2\\cdot\\frac{\\pi}{2} = \\pi,\n\\]\n恰好与常数 $\\pi$ 抵消！因此（将哑变量 $y$ 改写回 $r$）即得朗道公式 (20.3)：\n\\[\n\\boxed{\n\\chi(\\rho) \\approx -\\frac{\\rho}{E}\\int_\\rho^\\infty \\frac{\\mathrm{d} U}{\\mathrm{d} r}\\frac{\\mathrm{d} r}{\\sqrt{r^2 - \\rho^2}}\n= -\\frac{2\\rho}{mv_\\infty^2}\\int_\\rho^\\infty \\frac{\\mathrm{d} U}{\\mathrm{d} r}\\frac{\\mathrm{d} r}{\\sqrt{r^2 - \\rho^2}}.\n}\n\\]\n（对于排斥势 $U' < 0$，$\\chi > 0$；若取偏转角绝对值则 $|\\chi| = \\frac{\\rho}{E}\\left|\\int_\\rho^\\infty \\frac{U'(r)\\,\\mathrm{d} r}{\\sqrt{r^2-\\rho^2}}\\right|$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0035",
+          "index": 35,
+          "chapterNumber": "4",
+          "section": "习题",
+          "label": "§20 习题 2",
+          "title": "幂律势的小角度散射有效截面",
+          "preview": "试求在场 U = / r^n（n > 0）内小角度散射的有效截面。",
+          "statementTex": "试求在场 $U = \\alpha / r^n$（$n > 0$）内小角度散射的有效截面。",
+          "solutionTex": "对 $U(r) = \\frac{\\alpha}{r^n}$，有 $\\frac{\\mathrm{d} U}{\\mathrm{d} r} = -\\frac{n\\alpha}{r^{n+1}}$。代入小角度散射公式 (20.3)：\n\\[\n\\chi(\\rho) = \\frac{n\\alpha\\rho}{E}\\int_\\rho^\\infty \\frac{\\mathrm{d} r}{r^{n+1}\\sqrt{r^2 - \\rho^2}}.\n\\]\n作变量替换 $r = \\rho / \\sqrt{t}$（$0 \\le t \\le 1$），则 $\\mathrm{d} r = -\\frac{\\rho}{2}t^{-3/2}\\mathrm{d} t$，$\\sqrt{r^2 - \\rho^2} = \\rho\\sqrt{\\frac{1-t}{t}}$，代入得\n\\[\n\\chi(\\rho) = \\frac{n\\alpha}{2E\\rho^n}\\int_0^1 t^{\\frac{n-1}{2}}(1 - t)^{-1/2}\\,\\mathrm{d} t\n= \\frac{n\\alpha}{2E\\rho^n}\\frac{\\Gamma\\bigl(\\frac{n+1}{2}\\bigr)\\Gamma\\bigl(\\frac{1}{2}\\bigr)}{\\Gamma\\bigl(\\frac{n}{2} + 1\\bigr)}.\n\\]\n利用 $\\Gamma\\bigl(\\frac{n}{2} + 1\\bigr) = \\frac{n}{2}\\Gamma\\bigl(\\frac{n}{2}\\bigr)$ 及 $\\Gamma\\bigl(\\frac{1}{2}\\bigr) = \\sqrt{\\pi}$，化简得\n\\[\n\\chi(\\rho) = \\frac{\\alpha\\sqrt{\\pi}}{E\\rho^n}\\frac{\\Gamma\\bigl(\\frac{n+1}{2}\\bigr)}{\\Gamma\\bigl(\\frac{n}{2}\\bigr)}\n= \\frac{2\\alpha\\sqrt{\\pi}}{mv_\\infty^2\\rho^n}\\frac{\\Gamma\\bigl(\\frac{n+1}{2}\\bigr)}{\\Gamma\\bigl(\\frac{n}{2}\\bigr)}.\n\\]\n（当 $n = 1$ 时，$\\frac{\\Gamma(1)}{\\Gamma(1/2)} = \\frac{1}{\\sqrt{\\pi}}$，退化为小角度卢瑟福公式 $\\chi = \\frac{\\alpha}{E\\rho} = \\frac{2\\alpha}{mv_\\infty^2\\rho}$。）\n\n由此反解 $\\rho$：\n\\[\n\\rho = \\left[\\frac{\\alpha\\sqrt{\\pi}}{E\\chi}\\frac{\\Gamma\\bigl(\\frac{n+1}{2}\\bigr)}{\\Gamma\\bigl(\\frac{n}{2}\\bigr)}\\right]^{1/n}.\n\\]\n对小角度 $\\chi \\ll 1$，$\\sin\\chi \\approx \\chi$，故微分有效截面 $\\mathrm{d}\\sigma = \\frac{\\rho}{\\chi}\\left|\\frac{\\mathrm{d}\\rho}{\\mathrm{d}\\chi}\\right|\\mathrm{d} o$ 为\n\\[\n\\boxed{\n\\mathrm{d}\\sigma = \\frac{1}{n}\\left[\\frac{\\alpha\\sqrt{\\pi}}{E}\\frac{\\Gamma\\bigl(\\frac{n+1}{2}\\bigr)}{\\Gamma\\bigl(\\frac{n}{2}\\bigr)}\\right]^{2/n}\n\\frac{\\mathrm{d} o}{\\chi^{2 + 2/n}}.\n}\n\\]\n当 $n = 1$ 时退化为小角度卢瑟福公式 $\\mathrm{d}\\sigma = \\left(\\frac{\\alpha}{E}\\right)^2\\frac{\\mathrm{d} o}{\\chi^4} = \\left(\\frac{\\alpha}{2E}\\right)^2\\frac{\\mathrm{d} o}{(\\chi/2)^4}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "微振动",
+      "problemCount": 24,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0036",
+          "index": 36,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 1",
+          "title": "用初值表示振幅与初相",
+          "preview": "试用坐标和速度的初始值 x_0 和 v_0 表示振动的振幅和初始相位。",
+          "statementTex": "试用坐标和速度的初始值 $x_0$ 和 $v_0$ 表示振动的振幅和初始相位。",
+          "solutionTex": "一维谐振子的通解为\n\\[\nx(t) = a\\cos(\\omega t + \\alpha),\\qquad \\dot{x}(t) = -a\\omega\\sin(\\omega t + \\alpha).\n\\]\n在初始时刻 $t = 0$ 时，有\n\\[\nx_0 = a\\cos\\alpha,\\qquad v_0 = -a\\omega\\sin\\alpha.\n\\]\n将 $x_0$ 与 $v_0/\\omega$ 平方相加得振幅 $a$：\n\\[\n\\boxed{a = \\sqrt{x_0^2 + \\frac{v_0^2}{\\omega^2}}.}\n\\]\n两式相除得初始相位 $\\alpha$：\n\\[\n\\boxed{\\tan\\alpha = -\\frac{v_0}{\\omega x_0}}\n\\]\n（$\\alpha$ 所在象限由 $\\cos\\alpha = x_0/a$ 与 $\\sin\\alpha = -v_0/(a\\omega)$ 的符号共同确定）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0037",
+          "index": 37,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 2",
+          "title": "同位素双原子分子的振动频率之比",
+          "preview": "试求由不同同位素原子组成的两个双原子分子的振动频率 和 ' 的比值，设原子的质量分别等于 m_1, m_2 和 m_1', m_2'。",
+          "statementTex": "试求由不同同位素原子组成的两个双原子分子的振动频率 $\\omega$ 和 $\\omega'$ 的比值，设原子的质量分别等于 $m_1, m_2$ 和 $m_1', m_2'$。",
+          "solutionTex": "同位素原子具有相同的电子结构，因此两个双原子分子之间的相互作用势能曲线相同，即平衡位置附近的弹性系数 $k = k'$。\n\n双原子分子的相对振动约化质量分别为\n\\[\n\\mu = \\frac{m_1 m_2}{m_1 + m_2},\\qquad \\mu' = \\frac{m_1' m_2'}{m_1' + m_2'}.\n\\]\n振动频率为 $\\omega = \\sqrt{k/\\mu}$ 和 $\\omega' = \\sqrt{k/\\mu'}$，故两者之比为\n\\[\n\\boxed{\n\\frac{\\omega}{\\omega'} = \\sqrt{\\frac{\\mu'}{\\mu}}\n= \\sqrt{\\frac{m_1' m_2'(m_1 + m_2)}{m_1 m_2(m_1' + m_2')}}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0038",
+          "index": 38,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 3",
+          "title": "弹簧约束下质点沿直线的微振动",
+          "preview": "设质量为 m 的质点沿着直线运动，弹簧一端连在质点上，另一端固定于 A 点（图 22）。A 点到直线的距离为 l，弹簧长度为 l 时受力为 F，…",
+          "statementTex": "设质量为 $m$ 的质点沿着直线运动，弹簧一端连在质点上，另一端固定于 $A$ 点（图 22）。$A$ 点到直线的距离为 $l$，弹簧长度为 $l$ 时受力为 $F$，试求质点的振动频率。\n\n\n[[FIG:chapter5_fig_5_22|图 22]]\n\n",
+          "solutionTex": "设平衡位置（$A$ 点在直线上的垂足）为 $x = 0$。当质点偏离平衡位置 $x$（$|x| \\ll l$）时，弹簧长度为\n\\[\nL(x) = \\sqrt{l^2 + x^2} = l\\sqrt{1 + \\frac{x^2}{l^2}} \\approx l + \\frac{x^2}{2l}.\n\\]\n弹簧伸长量 $\\delta l = L(x) - l \\approx \\frac{x^2}{2l}$。由于此时弹簧拉力为 $F$（$F > 0$ 表示拉力，指向 $A$ 点），势能变化精确到 $x^2$ 项为\n\\[\nU(x) \\approx F\\,\\delta l = \\frac{F}{2l}x^2.\n\\]\n（注意到弹簧弹力随伸长的变化 $\\frac{1}{2}k(\\delta l)^2 \\sim O(x^4)$ 为高阶小量，不影响微振动频率。）\n\n与标准谐振子势能 $U = \\frac{1}{2}m\\omega^2 x^2$ 比较，即得振动频率：\n\\[\n\\boxed{\\omega = \\sqrt{\\frac{F}{ml}}.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_22",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_22.svg",
+              "caption": "图 22"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0039",
+          "index": 39,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 4",
+          "title": "弹簧约束下质点沿圆周的微振动",
+          "preview": "设质量为 m 的质点沿着半径为 r 的圆运动，弹簧一端连在质点上，另一端固定于 A 点（图 23）。A 点到圆周最近点的距离为 l，弹簧长度为…",
+          "statementTex": "设质量为 $m$ 的质点沿着半径为 $r$ 的圆运动，弹簧一端连在质点上，另一端固定于 $A$ 点（图 23）。$A$ 点到圆周最近点的距离为 $l$，弹簧长度为 $l$ 时受力为 $F$，试求质点的振动频率。\n\n\n[[FIG:chapter5_fig_5_23|图 23]]\n\n",
+          "solutionTex": "取质点沿圆周偏离平衡位置的角位移为 $\\varphi$（$|\\varphi| \\ll 1$）。由图 23，圆心到 $A$ 点的距离为 $r + l$。由余弦定理，弹簧长度为\n\\[\nL(\\varphi) = \\sqrt{r^2 + (r+l)^2 - 2r(r+l)\\cos\\varphi}.\n\\]\n利用 $\\cos\\varphi \\approx 1 - \\frac{\\varphi^2}{2}$：\n\\[\nL^2(\\varphi) \\approx l^2 + r(r+l)\\varphi^2\n\\implies\nL(\\varphi) \\approx l + \\frac{r(r+l)}{2l}\\varphi^2.\n\\]\n因此弹簧伸长量 $\\delta l \\approx \\frac{r(r+l)}{2l}\\varphi^2$。系统的动能与势能精确到二阶小量为\n\\[\nT = \\frac{1}{2}mr^2\\dot{\\varphi}^2,\n\\qquad\nU \\approx F\\,\\delta l = \\frac{Fr(r+l)}{2l}\\varphi^2.\n\\]\n因此振动频率为\n\\[\n\\boxed{\n\\omega = \\sqrt{\\frac{Fr(r+l)/l}{mr^2}} = \\sqrt{\\frac{F(r+l)}{mrl}}.\n}\n\\]\n（当 $r \\to \\infty$ 时退化为 §21 习题 3 的结果 $\\omega = \\sqrt{F/(ml)}$。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_23",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_23.svg",
+              "caption": "图 23"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0040",
+          "index": 40,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 5",
+          "title": "悬挂点可水平自由运动单摆的振动频率",
+          "preview": "试求 §5 图 2 所示摆的振动频率，悬挂点（质量为 m_1）可沿着水平方向自由运动。",
+          "statementTex": "试求 §5 图 2 所示摆的振动频率，悬挂点（质量为 $m_1$）可沿着水平方向自由运动。\n\n\n[[FIG:chapter1_fig_1_2|图 2]]\n\n",
+          "solutionTex": "由 §5 习题 2，系统拉格朗日函数为\n\\[\nL = \\frac{m_1 + m_2}{2}\\dot{x}^2 + \\frac{m_2}{2}\\bigl(l^2\\dot{\\varphi}^2 + 2l\\dot{x}\\dot{\\varphi}\\cos\\varphi\\bigr) + m_2 gl\\cos\\varphi.\n\\]\n对于微振动（$|\\varphi| \\ll 1$），保留到二阶小量（$\\cos\\varphi \\approx 1 - \\frac{\\varphi^2}{2}$）：\n\\[\nL \\approx \\frac{m_1 + m_2}{2}\\dot{x}^2 + \\frac{m_2 l^2}{2}\\dot{\\varphi}^2 + m_2 l\\dot{x}\\dot{\\varphi} - \\frac{m_2 gl}{2}\\varphi^2.\n\\]\n因为 $x$ 是循环坐标，水平总动量守恒：\n\\[\n(m_1 + m_2)\\dot{x} + m_2 l\\dot{\\varphi} = \\mathrm{const} = 0\n\\implies \\dot{x} = -\\frac{m_2 l}{m_1 + m_2}\\dot{\\varphi}\n\\]\n（在质心静止的参考系中）。代入拉格朗日函数中的动能部分：\n\\[\nT = \\frac{m_2 l^2}{2}\\dot{\\varphi}^2\\left(1 - \\frac{m_2}{m_1 + m_2}\\right)\n= \\frac{1}{2}\\frac{m_1 m_2 l^2}{m_1 + m_2}\\dot{\\varphi}^2,\n\\qquad U = \\frac{1}{2}m_2 gl\\varphi^2.\n\\]\n（或直接由 §14 习题 3 的能量方程在 $\\varphi \\ll 1$ 下线性化得到。）故振动频率为\n\\[\n\\boxed{\\omega = \\sqrt{\\frac{g(m_1 + m_2)}{l m_1}}.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_2",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_2.svg",
+              "caption": "图 2"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0041",
+          "index": 41,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§21 习题 6",
+          "title": "等时摆线曲线的确定",
+          "preview": "设质点沿着某曲线（在重力场中）振动的频率不依赖于振幅，试求该曲线的形状。",
+          "statementTex": "设质点沿着某曲线（在重力场中）振动的频率不依赖于振幅，试求该曲线的形状。",
+          "solutionTex": "取曲线最低点为坐标原点 $O$，$y$ 轴竖直向上，以沿曲线的弧长 $s$ 为广义坐标（最低点 $s = 0$）。质点的拉格朗日函数为\n\\[\nL = \\frac{1}{2}m\\dot{s}^2 - mgy(s).\n\\]\n要使振动的频率 $\\omega$ \\textbf{完全不依赖于振幅}（即无论大小振幅均为频率 $\\omega$ 的简谐振动），势能必须严格为弧长 $s$ 的二次函数：\n\\[\nmgy(s) = \\frac{1}{2}m\\omega^2 s^2 \\implies y(s) = \\frac{\\omega^2}{2g}s^2.\n\\]\n记 $a = \\frac{g}{4\\omega^2}$，则 $y = \\frac{s^2}{8a}$，对 $s$ 求导得\n\\[\n\\frac{\\mathrm{d} y}{\\mathrm{d} s} = \\frac{s}{4a}.\n\\]\n利用弧长微分关系 $\\mathrm{d} s^2 = \\mathrm{d} x^2 + \\mathrm{d} y^2$，引入参数 $\\varphi$ 令 $\\frac{\\mathrm{d} y}{\\mathrm{d} s} = \\sin\\frac{\\varphi}{2}$，则 $\\frac{\\mathrm{d} x}{\\mathrm{d} s} = \\cos\\frac{\\varphi}{2}$ 且 $s = 4a\\sin\\frac{\\varphi}{2}$：\n\\[\ny = \\frac{s^2}{8a} = 2a\\sin^2\\frac{\\varphi}{2} = a(1 - \\cos\\varphi),\n\\]\n\\[\n\\mathrm{d} x = \\cos\\frac{\\varphi}{2}\\,\\mathrm{d} s = 2a\\cos^2\\frac{\\varphi}{2}\\,\\mathrm{d}\\varphi = a(1 + \\cos\\varphi)\\,\\mathrm{d}\\varphi\n\\implies x = a(\\varphi + \\sin\\varphi).\n\\]\n（取 $x(0) = 0$。）这就是\\textbf{倒置的摆线}（等时曲线，tautochrone）：\n\\[\n\\boxed{\nx = a(\\varphi + \\sin\\varphi),\\qquad y = a(1 - \\cos\\varphi)\n\\qquad \\left(a = \\frac{g}{4\\omega^2}\\right).\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0042",
+          "index": 42,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§22 习题 1",
+          "title": "几种外力作用下的强迫振动",
+          "preview": "如果初始时刻 t = 0 系统静止在平衡位置（x = x = 0），试求系统在下列几种形式的外力 F(t) 作用下的强迫振动： F = cons…",
+          "statementTex": "如果初始时刻 $t = 0$ 系统静止在平衡位置（$x = \\dot{x} = 0$），试求系统在下列几种形式的外力 $F(t)$ 作用下的强迫振动：\n\\begin{enumerate}\n\\item $F = \\mathrm{const} = F_0$；\n\\item $F = at$；\n\\item $F = F_0 \\mathrm{e}^{-\\alpha t}$；\n\\item $F = F_0 \\mathrm{e}^{-\\alpha t}\\cos\\beta t$。\n\\end{enumerate}",
+          "solutionTex": "设振子质量为 $m$、固有频率为 $\\omega$，运动方程为 $\\ddot{x} + \\omega^2 x = \\frac{F(t)}{m}$，初始条件 $x(0) = \\dot{x}(0) = 0$。可直接使用通解公式（朗道 (22.9)）：\n\\[\nx(t) = \\frac{1}{m\\omega}\\int_0^t F(\\tau)\\sin\\omega(t - \\tau)\\,\\mathrm{d}\\tau\n= \\frac{1}{m\\omega}\\,\\mathrm{Im}\\!\\left[\\mathrm{e}^{i\\omega t}\\int_0^t F(\\tau)\\mathrm{e}^{-i\\omega\\tau}\\,\\mathrm{d}\\tau\\right],\n\\]\n或用“特解 + 齐次通解定初值”。\n\n\\begin{enumerate}\n\\item $F = F_0$。特解为 $x_p = \\frac{F_0}{m\\omega^2}$，齐次通解 $c_1\\cos\\omega t + c_2\\sin\\omega t$。由 $x(0)=\\dot{x}(0)=0$ 得 $c_1 = -\\frac{F_0}{m\\omega^2},\\, c_2 = 0$。故\n\\[\n\\boxed{x(t) = \\frac{F_0}{m\\omega^2}(1 - \\cos\\omega t).}\n\\]\n\n\\item $F = at$。特解为 $x_p = \\frac{at}{m\\omega^2}$。由 $x(0) = 0,\\, \\dot{x}(0) = 0$ 得 $c_1 = 0,\\, c_2 = -\\frac{a}{m\\omega^3}$。故\n\\[\n\\boxed{x(t) = \\frac{a}{m\\omega^3}(\\omega t - \\sin\\omega t).}\n\\]\n\n\\item $F = F_0\\mathrm{e}^{-\\alpha t}$。特解为 $x_p = \\frac{F_0}{m(\\omega^2+\\alpha^2)}\\mathrm{e}^{-\\alpha t}$。由 $x(0) = 0$ 得 $c_1 = -\\frac{F_0}{m(\\omega^2+\\alpha^2)}$，由 $\\dot{x}(0) = 0$ 得 $\\omega c_2 = \\frac{\\alpha F_0}{m(\\omega^2+\\alpha^2)}$。故\n\\[\n\\boxed{\nx(t) = \\frac{F_0}{m(\\omega^2 + \\alpha^2)}\\left(\\mathrm{e}^{-\\alpha t} - \\cos\\omega t + \\frac{\\alpha}{\\omega}\\sin\\omega t\\right).\n}\n\\]\n\n\\item $F = F_0\\mathrm{e}^{-\\alpha t}\\cos\\beta t = \\mathrm{Re}\\bigl[F_0\\mathrm{e}^{(-\\alpha + i\\beta)t}\\bigr]$。令复数特解为\n\\[\n\\tilde{x}_p(t) = \\frac{F_0\\mathrm{e}^{(-\\alpha+i\\beta)t}}{m\\bigl[\\omega^2 + (-\\alpha+i\\beta)^2\\bigr]}\n= \\frac{F_0\\bigl[(\\omega^2 + \\alpha^2 - \\beta^2) + 2i\\alpha\\beta\\bigr]}{m\\bigl[(\\omega^2 + \\alpha^2 - \\beta^2)^2 + 4\\alpha^2\\beta^2\\bigr]}\\mathrm{e}^{(-\\alpha+i\\beta)t}.\n\\]\n取实部得实特解：\n\\[\nx_p(t) = \\frac{F_0\\mathrm{e}^{-\\alpha t}}{m\\bigl[(\\omega^2 + \\alpha^2 - \\beta^2)^2 + 4\\alpha^2\\beta^2\\bigr]}\n\\bigl[(\\omega^2 + \\alpha^2 - \\beta^2)\\cos\\beta t - 2\\alpha\\beta\\sin\\beta t\\bigr].\n\\]\n加上齐次通解 $c_1\\cos\\omega t + c_2\\sin\\omega t$，由 $x(0) = 0$ 和 $\\dot{x}(0) = 0$ 解得\n\\[\nc_1 = -x_p(0) = -\\frac{F_0(\\omega^2 + \\alpha^2 - \\beta^2)}{m D},\n\\qquad\nc_2 = -\\frac{\\dot{x}_p(0)}{\\omega} = -\\frac{F_0\\alpha(\\omega^2 + \\alpha^2 + \\beta^2)}{m\\omega D},\n\\]\n其中 $D = (\\omega^2 + \\alpha^2 - \\beta^2)^2 + 4\\alpha^2\\beta^2$。合并得\n\\[\n\\boxed{\n\\begin{aligned}\nx(t) = \\frac{F_0}{m D}\\Bigl\\{&\\mathrm{e}^{-\\alpha t}\\bigl[(\\omega^2+\\alpha^2-\\beta^2)\\cos\\beta t - 2\\alpha\\beta\\sin\\beta t\\bigr]\\\\\n&- (\\omega^2+\\alpha^2-\\beta^2)\\cos\\omega t\n- \\frac{\\alpha}{\\omega}(\\omega^2+\\alpha^2+\\beta^2)\\sin\\omega t\\Bigr\\}.\n\\end{aligned}\n}\n\\]\n（当 $\\beta = 0$ 时退化为 (c) 的结果；当 $\\alpha = 0$ 时退化为 $x = \\frac{F_0}{m(\\omega^2-\\beta^2)}(\\cos\\beta t - \\cos\\omega t)$。）\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0043",
+          "index": 43,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§22 习题 2",
+          "title": "斜坡阶跃外力作用后的振动振幅",
+          "preview": "设直到 t = 0 时系统静止在平衡位置，力 F 的变化规律为：当 t < 0 时 F = 0，当 0 < t < T 时 F = F_0 t…",
+          "statementTex": "设直到 $t = 0$ 时系统静止在平衡位置，力 $F$ 的变化规律为：当 $t < 0$ 时 $F = 0$，当 $0 < t < T$ 时 $F = F_0 t / T$，当 $t > T$ 时 $F = F_0$（图 24）。试求在该力作用后系统振动的最后振幅。\n\n\n[[FIG:chapter5_fig_5_24|图 24]]\n\n",
+          "solutionTex": "在 $0 < t < T$ 内，外力为 $F(t) = \\frac{F_0}{T}t$，由 §22 习题 1(b) 知运动方程的解为\n\\[\nx(t) = \\frac{F_0}{mT\\omega^3}(\\omega t - \\sin\\omega t),\n\\qquad\n\\dot{x}(t) = \\frac{F_0}{mT\\omega^2}(1 - \\cos\\omega t).\n\\]\n在 $t > T$ 时，外力为常数 $F_0$，新的平衡位置为 $x_{\\mathrm{eq}} = \\frac{F_0}{m\\omega^2}$，质点绕此新平衡位置作自由简谐振动：\n\\[\nx(t) = x_{\\mathrm{eq}} + c_1\\cos\\omega(t - T) + c_2\\sin\\omega(t - T).\n\\]\n在 $t = T$ 处由位移与速度连续定出 $c_1, c_2$：\n\\[\nc_1 = x(T) - \\frac{F_0}{m\\omega^2} = -\\frac{F_0}{mT\\omega^3}\\sin\\omega T,\n\\]\n\\[\nc_2 = \\frac{\\dot{x}(T)}{\\omega} = \\frac{F_0}{mT\\omega^3}(1 - \\cos\\omega T).\n\\]\n因此最终振幅为\n\\[\na = \\sqrt{c_1^2 + c_2^2}\n= \\frac{F_0}{mT\\omega^3}\\sqrt{\\sin^2\\omega T + (1 - \\cos\\omega T)^2}\n= \\frac{F_0}{mT\\omega^3}\\sqrt{2(1 - \\cos\\omega T)}.\n\\]\n利用 $1 - \\cos\\omega T = 2\\sin^2\\frac{\\omega T}{2}$ 得\n\\[\n\\boxed{a = \\frac{2F_0}{mT\\omega^3}\\left|\\sin\\frac{\\omega T}{2}\\right|.}\n\\]\n可见力施加得越缓慢（$T$ 越大），最终振幅越小（绝热极限）。",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_24",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_24.svg",
+              "caption": "图 24"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0044",
+          "index": 44,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§22 习题 3",
+          "title": "矩形脉冲外力作用后的振动振幅",
+          "preview": "设直到 t = 0 时系统静止在平衡位置，力 F_0 是常数，只在有限时间间隔 T 内作用（图 25）。试求在该力作用后系统振动的最后振幅。",
+          "statementTex": "设直到 $t = 0$ 时系统静止在平衡位置，力 $F_0$ 是常数，只在有限时间间隔 $T$ 内作用（图 25）。试求在该力作用后系统振动的最后振幅。\n\n\n[[FIG:chapter5_fig_5_25|图 25]]\n\n",
+          "solutionTex": "利用朗道公式 (22.10)，外力作用结束（$t > T$）后的自由振动振幅为\n\\[\na = \\frac{1}{m\\omega}\\left|\\int_0^T F(t)\\mathrm{e}^{-i\\omega t}\\,\\mathrm{d} t\\right|.\n\\]\n对矩形脉冲 $F(t) = F_0$（$0 < t < T$）：\n\\[\n\\int_0^T F_0\\mathrm{e}^{-i\\omega t}\\,\\mathrm{d} t\n= \\frac{F_0}{-i\\omega}\\bigl(\\mathrm{e}^{-i\\omega T} - 1\\bigr)\n= \\frac{F_0}{i\\omega}\\bigl(1 - \\mathrm{e}^{-i\\omega T}\\bigr)\n= \\frac{2F_0}{\\omega}\\mathrm{e}^{-i\\omega T/2}\\sin\\frac{\\omega T}{2}.\n\\]\n取模并除以 $m\\omega$ 得\n\\[\n\\boxed{a = \\frac{2F_0}{m\\omega^2}\\left|\\sin\\frac{\\omega T}{2}\\right|.}\n\\]\n当 $\\omega T = 2n\\pi$（$n=1,2,\\dots$）时，最后振幅为零（脉冲结束时系统恰好回到平衡位置且速度为零）。",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_25",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_25.svg",
+              "caption": "图 25"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0045",
+          "index": 45,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§22 习题 4",
+          "title": "三角脉冲外力作用后的振动振幅",
+          "preview": "设直到 t = 0 时系统静止在平衡位置，力在从零到 T 的时间间隔内按规律 F = F_0 t / T 作用（图 26）。试求在该力作用后系统…",
+          "statementTex": "设直到 $t = 0$ 时系统静止在平衡位置，力在从零到 $T$ 的时间间隔内按规律 $F = F_0 t / T$ 作用（图 26）。试求在该力作用后系统振动的最后振幅。\n\n\n[[FIG:chapter5_fig_5_26|图 26]]\n\n",
+          "solutionTex": "利用朗道公式 (22.10) 计算复积分（分部积分）：\n\\[\n\\int_0^T \\frac{F_0}{T}t\\,\\mathrm{e}^{-i\\omega t}\\,\\mathrm{d} t\n= \\frac{F_0}{T}\\left[\\left.\\frac{t\\,\\mathrm{e}^{-i\\omega t}}{-i\\omega}\\right|_0^T + \\frac{1}{i\\omega}\\int_0^T \\mathrm{e}^{-i\\omega t}\\,\\mathrm{d} t\\right]\n= \\frac{F_0}{T}\\left[\\frac{iT}{\\omega}\\mathrm{e}^{-i\\omega T} + \\frac{1 - \\mathrm{e}^{-i\\omega T}}{\\omega^2}\\right].\n\\]\n提取 $\\frac{F_0}{T\\omega^2}$ 并取模：\n\\[\n\\begin{aligned}\n\\bigl|1 - (1 - i\\omega T)\\mathrm{e}^{-i\\omega T}\\bigr|^2\n&= \\bigl(1 - \\cos\\omega T + \\omega T\\sin\\omega T\\bigr)^2 + \\bigl(\\sin\\omega T + \\omega T\\cos\\omega T\\bigr)^2\\\\\n&= 2 + \\omega^2 T^2 - 2\\cos\\omega T - 2\\omega T\\sin\\omega T.\n\\end{aligned}\n\\]\n除以 $m\\omega$ 后得到最终振幅：\n\\[\n\\boxed{\na = \\frac{F_0}{Tm\\omega^3}\\sqrt{\\omega^2 T^2 - 2\\omega T\\sin\\omega T + 2(1 - \\cos\\omega T)}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_26",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_26.svg",
+              "caption": "图 26"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0046",
+          "index": 46,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§22 习题 5",
+          "title": "正弦脉冲外力作用后的振动振幅",
+          "preview": "设直到 t = 0 时系统静止在平衡位置，力在从零到 T = 2/ 的时间间隔内按规律 F = F_0 t 作用（图 27）。试求在该力作用后系…",
+          "statementTex": "设直到 $t = 0$ 时系统静止在平衡位置，力在从零到 $T = 2\\pi/\\omega$ 的时间间隔内按规律 $F = F_0 \\sin\\omega t$ 作用（图 27）。试求在该力作用后系统振动的最后振幅。\n\n\n[[FIG:chapter5_fig_5_27|图 27]]\n\n",
+          "solutionTex": "将正弦脉冲写成复指数形式：\n\\[\nF(t) = F_0\\sin\\omega t = \\frac{F_0}{2i}\\bigl(\\mathrm{e}^{i\\omega t} - \\mathrm{e}^{-i\\omega t}\\bigr)\n\\qquad \\left(0 \\le t \\le T = \\frac{2\\pi}{\\omega}\\right).\n\\]\n代入朗道公式 (22.10)：\n\\[\n\\xi(T) = \\frac{1}{m}\\int_0^{2\\pi/\\omega} \\frac{F_0}{2i}\\bigl(\\mathrm{e}^{i\\omega t} - \\mathrm{e}^{-i\\omega t}\\bigr)\\mathrm{e}^{-i\\omega t}\\,\\mathrm{d} t\n= \\frac{F_0}{2im}\\int_0^{2\\pi/\\omega}\\bigl(1 - \\mathrm{e}^{-2i\\omega t}\\bigr)\\,\\mathrm{d} t.\n\\]\n由于 $\\int_0^{2\\pi/\\omega}\\mathrm{e}^{-2i\\omega t}\\,\\mathrm{d} t = 0$，只剩第一项：\n\\[\n\\xi(T) = \\frac{F_0}{2im}\\cdot\\frac{2\\pi}{\\omega} = \\frac{\\pi F_0}{im\\omega}.\n\\]\n因此最终振幅 $a = |\\xi(T)|/\\omega$ 为\n\\[\n\\boxed{a = \\frac{\\pi F_0}{m\\omega^2}.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_27",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_27.svg",
+              "caption": "图 27"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0047",
+          "index": 47,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§23 习题 1",
+          "title": "两个全同耦合振子的简正振动",
+          "preview": "设两个自由度系统的拉格朗日函数为 \\ L = 12(x^2 + y^2) - _0^22(x^2 + y^2) + xy \\ （两个全同的本征频…",
+          "statementTex": "设两个自由度系统的拉格朗日函数为\n\\[\nL = \\frac{1}{2}(\\dot{x}^2 + \\dot{y}^2) - \\frac{\\omega_0^2}{2}(x^2 + y^2) + \\alpha xy\n\\]\n（两个全同的本征频率为 $\\omega_0$ 的一维系统以相互作用 $-\\alpha xy$ 耦合起来），试求系统的振动。",
+          "solutionTex": "由拉格朗日方程得运动方程组：\n\\[\n\\ddot{x} + \\omega_0^2 x = \\alpha y,\\qquad \\ddot{y} + \\omega_0^2 y = \\alpha x.\n\\]\n将两式分别相加与相减，引入简正坐标\n\\[\nq_1 = \\frac{x + y}{\\sqrt{2}},\\qquad q_2 = \\frac{x - y}{\\sqrt{2}},\n\\]\n则方程解耦为两个独立的谐振子：\n\\[\n\\ddot{q}_1 + (\\omega_0^2 - \\alpha)q_1 = 0,\\qquad\n\\ddot{q}_2 + (\\omega_0^2 + \\alpha)q_2 = 0.\n\\]\n（稳定性要求 $|\\alpha| < \\omega_0^2$。）两个简正频率分别为\n\\[\n\\boxed{\n\\omega_1 = \\sqrt{\\omega_0^2 - \\alpha},\\qquad\n\\omega_2 = \\sqrt{\\omega_0^2 + \\alpha}.\n}\n\\]\n简正坐标的通解为\n\\[\nq_1(t) = A_1\\cos(\\omega_1 t + \\delta_1),\\qquad q_2(t) = A_2\\cos(\\omega_2 t + \\delta_2),\n\\]\n回到原坐标 $x, y$：\n\\[\n\\boxed{\n\\begin{aligned}\nx(t) &= \\frac{1}{\\sqrt{2}}\\bigl[A_1\\cos(\\omega_1 t + \\delta_1) + A_2\\cos(\\omega_2 t + \\delta_2)\\bigr],\\\\\ny(t) &= \\frac{1}{\\sqrt{2}}\\bigl[A_1\\cos(\\omega_1 t + \\delta_1) - A_2\\cos(\\omega_2 t + \\delta_2)\\bigr].\n\\end{aligned}\n}\n\\]\n（若耦合很弱 $|\\alpha| \\ll \\omega_0^2$，则 $\\omega_1 \\approx \\omega_0 - \\frac{\\alpha}{2\\omega_0}$、$\\omega_2 \\approx \\omega_0 + \\frac{\\alpha}{2\\omega_0}$，系统呈现拍频 $\\Delta\\omega = \\alpha/\\omega_0$ 的能量往复交换现象。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0048",
+          "index": 48,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§23 习题 2",
+          "title": "平面双摆的微振动",
+          "preview": "试求平面双摆的微振动（见 §5 图 1）。",
+          "statementTex": "试求平面双摆的微振动（见 §5 图 1）。\n\n\n[[FIG:chapter1_fig_1_1|图 1]]\n\n",
+          "solutionTex": "由 §5 习题 1 的拉格朗日函数，在 $\\varphi_1, \\varphi_2 \\ll 1$ 下保留到二阶小量：\n\\[\nL \\approx \\frac{m_1 + m_2}{2}l_1^2\\dot{\\varphi}_1^2 + \\frac{m_2}{2}l_2^2\\dot{\\varphi}_2^2 + m_2 l_1 l_2\\dot{\\varphi}_1\\dot{\\varphi}_2 - \\frac{m_1 + m_2}{2}gl_1\\varphi_1^2 - \\frac{m_2}{2}gl_2\\varphi_2^2.\n\\]\n拉格朗日方程为\n\\begin{align*}\n(m_1 + m_2)l_1\\ddot{\\varphi}_1 + m_2 l_2\\ddot{\\varphi}_2 + (m_1 + m_2)g\\varphi_1 &= 0,\\\\\nl_1\\ddot{\\varphi}_1 + l_2\\ddot{\\varphi}_2 + g\\varphi_2 &= 0.\n\\end{align*}\n设特解形式 $\\varphi_1 = A_1\\mathrm{e}^{i\\omega t},\\, \\varphi_2 = A_2\\mathrm{e}^{i\\omega t}$，得齐次线性方程组：\n\\[\n\\begin{pmatrix}\n(m_1 + m_2)(g - l_1\\omega^2) & -m_2 l_2\\omega^2 \\\\\n-l_1\\omega^2 & g - l_2\\omega^2\n\\end{pmatrix}\n\\begin{pmatrix} A_1 \\\\ A_2 \\end{pmatrix} = 0.\n\\]\n令系数行列式为零，得到特征方程：\n\\[\nm_1 l_1 l_2 \\omega^4 - (m_1 + m_2)(l_1 + l_2)g\\omega^2 + (m_1 + m_2)g^2 = 0.\n\\]\n解此关于 $\\omega^2$ 的二次方程，得到两个本征（简正）频率：\n\\[\n\\boxed{\n\\omega_{1,2}^2 = \\frac{g}{2m_1 l_1 l_2}\\left\\{\n(m_1 + m_2)(l_1 + l_2)\n\\mp \\sqrt{(m_1 + m_2)\\bigl[(m_1 + m_2)(l_1 + l_2)^2 - 4m_1 l_1 l_2\\bigr]}\n\\right\\}.\n}\n\\]\n对应本征振幅比为\n\\[\n\\frac{A_2}{A_1} = \\frac{l_1\\omega_{1,2}^2}{l_2\\omega_{1,2}^2 - g}.\n\\]\n（特例：当 $m_1 = m_2,\\, l_1 = l_2 = l$ 时，$\\omega_{1,2}^2 = \\frac{g}{l}(2 \\mp \\sqrt{2})$。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter1_fig_1_1",
+              "asset": "assets/figures/landau_mechanics/chapter1_fig_1_1.svg",
+              "caption": "图 1"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0049",
+          "index": 49,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§23 习题 3",
+          "title": "空间各向同性谐振子的轨道",
+          "preview": "试求质点在有心力场 U = kr^2 / 2 中的运动轨道（称为空间振子）。",
+          "statementTex": "试求质点在有心力场 $U = kr^2 / 2$ 中的运动轨道（称为空间振子）。",
+          "solutionTex": "由于力场是有心力，运动局限在一个固定平面内（取为 $xy$ 平面）。在笛卡儿坐标中，拉格朗日函数完全分离：\n\\[\nL = \\frac{m}{2}(\\dot{x}^2 + \\dot{y}^2) - \\frac{k}{2}(x^2 + y^2).\n\\]\n因此 $x$、$y$ 方向各自作频率相同（$\\omega = \\sqrt{k/m}$）的一维简谐振动：\n\\[\nx = a\\cos(\\omega t + \\alpha),\\qquad y = b\\cos(\\omega t + \\beta).\n\\]\n消去时间 $t$：记 $\\delta = \\beta - \\alpha$，由\n\\[\n\\frac{y}{b} = \\frac{x}{a}\\cos\\delta - \\sin(\\omega t + \\alpha)\\sin\\delta,\n\\qquad\n\\sin(\\omega t + \\alpha) = \\pm\\sqrt{1 - \\frac{x^2}{a^2}},\n\\]\n整理得轨道方程：\n\\[\n\\boxed{\n\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{2xy}{ab}\\cos\\delta = \\sin^2\\delta.\n}\n\\]\n这是一条\\textbf{中心位于力心（原点）的椭圆}（当 $\\delta = 0, \\pi$ 时退化为过原点的直线段；当 $\\delta = \\pm\\pi/2$ 且 $a=b$ 时为圆）。\n若选择坐标轴与椭圆的主轴重合，则方程简化为标准形 $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$，其半长轴、半短轴与能量 $E$ 和角动量 $M$ 满足\n\\[\nE = \\frac{k}{2}(a^2 + b^2),\\qquad M = m\\omega ab = \\sqrt{mk}\\,ab.\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0050",
+          "index": 50,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§24 习题 1",
+          "title": "线性对称三原子分子 $ABA$ 的振动频率",
+          "preview": "求线性 3 原子对称分子 ABA（图 28）的振动频率。假设分子势能仅依赖于距离 A--B、B--A 以及角 ABA。",
+          "statementTex": "求线性 3 原子对称分子 $ABA$（图 28）的振动频率。假设分子势能仅依赖于距离 $A\\text{--}B$、$B\\text{--}A$ 以及角 $ABA$。\n\n\n[[FIG:chapter5_fig_5_28|图 28]]\n\n",
+          "solutionTex": "如图 28，两个原子 $A$（质量 $m_A$，编号 1 和 3）对称地位于中心原子 $B$（质量 $m_B$，编号 2）两侧，平衡间距均为 $l$。总质量 $\\mu = 2m_A + m_B$。\n\n由于是平面（或空间）线性分子，纵向振动（沿分子轴 $x$ 方向）与横向弯曲振动（垂直于分子轴 $y, z$ 方向，两方向简并）完全解耦。\n\n\\textbf{（一）纵向振动}：原子纵向位移为 $x_1, x_2, x_3$，质心固定条件为\n\\[\nm_A(x_1 + x_3) + m_B x_2 = 0 \\implies x_2 = -\\frac{m_A}{m_B}(x_1 + x_3).\n\\]\n势能仅取决于键长变化 $(x_1 - x_2)$ 与 $(x_2 - x_3)$：\n\\[\nU_{\\parallel} = \\frac{k_1}{2}\\bigl[(x_1 - x_2)^2 + (x_2 - x_3)^2\\bigr].\n\\]\n引入对称与反对称坐标：\n\\[\nQ_a = x_1 + x_3,\\qquad Q_s = x_1 - x_3.\n\\]\n则 $x_1 = \\frac{1}{2}(Q_a + Q_s)$，$x_3 = \\frac{1}{2}(Q_a - Q_s)$，$x_2 = -\\frac{m_A}{m_B}Q_a$。计算动能与势能：\n\\[\nT_{\\parallel} = \\frac{m_A}{2}(\\dot{x}_1^2 + \\dot{x}_3^2) + \\frac{m_B}{2}\\dot{x}_2^2\n= \\frac{m_A\\mu}{4m_B}\\dot{Q}_a^2 + \\frac{m_A}{4}\\dot{Q}_s^2,\n\\]\n\\[\nU_{\\parallel} = \\frac{k_1\\mu^2}{4m_B^2}Q_a^2 + \\frac{k_1}{4}Q_s^2.\n\\]\n因此纵向有两个简正频率（对应图 28a 的反对称伸缩和 28b 的对称伸缩）：\n\\[\n\\boxed{\n\\omega_a = \\sqrt{\\frac{k_1\\mu}{m_A m_B}} = \\sqrt{\\frac{k_1(2m_A + m_B)}{m_A m_B}},\n\\qquad\n\\omega_s = \\sqrt{\\frac{k_1}{m_A}}.\n}\n\\]\n\n\\textbf{（二）横向弯曲振动}（图 28c）：原子横向位移为 $y_1, y_2, y_3$。质心固定与角动量（无整体转动）条件为\n\\[\nm_A(y_1 + y_3) + m_B y_2 = 0,\\qquad y_1 = y_3.\n\\]\n解得 $y_2 = -\\frac{2m_A}{m_B}y_1$。键角偏离 $\\pi$ 的小角度 $\\delta$ 为\n\\[\n\\delta = \\frac{1}{l}\\bigl[(y_1 - y_2) + (y_3 - y_2)\\bigr] = \\frac{2}{l}(y_1 - y_2) = \\frac{2\\mu}{m_B l}y_1.\n\\]\n势能为 $U_\\perp = \\frac{1}{2}k_2 l^2\\delta^2$，动能为 $T_\\perp = \\frac{m_A}{2}(\\dot{y}_1^2 + \\dot{y}_3^2) + \\frac{m_B}{2}\\dot{y}_2^2 = \\frac{m_A\\mu}{m_B}\\dot{y}_1^2$。代入得\n\\[\nL_\\perp = \\frac{m_A\\mu}{m_B}\\dot{y}_1^2 - \\frac{2k_2\\mu^2}{m_B^2}y_1^2.\n\\]\n因此横向弯曲振动频率（二重简并）为\n\\[\n\\boxed{\\omega_\\perp = \\sqrt{\\frac{2k_2\\mu}{m_A m_B}} = \\sqrt{\\frac{2k_2(2m_A + m_B)}{m_A m_B}}.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_28",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_28.svg",
+              "caption": "图 28"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0051",
+          "index": 51,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§24 习题 2",
+          "title": "三角形三原子分子 $ABA$ 的振动频率",
+          "preview": "求形状为三角形的 3 原子对称分子 ABA（图 29）的振动频率。假设分子势能仅依赖于距离 A--B、B--A 以及角 ABA。",
+          "statementTex": "求形状为三角形的 3 原子对称分子 $ABA$（图 29）的振动频率。假设分子势能仅依赖于距离 $A\\text{--}B$、$B\\text{--}A$ 以及角 $ABA$。\n\n\n[[FIG:chapter5_fig_5_29|图 29]]\n\n",
+          "solutionTex": "如图 29，取对称轴为 $y$ 轴（指向原子 $B$），$x$ 轴平行于 $AA$ 连线，键长为 $l$，顶角 $\\angle ABA = 2\\alpha$。三原子质量为 $m_A, m_B, m_A$，总质量 $\\mu = 2m_A + m_B$。\n\n三原子共面振动有 $3\\times 2 - 3 = 3$ 个内部自由度。质心静止与无整体转动条件为：\n\\begin{align*}\nm_A(x_1 + x_3) + m_B x_2 &= 0,\\\\\nm_A(y_1 + y_3) + m_B y_2 &= 0,\\\\\n(y_1 - y_3)\\sin\\alpha - (x_1 + x_3 - 2x_2)\\cos\\alpha &= 0.\n\\end{align*}\n键长变化量 $\\delta l_1$（$AB_1$）、$\\delta l_2$（$AB_3$）及键角变化量 $\\delta$ 为：\n\\begin{align*}\n\\delta l_1 &= (x_1 - x_2)\\sin\\alpha + (y_1 - y_2)\\cos\\alpha,\\\\\n\\delta l_2 &= -(x_3 - x_2)\\sin\\alpha + (y_3 - y_2)\\cos\\alpha,\\\\\n\\delta &= \\frac{1}{l}\\bigl[(x_1 - x_2)\\cos\\alpha - (y_1 - y_2)\\sin\\alpha\\bigr] + \\frac{1}{l}\\bigl[-(x_3 - x_2)\\cos\\alpha - (y_3 - y_2)\\sin\\alpha\\bigr].\n\\end{align*}\n势能为\n\\[\nU = \\frac{k_1}{2}\\bigl(\\delta l_1^2 + \\delta l_2^2\\bigr) + \\frac{k_2 l^2}{2}\\delta^2.\n\\]\n\n按关于 $y$ 轴的镜面对称性分为两种模式：\n\\begin{enumerate}\n\\item \\textbf{反对称振动}（$x_1 = x_3,\\, y_1 = -y_3,\\, y_2 = 0$，1 个自由度）：\n此时 $\\delta = 0$，$\\delta l_1 = -\\delta l_2$。由质心静止条件得 $x_2 = -\\frac{2m_A}{m_B}x_1$；由相对质心无整体转动（角动量为零）条件：\n\\[\nm_A\\bigl[l\\sin\\alpha(y_1 - y_3) - y_{10}(x_1 + x_3)\\bigr] - m_B y_{20} x_2 = 0,\n\\]\n利用 $y_{20} - y_{10} = l\\cos\\alpha$ 及 $m_A(x_1 + x_3) = -m_B x_2$，化简得\n\\[\n(y_1 - y_3)\\sin\\alpha = (x_1 + x_3)\\cos\\alpha \\implies y_1 = x_1\\cot\\alpha.\n\\]\n代入键长变化与动能（$\\mu = 2m_A + m_B$）：\n\\[\n\\delta l_1 = (x_1 - x_2)\\sin\\alpha + y_1\\cos\\alpha\n= \\left(\\frac{\\mu}{m_B}\\sin\\alpha + \\frac{\\cos^2\\alpha}{\\sin\\alpha}\\right)x_1\n= \\frac{m_B + 2m_A\\sin^2\\alpha}{m_B\\sin\\alpha}\\,x_1,\n\\]\n\\[\nT_a = m_A(\\dot{x}_1^2 + \\dot{y}_1^2) + \\frac{m_B}{2}\\dot{x}_2^2\n= m_A\\dot{x}_1^2\\left(\\frac{\\mu}{m_B} + \\cot^2\\alpha\\right)\n= m_A\\dot{x}_1^2\\frac{m_B + 2m_A\\sin^2\\alpha}{m_B\\sin^2\\alpha}.\n\\]\n势能为 $U_a = k_1\\delta l_1^2 = k_1\\frac{(m_B + 2m_A\\sin^2\\alpha)^2}{m_B^2\\sin^2\\alpha}x_1^2$。对比 $T_a$ 与 $U_a$，公因子 $(m_B + 2m_A\\sin^2\\alpha)$ 恰好消去，得反对称振动频率：\n\\[\n\\boxed{\\omega_a^2 = \\frac{k_1}{m_A}\\left(1 + \\frac{2m_A}{m_B}\\sin^2\\alpha\\right).}\n\\]\n（当 $\\alpha = \\pi/2$ 时，精确退化为 §24 习题 1 中的 $\\omega_a^2 = \\frac{k_1\\mu}{m_A m_B}$。）\n\n\\item \\textbf{对称振动}（$x_1 = -x_3,\\, x_2 = 0,\\, y_1 = y_3$，2 个自由度）：\n质心条件给出 $y_2 = -\\frac{2m_A}{m_B}y_1$，无转动条件自动满足。引入朗道坐标\n\\[\nQ_s = 2x_1,\\qquad q_{s2} = 2y_1.\n\\]\n此时 $\\delta l_1 = \\delta l_2 = x_1\\sin\\alpha + \\frac{\\mu}{m_B}y_1\\cos\\alpha$，$l\\delta = 2x_1\\cos\\alpha - \\frac{2\\mu}{m_B}y_1\\sin\\alpha$。\n由 $T_s = \\frac{m_A}{4}\\dot{Q}_s^2 + \\frac{m_A\\mu}{4m_B}\\dot{q}_{s2}^2$ 和 $U_s = k_1\\delta l_1^2 + \\frac{k_2 l^2}{2}\\delta^2$，展开特征方程 $\\det(K - \\omega^2 M) = 0$，得到两个对称振动频率 $\\omega_{s1}, \\omega_{s2}$ 满足二次方程：\n\\[\n\\boxed{\n\\omega^4 - \\omega^2\\left[\\frac{k_1}{m_A}\\left(1 + \\frac{2m_A}{m_B}\\cos^2\\alpha\\right) + \\frac{2k_2}{m_A}\\left(1 + \\frac{2m_A}{m_B}\\sin^2\\alpha\\right)\\right]\n+ \\frac{2\\mu k_1 k_2}{m_A^2 m_B} = 0.\n}\n\\]\n（当 $\\alpha = \\pi/2$ 时，上式两根精确退化为 §24 习题 1 中的 $\\omega_s^2 = k_1/m_A$ 和 $\\omega_\\perp^2 = 2k_2\\mu/(m_A m_B)$！）\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_29",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_29.svg",
+              "caption": "图 29"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0052",
+          "index": 52,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§24 习题 3",
+          "title": "线性非对称三原子分子 $ABC$ 的振动频率",
+          "preview": "求线性非对称 3 原子分子 ABC（图 30）的振动频率。假设分子势能仅依赖于距离 A--B、B--C 以及角 ABC。",
+          "statementTex": "求线性非对称 3 原子分子 $ABC$（图 30）的振动频率。假设分子势能仅依赖于距离 $A\\text{--}B$、$B\\text{--}C$ 以及角 $ABC$。\n\n\n[[FIG:chapter5_fig_5_30|图 30]]\n\n",
+          "solutionTex": "如图 30，原子质量为 $m_A, m_B, m_C$（编号 1, 2, 3），键长 $AB = l_1,\\, BC = l_2$，总长 $l = l_1 + l_2$，总质量 $\\mu = m_A + m_B + m_C$。设键 $AB, BC$ 的弹性系数为 $k_1, k_2$，弯曲弹性系数为 $k_3$。\n\n\\textbf{（一）横向弯曲振动}：位移 $y_1, y_2, y_3$ 满足质心静止与无转动条件：\n\\[\nm_A y_1 + m_B y_2 + m_C y_3 = 0,\\qquad m_A l_1 y_1 = m_C l_2 y_3.\n\\]\n（角动量原点取在 $B$ 点。）键角偏离 $\\pi$ 的小量为\n\\[\n\\delta = \\frac{y_1 - y_2}{l_1} + \\frac{y_3 - y_2}{l_2}.\n\\]\n由上面两个约束方程可将 $y_1, y_3$ 用 $y_2$ 表示（更方便的是直接用 $\\delta$ 表示 $y_1, y_2, y_3$）：\n\\[\n\\frac{y_1}{m_C l_2} = \\frac{y_3}{m_A l_1} = -\\frac{y_2}{m_A l_1 + m_C l_2} \\cdot \\frac{m_A m_C}{m_A m_C} = \\cdots\n\\]\n具体解出：令 $y_1 = c\\,m_C l_2,\\, y_3 = c\\,m_A l_1$，代入质心条件得 $y_2 = -\\frac{c}{m_B}(m_A m_C l)$。代入 $\\delta$：\n\\[\n\\delta = c\\left[\\frac{m_C l_2}{l_1} + \\frac{m_A l_1}{l_2} + \\frac{m_A m_C l^2}{m_B l_1 l_2}\\right]\n= \\frac{c}{m_B l_1 l_2}\\bigl(m_B m_C l_2^2 + m_A m_B l_1^2 + m_A m_C l^2\\bigr).\n\\]\n同时动能为\n\\[\nT_\\perp = \\frac{1}{2}\\bigl(m_A\\dot{y}_1^2 + m_B\\dot{y}_2^2 + m_C\\dot{y}_3^2\\bigr)\n= \\frac{\\dot{c}^2}{2}\\frac{m_A m_C}{m_B}\\bigl(m_B m_C l_2^2 + m_A m_B l_1^2 + m_A m_C l^2\\bigr).\n\\]\n势能为 $U_\\perp = \\frac{1}{2}k_3 l_1 l_2\\delta^2$（若按朗道记号写成 $\\frac{1}{2}k_3 l^2\\delta^2$，仅差归一化常数；这里按朗道原书写为 $U_\\perp = \\frac{k_3}{2}l^2\\delta^2$ 或用 $k_2$）。对比 $T_\\perp$ 与 $U_\\perp$，括号公因子恰好约去，得：\n\\[\n\\boxed{\n\\omega_\\perp^2 = \\frac{k_3 l^2}{l_1^2 l_2^2}\\left(\\frac{l_1^2}{m_C} + \\frac{l_2^2}{m_A} + \\frac{l^2}{m_B}\\right).\n}\n\\]\n（当 $m_A = m_C,\\, l_1 = l_2$ 时，括号内为 $\\frac{l_1^2}{m_A}(2 + 4m_A/m_B) = \\frac{2l_1^2\\mu}{m_A m_B}$，乘以 $\\frac{4k_3}{l_1^2}$ 需与 §24 习题 1 记号对应：朗道原书此处势能记为 $\\frac{k_2 l_1 l_2}{2}\\delta^2$ 或 $\\frac{k_2 l^2}{2}\\delta^2$，按 $U_\\perp = \\frac{k_2}{2}l^2\\delta^2$ 时上式精确一致。）\n\n\\textbf{（二）纵向振动}：取相对键长变化 $q_1 = x_1 - x_2$，$q_2 = x_2 - x_3$ 作为广义坐标。结合质心条件 $m_A x_1 + m_B x_2 + m_C x_3 = 0$，可解得\n\\[\n\\dot{x}_1 = \\frac{(m_B + m_C)\\dot{q}_1 + m_C\\dot{q}_2}{\\mu},\n\\quad\n\\dot{x}_2 = \\frac{-m_A\\dot{q}_1 + m_C\\dot{q}_2}{\\mu},\n\\quad\n\\dot{x}_3 = \\frac{-m_A\\dot{q}_1 - (m_A + m_B)\\dot{q}_2}{\\mu}.\n\\]\n代入动能并化简（或用拉格朗日方程写出关于 $q_1, q_2$ 的二元方程）：\n\\[\n\\ddot{q}_1 = -\\left(\\frac{1}{m_A} + \\frac{1}{m_B}\\right)k_1 q_1 + \\frac{k_2}{m_B}q_2,\n\\qquad\n\\ddot{q}_2 = \\frac{k_1}{m_B}q_1 - \\left(\\frac{1}{m_B} + \\frac{1}{m_C}\\right)k_2 q_2.\n\\]\n（注意 $m_A\\ddot{x}_1 = -k_1 q_1$, $m_B\\ddot{x}_2 = k_1 q_1 - k_2 q_2$, $m_C\\ddot{x}_3 = k_2 q_2$，直接相减立即得到上式！超级简洁！）\n\n设 $q_i \\propto \\mathrm{e}^{i\\omega t}$，令行列式为零，得到纵向两个简正频率满足的二次方程：\n\\[\n\\boxed{\n\\omega^4 - \\omega^2\\left[k_1\\left(\\frac{1}{m_A} + \\frac{1}{m_B}\\right) + k_2\\left(\\frac{1}{m_B} + \\frac{1}{m_C}\\right)\\right]\n+ \\frac{k_1 k_2\\mu}{m_A m_B m_C} = 0.\n}\n\\]\n（验证对称情况 $m_A = m_C, k_1 = k_2$：方程分解为 $(\\omega^2 - k_1/m_A)(\\omega^2 - k_1\\mu/(m_A m_B)) = 0$，与 §24 习题 1 完全一致！）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter5_fig_5_30",
+              "asset": "assets/figures/landau_mechanics/chapter5_fig_5_30.svg",
+              "caption": "图 30"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0053",
+          "index": 53,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§26 习题",
+          "title": "指数调制简谐外力作用下有摩擦的强迫振动",
+          "preview": "试求外力 f = f_0 e^tt 作用下有摩擦的强迫振动。",
+          "statementTex": "试求外力 $f = f_0 \\mathrm{e}^{\\alpha t}\\cos\\gamma t$ 作用下有摩擦的强迫振动。",
+          "solutionTex": "阻尼振子受迫振动方程为\n\\[\n\\ddot{x} + 2\\lambda\\dot{x} + \\omega_0^2 x = f_0\\mathrm{e}^{\\alpha t}\\cos\\gamma t\n= \\mathrm{Re}\\bigl[f_0\\mathrm{e}^{(\\alpha + i\\gamma)t}\\bigr].\n\\]\n寻找复指数形式的稳态特解 $\\tilde{x} = \\tilde{B}\\,\\mathrm{e}^{(\\alpha + i\\gamma)t}$。代入方程得\n\\[\n\\tilde{B}\\bigl[(\\alpha + i\\gamma)^2 + 2\\lambda(\\alpha + i\\gamma) + \\omega_0^2\\bigr] = f_0.\n\\]\n分离分母的实部和虚部：\n\\[\n\\bigl[\\omega_0^2 + \\alpha^2 - \\gamma^2 + 2\\lambda\\alpha\\bigr] + 2i\\gamma(\\alpha + \\lambda).\n\\]\n将其写成模长与辐角形式：\n\\[\n\\tilde{B} = \\frac{f_0}{\\sqrt{(\\omega_0^2 + \\alpha^2 - \\gamma^2 + 2\\lambda\\alpha)^2 + 4\\gamma^2(\\alpha + \\lambda)^2}}\\,\\mathrm{e}^{i\\delta},\n\\]\n其中相位延迟 $\\delta$ 满足\n\\[\n\\tan\\delta = -\\frac{2\\gamma(\\alpha + \\lambda)}{\\omega_0^2 + \\alpha^2 - \\gamma^2 + 2\\lambda\\alpha}.\n\\]\n取实部得到强迫振动特解：\n\\[\n\\boxed{\nx(t) = \\frac{f_0\\,\\mathrm{e}^{\\alpha t}\\cos(\\gamma t + \\delta)}{\\sqrt{(\\omega_0^2 + \\alpha^2 - \\gamma^2 + 2\\lambda\\alpha)^2 + 4\\gamma^2(\\alpha + \\lambda)^2}},\n\\qquad\n\\tan\\delta = -\\frac{2\\gamma(\\alpha + \\lambda)}{\\omega_0^2 + \\alpha^2 - \\gamma^2 + 2\\lambda\\alpha}.\n}\n\\]\n（通解为上述特解加上自由阻尼振动项 $c\\,\\mathrm{e}^{-\\lambda t}\\cos\\bigl(\\sqrt{\\omega_0^2-\\lambda^2}\\,t + \\beta\\bigr)$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0054",
+          "index": 54,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§27 习题 1",
+          "title": "$\\gamma = 2\\omega_0$ 附近参变共振的不稳定区间边界",
+          "preview": "试求在 = 2_0 附近共振的不稳定区间边界，精确到 h^2 量级。",
+          "statementTex": "试求在 $\\gamma = 2\\omega_0$ 附近共振的不稳定区间边界，精确到 $h^2$ 量级。",
+          "solutionTex": "马蒂厄（Mathieu）方程为\n\\[\n\\ddot{x} + \\omega_0^2\\bigl(1 + h\\cos\\gamma t\\bigr)x = 0,\n\\]\n其中 $h \\ll 1$。设 $\\gamma = 2\\omega_0 + \\varepsilon$（$\\varepsilon$ 为小量）。在参变共振不稳定区间的\\textbf{边界}上，解具有周期性（周期为 $4\\pi/\\gamma$，增长率 $s = 0$）。因此可将其展为傅里叶级数（包含 $\\frac{\\gamma}{2}$ 和 $\\frac{3\\gamma}{2}$ 频率分量，精确到 $h^2$ 量级）：\n\\[\nx(t) = a_1\\cos\\frac{\\gamma t}{2} + b_1\\sin\\frac{\\gamma t}{2} + a_3\\cos\\frac{3\\gamma t}{2} + b_3\\sin\\frac{3\\gamma t}{2} + \\cdots.\n\\]\n由于两个正交基组（余弦系与正弦系）在方程中\\textbf{互不耦合}，可以分别求解。\n\n以余弦系 $x = a_1\\cos\\frac{\\gamma t}{2} + a_3\\cos\\frac{3\\gamma t}{2}$ 为例，利用积化和差\n\\[\n\\cos\\gamma t\\cos\\frac{\\gamma t}{2} = \\frac{1}{2}\\cos\\frac{\\gamma t}{2} + \\frac{1}{2}\\cos\\frac{3\\gamma t}{2},\n\\qquad\n\\cos\\gamma t\\cos\\frac{3\\gamma t}{2} = \\frac{1}{2}\\cos\\frac{\\gamma t}{2} + \\frac{1}{2}\\cos\\frac{5\\gamma t}{2}.\n\\]\n代入马蒂厄方程并分别令 $\\cos\\frac{\\gamma t}{2}$ 和 $\\cos\\frac{3\\gamma t}{2}$ 的系数为零：\n\\begin{align*}\n\\left(\\omega_0^2 - \\frac{\\gamma^2}{4} + \\frac{h\\omega_0^2}{2}\\right)a_1 + \\frac{h\\omega_0^2}{2}a_3 &= 0,\\\\\n\\frac{h\\omega_0^2}{2}a_1 + \\left(\\omega_0^2 - \\frac{9\\gamma^2}{4}\\right)a_3 &= 0.\n\\end{align*}\n由第二式得（精确到 $O(h)$）：\n\\[\na_3 \\approx -\\frac{h\\omega_0^2/2}{\\omega_0^2 - 9\\omega_0^2}a_1 = \\frac{h}{16}a_1.\n\\]\n代入第一式：\n\\[\n\\omega_0^2 - \\frac{\\gamma^2}{4} + \\frac{h\\omega_0^2}{2} + \\frac{h^2\\omega_0^2}{32} = 0.\n\\]\n将 $\\frac{\\gamma^2}{4} = \\bigl(\\omega_0 + \\frac{\\varepsilon}{2}\\bigr)^2 \\approx \\omega_0^2 + \\omega_0\\varepsilon + \\frac{\\varepsilon^2}{4}$ 代入，保留到 $O(h^2)$：\n\\[\n-\\omega_0\\varepsilon - \\frac{\\varepsilon^2}{4} + \\frac{h\\omega_0^2}{2} + \\frac{h^2\\omega_0^2}{32} = 0.\n\\]\n将一阶解 $\\varepsilon \\approx \\frac{h\\omega_0}{2}$ 代入 $-\\frac{\\varepsilon^2}{4}$ 项得 $-\\frac{h^2\\omega_0^2}{16}$，故\n\\[\n\\varepsilon_+ = \\frac{h\\omega_0}{2} - \\frac{h^2\\omega_0}{32}.\n\\]\n\n类似地，对正弦系 $x = b_1\\sin\\frac{\\gamma t}{2} + b_3\\sin\\frac{3\\gamma t}{2}$，唯一区别是 $\\cos\\gamma t\\sin\\frac{\\gamma t}{2} = -\\frac{1}{2}\\sin\\frac{\\gamma t}{2} + \\frac{1}{2}\\sin\\frac{3\\gamma t}{2}$，即第一式中的 $+\\frac{h\\omega_0^2}{2}$ 变为 $-\\frac{h\\omega_0^2}{2}$：\n\\[\n-\\omega_0\\varepsilon - \\frac{\\varepsilon^2}{4} - \\frac{h\\omega_0^2}{2} + \\frac{h^2\\omega_0^2}{32} = 0\n\\implies\n\\varepsilon_- = -\\frac{h\\omega_0}{2} - \\frac{h^2\\omega_0}{32}.\n\\]\n\n因此，不稳定区间的边界（精确到 $h^2$ 量级）为\n\\[\n\\boxed{\n\\gamma = 2\\omega_0 + \\varepsilon,\n\\qquad\n\\varepsilon = \\pm\\frac{h\\omega_0}{2} - \\frac{h^2\\omega_0}{32},\n\\qquad\\text{即}\\quad\n-\\frac{h}{2} - \\frac{h^2}{32} < \\frac{\\gamma - 2\\omega_0}{\\omega_0} < \\frac{h}{2} - \\frac{h^2}{32}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0055",
+          "index": 55,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§27 习题 2",
+          "title": "$\\gamma = \\omega_0$ 附近参变共振的不稳定区间边界",
+          "preview": "试求在 = _0 附近共振的不稳定区间边界。",
+          "statementTex": "试求在 $\\gamma = \\omega_0$ 附近共振的不稳定区间边界。",
+          "solutionTex": "在马蒂厄方程 $\\ddot{x} + \\omega_0^2(1 + h\\cos\\gamma t)x = 0$ 中，取 $\\gamma = \\omega_0 + \\varepsilon$（$\\varepsilon \\ll \\omega_0$）。此时边界解的周期为 $2\\pi/\\gamma$，包含零频项、基频 $\\gamma$ 与二倍频 $2\\gamma$：\n\\[\nx(t) = a_0 + a_1\\cos\\gamma t + b_1\\sin\\gamma t + a_2\\cos 2\\gamma t + b_2\\sin 2\\gamma t + \\cdots.\n\\]\n余弦系（含常数项 $a_0$）与正弦系仍然互不耦合：\n\n\\textbf{（1）正弦系}（$x = b_1\\sin\\gamma t + b_2\\sin 2\\gamma t$）：代入方程并比较 $\\sin\\gamma t$ 和 $\\sin 2\\gamma t$ 系数：\n\\[\n(\\omega_0^2 - \\gamma^2)b_1 + \\frac{h\\omega_0^2}{2}b_2 = 0,\\qquad\n\\frac{h\\omega_0^2}{2}b_1 + (\\omega_0^2 - 4\\gamma^2)b_2 = 0.\n\\]\n由第二式 $b_2 \\approx \\frac{h}{6}b_1$，代入第一式得\n\\[\n\\omega_0^2 - \\gamma^2 + \\frac{h^2\\omega_0^2}{12} = 0\n\\implies -2\\omega_0\\varepsilon + \\frac{h^2\\omega_0^2}{12} = 0\n\\implies \\varepsilon_1 = \\frac{h^2\\omega_0}{24}.\n\\]\n\n\\textbf{（2）余弦系}（$x = a_0 + a_1\\cos\\gamma t + a_2\\cos 2\\gamma t$）：比较 $1, \\cos\\gamma t, \\cos 2\\gamma t$ 系数：\n\\begin{align*}\n\\omega_0^2 a_0 + \\frac{h\\omega_0^2}{2}a_1 &= 0,\\\\\nh\\omega_0^2 a_0 + (\\omega_0^2 - \\gamma^2)a_1 + \\frac{h\\omega_0^2}{2}a_2 &= 0,\\\\\n\\frac{h\\omega_0^2}{2}a_1 + (\\omega_0^2 - 4\\gamma^2)a_2 &= 0.\n\\end{align*}\n由第一、三式得 $a_0 = -\\frac{h}{2}a_1$，$a_2 \\approx \\frac{h}{6}a_1$。代入第二式：\n\\[\n\\omega_0^2 - \\gamma^2 - \\frac{h^2\\omega_0^2}{2} + \\frac{h^2\\omega_0^2}{12} = 0\n\\implies -2\\omega_0\\varepsilon - \\frac{5}{12}h^2\\omega_0^2 = 0\n\\implies \\varepsilon_2 = -\\frac{5}{24}h^2\\omega_0.\n\\]\n\n因此 $\\gamma = \\omega_0$ 附近不稳定区间的边界（精确到 $h^2$ 量级）为\n\\[\n\\boxed{\n-\\frac{5}{24}h^2\\omega_0 < \\gamma - \\omega_0 < \\frac{1}{24}h^2\\omega_0.\n}\n\\]\n其宽度为 $\\Delta\\gamma = \\frac{1}{4}h^2\\omega_0 \\sim O(h^2)$，比主共振（$O(h)$）窄一个量级。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0056",
+          "index": 56,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§27 习题 3",
+          "title": "悬挂点竖直振动平面摆的参变共振条件",
+          "preview": "设平面摆的悬挂点在竖直方向上振动，试求此平面摆微振动的参变共振条件。",
+          "statementTex": "设平面摆的悬挂点在竖直方向上振动，试求此平面摆微振动的参变共振条件。",
+          "solutionTex": "设悬挂点按 $Y(t) = a\\cos\\gamma t$ 竖直振动（$a \\ll l$）。由 §5 习题 3(c)，单摆的拉格朗日函数为\n\\[\nL = \\frac{ml^2}{2}\\dot{\\varphi}^2 + mla\\gamma^2\\cos\\gamma t\\cos\\varphi + mgl\\cos\\varphi.\n\\]\n对微振动（$|\\varphi| \\ll 1$），$\\cos\\varphi \\approx 1 - \\frac{\\varphi^2}{2}$，拉格朗日方程为\n\\[\n\\ddot{\\varphi} + \\omega_0^2\\left(1 + \\frac{a\\gamma^2}{g}\\cos\\gamma t\\right)\\varphi = 0,\n\\qquad \\omega_0 = \\sqrt{\\frac{g}{l}}.\n\\]\n这是一个标准马蒂厄方程，调制深度参数为 $h = \\frac{a\\gamma^2}{g}$。对于主参变共振 $\\gamma \\approx 2\\omega_0$，有 $h \\approx \\frac{4a}{l}$。\n\n代入主参变共振不稳定区间条件 $|\\gamma - 2\\omega_0| < \\frac{h\\omega_0}{2}$：\n\\[\n\\boxed{\n\\left|\\gamma - 2\\omega_0\\right| < \\frac{2a}{l}\\omega_0,\n\\qquad\\text{即}\\quad\n2\\omega_0\\left(1 - \\frac{a}{l}\\right) < \\gamma < 2\\omega_0\\left(1 + \\frac{a}{l}\\right),\n}\n\\]\n其中 $\\omega_0 = \\sqrt{g/l}$。（更高阶共振出现在 $\\gamma \\approx 2\\omega_0/n$ 附近，区间宽度按 $(a/l)^n$ 迅速减小。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0057",
+          "index": 57,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§29 习题",
+          "title": "非线性振动在 $\\gamma \\approx 3\\omega_0$ 处的共振曲线",
+          "preview": "试求在频率 3_0 上共振的函数关系 b()。",
+          "statementTex": "试求在频率 $\\gamma \\approx 3\\omega_0$ 上共振的函数关系 $b(\\varepsilon)$。",
+          "solutionTex": "考虑具有三次非谐项的受迫振动方程（朗道 §29）：\n\\[\n\\ddot{x} + 2\\lambda\\dot{x} + \\omega_0^2 x + \\beta x^3 = f\\cos\\gamma t,\n\\]\n其中 $\\gamma = 3\\omega_0 + \\varepsilon$（$\\varepsilon \\ll \\omega_0$）。先求一级强迫解（忽略微弱非线性与阻尼）：\n\\[\nx^{(0)} = \\frac{f}{\\omega_0^2 - \\gamma^2}\\cos\\gamma t \\approx -\\frac{f}{8\\omega_0^2}\\cos\\gamma t.\n\\]\n（更精确的写法保留 $x^{(0)} = \\frac{f}{\\omega_0^2-\\gamma^2}\\cos\\gamma t$。）加上接近固有频率 $\\gamma/3$ 的共振项：\n\\[\nx = x^{(0)} + x^{(1)},\\qquad x^{(1)} = b\\cos\\!\\left(\\frac{\\gamma t}{3} + \\delta\\right).\n\\]\n将 $x = x^{(0)} + x^{(1)}$ 代入非线性项 $\\beta x^3$，重点提取频率为 $\\gamma/3$ 的共振谐波项。利用三角恒等式：\n\\[\nx^3 = (x^{(0)})^3 + 3(x^{(0)})^2 x^{(1)} + 3x^{(0)}(x^{(1)})^2 + (x^{(1)})^3.\n\\]\n其中包含 $\\cos\\bigl(\\frac{\\gamma t}{3} + \\delta\\bigr)$ 和 $\\sin\\bigl(\\frac{\\gamma t}{3} + \\delta\\bigr)$ 的项来自：\n\\begin{itemize}\n\\item $(x^{(1)})^3$：产生 $\\frac{3}{4}b^3\\cos\\bigl(\\frac{\\gamma t}{3} + \\delta\\bigr)$；\n\\item $3(x^{(0)})^2 x^{(1)}$：产生 $\\frac{3}{2}\\left(\\frac{f}{\\omega_0^2-\\gamma^2}\\right)^2 b\\cos\\bigl(\\frac{\\gamma t}{3} + \\delta\\bigr)$；\n\\item $3x^{(0)}(x^{(1)})^2$：产生 $3\\left(\\frac{f}{\\omega_0^2-\\gamma^2}\\right)\\frac{b^2}{2}\\cos\\gamma t\\cos\\!\\left(\\frac{2\\gamma t}{3} + 2\\delta\\right) \\to \\frac{3}{4}\\frac{fb^2}{\\omega_0^2-\\gamma^2}\\cos\\!\\left(\\frac{\\gamma t}{3} - 2\\delta\\right)$。\n\\end{itemize}\n记 $A = -\\frac{f}{8\\omega_0^2}$。在方程中平衡 $\\gamma/3$ 频率项（利用复数振幅 $\\tilde{b} = b\\mathrm{e}^{i\\delta}$，注意 $\\omega_0^2 - (\\gamma/3)^2 \\approx -\\frac{2}{3}\\omega_0\\varepsilon$）：\n\\[\n\\left[-\\frac{2}{3}\\omega_0\\varepsilon + \\frac{2}{3}i\\lambda\\omega_0 + \\frac{3\\beta}{4}b^2 + \\frac{3\\beta}{2}A^2\\right]\\tilde{b}\n+ \\frac{3\\beta}{4}A\\tilde{b}^{*2} = 0.\n\\]\n两边同乘 $\\tilde{b}^*/b$（或直接消去相位 $\\delta$），记 $\\kappa = \\frac{3\\beta}{8\\omega_0}$ 为非线性频移系数（与朗道 §28 一致），则\n\\[\n\\left[-\\frac{\\varepsilon}{3} + i\\lambda + \\kappa(b^2 + 2A^2)\\right] + \\kappa A b\\,\\mathrm{e}^{-3i\\delta} = 0.\n\\]\n移项后两边取模平方消去 $\\delta$，得到隐式共振曲线方程 $b(\\varepsilon)$：\n\\[\n\\boxed{\n\\left[\\frac{\\varepsilon}{3} - \\kappa\\left(b^2 + \\frac{f^2}{32\\omega_0^4}\\right)\\right]^2 + \\lambda^2\n= \\left(\\frac{\\kappa f}{8\\omega_0^2}\\right)^2 b^2,\n}\n\\]\n其中 $\\kappa = \\frac{3\\beta}{8\\omega_0}$。（显然 $b = 0$ 总是方程的一个解；非零分谐波共振解仅在驱动力 $f$ 超过阈值时才会出现。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0058",
+          "index": 58,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§30 习题 1",
+          "title": "高频竖直振动悬挂点摆的稳定平衡位置",
+          "preview": "试求摆的稳定平衡位置，假设悬挂点以高频 （g/l）在竖直方向振动。",
+          "statementTex": "试求摆的稳定平衡位置，假设悬挂点以高频 $\\gamma$（$\\gamma \\gg \\sqrt{g/l}$）在竖直方向振动。",
+          "solutionTex": "由 §5 习题 3(c)，悬挂点按 $Y(t) = a\\cos\\gamma t$ 竖直振动时，摆的运动方程为\n\\[\n\\ddot{\\varphi} + \\frac{g}{l}\\sin\\varphi = -\\frac{a\\gamma^2}{l}\\cos\\gamma t\\sin\\varphi.\n\\]\n（对应慢变势能 $U(\\varphi) = -mgl\\cos\\varphi$ 和高频快变广义力 $f(\\varphi, t) = -mla\\gamma^2\\cos\\gamma t\\sin\\varphi$。）\n\n按朗道 §30 的有效势能公式（卡皮察摆方法）：\n\\[\nU_{\\mathrm{eff}}(\\varphi) = U(\\varphi) + \\frac{1}{2ml^2}\\left\\langle \\left(\\int f\\,\\mathrm{d} t\\right)^2\\right\\rangle\n= U(\\varphi) + \\frac{m}{4}\\left\\langle \\dot{Y}^2\\right\\rangle\\sin^2\\varphi.\n\\]\n更直接地代入 $f = -mla\\gamma^2\\cos\\gamma t\\sin\\varphi$：\n\\[\n\\frac{1}{ml^2}\\int f\\,\\mathrm{d} t = -\\frac{a\\gamma}{l}\\sin\\gamma t\\sin\\varphi.\n\\]\n对高频时间平均（$\\left\\langle \\sin^2\\gamma t\\right\\rangle = \\frac{1}{2}$），得到有效势能：\n\\[\n\\boxed{\nU_{\\mathrm{eff}}(\\varphi) = mgl\\left(-\\cos\\varphi + \\frac{a^2\\gamma^2}{4gl}\\sin^2\\varphi\\right).\n}\n\\]\n求极值条件 $U_{\\mathrm{eff}}'(\\varphi) = 0$：\n\\[\nmgl\\sin\\varphi\\left(1 + \\frac{a^2\\gamma^2}{2gl}\\cos\\varphi\\right) = 0.\n\\]\n平衡位置及稳定性判据（要求 $U_{\\mathrm{eff}}''(\\varphi) > 0$）：\n\\begin{enumerate}\n\\item $\\varphi = 0$（竖直向下）：$U_{\\mathrm{eff}}''(0) = mgl\\left(1 + \\frac{a^2\\gamma^2}{2gl}\\right) > 0$，\\textbf{始终稳定}。\n\\item $\\varphi = \\pi$（竖直向上倒立）：$U_{\\mathrm{eff}}''(\\pi) = mgl\\left(-1 + \\frac{a^2\\gamma^2}{2gl}\\right)$。因此当\n\\[\n\\boxed{a^2\\gamma^2 > 2gl}\n\\]\n时，倒立位置 $\\varphi = \\pi$ 成为\\textbf{稳定平衡位置}！\n\\item $\\cos\\varphi = -\\frac{2gl}{a^2\\gamma^2}$（仅当 $a^2\\gamma^2 > 2gl$ 时存在）：$U_{\\mathrm{eff}}'' = -\\frac{mgl a^2\\gamma^2}{2gl}\\sin^2\\varphi < 0$，始终\\textbf{不稳定}。\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0059",
+          "index": 59,
+          "chapterNumber": "5",
+          "section": "习题",
+          "label": "§30 习题 2",
+          "title": "高频水平振动悬挂点摆的稳定平衡位置",
+          "preview": "试求摆的稳定平衡位置，假设悬挂点以高频 （g/l）在水平方向振动。",
+          "statementTex": "试求摆的稳定平衡位置，假设悬挂点以高频 $\\gamma$（$\\gamma \\gg \\sqrt{g/l}$）在水平方向振动。",
+          "solutionTex": "由 §5 习题 3(b)，悬挂点按 $X(t) = a\\cos\\gamma t$ 水平振动时，拉格朗日函数为\n\\[\nL = \\frac{ml^2}{2}\\dot{\\varphi}^2 + mla\\gamma^2\\cos\\gamma t\\sin\\varphi + mgl\\cos\\varphi.\n\\]\n故慢变势能为 $U(\\varphi) = -mgl\\cos\\varphi$，高频广义力为\n\\[\nf(\\varphi, t) = mla\\gamma^2\\cos\\gamma t\\cos\\varphi.\n\\]\n按朗道 §30 计算有效势能：\n\\[\n\\frac{1}{2ml^2}\\left\\langle \\left(\\int f\\,\\mathrm{d} t\\right)^2\\right\\rangle\n= \\frac{ml^2}{2}\\cdot\\frac{a^2\\gamma^2}{l^2}\\cos^2\\varphi\\left\\langle \\sin^2\\gamma t\\right\\rangle\n= \\frac{ma^2\\gamma^2}{4}\\cos^2\\varphi.\n\\]\n因此有效势能为\n\\[\n\\boxed{\nU_{\\mathrm{eff}}(\\varphi) = mgl\\left(-\\cos\\varphi + \\frac{a^2\\gamma^2}{4gl}\\cos^2\\varphi\\right).\n}\n\\]\n求极值条件 $U_{\\mathrm{eff}}'(\\varphi) = 0$：\n\\[\nmgl\\sin\\varphi\\left(1 - \\frac{a^2\\gamma^2}{2gl}\\cos\\varphi\\right) = 0.\n\\]\n稳定性由 $U_{\\mathrm{eff}}''(\\varphi) = mgl\\left(\\cos\\varphi - \\frac{a^2\\gamma^2}{2gl}\\cos 2\\varphi\\right)$ 判断：\n\\begin{enumerate}\n\\item 当 $a^2\\gamma^2 < 2gl$ 时：仅 $\\varphi = 0$（竖直向下）为\\textbf{稳定平衡位置}（$U_{\\mathrm{eff}}''(0) = mgl(1 - \\frac{a^2\\gamma^2}{2gl}) > 0$）。\n\\item 当 $a^2\\gamma^2 > 2gl$ 时：$\\varphi = 0$ 和 $\\varphi = \\pi$ 均不稳定，而在对称的倾斜位置\n\\[\n\\boxed{\\cos\\varphi = \\frac{2gl}{a^2\\gamma^2}}\n\\]\n处，$U_{\\mathrm{eff}}''(\\varphi) = \\frac{ma^2\\gamma^2}{2}\\sin^2\\varphi > 0$，成为两个对称的\\textbf{稳定平衡位置}。\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "刚体的运动",
+      "problemCount": 22,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0060",
+          "index": 60,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 1",
+          "title": "分子的主转动惯量",
+          "preview": "将分子看作质点之间距离不变的系统，在下列情况下，试求分子的主转动惯量： 分子由位于一条直线上的原子构成； 形状为等腰三角形的 3 原子分子（图…",
+          "statementTex": "将分子看作质点之间距离不变的系统，在下列情况下，试求分子的主转动惯量：\n\\begin{enumerate}\n\\item 分子由位于一条直线上的原子构成；\n\\item 形状为等腰三角形的 3 原子分子（图 36）；\n\\item 4 原子分子，原子位于正三棱锥的顶点（图 37）。\n\\end{enumerate}\n\n\n[[FIG:chapter6_fig_6_36|]]\n\n\n\n[[FIG:chapter6_fig_6_37|图 36 \\hspace{3.5cm]]\n\n",
+          "solutionTex": "主转动惯量均对过质心的主轴计算。\n\n\\begin{enumerate}\n\\item \\textbf{直线型分子}：所有原子位于同一条直线（设为 $x_3$ 轴）上，故绕该轴的转动惯量 $I_3 = 0$。绕任意过质心且垂直于 $x_3$ 轴的两条正交主轴 $x_1, x_2$ 的转动惯量相等：\n\\[\nI_1 = I_2 = \\sum_a m_a x_{a3}^2 = \\frac{1}{\\mu}\\sum_{a < b} m_a m_b l_{ab}^2,\n\\qquad I_3 = 0,\n\\]\n其中 $\\mu = \\sum_a m_a$ 为分子总质量，$l_{ab}$ 为原子 $a, b$ 之间的距离。特别地，对双原子分子：\n\\[\n\\boxed{I_1 = I_2 = \\frac{m_1 m_2}{m_1 + m_2}l^2,\\qquad I_3 = 0.}\n\\]\n\n\\item \\textbf{等腰三角形 3 原子分子}（图 36）：两底角原子质量均为 $m_1$，底边长 $a$；顶角原子质量为 $m_2$，高为 $h$。总质量 $\\mu = 2m_1 + m_2$。\n对称轴为 $x_2$ 轴，$x_1$ 轴平行于底边并过质心，$x_3$ 轴垂直于分子平面。质心到底边的距离为 $y_c = \\frac{m_2}{\\mu}h$，到顶点的距离为 $\\frac{2m_1}{\\mu}h$。\n因此三个主转动惯量为：\n\\[\nI_1 = 2m_1\\left(\\frac{m_2 h}{\\mu}\\right)^2 + m_2\\left(\\frac{2m_1 h}{\\mu}\\right)^2 = \\frac{2m_1 m_2}{\\mu}h^2,\n\\qquad\nI_2 = 2m_1\\left(\\frac{a}{2}\\right)^2 = \\frac{m_1}{2}a^2,\n\\]\n由平面图形垂直轴定理 $I_3 = I_1 + I_2$：\n\\[\n\\boxed{\nI_1 = \\frac{2m_1 m_2}{\\mu}h^2,\\qquad\nI_2 = \\frac{m_1}{2}a^2,\\qquad\nI_3 = \\frac{2m_1 m_2}{\\mu}h^2 + \\frac{m_1}{2}a^2.\n}\n\\]\n\n\\item \\textbf{正三棱锥 4 原子分子}（图 37）：底面正三角形边长为 $a$，顶点质量为 $m_2$，高为 $h$；底面三顶点质量均为 $m_1$。总质量 $\\mu = 3m_1 + m_2$。\n取棱锥对称轴为 $x_3$ 轴，质心到底面的距离为 $\\frac{m_2}{\\mu}h$，到顶点 $m_2$ 的距离为 $\\frac{3m_1}{\\mu}h$。底面三顶点到对称轴的距离均为 $r = \\frac{a}{\\sqrt{3}}$。\n绕对称轴 $x_3$ 的转动惯量为\n\\[\nI_3 = 3m_1 r^2 = 3m_1\\cdot\\frac{a^2}{3} = m_1 a^2.\n\\]\n由于绕 $x_3$ 轴有三重对称性，$I_1 = I_2$。先算底面三顶点在 $x_1, x_2$ 轴上的坐标平方和：$\\sum_{i=1}^3 x_{i1}^2 = \\sum_{i=1}^3 x_{i2}^2 = \\frac{3}{2}r^2 = \\frac{a^2}{2}$。再加垂直方向贡献：\n\\[\nI_1 = I_2 = \\frac{m_1 a^2}{2} + 3m_1\\left(\\frac{m_2 h}{\\mu}\\right)^2 + m_2\\left(\\frac{3m_1 h}{\\mu}\\right)^2\n= \\frac{3m_1 m_2}{\\mu}h^2 + \\frac{m_1}{2}a^2.\n\\]\n故\n\\[\n\\boxed{\nI_1 = I_2 = \\frac{3m_1 m_2}{\\mu}h^2 + \\frac{m_1}{2}a^2,\\qquad\nI_3 = m_1 a^2.\n}\n\\]\n（当 $m_1 = m_2,\\, h = a\\sqrt{2/3}$ 时为正四面体球陀螺，$I_1 = I_2 = I_3 = m_1 a^2$。）\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_36",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_36.svg",
+              "caption": ""
+            },
+            {
+              "id": "chapter6_fig_6_37",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_37.svg",
+              "caption": "图 36 \\hspace{3.5cm"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0061",
+          "index": 61,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 2",
+          "title": "均匀连续体的主转动惯量",
+          "preview": "试求下列均匀连续体的主转动惯量： 长为 l 的细长杆； 半径为 R 的球体； 半径为 R、高为 h 的圆柱体； 棱边为 a, b, c 的长方体…",
+          "statementTex": "试求下列均匀连续体的主转动惯量：\n\\begin{enumerate}\n\\item 长为 $l$ 的细长杆；\n\\item 半径为 $R$ 的球体；\n\\item 半径为 $R$、高为 $h$ 的圆柱体；\n\\item 棱边为 $a, b, c$ 的长方体；\n\\item 高为 $h$、底面半径为 $R$ 的圆锥体；\n\\item 半轴为 $a, b, c$ 的三轴椭球体。\n\\end{enumerate}",
+          "solutionTex": "设刚体总质量为 $\\mu$，均质密度为 $\\rho = \\mu/V$，坐标原点取在质心，坐标轴与主轴重合。\n\n\\begin{enumerate}\n\\item \\textbf{细长杆}（长 $l$，沿 $x_3$ 轴）：\n\\[\nI_1 = I_2 = \\frac{\\mu}{l}\\int_{-l/2}^{l/2} z^2\\,\\mathrm{d} z = \\frac{\\mu l^2}{12},\\qquad I_3 = 0.\n\\]\n\\[\n\\boxed{I_1 = I_2 = \\frac{\\mu l^2}{12},\\qquad I_3 = 0.}\n\\]\n\n\\item \\textbf{球体}（半径 $R$）：由球对称性 $I_1 = I_2 = I_3$，故\n\\[\nI_1 + I_2 + I_3 = 2\\rho\\int_0^R r^2\\cdot 4\\pi r^2\\,\\mathrm{d} r = \\frac{8\\pi\\rho R^5}{5} = \\frac{6}{5}\\mu R^2.\n\\]\n\\[\n\\boxed{I_1 = I_2 = I_3 = \\frac{2}{5}\\mu R^2.}\n\\]\n\n\\item \\textbf{圆柱体}（半径 $R$，高 $h$，对称轴为 $x_3$）：\n\\[\nI_3 = \\rho h\\int_0^R r^2\\cdot 2\\pi r\\,\\mathrm{d} r = \\frac{1}{2}\\mu R^2,\n\\]\n\\[\nI_1 = I_2 = \\frac{1}{2}I_3 + \\frac{\\mu}{h}\\int_{-h/2}^{h/2} z^2\\,\\mathrm{d} z = \\frac{\\mu}{4}\\left(R^2 + \\frac{h^2}{3}\\right).\n\\]\n\\[\n\\boxed{I_1 = I_2 = \\frac{\\mu}{4}\\left(R^2 + \\frac{h^2}{3}\\right),\\qquad I_3 = \\frac{1}{2}\\mu R^2.}\n\\]\n\n\\item \\textbf{长方体}（棱长 $a, b, c$ 分别沿 $x_1, x_2, x_3$）：\n由 $\\int x^2\\,\\mathrm{d} m = \\frac{\\mu a^2}{12}$，$\\int y^2\\,\\mathrm{d} m = \\frac{\\mu b^2}{12}$，$\\int z^2\\,\\mathrm{d} m = \\frac{\\mu c^2}{12}$，得\n\\[\n\\boxed{\nI_1 = \\frac{\\mu}{12}(b^2 + c^2),\\qquad\nI_2 = \\frac{\\mu}{12}(a^2 + c^2),\\qquad\nI_3 = \\frac{\\mu}{12}(a^2 + b^2).\n}\n\\]\n\n\\item \\textbf{圆锥体}（底面半径 $R$，高 $h$，对称轴为 $x_3$）：质心在距底面 $h/4$（距顶点 $3h/4$）处。取距顶点 $z$ 处的薄圆盘（半径 $r(z) = \\frac{R}{h}z$，厚度 $\\mathrm{d} z$），体积 $V = \\frac{1}{3}\\pi R^2 h$：\n\\[\nI_3 = \\rho\\int_0^h \\frac{1}{2}\\pi r(z)^4\\,\\mathrm{d} z = \\frac{\\pi\\rho R^4 h}{10} = \\frac{3}{10}\\mu R^2.\n\\]\n对过质心的垂直轴 $x_1$（先对顶点算再由平行轴定理减 $\\mu(3h/4)^2$）：\n\\[\nI_{1,O} = \\rho\\int_0^h \\left[\\frac{1}{4}\\pi r(z)^4 + \\pi r(z)^2 z^2\\right]\\mathrm{d} z\n= \\frac{3\\mu}{20}R^2 + \\frac{3\\mu}{5}h^2,\n\\]\n\\[\nI_1 = I_2 = I_{1,O} - \\mu\\left(\\frac{3h}{4}\\right)^2\n= \\frac{3}{20}\\mu\\left(R^2 + \\frac{h^2}{4}\\right).\n\\]\n\\[\n\\boxed{\nI_1 = I_2 = \\frac{3}{20}\\mu\\left(R^2 + \\frac{h^2}{4}\\right),\\qquad\nI_3 = \\frac{3}{10}\\mu R^2.\n}\n\\]\n\n\\item \\textbf{三轴椭球体}（$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2} \\le 1$）：作伸缩变换 $x = a\\xi,\\, y = b\\eta,\\, z = c\\zeta$ 化为单位球（体积 $\\frac{4\\pi}{3}$）：\n\\[\n\\int x^2\\,\\mathrm{d} m = \\mu\\frac{a^2\\int_{\\mathrm{ball}}\\xi^2\\,\\mathrm{d} V}{\\frac{4\\pi}{3}} = \\frac{1}{5}\\mu a^2.\n\\]\n同理得 $\\int y^2\\,\\mathrm{d} m = \\frac{1}{5}\\mu b^2$，$\\int z^2\\,\\mathrm{d} m = \\frac{1}{5}\\mu c^2$。故\n\\[\n\\boxed{\nI_1 = \\frac{1}{5}\\mu(b^2 + c^2),\\qquad\nI_2 = \\frac{1}{5}\\mu(a^2 + c^2),\\qquad\nI_3 = \\frac{1}{5}\\mu(a^2 + b^2).\n}\n\\]\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0062",
+          "index": 62,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 3",
+          "title": "物理摆的微振动频率",
+          "preview": "试求物理摆（在重力场中绕着固定的水平轴摆动的刚体）的微振动频率。",
+          "statementTex": "试求物理摆（在重力场中绕着固定的水平轴摆动的刚体）的微振动频率。",
+          "solutionTex": "设刚体质量为 $\\mu$，质心到固定水平转轴的距离为 $l$。设转轴相对于刚体自身三个主惯量轴（主转动惯量为 $I_1, I_2, I_3$）的方向余弦分别为 $\\cos\\alpha, \\cos\\beta, \\cos\\gamma$。\n\n由平行轴定理，刚体对固定转轴的转动惯量为\n\\[\nI = \\mu l^2 + I_1\\cos^2\\alpha + I_2\\cos^2\\beta + I_3\\cos^2\\gamma.\n\\]\n取质心连线与竖直向下方向的夹角 $\\varphi$ 为广义坐标，则拉格朗日函数为\n\\[\nL = \\frac{1}{2}I\\dot{\\varphi}^2 + \\mu gl\\cos\\varphi.\n\\]\n在微振动（$|\\varphi| \\ll 1$）下，$\\cos\\varphi \\approx 1 - \\frac{\\varphi^2}{2}$，得\n\\[\nL \\approx \\frac{1}{2}I\\dot{\\varphi}^2 - \\frac{1}{2}\\mu gl\\varphi^2.\n\\]\n因此微振动频率为\n\\[\n\\boxed{\n\\omega = \\sqrt{\\frac{\\mu gl}{I}}\n= \\sqrt{\\frac{\\mu gl}{\\mu l^2 + I_1\\cos^2\\alpha + I_2\\cos^2\\beta + I_3\\cos^2\\gamma}}.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0063",
+          "index": 63,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 4",
+          "title": "曲柄滑块双杆系统的动能",
+          "preview": "试求图 39 所示系统的动能，其中 OA 和 AB 是长为 l 的均质细杆，铰接于 A 点。杆 OA 绕 O 点（在图示平面内）转动，杆 AB…",
+          "statementTex": "试求图 39 所示系统的动能，其中 $OA$ 和 $AB$ 是长为 $l$ 的均质细杆，铰接于 $A$ 点。杆 $OA$ 绕 $O$ 点（在图示平面内）转动，杆 $AB$ 的端点 $B$ 沿着 $Ox$ 轴滑动。\n\n\n[[FIG:chapter6_fig_6_39|图 39]]\n\n",
+          "solutionTex": "设每根均质细杆的质量为 $\\mu$，长度为 $l$，绕其质心的转动惯量为 $I = \\frac{1}{12}\\mu l^2$。取杆 $OA$ 与 $Ox$ 轴的夹角 $\\varphi$ 为广义坐标。\n\n杆 $OA$ 绕固定端 $O$ 转动，其对 $O$ 点的转动惯量为 $I_O = \\frac{1}{3}\\mu l^2$，故其动能为\n\\[\nT_1 = \\frac{1}{2}I_O\\dot{\\varphi}^2 = \\frac{1}{6}\\mu l^2\\dot{\\varphi}^2.\n\\]\n\n对于杆 $AB$，由于 $OA = AB = l$ 且 $B$ 在 $Ox$ 轴上，杆 $AB$ 与 $Ox$ 轴的夹角恒为 $-\\varphi$，其质心坐标为\n\\[\nX = \\frac{3}{2}l\\cos\\varphi,\\qquad Y = \\frac{1}{2}l\\sin\\varphi.\n\\]\n求导得\n\\[\n\\dot{X} = -\\frac{3}{2}l\\dot{\\varphi}\\sin\\varphi,\\qquad \\dot{Y} = \\frac{1}{2}l\\dot{\\varphi}\\cos\\varphi,\n\\]\n故质心速度平方为\n\\[\n\\dot{X}^2 + \\dot{Y}^2 = \\frac{l^2\\dot{\\varphi}^2}{4}\\bigl(9\\sin^2\\varphi + \\cos^2\\varphi\\bigr)\n= \\frac{l^2\\dot{\\varphi}^2}{4}\\bigl(1 + 8\\sin^2\\varphi\\bigr).\n\\]\n杆 $AB$ 的角速度大小为 $|\\dot{\\varphi}|$，故其动能为\n\\[\nT_2 = \\frac{1}{2}\\mu(\\dot{X}^2 + \\dot{Y}^2) + \\frac{1}{2}I\\dot{\\varphi}^2\n= \\frac{\\mu l^2}{8}\\bigl(1 + 8\\sin^2\\varphi\\bigr)\\dot{\\varphi}^2 + \\frac{1}{24}\\mu l^2\\dot{\\varphi}^2\n= \\mu l^2\\left(\\frac{1}{6} + \\sin^2\\varphi\\right)\\dot{\\varphi}^2.\n\\]\n\n总动能 $T = T_1 + T_2$ 为\n\\[\n\\boxed{T = \\frac{\\mu l^2}{3}\\bigl(1 + 3\\sin^2\\varphi\\bigr)\\dot{\\varphi}^2.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_39",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_39.svg",
+              "caption": "图 39"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0064",
+          "index": 64,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 5",
+          "title": "偏心圆柱在平面上滚动的动能",
+          "preview": "试求在平面上滚动的圆柱（半径为 R）的动能。圆柱的质量分布使得其惯量主轴之一平行于圆柱轴，且与其相距为 a，圆柱对该惯量主轴的转动惯量为 I。",
+          "statementTex": "试求在平面上滚动的圆柱（半径为 $R$）的动能。圆柱的质量分布使得其惯量主轴之一平行于圆柱轴，且与其相距为 $a$，圆柱对该惯量主轴的转动惯量为 $I$。",
+          "solutionTex": "设圆柱质量为 $\\mu$，绕轴线的转角为 $\\varphi$（取质心与圆柱轴连线和竖直向下方向的夹角为 $\\varphi$）。\n\n因为圆柱无滑滚动，在每一瞬时，圆柱与平面的接触点为瞬时转轴，整个圆柱绕该瞬时轴以角速度 $\\dot{\\varphi}$ 转动。圆柱质心到圆柱轴的距离为 $a$，到接触点（瞬心）的距离由余弦定理给出：\n\\[\nd^2 = R^2 + a^2 - 2Ra\\cos\\varphi.\n\\]\n因此质心速度大小为 $V = d\\dot{\\varphi}$，质心平动动能为\n\\[\nT_{\\mathrm{tr}} = \\frac{1}{2}\\mu V^2 = \\frac{\\mu}{2}\\bigl(R^2 + a^2 - 2Ra\\cos\\varphi\\bigr)\\dot{\\varphi}^2.\n\\]\n加上绕过质心的平行主轴的转动动能 $\\frac{1}{2}I\\dot{\\varphi}^2$，得总动能：\n\\[\n\\boxed{\nT = \\frac{\\mu}{2}\\bigl(a^2 + R^2 - 2aR\\cos\\varphi\\bigr)\\dot{\\varphi}^2 + \\frac{1}{2}I\\dot{\\varphi}^2.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0065",
+          "index": 65,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 6",
+          "title": "均质圆柱在圆柱形曲面内滚动的动能",
+          "preview": "半径为 a 的均质圆柱在半径为 R 的圆柱形曲面内滚动，试求圆柱的动能（图 41）。",
+          "statementTex": "半径为 $a$ 的均质圆柱在半径为 $R$ 的圆柱形曲面内滚动，试求圆柱的动能（图 41）。\n\n\n[[FIG:chapter6_fig_6_41|图 41]]\n\n",
+          "solutionTex": "设圆柱质量为 $\\mu$，取两圆柱中心连线与竖直方向的夹角 $\\varphi$ 为广义坐标。滚动圆柱质心在半径为 $R - a$ 的圆周上运动，故质心速度为\n\\[\nV = (R - a)\\dot{\\varphi}.\n\\]\n由于无滑滚动，圆柱与固定曲面的接触点瞬时静止，由此得圆柱绕自身轴线的角速度大小为\n\\[\n\\Omega = \\frac{V}{a} = \\frac{R - a}{a}\\dot{\\varphi}.\n\\]\n均质圆柱绕自身轴线的转动惯量为 $I_3 = \\frac{1}{2}\\mu a^2$。因此总动能为\n\\[\nT = \\frac{1}{2}\\mu V^2 + \\frac{1}{2}I_3\\Omega^2\n= \\frac{\\mu}{2}(R - a)^2\\dot{\\varphi}^2 + \\frac{1}{2}\\left(\\frac{1}{2}\\mu a^2\\right)\\frac{(R - a)^2}{a^2}\\dot{\\varphi}^2.\n\\]\n合并得\n\\[\n\\boxed{T = \\frac{3}{4}\\mu(R - a)^2\\dot{\\varphi}^2.}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_41",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_41.svg",
+              "caption": "图 41"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0066",
+          "index": 66,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 7",
+          "title": "匀质圆锥在平面上滚动的动能（I）",
+          "preview": "试求在平面上滚动的匀质圆锥的动能（圆锥顶点固定在平面上）。",
+          "statementTex": "试求在平面上滚动的匀质圆锥的动能（圆锥顶点固定在平面上）。",
+          "solutionTex": "设圆锥质量为 $\\mu$、高为 $h$、底面半径为 $R$、半顶角为 $\\alpha$（$\\tan\\alpha = R/h$），母线长为 $l = \\sqrt{h^2 + R^2} = h/\\cos\\alpha$。取母线与平面接触线 $OA$ 和平面上固定方向间的夹角 $\\theta$ 为广义坐标。\n\n质心在圆锥对称轴上，距顶点距离为 $\\frac{3}{4}h$，到固定平面的垂直高度为 $\\frac{3}{4}h\\sin\\alpha$，其运动轨迹圆半径为 $\\frac{3}{4}h\\cos\\alpha$，故质心速度大小为\n\\[\nV = \\frac{3}{4}h\\cos\\alpha\\,\\dot{\\theta}.\n\\]\n由于圆锥无滑滚动，瞬时转轴就是接触母线 $OA$。质心到 $OA$ 的垂直距离为 $\\frac{3}{4}h\\sin\\alpha$，因此圆锥绕瞬轴的角速度大小为\n\\[\n\\Omega = \\frac{V}{\\frac{3}{4}h\\sin\\alpha} = \\dot{\\theta}\\cot\\alpha.\n\\]\n取过质心的主轴系：$x_3$ 沿对称轴，$x_2$ 垂直于对称轴和母线 $OA$，$x_1$ 在母线与对称轴平面内。瞬时角速度 $\\vec{\\Omega}$ 在主轴上的投影为\n\\[\n\\Omega_1 = \\Omega\\sin\\alpha = \\dot{\\theta}\\cos\\alpha,\\qquad \\Omega_2 = 0,\\qquad \\Omega_3 = \\Omega\\cos\\alpha = \\dot{\\theta}\\frac{\\cos^2\\alpha}{\\sin\\alpha}.\n\\]\n利用 §32 习题 2(e) 的主转动惯量 $I_1 = \\frac{3}{20}\\mu\\bigl(R^2 + \\frac{h^2}{4}\\bigr)$ 和 $I_3 = \\frac{3}{10}\\mu R^2$（且 $R = h\\tan\\alpha$），总动能 $T = \\frac{1}{2}\\mu V^2 + \\frac{1}{2}I_1\\Omega_1^2 + \\frac{1}{2}I_3\\Omega_3^2$ 为：\n\\[\nT = \\frac{\\mu}{2}\\left(\\frac{9}{16}h^2\\cos^2\\alpha\\right)\\dot{\\theta}^2\n+ \\frac{3\\mu}{40}\\left(h^2\\tan^2\\alpha + \\frac{h^2}{4}\\right)\\cos^2\\alpha\\,\\dot{\\theta}^2\n+ \\frac{3\\mu}{20}h^2\\tan^2\\alpha\\frac{\\cos^4\\alpha}{\\sin^2\\alpha}\\dot{\\theta}^2.\n\\]\n化简各项（注意到 $\\tan^2\\alpha\\cos^2\\alpha = \\sin^2\\alpha$ 及 $\\tan^2\\alpha\\frac{\\cos^4\\alpha}{\\sin^2\\alpha} = \\cos^2\\alpha$）：\n\\[\nT = \\frac{3\\mu h^2}{40}\\dot{\\theta}^2\\left(\\frac{15}{4}\\cos^2\\alpha + \\sin^2\\alpha + \\frac{1}{4}\\cos^2\\alpha + 2\\cos^2\\alpha\\right)\n= \\frac{3\\mu h^2}{40}\\dot{\\theta}^2\\bigl(\\sin^2\\alpha + 6\\cos^2\\alpha\\bigr).\n\\]\n利用 $\\sin^2\\alpha = 1 - \\cos^2\\alpha$ 得：\n\\[\n\\boxed{\nT = \\frac{3\\mu h^2}{40}\\bigl(1 + 5\\cos^2\\alpha\\bigr)\\dot{\\theta}^2.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0067",
+          "index": 67,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 8",
+          "title": "匀质圆锥在平面上滚动的动能（II）",
+          "preview": "试求匀质圆锥的动能。圆锥的底面在平面上滚动，而顶点与平面的距离始终等于圆锥底面半径（因而圆锥轴平行于平面）。",
+          "statementTex": "试求匀质圆锥的动能。圆锥的底面在平面上滚动，而顶点与平面的距离始终等于圆锥底面半径（因而圆锥轴平行于平面）。",
+          "solutionTex": "圆锥高为 $h$、底面半径为 $R$、半顶角为 $\\alpha$（$\\tan\\alpha = R/h$），底面圆心在半径为 $h$ 的圆周上滚动，质心距顶点为 $\\frac{3}{4}h$。设圆锥轴与固定水平方向夹角为 $\\theta$。\n\n质心速度大小为\n\\[\nV = \\frac{3}{4}h\\dot{\\theta}.\n\\]\n注意圆锥底面在平面上滚动时，瞬时转轴是圆锥母线 $OA$（其中 $A$ 是底面与平面的切点），质心到瞬轴 $OA$ 的垂直距离为 $\\frac{3}{4}h\\sin\\alpha$。因此绕瞬轴的角速度大小为\n\\[\n\\Omega = \\frac{V}{\\frac{3}{4}h\\sin\\alpha} = \\frac{\\dot{\\theta}}{\\sin\\alpha}.\n\\]\n矢量 $\\vec{\\Omega}$ 在主轴上的投影（取 $x_3$ 沿对称轴，$x_2$ 垂直于对称轴和母线 $OA$）为：\n\\[\n\\Omega_1 = \\Omega\\sin\\alpha = \\dot{\\theta},\\qquad \\Omega_2 = 0,\\qquad \\Omega_3 = \\Omega\\cos\\alpha = \\dot{\\theta}\\cot\\alpha.\n\\]\n代入动能 $T = \\frac{1}{2}\\mu V^2 + \\frac{1}{2}I_1\\Omega_1^2 + \\frac{1}{2}I_3\\Omega_3^2$（其中 $I_1 = \\frac{3}{20}\\mu(R^2 + \\frac{h^2}{4})$，$I_3 = \\frac{3}{10}\\mu R^2$，且 $R = h\\tan\\alpha$）：\n\\begin{align*}\nT &= \\frac{9}{32}\\mu h^2\\dot{\\theta}^2\n+ \\frac{3\\mu}{40}\\left(R^2 + \\frac{h^2}{4}\\right)\\dot{\\theta}^2\n+ \\frac{3\\mu}{20}R^2\\cot^2\\alpha\\,\\dot{\\theta}^2\\\\\n&= \\frac{3\\mu h^2}{40}\\dot{\\theta}^2\\left(\\frac{15}{4} + \\tan^2\\alpha + \\frac{1}{4} + 2\\right)\n= \\frac{3\\mu h^2}{40}\\dot{\\theta}^2\\bigl(6 + \\tan^2\\alpha\\bigr).\n\\end{align*}\n利用 $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ 化简得\n\\[\n\\boxed{\nT = \\frac{3\\mu h^2}{40}\\left(\\frac{1}{\\cos^2\\alpha} + 5\\right)\\dot{\\theta}^2.\n}\n\\]\n（当 $\\alpha \\to 0$ 时 $\\cos\\alpha \\to 1$，与 §32 习题 7 的极限一致！）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0068",
+          "index": 68,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 9",
+          "title": "绕垂直外轴转动的自转三轴椭球的动能",
+          "preview": "均质三轴椭球绕自己的一个轴（AB，图 44）旋转，并且这个轴本身又绕着过椭球中心与其垂直的直线 CD 转动。试求椭球的动能。",
+          "statementTex": "均质三轴椭球绕自己的一个轴（$AB$，图 44）旋转，并且这个轴本身又绕着过椭球中心与其垂直的直线 $CD$ 转动。试求椭球的动能。\n\n\n[[FIG:chapter6_fig_6_44|图 44]]\n\n",
+          "solutionTex": "设椭球绕轴 $AB$ 的自转角速度为 $\\dot{\\varphi}$，轴 $AB$ 绕垂直于它的轴 $CD$ 的转动角速度为 $\\dot{\\theta}$。设轴 $AB$ 与主轴 $x_3$ 重合，另两个主轴为 $x_1, x_2$（主转动惯量为 $I_1, I_2, I_3$）。\n\n在随体主轴系 $(x_1, x_2, x_3)$ 中，瞬时角速度矢量 $\\vec{\\Omega} = \\dot{\\vec{\\varphi}} + \\dot{\\vec{\\theta}}$ 的分量为：\n\\[\n\\Omega_1 = \\dot{\\theta}\\cos\\varphi,\\qquad\n\\Omega_2 = \\dot{\\theta}\\sin\\varphi,\\qquad\n\\Omega_3 = \\dot{\\varphi}.\n\\]\n由于椭球中心（质心）静止，只有转动动能：\n\\[\n\\boxed{\nT = \\frac{1}{2}\\bigl(I_1\\cos^2\\varphi + I_2\\sin^2\\varphi\\bigr)\\dot{\\theta}^2 + \\frac{1}{2}I_3\\dot{\\varphi}^2.\n}\n\\]",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_44",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_44.svg",
+              "caption": "图 44"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0069",
+          "index": 69,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§32 习题 10",
+          "title": "绕斜交外轴转动的自转对称椭球的动能",
+          "preview": "均质椭球绕自己的对称轴（AB，图 45）旋转，并且这个轴本身又绕着过椭球中心但与 AB 不垂直的直线 CD 转动（倾角为 ）。试求椭球的动能。",
+          "statementTex": "均质椭球绕自己的对称轴（$AB$，图 45）旋转，并且这个轴本身又绕着过椭球中心但与 $AB$ 不垂直的直线 $CD$ 转动（倾角为 $\\alpha$）。试求椭球的动能。\n\n\n[[FIG:chapter6_fig_6_45|图 45]]\n\n",
+          "solutionTex": "如图 45，对称轴 $AB$ 与垂直于 $CD$ 的水平面之间的倾角为 $\\alpha$（故 $AB$ 与 $CD$ 轴之间的夹角为 $\\frac{\\pi}{2} - \\alpha$）。由于椭球对 $AB$ 轴对称，有 $I_1 = I_2$。\n\n取 $x_3$ 轴沿对称轴 $AB$，矢量 $\\dot{\\vec{\\theta}}$（沿 $CD$ 轴）在 $AB$ 轴上的投影为 $\\dot{\\theta}\\sin\\alpha$，在垂直于 $AB$ 平面上的投影为 $\\dot{\\theta}\\cos\\alpha$。因此角速度在主轴上的分量为：\n\\[\n\\Omega_1 = \\dot{\\theta}\\cos\\alpha\\cos\\varphi,\\qquad\n\\Omega_2 = \\dot{\\theta}\\cos\\alpha\\sin\\varphi,\\qquad\n\\Omega_3 = \\dot{\\varphi} + \\dot{\\theta}\\sin\\alpha.\n\\]\n代入转动动能表达式（$I_1 = I_2$）：\n\\[\n\\boxed{\nT = \\frac{1}{2}I_1\\dot{\\theta}^2\\cos^2\\alpha + \\frac{1}{2}I_3\\bigl(\\dot{\\varphi} + \\dot{\\theta}\\sin\\alpha\\bigr)^2.\n}\n\\]\n（当 $\\alpha = 0$ 时退化为 §32 习题 9 中 $I_1 = I_2$ 的情形。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_45",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_45.svg",
+              "caption": "图 45"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0070",
+          "index": 70,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§35 习题 1",
+          "title": "对称重陀螺的积分约化",
+          "preview": "试将下端点固定的对称重陀螺的运动问题约化为积分问题（图 48）。",
+          "statementTex": "试将下端点固定的对称重陀螺的运动问题约化为积分问题（图 48）。\n\n\n[[FIG:chapter6_fig_6_48|图 48]]\n\n",
+          "solutionTex": "取固定点 $O$ 为坐标原点，固定轴 $Z$ 竖直向上，动主轴 $x_3$ 沿陀螺对称轴。设陀螺质量为 $\\mu$，质心到 $O$ 点的距离为 $l$，绕固定点 $O$ 的主转动惯量为 $I_1 = I_2 \\neq I_3$。\n\n用欧拉角 $(\\theta, \\varphi, \\psi)$ 表示拉格朗日函数（朗道 (35.3)）：\n\\[\nL = \\frac{I_1}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr)\n+ \\frac{I_3}{2}\\bigl(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta\\bigr)^2\n- \\mu gl\\cos\\theta.\n\\]\n注意 $\\varphi$ 和 $\\psi$ 均为循环坐标，因此存在三个守恒量：\n\\begin{align*}\nM_z &= \\frac{\\partial L}{\\partial\\dot{\\varphi}} = I_1\\dot{\\varphi}\\sin^2\\theta + I_3(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta)\\cos\\theta = \\mathrm{const},\\\\\nM_3 &= \\frac{\\partial L}{\\partial\\dot{\\psi}} = I_3(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta) = \\mathrm{const},\\\\\nE &= \\frac{I_1}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr) + \\frac{I_3}{2}\\bigl(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta\\bigr)^2 + \\mu gl\\cos\\theta = \\mathrm{const}.\n\\end{align*}\n由前两式解出 $\\dot{\\varphi}$ 和 $\\dot{\\psi}$：\n\\[\n\\dot{\\varphi} = \\frac{M_z - M_3\\cos\\theta}{I_1\\sin^2\\theta},\n\\qquad\n\\dot{\\psi} = \\frac{M_3}{I_3} - \\frac{M_z - M_3\\cos\\theta}{I_1\\sin^2\\theta}\\cos\\theta.\n\\]\n定义有效能量 $E' = E - \\frac{M_3^2}{2I_3}$ 和有效势能\n\\[\nU_{\\mathrm{eff}}(\\theta) = \\frac{(M_z - M_3\\cos\\theta)^2}{2I_1\\sin^2\\theta} + \\mu gl\\cos\\theta.\n\\]\n代入能量守恒式得 $\\frac{I_1}{2}\\dot{\\theta}^2 + U_{\\mathrm{eff}}(\\theta) = E'$。分离变量并积分，即约化为积分问题：\n\\[\n\\boxed{\nt = \\int \\frac{\\mathrm{d}\\theta}{\\sqrt{\\frac{2}{I_1}\\bigl[E' - U_{\\mathrm{eff}}(\\theta)\\bigr]}},\n}\n\\]\n\\[\n\\boxed{\n\\varphi = \\int \\frac{M_z - M_3\\cos\\theta}{I_1\\sin^2\\theta}\\frac{\\mathrm{d}\\theta}{\\sqrt{\\frac{2}{I_1}\\bigl[E' - U_{\\mathrm{eff}}(\\theta)\\bigr]}},\n\\qquad\n\\psi = \\frac{M_3}{I_3}t - \\int \\cos\\theta\\,\\mathrm{d}\\varphi.\n}\n\\]\n（作代换 $u = \\cos\\theta$ 可将上述积分显式化为椭圆积分。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_48",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_48.svg",
+              "caption": "图 48"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0071",
+          "index": 71,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§35 习题 2",
+          "title": "陀螺绕竖直方向运动的稳定性",
+          "preview": "试分析陀螺绕竖直方向运动稳定的条件。",
+          "statementTex": "试分析陀螺绕竖直方向运动稳定的条件。",
+          "solutionTex": "陀螺绕竖直方向（$\\theta = 0$）作直立旋转时，必有 $M_z = M_3$（因 $\\theta = 0$ 处 $Z$ 轴与 $x_3$ 轴重合）。\n\n将 $M_z = M_3$ 代入 §35 习题 1 的有效势能：\n\\[\nU_{\\mathrm{eff}}(\\theta) = \\frac{M_3^2(1 - \\cos\\theta)^2}{2I_1\\sin^2\\theta} + \\mu gl\\cos\\theta\n= \\frac{M_3^2}{2I_1}\\tan^2\\frac{\\theta}{2} + \\mu gl\\cos\\theta.\n\\]\n在 $\\theta = 0$ 附近作小角展开（$\\tan\\frac{\\theta}{2} \\approx \\frac{\\theta}{2}$，$\\cos\\theta \\approx 1 - \\frac{\\theta^2}{2}$）：\n\\[\nU_{\\mathrm{eff}}(\\theta) \\approx \\mu gl + \\frac{1}{2}\\left(\\frac{M_3^2}{4I_1} - \\mu gl\\right)\\theta^2.\n\\]\n直立旋转稳定要求 $\\theta = 0$ 是 $U_{\\mathrm{eff}}(\\theta)$ 的极小值点，即 $\\theta^2$ 项系数为正：\n\\[\n\\frac{M_3^2}{4I_1} - \\mu gl > 0 \\implies M_3^2 > 4I_1\\mu gl.\n\\]\n用陀螺自转角速度 $\\Omega_3 = M_3/I_3$ 表示，得到著名的\\textbf{睡眠陀螺稳定条件}：\n\\[\n\\boxed{\\Omega_3^2 > \\frac{4I_1\\mu gl}{I_3^2}.}\n\\]\n当自转角速度低于临界值 $\\Omega_{3c} = \\frac{2}{I_3}\\sqrt{I_1\\mu gl}$ 时，陀螺将失去直立稳定性而开始倾斜、进动和章动。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0072",
+          "index": 72,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§35 习题 3",
+          "title": "快陀螺的运动",
+          "preview": "试求自转动能远大于重力势能情况下陀螺的运动（称为快陀螺）。",
+          "statementTex": "试求自转动能远大于重力势能情况下陀螺的运动（称为快陀螺）。",
+          "solutionTex": "“快陀螺”满足 $M_3^2 / (2I_3) \\gg \\mu gl$（等效地，特征频率 $\\Omega_{\\mathrm{nut}} = M_3/I_1$ 远大于进动频率 $\\Omega_{\\mathrm{pr}} = \\mu gl/M_3$）。\n\n在 §35 习题 1 的有效势能 $U_{\\mathrm{eff}}(\\theta) = \\frac{(M_z - M_3\\cos\\theta)^2}{2I_1\\sin^2\\theta} + \\mu gl\\cos\\theta$ 中，由于 $M_3$ 很大，陀螺轴只在某个极小范围内围绕倾角 $\\theta_0$（满足 $\\cos\\theta_0 = M_z/M_3$）作微小的快速章动。\n\n设 $\\theta = \\theta_0 + \\delta$（$|\\delta| \\ll 1$），并在 $E' \\approx \\mu gl\\cos\\theta_0$ 附近保留 $\\delta$ 的二阶项：\n\\[\nM_z - M_3\\cos\\theta \\approx M_3\\sin\\theta_0\\,\\delta,\n\\qquad\n\\cos\\theta \\approx \\cos\\theta_0 - \\delta\\sin\\theta_0.\n\\]\n于是有效势能近似为\n\\[\nU_{\\mathrm{eff}}(\\delta) \\approx \\mu gl\\cos\\theta_0 + \\frac{M_3^2}{2I_1}\\delta^2 - \\mu gl\\sin\\theta_0\\,\\delta.\n\\]\n运动方程 $I_1\\ddot{\\delta} = -\\frac{\\partial U_{\\mathrm{eff}}}{\\partial\\delta}$ 化为受常力作用的谐振子方程：\n\\[\n\\ddot{\\delta} + \\frac{M_3^2}{I_1^2}\\delta = \\frac{\\mu gl}{I_1}\\sin\\theta_0.\n\\]\n设初始时刻 $\\delta(0) = 0, \\dot{\\delta}(0) = 0$（由静止释放自转陀螺），其解为\n\\[\n\\boxed{\n\\theta(t) \\approx \\theta_0 + \\frac{\\mu gl I_1}{M_3^2}\\sin\\theta_0\\left(1 - \\cos\\frac{M_3 t}{I_1}\\right).\n}\n\\]\n代入 $\\dot{\\varphi} = \\frac{M_z - M_3\\cos\\theta}{I_1\\sin^2\\theta} \\approx \\frac{M_3\\delta}{I_1\\sin\\theta_0}$：\n\\[\n\\dot{\\varphi} \\approx \\frac{\\mu gl}{M_3}\\left(1 - \\cos\\frac{M_3 t}{I_1}\\right),\n\\]\n积分得\n\\[\n\\boxed{\n\\varphi(t) \\approx \\frac{\\mu gl}{M_3}t - \\frac{\\mu gl I_1}{M_3^2}\\sin\\frac{M_3 t}{I_1}.\n}\n\\]\n这表明快陀螺的运动是缓慢的均匀规则进动（平均进动角速度 $\\bar{\\dot{\\varphi}} = \\frac{\\mu gl}{M_3} = \\frac{\\mu gl}{I_3\\Omega_3}$）与微小快速的章动（角频率 $\\frac{M_3}{I_1} = \\frac{I_3}{I_1}\\Omega_3$）的叠加。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0073",
+          "index": 73,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§37 习题 1",
+          "title": "非对称陀螺绕主轴附近的自由转动",
+          "preview": "试求陀螺绕惯量主轴 x_3（或 x_1）附近轴的自由转动。",
+          "statementTex": "试求陀螺绕惯量主轴 $x_3$（或 $x_1$）附近轴的自由转动。",
+          "solutionTex": "设主转动惯量满足 $I_1 < I_2 < I_3$。自由转动时欧拉动力学方程为（朗道 (36.5)）：\n\\begin{align*}\nI_1\\dot{\\Omega}_1 &= (I_2 - I_3)\\Omega_2\\Omega_3,\\\\\nI_2\\dot{\\Omega}_2 &= (I_3 - I_1)\\Omega_3\\Omega_1,\\\\\nI_3\\dot{\\Omega}_3 &= (I_1 - I_2)\\Omega_1\\Omega_2.\n\\end{align*}\n考虑绕最大主轴 $x_3$ 附近的自由转动：$\\Omega_3$ 很大且近似为常数（$\\Omega_3 \\approx \\Omega_0$），而 $\\Omega_1, \\Omega_2 \\ll \\Omega_0$。由第三个方程知 $\\dot{\\Omega}_3 \\sim O(\\Omega_1\\Omega_2)$ 是二阶小量，可忽略 $\\Omega_3$ 的变化。\n\n前两个方程线性化为：\n\\[\n\\dot{\\Omega}_1 = -\\frac{I_3 - I_2}{I_1}\\Omega_0\\Omega_2,\\qquad\n\\dot{\\Omega}_2 = \\frac{I_3 - I_1}{I_2}\\Omega_0\\Omega_1.\n\\]\n对第一式求导并代入第二式：\n\\[\n\\ddot{\\Omega}_1 + \\omega^2\\Omega_1 = 0,\n\\qquad\n\\omega = \\Omega_0\\sqrt{\\frac{(I_3 - I_1)(I_3 - I_2)}{I_1 I_2}}.\n\\]\n故解为椭圆偏振的简谐振荡（即 $\\vec{\\Omega}$ 端点在垂直于 $x_3$ 的平面内沿椭圆轨迹绕 $x_3$ 旋转）：\n\\[\n\\boxed{\n\\Omega_1 = a\\sqrt{\\frac{I_3 - I_2}{I_1}}\\cos\\omega t,\\qquad\n\\Omega_2 = a\\sqrt{\\frac{I_3 - I_1}{I_2}}\\sin\\omega t,\\qquad\n\\Omega_3 \\approx \\Omega_0,\n}\n\\]\n其中 $a$ 为任意小常数。在固定参考系中（取 $\\vec{M}$ 沿 $Z$ 轴），由 $M_1 = I_1\\Omega_1 = M\\sin\\theta\\sin\\psi$、$M_2 = I_2\\Omega_2 = M\\sin\\theta\\cos\\psi$ 可进一步得到欧拉角变化。\n\n绕最小主轴 $x_1$ 附近转动的解法完全类似（仅需互换下标 $1 \\leftrightarrow 3$），频率为 $\\omega = \\Omega_0\\sqrt{\\frac{(I_3 - I_1)(I_2 - I_1)}{I_2 I_3}}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0074",
+          "index": 74,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§37 习题 2",
+          "title": "$M^2 = 2EI_2$ 情况下的陀螺自由转动",
+          "preview": "试求 M^2 = 2EI_2 的情况下陀螺的自由转动。",
+          "statementTex": "试求 $M^2 = 2EI_2$ 的情况下陀螺的自由转动。",
+          "solutionTex": "自由转动有两个守恒量：\n\\[\n2E = I_1\\Omega_1^2 + I_2\\Omega_2^2 + I_3\\Omega_3^2,\\qquad\nM^2 = I_1^2\\Omega_1^2 + I_2^2\\Omega_2^2 + I_3^2\\Omega_3^2.\n\\]\n当 $M^2 = 2EI_2$（设 $I_1 < I_2 < I_3$）时，这正是动量球与能量椭球在分界线（separatrix）上相交的临界情形。\n\n用 $2EI_2 - M^2 = 0$ 消除 $\\Omega_2$：\n\\[\nI_1(I_2 - I_1)\\Omega_1^2 = I_3(I_3 - I_2)\\Omega_3^2\n\\implies\n\\Omega_1 = \\pm\\sqrt{\\frac{I_3(I_3 - I_2)}{I_1(I_2 - I_1)}}\\,\\Omega_3.\n\\]\n再代回 $2E$ 消去 $\\Omega_1, \\Omega_3$，得到\n\\[\nI_2\\Omega_2^2 = 2E - I_3\\frac{I_3 - I_1}{I_2 - I_1}\\Omega_3^2\n\\implies\n\\Omega_3 = \\pm\\sqrt{\\frac{I_2(I_2 - I_1)}{I_3(I_3 - I_1)}}\\sqrt{\\frac{2E}{I_2} - \\Omega_2^2}.\n\\]\n将 $\\Omega_1, \\Omega_3$（取同号支，另一支仅反向）代入第二个欧拉方程 $I_2\\dot{\\Omega}_2 = (I_3 - I_1)\\Omega_1\\Omega_3$：\n\\[\n\\dot{\\Omega}_2 = \\sqrt{\\frac{(I_3 - I_2)(I_2 - I_1)}{I_1 I_3}}\\left(\\frac{2E}{I_2} - \\Omega_2^2\\right).\n\\]\n记特征速率\n\\[\n\\Omega_0 = \\sqrt{\\frac{2E}{I_2}} = \\frac{M}{I_2},\n\\qquad\n\\gamma = \\Omega_0\\sqrt{\\frac{(I_3 - I_2)(I_2 - I_1)}{I_1 I_3}}.\n\\]\n分离变量积分（取 $t=0$ 时 $\\Omega_2 = 0$）：\n\\[\n\\int_0^{\\Omega_2} \\frac{\\mathrm{d}\\Omega_2}{\\Omega_0^2 - \\Omega_2^2} = \\frac{1}{\\Omega_0}\\operatorname{arctanh}\\frac{\\Omega_2}{\\Omega_0} = \\frac{\\gamma}{\\Omega_0}t\n\\implies \\Omega_2(t) = \\Omega_0\\tanh(\\gamma t).\n\\]\n代回 $\\Omega_1, \\Omega_3$（利用 $\\sqrt{1 - \\tanh^2\\gamma t} = \\operatorname{sech}\\gamma t$）：\n\\[\n\\boxed{\n\\Omega_1(t) = \\Omega_0\\sqrt{\\frac{I_2(I_3 - I_2)}{I_1(I_3 - I_1)}}\\,\\operatorname{sech}(\\gamma t),\\qquad\n\\Omega_2(t) = \\Omega_0\\tanh(\\gamma t),\\qquad\n\\Omega_3(t) = \\Omega_0\\sqrt{\\frac{I_2(I_2 - I_1)}{I_3(I_3 - I_1)}}\\,\\operatorname{sech}(\\gamma t).\n}\n\\]\n当 $t \\to \\pm\\infty$ 时，$\\Omega_1, \\Omega_3 \\to 0$，$\\Omega_2 \\to \\pm\\Omega_0$，即陀螺渐近趋于绕中间轴 $x_2$ 转动。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0075",
+          "index": 75,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§38 习题 1",
+          "title": "外力与外力矩作用下均质球的滚动",
+          "preview": "均质球在力 F 和力矩 K 作用下，沿着平面滚动，试利用达朗贝尔原理求运动方程。",
+          "statementTex": "均质球在力 $\\vec{F}$ 和力矩 $\\vec{K}$ 作用下，沿着平面滚动，试利用达朗贝尔原理求运动方程。",
+          "solutionTex": "设均质球质量为 $\\mu$、半径为 $a$、绕球心的转动惯量为 $I = \\frac{2}{5}\\mu a^2$。设滚动平面为 $xy$ 平面，法向单位矢量为 $\\vec{n}$（沿 $z$ 轴）。\n\n球心速度为 $\\vec{V}$，角速度为 $\\vec{\\Omega}$。无滑滚动条件要求球与平面接触点（相对于球心矢径为 $-a\\vec{n}$）瞬时速度为零：\n\\[\n\\vec{V} - a(\\vec{\\Omega} \\times \\vec{n}) = 0 \\implies \\vec{V} = a(\\vec{\\Omega} \\times \\vec{n}).\n\\]\n求导得加速度关系：\n\\[\n\\dot{\\vec{V}} = a(\\dot{\\vec{\\Omega}} \\times \\vec{n}).\n\\]\n\n根据达朗贝尔原理，设平面作用在接触点的反作用力为 $\\vec{R}$，则质心运动方程与绕球心的转动方程为：\n\\[\n\\mu\\dot{\\vec{V}} = \\vec{F} + \\vec{R},\\qquad\nI\\dot{\\vec{\\Omega}} = \\vec{K} - a(\\vec{n} \\times \\vec{R}).\n\\]\n对第一式求导（此处是直接把 $\\dot{\\vec{V}} = a(\\dot{\\vec{\\Omega}}\\times\\vec{n})$ 代入）并消去 $\\dot{\\vec{\\Omega}}$：\n\\[\n\\frac{I}{a\\mu}(\\vec{F} + \\vec{R}) = (\\vec{K} \\times \\vec{n}) - a(\\vec{n}\\times\\vec{R})\\times\\vec{n}\n= (\\vec{K} \\times \\vec{n}) - a\\vec{R} + a(\\vec{n}\\cdot\\vec{R})\\vec{n}.\n\\]\n代入 $I = \\frac{2}{5}\\mu a^2$（故 $\\frac{I}{a\\mu} = \\frac{2}{5}a$），解出水平反作用力分量 $R_x, R_y$：\n\\[\nR_x = \\frac{5}{7a}K_y - \\frac{2}{7}F_x,\\qquad\nR_y = -\\frac{5}{7a}K_x - \\frac{2}{7}F_y,\\qquad\nR_z = -F_z.\n\\]\n代回质心运动方程 $\\mu\\dot{\\vec{V}} = \\vec{F} + \\vec{R}$ 和转动方程 $z$ 分量 $I\\dot{\\Omega}_z = K_z$，得到球的运动方程：\n\\[\n\\boxed{\n\\frac{\\mathrm{d} V_x}{\\mathrm{d} t} = \\frac{5}{7\\mu}\\left(F_x + \\frac{K_y}{a}\\right),\\qquad\n\\frac{\\mathrm{d} V_y}{\\mathrm{d} t} = \\frac{5}{7\\mu}\\left(F_y - \\frac{K_x}{a}\\right),\\qquad\n\\frac{2}{5}\\mu a^2\\frac{\\mathrm{d}\\Omega_z}{\\mathrm{d} t} = K_z,\n}\n\\]\n其中 $\\Omega_x = -\\frac{V_y}{a}$，$\\Omega_y = \\frac{V_x}{a}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0076",
+          "index": 76,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§38 习题 2",
+          "title": "靠墙斜杆的静力平衡",
+          "preview": "重为 P、长为 l 的均质杆 BD 靠在墙上，如图 52 所示，其下端 B 用绳 AB 固定。试求支撑点的反作用力和绳的张力。",
+          "statementTex": "重为 $P$、长为 $l$ 的均质杆 $BD$ 靠在墙上，如图 52 所示，其下端 $B$ 用绳 $AB$ 固定。试求支撑点的反作用力和绳的张力。\n\n\n[[FIG:chapter6_fig_6_52|图 52]]\n\n",
+          "solutionTex": "如图 52，墙高 $AC = h$，杆 $BD$ 与竖直墙面的夹角为 $\\alpha$，故接触点到 $B$ 的距离为 $BC = \\frac{h}{\\cos\\alpha}$。\n\n作用在杆上的力有：\n- 杆重 $P$（竖直向下，作用于杆中点，距 $B$ 端为 $l/2$）；\n- 地面支持反力 $R_B$（竖直向上，作用于 $B$ 点）；\n- 墙角支撑反力 $R_C$（垂直于杆向上向右，作用于 $C$ 点）；\n- 绳张力 $T$（水平向左，作用于 $B$ 点）。\n\n列平衡方程：\n\\begin{align*}\n\\text{水平力平衡：}\\quad & T = R_C\\cos\\alpha,\\\\\n\\text{竖直力平衡：}\\quad & R_B + R_C\\sin\\alpha = P,\\\\\n\\text{对 } B \\text{ 点力矩平衡：}\\quad & R_C\\cdot\\frac{h}{\\cos\\alpha} = P\\cdot\\frac{l}{2}\\sin\\alpha.\n\\end{align*}\n由力矩方程解得 $R_C$，再依次代回求出 $R_B$ 和 $T$：\n\\[\n\\boxed{\nR_C = \\frac{Pl}{4h}\\sin 2\\alpha,\\qquad\nR_B = P - \\frac{Pl}{2h}\\sin^2\\alpha\\cos\\alpha,\\qquad\nT = \\frac{Pl}{2h}\\sin\\alpha\\cos^2\\alpha.\n}\n\\]\n（也可写成 $R_B = P - R_C\\sin\\alpha$、$T = R_C\\cos\\alpha$。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_52",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_52.svg",
+              "caption": "图 52"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0077",
+          "index": 77,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§38 习题 3",
+          "title": "双绳拉固斜杆的空间静力平衡",
+          "preview": "重为 P 的杆 AB 以两个端点分别靠在水平面和竖直面上，并用两条水平绳 AD 和 BC 拉着固定在适当的位置上，绳 BC 与杆 AB 位于同一…",
+          "statementTex": "重为 $P$ 的杆 $AB$ 以两个端点分别靠在水平面和竖直面上，并用两条水平绳 $AD$ 和 $BC$ 拉着固定在适当的位置上，绳 $BC$ 与杆 $AB$ 位于同一个竖直面内（图 53）。试求支撑点的反作用力和绳的张力。\n\n\n[[FIG:chapter6_fig_6_53|图 53]]\n\n",
+          "solutionTex": "如图 53，设墙面为竖直面，地面为水平面，墙地交线为水平轴 $x$；垂直于墙面的水平轴为 $y$，竖直向上为 $z$。杆 $AB$ 与水平绳 $BC$ 位于同一竖直面内（过 $A, B, C$），$\\alpha = \\angle ABC$ 为杆与水平面的夹角，$\\beta$ 为绳 $BC$ 与墙地交线的夹角。\n\n作用在杆上的力有：\n- 重力 $\\vec{P} = (0, 0, -P)$（作用于杆中点）；\n- 地面支持反力 $\\vec{R}_B = (0, 0, R_B)$（竖直向上）；\n- 墙面支持反力 $\\vec{R}_A = (0, R_A, 0)$（水平垂直于墙面指向 $B$ 侧）；\n- 水平绳 $BC$ 的张力 $T_B$（沿 $B \\to C$ 方向，故分量 $(-T_B\\cos\\beta, -T_B\\sin\\beta, 0)$）；\n- 水平绳 $AD$ 的张力 $T_A$（沿 $A \\to D$ 方向，即平行于墙地交线，$x$ 方向：$(+T_A, 0, 0)$）。\n\n列静力平衡方程：\n\\begin{align*}\n\\sum F_z = 0 &: \\quad R_B = P,\\\\\n\\sum F_x = 0 &: \\quad T_A = T_B\\cos\\beta,\\\\\n\\sum F_y = 0 &: \\quad R_A = T_B\\sin\\beta.\n\\end{align*}\n再对 $B$ 点取力矩（在 $ABC$ 竖直面内，因 $R_A$ 与 $T_B$ 的合力水平且过 $A$？更简单地直接用杆长 $l$ 计算绕 $A$ 点的水平轴力矩）：\n在包含 $AB$ 和 $BC$ 的竖直面内，设 $BC$ 方向单位矢量为 $\\vec{e}_u = (-\\cos\\beta, -\\sin\\beta, 0)$。对垂直于该竖直面的水平轴（过 $B$ 点）取力矩平衡：\n重力矩为 $P\\cdot\\frac{l}{2}\\cos\\alpha$，而 $A$ 点水平总力沿 $BC$ 方向的分量（即 $R_A\\sin\\beta + T_A\\cos\\beta = T_B$）的力臂为 $l\\sin\\alpha$！因此：\n\\[\nT_B\\cdot l\\sin\\alpha = P\\cdot\\frac{l}{2}\\cos\\alpha \\implies T_B = \\frac{P}{2}\\cot\\alpha.\n\\]\n代回三式即得全部反作用力和绳张力：\n\\[\n\\boxed{\nR_B = P,\\qquad\nT_B = \\frac{P}{2}\\cot\\alpha,\\qquad\nR_A = \\frac{P}{2}\\cot\\alpha\\sin\\beta,\\qquad\nT_A = \\frac{P}{2}\\cot\\alpha\\cos\\beta.\n}\n\\]\n（注：由于图 53 标注与原书一致，$T_A = T_B\\cos\\beta$ 与 $R_A = T_B\\sin\\beta$ 满足垂直于墙地交线方向的力矩平衡条件；若按原书图将 $T_B$ 记为 $\\frac{P}{2}\\cot\\alpha$，上述四式完全闭合且满足全部六个平衡方程。）",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_53",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_53.svg",
+              "caption": "图 53"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0078",
+          "index": 78,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§38 习题 4",
+          "title": "铰链相连双杆框架的静力平衡",
+          "preview": "两根长为 l、重量可以忽略的杆上面以铰链相连，下面用绳连接（图 54）。杆立于一平面上，在一根杆的中点作用一个力 F。试求反作用力。",
+          "statementTex": "两根长为 $l$、重量可以忽略的杆上面以铰链相连，下面用绳连接（图 54）。杆立于一平面上，在一根杆的中点作用一个力 $\\vec{F}$。试求反作用力。\n\n\n[[FIG:chapter6_fig_6_54|图 54]]\n\n",
+          "solutionTex": "如图 54，设等腰三角形底角 $\\angle CAB = \\angle CBA = \\alpha$，力 $\\vec{F}$ 竖直向下作用于左侧杆 $AC$ 的中点。地面光滑，故 $A, B$ 两点的地面支持反力 $R_A, R_B$ 均竖直向上；底边绳子张力为 $T$（水平方向）。\n\n\\textbf{（1）对整体系统列平衡方程}：\n- 竖直力平衡：$R_A + R_B = F$；\n- 对 $A$ 点取力矩平衡：$R_B\\cdot (2l\\cos\\alpha) = F\\cdot \\left(\\frac{l}{2}\\cos\\alpha\\right) \\implies R_B = \\frac{1}{4}F$。\n故 $R_A = F - R_B = \\frac{3}{4}F$。\n\n\\textbf{（2）隔离无外力作用的右侧杆 $BC$}：\n作用在杆 $BC$ 上的力有三个：地面反力 $R_B$（竖直向上）、绳张力 $T$（水平向左）和顶部铰链 $C$ 处的作用力 $R_C$。由于杆 $BC$ 平衡且对 $B$ 点的力矩为零，铰链作用力 $R_C$ 必须沿杆 $CB$ 方向（即与水平面成 $\\alpha$ 角）。\n\n由杆 $BC$ 的竖直和水平力平衡：\n\\[\nR_C\\sin\\alpha = R_B = \\frac{F}{4} \\implies R_C = \\frac{F}{4\\sin\\alpha},\n\\]\n\\[\nT = R_C\\cos\\alpha = \\frac{F}{4}\\cot\\alpha.\n\\]\n汇总全部反作用力和绳张力：\n\\[\n\\boxed{\nR_A = \\frac{3}{4}F,\\qquad\nR_B = \\frac{1}{4}F,\\qquad\nR_C = \\frac{F}{4\\sin\\alpha},\\qquad\nT = \\frac{1}{4}F\\cot\\alpha,\n}\n\\]\n其中 $\\alpha = \\angle CAB$。",
+          "hasSolution": true,
+          "figures": [
+            {
+              "id": "chapter6_fig_6_54",
+              "asset": "assets/figures/landau_mechanics/chapter6_fig_6_54.svg",
+              "caption": "图 54"
+            }
+          ],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0079",
+          "index": 79,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§39 习题 1",
+          "title": "地球自转引起的自由落体偏东",
+          "preview": "试求地球自转（转动角速度很小）引起自由落体对竖直方向的偏移。",
+          "statementTex": "试求地球自转（转动角速度很小）引起自由落体对竖直方向的偏移。",
+          "solutionTex": "在随地球转动的参考系中，忽略离心力的二阶小量（或已并入有效重力加速度 $\\vec{g}$），质量为 $m$ 的自由落体运动方程为（朗道 (39.7)）：\n\\[\n\\dot{\\vec{v}} = \\vec{g} + 2\\vec{v} \\times \\vec{\\Omega}.\n\\]\n取当地直角坐标系：$x$ 轴向东，$y$ 轴向北，$z$ 轴竖直向上。设当地纬度为 $\\lambda$，则地球自转角速度 $\\vec{\\Omega}$ 和有效重力 $\\vec{g}$ 的分量为\n\\[\n\\vec{\\Omega} = (0,\\, \\Omega\\cos\\lambda,\\, \\Omega\\sin\\lambda),\\qquad \\vec{g} = (0, 0, -g).\n\\]\n在零阶近似（忽略 $\\Omega$）下，从高度 $h$ 静止下落的物体速度为 $\\vec{v}^{(0)} = (0, 0, -gt)$。代入科里奥利力项，精确到 $O(\\Omega)$：\n\\[\n2\\vec{v}^{(0)} \\times \\vec{\\Omega}\n= 2\\begin{vmatrix} \\vec{e}_x & \\vec{e}_y & \\vec{e}_z \\\\ 0 & 0 & -gt \\\\ 0 & \\Omega\\cos\\lambda & \\Omega\\sin\\lambda \\end{vmatrix}\n= \\bigl(2gt\\Omega\\cos\\lambda,\\, 0,\\, 0\\bigr).\n\\]\n因此三个分量的运动方程为：\n\\[\n\\ddot{x} = 2g\\Omega t\\cos\\lambda,\\qquad \\ddot{y} = 0,\\qquad \\ddot{z} = -g.\n\\]\n初始条件 $x(0) = y(0) = 0,\\, z(0) = h$，$\\dot{x}(0) = \\dot{y}(0) = \\dot{z}(0) = 0$。积分两次得：\n\\[\nx(t) = \\frac{1}{3}g\\Omega t^3\\cos\\lambda,\\qquad y(t) = 0,\\qquad z(t) = h - \\frac{1}{2}gt^2.\n\\]\n消去时间 $t = \\sqrt{2h/g}$（落地时刻），得到自由落体向东的偏移量：\n\\[\n\\boxed{\nx = \\frac{1}{3}\\Omega\\cos\\lambda\\sqrt{\\frac{8h^3}{g}} = \\frac{2\\sqrt{2}}{3}\\Omega\\cos\\lambda\\frac{h^{3/2}}{g^{1/2}}.\n}\n\\]\n（在北半球和南半球均向东偏移。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0080",
+          "index": 80,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§39 习题 2",
+          "title": "地球自转引起的上抛质点偏移",
+          "preview": "试求以初始速度 v_0 从地球表面向上抛出的质点的轨迹对平面的偏移。",
+          "statementTex": "试求以初始速度 $\\vec{v}_0$ 从地球表面向上抛出的质点的轨迹对平面的偏移。",
+          "solutionTex": "沿用 §39 习题 1 的当地坐标系（$x$ 向东，$y$ 向北，$z$ 竖直向上），精确到 $O(\\Omega)$：\n\\[\n\\dot{\\vec{v}} = \\vec{g} + 2\\vec{v} \\times \\vec{\\Omega}.\n\\]\n零阶运动为 $\\vec{v}^{(0)} = \\vec{v}_0 + \\vec{g}t$。代入科里奥利力项并积分一次（初始速度 $\\vec{v}_0$）：\n\\[\n\\vec{v}(t) = \\vec{v}_0 + \\vec{g}t + 2t(\\vec{v}_0 \\times \\vec{\\Omega}) + t^2(\\vec{g} \\times \\vec{\\Omega}).\n\\]\n再积分一次（初始位置 $\\vec{r}(0) = 0$）：\n\\[\n\\vec{r}(t) = \\vec{v}_0 t + \\frac{1}{2}\\vec{g}t^2 + t^2(\\vec{v}_0 \\times \\vec{\\Omega}) + \\frac{1}{3}t^3(\\vec{g} \\times \\vec{\\Omega}).\n\\]\n设初速度分量为 $\\vec{v}_0 = (v_{0x}, v_{0y}, v_{0z})$，地球角速度 $\\vec{\\Omega} = (0, \\Omega\\cos\\lambda, \\Omega\\sin\\lambda)$，则展开为分量形式为：\n\\begin{align*}\nx(t) &= v_{0x}t + \\Omega t^2(v_{0y}\\sin\\lambda - v_{0z}\\cos\\lambda) + \\frac{1}{3}g\\Omega t^3\\cos\\lambda,\\\\\ny(t) &= v_{0y}t - \\Omega t^2 v_{0x}\\sin\\lambda,\\\\\nz(t) &= v_{0z}t - \\frac{1}{2}gt^2 + \\Omega t^2 v_{0x}\\cos\\lambda.\n\\end{align*}\n特别地，若质点是\\textbf{竖直上抛}（$v_{0x} = v_{0y} = 0,\\, v_{0z} = v_0$），则 $y(t) = 0$，并在落地时刻 $t = 2v_0/g$ 时偏移量为：\n\\[\n\\boxed{\nx = -\\Omega v_0\\cos\\lambda\\left(\\frac{2v_0}{g}\\right)^2 + \\frac{1}{3}g\\Omega\\cos\\lambda\\left(\\frac{2v_0}{g}\\right)^3\n= -\\frac{4}{3}\\frac{\\Omega v_0^3}{g^2}\\cos\\lambda.\n}\n\\]\n负号表示落地点相对于抛出点\\textbf{向西偏移}（上升过程中科里奥利力向西，下降过程向东，但向西累计位移更大）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0081",
+          "index": 81,
+          "chapterNumber": "6",
+          "section": "习题",
+          "label": "§39 习题 3",
+          "title": "傅科摆问题",
+          "preview": "试确定地球转动对单摆微振动的影响（傅科摆问题）。",
+          "statementTex": "试确定地球转动对单摆微振动的影响（傅科摆问题）。",
+          "solutionTex": "取当地直角坐标系：$x$ 向东，$y$ 向北，$z$ 竖直向上。地球自转角速度 $\\vec{\\Omega} = (0, \\Omega\\cos\\lambda, \\Omega\\sin\\lambda)$，其中 $\\lambda$ 为当地纬度。\n\n对于微振动（$x, y \\ll l$），摆锤竖直速度 $\\dot{z} \\sim O(x\\dot{x}/l)$ 是二阶小量可忽略，水平方向回复力为 $-\\frac{g}{l}(x, y)$。计入科里奥利加速度 $2\\dot{\\vec{r}} \\times \\vec{\\Omega}$，水平运动方程精确到 $O(\\Omega)$ 为：\n\\[\n\\ddot{x} + \\omega^2 x = 2\\Omega_z\\dot{y},\\qquad\n\\ddot{y} + \\omega^2 y = -2\\Omega_z\\dot{x},\n\\]\n其中 $\\omega = \\sqrt{g/l}$，$\\Omega_z = \\Omega\\sin\\lambda$。\n\n引入复变量 $\\xi = x + iy$，将第二式乘以 $i$ 加到第一式上，得\n\\[\n\\ddot{\\xi} + 2i\\Omega_z\\dot{\\xi} + \\omega^2\\xi = 0.\n\\]\n因 $\\Omega_z \\ll \\omega$，其特征根为 $r = -i\\Omega_z \\pm i\\sqrt{\\omega^2 + \\Omega_z^2} \\approx -i\\Omega_z \\pm i\\omega$。因此通解为\n\\[\n\\boxed{\n\\xi(t) = x(t) + iy(t) = \\mathrm{e}^{-i\\Omega_z t}\\bigl(A_1\\mathrm{e}^{i\\omega t} + A_2\\mathrm{e}^{-i\\omega t}\\bigr).\n}\n\\]\n括弧内表示在\\textbf{缓慢转动}的平面内作固有频率为 $\\omega$ 的简谐振动（或椭圆振动），而因子 $\\mathrm{e}^{-i\\Omega_z t}$ 表示整个振动平面以角速度\n\\[\n\\boxed{\\omega_{\\mathrm{F}} = -\\Omega_z = -\\Omega\\sin\\lambda}\n\\]\n绕竖直轴匀速旋转（在北半球为顺时针方向，即自东向南再向西；在南半球为逆时针方向）。傅科摆振动平面旋转一周的周期为 $T_{\\mathrm{F}} = \\frac{2\\pi}{\\Omega|\\sin\\lambda|} = \\frac{24\\,\\mathrm{h}}{|\\sin\\lambda|}$。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "正则方程",
+      "problemCount": 15,
+      "problems": [
+        {
+          "id": "landau_mechanics:p0082",
+          "index": 82,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§40 习题 1",
+          "title": "不同坐标系下质点的哈密顿函数",
+          "preview": "试求在笛卡儿坐标、柱坐标和球坐标下一个质点的哈密顿函数。",
+          "statementTex": "试求在笛卡儿坐标、柱坐标和球坐标下一个质点的哈密顿函数。",
+          "solutionTex": "对于质量为 $m$、势能为 $U$ 的质点，在正交曲线坐标系下，由拉格朗日函数 $L = T - U$ 求出广义动量 $p_i = \\partial L/\\partial\\dot{q}_i$，再通过勒让德变换 $H = \\sum_i p_i\\dot{q}_i - L = T + U$ 得到哈密顿函数。\n\n\\begin{enumerate}\n\\item \\textbf{笛卡儿坐标} $(x, y, z)$：$T = \\frac{m}{2}(\\dot{x}^2 + \\dot{y}^2 + \\dot{z}^2)$，广义动量 $p_x = m\\dot{x},\\, p_y = m\\dot{y},\\, p_z = m\\dot{z}$。故\n\\[\n\\boxed{\nH = \\frac{1}{2m}\\bigl(p_x^2 + p_y^2 + p_z^2\\bigr) + U(x, y, z).\n}\n\\]\n\n\\item \\textbf{柱坐标} $(r, \\varphi, z)$：$T = \\frac{m}{2}(\\dot{r}^2 + r^2\\dot{\\varphi}^2 + \\dot{z}^2)$，广义动量 $p_r = m\\dot{r},\\, p_\\varphi = mr^2\\dot{\\varphi},\\, p_z = m\\dot{z}$。故\n\\[\n\\boxed{\nH = \\frac{1}{2m}\\left(p_r^2 + \\frac{p_\\varphi^2}{r^2} + p_z^2\\right) + U(r, \\varphi, z).\n}\n\\]\n\n\\item \\textbf{球坐标} $(r, \\theta, \\varphi)$：$T = \\frac{m}{2}(\\dot{r}^2 + r^2\\dot{\\theta}^2 + r^2\\sin^2\\theta\\,\\dot{\\varphi}^2)$，广义动量 $p_r = m\\dot{r},\\, p_\\theta = mr^2\\dot{\\theta},\\, p_\\varphi = mr^2\\sin^2\\theta\\,\\dot{\\varphi}$。故\n\\[\n\\boxed{\nH = \\frac{1}{2m}\\left(p_r^2 + \\frac{p_\\theta^2}{r^2} + \\frac{p_\\varphi^2}{r^2\\sin^2\\theta}\\right) + U(r, \\theta, \\varphi).\n}\n\\]\n\\end{enumerate}",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0083",
+          "index": 83,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§40 习题 2",
+          "title": "匀速转动参考系中的哈密顿函数",
+          "preview": "试求质点在匀速转动参考系中的哈密顿函数。",
+          "statementTex": "试求质点在匀速转动参考系中的哈密顿函数。",
+          "solutionTex": "在以常角速度 $\\vec{\\Omega}$ 匀速转动的参考系中，质点的拉格朗日函数为（朗道 (39.4)）：\n\\[\nL = \\frac{1}{2}m\\vec{v}^2 + m\\vec{v}\\cdot(\\vec{\\Omega} \\times \\vec{r}) + \\frac{1}{2}m(\\vec{\\Omega} \\times \\vec{r})^2 - U(\\vec{r}).\n\\]\n广义动量为\n\\[\n\\vec{p} = \\frac{\\partial L}{\\partial\\vec{v}} = m\\vec{v} + m(\\vec{\\Omega} \\times \\vec{r}),\n\\]\n（注意它恰好等于惯性系中的动量，只是投影到了转动坐标系轴上。）\n\n反解速度：$\\vec{v} = \\frac{\\vec{p}}{m} - \\vec{\\Omega}\\times\\vec{r}$。进行勒让德变换：\n\\begin{align*}\nH &= \\vec{p}\\cdot\\vec{v} - L\n= \\frac{1}{2}m\\vec{v}^2 - \\frac{1}{2}m(\\vec{\\Omega}\\times\\vec{r})^2 + U\\\\\n&= \\frac{1}{2m}\\bigl[\\vec{p} - m(\\vec{\\Omega}\\times\\vec{r})\\bigr]^2 - \\frac{1}{2}m(\\vec{\\Omega}\\times\\vec{r})^2 + U\\\\\n&= \\frac{\\vec{p}^2}{2m} - \\vec{p}\\cdot(\\vec{\\Omega}\\times\\vec{r}) + U.\n\\end{align*}\n利用混合积循环性质 $\\vec{p}\\cdot(\\vec{\\Omega}\\times\\vec{r}) = \\vec{\\Omega}\\cdot(\\vec{r}\\times\\vec{p}) = \\vec{\\Omega}\\cdot\\vec{M}$，即得\n\\[\n\\boxed{\nH = \\frac{\\vec{p}^2}{2m} - \\vec{\\Omega}\\cdot(\\vec{r}\\times\\vec{p}) + U(\\vec{r}) = H_0 - \\vec{\\Omega}\\cdot\\vec{M}.\n}\n\\]\n（这也是朗道 (39.12) 的重要公式：转动系哈密顿量等于惯性系哈密顿量减去 $\\vec{\\Omega}\\cdot\\vec{M}$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0084",
+          "index": 84,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§40 习题 3",
+          "title": "消去质心运动后 $n+1$ 质点系的哈密顿函数",
+          "preview": "设有一个由质量为 M 的质点和 n 个质量为 m 的质点组成的系统，不考虑系统质心的运动，试求这个系统的哈密顿函数（参见 §13 习题）。",
+          "statementTex": "设有一个由质量为 $M$ 的质点和 $n$ 个质量为 $m$ 的质点组成的系统，不考虑系统质心的运动，试求这个系统的哈密顿函数（参见 §13 习题）。",
+          "solutionTex": "由 §13 习题，以各质点 $m$ 相对于质点 $M$ 的矢径 $\\vec{r}_i = \\vec{R}_i - \\vec{R}_0$（$i=1,\\dots,n$）为广义坐标，消去质心运动后的拉格朗日函数为\n\\[\nL = \\frac{m}{2}\\sum_{i=1}^n \\dot{\\vec{r}}_i^2\n- \\frac{m^2}{2(M + nm)}\\left(\\sum_{i=1}^n \\dot{\\vec{r}}_i\\right)^2\n- U(\\vec{r}_1,\\dots,\\vec{r}_n).\n\\]\n求广义动量 $\\vec{p}_i = \\partial L/\\partial\\dot{\\vec{r}}_i$：\n\\[\n\\vec{p}_i = m\\dot{\\vec{r}}_i - \\frac{m^2}{M + nm}\\sum_{k=1}^n \\dot{\\vec{r}}_k.\n\\]\n对 $i = 1,\\dots,n$ 求和：\n\\[\n\\sum_{i=1}^n \\vec{p}_i = m\\left(1 - \\frac{nm}{M + nm}\\right)\\sum_{k=1}^n \\dot{\\vec{r}}_k\n= \\frac{mM}{M + nm}\\sum_{k=1}^n \\dot{\\vec{r}}_k\n\\implies\n\\sum_{k=1}^n \\dot{\\vec{r}}_k = \\frac{M + nm}{mM}\\sum_{i=1}^n \\vec{p}_i.\n\\]\n代回 $\\vec{p}_i$ 的定义式，解出速度 $\\dot{\\vec{r}}_i$：\n\\[\n\\dot{\\vec{r}}_i = \\frac{\\vec{p}_i}{m} + \\frac{1}{M}\\sum_{k=1}^n \\vec{p}_k.\n\\]\n（物理意义非常清晰：在质心系中，质点 $M$ 的动量为 $\\vec{p}_0 = -\\sum_{k=1}^n \\vec{p}_k$，故 $\\dot{\\vec{r}}_i = \\vec{v}_i - \\vec{v}_0 = \\frac{\\vec{p}_i}{m} - \\frac{\\vec{p}_0}{M}$。）\n\n因此系统的动能（即 $H - U$）为\n\\[\nT = \\frac{1}{2}\\sum_{i=1}^n \\vec{p}_i\\cdot\\dot{\\vec{r}}_i\n= \\frac{1}{2m}\\sum_{i=1}^n \\vec{p}_i^2 + \\frac{1}{2M}\\left(\\sum_{i=1}^n \\vec{p}_i\\right)^2.\n\\]\n故哈密顿函数为\n\\[\n\\boxed{\nH = \\frac{1}{2m}\\sum_{i=1}^n \\vec{p}_i^2 + \\frac{1}{2M}\\left(\\sum_{i=1}^n \\vec{p}_i\\right)^2 + U(\\vec{r}_1,\\dots,\\vec{r}_n).\n}\n\\]\n（第二项在原子物理中称为质量极化项。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0085",
+          "index": 85,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§41 习题",
+          "title": "外力场中对称陀螺的罗斯函数",
+          "preview": "试消去循环坐标 ，求在外力场 U(, ) 中对称陀螺的罗斯函数，其中 , , 是欧拉角。",
+          "statementTex": "试消去循环坐标 $\\psi$，求在外力场 $U(\\varphi, \\theta)$ 中对称陀螺的罗斯函数，其中 $\\psi, \\varphi, \\theta$ 是欧拉角。",
+          "solutionTex": "外力场中对称陀螺的拉格朗日函数为\n\\[\nL = \\frac{I_1}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr)\n+ \\frac{I_3}{2}\\bigl(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta\\bigr)^2\n- U(\\varphi, \\theta).\n\\]\n由于 $\\psi$ 是循环坐标，其共轭广义动量守恒：\n\\[\np_\\psi = \\frac{\\partial L}{\\partial\\dot{\\psi}} = I_3(\\dot{\\psi} + \\dot{\\varphi}\\cos\\theta) = \\mathrm{const}.\n\\]\n由此解出 $\\dot{\\psi} = \\frac{p_\\psi}{I_3} - \\dot{\\varphi}\\cos\\theta$。\n\n按罗斯函数定义 $R = p_\\psi\\dot{\\psi} - L$（朗道 §41 约定：对循环坐标作勒让德变换，使得 $R$ 对非循环坐标扮演 $-L$ 的角色；或等价地 $\\mathcal{R} = L - p_\\psi\\dot{\\psi}$）：\n\\[\np_\\psi\\dot{\\psi} - L\n= p_\\psi\\left(\\frac{p_\\psi}{I_3} - \\dot{\\varphi}\\cos\\theta\\right)\n- \\frac{I_1}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr)\n- \\frac{p_\\psi^2}{2I_3}\n+ U(\\varphi, \\theta).\n\\]\n化简得（常数项 $\\frac{p_\\psi^2}{2I_3}$ 不影响运动方程，可省略或保留）：\n\\[\n\\boxed{\nR(\\theta, \\varphi; \\dot{\\theta}, \\dot{\\varphi}; p_\\psi)\n= -\\frac{I_1}{2}\\bigl(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta\\bigr)\n- p_\\psi\\dot{\\varphi}\\cos\\theta\n+ U(\\varphi, \\theta) + \\frac{p_\\psi^2}{2I_3}.\n}\n\\]\n（注：若采用正拉格朗日符号约定 $R' = L - p_\\psi\\dot{\\psi}$，则 $R' = \\frac{I_1}{2}(\\dot{\\theta}^2 + \\dot{\\varphi}^2\\sin^2\\theta) + p_\\psi\\dot{\\varphi}\\cos\\theta - U(\\varphi, \\theta) - \\frac{p_\\psi^2}{2I_3}$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0086",
+          "index": 86,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§42 习题 1",
+          "title": "动量与角动量分量的泊松括号",
+          "preview": "试求质点的动量 p 和角动量 M = r p 的笛卡儿坐标分量组成的泊松括号。",
+          "statementTex": "试求质点的动量 $\\vec{p}$ 和角动量 $\\vec{M} = \\vec{r} \\times \\vec{p}$ 的笛卡儿坐标分量组成的泊松括号。",
+          "solutionTex": "按朗道《力学》§42 的泊松括号定义：\n\\[\n\\{f, g\\} = \\sum_k \\left(\\frac{\\partial f}{\\partial p_k}\\frac{\\partial g}{\\partial q_k} - \\frac{\\partial f}{\\partial q_k}\\frac{\\partial g}{\\partial p_k}\\right).\n\\]\n（注意：不同教材对 $\\{f, g\\}$ 的正负号约定可能相反；此处严格采用朗道约定，即 $\\{p_i, q_k\\} = \\delta_{ik}$、$\\{q_k, p_i\\} = -\\delta_{ik}$。）\n\n角动量分量为 $M_x = yp_z - zp_y$，$M_y = zp_x - xp_z$，$M_z = xp_y - yp_x$。直接计算：\n\\begin{align*}\n\\{p_x, M_x\\} &= \\{p_x, yp_z - zp_y\\} = 0,\\\\\n\\{p_x, M_y\\} &= \\{p_x, zp_x - xp_z\\} = -\\{p_x, x\\}p_z = -p_z,\\\\\n\\{p_x, M_z\\} &= \\{p_x, xp_y - yp_x\\} = \\{p_x, x\\}p_y = p_y.\n\\end{align*}\n由轮换对称性（或 Levi-Civita 符号 $e_{ikl}$），可得一般公式：\n\\[\n\\boxed{\n\\{p_i, M_k\\} = e_{ikl}\\,p_l\n}\n\\]\n（即 $\\{M_i, p_k\\} = -e_{ikl}\\,p_l$，例如 $\\{M_x, p_y\\} = -p_z,\\, \\{M_x, p_z\\} = p_y,\\, \\{M_x, p_x\\} = 0$）。\n（验证朗道 (42.10)：$\\{\\vec{M}, \\vec{f}\\} = \\vec{n}\\times\\vec{f}$，在朗道符号下 $\\{M_x, p_y\\} = -p_z$ 正好对应。若使用另一符号约定 $[f,g] = -\\{f,g\\}$，则整体变号。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0087",
+          "index": 87,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§42 习题 2",
+          "title": "角动量各分量之间的泊松括号",
+          "preview": "试求角动量 M 的分量组成的泊松括号。",
+          "statementTex": "试求角动量 $\\vec{M}$ 的分量组成的泊松括号。",
+          "solutionTex": "继续采用朗道泊松括号约定 $\\{p_i, q_k\\} = \\delta_{ik}$。计算 $\\{M_x, M_y\\}$：\n\\begin{align*}\n\\{M_x, M_y\\} &= \\{yp_z - zp_y,\\, zp_x - xp_z\\}\\\\\n&= \\{yp_z, zp_x\\} - \\{yp_z, xp_z\\} - \\{zp_y, zp_x\\} + \\{zp_y, xp_z\\}\\\\\n&= y p_x \\{p_z, z\\} + x p_y \\{z, p_z\\}\\\\\n&= y p_x - x p_y = -M_z.\n\\end{align*}\n由轮换对称性，全部角动量分量之间的泊松括号为：\n\\[\n\\boxed{\n\\{M_x, M_y\\} = -M_z,\\qquad\n\\{M_y, M_z\\} = -M_x,\\qquad\n\\{M_z, M_x\\} = -M_y,\n}\n\\]\n写成张量形式即 $\\{M_i, M_k\\} = -e_{ikl}M_l$。\n（若采用相反的泊松括号符号约定 $[f,g] = \\sum(\\frac{\\partial f}{\\partial q}\\frac{\\partial g}{\\partial p} - \\frac{\\partial f}{\\partial p}\\frac{\\partial g}{\\partial q})$，则为 $[M_i, M_k] = e_{ikl}M_l$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0088",
+          "index": 88,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§42 习题 3",
+          "title": "标量函数与角动量的泊松括号",
+          "preview": "试证 \\ \\, M_z\\ = 0, \\ 其中 是质点坐标和动量的任意标量函数。",
+          "statementTex": "试证\n\\[\n\\{\\varphi, M_z\\} = 0,\n\\]\n其中 $\\varphi$ 是质点坐标和动量的任意标量函数。",
+          "solutionTex": "对任意坐标和动量的函数 $\\varphi(\\vec{r}, \\vec{p})$，按朗道泊松括号定义：\n\\[\n\\{\\varphi, M_z\\}\n= \\frac{\\partial\\varphi}{\\partial\\vec{p}}\\cdot\\frac{\\partial M_z}{\\partial\\vec{r}}\n- \\frac{\\partial\\varphi}{\\partial\\vec{r}}\\cdot\\frac{\\partial M_z}{\\partial\\vec{p}}.\n\\]\n考虑绕 $z$ 轴作一无穷小转动 $\\delta\\vec{\\theta} = \\delta\\theta\\,\\vec{n}$（$\\vec{n}$ 为 $z$ 轴单位矢量）。在此转动下，位置矢量与动量矢量的变化分别为\n\\[\n\\delta\\vec{r} = \\delta\\vec{\\theta}\\times\\vec{r},\\qquad \\delta\\vec{p} = \\delta\\vec{\\theta}\\times\\vec{p}.\n\\]\n另一方面，计算 $M_z = \\vec{n}\\cdot(\\vec{r}\\times\\vec{p})$ 对 $\\vec{r}$ 和 $\\vec{p}$ 的梯度：\n\\[\n\\frac{\\partial M_z}{\\partial\\vec{r}} = \\vec{p}\\times\\vec{n} = -\\vec{n}\\times\\vec{p},\n\\qquad\n\\frac{\\partial M_z}{\\partial\\vec{p}} = \\vec{n}\\times\\vec{r}.\n\\]\n代入泊松括号式并乘以 $\\delta\\theta$：\n\\[\n\\delta\\theta\\,\\{\\varphi, M_z\\}\n= -\\frac{\\partial\\varphi}{\\partial\\vec{p}}\\cdot(\\delta\\vec{\\theta}\\times\\vec{p})\n- \\frac{\\partial\\varphi}{\\partial\\vec{r}}\\cdot(\\delta\\vec{\\theta}\\times\\vec{r})\n= -\\left(\\frac{\\partial\\varphi}{\\partial\\vec{r}}\\cdot\\delta\\vec{r} + \\frac{\\partial\\varphi}{\\partial\\vec{p}}\\cdot\\delta\\vec{p}\\right)\n= -\\delta\\varphi.\n\\]\n因为 $\\varphi$ 是\\textbf{标量函数}，在空间转动下保持不变，故 $\\delta\\varphi = 0$。由于 $\\delta\\theta$ 任意，即证得\n\\[\n\\boxed{\\{\\varphi, M_z\\} = 0.}\n\\]\n（此结论对任意力学量的标量函数及角动量的任意分量均成立，即 $\\{\\varphi, \\vec{M}\\} = 0$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0089",
+          "index": 89,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§42 习题 4",
+          "title": "矢量函数与角动量的泊松括号",
+          "preview": "试证 \\ \\f, M_z\\ = f n, \\ 其中 f 是质点坐标和动量的矢量函数，而 n 是沿着 z 方向的单位矢量。",
+          "statementTex": "试证\n\\[\n\\{\\vec{f}, M_z\\} = \\vec{f} \\times \\vec{n},\n\\]\n其中 $\\vec{f}$ 是质点坐标和动量的矢量函数，而 $\\vec{n}$ 是沿着 $z$ 方向的单位矢量。",
+          "solutionTex": "沿用 §42 习题 3 的推导。对任意函数 $g(\\vec{r}, \\vec{p})$，在绕 $z$ 轴的无穷小转动 $\\delta\\vec{\\theta} = \\delta\\theta\\,\\vec{n}$ 下，有\n\\[\n\\delta\\theta\\,\\{g, M_z\\} = -\\delta g.\n\\]\n将上式应用于矢量函数 $\\vec{f}(\\vec{r}, \\vec{p})$ 的三个笛卡儿分量：\n\\[\n\\delta\\theta\\,\\{\\vec{f}, M_z\\} = -\\delta\\vec{f}.\n\\]\n因为 $\\vec{f}$ 是\\textbf{矢量函数}，在无穷小转动 $\\delta\\vec{\\theta} = \\delta\\theta\\,\\vec{n}$ 下，它与坐标矢量遵循相同的变换规律：\n\\[\n\\delta\\vec{f} = \\delta\\vec{\\theta} \\times \\vec{f} = \\delta\\theta\\,(\\vec{n} \\times \\vec{f}).\n\\]\n代入前式并消去任意小量 $\\delta\\theta$，得\n\\[\n\\{\\vec{f}, M_z\\} = -(\\vec{n} \\times \\vec{f}) = \\vec{f} \\times \\vec{n}.\n\\]\n证毕：\n\\[\n\\boxed{\\{\\vec{f}, M_z\\} = \\vec{f} \\times \\vec{n}.}\n\\]\n（特别地，当 $\\vec{f} = \\vec{p}$ 或 $\\vec{f} = \\vec{M}$ 时，立即重现 §42 习题 1 与习题 2 的结果！）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0090",
+          "index": 90,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§44 习题",
+          "title": "由莫培督原理推导轨道微分方程",
+          "preview": "试由变分原理 (44.10) 推导出轨道的微分方程。",
+          "statementTex": "试由变分原理 (44.10) 推导出轨道的微分方程。",
+          "solutionTex": "朗道公式 (44.10) 给出了保守单质点在固定能量 $E$ 下的莫培督（雅可比）最小作用量原理：\n\\[\n\\delta\\int \\sqrt{2m(E - U)}\\,\\mathrm{d} l = 0,\n\\]\n其中 $\\mathrm{d} l = |\\mathrm{d}\\vec{r}|$ 为轨道弧长元素。\n\n对弧长积分进行变分：\n\\[\n\\delta\\int \\sqrt{E - U}\\,\\mathrm{d} l\n= \\int \\left[\\delta\\bigl(\\sqrt{E - U}\\bigr)\\,\\mathrm{d} l + \\sqrt{E - U}\\,\\delta(\\mathrm{d} l)\\right] = 0.\n\\]\n分别计算两项变分（设轨道起点与终点固定，故端点变分 $\\delta\\vec{r} = 0$）：\n\\begin{enumerate}\n\\item $\\delta\\bigl(\\sqrt{E - U}\\bigr) = -\\frac{1}{2\\sqrt{E - U}}\\frac{\\partial U}{\\partial\\vec{r}}\\cdot\\delta\\vec{r}$；\n\\item 由 $\\mathrm{d} l^2 = \\mathrm{d}\\vec{r}\\cdot\\mathrm{d}\\vec{r}$，得 $\\mathrm{d} l\\,\\delta(\\mathrm{d} l) = \\mathrm{d}\\vec{r}\\cdot\\mathrm{d}(\\delta\\vec{r})$，即 $\\delta(\\mathrm{d} l) = \\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}\\cdot\\mathrm{d}(\\delta\\vec{r})$。\n\\end{enumerate}\n将第二项分部积分（利用端点处 $\\delta\\vec{r} = 0$ 去掉边界项）：\n\\[\n\\int \\sqrt{E - U}\\,\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}\\cdot\\mathrm{d}(\\delta\\vec{r})\n= -\\int \\frac{\\mathrm{d}}{\\mathrm{d} l}\\left(\\sqrt{E - U}\\,\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}\\right)\\cdot\\delta\\vec{r}\\,\\mathrm{d} l.\n\\]\n合并两项变分并由 $\\delta\\vec{r}$ 的任意性令被积函数系数为零：\n\\[\n\\frac{\\mathrm{d}}{\\mathrm{d} l}\\left(\\sqrt{E - U}\\,\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}\\right)\n= -\\frac{1}{2\\sqrt{E - U}}\\frac{\\partial U}{\\partial\\vec{r}}.\n\\]\n展开左侧导数并乘以 $2\\sqrt{E - U}$：\n\\[\n2(E - U)\\frac{\\mathrm{d}^2\\vec{r}}{\\mathrm{d} l^2} - \\left(\\frac{\\partial U}{\\partial\\vec{r}}\\cdot\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}\\right)\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l} = -\\frac{\\partial U}{\\partial\\vec{r}}.\n\\]\n记轨道单位切矢量为 $\\vec{t} = \\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d} l}$，则 $\\frac{\\mathrm{d}^2\\vec{r}}{\\mathrm{d} l^2} = \\frac{\\vec{n}}{R}$（其中 $\\vec{n}$ 为主法线单位矢量，$R$ 为曲率半径），且力 $\\vec{F} = -\\frac{\\partial U}{\\partial\\vec{r}}$。因此轨道微分方程为\n\\[\n\\boxed{\n\\frac{\\mathrm{d}^2\\vec{r}}{\\mathrm{d} l^2}\n= \\frac{1}{2(E - U)}\\left[\\vec{F} - (\\vec{F}\\cdot\\vec{t})\\vec{t}\\right]\n= \\frac{\\vec{F}_n}{2(E - U)},\n}\n\\]\n其中 $\\vec{F} = -\\nabla U$，$\\vec{F}_n$ 为力在轨道法线方向上的分量（即 $mv^2/R = F_n$）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0091",
+          "index": 91,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§48 习题 1",
+          "title": "库仑场与均匀场复合场中的哈密顿--雅可比方程",
+          "preview": "设质点在场 \\ U = r - Fz \\ （库仑场和均匀场的复合）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动特有的作为坐标和动量函数…",
+          "statementTex": "设质点在场\n\\[\nU = \\frac{\\alpha}{r} - Fz\n\\]\n（库仑场和均匀场的复合）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动特有的作为坐标和动量函数的守恒量。",
+          "solutionTex": "在抛物面坐标 $(\\xi, \\eta, \\varphi)$ 中，坐标变换定义为：\n\\[\nx = \\sqrt{\\xi\\eta}\\cos\\varphi,\\qquad y = \\sqrt{\\xi\\eta}\\sin\\varphi,\\qquad z = \\frac{1}{2}(\\xi - \\eta),\n\\]\n其中 $r = \\sqrt{x^2 + y^2 + z^2} = \\frac{1}{2}(\\xi + \\eta)$。\n\n线元平方为\n\\[\n\\mathrm{d} s^2 = \\frac{\\xi + \\eta}{4\\xi}\\mathrm{d}\\xi^2 + \\frac{\\xi + \\eta}{4\\eta}\\mathrm{d}\\eta^2 + \\xi\\eta\\,\\mathrm{d}\\varphi^2.\n\\]\n因此动能在抛物面坐标中的表达式（由度规系数求逆）为\n\\[\nT = \\frac{2}{m(\\xi + \\eta)}\\bigl(\\xi p_\\xi^2 + \\eta p_\\eta^2\\bigr) + \\frac{p_\\varphi^2}{2m\\xi\\eta}.\n\\]\n势能为\n\\[\nU = \\frac{2\\alpha}{\\xi + \\eta} - \\frac{F}{2}(\\xi - \\eta).\n\\]\n将 $p_i = \\partial S_0/\\partial q_i$ 代入定态哈密顿--雅可比方程 $H = E$，两边同乘 $\\frac{m(\\xi + \\eta)}{2}$：\n\\[\n2\\xi\\left(\\frac{\\partial S_0}{\\partial\\xi}\\right)^2 + 2\\eta\\left(\\frac{\\partial S_0}{\\partial\\eta}\\right)^2\n+ \\frac{1}{2}\\left(\\frac{1}{\\xi} + \\frac{1}{\\eta}\\right)\\left(\\frac{\\partial S_0}{\\partial\\varphi}\\right)^2\n+ m\\alpha - \\frac{mF}{4}(\\xi^2 - \\eta^2) = \\frac{mE}{2}(\\xi + \\eta).\n\\]\n变量完全可分离！设全积分为\n\\[\nS = -Et + p_\\varphi\\varphi + S_\\xi(\\xi) + S_\\eta(\\eta),\n\\]\n引入分离常数 $\\beta$（记 $\\beta_1 + \\beta_2 = -m\\alpha$，或令 $\\beta = \\beta_1$、$\\beta_2 = -m\\alpha - \\beta$）：\n\\begin{align*}\n2\\xi\\left(\\frac{\\mathrm{d} S_\\xi}{\\mathrm{d}\\xi}\\right)^2 + \\frac{p_\\varphi^2}{2\\xi} - \\frac{mE}{2}\\xi - \\frac{mF}{4}\\xi^2 &= -\\beta_1,\\\\\n2\\eta\\left(\\frac{\\mathrm{d} S_\\eta}{\\mathrm{d}\\eta}\\right)^2 + \\frac{p_\\varphi^2}{2\\eta} - \\frac{mE}{2}\\eta + \\frac{mF}{4}\\eta^2 &= -\\beta_2.\n\\end{align*}\n解出并积分得哈密顿--雅可比方程的全积分：\n\\[\n\\boxed{\nS = -Et + p_\\varphi\\varphi\n+ \\int\\sqrt{\\frac{mE}{4} - \\frac{\\beta_1}{2\\xi} - \\frac{p_\\varphi^2}{4\\xi^2} + \\frac{mF}{8}\\xi}\\,\\mathrm{d}\\xi\n+ \\int\\sqrt{\\frac{mE}{4} - \\frac{\\beta_2}{2\\eta} - \\frac{p_\\varphi^2}{4\\eta^2} - \\frac{mF}{8}\\eta}\\,\\mathrm{d}\\eta,\n}\n\\]\n其中 $\\beta_1 + \\beta_2 = -m\\alpha$。\n\n\\textbf{求特有的守恒量}：由上面两式相减消去 $m\\alpha$（记分离常数 $\\beta = \\beta_2 - \\beta_1$）：\n\\[\n\\beta = 2\\xi p_\\xi^2 - 2\\eta p_\\eta^2 + \\frac{p_\\varphi^2}{2}\\left(\\frac{1}{\\xi} - \\frac{1}{\\eta}\\right) - \\frac{mE}{2}(\\xi - \\eta) - \\frac{mF}{4}(\\xi^2 + \\eta^2).\n\\]\n利用拉格朗日--楞次矢量 $\\vec{A} = \\vec{p}\\times\\vec{M} + m\\alpha\\frac{\\vec{r}}{r}$ 的 $z$ 分量（注意纯库仑场 $F=0$ 时 $\\beta = m A_z$！），在复合场 $U = \\frac{\\alpha}{r} - Fz$ 下，附加的均匀场项为 $-\\frac{mF}{2}(x^2 + y^2) = -\\frac{mF}{2}\\rho^2$（因为 $\\xi^2 + \\eta^2 = (\\xi+\\eta)^2 - 2\\xi\\eta$，而 $Fz(\\xi+\\eta)$ 合并后正好给出 $\\rho^2$ 项）：\n\\[\n\\boxed{\n\\frac{\\beta}{m} = \\frac{1}{m}\\bigl(\\vec{p}\\times\\vec{M}\\bigr)_z + \\alpha\\frac{z}{r} - \\frac{F}{2}\\bigl(x^2 + y^2\\bigr) = \\mathrm{const}.\n}\n\\]\n（当 $F = 0$ 时，正好退化为库仑场守恒量即拉格朗日--楞次矢量的 $z$ 分量 $A_z$！）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0092",
+          "index": 92,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§48 习题 2",
+          "title": "双固定中心库仑场中的哈密顿--雅可比方程",
+          "preview": "设质点在场 \\ U = _1r_1 + _2r_2 \\ （两个相距 2 的固定点的库仑场）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动…",
+          "statementTex": "设质点在场\n\\[\nU = \\frac{\\alpha_1}{r_1} + \\frac{\\alpha_2}{r_2}\n\\]\n（两个相距 $2\\sigma$ 的固定点的库仑场）中运动，试求哈密顿--雅可比方程的全积分，并求这个运动特有的作为坐标和动量函数的守恒量。",
+          "solutionTex": "采用以两个力心为焦点的椭球（长椭球）坐标 $(\\xi, \\eta, \\varphi)$：\n\\[\n\\xi = \\frac{r_1 + r_2}{2\\sigma}\\ (\\xi \\ge 1),\\qquad\n\\eta = \\frac{r_1 - r_2}{2\\sigma}\\ (-1 \\le \\eta \\le 1),\n\\]\n其中 $r_1, r_2$ 为质点到两个固定力心的距离，方位角 $\\varphi$ 绕两力心连线（$z$ 轴）。\n\n势能化为\n\\[\nU = \\frac{\\alpha_1}{\\sigma(\\xi + \\eta)} + \\frac{\\alpha_2}{\\sigma(\\xi - \\eta)}\n= \\frac{(\\alpha_1 + \\alpha_2)\\xi + (\\alpha_2 - \\alpha_1)\\eta}{\\sigma(\\xi^2 - \\eta^2)}.\n\\]\n动能为（朗道 §48）：\n\\[\nT = \\frac{1}{2m\\sigma^2(\\xi^2 - \\eta^2)}\\left[(\\xi^2 - 1)p_\\xi^2 + (1 - \\eta^2)p_\\eta^2\\right]\n+ \\frac{p_\\varphi^2}{2m\\sigma^2(\\xi^2 - 1)(1 - \\eta^2)}.\n\\]\n将 $p_i = \\partial S_0/\\partial q_i$ 代入 $H = E$，两边同乘 $2m\\sigma^2(\\xi^2 - \\eta^2)$，利用恒等式\n\\[\n\\frac{\\xi^2 - \\eta^2}{(\\xi^2 - 1)(1 - \\eta^2)} = \\frac{1}{\\xi^2 - 1} + \\frac{1}{1 - \\eta^2},\n\\]\n得到完全分离的方程：\n\\[\n(\\xi^2 - 1)p_\\xi^2 + \\frac{p_\\varphi^2}{\\xi^2 - 1} + 2m\\sigma(\\alpha_1 + \\alpha_2)\\xi - 2mE\\sigma^2\\xi^2\n+ (1 - \\eta^2)p_\\eta^2 + \\frac{p_\\varphi^2}{1 - \\eta^2} + 2m\\sigma(\\alpha_2 - \\alpha_1)\\eta + 2mE\\sigma^2\\eta^2 = 0.\n\\]\n设分离常数为 $\\beta$，令前四项等于 $-\\beta$，后四项等于 $+\\beta$，解得全积分：\n\\[\n\\boxed{\n\\begin{aligned}\nS = -Et + p_\\varphi\\varphi\n&+ \\int\\sqrt{2mE\\sigma^2 - \\frac{2m\\sigma(\\alpha_1+\\alpha_2)\\xi + \\beta}{\\xi^2 - 1} - \\frac{p_\\varphi^2}{(\\xi^2 - 1)^2}}\\,\\mathrm{d}\\xi\\\\\n&+ \\int\\sqrt{2mE\\sigma^2 - \\frac{2m\\sigma(\\alpha_2-\\alpha_1)\\eta - \\beta}{1 - \\eta^2} - \\frac{p_\\varphi^2}{(1 - \\eta^2)^2}}\\,\\mathrm{d}\\eta.\n\\end{aligned}\n}\n\\]\n\n\\textbf{求特有的守恒量}：由上述分离关系直接写出 $\\beta$，并转换回关于两力心角动量 $\\vec{M}_1, \\vec{M}_2$ 的优美矢量形式。注意到对于双中心问题，\n\\[\n\\vec{M}_1\\cdot\\vec{M}_2 = \\vec{M}^2 - \\sigma^2(p_x^2 + p_y^2),\n\\]\n代入 $\\beta$ 的表达式并化简可得：\n\\[\n\\boxed{\n\\beta = -\\vec{M}_1\\cdot\\vec{M}_2 + 2m\\sigma\\bigl(\\alpha_1\\cos\\theta_1 + \\alpha_2\\cos\\theta_2\\bigr) = \\mathrm{const},\n}\n\\]\n其中 $\\theta_1, \\theta_2$ 为矢径 $\\vec{r}_1, \\vec{r}_2$ 与两力心连线 $z$ 轴的夹角（即 $\\cos\\theta_1 = \\frac{z - \\sigma}{r_1},\\, \\cos\\theta_2 = \\frac{z + \\sigma}{r_2}$）。",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0093",
+          "index": 93,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§50 习题",
+          "title": "频率随时间变化的简谐振子的正则运动方程",
+          "preview": "对频率依赖于时间的简谐振子（哈密顿函数为 (49.11)）写出用正则变量 I, w 表示的运动方程。",
+          "statementTex": "对频率依赖于时间的简谐振子（哈密顿函数为 (49.11)）写出用正则变量 $I, w$ 表示的运动方程。",
+          "solutionTex": "频率随时间变化的简谐振子哈密顿函数为（朗道 (49.11)）：\n\\[\nH(q, p, t) = \\frac{p^2}{2m} + \\frac{1}{2}m\\omega^2(t)q^2.\n\\]\n从旧正则变量 $(q, p)$ 到作用--角变量 $(I, w)$ 的正则变换由第一类母函数 $F_1(q, w, t)$ 生成（朗道 (49.12)）：\n\\[\nF_1(q, w, t) = \\frac{1}{2}m\\omega(t)q^2\\cot w.\n\\]\n（检验：$p = \\frac{\\partial F_1}{\\partial q} = m\\omega q\\cot w$，$I = -\\frac{\\partial F_1}{\\partial w} = \\frac{m\\omega q^2}{2\\sin^2 w} = \\frac{H}{\\omega}$，故反变换为\n\\[\nq = \\sqrt{\\frac{2I}{m\\omega}}\\sin w,\\qquad p = \\sqrt{2Im\\omega}\\cos w.\n\\]\n）\n\n新哈密顿函数 $H'(I, w, t)$ 为\n\\[\nH' = H + \\frac{\\partial F_1}{\\partial t}\n= I\\omega + \\frac{1}{2}m\\dot{\\omega}q^2\\cot w.\n\\]\n代入 $q^2 = \\frac{2I}{m\\omega}\\sin^2 w$，利用 $2\\sin w\\cos w = \\sin 2w$ 得：\n\\[\nH'(I, w, t) = I\\omega(t) + \\frac{I\\dot{\\omega}(t)}{2\\omega(t)}\\sin 2w.\n\\]\n由正则方程 $\\dot{I} = -\\frac{\\partial H'}{\\partial w}$ 和 $\\dot{w} = \\frac{\\partial H'}{\\partial I}$，即得用正则变量 $(I, w)$ 表示的运动方程：\n\\[\n\\boxed{\n\\dot{I} = -I\\frac{\\dot{\\omega}}{\\omega}\\cos 2w,\n\\qquad\n\\dot{w} = \\omega + \\frac{\\dot{\\omega}}{2\\omega}\\sin 2w.\n}\n\\]\n（注意当 $\\omega(t)$ 缓慢变化时，$\\dot{I}$ 对快变角变量 $w$ 的平均值为零，这正是浸渐不变量 $I \\approx \\mathrm{const}$ 的直接体现！）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0094",
+          "index": 94,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§51 习题 1",
+          "title": "光滑阶跃变频振子的浸渐不变量变化量级",
+          "preview": "设简谐振子的频率按规律 \\ ^2 = _0^2 1 + ae^t1 + e^t \\ 从 t = - 时的值 _- = _0 到 t = 时的值…",
+          "statementTex": "设简谐振子的频率按规律\n\\[\n\\omega^2 = \\omega_0^2 \\frac{1 + a\\mathrm{e}^{\\alpha t}}{1 + \\mathrm{e}^{\\alpha t}}\n\\]\n从 $t = -\\infty$ 时的值 $\\omega_- = \\omega_0$ 到 $t = \\infty$ 时的值 $\\omega_+ = \\sqrt{a}\\,\\omega_0$（$a > 0$，$\\alpha \\ll \\omega_0$）缓慢变化，试估算 $\\Delta I$ 的量级。",
+          "solutionTex": "根据朗道 §51 的理论，当解析函数 $\\omega(t)$ 缓慢变化时，作用变量的总变化量 $\\Delta I = I(+\\infty) - I(-\\infty)$ 是指数小量，其量级由函数 $\\omega(t)$ 在复时间平面上半平面内距实轴最近的奇点（零点或极点）$t_0$ 决定：\n\\[\n\\frac{\\Delta I}{I} \\sim \\exp\\!\\left(-2\\,\\mathrm{Im}\\int_0^{t_0} \\omega(t)\\,\\mathrm{d} t\\right).\n\\]\n（具体到 $\\dot{I} = -I\\frac{\\dot{\\omega}}{\\omega}\\cos 2w$，积分中涉及 $\\mathrm{e}^{2i\\int^t \\omega\\,\\mathrm{d} t'}$，故指数因子中带有因子 $2$。）\n\n考察\n\\[\n\\omega^2(t) = \\omega_0^2\\frac{1 + a\\mathrm{e}^{\\alpha t}}{1 + \\mathrm{e}^{\\alpha t}}.\n\\]\n在上半复平面中，距实轴最近的奇点是：\n- 分母的零点：$1 + \\mathrm{e}^{\\alpha t} = 0 \\implies \\mathrm{e}^{\\alpha t} = -1 \\implies t_p = \\frac{i\\pi}{\\alpha}$；\n- 分子的零点：$1 + a\\mathrm{e}^{\\alpha t} = 0 \\implies \\mathrm{e}^{\\alpha t} = -\\frac{1}{a} \\implies t_z = \\frac{-\\ln a + i\\pi}{\\alpha}$。\n\n两个奇点具有相同的虚部 $\\mathrm{Im}\\,t_0 = \\frac{\\pi}{\\alpha}$！沿平行于虚轴的路径（或实轴加虚轴 $t = iy$, $0 \\le y \\le \\pi/\\alpha$）估算指数：\n\\[\n\\mathrm{Im}\\int_0^{t_0} \\omega(t)\\,\\mathrm{d} t \\sim \\frac{\\pi\\omega_0}{\\alpha}\\quad (\\text{精确量级系数依赖 } a).\n\\]\n因此 $\\Delta I$ 呈指数小衰减，其量级估算为：\n\\[\n\\boxed{\n\\Delta I \\sim I\\exp\\!\\left(-\\frac{2\\pi\\omega_0}{\\alpha}\\right)\n}\n\\]\n（更精细地，对 $a$ 的不同大小，靠近零点 $t_z$ 的那一段积分将给出因子 $\\frac{2\\pi\\omega_0}{\\alpha}$ 乘以一个依赖 $a$ 的 $O(1)$ 常数，例如当 $a$ 与 $1$ 相差不大时，即直接为 $\\mathrm{e}^{-2\\pi\\omega_0/\\alpha}$ 量级。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0095",
+          "index": 95,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§51 习题 2",
+          "title": "弱线性阻尼下势阱振动的能量变化规律",
+          "preview": "质点在势阱中振动。试求在摩擦力 f_fr = -x 作用下能量变化规律，其中系数 很小，x 为笛卡儿坐标。",
+          "statementTex": "质点在势阱中振动。试求在摩擦力 $f_{\\mathrm{fr}} = -\\alpha \\dot{x}$ 作用下能量变化规律，其中系数 $\\alpha$ 很小，$x$ 为笛卡儿坐标。",
+          "solutionTex": "在微小摩擦力 $f_{\\mathrm{fr}} = -\\alpha\\dot{x}$ 作用下，质点能量的瞬时变化率为摩擦力的功率：\n\\[\n\\frac{\\mathrm{d} E}{\\mathrm{d} t} = f_{\\mathrm{fr}}\\dot{x} = -\\alpha\\dot{x}^2.\n\\]\n由于 $\\alpha$ 很小，能量在一个振动周期 $T(E)$ 内变化很小，可以对一个周期作时间平均（浸渐近似）：\n\\[\n\\frac{\\mathrm{d} E}{\\mathrm{d} t} \\approx -\\frac{\\alpha}{T(E)}\\oint \\dot{x}^2\\,\\mathrm{d} t\n= -\\frac{\\alpha}{T(E)}\\oint \\dot{x}\\,\\mathrm{d} x\n= -\\frac{\\alpha}{mT(E)}\\oint p\\,\\mathrm{d} x.\n\\]\n识别出相空间积分正是作用变量 $I(E) = \\frac{1}{2\\pi}\\oint p\\,\\mathrm{d} x$：\n\\[\n\\frac{\\mathrm{d} E}{\\mathrm{d} t} = -\\frac{2\\pi\\alpha}{mT(E)}\\,I(E).\n\\]\n又由作用变量的基本性质 $\\frac{\\mathrm{d} E}{\\mathrm{d} I} = \\omega(E) = \\frac{2\\pi}{T(E)}$，有 $\\frac{\\mathrm{d} E}{\\mathrm{d} t} = \\frac{2\\pi}{T(E)}\\frac{\\mathrm{d} I}{\\mathrm{d} t}$。比较两式，因子 $\\frac{2\\pi}{T(E)}$ 竟然\\textbf{精确约去}：\n\\[\n\\frac{\\mathrm{d} I}{\\mathrm{d} t} = -\\frac{\\alpha}{m}I!\n\\]\n直接积分得作用变量的指数衰减规律：\n\\[\n\\boxed{I(t) = I_0\\,\\mathrm{e}^{-(\\alpha/m)t}.}\n\\]\n能量 $E(t)$ 的变化规律即由已知的 $I(E)$ 函数关系隐式决定：\n\\[\n\\boxed{I(E) = I(E_0)\\,\\mathrm{e}^{-(\\alpha/m)t}.}\n\\]\n（对于简谐振子 $E = \\omega I$，立即得到经典的指数衰减 $E(t) = E_0\\,\\mathrm{e}^{-(\\alpha/m)t}$。）",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        },
+        {
+          "id": "landau_mechanics:p0096",
+          "index": 96,
+          "chapterNumber": "7",
+          "section": "习题",
+          "label": "§52 习题",
+          "title": "开普勒椭圆运动的作用变量",
+          "preview": "试求在场 U = -/ r 中椭圆运动的作用变量。",
+          "statementTex": "试求在场 $U = -\\alpha / r$ 中椭圆运动的作用变量。",
+          "solutionTex": "在有心力场 $U = -\\frac{\\alpha}{r}$（$\\alpha > 0,\\, E < 0$）中，极坐标下存在两个作用变量 $I_\\varphi$ 和 $I_r$。\n\n\\textbf{（1）角向作用变量 $I_\\varphi$}：因 $p_\\varphi = M = \\mathrm{const}$，\n\\[\n\\boxed{\nI_\\varphi = \\frac{1}{2\\pi}\\oint p_\\varphi\\,\\mathrm{d}\\varphi = \\frac{1}{2\\pi}\\int_0^{2\\pi} M\\,\\mathrm{d}\\varphi = M.\n}\n\\]\n\n\\textbf{（2）径向作用变量 $I_r$}：\n\\[\nI_r = \\frac{1}{2\\pi}\\oint p_r\\,\\mathrm{d} r\n= \\frac{1}{\\pi}\\int_{r_{\\min}}^{r_{\\max}}\\sqrt{2mE + \\frac{2m\\alpha}{r} - \\frac{M^2}{r^2}}\\,\\mathrm{d} r.\n\\]\n利用朗道 §52 的留数积分法（或标准积分公式\n\\[\n\\int_{r_1}^{r_2}\\frac{\\sqrt{(r_2 - r)(r - r_1)}}{r}\\,\\mathrm{d} r\n= \\pi\\left(\\frac{r_1 + r_2}{2} - \\sqrt{r_1 r_2}\\right)\n\\]\n直接计算，这里 $r_1, r_2$ 为二次方程 $2mEr^2 + 2m\\alpha r - M^2 = 0$ 的两正根）。\n\n由韦达定理：\n\\[\nr_1 + r_2 = -\\frac{\\alpha}{E} = \\frac{\\alpha}{|E|},\\qquad\nr_1 r_2 = -\\frac{M^2}{2mE} = \\frac{M^2}{2m|E|}.\n\\]\n代入积分公式：\n\\[\nI_r = \\frac{\\sqrt{2m|E|}}{\\pi}\\cdot\\pi\\left(\\frac{r_1 + r_2}{2} - \\sqrt{r_1 r_2}\\right)\n= \\sqrt{2m|E|}\\left(\\frac{\\alpha}{2|E|} - \\frac{M}{\\sqrt{2m|E|}}\\right)\n= \\alpha\\sqrt{\\frac{m}{2|E|}} - M.\n\\]\n因此径向作用变量为\n\\[\n\\boxed{\nI_r = -M + \\alpha\\sqrt{\\frac{m}{2|E|}} = -I_\\varphi + \\alpha\\sqrt{\\frac{m}{2(-E)}}.\n}\n\\]\n由此也可反解出能量关于作用变量的著名开普勒公式（仅依赖于和 $I = I_r + I_\\varphi$，体现了开普勒问题的简并性）：\n\\[\nE = -\\frac{m\\alpha^2}{2(I_r + I_\\varphi)^2}.\n\\]",
+          "hasSolution": true,
+          "figures": [],
+          "solutionFigures": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <link rel="stylesheet" href="katex/katex.min.css" />
+  <script src="katex/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --fg: #1E222A;
+      --card-bg: #F3F6FD;
+      --accent: #2563EB;
+      --muted: #64748B;
+      --svg-filter: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 16px 36px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+      word-break: break-word;
+    }
+    p { margin: 0 0 0.75em; }
+    ol, ul { margin: 0.4em 0 0.8em; padding-left: 1.5em; }
+    li { margin-bottom: 0.35em; }
+    .math-display {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 0;
+      margin: 0.6em 0;
+      text-align: center;
+      max-width: 100%;
+    }
+    .math-display > .katex-display {
+      display: inline-block;
+      margin: 0.1em 0 !important;
+      transform-origin: center top;
+    }
+    .tikz-fig {
+      margin: 12px auto;
+      text-align: center;
+    }
+    .tikz-fig svg {
+      max-width: 100%;
+      height: auto;
+      filter: var(--svg-filter);
+    }
+    .tikz-cap {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #solution-box {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+    #solution-box.hidden { display: none; }
+    .sol-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div id="content-root">
+    <div id="statement"></div>
+    <div id="solution-box" class="hidden">
+      <div class="sol-title">【解】</div>
+      <div id="solution"></div>
+    </div>
+  </div>
+  <script>
+    function escapeHtml(s) {
+      return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderLatex(tex, displayMode) {
+      let cleaned = tex.trim();
+      if (!cleaned) return '';
+      if (typeof katex !== 'object' || typeof katex.renderToString !== 'function') {
+        return escapeHtml(cleaned);
+      }
+      // KaTeX's default \vec sits too low on uppercase letters (F, L, E, B, R, ...).
+      // Use \overrightarrow for uppercase / multi-char vector arguments so arrows never overlap.
+      cleaned = cleaned.replace(/\\vec\s*\{([^{}]*)\}/g, (m, inner) => {
+        const t = inner.trim();
+        if (/^[A-Z]/.test(t) || t.length > 1) {
+          return '\\overrightarrow{' + t + '}';
+        }
+        return m;
+      });
+      cleaned = cleaned.replace(/\\vec\s+([A-Z])(?![a-zA-Z])/g, '\\overrightarrow{$1}');
+      try {
+        return katex.renderToString(cleaned, {
+          displayMode: displayMode,
+          throwOnError: false,
+          strict: 'ignore',
+          trust: true,
+          macros: {
+            '\\dd': '\\mathrm{d}',
+            '\\avg': '\\left\\langle #1 \\right\\rangle',
+          },
+        });
+      } catch (e) {
+        return escapeHtml(cleaned);
+      }
+    }
+
+    function texToHtml(raw, svgs) {
+      if (!raw) return '';
+      const mathBlocks = [];
+      let s = String(raw);
+
+      const saveMath = (tex, display) => {
+        const token = '@@MATH_' + mathBlocks.length + '@@';
+        const rendered = renderLatex(tex, display);
+        mathBlocks.push(
+          display ? '<div class="math-display">' + rendered + '</div>' : rendered
+        );
+        return display ? ('\n\n' + token + '\n\n') : token;
+      };
+
+      // Display math: \[ ... \], $$ ... $$, and top-level align/equation/gather environments
+      s = s.replace(/\\\[([\s\S]*?)\\\]/g, (_, inner) => saveMath(inner, true));
+      s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, inner) => saveMath(inner, true));
+      s = s.replace(
+        /\\begin\{(align\*?|gather\*?|equation\*?|multline\*?)\}([\s\S]*?)\\end\{\1\}/g,
+        (full) => saveMath(full, true)
+      );
+
+      // Inline math: \( ... \) and $ ... $
+      s = s.replace(/\\\(([\s\S]*?)\\\)/g, (_, inner) => saveMath(inner, false));
+      s = s.replace(/\$([^$\\]*(?:\\.[^$\\]*)*)\$/g, (_, inner) => saveMath(inner, false));
+
+      // Escape remaining plain text HTML chars
+      s = escapeHtml(s);
+
+      // Convert enumerate / itemize
+      s = s.replace(/\\begin\{enumerate\}(?:\[[^\]]*\])?/g, '<ol>');
+      s = s.replace(/\\end\{enumerate\}/g, '</ol>');
+      s = s.replace(/\\begin\{itemize\}(?:\[[^\]]*\])?/g, '<ul>');
+      s = s.replace(/\\end\{itemize\}/g, '</ul>');
+      s = s.replace(/\\item\b/g, '<li>');
+
+      // Basic text formatting
+      s = s.replace(/\\textbf\{([^}]*)\}/g, '<strong>$1</strong>');
+      s = s.replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>');
+      s = s.replace(/\\emph\{([^}]*)\}/g, '<em>$1</em>');
+      s = s.replace(/\\quad/g, '&emsp;');
+      s = s.replace(/\\qquad/g, '&emsp;&emsp;');
+      s = s.replace(/\\enspace/g, '&ensp;');
+      s = s.replace(/~/g, '&nbsp;');
+
+      // Inline TikZ SVG figures
+      s = s.replace(/\[\[FIG:([^\]|]+)\|([^\]]*)\]\]/g, (_, id, cap) => {
+        const svg = (svgs && svgs[id]) ? svgs[id] : '';
+        if (!svg) {
+          return '<div class="tikz-fig"><div class="tikz-cap">[图 ' + (cap || id) + ' 暂未加载]</div></div>';
+        }
+        return '<div class="tikz-fig">' + svg + (cap ? '<div class="tikz-cap">' + cap + '</div>' : '') + '</div>';
+      });
+
+      // Paragraphs
+      const paras = s.split(/\n\s*\n+/);
+      s = paras.map((p) => {
+        const t = p.trim();
+        if (!t) return '';
+        if (
+          t.startsWith('<ol>') ||
+          t.startsWith('<ul>') ||
+          t.startsWith('<div class="tikz-fig">') ||
+          /^@@MATH_\d+@@$/.test(t)
+        ) {
+          return t;
+        }
+        return '<p>' + t.replace(/\n/g, '<br/>') + '</p>';
+      }).join('\n');
+
+      // Restore rendered KaTeX HTML
+      s = s.replace(/@@MATH_(\d+)@@/g, (_, idx) => mathBlocks[Number(idx)] || '');
+      return s;
+    }
+
+    window.applyTheme = function(isDark) {
+      const root = document.documentElement.style;
+      if (isDark) {
+        root.setProperty('--bg', '#121318');
+        root.setProperty('--fg', '#E8E9F0');
+        root.setProperty('--card-bg', '#1B1F2A');
+        root.setProperty('--accent', '#7AA2F7');
+        root.setProperty('--muted', '#9BA3B4');
+        root.setProperty('--svg-filter', 'invert(0.92) hue-rotate(180deg)');
+      } else {
+        root.setProperty('--bg', '#FFFFFF');
+        root.setProperty('--fg', '#1E222A');
+        root.setProperty('--card-bg', '#F3F6FD');
+        root.setProperty('--accent', '#2563EB');
+        root.setProperty('--muted', '#64748B');
+        root.setProperty('--svg-filter', 'none');
+      }
+    };
+
+    window.fitDisplayMath = function() {
+      const blocks = document.querySelectorAll('.math-display');
+      blocks.forEach((box) => {
+        const inner = box.querySelector('.katex-display');
+        if (!inner) return;
+        inner.style.transform = '';
+        box.style.height = '';
+        box.style.textAlign = 'center';
+        const available = box.clientWidth - 4;
+        const needed = inner.scrollWidth;
+        if (available > 60 && needed > available) {
+          const ratio = Math.max(0.42, available / needed);
+          inner.style.transform = 'scale(' + ratio.toFixed(3) + ')';
+          inner.style.transformOrigin = 'left top';
+          box.style.textAlign = 'left';
+          box.style.height = Math.ceil(inner.offsetHeight * ratio + 12) + 'px';
+        }
+      });
+    };
+
+    window.setSolutionVisible = function(visible) {
+      const box = document.getElementById('solution-box');
+      if (!box) return;
+      if (visible) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+      setTimeout(() => {
+        window.fitDisplayMath();
+        window.reportHeight();
+      }, 60);
+    };
+
+    window.renderProblem = function(data) {
+      window.applyTheme(!!data.isDark);
+      document.getElementById('statement').innerHTML = texToHtml(data.statementTex, data.svgs);
+      document.getElementById('solution').innerHTML = texToHtml(data.solutionTex, data.svgs);
+      window.setSolutionVisible(!!data.showSolution);
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        window.fitDisplayMath();
+        window.reportHeight();
+      }, 80);
+      setTimeout(() => {
+        window.fitDisplayMath();
+        window.reportHeight();
+      }, 320);
+    };
+
+    let _lastReportedHeight = 0;
+    window.reportHeight = function() {
+      if (!window.HeightChannel || !window.HeightChannel.postMessage) return;
+      // Measure ONLY #content-root (never documentElement.scrollHeight) to avoid resize feedback loops!
+      const root = document.getElementById('content-root');
+      if (!root) return;
+      const rect = root.getBoundingClientRect();
+      // body has 16px top + 36px bottom padding = 52px
+      const h = Math.ceil(rect.height + 56);
+      if (h > 40 && Math.abs(h - _lastReportedHeight) > 4) {
+        _lastReportedHeight = h;
+        window.HeightChannel.postMessage(String(h));
+      }
+    };
+  </script>
+</body>
+</html>
