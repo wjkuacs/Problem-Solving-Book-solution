@@ -42,6 +42,21 @@ typedef _SimplifyDart = int Function(
   int,
 );
 
+typedef _HitTestNative = ffi.Int32 Function(
+  ffi.Pointer<ffi.Double>,
+  ffi.Int32,
+  ffi.Double,
+  ffi.Double,
+  ffi.Double,
+);
+typedef _HitTestDart = int Function(
+  ffi.Pointer<ffi.Double>,
+  int,
+  double,
+  double,
+  double,
+);
+
 /// Thin Dart FFI binding to `librust_core.so` for compute-heavy infinite-canvas
 /// operations (viewport culling and RDP stroke simplification).
 /// Falls back transparently to pure Dart if the native library is unavailable.
@@ -57,19 +72,23 @@ class RustCore {
 
   _CullDart? _cullFn;
   _SimplifyDart? _simplifyFn;
+  _HitTestDart? _hitTestFn;
   int _abiVersion = 0;
   int get abiVersion => _abiVersion;
 
   void _init() {
-    if (!Platform.isAndroid && !Platform.isLinux) return;
+    if (!Platform.isAndroid && !Platform.isLinux && !Platform.isWindows) return;
     try {
-      final lib = ffi.DynamicLibrary.open('librust_core.so');
+      final libName = Platform.isWindows ? 'rust_core.dll' : 'librust_core.so';
+      final lib = ffi.DynamicLibrary.open(libName);
       final versionFn =
           lib.lookupFunction<_VersionNative, _VersionDart>('rust_core_version');
       _abiVersion = versionFn();
       _cullFn = lib.lookupFunction<_CullNative, _CullDart>('rust_cull_strokes');
       _simplifyFn = lib.lookupFunction<_SimplifyNative, _SimplifyDart>(
           'rust_simplify_stroke');
+      _hitTestFn =
+          lib.lookupFunction<_HitTestNative, _HitTestDart>('rust_hit_test_stroke');
       _available = true;
     } catch (_) {
       _available = false;
@@ -147,5 +166,53 @@ class RustCore {
       }
     }
     return List<int>.generate(count, (i) => i);
+  }
+
+  /// Checks whether `(px, py)` hits a stroke polyline `[x, y, ...]` within `threshold`.
+  bool hitTestStroke(
+    List<double> flatXy,
+    int pointCount,
+    double px,
+    double py,
+    double threshold,
+  ) {
+    if (pointCount <= 0) return false;
+    final fn = _hitTestFn;
+    if (_available && fn != null) {
+      final ptsPtr = calloc<ffi.Double>(pointCount * 2);
+      try {
+        ptsPtr.asTypedList(pointCount * 2).setAll(0, flatXy);
+        return fn(ptsPtr, pointCount, px, py, threshold) != 0;
+      } finally {
+        calloc.free(ptsPtr);
+      }
+    }
+
+    // Pure-Dart fallback
+    final threshSq = threshold * threshold;
+    if (pointCount == 1) {
+      final dx = px - flatXy[0];
+      final dy = py - flatXy[1];
+      return dx * dx + dy * dy <= threshSq;
+    }
+    for (int i = 0; i < pointCount - 1; i++) {
+      final ax = flatXy[i * 2];
+      final ay = flatXy[i * 2 + 1];
+      final bx = flatXy[(i + 1) * 2];
+      final by = flatXy[(i + 1) * 2 + 1];
+      final abx = bx - ax;
+      final aby = by - ay;
+      final lenSq = abx * abx + aby * aby;
+      double cx = ax, cy = ay;
+      if (lenSq > 1e-12) {
+        final t = (((px - ax) * abx + (py - ay) * aby) / lenSq).clamp(0.0, 1.0);
+        cx = ax + t * abx;
+        cy = ay + t * aby;
+      }
+      final dx = px - cx;
+      final dy = py - cy;
+      if (dx * dx + dy * dy <= threshSq) return true;
+    }
+    return false;
   }
 }

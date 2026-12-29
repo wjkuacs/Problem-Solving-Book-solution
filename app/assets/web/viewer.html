@@ -31,17 +31,23 @@
     li { margin-bottom: 0.35em; }
     .math-display {
       display: block;
-      overflow-x: auto;
+      overflow-x: hidden;
       overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
       padding: 6px 0;
       margin: 0.6em 0;
       text-align: center;
       max-width: 100%;
+      scrollbar-width: none;
+    }
+    .math-display::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
     .math-display > .katex-display {
       display: inline-block;
       margin: 0.1em 0 !important;
+      white-space: nowrap;
       transform-origin: center top;
     }
     .tikz-fig {
@@ -222,16 +228,19 @@
         const inner = box.querySelector('.katex-display');
         if (!inner) return;
         inner.style.transform = '';
+        inner.style.transformOrigin = 'center top';
+        inner.style.fontSize = '';
         box.style.height = '';
         box.style.textAlign = 'center';
-        const available = box.clientWidth - 4;
-        const needed = inner.scrollWidth;
+        box.style.overflowX = 'hidden';
+        const available = box.clientWidth - 8;
+        const needed = inner.getBoundingClientRect().width;
         if (available > 60 && needed > available) {
-          const ratio = Math.max(0.42, available / needed);
-          inner.style.transform = 'scale(' + ratio.toFixed(3) + ')';
+          const ratio = Math.max(0.35, (available / needed) * 0.98);
+          inner.style.transform = 'scale(' + ratio.toFixed(4) + ')';
           inner.style.transformOrigin = 'left top';
           box.style.textAlign = 'left';
-          box.style.height = Math.ceil(inner.offsetHeight * ratio + 12) + 'px';
+          box.style.height = Math.ceil(inner.offsetHeight * ratio + 16) + 'px';
         }
       });
     };
@@ -268,7 +277,6 @@
 
     let _lastReportedHeight = 0;
     window.reportHeight = function() {
-      if (!window.HeightChannel || !window.HeightChannel.postMessage) return;
       // Measure ONLY #content-root (never documentElement.scrollHeight) to avoid resize feedback loops!
       const root = document.getElementById('content-root');
       if (!root) return;
@@ -277,7 +285,11 @@
       const h = Math.ceil(rect.height + 56);
       if (h > 40 && Math.abs(h - _lastReportedHeight) > 4) {
         _lastReportedHeight = h;
-        window.HeightChannel.postMessage(String(h));
+        if (window.HeightChannel && window.HeightChannel.postMessage) {
+          window.HeightChannel.postMessage(String(h));
+        } else if (window.chrome && window.chrome.webview && window.chrome.webview.postMessage) {
+          window.chrome.webview.postMessage({ type: 'height', value: h });
+        }
       }
     };
   </script>

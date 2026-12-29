@@ -5,12 +5,14 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/gestures.dart'
     show
         PointerHoverEvent,
+        PointerScrollEvent,
+        PointerSignalEvent,
         kPrimaryStylusButton,
         kSecondaryButton,
         kSecondaryStylusButton;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
-    show KeyDownEvent, LogicalKeyboardKey, MethodChannel;
+    show HardwareKeyboard, KeyDownEvent, LogicalKeyboardKey, MethodChannel;
 
 import '../models/book.dart';
 import '../services/progress_store.dart';
@@ -120,6 +122,17 @@ enum _PaperStyle { grid, ruled, blank }
 
 enum _TwoFingerMode { undecided, panOnly, zoom }
 
+enum _EraserMode { pixel, stroke, area }
+
+/// Undoable history record supporting adding a stroke or removing 1+ strokes.
+class _HistoryAction {
+  _HistoryAction.add(this.added) : removed = null;
+  _HistoryAction.remove(this.removed) : added = null;
+
+  final _Stroke? added;
+  final List<_Stroke>? removed;
+}
+
 class ScratchpadScreen extends StatefulWidget {
   const ScratchpadScreen({
     super.key,
@@ -138,7 +151,8 @@ class ScratchpadScreen extends StatefulWidget {
 
 class _ScratchpadScreenState extends State<ScratchpadScreen> {
   final List<_Stroke> _strokes = [];
-  final List<_Stroke> _redoStack = [];
+  final List<_HistoryAction> _undoStack = [];
+  final List<_HistoryAction> _redoStack = [];
   _Stroke? _current;
 
   // Embedded problem card state (lives directly ON the infinite canvas)
@@ -146,11 +160,18 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
   bool _showSolution = false;
   double _cardHeight = 200;
 
-  // Pen settings
+  // Pen & eraser settings
   Color _color = const Color(0xFF1D4ED8);
   double _width = 2.8;
   bool _isEraser = false;
+  _EraserMode _eraserMode = _EraserMode.stroke; // Default to crisp whole-stroke eraser
   _PaperStyle _paperStyle = _PaperStyle.grid;
+
+  // Active eraser gesture tracking
+  bool _isStrokeErasing = false;
+  final List<_Stroke> _erasedThisDrag = [];
+  Offset? _areaStart;
+  Offset? _areaEnd;
 
   // Floating toolbar state (draggable + collapsible circle + hideable)
   bool _toolbarVisible = true;
@@ -309,24 +330,134 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
     return 0.5;
   }
 
+  void _eraseStrokesAt(Offset canvasPt) {
+    final threshold = 10.0 / _scale;
+    final hitList = <_Stroke>[];
+    for (int i = _strokes.length - 1; i >= 0; i--) {
+      final s = _strokes[i];
+      if (s.isEraser) continue;
+      // Fast bbox rejection
+      if (canvasPt.dx < s.minX - threshold ||
+          canvasPt.dx > s.maxX + threshold ||
+          canvasPt.dy < s.minY - threshold ||
+          canvasPt.dy > s.maxY + threshold) {
+        continue;
+      }
+      final flat = <double>[];
+      for (final pt in s.points) {
+        flat..add(pt.x)..add(pt.y);
+      }
+      if (RustCore.instance.hitTestStroke(
+          flat, s.points.length, canvasPt.dx, canvasPt.dy, threshold)) {
+        hitList.add(s);
+      }
+    }
+    if (hitList.isNotEmpty) {
+      setState(() {
+        for (final s in hitList) {
+          _strokes.remove(s);
+          _erasedThisDrag.add(s);
+        }
+      });
+    }
+  }
+
+  void _eraseStrokesInRect(Rect rect) {
+    final normalized = Rect.fromLTRB(
+      math.min(rect.left, rect.right),
+      math.min(rect.top, rect.bottom),
+      math.max(rect.left, rect.right),
+      math.max(rect.top, rect.bottom),
+    );
+    final removed = <_Stroke>[];
+    for (final s in _strokes) {
+      if (s.isEraser) continue;
+      final intersectsBox = !(s.maxX < normalized.left ||
+          s.minX > normalized.right ||
+          s.maxY < normalized.top ||
+          s.minY > normalized.bottom);
+      if (!intersectsBox) continue;
+      // Confirm at least one point lies inside the selection rectangle
+      if (s.points.any((pt) => normalized.contains(Offset(pt.x, pt.y)))) {
+        removed.add(s);
+      }
+    }
+    if (removed.isNotEmpty) {
+      setState(() {
+        _redoStack.clear();
+        for (final s in removed) {
+          _strokes.remove(s);
+        }
+        _undoStack.add(_HistoryAction.remove(removed));
+      });
+      _persist();
+    }
+  }
+
+  void _onPointerSignal(PointerSignalEvent e) {
+    if (e is PointerScrollEvent) {
+      final isCtrl = HardwareKeyboard.instance.isControlPressed;
+      final isShift = HardwareKeyboard.instance.isShiftPressed;
+      if (isCtrl) {
+        // Ctrl + Mouse wheel: zoom smoothly around cursor
+        final factor = e.scrollDelta.dy < 0 ? 1.1 : 0.9;
+        final newScale = (_scale * factor).clamp(_minScale, _maxScale);
+        final anchor = (e.localPosition - _pan) / _scale;
+        setState(() {
+          _scale = newScale;
+          _pan = e.localPosition - anchor * newScale;
+        });
+      } else if (isShift) {
+        // Shift + Mouse wheel: horizontal pan (for wide formulas / wide derivations)
+        final dx =
+            e.scrollDelta.dx.abs() > 0.1 ? e.scrollDelta.dx : e.scrollDelta.dy;
+        setState(() {
+          _pan -= Offset(dx, 0);
+        });
+      } else {
+        // Mouse wheel / touchpad scroll: pan infinite canvas up/down/left/right
+        setState(() {
+          _pan -= Offset(e.scrollDelta.dx, e.scrollDelta.dy);
+        });
+      }
+    }
+  }
+
+  void _beginDrawingOrErasing(PointerDownEvent e, {required bool useEraser}) {
+    _activeDrawingPointer = e.pointer;
+    final pt = _toCanvasCoords(e.localPosition);
+    if (useEraser && _eraserMode == _EraserMode.stroke) {
+      _isStrokeErasing = true;
+      _erasedThisDrag.clear();
+      _eraseStrokesAt(pt);
+      return;
+    }
+    if (useEraser && _eraserMode == _EraserMode.area) {
+      setState(() {
+        _areaStart = pt;
+        _areaEnd = pt;
+      });
+      return;
+    }
+    setState(() {
+      _redoStack.clear();
+      _current = _Stroke(
+        points: [_StrokePoint(pt.dx, pt.dy, _normalizePressure(e))],
+        colorValue: _color.value,
+        width: useEraser ? 22.0 / _scale : _width,
+        isEraser: useEraser,
+      );
+      _strokes.add(_current!);
+    });
+  }
+
   void _onPointerDown(PointerDownEvent e) {
     if (_isStylusEvent(e)) {
-      _activeDrawingPointer = e.pointer;
       final sideButtonEraser = _isStylusButtonPressed(e.buttons);
       final useEraser = _isEraser ||
           e.kind == PointerDeviceKind.invertedStylus ||
           sideButtonEraser;
-      final pt = _toCanvasCoords(e.localPosition);
-      setState(() {
-        _redoStack.clear();
-        _current = _Stroke(
-          points: [_StrokePoint(pt.dx, pt.dy, _normalizePressure(e))],
-          colorValue: _color.value,
-          width: useEraser ? 22.0 / _scale : _width,
-          isEraser: useEraser,
-        );
-        _strokes.add(_current!);
-      });
+      _beginDrawingOrErasing(e, useEraser: useEraser);
       return;
     }
 
@@ -340,6 +471,10 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
             _activeDrawingPointer = null;
           });
         }
+        _isStrokeErasing = false;
+        _erasedThisDrag.clear();
+        _areaStart = null;
+        _areaEnd = null;
         final pts = _touchPointers.values.toList();
         _pinchStartDist = (pts[0] - pts[1]).distance;
         _pinchStartMid = (pts[0] + pts[1]) / 2;
@@ -356,50 +491,38 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
       }
       if (_activeDrawingPointer != null) return;
 
-      _activeDrawingPointer = e.pointer;
-      final pt = _toCanvasCoords(e.localPosition);
-      setState(() {
-        _redoStack.clear();
-        _current = _Stroke(
-          points: [_StrokePoint(pt.dx, pt.dy, 0.5)],
-          colorValue: _color.value,
-          width: _isEraser ? 22.0 / _scale : _width,
-          isEraser: _isEraser,
-        );
-        _strokes.add(_current!);
-      });
+      _beginDrawingOrErasing(e, useEraser: _isEraser);
       return;
     }
 
     if (e.kind == PointerDeviceKind.mouse && _activeDrawingPointer == null) {
-      _activeDrawingPointer = e.pointer;
-      final pt = _toCanvasCoords(e.localPosition);
-      setState(() {
-        _redoStack.clear();
-        _current = _Stroke(
-          points: [_StrokePoint(pt.dx, pt.dy, 0.5)],
-          colorValue: _color.value,
-          width: _isEraser ? 22.0 / _scale : _width,
-          isEraser: _isEraser,
-        );
-        _strokes.add(_current!);
-      });
+      _beginDrawingOrErasing(e, useEraser: _isEraser);
     }
   }
 
   void _onPointerMove(PointerMoveEvent e) {
-    if (e.pointer == _activeDrawingPointer && _current != null) {
+    if (e.pointer == _activeDrawingPointer) {
       final pt = _toCanvasCoords(e.localPosition);
-      final last = _current!.points.last;
-      final dx = pt.dx - last.x;
-      final dy = pt.dy - last.y;
-      if (dx * dx + dy * dy < 0.7 / (_scale * _scale)) return;
-      setState(() {
-        _current!.points
-            .add(_StrokePoint(pt.dx, pt.dy, _normalizePressure(e)));
-        _current!.recomputeBounds();
-      });
-      return;
+      if (_isStrokeErasing) {
+        _eraseStrokesAt(pt);
+        return;
+      }
+      if (_areaStart != null) {
+        setState(() => _areaEnd = pt);
+        return;
+      }
+      if (_current != null) {
+        final last = _current!.points.last;
+        final dx = pt.dx - last.x;
+        final dy = pt.dy - last.y;
+        if (dx * dx + dy * dy < 0.7 / (_scale * _scale)) return;
+        setState(() {
+          _current!.points
+              .add(_StrokePoint(pt.dx, pt.dy, _normalizePressure(e)));
+          _current!.recomputeBounds();
+        });
+        return;
+      }
     }
 
     if (e.kind == PointerDeviceKind.touch &&
@@ -469,10 +592,29 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
       if (_isStylusEvent(e)) {
         _lastStylusUpAt = DateTime.now();
       }
-      _current?.simplifyWithRust();
+      if (_isStrokeErasing) {
+        if (_erasedThisDrag.isNotEmpty) {
+          _redoStack.clear();
+          _undoStack.add(
+              _HistoryAction.remove(List<_Stroke>.from(_erasedThisDrag)));
+          _erasedThisDrag.clear();
+          _persist();
+        }
+        _isStrokeErasing = false;
+      } else if (_areaStart != null && _areaEnd != null) {
+        final rect = Rect.fromPoints(_areaStart!, _areaEnd!);
+        setState(() {
+          _areaStart = null;
+          _areaEnd = null;
+        });
+        _eraseStrokesInRect(rect);
+      } else if (_current != null) {
+        _current!.simplifyWithRust();
+        _undoStack.add(_HistoryAction.add(_current!));
+        _current = null;
+        _persist();
+      }
       _activeDrawingPointer = null;
-      _current = null;
-      _persist();
     }
   }
 
@@ -484,17 +626,39 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
   }
 
   void _undo() {
+    if (_undoStack.isNotEmpty) {
+      final act = _undoStack.removeLast();
+      setState(() {
+        if (act.added != null) {
+          _strokes.remove(act.added);
+        } else if (act.removed != null) {
+          _strokes.addAll(act.removed!);
+        }
+        _redoStack.add(act);
+      });
+      _persist();
+      return;
+    }
     if (_strokes.isEmpty) return;
     setState(() {
-      _redoStack.add(_strokes.removeLast());
+      final s = _strokes.removeLast();
+      _redoStack.add(_HistoryAction.add(s));
     });
     _persist();
   }
 
   void _redo() {
     if (_redoStack.isEmpty) return;
+    final act = _redoStack.removeLast();
     setState(() {
-      _strokes.add(_redoStack.removeLast());
+      if (act.added != null) {
+        _strokes.add(act.added!);
+      } else if (act.removed != null) {
+        for (final s in act.removed!) {
+          _strokes.remove(s);
+        }
+      }
+      _undoStack.add(act);
     });
     _persist();
   }
@@ -521,6 +685,7 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
     if (ok == true) {
       setState(() {
         _strokes.clear();
+        _undoStack.clear();
         _redoStack.clear();
       });
       await _persist();
@@ -624,7 +789,8 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
           IconButton(
             visualDensity: VisualDensity.compact,
             tooltip: '撤销',
-            onPressed: _strokes.isEmpty ? null : _undo,
+            onPressed:
+                (_undoStack.isEmpty && _strokes.isEmpty) ? null : _undo,
             icon: const Icon(Icons.undo, size: 20),
           ),
           IconButton(
@@ -762,6 +928,7 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                           },
                           child: Listener(
                             behavior: HitTestBehavior.opaque,
+                            onPointerSignal: _onPointerSignal,
                             onPointerHover: _onPointerHover,
                             onPointerDown: _onPointerDown,
                             onPointerMove: _onPointerMove,
@@ -772,6 +939,9 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                                 strokes: _strokes,
                                 scale: _scale,
                                 pan: _pan,
+                                areaRect: (_areaStart != null && _areaEnd != null)
+                                    ? Rect.fromPoints(_areaStart!, _areaEnd!)
+                                    : null,
                               ),
                             ),
                           ),
@@ -922,6 +1092,12 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                                               onSelected: (v) =>
                                                   setState(() => _isEraser = v),
                                             ),
+                                            if (_isEraser) ...[
+                                              const SizedBox(width: 4),
+                                              _eraserModeChip('局部', _EraserMode.pixel),
+                                              _eraserModeChip('整笔', _EraserMode.stroke),
+                                              _eraserModeChip('框选', _EraserMode.area),
+                                            ],
                                             IconButton(
                                               visualDensity:
                                                   VisualDensity.compact,
@@ -979,6 +1155,44 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                 ? Theme.of(context).colorScheme.primary
                 : Colors.grey.withOpacity(0.6),
             width: selected ? 3 : 1,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _eraserModeChip(String label, _EraserMode mode) {
+    final selected = _eraserMode == mode;
+    return Padding(
+      padding: const EdgeInsets.only(right: 3),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: () => setState(() {
+          _isEraser = true;
+          _eraserMode = mode;
+        }),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          decoration: BoxDecoration(
+            color: selected
+                ? Theme.of(context).colorScheme.secondaryContainer
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(
+              color: selected
+                  ? Theme.of(context).colorScheme.secondary
+                  : Colors.grey.withOpacity(0.4),
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
+              color: selected
+                  ? Theme.of(context).colorScheme.onSecondaryContainer
+                  : Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
       ),
@@ -1076,11 +1290,13 @@ class _StrokesPainter extends CustomPainter {
     required this.strokes,
     required this.scale,
     required this.pan,
+    this.areaRect,
   });
 
   final List<_Stroke> strokes;
   final double scale;
   final Offset pan;
+  final Rect? areaRect;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1165,6 +1381,30 @@ class _StrokesPainter extends CustomPainter {
     }
 
     canvas.restore();
+
+    // Draw area-eraser selection rectangle overlay on top of the ink layer
+    final rect = areaRect;
+    if (rect != null) {
+      final normalized = Rect.fromLTRB(
+        math.min(rect.left, rect.right) * scale + pan.dx,
+        math.min(rect.top, rect.bottom) * scale + pan.dy,
+        math.max(rect.left, rect.right) * scale + pan.dx,
+        math.max(rect.top, rect.bottom) * scale + pan.dy,
+      );
+      canvas.drawRect(
+        normalized,
+        Paint()
+          ..color = const Color(0xFFDC2626).withOpacity(0.12)
+          ..style = PaintingStyle.fill,
+      );
+      canvas.drawRect(
+        normalized,
+        Paint()
+          ..color = const Color(0xFFDC2626)
+          ..strokeWidth = 1.5
+          ..style = PaintingStyle.stroke,
+      );
+    }
   }
 
   @override
