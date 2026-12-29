@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/book.dart';
+import 'fsrs_scheduler.dart';
 
 class ProgressStore extends ChangeNotifier {
   static const _statusKey = 'problem_status_v1';
@@ -11,11 +12,13 @@ class ProgressStore extends ChangeNotifier {
   static const _noteKey = 'problem_notes_v1';
   static const _scratchIndexKey = 'problem_scratch_index_v1';
   static const _scratchPrefix = 'scratch_v1_';
+  static const _reviewKey = 'problem_fsrs_v1';
 
   final Map<String, PracticeStatus> _statuses = {};
   final Set<String> _bookmarks = {};
   final Map<String, String> _notes = {};
   final Set<String> _hasScratch = {};
+  final Map<String, ReviewState> _reviewStates = {};
 
   SharedPreferences? _prefs;
   bool _loaded = false;
@@ -53,6 +56,16 @@ class ProgressStore extends ChangeNotifier {
       _hasScratch.addAll(scratchIdx);
     }
 
+    final reviewJson = _prefs?.getString(_reviewKey);
+    if (reviewJson != null && reviewJson.isNotEmpty) {
+      final decoded = jsonDecode(reviewJson) as Map<String, dynamic>;
+      decoded.forEach((k, v) {
+        if (v is Map<String, dynamic>) {
+          _reviewStates[k] = ReviewState.fromJson(v);
+        }
+      });
+    }
+
     _loaded = true;
     notifyListeners();
   }
@@ -87,17 +100,68 @@ class ProgressStore extends ChangeNotifier {
     }
   }
 
+  ReviewState? reviewStateOf(String problemId) => _reviewStates[problemId];
+
+  int get totalDrafted => _hasScratch.length;
+  int get totalBookmarked => _bookmarks.length;
+
+  /// Problem IDs due for FSRS review at `now`, sorted most-overdue first.
+  List<String> dueProblemIds({DateTime? now}) {
+    final ts = now ?? DateTime.now();
+    final entries = _reviewStates.entries
+        .where((e) => e.value.isDueAt(ts))
+        .toList()
+      ..sort((a, b) => a.value.dueMs.compareTo(b.value.dueMs));
+    return entries.map((e) => e.key).toList(growable: false);
+  }
+
+  /// Counts of reviews due on day offset 0 (today/overdue) .. days-1.
+  List<int> upcomingDueCounts({int days = 7, DateTime? now}) {
+    final ts = now ?? DateTime.now();
+    final startOfToday = DateTime(ts.year, ts.month, ts.day);
+    final result = List<int>.filled(days, 0);
+    for (final st in _reviewStates.values) {
+      final dueDate = DateTime.fromMillisecondsSinceEpoch(st.dueMs);
+      final dueDay = DateTime(dueDate.year, dueDate.month, dueDate.day);
+      final diff = dueDay.difference(startOfToday).inDays;
+      if (diff <= 0) {
+        result[0] += 1;
+      } else if (diff < days) {
+        result[diff] += 1;
+      }
+    }
+    return result;
+  }
+
+  String formatNextReview(String problemId) {
+    final st = _reviewStates[problemId];
+    if (st == null) return '';
+    final diffMs = st.dueMs - DateTime.now().millisecondsSinceEpoch;
+    if (diffMs <= 0) return '现在待复习';
+    final hours = (diffMs / Duration.millisecondsPerHour).round();
+    if (hours < 24) return '下次复习：约 $hours 小时后';
+    final days = (diffMs / Duration.millisecondsPerDay).round();
+    return '下次复习：约 $days 天后';
+  }
+
   Future<void> setStatus(String problemId, PracticeStatus status) async {
     if (status == PracticeStatus.unattempted) {
       _statuses.remove(problemId);
+      _reviewStates.remove(problemId);
     } else {
       _statuses[problemId] = status;
+      final next = FsrsScheduler.schedule(_reviewStates[problemId], status);
+      _reviewStates[problemId] = next;
     }
     notifyListeners();
-    final encoded = jsonEncode(
+    final encodedStatus = jsonEncode(
       _statuses.map((k, v) => MapEntry(k, v.name)),
     );
-    await _prefs?.setString(_statusKey, encoded);
+    final encodedReview = jsonEncode(
+      _reviewStates.map((k, v) => MapEntry(k, v.toJson())),
+    );
+    await _prefs?.setString(_statusKey, encodedStatus);
+    await _prefs?.setString(_reviewKey, encodedReview);
   }
 
   Future<void> toggleBookmark(String problemId) async {

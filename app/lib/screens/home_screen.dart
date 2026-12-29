@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../models/book.dart';
 import '../services/book_repository.dart';
 import '../services/progress_store.dart';
+import 'analytics_screen.dart';
 import 'book_detail_screen.dart';
+import 'problem_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -26,10 +28,72 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late Future<List<BookSummary>> _booksFuture;
 
+  List<BookSummary> _cachedBooks = const [];
+
   @override
   void initState() {
     super.initState();
-    _booksFuture = widget.repository.loadBooksIndex();
+    _booksFuture = widget.repository.loadBooksIndex().then((list) {
+      _cachedBooks = list;
+      return list;
+    });
+  }
+
+  Future<void> _openReviewQueue() async {
+    final dueIds = widget.progress.dueProblemIds().toSet();
+    if (dueIds.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('今天暂无到期复习题目'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+    final books = _cachedBooks.isNotEmpty
+        ? _cachedBooks
+        : await widget.repository.loadBooksIndex();
+    final details = await Future.wait(books.map(widget.repository.loadBook));
+    final byId = <String, Problem>{};
+    for (final b in details) {
+      for (final p in b.allProblems) {
+        if (dueIds.contains(p.id)) byId[p.id] = p;
+      }
+    }
+    final queue = widget.progress
+        .dueProblemIds()
+        .map((id) => byId[id])
+        .whereType<Problem>()
+        .toList();
+    if (!mounted || queue.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ProblemScreen(
+          bookTitle: '今日 FSRS 复习队列',
+          problems: queue,
+          initialIndex: 0,
+          repository: widget.repository,
+          progress: widget.progress,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openAnalytics() async {
+    final books = _cachedBooks.isNotEmpty
+        ? _cachedBooks
+        : await widget.repository.loadBooksIndex();
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AnalyticsScreen(
+          books: books,
+          repository: widget.repository,
+          progress: widget.progress,
+        ),
+      ),
+    );
   }
 
   @override
@@ -38,6 +102,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('物理学考研竞赛做题'),
         actions: [
+          IconButton(
+            tooltip: '学习分析与复习计划',
+            onPressed: _openAnalytics,
+            icon: const Icon(Icons.analytics_outlined),
+          ),
           IconButton(
             tooltip: widget.isDark ? '切换浅色' : '切换深色',
             onPressed: widget.onToggleTheme,
@@ -67,12 +136,49 @@ class _HomeScreenState extends State<HomeScreen> {
           return AnimatedBuilder(
             animation: widget.progress,
             builder: (context, _) {
+              final dueCount = widget.progress.dueProblemIds().length;
               return ListView.separated(
                 padding: const EdgeInsets.all(16),
-                itemCount: books.length,
+                itemCount: books.length + 1,
                 separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (context, i) {
-                  final b = books[i];
+                itemBuilder: (context, idx) {
+                  if (idx == 0) {
+                    return Card(
+                      color: dueCount > 0
+                          ? Theme.of(context).colorScheme.primaryContainer
+                          : Theme.of(context).colorScheme.surfaceContainerLow,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: dueCount > 0
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.outlineVariant,
+                          child: const Icon(
+                            Icons.event_repeat,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                        title: Text(
+                          dueCount > 0
+                              ? '今日待复习 · $dueCount 题'
+                              : '今日暂无待复习题目',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text(
+                          dueCount > 0
+                              ? '基于 FSRS 记忆曲线排期，点击立即复习'
+                              : '标记题目「不会 / 模糊 / 掌握」后自动排期复习',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        trailing: FilledButton.tonal(
+                          onPressed: _openAnalytics,
+                          child: const Text('分析'),
+                        ),
+                        onTap: _openReviewQueue,
+                      ),
+                    );
+                  }
+                  final b = books[idx - 1];
                   final mastered = widget.progress.masteredCountForBook(b.id);
                   final wrong = widget.progress.wrongCountForBook(b.id);
                   final bookmarks = widget.progress.bookmarkCountForBook(b.id);

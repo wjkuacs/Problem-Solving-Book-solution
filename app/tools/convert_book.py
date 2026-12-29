@@ -172,6 +172,23 @@ def make_plain_preview(tex: str, max_len: int = 72) -> str:
     return s
 
 
+def expand_chapter_inputs(raw: str, book_dir: pathlib.Path, depth: int = 0) -> str:
+    """Recursively expand nested \\input{chapters/...} inside a chapter file."""
+    if depth > 4:
+        return raw
+
+    def repl(m: re.Match[str]) -> str:
+        rel = m.group(1)
+        if not rel.endswith(".tex"):
+            rel += ".tex"
+        sub = book_dir / rel
+        if sub.exists():
+            return "\n" + expand_chapter_inputs(sub.read_text(encoding="utf-8"), book_dir, depth + 1) + "\n"
+        return m.group(0)
+
+    return re.sub(r"\\(?:input|include)\{(chapters/[^}]+)\}", repl, raw)
+
+
 def parse_book_tex(
     book_dir: pathlib.Path, book_id: str
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
@@ -185,7 +202,7 @@ def parse_book_tex(
     global_idx = 0
 
     for ch_file in chapter_files:
-        raw = ch_file.read_text(encoding="utf-8")
+        raw = expand_chapter_inputs(ch_file.read_text(encoding="utf-8"), book_dir)
         # Remove full-line LaTeX comments while preserving escaped \%
         lines = []
         for ln in raw.splitlines():
@@ -255,20 +272,37 @@ def parse_book_tex(
             prob_body_raw = text[body_start:body_end].strip()
             after_prob = body_end + len(end_prob_tag)
 
-            # Check immediately following \begin{solution}...\end{solution}
+            # Support both styles:
+            # 1) \begin{solution}...\end{solution} nested INSIDE \begin{problem}...\end{problem}
+            # 2) \begin{solution}...\end{solution} immediately AFTER \end{problem}
             sol_body_raw = ""
-            sol_open = re.match(r"\s*\\begin\{solution\}", text[after_prob:])
-            if sol_open:
-                sol_start = after_prob + sol_open.end()
+            nested_sol = re.search(r"\\begin\{solution\}", prob_body_raw)
+            if nested_sol:
                 end_sol_tag = r"\end{solution}"
-                sol_end = text.find(end_sol_tag, sol_start)
-                if sol_end != -1:
-                    sol_body_raw = text[sol_start:sol_end].strip()
-                    pos = sol_end + len(end_sol_tag)
+                n_start = nested_sol.end()
+                n_end = prob_body_raw.find(end_sol_tag, n_start)
+                if n_end != -1:
+                    sol_body_raw = prob_body_raw[n_start:n_end].strip()
+                    prob_body_raw = (
+                        prob_body_raw[: nested_sol.start()]
+                        + prob_body_raw[n_end + len(end_sol_tag) :]
+                    ).strip()
+                    pos = after_prob
                 else:
                     pos = after_prob
             else:
-                pos = after_prob
+                sol_open = re.match(r"\s*\\begin\{solution\}", text[after_prob:])
+                if sol_open:
+                    sol_start = after_prob + sol_open.end()
+                    end_sol_tag = r"\end{solution}"
+                    sol_end = text.find(end_sol_tag, sol_start)
+                    if sol_end != -1:
+                        sol_body_raw = text[sol_start:sol_end].strip()
+                        pos = sol_end + len(end_sol_tag)
+                    else:
+                        pos = after_prob
+                else:
+                    pos = after_prob
 
             prob_body_with_figs, prob_figs = extract_figures_and_replace(
                 prob_body_raw, book_id, used_figs

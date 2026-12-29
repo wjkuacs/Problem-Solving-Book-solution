@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="122.15pt" height="141.39pt" viewBox="0 0 122.15 141.39" version="1.2">
+<defs>
+<g>
+<symbol overflow="visible" id="glyph0-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="glyph0-1">
+<path style="stroke:none;" d="M 7.71875 -4.546875 C 7.71875 -6.21875 6.609375 -7.34375 5.046875 -7.34375 C 2.796875 -7.34375 0.515625 -4.984375 0.515625 -2.546875 C 0.515625 -0.828125 1.671875 0.234375 3.171875 0.234375 C 5.390625 0.234375 7.71875 -2.046875 7.71875 -4.546875 Z M 3.234375 -0.046875 C 2.203125 -0.046875 1.484375 -0.890625 1.484375 -2.265625 C 1.484375 -2.71875 1.625 -4.234375 2.421875 -5.46875 C 3.140625 -6.546875 4.171875 -7.09375 4.984375 -7.09375 C 5.84375 -7.09375 6.78125 -6.5 6.78125 -4.953125 C 6.78125 -4.203125 6.5 -2.578125 5.46875 -1.296875 C 4.96875 -0.65625 4.109375 -0.046875 3.234375 -0.046875 Z M 3.234375 -0.046875 "/>
+</symbol>
+</g>
+<clipPath id="clip1">
+  <path d="M 0 12 L 121.304688 12 L 121.304688 140.597656 L 0 140.597656 Z M 0 12 "/>
+</clipPath>
+<clipPath id="clip2">
+  <path d="M 39 0.1875 L 86 0.1875 L 86 21 L 39 21 Z M 39 0.1875 "/>
+</clipPath>
+<clipPath id="clip3">
+  <path d="M 36 0.1875 L 64 0.1875 L 64 21 L 36 21 Z M 36 0.1875 "/>
+</clipPath>
+</defs>
+<g id="surface1">
+<g clip-path="url(#clip1)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 56.694895 -0.00168226 C 56.694895 31.312372 31.312457 56.69481 -0.00159737 56.69481 C -31.311718 56.69481 -56.694156 31.312372 -56.694156 -0.00168226 C -56.694156 -31.311803 -31.311718 -56.694241 -0.00159737 -56.694241 C 31.312457 -56.694241 56.694895 -31.311803 56.694895 -0.00168226 Z M 56.694895 -0.00168226 " transform="matrix(0.993089,0,0,-0.993089,60.65393,79.943642)"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 62.136719 79.945312 C 62.136719 79.125 61.472656 78.460938 60.652344 78.460938 C 59.835938 78.460938 59.167969 79.125 59.167969 79.945312 C 59.167969 80.761719 59.835938 81.429688 60.652344 81.429688 C 61.472656 81.429688 62.136719 80.761719 62.136719 79.945312 Z M 62.136719 79.945312 "/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#glyph0-1" x="45.723824" y="83.506847"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.670412 -0.00168226 L 38.408369 -0.00168226 " transform="matrix(0.993089,0,0,-0.993089,60.65393,79.943642)"/>
+<path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.441217 -0.00168226 L 1.287512 1.571691 L 2.664214 -0.00168226 L 1.287512 -1.571122 Z M 5.441217 -0.00168226 " transform="matrix(0.993089,0,0,-0.993089,96.350291,79.943642)"/>
+<g clip-path="url(#clip2)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 14.174492 70.866967 C 6.602635 75.23701 -2.487527 75.834892 -10.476327 72.656678 " transform="matrix(0.993089,0,0,-0.993089,60.65393,79.943642)"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 47.59375 9.082031 L 51.988281 8.710938 L 50.082031 7.894531 L 50.644531 5.898438 Z M 47.59375 9.082031 "/>
+<g clip-path="url(#clip3)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.442681 0.00024089 L 1.287933 1.569323 L 2.666186 0.000444591 L 1.289085 -1.569603 Z M 5.442681 0.00024089 " transform="matrix(-0.896164,0.427763,0.427763,0.896164,52.471181,6.753636)"/>
+</g>
+</g>
+</svg>

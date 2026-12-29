@@ -1,7 +1,7 @@
 name: physics_problem_book
 description: 物理与数学做题本刷题 App（离线 LaTeX + KaTeX + TikZ SVG）
 publish_to: "none"
-version: 0.1.2+3
+version: 0.2.0+4
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -27,6 +27,8 @@ flutter:
     - assets/data/
     - assets/figures/landau_mechanics/
     - assets/figures/gao_classical_mechanics/
+    - assets/figures/shuyousheng_mechanics/
+    - assets/branding/
     - assets/web/
     - assets/web/katex/
     - assets/web/katex/fonts/

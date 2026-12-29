@@ -21,6 +21,17 @@
       "problemCount": 329,
       "solvedCount": 329,
       "figureCount": 60
+    },
+    {
+      "id": "shuyousheng_mechanics",
+      "title": "舒幼生《力学》（校订版）",
+      "author": "舒幼生",
+      "subtitle": "第 1–8 章及数学附录 · 例题与章末习题",
+      "asset": "assets/data/shuyousheng_mechanics.json",
+      "chapterCount": 9,
+      "problemCount": 542,
+      "solvedCount": 542,
+      "figureCount": 247
     }
   ]
 }

@@ -248,11 +248,27 @@ class _ProblemScreenState extends State<ProblemScreen> {
                                   ? const {}
                                   : {status},
                               emptySelectionAllowed: true,
-                              onSelectionChanged: (sel) {
+                              onSelectionChanged: (sel) async {
                                 final next = sel.isEmpty
                                     ? PracticeStatus.unattempted
                                     : sel.first;
-                                widget.progress.setStatus(p.id, next);
+                                await widget.progress.setStatus(p.id, next);
+                                if (!mounted ||
+                                    next == PracticeStatus.unattempted) {
+                                  return;
+                                }
+                                final hint =
+                                    widget.progress.formatNextReview(p.id);
+                                if (hint.isEmpty) return;
+                                final messenger = ScaffoldMessenger.of(context);
+                                messenger.hideCurrentSnackBar();
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    content: Text('${next.label} · $hint'),
+                                    duration: const Duration(seconds: 2),
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
                               },
                             ),
                           ),
