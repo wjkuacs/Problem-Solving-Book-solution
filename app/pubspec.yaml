@@ -1,7 +1,7 @@
 name: physics_problem_book
 description: 物理与数学做题本刷题 App（离线 LaTeX + KaTeX + TikZ SVG）
 publish_to: "none"
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -13,6 +13,7 @@ dependencies:
   shared_preferences: ^2.3.2
   webview_flutter: ^4.10.0
   perfect_freehand: ^2.3.1
+  ffi: ^2.1.3
 
 dev_dependencies:
   flutter_test:

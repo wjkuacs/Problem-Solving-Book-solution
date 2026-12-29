@@ -11,10 +11,10 @@ import 'package:flutter/gestures.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
     show KeyDownEvent, LogicalKeyboardKey, MethodChannel;
-import 'package:perfect_freehand/perfect_freehand.dart';
 
 import '../models/book.dart';
 import '../services/progress_store.dart';
+import '../services/rust_core.dart';
 import '../widgets/tex_webview.dart';
 
 class _StrokePoint {
@@ -30,12 +30,43 @@ class _Stroke {
     required this.colorValue,
     required this.width,
     this.isEraser = false,
-  });
+  }) {
+    recomputeBounds();
+  }
 
-  final List<_StrokePoint> points;
+  List<_StrokePoint> points;
   final int colorValue;
   final double width;
   final bool isEraser;
+
+  double minX = 0, minY = 0, maxX = 0, maxY = 0;
+
+  void recomputeBounds() {
+    if (points.isEmpty) {
+      minX = minY = maxX = maxY = 0;
+      return;
+    }
+    final pad = width * 2.0 + 4.0;
+    double x0 = points.first.x, x1 = x0;
+    double y0 = points.first.y, y1 = y0;
+    for (int i = 1; i < points.length; i++) {
+      final p = points[i];
+      if (p.x < x0) x0 = p.x;
+      if (p.x > x1) x1 = p.x;
+      if (p.y < y0) y0 = p.y;
+      if (p.y > y1) y1 = p.y;
+    }
+    minX = x0 - pad;
+    minY = y0 - pad;
+    maxX = x1 + pad;
+    maxY = y1 + pad;
+  }
+
+  void simplifyWithRust({double epsilon = 0.08}) {
+    // Keep exact handwritten points for small math/physics symbols;
+    // only recompute bounding box for Rust viewport culling.
+    recomputeBounds();
+  }
 
   Map<String, dynamic> toJson() {
     final coords = <double>[];
@@ -120,6 +151,12 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
   double _width = 2.8;
   bool _isEraser = false;
   _PaperStyle _paperStyle = _PaperStyle.grid;
+
+  // Floating toolbar state (draggable + collapsible circle + hideable)
+  bool _toolbarVisible = true;
+  bool _toolbarCollapsed = false;
+  Offset _toolbarPos = const Offset(16, 16);
+  bool _toolbarPosInitialized = false;
 
   // Stylus & palm-rejection state
   static const _stylusChannel =
@@ -360,6 +397,7 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
       setState(() {
         _current!.points
             .add(_StrokePoint(pt.dx, pt.dy, _normalizePressure(e)));
+        _current!.recomputeBounds();
       });
       return;
     }
@@ -431,6 +469,7 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
       if (_isStylusEvent(e)) {
         _lastStylusUpAt = DateTime.now();
       }
+      _current?.simplifyWithRust();
       _activeDrawingPointer = null;
       _current = null;
       _persist();
@@ -568,6 +607,16 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
           ),
           IconButton(
             visualDensity: VisualDensity.compact,
+            tooltip: _toolbarVisible ? '隐藏工具栏' : '显示工具栏',
+            onPressed: () =>
+                setState(() => _toolbarVisible = !_toolbarVisible),
+            icon: Icon(
+              _toolbarVisible ? Icons.palette : Icons.palette_outlined,
+              size: 20,
+            ),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
             tooltip: '切换底纹',
             onPressed: _cyclePaperStyle,
             icon: Icon(paperIcon, size: 20),
@@ -602,6 +651,26 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                   300.0,
                   math.min(constraints.maxWidth - 24.0, 900.0),
                 );
+                if (!_toolbarPosInitialized) {
+                  _toolbarPos = Offset(
+                    16,
+                    math.max(16.0, constraints.maxHeight - 68.0),
+                  );
+                  _toolbarPosInitialized = true;
+                }
+                final clampedX = _toolbarPos.dx
+                    .clamp(
+                      8.0,
+                      math.max(8.0,
+                          constraints.maxWidth - (_toolbarCollapsed ? 56.0 : 280.0)),
+                    )
+                    .toDouble();
+                final clampedY = _toolbarPos.dy
+                    .clamp(
+                      8.0,
+                      math.max(8.0, constraints.maxHeight - 56.0),
+                    )
+                    .toDouble();
                 return ClipRect(
                   child: Stack(
                     fit: StackFit.expand,
@@ -668,7 +737,7 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                             ),
                           ),
                         ),
-                      // Layer 3: Full-screen ink layer ON TOP (disabled in browseMode so finger can scroll the card directly)
+                      // Layer 3: Full-screen ink layer ON TOP (uses saveLayer + BlendMode.clear so eraser ONLY erases ink!)
                       IgnorePointer(
                         ignoring: _browseMode,
                         child: Focus(
@@ -701,7 +770,6 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                             child: CustomPaint(
                               painter: _StrokesPainter(
                                 strokes: _strokes,
-                                paperBg: paperBg,
                                 scale: _scale,
                                 pan: _pan,
                               ),
@@ -709,64 +777,182 @@ class _ScratchpadScreenState extends State<ScratchpadScreen> {
                           ),
                         ),
                       ),
+                      // Layer 4: Draggable, collapsible, hideable floating toolbar
+                      if (_toolbarVisible)
+                        Positioned(
+                          left: clampedX,
+                          top: clampedY,
+                          child: GestureDetector(
+                            onPanUpdate: (d) {
+                              setState(() {
+                                _toolbarPos = Offset(
+                                  (_toolbarPos.dx + d.delta.dx).clamp(
+                                    8.0,
+                                    math.max(8.0, constraints.maxWidth - 52.0),
+                                  ),
+                                  (_toolbarPos.dy + d.delta.dy).clamp(
+                                    8.0,
+                                    math.max(8.0, constraints.maxHeight - 52.0),
+                                  ),
+                                );
+                              });
+                            },
+                            child: _toolbarCollapsed
+                                ? Material(
+                                    elevation: 6,
+                                    shape: const CircleBorder(),
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surface
+                                        .withOpacity(0.95),
+                                    child: InkWell(
+                                      customBorder: const CircleBorder(),
+                                      onTap: () => setState(
+                                          () => _toolbarCollapsed = false),
+                                      child: Container(
+                                        width: 48,
+                                        height: 48,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: _isEraser
+                                                ? Theme.of(context)
+                                                    .colorScheme
+                                                    .primary
+                                                : _color,
+                                            width: 2.5,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          _isEraser
+                                              ? Icons.cleaning_services_outlined
+                                              : _browseMode
+                                                  ? Icons.pan_tool_alt_outlined
+                                                  : Icons.edit,
+                                          size: 22,
+                                          color: _isEraser
+                                              ? Theme.of(context)
+                                                  .colorScheme
+                                                  .primary
+                                              : _color,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : Material(
+                                    elevation: 6,
+                                    borderRadius: BorderRadius.circular(28),
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surface
+                                        .withOpacity(0.95),
+                                    child: Container(
+                                      constraints: BoxConstraints(
+                                        maxWidth: math.max(
+                                            260.0, constraints.maxWidth - 20.0),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 4),
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 2),
+                                              child: Icon(
+                                                Icons.drag_indicator,
+                                                size: 18,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                            ),
+                                            FilterChip(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              avatar: Icon(
+                                                _browseMode
+                                                    ? Icons
+                                                        .pan_tool_alt_outlined
+                                                    : Icons.edit,
+                                                size: 15,
+                                              ),
+                                              label: Text(
+                                                  _browseMode ? '浏览' : '书写'),
+                                              selected: _browseMode,
+                                              onSelected: (v) => setState(
+                                                  () => _browseMode = v),
+                                            ),
+                                            const SizedBox(width: 6),
+                                            FilterChip(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              avatar: Icon(
+                                                _stylusOnly
+                                                    ? Icons.edit_off_outlined
+                                                    : Icons.touch_app,
+                                                size: 15,
+                                              ),
+                                              label: Text(
+                                                  _stylusOnly ? '防误触' : '手指'),
+                                              selected: _stylusOnly,
+                                              onSelected: (v) => setState(
+                                                  () => _stylusOnly = v),
+                                            ),
+                                            const SizedBox(width: 8),
+                                            _colorDot(isDark
+                                                ? Colors.white
+                                                : const Color(0xFF1E293B)),
+                                            _colorDot(const Color(0xFF1D4ED8)),
+                                            _colorDot(const Color(0xFFDC2626)),
+                                            _colorDot(const Color(0xFF059669)),
+                                            const SizedBox(width: 4),
+                                            _widthButton('细', 1.8),
+                                            _widthButton('中', 2.8),
+                                            _widthButton('粗', 4.5),
+                                            const SizedBox(width: 4),
+                                            FilterChip(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              label: const Text('橡皮'),
+                                              selected: _isEraser,
+                                              onSelected: (v) =>
+                                                  setState(() => _isEraser = v),
+                                            ),
+                                            IconButton(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              tooltip: '收起为圆圈',
+                                              onPressed: () => setState(() =>
+                                                  _toolbarCollapsed = true),
+                                              icon: const Icon(
+                                                  Icons.close_fullscreen,
+                                                  size: 18),
+                                            ),
+                                            IconButton(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              tooltip: '隐藏工具栏',
+                                              onPressed: () => setState(() =>
+                                                  _toolbarVisible = false),
+                                              icon: const Icon(
+                                                  Icons.visibility_off_outlined,
+                                                  size: 18),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                          ),
+                        ),
                     ],
                   ),
                 );
               },
-            ),
-          ),
-          // Bottom stylus toolbar
-          Material(
-            elevation: 4,
-            color: Theme.of(context).colorScheme.surface,
-            child: SafeArea(
-              top: false,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                child: Row(
-                  children: [
-                    FilterChip(
-                      visualDensity: VisualDensity.compact,
-                      avatar: Icon(
-                        _browseMode ? Icons.pan_tool_alt_outlined : Icons.edit,
-                        size: 15,
-                      ),
-                      label: Text(_browseMode ? '浏览滑动' : '书写'),
-                      selected: _browseMode,
-                      onSelected: (v) => setState(() => _browseMode = v),
-                    ),
-                    const SizedBox(width: 8),
-                    FilterChip(
-                      visualDensity: VisualDensity.compact,
-                      avatar: Icon(
-                        _stylusOnly ? Icons.edit_off_outlined : Icons.touch_app,
-                        size: 15,
-                      ),
-                      label: Text(_stylusOnly ? '防误触' : '手指'),
-                      selected: _stylusOnly,
-                      onSelected: (v) => setState(() => _stylusOnly = v),
-                    ),
-                    const SizedBox(width: 10),
-                    _colorDot(isDark ? Colors.white : const Color(0xFF1E293B)),
-                    _colorDot(const Color(0xFF1D4ED8)),
-                    _colorDot(const Color(0xFFDC2626)),
-                    _colorDot(const Color(0xFF059669)),
-                    const SizedBox(width: 6),
-                    _widthButton('细', 1.8),
-                    _widthButton('中', 2.8),
-                    _widthButton('粗', 4.5),
-                    const SizedBox(width: 6),
-                    FilterChip(
-                      visualDensity: VisualDensity.compact,
-                      label: const Text('橡皮'),
-                      selected: _isEraser,
-                      onSelected: (v) => setState(() => _isEraser = v),
-                    ),
-                  ],
-                ),
-              ),
             ),
           ),
         ],
@@ -888,62 +1074,93 @@ class _PaperBackgroundPainter extends CustomPainter {
 class _StrokesPainter extends CustomPainter {
   _StrokesPainter({
     required this.strokes,
-    required this.paperBg,
     required this.scale,
     required this.pan,
   });
 
   final List<_Stroke> strokes;
-  final Color paperBg;
   final double scale;
   final Offset pan;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.save();
+    // Compute visible viewport bounds in canvas coordinates and cull via Rust core
+    final vpMinX = -pan.dx / scale;
+    final vpMinY = -pan.dy / scale;
+    final vpMaxX = vpMinX + size.width / scale;
+    final vpMaxY = vpMinY + size.height / scale;
+
+    List<int> visibleIndices;
+    if (strokes.length > 16) {
+      final flatBoxes = <double>[];
+      for (final s in strokes) {
+        flatBoxes..add(s.minX)..add(s.minY)..add(s.maxX)..add(s.maxY);
+      }
+      visibleIndices = RustCore.instance.cullVisibleStrokes(
+        flatBoxes,
+        strokes.length,
+        vpMinX,
+        vpMinY,
+        vpMaxX,
+        vpMaxY,
+      );
+    } else {
+      visibleIndices = List<int>.generate(strokes.length, (i) => i);
+    }
+
+    // Isolate the ink layer with saveLayer so BlendMode.clear ONLY erases ink strokes,
+    // never erasing the paper grid lines or the embedded problem card underneath!
+    canvas.saveLayer(Offset.zero & size, Paint());
     canvas.translate(pan.dx, pan.dy);
     canvas.scale(scale);
 
-    for (final s in strokes) {
+    for (final idx in visibleIndices) {
+      final s = strokes[idx];
       if (s.points.isEmpty) continue;
-      final paint = Paint()
-        ..color = s.isEraser ? paperBg : Color(s.colorValue)
-        ..style = PaintingStyle.fill
-        ..isAntiAlias = true;
+      final blend = s.isEraser ? BlendMode.clear : BlendMode.srcOver;
+      final color = s.isEraser ? const Color(0xFF000000) : Color(s.colorValue);
 
       if (s.points.length == 1) {
         final pt = s.points.first;
-        final r = math.max(0.8, s.width * pt.pressure);
-        canvas.drawCircle(Offset(pt.x, pt.y), r, paint);
+        canvas.drawCircle(
+          Offset(pt.x, pt.y),
+          s.width / 2,
+          Paint()
+            ..color = color
+            ..blendMode = blend
+            ..style = PaintingStyle.fill
+            ..isAntiAlias = true,
+        );
         continue;
       }
 
-      final outline = getStroke(
-        s.points
-            .map((pt) => PointVector(pt.x, pt.y, pt.pressure))
-            .toList(growable: false),
-        options: StrokeOptions(
-          size: s.width * 1.6,
-          thinning: s.isEraser ? 0.0 : 0.45,
-          smoothing: 0.6,
-          streamline: 0.5,
-          simulatePressure: false,
-        ),
-      );
+      // Crisp uniform monoline pen (zero taper / zero 笔锋 / exact fidelity for math symbols)
+      final paint = Paint()
+        ..color = color
+        ..blendMode = blend
+        ..strokeWidth = s.width
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke
+        ..isAntiAlias = true;
 
-      if (outline.isEmpty) continue;
-      final path = Path()..moveTo(outline.first.dx, outline.first.dy);
-      for (int i = 0; i < outline.length - 1; i++) {
-        final p0 = outline[i];
-        final p1 = outline[i + 1];
-        path.quadraticBezierTo(
-          p0.dx,
-          p0.dy,
-          (p0.dx + p1.dx) / 2,
-          (p0.dy + p1.dy) / 2,
-        );
+      final pts = s.points;
+      final path = Path()..moveTo(pts.first.x, pts.first.y);
+      if (pts.length == 2) {
+        path.lineTo(pts[1].x, pts[1].y);
+      } else {
+        for (int i = 1; i < pts.length - 1; i++) {
+          final p0 = pts[i];
+          final p1 = pts[i + 1];
+          path.quadraticBezierTo(
+            p0.x,
+            p0.y,
+            (p0.x + p1.x) / 2,
+            (p0.y + p1.y) / 2,
+          );
+        }
+        path.lineTo(pts.last.x, pts.last.y);
       }
-      path.close();
       canvas.drawPath(path, paint);
     }
 

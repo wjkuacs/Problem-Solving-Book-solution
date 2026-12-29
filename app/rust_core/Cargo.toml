@@ -1,0 +1,15 @@
+[package]
+name = "rust_core"
+version = "0.1.0"
+edition = "2021"
+description = "Compute-heavy infinite canvas stroke engine (culling, hit-testing, RDP simplification) for Physics Problem Book app"
+
+[lib]
+name = "rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
