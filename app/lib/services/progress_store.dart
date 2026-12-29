@@ -6,6 +6,32 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/book.dart';
 import 'fsrs_scheduler.dart';
 
+class HomeShelf {
+  HomeShelf({
+    required this.id,
+    required this.name,
+    required this.bookIds,
+  });
+
+  final String id;
+  String name;
+  final List<String> bookIds;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'bookIds': bookIds,
+      };
+
+  static HomeShelf fromJson(Map<String, dynamic> json) => HomeShelf(
+        id: json['id'] as String,
+        name: (json['name'] ?? '未命名分区') as String,
+        bookIds: (json['bookIds'] as List<dynamic>? ?? [])
+            .map((e) => e.toString())
+            .toList(),
+      );
+}
+
 class ProgressStore extends ChangeNotifier {
   static const _statusKey = 'problem_status_v1';
   static const _bookmarkKey = 'problem_bookmarks_v1';
@@ -13,12 +39,15 @@ class ProgressStore extends ChangeNotifier {
   static const _scratchIndexKey = 'problem_scratch_index_v1';
   static const _scratchPrefix = 'scratch_v1_';
   static const _reviewKey = 'problem_fsrs_v1';
+  static const _shelvesKey = 'home_shelves_v1';
 
   final Map<String, PracticeStatus> _statuses = {};
   final Set<String> _bookmarks = {};
   final Map<String, String> _notes = {};
   final Set<String> _hasScratch = {};
   final Map<String, ReviewState> _reviewStates = {};
+  final List<HomeShelf> _shelves = [];
+  bool _shelvesInitialized = false;
 
   SharedPreferences? _prefs;
   bool _loaded = false;
@@ -66,8 +95,93 @@ class ProgressStore extends ChangeNotifier {
       });
     }
 
+    final shelvesJson = _prefs?.getString(_shelvesKey);
+    if (shelvesJson != null && shelvesJson.isNotEmpty) {
+      final decoded = jsonDecode(shelvesJson) as List<dynamic>;
+      _shelves
+        ..clear()
+        ..addAll(decoded
+            .map((e) => HomeShelf.fromJson(e as Map<String, dynamic>)));
+      _shelvesInitialized = true;
+    }
+
     _loaded = true;
     notifyListeners();
+  }
+
+  List<HomeShelf> get shelves => List.unmodifiable(_shelves);
+
+  /// Ensures first-time users start with one shelf containing all currently installed books.
+  Future<void> ensureShelvesInitialized(List<String> allBookIds) async {
+    if (_shelvesInitialized) return;
+    _shelvesInitialized = true;
+    _shelves
+      ..clear()
+      ..add(HomeShelf(
+        id: 'default',
+        name: '我的做题本',
+        bookIds: List<String>.from(allBookIds),
+      ));
+    await _persistShelves();
+    notifyListeners();
+  }
+
+  String? shelfIdOfBook(String bookId) {
+    for (final s in _shelves) {
+      if (s.bookIds.contains(bookId)) return s.id;
+    }
+    return null;
+  }
+
+  bool isBookOnHome(String bookId) => shelfIdOfBook(bookId) != null;
+
+  Future<void> createShelf(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final id = 'shelf_${DateTime.now().microsecondsSinceEpoch}';
+    _shelves.add(HomeShelf(id: id, name: trimmed, bookIds: []));
+    await _persistShelves();
+    notifyListeners();
+  }
+
+  Future<void> renameShelf(String shelfId, String newName) async {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty) return;
+    for (final s in _shelves) {
+      if (s.id == shelfId) {
+        s.name = trimmed;
+        break;
+      }
+    }
+    await _persistShelves();
+    notifyListeners();
+  }
+
+  Future<void> deleteShelf(String shelfId) async {
+    _shelves.removeWhere((s) => s.id == shelfId);
+    await _persistShelves();
+    notifyListeners();
+  }
+
+  Future<void> moveBookToShelf(String bookId, String? targetShelfId) async {
+    for (final s in _shelves) {
+      s.bookIds.remove(bookId);
+    }
+    if (targetShelfId != null) {
+      for (final s in _shelves) {
+        if (s.id == targetShelfId) {
+          s.bookIds.add(bookId);
+          break;
+        }
+      }
+    }
+    await _persistShelves();
+    notifyListeners();
+  }
+
+  Future<void> _persistShelves() async {
+    final encoded = jsonEncode(_shelves.map((s) => s.toJson()).toList());
+    await _prefs?.setString(_shelvesKey, encoded);
   }
 
   PracticeStatus statusOf(String problemId) =>
