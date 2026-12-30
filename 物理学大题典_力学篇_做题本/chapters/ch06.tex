@@ -1,0 +1,2384 @@
+\chapter{质点系动力学}
+
+\section{质点系的动量定理和动量守恒定律}
+
+\begin{problem}{6.1.1}
+求由抛物线 $y = x^2$ 和直线 $y = a$ 围成的区域形状的均质薄板的质心.
+\end{problem}
+\begin{solution}
+设均质薄板的面密度为 $\sigma$。由于抛物线 $y = x^2$ 与直线 $y = a$（$a > 0$）围成的区域关于 $y$ 轴对称，故质心的横坐标为
+\[
+x_{\mathrm{c}} = 0.
+\]
+两曲线的交点为 $x = \pm \sqrt{a}$。取 $x \sim x + \dd x$ 的竖直窄条作为质元，其面积为 $\dd A = (a - x^2)\dd x$，质量为 $\dd m = \sigma (a - x^2)\dd x$，该窄条质心的纵坐标为
+\[
+y(x) = \frac{x^2 + a}{2} = a - \frac{1}{2}(a - x^2).
+\]
+因此薄板质心的纵坐标为
+\[
+\begin{aligned}
+y_{\mathrm{c}} &= \frac{\int_{-\sqrt{a}}^{\sqrt{a}} \sigma \cdot \frac{1}{2}(a + x^2)(a - x^2)\dd x}{\int_{-\sqrt{a}}^{\sqrt{a}} \sigma (a - x^2)\dd x} \\
+&= \frac{\int_{0}^{\sqrt{a}} (a^2 - x^4)\dd x}{2\int_{0}^{\sqrt{a}} (a - x^2)\dd x} \\
+&= \frac{\left(a^2 x - \frac{1}{5}x^5\right)\Big|_{0}^{\sqrt{a}}}{2\left(ax - \frac{1}{3}x^3\right)\Big|_{0}^{\sqrt{a}}} = \frac{\frac{4}{5}a^{5/2}}{\frac{4}{3}a^{3/2}} = \frac{3}{5}a.
+\end{aligned}
+\]
+故均质薄板的质心坐标为
+\[
+\boxed{(x_{\mathrm{c}}, y_{\mathrm{c}}) = \left(0,\ \frac{3}{5}a\right).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.2}
+求由四个平面: x=0, y=0, z=0 和 $4x+2y+z=8$ 为边界的均质实心体的质心。
+\end{problem}
+\begin{solution}
+该均质实心体为第一卦限内由坐标平面 $x=0$、$y=0$、$z=0$ 及平面 $4x + 2y + z = 8$ 围成的四面体，它在三个坐标轴上的截距分别为 $x_0 = 2$、$y_0 = 4$、$z_0 = 8$。
+
+设实心体密度为 $\rho$（常量），其体积为
+\[
+V = \frac{1}{6} x_0 y_0 z_0 = \frac{1}{6}\times 2 \times 4 \times 8 = \frac{32}{3}.
+\]
+(1) 求 $x_{\mathrm{c}}$：用平行于 $yz$ 面的平面 $x = x'$ 截此四面体，截面为直角三角形，其直角边边界为 $y = 0$、$z = 0$ 及 $2y + z = 8 - 4x'$，直角边长分别为 $4 - 2x'$ 与 $8 - 4x'$。故 $x' \sim x' + \dd x'$ 薄片的体积元为
+\[
+\dd V_x = \frac{1}{2}(4 - 2x')(8 - 4x')\dd x' = 4(2 - x')^2 \dd x'.
+\]
+因此
+\[
+\begin{aligned}
+x_{\mathrm{c}} &= \frac{1}{V}\int_{0}^{2} x'\,4(2 - x')^2 \dd x' \\
+&= \frac{3}{32}\times 4\int_{0}^{2} (4x' - 4x'^2 + x'^3)\dd x' \\
+&= \frac{3}{8}\left[2x'^2 - \frac{4}{3}x'^3 + \frac{1}{4}x'^4\right]_{0}^{2} = \frac{3}{8}\left(8 - \frac{32}{3} + 4\right) = \frac{1}{2}.
+\end{aligned}
+\]
+
+(2) 求 $y_{\mathrm{c}}$：同理，用平面 $y = y'$ 截此四面体，截面直角边边界为 $x = 0$、$z = 0$ 及 $4x + z = 8 - 2y'$，直角边长为 $2 - \frac{1}{2}y'$ 与 $8 - 2y'$，薄片体积元为
+\[
+\dd V_y = \frac{1}{2}\left(2 - \frac{1}{2}y'\right)(8 - 2y')\dd y' = \frac{1}{2}(4 - y')^2 \dd y'.
+\]
+因此
+\[
+\begin{aligned}
+y_{\mathrm{c}} &= \frac{1}{V}\int_{0}^{4} y'\,\frac{1}{2}(4 - y')^2 \dd y' \\
+&= \frac{3}{64}\left[8y'^2 - \frac{8}{3}y'^3 + \frac{1}{4}y'^4\right]_{0}^{4} = \frac{3}{64}\left(128 - \frac{512}{3} + 64\right) = 1.
+\end{aligned}
+\]
+
+(3) 求 $z_{\mathrm{c}}$：用平面 $z = z'$ 截此四面体，截面直角边长为 $2 - \frac{1}{4}z'$ 与 $4 - \frac{1}{2}z'$，薄片体积元为
+\[
+\dd V_z = \frac{1}{2}\left(2 - \frac{1}{4}z'\right)\left(4 - \frac{1}{2}z'\right)\dd z' = \frac{1}{16}(8 - z')^2 \dd z'.
+\]
+因此
+\[
+\begin{aligned}
+z_{\mathrm{c}} &= \frac{1}{V}\int_{0}^{8} z'\,\frac{1}{16}(8 - z')^2 \dd z' \\
+&= \frac{3}{512}\left[32z'^2 - \frac{16}{3}z'^3 + \frac{1}{4}z'^4\right]_{0}^{8} = \frac{3}{512}\left(2048 - \frac{8192}{3} + 1024\right) = 2.
+\end{aligned}
+\]
+故实心体的质心坐标为
+\[
+\boxed{(x_{\mathrm{c}}, y_{\mathrm{c}}, z_{\mathrm{c}}) = \left(\frac{1}{2},\ 1,\ 2\right).}
+\]
+（注：一般地，由 $x=0$、$y=0$、$z=0$ 与 $\frac{x}{x_0}+\frac{y}{y_0}+\frac{z}{z_0}=1$ 围成的均质四面体质心位于四个顶点坐标的平均值处，即 $\left(\frac{x_0}{4},\frac{y_0}{4},\frac{z_0}{4}\right)$。）
+\end{solution}
+
+
+
+\begin{problem}{6.1.3}
+求均质的内外半径分别为 a 和 b 的半球壳的质心.
+\end{problem}
+\begin{solution}
+采用球坐标 $(r, \theta, \varphi)$，取球心为原点，半球壳的对称轴为 $z$ 轴正向（$0 \leqslant \theta \leqslant \frac{\pi}{2}$，$0 \leqslant \varphi < 2\pi$，$a \leqslant r \leqslant b$）。由对称性可知质心位于 $z$ 轴上，即
+\[
+x_{\mathrm{c}} = 0, \qquad y_{\mathrm{c}} = 0.
+\]
+设壳体密度为 $\rho$（常量），体积元对应的质量元为
+\[
+\dd m = \rho r^2 \sin\theta\,\dd r\,\dd\theta\,\dd\varphi,
+\]
+其纵坐标为 $z = r\cos\theta$。故质心纵坐标为
+\[
+\begin{aligned}
+z_{\mathrm{c}} &= \frac{\int z\,\dd m}{\int \dd m} = \frac{\int_{a}^{b} r^3\,\dd r \int_{0}^{\pi/2} \cos\theta\sin\theta\,\dd\theta \int_{0}^{2\pi} \dd\varphi}{\int_{a}^{b} r^2\,\dd r \int_{0}^{\pi/2} \sin\theta\,\dd\theta \int_{0}^{2\pi} \dd\varphi} \\
+&= \frac{\frac{1}{4}(b^4 - a^4)\cdot \frac{1}{2}\sin^2\frac{\pi}{2}\cdot 2\pi}{\frac{1}{3}(b^3 - a^3)\cdot 1 \cdot 2\pi} \\
+&= \frac{3(b^4 - a^4)}{8(b^3 - a^3)} = \frac{3(a + b)(a^2 + b^2)}{8(a^2 + ab + b^2)}.
+\end{aligned}
+\]
+检验两个极限情形：当 $a = 0$ 时，$z_{\mathrm{c}} = \frac{3}{8}b$（均质实心半球质心）；当 $a \to b$ 时，$z_{\mathrm{c}} \to \frac{1}{2}b$（均质薄半球壳质心）。
+
+故半球壳的质心坐标为
+\[
+\boxed{(x_{\mathrm{c}}, y_{\mathrm{c}}, z_{\mathrm{c}}) = \left(0,\ 0,\ \frac{3(a + b)(a^2 + b^2)}{8(a^2 + ab + b^2)}\right).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.4}
+图 6.7 所示的画有斜线的匀质薄板是由半径为 R 的大圆板挖去两个半径为 $\frac{1}{2}R$ 的完整的和不完整的小圆板形成的。两小圆的圆心 A、B 处于同一条直径上，且在圆心 O 的两侧与 O 点的距离 R 和 $\frac{R}{2}$ 处。求此薄板的质心。
+\begin{center}
+\input{figures/chapter6/fig_6_1_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+以大圆圆心 $O$ 为原点，过 $A$、$O$、$B$ 的直径为 $y$ 轴建立平面直角坐标系，设 $A(0, R)$、$B\left(0, -\frac{R}{2}\right)$。由对称性可知薄板质心的横坐标为
+\[
+x_{\mathrm{c}} = 0.
+\]
+设薄板面密度为 $\sigma$。可将完整大圆板视为由剩余斜线薄板（质量 $m$，质心 $y_{\mathrm{c}}$）、圆心在 $A$ 处被挖去的不完整小圆板（质量 $m_1$，质心 $y_{1\mathrm{c}}$）以及圆心在 $B$ 处被挖去的完整小圆板（质量 $m_2$，质心 $y_{2\mathrm{c}}$）三部分组成。
+
+(1) 求 $m_1$ 与 $y_{1\mathrm{c}}$：大圆与圆心在 $A$ 的小圆方程分别为
+\[
+x^2 + y^2 = R^2, \qquad x^2 + (y - R)^2 = \left(\frac{R}{2}\right)^2.
+\]
+两式相减得交点的纵坐标 $y^*$：
+\[
+2Ry^* - R^2 = \frac{3}{4}R^2 \implies y^* = \frac{7}{8}R.
+\]
+利用积分公式 $\int \sqrt{c^2 - u^2}\,\dd u = \frac{1}{2}\left(u\sqrt{c^2 - u^2} + c^2\arcsin\frac{u}{c}\right)$，可得
+\[
+\begin{aligned}
+m_1 &= \int_{R/2}^{7R/8} 2\sigma\sqrt{\frac{R^2}{4} - (y - R)^2}\,\dd y + \int_{7R/8}^{R} 2\sigma\sqrt{R^2 - y^2}\,\dd y \\
+&= \sigma\left[(y - R)\sqrt{\frac{R^2}{4} - (y - R)^2} + \frac{R^2}{4}\arcsin\frac{2(y - R)}{R}\right]_{R/2}^{7R/8} \\
+&\quad + \sigma\left[y\sqrt{R^2 - y^2} + R^2\arcsin\frac{y}{R}\right]_{7R/8}^{R} \\
+&= \sigma R^2\left[\frac{\pi}{8} - \frac{1}{4}\arcsin\frac{1}{4} - \frac{\sqrt{15}}{32} + \frac{\pi}{2} - \arcsin\frac{7}{8} - \frac{7\sqrt{15}}{64}\right] \\
+&\approx 0.351\,\sigma R^2.
+\end{aligned}
+\]
+其对 $x$ 轴的静矩为
+\[
+\begin{aligned}
+m_1 y_{1\mathrm{c}} &= \int_{R/2}^{7R/8} 2\sigma y\sqrt{\frac{R^2}{4} - (y - R)^2}\,\dd y + \int_{7R/8}^{R} 2\sigma y\sqrt{R^2 - y^2}\,\dd y \\
+&= 2\sigma\int_{R/2}^{7R/8} (y - R)\sqrt{\frac{R^2}{4} - (y - R)^2}\,\dd y + 2\sigma R\int_{R/2}^{7R/8} \sqrt{\frac{R^2}{4} - (y - R)^2}\,\dd y \\
+&\quad + 2\sigma\int_{7R/8}^{R} y\sqrt{R^2 - y^2}\,\dd y \\
+&= -\frac{2\sigma}{3}\left[\left(\frac{R^2}{4} - (y - R)^2\right)^{3/2}\right]_{R/2}^{7R/8} + R m_{1a} - \frac{2\sigma}{3}\left[(R^2 - y^2)^{3/2}\right]_{7R/8}^{R} \\
+&\approx 0.2690\,\sigma R^3,
+\end{aligned}
+\]
+其中 $m_{1a} \approx 0.2994\,\sigma R^2$ 为积分的第一段质量，故
+\[
+y_{1\mathrm{c}} = \frac{m_1 y_{1\mathrm{c}}}{m_1} \approx \frac{0.2690}{0.3508}R \approx 0.767\,R.
+\]
+
+(2) 圆心在 $B$ 处的完整小圆板质量及质心纵坐标为
+\[
+m_2 = \sigma\pi\left(\frac{R}{2}\right)^2 = \frac{\pi}{4}\sigma R^2 \approx 0.7854\,\sigma R^2, \qquad y_{2\mathrm{c}} = -\frac{R}{2}.
+\]
+
+(3) 剩余薄板的质量为
+\[
+m = \sigma\pi R^2 - m_1 - m_2 \approx (3.1416 - 0.3508 - 0.7854)\sigma R^2 \approx 2.005\,\sigma R^2.
+\]
+由于大圆板质心在原点（$y = 0$），由质心定义（负质量法）得
+\[
+m y_{\mathrm{c}} + m_1 y_{1\mathrm{c}} + m_2 y_{2\mathrm{c}} = 0,
+\]
+所以
+\[
+y_{\mathrm{c}} = -\frac{m_1 y_{1\mathrm{c}} + m_2 y_{2\mathrm{c}}}{m} = \frac{\frac{\pi}{8} - 0.2690}{2.0054}\,R \approx 0.062\,R.
+\]
+故此薄板的质心坐标为
+\[
+\boxed{(x_{\mathrm{c}}, y_{\mathrm{c}}) = (0,\ 0.062\,R).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.5}
+正圆锥体底面的半径为 $a$ ，今用一通过其对称轴的平面将它等分为二。证明任一半的质心和该轴的距离为 $\frac{a}{\pi}$ 。
+\begin{center}
+\input{figures/chapter6/fig_6_1_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设正圆锥体的高为 $h$，密度为 $\rho$（常量）。如图建立直角坐标系：原点取在圆锥顶点，$z$ 轴沿对称轴指向底面，$xOz$ 平面为平分圆锥的平面，$y$ 轴垂直于该剖面并指向所考察的半圆锥一侧。
+
+在距离顶点 $z \sim z + \dd z$ 处取一厚度为 $\dd z$ 的半圆形薄片作为质元，其半径为 $R(z) = \frac{a}{h}z$，质量为
+\[
+\dd m = \rho \cdot \frac{1}{2}\pi R^2(z)\,\dd z = \frac{\rho\pi a^2}{2h^2}z^2\,\dd z.
+\]
+半圆锥体的总质量为
+\[
+m = \int_{0}^{h} \frac{\rho\pi a^2}{2h^2}z^2\,\dd z = \frac{1}{6}\rho\pi a^2 h.
+\]
+利用柱坐标 $(r, \varphi, z)$（其中 $0 \leqslant r \leqslant R(z)$，$0 \leqslant \varphi \leqslant \pi$），该半圆形薄片质心的 $y$ 坐标为
+\[
+y_{\mathrm{c}}(z) = \frac{\int_{0}^{R(z)} r^2\,\dd r \int_{0}^{\pi} \sin\varphi\,\dd\varphi}{\frac{1}{2}\pi R^2(z)} = \frac{\frac{1}{3}R^3(z)\cdot 2}{\frac{1}{2}\pi R^2(z)} = \frac{4}{3\pi}R(z) = \frac{4a}{3\pi h}z.
+\]
+因此，半圆锥体质心到对称轴（$z$ 轴）的距离为（由对称性知 $x_{\mathrm{c}} = 0$）：
+\[
+\begin{aligned}
+y_{\mathrm{c}} &= \frac{1}{m}\int_{0}^{h} y_{\mathrm{c}}(z)\,\dd m = \frac{1}{\frac{1}{6}\rho\pi a^2 h}\int_{0}^{h} \left(\frac{4a}{3\pi h}z\right)\left(\frac{\rho\pi a^2}{2h^2}z^2\right)\dd z \\
+&= \frac{4a}{\pi h^4}\int_{0}^{h} z^3\,\dd z = \frac{4a}{\pi h^4}\cdot \frac{h^4}{4} = \boxed{\frac{a}{\pi}.}
+\end{aligned}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.1.6}
+证明一个均质的三角形薄板的质心与位于该三角形三个顶点有相等质量的质点系统的质心重合.
+\end{problem}
+\begin{solution}
+设三角形的三个顶点为 $A$、$B$、$C$，$BC$、$CA$、$AB$ 边的中点分别为 $D$、$E$、$F$。
+
+(1) 均质三角形薄板的质心：将薄板用一系列平行于 $BC$ 边的直线分割成无数个狭条质元。由于相似三角形的性质，每条平行于 $BC$ 的线段都被中线 $AD$ 平分，因此每个狭条质元的质心都位于中线 $AD$ 上，从而整个薄板的质心必在 $AD$ 上。同理可证，质心也必在中线 $BE$ 和 $CF$ 上。三条中线交于三角形的重心 $G$，故均质三角形薄板的质心位于重心 $G$ 处。
+
+(2) 三个等质量质点系统的质心：设顶点 $A$、$B$、$C$ 处各放一个质量为 $m$ 的质点。由质心定义，系统质心位矢为
+\[
+\bm{r}_{\mathrm{c}} = \frac{m\bm{r}_A + m\bm{r}_B + m\bm{r}_C}{3m} = \frac{1}{3}(\bm{r}_A + \bm{r}_B + \bm{r}_C).
+\]
+由于 $BC$ 边中点 $D$ 的位矢为 $\bm{r}_D = \frac{1}{2}(\bm{r}_B + \bm{r}_C)$，上式可写为
+\[
+\bm{r}_{\mathrm{c}} = \frac{\bm{r}_A + 2\bm{r}_D}{3}.
+\]
+这表明质心位于中线 $AD$ 上，且满足 $AG : GD = 2 : 1$，这正是三角形重心 $G$ 的位置。
+
+综上所述，均质三角形薄板的质心与位于其三个顶点上的三个等质量质点系统的质心重合，均位于三角形的重心 $G$ 处。证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.1.7}
+修理街道电网用的迁移式转动起重机安装在质量为 $1\mathrm{t}$ 的自动车上，质量 $200\mathrm{kg}$ 的起重机的摇架 $K$ 装在质量 $100\mathrm{kg}$ 、杆长 $4\mathrm{m}$ 的杆 $L$ 上. 可绕与图面垂直的水平轴 $O$ 转动. 摇架的质心 $C$ 离轴 $O$ 的距离 $OC = 3.5\mathrm{m}$ .
+
+(1) 开始起重机杆 L 处于水平位置, 自动车处于静止. 求起重机杆转过 $60^{\circ}$ 时, 未上闸
+
+的自动车移动的距离,运动时所受阻力均可不计;
+
+(2) 自动车上了闸, 起重机杆从水平位置以恒定的角速度 $\omega = 0.02\mathrm{rad}\cdot \mathrm{s}^{-1}$ 转到 $60^{\circ}$ 期间, 靠地面的摩擦力, 自动车保持不动. 求在此期间摩擦力给予的冲量;
+
+(3) 若摩擦因数 $\mu=0.1$ ，要在转动过程中保持自动车不动，对转动角速度 $\omega$ 有何限制？
+\begin{center}
+\input{figures/chapter6/fig_6_1_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+记自动车质量为 $M = 1000\,\mathrm{kg}$，杆 $L$ 质量为 $m_L = 100\,\mathrm{kg}$、长 $L = 4\,\mathrm{m}$（其质心距轴 $O$ 为 $l_L = 2\,\mathrm{m}$），摇架 $K$ 质量为 $m_K = 200\,\mathrm{kg}$、质心距轴 $O$ 为 $l_K = 3.5\,\mathrm{m}$。系统总质量为 $M_{\text{总}} = M + m_L + m_K = 1300\,\mathrm{kg}$。
+
+(1) 未上闸时，系统在水平方向不受外力，由质心运动定理知系统质心的水平位置保持不变。设自动车向前（水平向右）移动距离 $\Delta s$，当起重机杆从水平位置转过 $\theta = 60^\circ$ 时，杆质心与摇架质心相对于车轴 $O$ 的水平位移分别为 $-l_L(1 - \cos 60^\circ)$ 和 $-l_K(1 - \cos 60^\circ)$。由质心水平坐标不变有
+\[
+M\Delta s + m_L[\Delta s - l_L(1 - \cos 60^\circ)] + m_K[\Delta s - l_K(1 - \cos 60^\circ)] = 0,
+\]
+解得
+\[
+\Delta s = \frac{(m_L l_L + m_K l_K)(1 - \cos 60^\circ)}{M + m_L + m_K} = \frac{(100\times 2 + 200\times 3.5)\times 0.5}{1300}\,\mathrm{m} = \boxed{0.346\,\mathrm{m}.}
+\]
+
+(2) 自动车上闸后保持不动。取水平向后为 $x$ 轴正向（单位矢量 $\bm{i}$），竖直向上为 $y$ 轴正向（单位矢量 $\bm{j}$）。当杆与水平方向夹角为 $\theta$ 且以角速度 $\omega$ 抬起时，系统总动量为
+\[
+\bm{p} = (m_L l_L + m_K l_K)\omega (\sin\theta\,\bm{i} + \cos\theta\,\bm{j}) = 900\omega(\sin\theta\,\bm{i} + \cos\theta\,\bm{j})\ (\mathrm{kg\cdot m/s}).
+\]
+（注：$\theta = 0$ 时杆质心和摇架质心的速度竖直向上，水平动量为 $0$。）
+由质点系动量定理，从 $\theta = 0$ 到 $\theta = 60^\circ$ 期间地面摩擦力给予系统的水平冲量（以水平向后为正）为
+\[
+I = p_x(60^\circ) - p_x(0) = 900 \times 0.02 \times \sin 60^\circ\,\mathrm{N\cdot s} \approx \boxed{15.6\,\mathrm{N\cdot s}.}
+\]
+
+(3) 以恒定角速度 $\omega$ 转动时，对系统应用质点系动量定理：
+\[
+\frac{\dd\bm{p}}{\dd t} = 900\omega^2(\cos\theta\,\bm{i} - \sin\theta\,\bm{j}) = f\,\bm{i} + (N - M_{\text{总}} g)\,\bm{j},
+\]
+其中 $f$ 为地面对车的静摩擦力，$N$ 为地面对车的支持力。由此得
+\[
+f = 900\omega^2\cos\theta, \qquad N = 1300g - 900\omega^2\sin\theta.
+\]
+要在 $0 \leqslant \theta \leqslant 60^\circ$ 的整个过程中保持自动车不滑动，须始终满足 $f \leqslant \mu N$（且 $N > 0$），即
+\[
+900\omega^2\cos\theta \leqslant 0.1(1300\times 9.8 - 900\omega^2\sin\theta)
+\implies \omega^2 \leqslant \frac{1274}{900\cos\theta + 90\sin\theta}.
+\]
+令 $h(\theta) = 900\cos\theta + 90\sin\theta$，由 $h'(\theta) = -900\sin\theta + 90\cos\theta = 0$ 得极大值点 $\theta_0 = \arctan 0.1 \approx 5.71^\circ \in [0, 60^\circ]$，最大值为
+\[
+h_{\max} = \sqrt{900^2 + 90^2} = 90\sqrt{101} \approx 904.49.
+\]
+因此允许的最大角速度为
+\[
+\omega_{\max} = \sqrt{\frac{1274}{90\sqrt{101}}} \approx 1.187\,\mathrm{rad/s}.
+\]
+故角速度应满足 $\boxed{\omega \leqslant 1.18\,\mathrm{rad/s}}$（末位保守取舍，避免打滑）。
+\end{solution}
+
+
+
+\begin{problem}{6.1.8}
+一火箭垂直向上发射, 当它达到最高点时炸裂成三个等质量的碎片. 观察到其中一块碎片经时间 $t_1$ 垂直地落到地上, 而其他两块碎片在炸裂后的 $t_2$ 时刻落到地上, 求炸裂时离地面的高度.
+\end{problem}
+\begin{solution}
+火箭在最高点速度为零，故炸裂前总动量为零。设三块碎片质量均为 $m$，炸裂后瞬时速度分别为 $\bm{v}_1$、$\bm{v}_2$、$\bm{v}_3$。由动量守恒定律得
+\[
+m\bm{v}_1 + m\bm{v}_2 + m\bm{v}_3 = 0 \implies \bm{v}_1 + \bm{v}_2 + \bm{v}_3 = 0.
+\]
+以炸裂点为原点，取竖直向下为 $z$ 轴正方向，则在竖直方向上有
+\[
+v_{1z} + v_{2z} + v_{3z} = 0.
+\]
+设炸裂时离地面的高度为 $h$。三块碎片在竖直方向均做初速度为 $v_{iz}$、加速度为 $g$ 的匀加速运动，分别在 $t_1$、$t_2$、$t_2$ 时刻落地，因此
+\[
+h = v_{1z}t_1 + \frac{1}{2}gt_1^2, \qquad h = v_{2z}t_2 + \frac{1}{2}gt_2^2, \qquad h = v_{3z}t_2 + \frac{1}{2}gt_2^2.
+\]
+由后两式可得 $v_{2z} = v_{3z}$，代入竖直方向动量守恒式得
+\[
+v_{2z} = v_{3z} = -\frac{1}{2}v_{1z}.
+\]
+将上式代回第二式，得到联立方程：
+\[
+\begin{cases}
+h = v_{1z}t_1 + \dfrac{1}{2}gt_1^2, \\[6pt]
+h = -\dfrac{1}{2}v_{1z}t_2 + \dfrac{1}{2}gt_2^2.
+\end{cases}
+\]
+将第一式乘以 $t_2$、第二式乘以 $2t_1$ 后相加消去 $v_{1z}$：
+\[
+(t_2 + 2t_1)h = \frac{1}{2}g(t_1^2 t_2 + 2t_1 t_2^2) = \frac{1}{2}g t_1 t_2 (t_1 + 2t_2),
+\]
+解得炸裂时离地面的高度为
+\[
+\boxed{h = \frac{g t_1 t_2 (t_1 + 2t_2)}{2(2t_1 + t_2)}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.9}
+以下各量均用万有引力常数 $G$ 、距离 $L$ 和质量表示：
+
+(1) 相距为 L 的某一等质量 $(M_{1}=M_{2}=M)$ 双星的转动周期；
+
+(2) 相距为 L 的某一不等质量 $(M_{1} \neq M_{2})$ 双星的转动周期；
+
+(3) 边长为 L 的某一等质量等边三角形三星的转动周期；
+
+(4) 某一不等质量 $(M_{1} \neq M_{2} \neq M_{3})$ 的等边 (边长为 $L$ ) 三角形三星的转动周期.
+\end{problem}
+\begin{solution}
+在质心平动参考系（惯性系）中分析各星的匀速圆周运动。
+
+(1) 等质量双星（$M_1 = M_2 = M$）：质心位于两星连线中点，每颗星的轨道半径为 $r = \frac{L}{2}$。由万有引力提供向心力：
+\[
+M\left(\frac{2\pi}{T}\right)^2 \frac{L}{2} = \frac{GM^2}{L^2}
+\implies T = \boxed{\pi L\sqrt{\frac{2L}{GM}}.}
+\]
+
+(2) 不等质量双星（$M_1 \neq M_2$）：质心在两星连线上，距 $M_1$ 的距离为 $l_1 = \frac{M_2}{M_1 + M_2}L$。对 $M_1$ 应用牛顿第二定律：
+\[
+M_1\left(\frac{2\pi}{T}\right)^2 l_1 = \frac{GM_1 M_2}{L^2}
+\implies \left(\frac{2\pi}{T}\right)^2 = \frac{G(M_1 + M_2)}{L^3},
+\]
+故转动周期为
+\[
+\boxed{T = 2\pi L\sqrt{\frac{L}{G(M_1 + M_2)}}.}
+\]
+当 $M_1 = M_2 = M$ 时，退化为第 (1) 问结果。
+
+(3) 等质量等边三角形三星（$M_1 = M_2 = M_3 = M$）：质心位于等边三角形中心，到每颗星的距离为 $l = \frac{2}{3}\cdot\frac{\sqrt{3}}{2}L = \frac{\sqrt{3}}{3}L$。每颗星所受其余两星引力的合力指向质心，大小为
+\[
+f = 2\frac{GM^2}{L^2}\cos 30^\circ = \sqrt{3}\frac{GM^2}{L^2}.
+\]
+由向心力方程 $M\left(\frac{2\pi}{T}\right)^2 l = f$ 得
+\[
+\left(\frac{2\pi}{T}\right)^2 = \frac{3GM}{L^3} \implies T = \boxed{\frac{2\sqrt{3}}{3}\pi L\sqrt{\frac{L}{GM}}.}
+\]
+
+(4) 不等质量等边三角形三星（$M_1 \neq M_2 \neq M_3$）：取质心平动参考系，原点在质心 $C$，三颗星对质心的位矢分别为 $\bm{r}_1$、$\bm{r}_2$、$\bm{r}_3$，满足 $M_1\bm{r}_1 + M_2\bm{r}_2 + M_3\bm{r}_3 = \bm{0}$。由于任意两星间距均为 $L$，$M_1$ 所受合力为
+\[
+\begin{aligned}
+\bm{F}_1 &= \frac{GM_1 M_2}{L^3}(\bm{r}_2 - \bm{r}_1) + \frac{GM_1 M_3}{L^3}(\bm{r}_3 - \bm{r}_1) \\
+&= \frac{GM_1}{L^3}(M_1\bm{r}_1 + M_2\bm{r}_2 + M_3\bm{r}_3) - \frac{GM_1(M_1 + M_2 + M_3)}{L^3}\bm{r}_1 \\
+&= -\frac{GM_1(M_1 + M_2 + M_3)}{L^3}\bm{r}_1.
+\end{aligned}
+\]
+可见 $\bm{F}_1$ 始终指向质心 $C$，同理 $\bm{F}_2$、$\bm{F}_3$ 也均指向质心 $C$，且比例系数相同。因此只要初速度适当，三星将绕质心 $C$ 以同一恒定角速度 $\omega$ 保持等边三角形构型做圆周运动，满足
+\[
+M_i \omega^2 r_i = \frac{GM_i(M_1 + M_2 + M_3)}{L^3} r_i \implies \omega = \sqrt{\frac{G(M_1 + M_2 + M_3)}{L^3}}.
+\]
+故转动周期为
+\[
+\boxed{T = \frac{2\pi}{\omega} = 2\pi L\sqrt{\frac{L}{G(M_1 + M_2 + M_3)}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.10}
+一质量为 $M$ 的有轨平板车能无摩擦地在一条水平直轨道上运动. 初始时刻, $N$ 个质量均为 $m$ 的人站在静止的平板车上.
+
+(1) 这 N 个人一起跑向车的一头, 并且同时跳下车, 在跳下车前的瞬时, 他们相对于车子的速度为 $v_{r}$ , 求这 N 个人跳下后平板车的速度;
+
+(2) 如果这 $N$ 个人是一个接一个地跑离车子 (每次仅有一个在跑). 每个人在跳下车
+
+前相对于车子的速度都为 $v_{r}$ . 求这车子的最终速度；
+
+(3) 在上述两种情况下,哪种情况下车子达到的速度大?
+\end{problem}
+\begin{solution}
+取地面为惯性参考系，以人跑动的反方向（即平板车运动方向）为正方向。系统（平板车与 $N$ 个人）在水平方向不受外力，动量守恒。
+
+(1) $N$ 个人同时跳下车：设跳下后平板车速度为 $v$，则此时每个人对地面的速度为 $v - v_r$。由动量守恒定律得
+\[
+Mv + Nm(v - v_r) = 0 \implies \boxed{v = \frac{Nm}{M + Nm}v_r.}
+\]
+
+(2) $N$ 个人逐个跳下车：设车上尚有 $n$ 个人时车速为 $v_n$（初始时 $v_N = 0$）。第 $(N - n + 1)$ 个人跳下后，车速变为 $v_{n-1}$，该人跳下瞬间对地速度为 $v_{n-1} - v_r$。对平板车及这 $n$ 个人组成的系统应用动量守恒：
+\[
+[M + (n - 1)m]v_{n-1} + m(v_{n-1} - v_r) = (M + nm)v_n,
+\]
+整理得递推关系
+\[
+v_{n-1} - v_n = \frac{m v_r}{M + nm}.
+\]
+将 $n = 1, 2, \dots, N$ 的各式相加，并利用 $v_N = 0$，得到平板车的最终速度为
+\[
+\boxed{v_0 = \sum_{n=1}^{N} \frac{m v_r}{M + nm}.}
+\]
+
+(3) 比较两种情况：对所有 $1 \leqslant n < N$，均有 $M + nm < M + Nm$，从而
+\[
+\frac{m v_r}{M + nm} > \frac{m v_r}{M + Nm}.
+\]
+求和后得
+\[
+\sum_{n=1}^{N} \frac{m v_r}{M + nm} > \frac{N m v_r}{M + Nm}.
+\]
+因此，\textbf{第二种情况（一个接一个跳下）车子达到的速度更大}。
+\end{solution}
+
+
+
+\begin{problem}{6.1.11}
+证明质量为 $M$ 的飞机在水平航线上飞行时落下一个质量为 $m$ 的炸弹时，飞机将有一个向上的加速度 $mg / M$ .
+\end{problem}
+\begin{solution}
+设飞机水平匀速飞行时，空气对飞机和炸弹系统向上的总升力为 $N$。在投弹前的瞬间，系统在竖直方向处于平衡状态，由牛顿第二定律有
+\[
+N - (M + m)g = 0 \implies N = (M + m)g.
+\]
+当炸弹被自由释放（投下瞬间飞机与炸弹之间无竖直方向相互作用力）时，作用在飞机上的竖直向上外力在瞬时仍为 $N$，而飞机所受重力变为 $Mg$。设飞机在投弹瞬间的竖直向上加速度为 $a$，由牛顿第二定律得
+\[
+Ma = N - Mg = (M + m)g - Mg = mg,
+\]
+故
+\[
+\boxed{a = \frac{mg}{M}.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.1.12}
+水从 5m 高处以每分钟 60kg 的速率注入静放在地上的桶中, 桶的质量为 12kg. 求水注入一分钟时桶受到地面的作用力.
+\end{problem}
+\begin{solution}
+已知水下落高度 $h = 5\,\mathrm{m}$，注水速率 $\frac{\dd m}{\dd t} = \frac{60\,\mathrm{kg}}{60\,\mathrm{s}} = 1\,\mathrm{kg/s}$，空桶质量 $M = 12\,\mathrm{kg}$。水落入桶前瞬间的速率为 $v_0 = \sqrt{2gh}$。
+
+设在 $t \sim t + \dd t$ 时间内落入桶中的水质量为 $\dd m$，桶中已有水（及桶底）对该部分水施加的向上平均作用力为 $F$。以竖直向上为正方向，对此微元水应用动量定理：
+\[
+(F - g\,\dd m)\dd t = \dd m\,[0 - (-\sqrt{2gh})].
+\]
+略去二阶小量 $g\,\dd m\,\dd t$，得
+\[
+F = \sqrt{2gh}\,\frac{\dd m}{\dd t}.
+\]
+根据牛顿第三定律，下落的水对桶（及桶内已有水）施加大小相等、方向向下的冲击力 $F$。在 $t$ 时刻，桶和已注入的水静止在地面上，受力平衡，故地面对桶的支持力（其数值等于桶对地面的作用力）为
+\[
+N = \left(M + \frac{\dd m}{\dd t}t\right)g + F = \left(M + \frac{\dd m}{\dd t}t\right)g + \sqrt{2gh}\,\frac{\dd m}{\dd t}.
+\]
+代入 $t = 1\,\mathrm{min} = 60\,\mathrm{s}$ 及 $g = 9.8\,\mathrm{m/s^2}$：
+\[
+N = (12 + 1\times 60)\times 9.8 + \sqrt{2\times 9.8\times 5}\times 1 = 705.6 + 9.899 \approx \boxed{715\,\mathrm{N}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.13}
+质量为 $m_A$ 与 $m_B$ 的两个小球 $A$ 和 $B$ , 用不可伸长的轻绳相连, 静止在水平面上. 绳子拉紧时, 给 $B$ 球一个冲量 $I, I$ 的方向与 $AB$ 成 $\alpha$ 角, $\alpha < \frac{\pi}{2}$ , 如图 6.13 所示. 已知冲击后 $B$ 的速度 $\bm{v}_B$ 之大小, 求 $\bm{v}_B$ 的方向和冲量 $I$ 的大小.
+\begin{center}
+\input{figures/chapter6/fig_6_1_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由于绳子不可伸长且水平面光滑，在冲量 $\bm{I}$ 作用的瞬时，系统（$A$、$B$ 两球与轻绳）所受外冲量仅为 $\bm{I}$。以沿 $AB$ 方向为 $x$ 轴正向、垂直于 $AB$ 指向 $\bm{I}$ 一侧为 $y$ 轴正向。
+
+设冲击后瞬时 $B$ 球速度 $\bm{v}_B$ 与 $AB$ 方向的夹角为 $\beta$，由不可伸长轻绳的约束条件可知，$A$ 球只能沿 $AB$ 方向运动且速率满足
+\[
+v_A = v_B \cos\beta.
+\]
+对 $A$、$B$ 系统应用动量定理，沿 $x$、$y$ 方向分别有
+\[
+\begin{cases}
+m_A v_A + m_B v_B \cos\beta = I\cos\alpha, \\
+m_B v_B \sin\beta = I\sin\alpha.
+\end{cases}
+\]
+将 $v_A = v_B\cos\beta$ 代入第一式，得
+\[
+(m_A + m_B)v_B\cos\beta = I\cos\alpha.
+\]
+用第二式除以该式消去 $I$ 与 $v_B$：
+\[
+\frac{m_B}{m_A + m_B}\tan\beta = \tan\alpha \implies \tan\beta = \frac{m_A + m_B}{m_B}\tan\alpha.
+\]
+因此 $\bm{v}_B$ 与 $AB$ 方向的夹角为
+\[
+\boxed{\beta = \arctan\!\left(\frac{m_A + m_B}{m_B}\tan\alpha\right).}
+\]
+由此可得
+\[
+\sin\beta = \frac{(m_A + m_B)\tan\alpha}{\sqrt{m_B^2 + (m_A + m_B)^2\tan^2\alpha}} = \frac{(m_A + m_B)\sin\alpha}{\sqrt{(m_A + m_B)^2\sin^2\alpha + m_B^2\cos^2\alpha}}.
+\]
+代回 $y$ 方向动量定理 $I = \frac{m_B v_B \sin\beta}{\sin\alpha}$，得冲量大小为
+\[
+\boxed{I = \frac{m_B(m_A + m_B)v_B}{\sqrt{(m_A + m_B)^2\sin^2\alpha + m_B^2\cos^2\alpha}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.14}
+扫雪机在水平路上以速度 15km/h 行驶, 每分钟把质量为 30t 的雪抛到路旁, 雪相对于雪铲的速度为 12m/s, 并沿 45°角方向. 求路面与轮胎间的横向力, 并求驱动扫雪机工件所需之牵引力.
+\end{problem}
+\begin{solution}
+已知扫雪机速率 $v = 15\,\mathrm{km/h} = \frac{15}{3.6}\,\mathrm{m/s} = \frac{25}{6}\,\mathrm{m/s}$，抛雪质量流率 $\frac{\dd m}{\dd t} = \frac{30\times 10^3\,\mathrm{kg}}{60\,\mathrm{s}} = 500\,\mathrm{kg/s}$，雪相对于雪铲的抛出速率 $v_r = 12\,\mathrm{m/s}$，方向与行驶方向成 $\theta = 45^\circ$ 角。
+
+(1) 求路面与轮胎间的横向力 $F$：雪铲以恒定速度运动，故随雪铲平动的参考系为惯性系。在该参考系中，被铲的雪进入雪铲前无横向速度，抛出时的横向速度分量为 $v_r\sin 45^\circ$。在 $\dd t$ 时间内对扫雪机和被铲雪组成的系统沿横向应用动量定理：
+\[
+F\,\dd t = \left(\frac{\dd m}{\dd t}\,\dd t\right) v_r \sin 45^\circ,
+\]
+故横向力大小为
+\[
+F = \frac{\dd m}{\dd t} v_r \sin 45^\circ = 500 \times 12 \times \frac{\sqrt{2}}{2}\,\mathrm{N} \approx \boxed{4.24\times 10^3\,\mathrm{N}.}
+\]
+
+(2) 求驱动扫雪机工件所需的牵引力 $f$：在地面参考系中，设扫雪机工件质量为 $M$。在 $\dd t$ 时间内，质量为 $\dd m$ 的静止雪被铲起并获得与扫雪机相同的纵向速度 $v$（之后沿雪铲侧向抛出）。对工件和该部分雪沿行驶方向应用动量定理：
+\[
+f\,\dd t = (Mv + \dd m\cdot v) - Mv = v\,\dd m,
+\]
+故牵引力大小为
+\[
+f = \frac{\dd m}{\dd t}v = 500 \times \frac{25}{6}\,\mathrm{N} \approx \boxed{2.08\times 10^3\,\mathrm{N}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.15}
+有 $m_{1}, m_{2}$ 和 $m_{3}$ 三质量受到它们的相互间万有引力的作用, 如果最初这些质量位于边长为 $a$ 的等边三角形的顶点, 只要这些质量的初速是适当选择的, 它们的位置就会连续确定一个边长为 $a$ 以等角速 $\omega$ 转动的等边三角形. 求 $\omega$ 与 $m_{1}, m_{2}, m_{3}, a$ 以及引力常数 $G$ 的关系.
+\end{problem}
+\begin{solution}
+取质心平动参考系（惯性系），以系统质心为原点。设三个质点 $m_1$、$m_2$、$m_3$ 相对于质心的位矢分别为 $\bm{r}_1$、$\bm{r}_2$、$\bm{r}_3$，则质心定义给出
+\[
+m_1\bm{r}_1 + m_2\bm{r}_2 + m_3\bm{r}_3 = \bm{0}.
+\]
+任意两质点间的距离均为等边三角形边长 $a$，故质点 $m_1$ 的运动方程为
+\[
+\begin{aligned}
+m_1\ddot{\bm{r}}_1 &= \frac{Gm_1 m_2}{a^2}\frac{\bm{r}_2 - \bm{r}_1}{a} + \frac{Gm_1 m_3}{a^2}\frac{\bm{r}_3 - \bm{r}_1}{a} \\
+&= \frac{Gm_1}{a^3}(m_2\bm{r}_2 + m_3\bm{r}_3 - (m_2 + m_3)\bm{r}_1) \\
+&= \frac{Gm_1}{a^3}(m_1\bm{r}_1 + m_2\bm{r}_2 + m_3\bm{r}_3) - \frac{Gm_1(m_1 + m_2 + m_3)}{a^3}\bm{r}_1 \\
+&= -\frac{Gm_1(m_1 + m_2 + m_3)}{a^3}\bm{r}_1.
+\end{aligned}
+\]
+由此可见，$m_1$ 所受合力为指向质心的有心力，加速度为
+\[
+\ddot{\bm{r}}_1 = -\frac{G(m_1 + m_2 + m_3)}{a^3}\bm{r}_1.
+\]
+同理可得 $m_2$、$m_3$ 的加速度表达式形式完全相同，比例系数均与质量下标无关。只要初速度在质心系中均垂直于各自位矢、转向一致且满足 $v_i = \omega r_i$，三个质点就能始终保持边长为 $a$ 的等边三角形绕质心以同一恒定角速度 $\omega$ 做匀速圆周运动。此时 $\ddot{\bm{r}}_i = -\omega^2\bm{r}_i$，对比可得
+\[
+\boxed{\omega = \sqrt{\frac{G(m_1 + m_2 + m_3)}{a^3}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.1.16}
+一个仅由自身引力保持在一起的小天体. 如果它非常靠近大质量体的话, 可以被这个大天体引起的潮汐力所分裂. 求一个直径为 $1\mathrm{km}$ 、密度为 $\rho = 2\mathrm{g/cm}^3$ 的小天体围绕地球做圆周运动而不被拉散的圆周极限半径. 已知地球质量 $M = 5.97 \times 10^{27}\mathrm{g}$ .
+\end{problem}
+\begin{solution}
+将随地球中心平动的参考系近似视为惯性系。设小天体质量为 $m$、密度为 $\rho = 2\,\mathrm{g/cm^3}$，绕地球中心 $O$ 做半径为 $l$ 的匀速圆周运动，角速度为 $\omega$。由小天体质心运动方程得
+\[
+ml\omega^2 = \frac{GMm}{l^2} \implies \omega^2 = \frac{GM}{l^3}.
+\]
+小天体直径 $d = 1\,\mathrm{km} \ll l$。设小天体中心为 $C$，在 $OC$ 连线上距 $C$ 点 $x$ 处（向地球一侧为正）取一质量为 $\Delta m$ 的质元。忽略小天体内部互相挤压的弹力，当恰好不被潮汐力拉散时，地球对它的引力与小天体自身对它的引力（由万有引力高斯定理，等于半径为 $|x|$ 的同心球体对它的引力）的合力恰好提供其绕 $O$ 做圆周运动的向心力：
+\[
+\Delta m(l - x)\omega^2 = \frac{GM\Delta m}{(l - x)^2} - \frac{G\Delta m}{x^2}\left(\frac{4}{3}\pi x^3 \rho\right).
+\]
+代入 $\omega^2 = \frac{GM}{l^3}$ 并约去 $G\Delta m$，得
+\[
+\frac{M}{l^2}\left(1 - \frac{x}{l}\right) = \frac{M}{l^2}\left(1 - \frac{x}{l}\right)^{-2} - \frac{4}{3}\pi\rho x.
+\]
+因 $|x| \ll l$，展开 $\left(1 - \frac{x}{l}\right)^{-2} \approx 1 + \frac{2x}{l}$，保留至一阶小量：
+\[
+\frac{M}{l^2} - \frac{M}{l^3}x = \frac{M}{l^2} + \frac{2M}{l^3}x - \frac{4}{3}\pi\rho x
+\implies \frac{3M}{l^3} = \frac{4}{3}\pi\rho.
+\]
+由此解得极限半径（与 $x$ 的正负及小天体大小无关）：
+\[
+l = \left(\frac{9M}{4\pi\rho}\right)^{1/3}.
+\]
+对于不在 $OC$ 连线上的质元 $P(x, y)$，沿平行于 $OC$ 方向同样有
+\[
+\frac{GM}{l^3}(l - x) = \frac{GM(l - x)}{[(l - x)^2 + y^2]^{3/2}} - \frac{4}{3}\pi\rho G x.
+\]
+略去二阶及以上小量，右侧第一项化为 $\frac{GM}{l^2}\left(1 + \frac{2x}{l}\right)$，得到完全相同的极限半径条件；而在垂直于 $OC$ 方向，潮汐力是指向 $OC$ 连线的压应力，不会使天体散开。
+
+代入 $M = 5.97\times 10^{27}\,\mathrm{g}$、$\rho = 2\,\mathrm{g/cm^3}$：
+\[
+l = \left(\frac{9\times 5.97\times 10^{27}}{4\pi\times 2}\right)^{1/3}\,\mathrm{cm} \approx 1.29\times 10^{9}\,\mathrm{cm} = \boxed{1.29\times 10^{4}\,\mathrm{km}.}
+\]
+\end{solution}
+
+
+
+\section{质点系的角动量定理和角动量守恒定律}
+
+\begin{problem}{6.2.1}
+半径为 R、质量为 M 的水平均质圆盘可绕通过其中心的铅垂轴无摩擦地转动.
+
+(1) 若圆盘绕该轴以 $\Omega$ 的角速度转动, 求圆盘对该轴的角动量;
+
+(2) 质量为 $m$ 的甲虫按 $s = \frac{1}{2} at^2 (a$ 为常量) 的规律沿圆盘的边缘爬行, 开始时两者都是静止的, 求甲虫爬行后圆盘的角速度;
+
+(3) 质量为 $m$ 的甲虫从边缘上一点突然以对圆盘恒定的角速度 $\omega$ 作半径为 $\frac{1}{2} R$ 的圆周运动, 开始两者都是静止的. 求甲虫突然爬行后圆盘的角速度.
+\end{problem}
+\begin{solution}
+(1) 取半径为 $r \sim r + \dd r$ 的同心圆环为质元，其质量为 $\dd m = \frac{M}{\pi R^2}\cdot 2\pi r\,\dd r = \frac{2M}{R^2}r\,\dd r$。圆盘绕中心铅垂轴以角速度 $\Omega$ 转动时，对该轴的总角动量为
+\[
+J = \int_{0}^{R} r^2 \Omega\,\dd m = \frac{2M\Omega}{R^2}\int_{0}^{R} r^3\,\dd r = \boxed{\frac{1}{2}MR^2\Omega.}
+\]
+
+(2) 规定与甲虫爬行方向相反的转向为角速度 $\Omega$ 和角动量的正方向。由于系统不受外力矩，且初态静止，总角动量守恒为零。在 $t$ 时刻，甲虫相对于圆盘的速率为 $\dot{s} = at$，其对地速率为 $\Omega R - at$，故
+\[
+\frac{1}{2}MR^2\Omega + m(\Omega R - at)R = 0 \implies \left(\frac{1}{2}M + m\right)R\Omega = mat.
+\]
+解得圆盘的角速度为
+\[
+\boxed{\Omega = \frac{2mat}{(M + 2m)R}.}
+\]
+
+(3) 设甲虫在圆盘上沿半径为 $\frac{R}{2}$ 的圆周运动（圆心记为 $O'$，满足 $OO' = \frac{R}{2}$），初始时刻甲虫在边缘点 $A_0$。当甲虫相对圆盘转过 $\varphi = \omega t$ 角时，甲虫到盘心 $O$ 的距离为
+\[
+r = R\cos\frac{\varphi}{2}.
+\]
+以与甲虫绕 $O'$ 转动方向相反的转向为圆盘角速度 $\Omega$ 和角动量的正方向。此时甲虫相对于圆盘的速度大小 $v_r = \frac{1}{2}R\omega$（垂直于 $O'A$），它与 $OA$ 垂线的夹角也为 $\frac{\varphi}{2}$；牵连速度大小为 $v_e = \Omega r$（垂直于 $OA$）。故甲虫对 $O$ 点的角动量为
+\[
+J_m = m r (v_e - v_r\cos\frac{\varphi}{2}) = m\left(R\cos\frac{\varphi}{2}\right)^2\Omega - m\left(R\cos\frac{\varphi}{2}\right)\left(\frac{1}{2}R\omega\cos\frac{\varphi}{2}\right) = mR^2\cos^2\frac{\varphi}{2}\left(\Omega - \frac{\omega}{2}\right).
+\]
+由圆盘与甲虫系统对 $O$ 点的角动量守恒（总角动量为 $0$）：
+\[
+\frac{1}{2}MR^2\Omega + mR^2\cos^2\frac{\varphi}{2}\left(\Omega - \frac{\omega}{2}\right) = 0.
+\]
+代入 $\varphi = \omega t$ 并解出 $\Omega$：
+\[
+\boxed{\Omega = \frac{m\cos^2\left(\frac{1}{2}\omega t\right)}{M + 2m\cos^2\left(\frac{1}{2}\omega t\right)}\,\omega.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.2.2}
+一个半径为 $a$ 的均质圆盘可在竖直平面内围绕通过它的中心 $C$ 的水平轴自由转动, 质量为圆盘 $\frac{1}{10}$ 的昆虫 $A$ 在盘的最低点, 整个系统处于静止状态. 突然, 昆虫以相对于圆盘不变的速率 $v$ 开始沿边缘爬行, 证明圆盘的初角速度为 $v / 6a$ ; 如用 $\theta$ 表示 $CA$ 线与竖直向下方向间的夹角, 证明微分方程 $6a \ddot{\theta} + g \sin \theta = 0$ 成立, 证明圆盘对昆虫的作用
+
+力在垂直于半径方向的分量为 $\frac{1}{12}mg\sin\theta$ ，其中m是圆盘的质量.
+\begin{center}
+\input{figures/chapter6/fig_6_2_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设圆盘质量为 $m$，昆虫质量为 $m' = \frac{1}{10}m$，圆盘对中心水平轴 $C$ 的转动惯量为 $I = \frac{1}{2}ma^2$。
+
+(1) 证明圆盘初角速度为 $v/(6a)$：在昆虫突然以相对于圆盘速率 $v$ 开始爬行的瞬间，重力矩冲量为零，系统对水平转轴 $C$ 的角动量守恒。设圆盘反向转动的初角速度为 $\Omega_0$，则昆虫对地速率为 $v - \Omega_0 a$，于是
+\[
+\frac{1}{10}m(v - \Omega_0 a)a - \frac{1}{2}ma^2\Omega_0 = 0
+\implies \frac{3}{5}ma^2\Omega_0 = \frac{1}{10}mav \implies \boxed{\Omega_0 = \frac{v}{6a}.}
+\]
+
+(2) 证明微分方程 $6a\ddot{\theta} + g\sin\theta = 0$：设某时刻 $CA$ 与竖直向下方向夹角为 $\theta$，圆盘反向转过角度 $\varphi$。因昆虫相对于圆盘的速率恒为 $v$，有运动学约束
+\[
+a(\dot{\varphi} + \dot{\theta}) = v \implies \dot{\varphi} = \frac{v}{a} - \dot{\theta}.
+\]
+以圆盘转向（垂直纸面向下）为正方向，系统对转轴 $C$ 的总角动量为
+\[
+J = \frac{1}{2}ma^2\dot{\varphi} + \frac{1}{10}ma^2\left(\dot{\varphi} - \frac{v}{a}\right) = \frac{3}{5}ma^2\dot{\varphi} - \frac{1}{10}mav = \frac{1}{2}mav - \frac{3}{5}ma^2\dot{\theta}.
+\]
+系统所受对轴 $C$ 的外力矩仅有昆虫重力产生的恢复力矩，大小为 $\frac{1}{10}mga\sin\theta$（沿正方向，阻碍 $\theta$ 增大）。由角动量定理 $\frac{\dd J}{\dd t} = M_C$ 得
+\[
+-\frac{3}{5}ma^2\ddot{\theta} = \frac{1}{10}mga\sin\theta \implies \boxed{6a\ddot{\theta} + g\sin\theta = 0.}
+\]
+
+(3) 证明圆盘对昆虫的切向作用力为 $\frac{1}{12}mg\sin\theta$：昆虫对转轴 $C$ 的角动量为 $J_A = -\frac{1}{10}ma^2\dot{\theta}$。设圆盘对昆虫沿垂直于半径方向（指向使 $\theta$ 增大的方向）的作用力为 $F$，对昆虫单独应用角动量定理：
+\[
+\frac{\dd J_A}{\dd t} = -\frac{1}{10}ma^2\ddot{\theta} = \frac{1}{10}mga\sin\theta - Fa.
+\]
+解得
+\[
+F = \frac{1}{10}ma\ddot{\theta} + \frac{1}{10}mg\sin\theta.
+\]
+将 $a\ddot{\theta} = -\frac{1}{6}g\sin\theta$ 代入上式，得
+\[
+F = \left(-\frac{1}{60} + \frac{1}{10}\right)mg\sin\theta = \boxed{\frac{1}{12}mg\sin\theta.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.2.3}
+质量为 $M$ 、半径为 $a$ 的均质圆柱可围绕它在水平方向固定的对称轴自由转
+
+动, 质量为 $m$ 、长度 $b = 2\pi an (n$ 为整数) 的均质链条一端连在圆柱上, 然后绕圆柱 $n$ 圈, 让非常小的一段链条自由挂着, 整个系统由静止释放. 求圆柱的角速度与圆柱角位移 $\theta$ 的函数关系.
+\end{problem}
+\begin{solution}
+设圆柱已转过角度 $\theta$（$\theta \leqslant 2\pi n$），此时角速度为 $\omega = \dot{\theta}$。由于链条长度为 $b = 2\pi a n$，线密度为 $\lambda = \frac{m}{2\pi a n}$。
+
+(1) 系统角动量：当圆柱转过角度 $\theta$ 时，已有长度为 $s = a\theta$ 的链条竖直自由下垂，无论仍在圆柱上缠绕的部分还是竖直下垂的部分，各质元的速率均为 $a\dot{\theta}$，且对转轴的垂直距离（力臂）均为 $a$。因此链条对转轴的角动量为 $ma^2\dot{\theta}$，圆柱对转轴的角动量为 $\frac{1}{2}Ma^2\dot{\theta}$，系统总角动量为
+\[
+J = \left(\frac{1}{2}M + m\right)a^2\dot{\theta}.
+\]
+
+(2) 外力矩：圆柱的重力矩为零。最初整条链条均匀绕在圆柱上时总重力矩为零；转过 $\theta$ 角后，链条的质量分布相当于将一段弧长为 $a\theta$（位于从水平右端到转角 $\theta$ 处）的链条移至右端切点下方成为竖直下垂段。因此系统所受净重力矩等于竖直下垂段的重力矩减去所空缺弧段的重力矩：
+\[
+\begin{aligned}
+M_{\text{垂}} &= (\lambda a\theta)g\cdot a = \frac{mga}{2\pi n}\theta, \\
+M_{\text{弧}} &= \int_{0}^{\theta} (\lambda a\,\dd\varphi)g(a\cos\varphi) = \frac{mga}{2\pi n}\sin\theta.
+\end{aligned}
+\]
+故净外力矩为
+\[
+\mathcal{M} = M_{\text{垂}} - M_{\text{弧}} = \frac{mga}{2\pi n}(\theta - \sin\theta).
+\]
+
+(3) 由角动量定理 $\frac{\dd J}{\dd t} = \mathcal{M}$ 得
+\[
+\left(\frac{1}{2}M + m\right)a^2\ddot{\theta} = \frac{mga}{2\pi n}(\theta - \sin\theta).
+\]
+利用 $\ddot{\theta} = \dot{\theta}\frac{\dd\dot{\theta}}{\dd\theta}$ 分离变量并从初态（$\theta = 0,\ \dot{\theta} = 0$）积分到 $(\theta,\ \omega)$：
+\[
+\left(\frac{1}{2}M + m\right)a\int_{0}^{\omega}\dot{\theta}\,\dd\dot{\theta} = \frac{mg}{2\pi n}\int_{0}^{\theta}(\theta - \sin\theta)\,\dd\theta,
+\]
+得
+\[
+\frac{1}{4}(M + 2m)a\omega^2 = \frac{mg}{2\pi n}\left(\frac{1}{2}\theta^2 + \cos\theta - 1\right).
+\]
+故圆柱的角速度与角位移 $\theta$ 的关系为
+\[
+\boxed{\omega = \left[\frac{mg(\theta^2 + 2\cos\theta - 2)}{\pi n(M + 2m)a}\right]^{1/2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.2.4}
+质量均为 $m$ 的两个质点用一根长度为 $a$ 的刚性的轻杆联结, 开始系统静止在一光滑水平面上. 在 $t = 0$ 时, 一力 $\bm{F}$ 作用于其中一个质点, 大小保持不变, 方向保持与杆垂直, 用角动量定理和动能定理两种方法求杆与开始方向夹角为 $\varphi$ 时的角速度.
+\end{problem}
+\begin{solution}
+取质心平动参考系。由于两质点质量相等，质心始终位于轻杆中点，两质点到质心的距离均为 $\frac{a}{2}$。在该参考系中，惯性力作用在质心处，对质心的力矩为零，且两质点所受惯性力做功之和为零。
+
+\textbf{方法一（角动量定理）：}
+系统对质心的角动量为 $J_{\mathrm{c}} = 2m\left(\frac{a}{2}\right)^2\omega = \frac{1}{2}ma^2\omega$，力 $\bm{F}$ 始终垂直于杆，对质心的力矩为 $\frac{1}{2}Fa$。由对质心的角动量定理得
+\[
+\frac{\dd}{\dd t}\left(\frac{1}{2}ma^2\omega\right) = \frac{1}{2}Fa \implies \frac{\dd\omega}{\dd t} = \frac{F}{ma}.
+\]
+由初始静止条件 $\omega(0) = 0$、$\varphi(0) = 0$，依次积分得
+\[
+\omega = \frac{Ft}{ma}, \qquad \varphi = \frac{F}{2ma}t^2.
+\]
+消去时间 $t = \sqrt{\frac{2ma\varphi}{F}}$，得
+\[
+\boxed{\omega = \sqrt{\frac{2F\varphi}{ma}}.}
+\]
+
+\textbf{方法二（动能定理）：}
+在质心平动参考系中，两质点绕质心转动，杆转过角度 $\varphi$ 时，力 $\bm{F}$ 作用点相对质心的弧长位移为 $\frac{a}{2}\varphi$，且力始终沿切线方向，故力 $\bm{F}$ 做功为 $W = F\cdot \frac{a}{2}\varphi$。系统动能为 $T = 2\times \frac{1}{2}m\left(\frac{a}{2}\omega\right)^2 = \frac{1}{4}ma^2\omega^2$。由动能定理得
+\[
+\frac{1}{4}ma^2\omega^2 = \frac{1}{2}Fa\varphi \implies \boxed{\omega = \sqrt{\frac{2F\varphi}{ma}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.2.5}
+质量分别为 $m$ 和 $M$ 的质点 $A$ 和 $B$ , 如质点 $A$ 相对于质点 $B$ 的角动量为 $J_{AB}$ , 证明: 在质心平动参考系中, 系统相对于质心的角动量为 $\frac{M}{M + m} J_{AB}$ .
+\end{problem}
+\begin{solution}
+设系统质心为 $C$，在质心平动参考系中，质点 $A$、$B$ 对质心 $C$ 的位矢分别为 $\bm{r}_{AC}$、$\bm{r}_{BC}$，速度分别为 $\bm{v}_{AC}$、$\bm{v}_{BC}$。质点 $A$ 相对于质点 $B$ 的位矢和速度分别为
+\[
+\bm{r}_{AB} = \bm{r}_{AC} - \bm{r}_{BC}, \qquad \bm{v}_{AB} = \bm{v}_{AC} - \bm{v}_{BC}.
+\]
+由质心定义，在质心平动参考系中有
+\[
+m\bm{r}_{AC} + M\bm{r}_{BC} = \bm{0}.
+\]
+联立 $\bm{r}_{AB} = \bm{r}_{AC} - \bm{r}_{BC}$ 与质心方程，解得
+\[
+\bm{r}_{AC} = \frac{M}{M + m}\bm{r}_{AB}, \qquad \bm{r}_{BC} = -\frac{m}{M + m}\bm{r}_{AB}.
+\]
+因此，在质心平动参考系中，系统相对于质心 $C$ 的总角动量为
+\[
+\begin{aligned}
+\bm{J}_C &= \bm{r}_{AC}\times m\bm{v}_{AC} + \bm{r}_{BC}\times M\bm{v}_{BC} \\
+&= \frac{M}{M + m}\bm{r}_{AB}\times m\bm{v}_{AC} - \frac{m}{M + m}\bm{r}_{AB}\times M\bm{v}_{BC} \\
+&= \frac{mM}{M + m}\bm{r}_{AB}\times (\bm{v}_{AC} - \bm{v}_{BC}) \\
+&= \frac{M}{M + m}(\bm{r}_{AB}\times m\bm{v}_{AB}) = \boxed{\frac{M}{M + m}\bm{J}_{AB}.}
+\end{aligned}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.2.6}
+在赤道无风带有一艘因无风而停着的船. 船长决定将 $m=200kg$ 的锚升到长 l=20m 的桅杆顶上的权宜之计使船运动, 船及其负载(不包括锚)的质量 $M=1000kg$ , 问:
+
+(1) 船为什么能开始运动?
+
+(2) 说明船向哪个方向运动?
+
+(3) 锚升到桅杆顶后船的运动速度多大?
+\end{problem}
+\begin{solution}
+(1) 船开始运动的原因：以地心平动参考系为惯性系，地球以自转角速度 $\bm{\omega}_0$ 绕地轴旋转。在随船（或地球）一起转动的非惯性参考系中，当锚以相对速度 $\bm{v}$ 沿桅杆竖直上升时，会受到垂直于桅杆的科里奥利力 $\bm{F}_{\mathrm{cor}} = -2m\bm{\omega}\times\bm{v}$。由于锚被桅杆约束，桅杆对锚施加反方向的力，而锚对桅杆施加大小相等、方向与 $-2m\bm{\omega}\times\bm{v}$ 相同的水平力。在此力作用下，原本相对地球静止的船开始运动。
+
+(2) 船运动的方向：在赤道上建立直角坐标系，$x$ 轴指向北（即地球自转角速度 $\bm{\omega}_0$ 的方向），$y$ 轴指向西，$z$ 轴竖直向上。则 $\bm{\omega} = \omega\bm{i}$，$\bm{v} = v\bm{k}$，于是
+\[
+\bm{F}_{\mathrm{cor}} = -2m(\omega\bm{i})\times (v\bm{k}) = 2m\omega v\,\bm{j}.
+\]
+该力沿 $y$ 轴正向，即\textbf{船向西运动}。
+
+(3) 锚升到桅杆顶后船的运动速度：在地心平动参考系中，锚上升过程所受外力（地球引力与水的浮力）均沿径向通过地轴，对地轴的力矩为零，故船与锚系统对地轴的角动量守恒。设地球半径为 $R$，锚升到桅杆顶（高度 $l$）时船绕地轴转动的角速度为 $\omega$，则
+\[
+\left[MR^2 + m(R + l)^2\right]\omega = (M + m)R^2\omega_0.
+\]
+因为 $l \ll R$，保留至 $\frac{l}{R}$ 的一阶小量：
+\[
+\omega = \frac{(M + m)R^2}{(M + m)R^2 + 2mRl + ml^2}\omega_0 \approx \left[1 - \frac{2ml}{(M + m)R}\right]\omega_0.
+\]
+因此船相对于地球的运动速度为（负号表示向西）
+\[
+V = R(\omega - \omega_0) = -\frac{2ml}{M + m}\omega_0.
+\]
+代入 $m = 200\,\mathrm{kg}$、$M = 1000\,\mathrm{kg}$、$l = 20\,\mathrm{m}$、$\omega_0 = \frac{2\pi}{86400}\,\mathrm{rad/s}$：
+\[
+V = -\frac{2\times 200\times 20}{1000 + 200}\times \frac{2\pi}{86400}\,\mathrm{m/s} \approx \boxed{-4.85\times 10^{-4}\,\mathrm{m/s}} \quad (\text{向西}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.2.7}
+分别考虑地球-月球系统和火星-火星的一个卫星系统,为简单起见,考虑每个系统时不考虑它们与其他星体之间的相互作用.月球绕地球的运动比地球的自转慢得多,而火星的一个卫星绕火星的运动比火星的自转快,哪种情况卫星引起行星上的潮汐使卫星、行星之间的距离增加,而另一种情况距离减少?
+\end{problem}
+\begin{solution}
+以行星—卫星系统的质心平动参考系为惯性系，系统内部潮汐相互作用为内力，故系统对质心的总角动量守恒。设行星质量为 $M$、半径为 $r_{\mathrm{p}}$、自转角速度为 $\Omega$，卫星质量为 $m$、轨道半径（两心间距）为 $R$、公转角速度为 $\omega$（忽略卫星自身自转角动量，因其远小于轨道角动量）。
+
+系统对质心的总角动量为
+\[
+J = \frac{2}{5}Mr_{\mathrm{p}}^2\Omega + \frac{mM}{m + M}R^2\omega = \text{常量}.
+\]
+由万有引力提供卫星绕质心转动的向心力：
+\[
+m\left(\frac{M}{m + M}R\right)\omega^2 = \frac{GmM}{R^2} \implies \omega = \sqrt{\frac{G(m + M)}{R^3}}.
+\]
+代入角动量守恒式，得
+\[
+\frac{2}{5}Mr_{\mathrm{p}}^2\Omega + mM\sqrt{\frac{GR}{m + M}} = \text{常量}.
+\]
+由此可见，行星自转角速度 $\Omega$ 与两星距离 $R$ 的变化趋势相反：
+\begin{itemize}
+\item \textbf{地球—月球系统（$\omega < \Omega$）：}月球公转慢于地球自转，潮汐隆起被地球自转拖拽到地月连线前方，月球对潮汐隆起的引力矩阻碍地球自转，使地球自转角速度 $\Omega$ 减小。由角动量守恒知，轨道距离 $R$ 必须\textbf{增加}。
+\item \textbf{火星—火卫系统（$\omega > \Omega$）：}卫星公转快于火星自转，潮汐隆起滞后于星卫连线，潮汐摩擦力矩加速火星自转，使火星自转角速度 $\Omega$ 增大。由角动量守恒知，轨道距离 $R$ 必须\textbf{减小}。
+\end{itemize}
+故\boxed{\text{地球—月球系统的距离增加，火星—卫星系统的距离减小。}}
+\end{solution}
+
+
+
+\section{质点系的动能定理和机械能守恒定律}
+
+\begin{problem}{6.3.1}
+一系统由两个轮子、杆 $O_{1}O_{2}$ 及其平行杆 $AB$ 组成，轮子半径为 $r$ 、质量为 $M_{1}$ ，均匀分布于边缘， $O_{1}O_{2}$ 连接于两轮轴上， $AB$ 杆与固连于轮子的 $O_{1}A, O_{2}B$ 铰接， $O_{1}O_{2}$ 杆及 $AB$ 杆质量均为 $M_{2}, O_{1}A, O_{2}B$ 长为 $\frac{1}{2} r$ ，质量可以不计。若在图6.21所示位置时，轮子在直线轨道上做纯滚动，轮轴的速度为 $v_{0}$ ，求此系统的动能。
+\begin{center}
+\input{figures/chapter6/fig_6_3_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+各部分动能分别计算如下：
+
+(1) 两个轮子：轮子质量 $M_1$ 均匀分布于边缘（相当于薄圆环），绕质心的转动惯量为 $I_1 = M_1 r^2$。轮子做纯滚动，质心速率为 $v_0$，角速度为 $\omega = \frac{v_0}{r}$。由柯尼希定理，两轮子的总动能为
+\[
+T_1 = 2\left(\frac{1}{2}M_1 v_0^2 + \frac{1}{2}M_1 r^2\omega^2\right) = 2M_1 v_0^2.
+\]
+
+(2) 杆 $O_1 O_2$：做平动，各点速率均为 $v_0$，动能为
+\[
+T_2 = \frac{1}{2}M_2 v_0^2.
+\]
+
+(3) 杆 $AB$：由于 $O_1 A \parallel O_2 B$ 且等长，杆 $AB$ 也做平动，其各点速度均等于点 $B$（或点 $A$）的速度。点 $B$ 的速度由牵连速度 $v_0$（水平向右）和相对 $O_2$ 的转动线速度 $v_r = \frac{r}{2}\omega = \frac{v_0}{2}$（垂直于 $O_2 B$，与水平方向夹角为 $\frac{\pi}{2} - \varphi$）合成。因此点 $B$ 的速度平方为
+\[
+v_B^2 = \left[v_0 + \frac{v_0}{2}\cos\left(\frac{\pi}{2} - \varphi\right)\right]^2 + \left[\frac{v_0}{2}\sin\left(\frac{\pi}{2} - \varphi\right)\right]^2 = v_0^2\left(\frac{5}{4} + \sin\varphi\right).
+\]
+杆 $AB$ 的动能为
+\[
+T_3 = \frac{1}{2}M_2 v_B^2 = \frac{1}{2}M_2 v_0^2\left(\frac{5}{4} + \sin\varphi\right).
+\]
+
+将三部分相加，系统总动能为
+\[
+T = T_1 + T_2 + T_3 = 2M_1 v_0^2 + \frac{1}{2}M_2 v_0^2 + \frac{1}{2}M_2 v_0^2\left(\frac{5}{4} + \sin\varphi\right) = \boxed{\frac{1}{8}v_0^2\left[16M_1 + M_2(9 + 4\sin\varphi)\right].}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.2}
+质量均为 $m$ 的两质点被一原长为 $l$ 、劲度系数为 $k$ 的弹簧连接，原在光滑的水平面上处于静止，在 $t = 0$ 时，一个质点受到一个垂直于弹簧方向的冲量 $I$ ，假定在以后的运动中弹簧始终沿着两质点的连线（即不弯曲）.
+
+(1) t 时刻两质点的总能量与总动量多大?
+
+(2) 质心速度和相对于质心的总角动量为何值?
+
+（3）若 $m = 1\mathrm{kg}, k = 1\mathrm{N / m}, l = 1\mathrm{m}, I = 1\mathrm{N} \cdot \mathrm{s}$ ，冲量作用后的运动过程中，两质点之间的最大距离多大？
+
+(4) 两质点的最大瞬时速率多大?
+\end{problem}
+\begin{solution}
+(1) 冲量作用完毕后，系统不受外力且只有保守弹力做功，故总动量和总机械能均守恒，等于 $t = 0$ 时的值：
+\[
+\boxed{\bm{p} = \bm{I}, \qquad E = \frac{1}{2}m\left(\frac{I}{m}\right)^2 = \frac{I^2}{2m}.}
+\]
+
+(2) 质心速度为
+\[
+\boxed{\bm{v}_{\mathrm{c}} = \frac{\bm{p}}{2m} = \frac{\bm{I}}{2m}.}
+\]
+在质心平动参考系中，$t = 0$ 时两质点到质心的距离均为 $\frac{l}{2}$，受冲击质点相对质心的速度为 $\frac{I}{m} - \frac{I}{2m} = \frac{I}{2m}$，另一质点相对质心的速度为 $-\frac{I}{2m}$。系统对质心的总角动量守恒，其大小为
+\[
+\boxed{J_{\mathrm{c}} = \frac{l}{2}\cdot m\frac{I}{2m} + \frac{l}{2}\cdot m\frac{I}{2m} = \frac{1}{2}Il,}
+\]
+方向沿 $\bm{r}_1'\times\bm{I}$ 的方向（垂直于运动平面）。
+
+(3) 在质心平动参考系中取极坐标 $(r, \varphi)$，以其中一质点为研究对象（两质点对称，到质心距离均为 $r$，弹簧总长为 $2r$）。该质点所受弹力为 $F = -k(2r - l) = -2k\left(r - \frac{l}{2}\right)$，对应的势能为 $V(r) = k\left(r - \frac{l}{2}\right)^2$。其单位质量角动量守恒：
+\[
+h = r^2\dot{\varphi} = \frac{J_{\mathrm{c}}}{2m} = \frac{Il}{4m}.
+\]
+该质点的机械能守恒：
+\[
+\frac{1}{2}m\left(\dot{r}^2 + \frac{h^2}{r^2}\right) + k\left(r - \frac{l}{2}\right)^2 = \frac{1}{2}m\left(\frac{I}{2m}\right)^2 = \frac{I^2}{8m}.
+\]
+当两质点间距达到最大值 $l_{\mathrm{m}}$ 时，$r = \frac{l_{\mathrm{m}}}{2}$ 且 $\dot{r} = 0$，代入上式并整理得
+\[
+2mkl_{\mathrm{m}}^4 - 4mkll_{\mathrm{m}}^3 + (2mkl^2 - I^2)l_{\mathrm{m}}^2 + I^2 l^2 = 0.
+\]
+代入 $m = 1\,\mathrm{kg}$、$k = 1\,\mathrm{N/m}$、$l = 1\,\mathrm{m}$、$I = 1\,\mathrm{N\cdot s}$：
+\[
+2l_{\mathrm{m}}^4 - 4l_{\mathrm{m}}^3 + l_{\mathrm{m}}^2 + 1 = 0 \implies (l_{\mathrm{m}} - 1)(2l_{\mathrm{m}}^3 - 2l_{\mathrm{m}}^2 - l_{\mathrm{m}} - 1) = 0.
+\]
+$l_{\mathrm{m}} = 1$ 对应初始极小距离，故最大距离满足 $2x^3 - 2x^2 - x - 1 = 0$。用牛顿迭代法 $x_{k+1} = x_k - \frac{2x_k^3 - 2x_k^2 - x_k - 1}{6x_k^2 - 4x_k - 1}$，取初值 $x_0 = 1.5$：
+\[
+x_1 = 1.5385, \qquad x_2 = 1.5370, \qquad x_3 = 1.5370.
+\]
+故两质点间的最大距离为 $\boxed{l_{\mathrm{m}} = 1.537\,\mathrm{m}.}$
+
+(4) 在地面参考系中，系统总机械能恒为 $E = \frac{I^2}{2m}$。当弹簧处于原长时势能为零，系统总动能达到最大值 $\frac{I^2}{2m}$。在 $t = 0$ 时刻，未被冲击的质点动能为零，受冲击的质点独占全部动能，因此两质点的最大瞬时速率为
+\[
+\boxed{v_{\mathrm{m}} = \frac{I}{m}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.3}
+一质量为 $m$ 的卫星围绕地球以速度 $\bm{v}$ 在一半径为 $R$ 的圆轨道上运动. 卫星突然吸附了一小质量 $\delta m$ , 这块小质量在发生碰撞前是静止不动的. 求此卫星总能量的改变量, 并求这个新轨道的长半轴.
+\end{problem}
+\begin{solution}
+设地球质量为 $M$。卫星在半径为 $R$ 的圆轨道上运动时，有
+\[
+\frac{mv^2}{R} = \frac{GMm}{R^2} \implies GM = Rv^2.
+\]
+吸附前卫星的总机械能为
+\[
+E = \frac{1}{2}mv^2 - \frac{GMm}{R} = -\frac{1}{2}mv^2.
+\]
+卫星突然吸附静止小质量 $\delta m$ 的过程中，内力远大于万有引力，动量守恒，故吸附后瞬时速度为
+\[
+v' = \frac{m}{m + \delta m}v.
+\]
+吸附后卫星的总机械能为
+\[
+\begin{aligned}
+E' &= \frac{1}{2}(m + \delta m)v'^2 - \frac{GM(m + \delta m)}{R} \\
+&= \frac{1}{2}\frac{m^2}{m + \delta m}v^2 - (m + \delta m)v^2.
+\end{aligned}
+\]
+当 $\delta m \ll m$ 时，利用 $\frac{m}{m + \delta m} \approx 1 - \frac{\delta m}{m}$ 保留至一阶小量，得
+\[
+E' \approx \frac{1}{2}(m - \delta m)v^2 - (m + \delta m)v^2 = -\frac{1}{2}(m + 3\delta m)v^2.
+\]
+因此总能量的改变量为
+\[
+\boxed{\Delta E = E' - E \approx -\frac{3}{2}v^2\delta m} \quad (\text{即损失能量 } \frac{3}{2}v^2\delta m).
+\]
+（精确表达式为 $\Delta E = -\frac{1}{2}\left(\frac{m}{m+\delta m} + 2\right)v^2\delta m$。）
+
+新轨道为椭圆，设其长半轴为 $a$，由椭圆轨道能量公式得
+\[
+E' = -\frac{GM(m + \delta m)}{2a} = -\frac{Rv^2(m + \delta m)}{2a}.
+\]
+将 $E' \approx -\frac{1}{2}(m + 3\delta m)v^2$ 代入，解得
+\[
+a = \frac{m + \delta m}{m + 3\delta m}R \approx \left(1 + \frac{\delta m}{m}\right)\left(1 - \frac{3\delta m}{m}\right)R \approx \boxed{\left(1 - \frac{2\delta m}{m}\right)R.}
+\]
+\textbf{注：}原书此处在代入 $E' = -\frac{GM(m+\delta m)}{2a}$ 时误将分子分母写反，得到了 $a \approx \left(1 + \frac{2\delta m}{m}\right)R$ 并误称吸附点为近地点。实际上由于吸附导致机械能减小、速度降低，椭圆长半轴应减小为 $a \approx \left(1 - \frac{2\delta m}{m}\right)R < R$，且吸附点处于新轨道的\textbf{远地点}。
+\end{solution}
+
+
+
+\begin{problem}{6.3.4}
+两根质量为 $m$ 、长 $2a$ 完全相同的均质杆 $AB$ 和 $BC$ 于 $B$ 点自由铰接，在一光滑的水平桌上运动。用两杆的夹角 $2\theta$ 、 $AC$ 和平面上固定方向间的夹角 $\varphi$ 及其对时间的导
+
+数表示系统在其质心平动参考系中的动能.
+\begin{center}
+\input{figures/chapter6/fig_6_3_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+在质心平动参考系中建立平面直角坐标系，原点 $O$ 取在系统质心处，$x$ 轴沿平面上的固定方向。设 $AB$ 杆与 $BC$ 杆的质心分别为 $D$、$E$。由于两杆相同且对称，质心 $O$ 位于 $B$ 与 $AC$ 中点连线的中点上，故
+\[
+OD = OE = a\sin\theta.
+\]
+两杆质心的坐标分别为
+\[
+\begin{cases}
+x_D = a\sin\theta\cos\varphi, \\
+y_D = a\sin\theta\sin\varphi,
+\end{cases}
+\qquad
+\begin{cases}
+x_E = -a\sin\theta\cos\varphi, \\
+y_E = -a\sin\theta\sin\varphi.
+\end{cases}
+\]
+对时间求导，得两杆质心的速度平方均为
+\[
+\dot{x}_D^2 + \dot{y}_D^2 = \dot{x}_E^2 + \dot{y}_E^2 = a^2\left(\dot{\theta}^2\cos^2\theta + \dot{\varphi}^2\sin^2\theta\right).
+\]
+$BA$ 与 $x$ 轴的夹角为 $-\frac{\pi}{2} + \varphi + \theta$，$BC$ 与 $x$ 轴的夹角为 $-\frac{\pi}{2} + \varphi - \theta$，故两杆的角速度分别为
+\[
+\omega_{AB} = \dot{\varphi} + \dot{\theta}, \qquad \omega_{BC} = \dot{\varphi} - \dot{\theta}.
+\]
+每根均质杆绕自身质心的转动惯量为 $I = \frac{1}{12}m(2a)^2 = \frac{1}{3}ma^2$。由柯尼希定理，系统在质心平动参考系中的总动能为
+\[
+\begin{aligned}
+T &= 2\cdot \frac{1}{2}m(\dot{x}_D^2 + \dot{y}_D^2) + \frac{1}{2}I\left(\omega_{AB}^2 + \omega_{BC}^2\right) \\
+&= ma^2\left(\dot{\theta}^2\cos^2\theta + \dot{\varphi}^2\sin^2\theta\right) + \frac{1}{6}ma^2\left[(\dot{\varphi} + \dot{\theta})^2 + (\dot{\varphi} - \dot{\theta})^2\right] \\
+&= ma^2\left(\dot{\theta}^2\cos^2\theta + \dot{\varphi}^2\sin^2\theta\right) + \frac{1}{3}ma^2\left(\dot{\theta}^2 + \dot{\varphi}^2\right) \\
+&= \boxed{\frac{1}{3}ma^2\left[(1 + 3\cos^2\theta)\dot{\theta}^2 + (1 + 3\sin^2\theta)\dot{\varphi}^2\right].}
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.5}
+两个质量均为 $m$ 、速率均为 $u$ 的粒子做斜碰，如图6.24所示.
+
+(1) 求质心平动参考系的速度V；
+
+(2) 将在质心平动参考系中的总能量与在静参考系中的总能量进行比较.
+\begin{center}
+\input{figures/chapter6/fig_6_3_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取碰撞点为原点，$x$ 轴沿粒子 1 的入射方向（单位矢量 $\bm{i}$），$y$ 轴在碰撞平面内垂直于 $x$ 轴（单位矢量 $\bm{j}$），则两粒子碰前速度分别为
+\[
+\bm{v}_1 = u\bm{i}, \qquad \bm{v}_2 = -u(\cos\theta_0\,\bm{i} + \sin\theta_0\,\bm{j}).
+\]
+(1) 由于两粒子质量均为 $m$，质心平动参考系的速度为
+\[
+\bm{V} = \frac{m\bm{v}_1 + m\bm{v}_2}{2m} = \boxed{\frac{1}{2}u\left[(1 - \cos\theta_0)\bm{i} - \sin\theta_0\,\bm{j}\right].}
+\]
+
+(2) 在静参考系中，系统碰前总动能（即总能量）为
+\[
+E = \frac{1}{2}mu^2 + \frac{1}{2}mu^2 = mu^2.
+\]
+在质心平动参考系中，两粒子的速度分别为
+\[
+\begin{aligned}
+\bm{v}_1' &= \bm{v}_1 - \bm{V} = \frac{1}{2}u\left[(1 + \cos\theta_0)\bm{i} + \sin\theta_0\,\bm{j}\right], \\
+\bm{v}_2' &= \bm{v}_2 - \bm{V} = -\frac{1}{2}u\left[(1 + \cos\theta_0)\bm{i} + \sin\theta_0\,\bm{j}\right].
+\end{aligned}
+\]
+其速率平方为
+\[
+v_1'^2 = v_2'^2 = \frac{1}{4}u^2\left[(1 + \cos\theta_0)^2 + \sin^2\theta_0\right] = \frac{1}{2}u^2(1 + \cos\theta_0).
+\]
+因此质心平动参考系中的总能量为
+\[
+E' = \frac{1}{2}mv_1'^2 + \frac{1}{2}mv_2'^2 = \frac{1}{2}mu^2(1 + \cos\theta_0).
+\]
+与静参考系总能量比较得
+\[
+\boxed{E' = \frac{1}{2}(1 + \cos\theta_0)E.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.6}
+一个质量为 $M$ 、半径为 $R$ 的匀质圆柱体置于光滑的水平面上，可绕其竖直的对称轴自由转动，两个质量均为 $m$ 的质点，用长度均为 $a$ 的不可伸长的轻绳连接在圆柱底部的一条直径两端的钩子上，将绳子按顺时针方向完全绕在圆柱体上，再用钩子将两质点直接挂在圆柱体上。证明：整个系统不论以什么角速度绕对称轴逆时针转动时，先让直接钩住质点的两钩子脱钩，只要绳子长度合适，当绳子完全展开时再让直径两端的钩子脱钩，圆柱体都将停止转动。求绳长 $a$ 与 $m$ 、 $M$ 、 $R$ 的关系。
+\end{problem}
+\begin{solution}
+以圆柱体与两质点为系统。绳子在光滑水平面上展开的过程中，系统对圆柱竖直对称轴不受外力矩，角动量守恒；且只有内部绳子张力（不做总功）作用，机械能守恒。
+
+设系统初始绕对称轴转动的角速度为 $\omega_0$。当两质点释放、绳子完全展开至与圆柱体恰好完全脱离缠绕状态时，两质点到轴的距离均为 $a$。若此时圆柱体刚好停止转动，设两质点速率均为 $v$（速度方向均垂直于各自绳子）。由角动量守恒与机械能守恒得
+\[
+\begin{cases}
+\left(\dfrac{1}{2}MR^2 + 2mR^2\right)\omega_0 = 2mva, \\[8pt]
+\dfrac{1}{2}\left(\dfrac{1}{2}MR^2 + 2mR^2\right)\omega_0^2 = 2\cdot \dfrac{1}{2}mv^2.
+\end{cases}
+\]
+由第二式得 $v^2 = \frac{M + 4m}{4m}R^2\omega_0^2$；将第一式平方得 $4m^2 a^2 v^2 = \left(\frac{M + 4m}{2}\right)^2 R^4\omega_0^2$。两式相除消去 $v^2$ 与 $\omega_0^2$，得
+\[
+2ma^2 = \left(\frac{1}{2}M + 2m\right)R^2 \implies \boxed{a = \frac{R}{2}\sqrt{\frac{M + 4m}{m}}.}
+\]
+可见绳长 $a$ 与初始角速度 $\omega_0$ 无关。因此只要 $a$ 满足上述关系，不论初始角速度 $\omega_0$ 多大，绳子完全展开时圆柱体都会恰好停止转动，此时脱钩圆柱体即可保持静止。证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.3.7}
+在光滑的水平桌上,有两个质量为 $m$ 的质点,用一根长度为 $a$ 的不可伸长的轻绳相连结.两质点原先静止,绳子处于拉直状态, $t=0$ 时,给一个质点垂直于绳的冲量 $I$ .求证此后两质点做旋轮线运动,该质点与另一质点的能量之比为 $\cot^{2}\left(\frac{It}{2ma}\right)$ .
+\end{problem}
+\begin{solution}
+建立固定直角坐标系 $O\xi\eta$，原点位于两质点系统的初始质心，初始两质点位于 $\xi$ 轴上，坐标分别为 $\xi_{10} = \frac{a}{2}$、$\xi_{20} = -\frac{a}{2}$。设 $t = 0$ 时质点 1 受到沿 $\eta$ 轴正向的冲量 $I$。
+
+系统在水平面内不受外力，动量守恒，故质心以恒定速度沿 $\eta$ 轴运动：
+\[
+\dot{\xi}_{\mathrm{c}} = 0, \qquad \dot{\eta}_{\mathrm{c}} = \frac{I}{2m}.
+\]
+在质心平动参考系中，$t = 0$ 时质点 1、2 的速度分别为 $\left(0,\ \frac{I}{2m}\right)$ 与 $\left(0,\ -\frac{I}{2m}\right)$。由于轻绳不可伸长，两质点在质心系中各绕质心做半径为 $\frac{a}{2}$ 的匀速圆周运动，角速度为
+\[
+\omega = \frac{I/(2m)}{a/2} = \frac{I}{ma}.
+\]
+因此 $t$ 时刻两质点在静系中的坐标为
+\[
+\begin{cases}
+\xi_1 = \dfrac{a}{2}\cos\left(\dfrac{It}{ma}\right), \\[6pt]
+\eta_1 = \dfrac{I}{2m}t + \dfrac{a}{2}\sin\left(\dfrac{It}{ma}\right),
+\end{cases}
+\qquad
+\begin{cases}
+\xi_2 = -\dfrac{a}{2}\cos\left(\dfrac{It}{ma}\right), \\[6pt]
+\eta_2 = \dfrac{I}{2m}t - \dfrac{a}{2}\sin\left(\dfrac{It}{ma}\right).
+\end{cases}
+\]
+其运动轨迹如同半径为 $\frac{a}{2}$ 的圆沿直线无滑动滚动时圆周上定点的轨迹（即标准旋轮线/摆线）。
+
+对时间求导，得两质点的速率平方分别为
+\[
+\begin{aligned}
+v_1^2 &= \dot{\xi}_1^2 + \dot{\eta}_1^2 = \left(\frac{I}{2m}\right)^2\left[\sin^2\left(\frac{It}{ma}\right) + \left(1 + \cos\frac{It}{ma}\right)^2\right] = \frac{I^2}{2m^2}\left[1 + \cos\left(\frac{It}{ma}\right)\right] = \frac{I^2}{m^2}\cos^2\left(\frac{It}{2ma}\right), \\
+v_2^2 &= \dot{\xi}_2^2 + \dot{\eta}_2^2 = \left(\frac{I}{2m}\right)^2\left[\sin^2\left(\frac{It}{ma}\right) + \left(1 - \cos\frac{It}{ma}\right)^2\right] = \frac{I^2}{2m^2}\left[1 - \cos\left(\frac{It}{ma}\right)\right] = \frac{I^2}{m^2}\sin^2\left(\frac{It}{2ma}\right).
+\end{aligned}
+\]
+因此两质点的动能（即能量）之比为
+\[
+\boxed{\frac{E_1}{E_2} = \frac{\frac{1}{2}mv_1^2}{\frac{1}{2}mv_2^2} = \cot^2\left(\frac{It}{2ma}\right).}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.3.8}
+两个质量均为 $m$ 的质点，连在一根长 $l$ 、质量可忽略不计的刚性杆的两端，该系统在光滑水平面上以质心速度为 $\bm{v}$ 、角速度为 $\omega$ （其方向垂直于运动平面）运动时，其一端的一个质点与另一个质量也为 $m$ 的静止质点做完全非弹性碰撞，碰撞时运动的质点的速度方向与质心的速度方向相反。求：
+
+(1) 碰撞以后的角速度；
+
+(2) 在碰撞中损失的机械能.
+\end{problem}
+\begin{solution}
+(1) 碰撞前后系统（三个质点）在水平面内不受外力，总动量守恒，故碰后质心速度为
+\[
+v_{\mathrm{c}} = \frac{2mv}{3m} = \frac{2}{3}v.
+\]
+碰后瞬时，相碰的质点与静止质点速度相同（质量合并为 $2m$），新质心 $C'$ 位于距质量为 $2m$ 的一端 $\frac{l}{3}$、距另一端质量为 $m$ 的质点 $\frac{2l}{3}$ 处。
+
+设碰后瞬时杆的角速度为 $\Omega$（与 $\omega$ 同向）。由于碰撞时运动质点绕原质心的速度方向与 $\bm{v}$ 相反，说明原质心 $C$ 位于新质心 $C'$ 偏向 $m$ 端一侧（距离为 $\frac{l}{2} - \frac{l}{3} = \frac{l}{6}$），且杆的角动量与动量 $\bm{p} = 2m\bm{v}$ 对 $C'$ 点的力矩方向相同。对固定于碰后质心所在点 $C'$ 应用角动量守恒：
+\[
+\left[2m\left(\frac{l}{3}\right)^2 + m\left(\frac{2l}{3}\right)^2\right]\Omega = 2m\left(\frac{l}{2}\right)^2\omega + 2mv\left(\frac{l}{2} - \frac{l}{3}\right),
+\]
+即
+\[
+\frac{2}{3}ml^2\Omega = \frac{1}{2}ml^2\omega + \frac{1}{3}mvl \implies \boxed{\Omega = \frac{3l\omega + 2v}{4l}.}
+\]
+
+(2) 碰撞前系统的动能为
+\[
+E_1 = \frac{1}{2}(2m)v^2 + 2\cdot \frac{1}{2}m\left(\frac{l}{2}\right)^2\omega^2 = m\left(v^2 + \frac{1}{4}l^2\omega^2\right).
+\]
+碰撞后系统的动能为
+\[
+\begin{aligned}
+E_2 &= \frac{1}{2}(3m)v_{\mathrm{c}}^2 + \frac{1}{2}\left(\frac{2}{3}ml^2\right)\Omega^2 \\
+&= \frac{2}{3}mv^2 + \frac{1}{3}ml^2\left(\frac{3l\omega + 2v}{4l}\right)^2 = \frac{3}{4}mv^2 + \frac{1}{16}m(3l^2\omega^2 + 4l\omega v).
+\end{aligned}
+\]
+故碰撞中损失的机械能为
+\[
+-\Delta E = E_1 - E_2 = \frac{1}{4}mv^2 + \frac{1}{16}ml(l\omega^2 - 4\omega v) = \boxed{\frac{m}{16}(l\omega - 2v)^2.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.9}
+质量均为 $m$ 的两个质点用长度为 $4a$ 的不可伸长、不计质量的绳子连结，开始两质点均以与连线相垂直的速度 $v$ 在光滑的水平面上运动，两质点轨道间距离为 $4a$ . 突然遇到一个直径可忽略的光滑钉子，此时钉子距质点1的距离为 $a$ . 若以后两质点在相反方向转动时不相碰，问在以后的运动中：
+
+(1) 质点 1 离钉子的最大距离多大?
+
+(2) 质点 1 离钉子最大距离时绳子张力多大?
+\end{problem}
+\begin{solution}
+以光滑钉子为极点 $O$ 建立极坐标。由于钉子光滑且不可伸长的绳子仅改变拉力方向、不改变总长度 $r_1 + r_2 = 4a$，故系统机械能守恒，且两个质点各自对钉子 $O$ 的角动量均守恒：
+\[
+\begin{cases}
+\dfrac{1}{2}m\left(\dot{r}_1^2 + r_1^2\dot{\varphi}_1^2\right) + \dfrac{1}{2}m\left(\dot{r}_2^2 + r_2^2\dot{\varphi}_2^2\right) = 2\cdot \dfrac{1}{2}mv^2, \\[6pt]
+mr_1^2\dot{\varphi}_1 = -mva, \\[6pt]
+mr_2^2\dot{\varphi}_2 = 3mva, \\[6pt]
+r_1 + r_2 = 4a.
+\end{cases}
+\]
+(1) 当质点 1 离钉子的距离达到最大值 $r_{1\max}$ 时，有 $\dot{r}_1 = 0$（同时 $\dot{r}_2 = -\dot{r}_1 = 0$）。将角动量守恒与 $r_2 = 4a - r_1$ 代入能量守恒方程得
+\[
+\frac{a^2}{r_{1\max}^2} + \frac{9a^2}{(4a - r_{1\max})^2} = 2.
+\]
+通分整理为四次方程（令 $u = r_{1\max}/a$）：
+\[
+u^4 - 8u^3 + 11u^2 + 4u - 8 = 0.
+\]
+注意到初始位置 $u = 1$ 是一个根，数值求解（如牛顿迭代法）另一个物理根得
+\[
+\boxed{r_{1\max} \approx 1.653\,a.}
+\]
+
+(2) 两个质点的径向运动方程分别为
+\[
+m(\ddot{r}_1 - r_1\dot{\varphi}_1^2) = -T, \qquad m(\ddot{r}_2 - r_2\dot{\varphi}_2^2) = -T.
+\]
+两式相加，并利用 $r_1 + r_2 = 4a \implies \ddot{r}_1 + \ddot{r}_2 = 0$，得绳子张力为
+\[
+T = \frac{1}{2}m\left(r_1\dot{\varphi}_1^2 + r_2\dot{\varphi}_2^2\right) = \frac{1}{2}m\left[\frac{a^2 v^2}{r_1^3} + \frac{9a^2 v^2}{(4a - r_1)^3}\right].
+\]
+代入 $r_1 = r_{1\max} \approx 1.653\,a$（则 $4a - r_{1\max} \approx 2.347\,a$），得
+\[
+T \approx \frac{1}{2}\left(\frac{1}{1.653^3} + \frac{9}{2.347^3}\right)\frac{mv^2}{a} \approx \boxed{0.459\,\frac{mv^2}{a}.}
+\]
+\textbf{注：}原书中间公式将分母误印为 $r_1^2$ 和 $(4a - r_1)^2$，但正确的量纲表达式应为 $r_1^3$ 和 $(4a - r_1)^3$，且按正确公式代入恰好得到原书结果 $0.459\,\frac{mv^2}{a}$。
+\end{solution}
+
+
+
+\begin{problem}{6.3.10}
+质量为 $M$ 、半径为 $a$ 的半球, 其底面放在光滑的水平面上. 有一质量为 $m$ 的质点沿此半球下滑, 初始位置与球心的连线和铅垂线成 $\alpha$ 角, 系统开始是静止的, 求质点绕球心的角速度.
+\begin{center}
+\input{figures/chapter6/fig_6_3_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取水平向右为 $x$ 轴正方向。设当质点 $m$ 滑到与球心连线和铅垂线成 $\theta$ 角的位置时，半球向右移动了距离 $x$，此时质点对地面的水平坐标为 $x_m = x - a\sin\theta$，竖直坐标为 $y_m = a\cos\theta$。
+
+系统在水平方向不受外力，且初始静止，由质心水平位置不变（动量守恒）得
+\[
+M\dot{x} + m(\dot{x} - a\dot{\theta}\cos\theta) = 0 \implies \dot{x} = \frac{ma}{m + M}\dot{\theta}\cos\theta.
+\]
+系统只有重力做功，机械能守恒：
+\[
+\frac{1}{2}M\dot{x}^2 + \frac{1}{2}m\left[(\dot{x} - a\dot{\theta}\cos\theta)^2 + (a\dot{\theta}\sin\theta)^2\right] + mga\cos\theta = mga\cos\alpha.
+\]
+化简动能项得
+\[
+\frac{1}{2}(M + m)\dot{x}^2 - ma\dot{x}\dot{\theta}\cos\theta + \frac{1}{2}ma^2\dot{\theta}^2 = mga(\cos\alpha - \cos\theta).
+\]
+将 $\dot{x} = \frac{ma}{m + M}\dot{\theta}\cos\theta$ 代入并整理：
+\[
+\frac{1}{2}ma^2\dot{\theta}^2\left(1 - \frac{m}{m + M}\cos^2\theta\right) = mga(\cos\alpha - \cos\theta).
+\]
+故质点绕球心的角速度为
+\[
+\boxed{\dot{\theta} = \left(\frac{2g}{a}\cdot\frac{\cos\alpha - \cos\theta}{1 - \frac{m}{m + M}\cos^2\theta}\right)^{1/2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.3.11}
+一根长为 $2a$ 不可伸长的轻绳，中点连着一个质量为 $M$ 的质点，两端各连一个质量为 $m$ 的质点，在一光滑的水平面上成一正好拉直的直线。给 $M$ 一个垂直于绳的水平初速 $v$ 。证明：若时间 $\tau$ 以后两端的质点发生碰撞时，质量为 $M$ 的质点从开始位置位移 $b = \frac{Mv\tau + 2ma}{M + 2m}$ ，并证明正要发生碰撞之前，绳子张力 $T = \frac{mM^2v^2}{(M + 2m)^2a}$ 。
+\end{problem}
+\begin{solution}
+以水平初速度 $\bm{v}$ 的方向为 $x$ 轴正向，初始时刻 $M$ 位于 $x = 0$ 处，两个质量为 $m$ 的质点位于 $(0, \pm a)$ 处。
+
+(1) 证明 $b = \frac{Mv\tau + 2ma}{M + 2m}$：系统在水平面内不受外力，总动量守恒，质心速度恒为
+\[
+v_{\mathrm{c}} = \frac{Mv}{M + 2m}.
+\]
+经过时间 $\tau$ 后，质心坐标为 $x_{\mathrm{c}} = v_{\mathrm{c}}\tau = \frac{Mv\tau}{M + 2m}$。此时两端的质点 $m$ 发生碰撞，由对称性可知它们均位于 $M$ 正后方距离 $a$ 处，即 $x_1 = b$、$x_2 = b - a$。由质心定义：
+\[
+(M + 2m)x_{\mathrm{c}} = Mx_1 + 2mx_2 = Mb + 2m(b - a) = (M + 2m)b - 2ma.
+\]
+代入 $x_{\mathrm{c}}$ 解得
+\[
+\boxed{b = \frac{Mv\tau + 2ma}{M + 2m}.}
+\]
+
+(2) 证明碰撞前瞬时绳子张力 $T = \frac{mM^2 v^2}{(M + 2m)^2 a}$：设任意时刻绳子与 $x$ 轴负方向的夹角为 $\theta$（$\theta$ 从 $\frac{\pi}{2}$ 减小至 $0$），则 $x_2 = x_1 - a\cos\theta$，$y_2 = a\sin\theta$。由 $x$ 方向动量守恒得
+\[
+M\dot{x}_1 + 2m\dot{x}_2 = Mv \implies (M + 2m)\dot{x}_1 + 2ma\dot{\theta}\sin\theta = Mv.
+\]
+对时间求导得
+\[
+(M + 2m)\ddot{x}_1 + 2ma\ddot{\theta}\sin\theta + 2ma\dot{\theta}^2\cos\theta = 0.
+\]
+在正要发生碰撞的瞬间，$\theta = 0$，两式分别给出
+\[
+\dot{x}_1 = \dot{x}_2 = \frac{Mv}{M + 2m}, \qquad \ddot{x}_1 = -\frac{2ma}{M + 2m}\dot{\theta}^2.
+\]
+由机械能守恒：
+\[
+\frac{1}{2}M\dot{x}_1^2 + 2\cdot \frac{1}{2}m(\dot{x}_2^2 + \dot{y}_2^2) = \frac{1}{2}Mv^2.
+\]
+代入 $\dot{x}_1 = \dot{x}_2 = \frac{Mv}{M + 2m}$ 及碰撞瞬间 $\dot{y}_2 = a\dot{\theta}$，解得
+\[
+ma^2\dot{\theta}^2 = \frac{1}{2}Mv^2 - \frac{1}{2}\frac{M^2 v^2}{M + 2m} = \frac{mMv^2}{M + 2m} \implies \dot{\theta}^2 = \frac{Mv^2}{(M + 2m)a^2}.
+\]
+对质点 $M$ 在碰撞前瞬时应用牛顿第二定律（两根绳子均沿 $-x$ 方向拉 $M$）：
+\[
+-2T = M\ddot{x}_1 = -\frac{2mMa}{M + 2m}\dot{\theta}^2 = -\frac{2mM^2 v^2}{(M + 2m)^2 a}.
+\]
+因此
+\[
+\boxed{T = \frac{mM^2 v^2}{(M + 2m)^2 a}.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.3.12}
+一质量为 M、半径为 R 的重星以速度 V 通过质量密度为 $\rho$ 的非常稀薄的气体，由于它的引力场，重星将吸引迎面接近它的气体分子，并将它俘获在表面上，相对于 V，气体分子的热运动可以忽略，气体分子间的相互作用力也可以忽略不计。求星体在此刻受到来自气体分子的阻力。
+\end{problem}
+\begin{solution}
+在随重星 $t$ 时刻速度 $\bm{V}$ 平动的参考系中，无穷远处的气体分子以速度 $-\bm{V}$ 迎面飞向重星。设恰好擦过重星表面（因而刚好被俘获）的气体分子的瞄准距离为 $b$，到达表面时的速率为 $v$。
+
+对该分子（设质量为 $m$）应用对星心的角动量守恒和机械能守恒：
+\[
+\begin{cases}
+mvR = mbV, \\[4pt]
+\dfrac{1}{2}mv^2 - \dfrac{GMm}{R} = \dfrac{1}{2}mV^2.
+\end{cases}
+\]
+由第一式得 $v = \frac{b}{R}V$，代入第二式解得最大俘获瞄准距离的平方：
+\[
+b^2 = R^2\left(1 + \frac{2GM}{RV^2}\right) = \left(\frac{R}{V}\right)^2\left(V^2 + \frac{2GM}{R}\right).
+\]
+有效俘获截面积为 $\sigma = \pi b^2$。在 $\dd t$ 时间内重星俘获的气体质量为 $\dd m = \rho \sigma V\,\dd t = \rho \pi b^2 V\,\dd t$。在星体参考系中，这些气体分子的动量从 $-\bm{V}\,\dd m$ 变为 $\bm{0}$，故重星所受阻力为
+\[
+\bm{F} = \frac{\dd\bm{P}}{\dd t} = -\rho \pi b^2 V\bm{V} = \boxed{-\frac{\pi\rho R^2}{V}\left(V^2 + \frac{2GM}{R}\right)\bm{V}.}
+\]
+阻力大小为 $F = \pi\rho R^2\left(V^2 + \frac{2GM}{R}\right)$，方向与重星速度 $\bm{V}$ 相反。
+\end{solution}
+
+
+
+\section{两体问题}
+
+\begin{problem}{6.4.1}
+两颗星的质量分别为 $M$ 和 $m$ , 相距为 $d$ , 两星绕着不动的质心做圆周运动. 两颗星近似为质点, 质量为 $M$ 的星发生爆炸, 损失质量 $\Delta M$ , 爆炸是瞬时的、球对称的, 对残余体的合力为零, 爆炸时对另一颗星无直接作用. 证明: 当 $\Delta M < \frac{1}{2} (M + m)$ 时, 余下的双星系统的运动仍是有界的.
+\end{problem}
+\begin{solution}
+爆炸前，双星系统绕质心做半径和间距均为 $d$ 的匀速圆周运动。在以星 $m$ 为原点平动的参考系中，将星 $M$ 替换为折合质量 $\mu = \frac{mM}{m + M}$，其运动方程为
+\[
+\frac{mM}{m + M}d\omega^2 = \frac{GmM}{d^2} \implies \omega^2 = \frac{G(m + M)}{d^3}.
+\]
+因此爆炸前瞬间，两星的相对速率为 $v_{\mathrm{rel}} = \omega d = \sqrt{\frac{G(m + M)}{d}}$。
+
+由于星 $M$ 的爆炸是瞬时的、球对称的，对残余体（质量 $M' = M - \Delta M$）的合力为零，且对另一颗星 $m$ 无直接作用，故爆炸后瞬间两星的相对速度仍为 $v_{\mathrm{rel}} = \omega d$，两星间距仍为 $d$。
+
+爆炸后，以星 $m$ 为原点平动的参考系中，残余体 $M'$ 的等效折合质量变为
+\[
+\mu' = \frac{m(M - \Delta M)}{m + M - \Delta M}.
+\]
+此时两体相对运动的总机械能为
+\[
+\begin{aligned}
+E &= \frac{1}{2}\mu' v_{\mathrm{rel}}^2 - \frac{Gm(M - \Delta M)}{d} \\
+&= \frac{1}{2}\frac{m(M - \Delta M)}{m + M - \Delta M}\cdot\frac{G(m + M)}{d} - \frac{Gm(M - \Delta M)}{d} \\
+&= \frac{Gm(M - \Delta M)}{(m + M - \Delta M)d}\left[\frac{1}{2}(m + M) - (m + M - \Delta M)\right] \\
+&= \frac{Gm(M - \Delta M)}{(m + M - \Delta M)d}\left[\Delta M - \frac{1}{2}(M + m)\right].
+\end{aligned}
+\]
+余下的双星系统相对运动仍是有界的（即做椭圆或圆轨道运动，两星间距保持有限）的充分必要条件为 $E < 0$，即
+\[
+\Delta M - \frac{1}{2}(M + m) < 0 \implies \boxed{\Delta M < \frac{1}{2}(M + m).}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.4.2}
+有两个质量均为 $m$ 的质点用一根劲度系数为 $k$ 、未伸长时长 $a$ 的轻弹簧连起来, 静置在光滑的水平面上. 第三个质量也为 $m$ 的质点以垂直于弹簧的速度 $V$ 运动, 并射中一个质点粘在上面. 要使弹簧拉伸到最大长度为 $3a, V$ 应多大?
+\end{problem}
+\begin{solution}
+先考虑完全非弹性碰撞过程：入射质点与弹簧一端的质点粘合在一起，组成质量为 $2m$ 的复合质点。由动量守恒定律，碰撞后瞬时该复合质点的速度为
+\[
+v = \frac{mV}{2m} = \frac{V}{2},
+\]
+而弹簧另一端质点（质量为 $m$）仍处于静止状态，弹簧长度为原长 $a$。
+
+此后系统不受外力，化为两体问题处理。取未受碰质点（质量 $m$）的平动参考系，复合质点的折合质量为
+\[
+\mu = \frac{2m\cdot m}{2m + m} = \frac{2}{3}m.
+\]
+在极坐标 $(r, \varphi)$ 下，系统机械能守恒和对原点的角动量守恒分别给出
+\[
+\begin{cases}
+\dfrac{1}{2}\mu\left(\dot{r}^2 + r^2\dot{\varphi}^2\right) + \dfrac{1}{2}k(r - a)^2 = \dfrac{1}{2}\mu v^2 = \dfrac{1}{8}\mu V^2, \\[6pt]
+\mu r^2\dot{\varphi} = \mu va = \dfrac{1}{2}\mu aV.
+\end{cases}
+\]
+当弹簧拉伸至最大长度 $r = r_{\max} = 3a$ 时，$\dot{r} = 0$。由角动量守恒式得
+\[
+\dot{\varphi} = \frac{aV}{2(3a)^2} = \frac{V}{18a} \implies r^2\dot{\varphi}^2 = \frac{V^2}{36}.
+\]
+将其代入能量守恒式：
+\[
+\frac{1}{2}\mu\cdot\frac{V^2}{36} + \frac{1}{2}k(2a)^2 = \frac{1}{8}\mu V^2
+\implies \left(\frac{1}{8} - \frac{1}{72}\right)\mu V^2 = 2ka^2
+\implies \frac{1}{9}\mu V^2 = 2ka^2.
+\]
+代入 $\mu = \frac{2}{3}m$，解得
+\[
+V^2 = \frac{18ka^2}{\frac{2}{3}m} = \frac{27ka^2}{m} \implies \boxed{V = 3a\sqrt{\frac{3k}{m}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.4.3}
+一个质量为 $m$ 的中子以速率 $v$ 与一个质量为 $M$ 的静止的原子发生弹性碰撞. 试用静参考系和作为两体问题引入折合质量的办法, 证明碰后原子的最大速率为 $V = \frac{2m}{m + M} v$ .
+\end{problem}
+\begin{solution}
+\textbf{方法一（静参考系）：}
+设碰前中子速度为 $\bm{v}$，与两球连心线方向成夹角 $\theta$。碰后中子速度分解为沿连心线方向分量 $v_{\parallel}'$ 和垂直连心线方向分量 $v_{\perp}'$，静止原子沿连心线方向获得速度 $V$。由动量守恒和弹性碰撞机械能守恒得
+\[
+\begin{cases}
+mv_{\parallel}' + MV = mv\cos\theta, \\
+mv_{\perp}' = mv\sin\theta, \\
+\dfrac{1}{2}m\left(v_{\parallel}'^2 + v_{\perp}'^2\right) + \dfrac{1}{2}MV^2 = \dfrac{1}{2}mv^2.
+\end{cases}
+\]
+将前两式平方相加并减去第三式乘以 $2m$，消去 $v_{\perp}'$ 与 $v^2$：
+\[
+2mMv_{\parallel}'V + M(M - m)V^2 = 0.
+\]
+约去 $MV$（$V \neq 0$）并代入 $mv_{\parallel}' = mv\cos\theta - MV$，得
+\[
+2(mv\cos\theta - MV) + (M - m)V = 0 \implies V = \frac{2mv\cos\theta}{m + M}.
+\]
+显然当 $\theta = 0$（对心正碰）时 $\cos\theta = 1$，原子获得最大速率
+\[
+\boxed{V = \frac{2m}{m + M}v.}
+\]
+
+\textbf{方法二（两体问题与折合质量）：}
+取中子平动参考系，原子的折合质量为 $\mu = \frac{mM}{m + M}$。考虑对心正碰，碰前原子相对中子的速度为 $-v$；因是完全弹性碰撞，折合质量在碰撞中动能守恒，故碰后原子相对中子的速度反号为 $+v$。
+
+设碰后中子对静参考系的速度为 $v'$，则碰后原子对静参考系的速度为 $V = v' + v$。由静参考系动量守恒得
+\[
+mv' + M(v' + v) = mv \implies v' = \frac{m - M}{m + M}v.
+\]
+因此碰后原子在静参考系中的速度为
+\[
+V = v' + v = \frac{m - M}{m + M}v + v = \boxed{\frac{2m}{m + M}v.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.4.4}
+两个质量分别为 $m_{1}$ 和 $m_{2}$ 的行星围绕太阳做长半轴分别为 $a_{1}$ 和 $a_{2}$ 的椭圆轨道运动, 证明它们的周期比为
+
+\[
+\frac {T _ {1}}{T _ {2}} = \left[ \frac {a _ {1} ^ {3} (M + m _ {2})}{a _ {2} ^ {3} (M + m _ {1})} \right] ^ {1 / 2}
+\]
+
+其中 M 是太阳的质量.
+\end{problem}
+\begin{solution}
+对受平方反比引力 $\bm{F} = -\frac{m\alpha}{r^3}\bm{r}$（$\alpha > 0$）作用的质点，其椭圆轨道（长半轴为 $a$）的运动周期满足开普勒第三定律：
+\[
+T = \frac{2\pi}{\sqrt{\alpha}}\,a^{3/2}.
+\]
+当太阳质量 $M$ 并非远大于行星质量 $m$ 时，取太阳平动参考系，行星需用折合质量 $\mu = \frac{mM}{m + M}$ 代替，其相对运动方程为
+\[
+\frac{mM}{m + M}\ddot{\bm{r}} = -\frac{GmM}{r^3}\bm{r} \implies \ddot{\bm{r}} = -\frac{G(M + m)}{r^3}\bm{r}.
+\]
+与标准方程 $\ddot{\bm{r}} = -\frac{\alpha}{r^3}\bm{r}$ 对比可知，有效引力参量为 $\alpha = G(M + m)$。因此两颗行星的轨道周期分别为
+\[
+T_1 = \frac{2\pi}{\sqrt{G(M + m_1)}}\,a_1^{3/2}, \qquad T_2 = \frac{2\pi}{\sqrt{G(M + m_2)}}\,a_2^{3/2}.
+\]
+两式相除即得周期之比：
+\[
+\boxed{\frac{T_1}{T_2} = \left[\frac{a_1^3(M + m_2)}{a_2^3(M + m_1)}\right]^{1/2}.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.4.5}
+质量分别为 $4m$ 和 $m$ 的两质点 $A$ 和 $B$ 能沿 $x$ 轴无摩擦地运动, 两质点间有大小为 $kr$ 的相互吸引力, 其中 $k$ 是正值常量, $r$ 是两质点间的距离. $t = 0$ 时, 质点 $A$ 位于 $x = 5a$ 处, 质点 $B$ 位于 $10a$ 处, 均处于静止状态. 求:
+
+(1) 两质点发生碰撞的 x 值；
+
+(2) 在将发生碰撞的时刻两质点的相对速度；
+
+(3) 如碰撞是弹性的, 碰撞后到再次发生碰撞经历的时间.
+\end{problem}
+\begin{solution}
+取质点 $A$ 平动参考系，设相对坐标 $r = x_B - x_A$。两质点的折合质量为
+\[
+\mu = \frac{4m\cdot m}{4m + m} = \frac{4}{5}m.
+\]
+相对运动方程为
+\[
+\frac{4}{5}m\ddot{r} = -kr \implies \ddot{r} + \omega^2 r = 0, \qquad \omega = \sqrt{\frac{5k}{4m}}.
+\]
+由初始条件 $r(0) = x_B(0) - x_A(0) = 10a - 5a = 5a$、$\dot{r}(0) = 0$，解得
+\[
+r(t) = 5a\cos(\omega t), \qquad \dot{r}(t) = -5a\omega\sin(\omega t).
+\]
+
+(1) 发生碰撞时 $r = 0$，即 $\omega t_1 = \frac{\pi}{2}$，故第一次碰撞时刻为
+\[
+t_1 = \frac{\pi}{2\omega} = \pi\sqrt{\frac{m}{5k}}.
+\]
+系统在水平方向不受外力，质心位置保持不变，故碰撞发生的坐标即为系统质心坐标：
+\[
+x_{\mathrm{c}} = \frac{4m\cdot 5a + m\cdot 10a}{4m + m} = \frac{30ma}{5m} = \boxed{6a.}
+\]
+
+(2) 碰撞瞬间两质点的相对速率为
+\[
+|\dot{r}(t_1)| = \left|-5a\omega\sin\frac{\pi}{2}\right| = 5a\sqrt{\frac{5k}{4m}} = \boxed{\frac{5a}{2}\sqrt{\frac{5k}{m}}.}
+\]
+
+(3) 若碰撞是完全弹性的，则碰撞瞬间 $\dot{r}$ 仅反号而大小不变（由 $-\frac{5a}{2}\sqrt{\frac{5k}{m}}$ 变为 $+\frac{5a}{2}\sqrt{\frac{5k}{m}}$），两质点再次做简谐相对运动，直到 $r$ 再次回到 $0$（即经历半个简谐振动周期）。因此碰撞后到再次发生碰撞经历的时间为
+\[
+\Delta t = \frac{T}{2} = \frac{\pi}{\omega} = \pi\sqrt{\frac{4m}{5k}} = \boxed{2\pi\sqrt{\frac{m}{5k}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.4.6}
+质量分别为 $m$ 和 $M$ 的两个质点分别连在一个原长为 $a$ 、劲度系数为 $k$ 的轻弹簧的两端，开始两质点均处于静止状态， $m$ 位于 $M$ 正上方 $a$ 处。 $t = 0$ 时给 $m$ 一个竖直向上的速率 $v$ ，求以后任何时刻两质点的位置。
+\end{problem}
+\begin{solution}
+取竖直向上为 $x$ 轴正方向，原点取在 $t = 0$ 时质点 $M$ 所在位置，则初始时 $x_M(0) = 0$、$x_m(0) = a$，$\dot{x}_M(0) = 0$、$\dot{x}_m(0) = v$。
+
+(1) 相对运动：在质点 $M$ 平动参考系中，两质点所受重力产生的惯性力与真实重力正好抵消，故相对坐标 $y = x_m - x_M$ 满足自由简谐振动方程：
+\[
+\mu\ddot{y} = -k(y - a), \qquad \mu = \frac{mM}{m + M}.
+\]
+令角频率 $\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{k(m + M)}{mM}}$。由初始条件 $y(0) = a$、$\dot{y}(0) = v$，解得
+\[
+y(t) = a + \frac{v}{\omega}\sin(\omega t) = a + v\sqrt{\frac{mM}{k(m + M)}}\sin\!\left(\sqrt{\frac{k(m + M)}{mM}}\,t\right).
+\]
+
+(2) 质心运动：在地面参考系中，由质心运动定理知质心做加速度为 $-g$ 的竖直上抛运动，初位置 $x_{\mathrm{c}}(0) = \frac{ma}{m + M}$，初速度 $\dot{x}_{\mathrm{c}}(0) = \frac{mv}{m + M}$，故
+\[
+x_{\mathrm{c}}(t) = \frac{ma}{m + M} + \frac{mv}{m + M}t - \frac{1}{2}gt^2.
+\]
+
+(3) 两质点的位置：由 $x_m = x_{\mathrm{c}} + \frac{M}{m + M}y$ 和 $x_M = x_{\mathrm{c}} - \frac{m}{m + M}y$，得任意时刻两质点的位置为
+\[
+\boxed{
+\begin{aligned}
+x_m(t) &= a + \frac{mv}{m + M}t - \frac{1}{2}gt^2 + \frac{Mv}{m + M}\sqrt{\frac{mM}{k(m + M)}}\sin\!\left(\sqrt{\frac{k(m + M)}{mM}}\,t\right), \\
+x_M(t) &= \frac{mv}{m + M}t - \frac{1}{2}gt^2 - \frac{mv}{m + M}\sqrt{\frac{mM}{k(m + M)}}\sin\!\left(\sqrt{\frac{k(m + M)}{mM}}\,t\right).
+\end{aligned}
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.4.7}
+质量为 $m$ 、带电荷 $e$ 的两个相同的带电粒子，开始相距很远，一个粒子是静止的，另一个以速率 $v$ 、瞄准距离 $\rho = 2ke^2 / mv^2$ 向静止的粒子方向运动。求质心系中和实验室参考系中的散射角 $\theta_c, \theta_r$ ，两粒子的最近距离及最近距离时两粒子的相对速率和绝对速率，其中 $k$ 是 $F = \frac{ke^2}{r^2}$ 中的系数。
+\end{problem}
+\begin{solution}
+以静止（被撞）粒子为原点建立平动参考系，入射粒子的折合质量为 $\mu = \frac{m\cdot m}{m + m} = \frac{1}{2}m$。库仑斥力为 $F = \frac{ke^2}{r^2}$。
+
+相对运动的单位折合质量角动量 $h$ 和相对总能量 $E$ 为
+\[
+h = \rho v = \frac{2ke^2}{mv}, \qquad E = \frac{1}{2}\mu v^2 = \frac{1}{4}mv^2.
+\]
+(1) 轨道与散射角：记 $u = \frac{1}{r}$，由比耐（Binet）公式
+\[
+-\mu h^2 u^2\left(\frac{\dd^2 u}{\dd\varphi^2} + u\right) = ke^2 u^2
+\implies \frac{\dd^2 u}{\dd\varphi^2} + u = -\frac{ke^2}{\mu h^2} = -\frac{mv^2}{2ke^2}.
+\]
+以最近距离点为极轴 $\varphi = 0$，通解为
+\[
+u = -\frac{mv^2}{2ke^2} + A\cos\varphi = \frac{mv^2}{2ke^2}\left(-1 + e\cos\varphi\right).
+\]
+其中偏心率为
+\[
+e = \sqrt{1 + \frac{2\mu h^2 E}{(ke^2)^2}} = \sqrt{1 + \frac{2\left(\frac{1}{2}m\right)\left(\frac{2ke^2}{mv}\right)^2\left(\frac{1}{4}mv^2\right)}{(ke^2)^2}} = \sqrt{1 + 1} = \sqrt{2}.
+\]
+故轨道方程为
+\[
+r = \frac{2ke^2/(mv^2)}{-1 + \sqrt{2}\cos\varphi}.
+\]
+当 $r \to \infty$ 时，$-1 + \sqrt{2}\cos\varphi(\infty) = 0 \implies \varphi(\infty) = \pm\frac{\pi}{4}$。因此质心参考系中的散射角为
+\[
+\boxed{\theta_{\mathrm{c}} = \pi - 2|\varphi(\infty)| = \frac{\pi}{2}.}
+\]
+由实验室参考系与质心系散射角关系（两粒子质量相等 $m_1 = m_2 = m$）：
+\[
+\tan\theta_r = \frac{\sin\theta_{\mathrm{c}}}{1 + \cos\theta_{\mathrm{c}}} = 1 \implies \boxed{\theta_r = \frac{\pi}{4}.}
+\]
+
+(2) 最近距离与相对速率：当 $\varphi = 0$ 时达到最近距离
+\[
+r_{\min} = \frac{2ke^2}{mv^2(-1 + \sqrt{2})} = \boxed{\frac{2ke^2}{mv^2}(\sqrt{2} + 1).}
+\]
+在最近距离处 $\dot{r} = 0$，由角动量守恒 $v_r r_{\min} = h$ 得两粒子的相对速率为
+\[
+v_r = \frac{h}{r_{\min}} = \frac{v}{\sqrt{2} + 1} = \boxed{(\sqrt{2} - 1)v.}
+\]
+
+(3) 最近距离处两粒子的绝对速率：在质心系中两粒子质量相等，速度大小相等、方向相反，故 $v_{1\mathrm{c}} = v_{2\mathrm{c}} = \frac{1}{2}v_r = \frac{1}{2}(\sqrt{2} - 1)v$。质心速度大小为 $v_{\mathrm{c}} = \frac{1}{2}v$。
+
+在最近距离点（$\varphi = 0$），两粒子相对速度垂直于连心线，而连心线与入射方向（即 $\bm{v}_{\mathrm{c}}$ 方向）的夹角为 $\frac{\pi}{4}$，故 $\bm{v}_{1\mathrm{c}}$ 与 $\bm{v}_{\mathrm{c}}$ 的夹角为 $\frac{\pi}{4}$，$\bm{v}_{2\mathrm{c}}$ 与 $\bm{v}_{\mathrm{c}}$ 的夹角为 $\frac{3\pi}{4}$。由余弦定理得
+\[
+\begin{aligned}
+v_1^2 &= v_{\mathrm{c}}^2 + v_{1\mathrm{c}}^2 + 2v_{\mathrm{c}}v_{1\mathrm{c}}\cos\frac{\pi}{4} \\
+&= \frac{v^2}{4}\left[1 + (\sqrt{2} - 1)^2 + \sqrt{2}(\sqrt{2} - 1)\right] = \frac{v^2}{4}(6 - 3\sqrt{2}), \\
+v_2^2 &= v_{\mathrm{c}}^2 + v_{2\mathrm{c}}^2 + 2v_{\mathrm{c}}v_{2\mathrm{c}}\cos\frac{3\pi}{4} \\
+&= \frac{v^2}{4}\left[1 + (\sqrt{2} - 1)^2 - \sqrt{2}(\sqrt{2} - 1)\right] = \frac{v^2}{4}(2 - \sqrt{2}).
+\end{aligned}
+\]
+故最近距离处两粒子的绝对速率分别为
+\[
+\boxed{v_1 = \frac{v}{2}\sqrt{3(2 - \sqrt{2})}, \qquad v_2 = \frac{v}{2}\sqrt{2 - \sqrt{2}}.}
+\]
+\end{solution}
+
+
+
+\section{变质量质点的运动}
+
+\begin{problem}{6.5.1}
+初始质量为 $m_{0}$ 的火箭在均匀重力场中以不变加速度 ng (其中 g 是重力加速度) 铅直地上升, 不计空气阻力, 燃气喷射的相对速率不变, 求火箭质量的变化规律.
+\end{problem}
+\begin{solution}
+取竖直向上为正方向，火箭的变质量运动微分方程（密歇尔斯基方程）为
+\[
+m\frac{\dd v}{\dd t} + v_r\frac{\dd m}{\dd t} = -mg,
+\]
+其中 $v_r > 0$ 为燃气相对于火箭向下喷射的速率。由题意 $\frac{\dd v}{\dd t} = ng$，代入得
+\[
+v_r\frac{\dd m}{\dd t} = -m(n + 1)g \implies \frac{\dd m}{m} = -\frac{(n + 1)g}{v_r}\,\dd t.
+\]
+从初始条件 $t = 0$ 时 $m = m_0$ 积分至时刻 $t$：
+\[
+\int_{m_0}^{m} \frac{\dd m}{m} = -\int_{0}^{t} \frac{(n + 1)g}{v_r}\,\dd t
+\implies \ln\frac{m}{m_0} = -\frac{(n + 1)g}{v_r}t.
+\]
+故火箭质量随时间的变化规律为
+\[
+\boxed{m(t) = m_0 \exp\!\left(-\frac{n + 1}{v_r}gt\right).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.2}
+火箭在均匀重力场中以不变的加速度 a 向上运动, 不计空气阻力, 燃气喷射的相对速率 $v_{r}$ 不变. 求火箭质量降为二分之一所需的时间.
+\end{problem}
+\begin{solution}
+取竖直向上为正方向，由变质量质点运动微分方程
+\[
+m\frac{\dd v}{\dd t} + v_r\frac{\dd m}{\dd t} = -mg.
+\]
+已知 $\frac{\dd v}{\dd t} = a$，代入并分离变量得
+\[
+\frac{\dd m}{m} = -\frac{g + a}{v_r}\,\dd t.
+\]
+从 $t = 0,\ m = m_0$ 积分到 $t,\ m = \frac{1}{2}m_0$：
+\[
+-\int_{m_0}^{m_0/2} \frac{\dd m}{m} = \int_{0}^{t} \frac{g + a}{v_r}\,\dd t
+\implies \ln 2 = \frac{g + a}{v_r}t.
+\]
+故火箭质量降为二分之一所需的时间为
+\[
+\boxed{t = \frac{v_r \ln 2}{g + a}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.3}
+初速为零的变质量质点,以不变的加速度 a 沿水平方向运动,燃气喷射的相对速率 $v_{r}$ 是常量,不计阻力,求质量减为 $\frac{1}{k}$ 时所走过的路程.
+\end{problem}
+\begin{solution}
+沿水平运动方向建立坐标轴，不受外力作用，变质量质点的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + v_r\frac{\dd m}{\dd t} = 0.
+\]
+代入恒定加速度 $\frac{\dd v}{\dd t} = a$ 并分离变量：
+\[
+\frac{\dd m}{m} = -\frac{a}{v_r}\,\dd t.
+\]
+从 $t = 0,\ m = m_0$ 积分到 $t,\ m = \frac{1}{k}m_0$：
+\[
+\int_{m_0}^{m_0/k} \frac{\dd m}{m} = -\int_{0}^{t} \frac{a}{v_r}\,\dd t
+\implies -\ln k = -\frac{a}{v_r}t \implies t = \frac{v_r \ln k}{a}.
+\]
+因初速度为零且加速度 $a$ 恒定，走过的路程为
+\[
+s = \frac{1}{2}at^2 = \boxed{\frac{(v_r \ln k)^2}{2a}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.4}
+如上题的变质量质点受到滑动摩擦力, 摩擦因数为 $\mu$ . 求所走过的路程.
+\end{problem}
+\begin{solution}
+存在滑动摩擦力 $f = \mu mg$ 时，变质量质点的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + v_r\frac{\dd m}{\dd t} = -\mu mg.
+\]
+代入恒定加速度 $\frac{\dd v}{\dd t} = a$ 并分离变量：
+\[
+\frac{\dd m}{m} = -\frac{a + \mu g}{v_r}\,\dd t.
+\]
+从 $t = 0,\ m = m_0$ 积分到 $t,\ m = \frac{1}{k}m_0$：
+\[
+-\ln k = -\frac{a + \mu g}{v_r}t \implies t = \frac{v_r \ln k}{a + \mu g}.
+\]
+因初速度为零且做匀加速直线运动，所走过的路程为
+\[
+s = \frac{1}{2}at^2 = \boxed{\frac{a(v_r \ln k)^2}{2(a + \mu g)^2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.5}
+初始质量为 $m_{0}$ 的火箭在自由空间由静止出发，火箭的排气速率为常量 $v_{0}$ ，求火箭的动量达到最大值时火箭的剩余质量。
+\end{problem}
+\begin{solution}
+在自由空间（无外力）中，火箭的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + v_0\frac{\dd m}{\dd t} = 0 \implies \dd v = -v_0\frac{\dd m}{m}.
+\]
+由静止出发（$m = m_0$ 时 $v = 0$）积分得齐奥尔科夫斯基公式：
+\[
+v = -v_0\ln\frac{m}{m_0}.
+\]
+因此火箭的动量大小为
+\[
+p(m) = mv = -mv_0\ln\frac{m}{m_0}.
+\]
+对 $m$ 求导并令其为零，求极大值点：
+\[
+\frac{\dd p}{\dd m} = -v_0\ln\frac{m}{m_0} - v_0 = 0 \implies \ln\frac{m}{m_0} = -1.
+\]
+（且 $\frac{\dd^2 p}{\dd m^2} = -\frac{v_0}{m} < 0$，确为极大值。）故火箭动量达到最大值时的剩余质量为
+\[
+\boxed{m = \frac{m_0}{\mathrm{e}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.6}
+一火箭无初速、垂直向上发射. 它靠喷射质量推进, 相对于火箭喷射速率 u 不变, 质量变化率为常量, 此常量由火箭的初加速度为零确定, 设重力加速度为常量. 求:
+
+(1) 火箭的加速度与时间的关系；
+
+(2) 火箭的高度与时间的关系(不必求出积分).
+\end{problem}
+\begin{solution}
+取竖直向上为正方向，火箭的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + u\frac{\dd m}{\dd t} = -mg.
+\]
+(1) 设 $t = 0$ 时火箭初始质量为 $m_0$，此时加速度 $\left.\frac{\dd v}{\dd t}\right|_{t=0} = 0$，故常量质量变化率由下式确定：
+\[
+u\frac{\dd m}{\dd t} = -m_0 g \implies \frac{\dd m}{\dd t} = -\frac{m_0 g}{u}.
+\]
+积分得火箭质量随时间的变化规律：
+\[
+m(t) = m_0 - \frac{m_0 g}{u}t = m_0\left(1 - \frac{g}{u}t\right).
+\]
+将 $m(t)$ 与 $\frac{\dd m}{\dd t}$ 代回运动微分方程，得
+\[
+m_0\left(1 - \frac{g}{u}t\right)\frac{\dd v}{\dd t} - m_0 g = -m_0\left(1 - \frac{g}{u}t\right)g
+\implies \left(1 - \frac{g}{u}t\right)\frac{\dd v}{\dd t} = \frac{g^2}{u}t.
+\]
+故火箭的加速度与时间的关系为
+\[
+\boxed{a(t) = \frac{\dd v}{\dd t} = \frac{g^2 t}{u - gt}.}
+\]
+
+(2) 对加速度积分（$v(0) = 0$），得速度与时间的关系：
+\[
+v(t) = \int_{0}^{t}\frac{g^2 t}{u - gt}\,\dd t = g\int_{0}^{t}\left(-1 + \frac{u}{u - gt}\right)\dd t = -gt + u\ln\frac{u}{u - gt}.
+\]
+再对时间积分（$h(0) = 0$），得火箭高度与时间的关系：
+\[
+\boxed{h(t) = \int_{0}^{t} v(t')\,\dd t' = -\frac{1}{2}gt^2 + u\int_{0}^{t}\ln\frac{u}{u - gt'}\,\dd t'.}
+\]
+（若进一步完成分部积分，可得 $h(t) = ut - \frac{1}{2}gt^2 - \frac{u}{g}(u - gt)\ln\frac{u}{u - gt}$。）
+\end{solution}
+
+
+
+\begin{problem}{6.5.7}
+质量为 $M_0$ 并装了质量为 $m_0$ 的燃料的火箭船在均匀重力场中垂直起飞, 如图 6.33 所示. 相对于火箭船以速率 $u_0$ 喷射燃料, 在 $T_0$ 时间内全部喷出. 求 $T_0$ 时火箭船的速度.
+\begin{center}
+\input{figures/chapter6/fig_6_5_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取竖直向上为正方向。设任意时刻火箭船（包括尚未喷出的燃料）的总质量为 $M(t)$，则 $M(0) = M_0 + m_0$，$M(T_0) = M_0$。变质量运动微分方程为
+\[
+M\frac{\dd v}{\dd t} + u_0\frac{\dd M}{\dd t} = -Mg.
+\]
+除以 $M$ 并分离变量，得
+\[
+\dd v = -g\,\dd t - u_0\frac{\dd M}{M}.
+\]
+从初态（$t = 0,\ v = 0,\ M = M_0 + m_0$）积分到末态（$t = T_0,\ v = v(T_0),\ M = M_0$）：
+\[
+\int_{0}^{v(T_0)} \dd v = -g\int_{0}^{T_0} \dd t - u_0\int_{M_0 + m_0}^{M_0} \frac{\dd M}{M}.
+\]
+故 $T_0$ 时刻火箭船的速度为
+\[
+\boxed{v(T_0) = -gT_0 + u_0\ln\frac{M_0 + m_0}{M_0}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.8}
+一个瞬时质量为 $m$ 的火箭受到一个恒定推力 $F$ 的作用, 此推力是由发射推进剂取得的, 发射的相对速率较大, $\frac{\mathrm{d}m}{\mathrm{d}t}$ 较小, 推力总沿速度方向. 火箭沿在一个平面内的近似螺旋线的轨道从开始离地球中心距离 $r_1$ 运动到 $r_2, r_1$ 与地球半径 $r_0$ 接近, 那里的重力加速度为 $g_0, r_2 \gg r_0$ , 火箭离地球中心的角坐标为 $\varphi$ .
+
+(1) 火箭的单位质量角动量是否是运动常数?
+
+(2) 导出关于瞬时速率和重力加速度用 $r, r_{0}, \dot{r}$ 及 $\dot{\varphi}$ 表达的式子；
+
+(3) 导出用上述各量及 $n$ 表示的 $\dot{r}$ 及 $\ddot{\varphi}$ 的表达式.
+\end{problem}
+\begin{solution}
+在火箭运动的平面内取极坐标 $(r, \varphi)$，原点置于地球中心。
+
+(1) 火箭的单位质量角动量为 $j = \frac{J}{m} = r^2\dot{\varphi}$。地球引力是有心力，对地心的力矩为零；但火箭推力 $\bm{F}$ 始终沿速度方向，不是有心力，对地心有非零力矩。因此火箭单位质量角动量\textbf{不是运动常数}。
+
+(2) 火箭的瞬时速率为
+\[
+\boxed{v = \sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}.}
+\]
+由万有引力定律及地表处 $g_0 = \frac{GM}{r_0^2}$，得距离地心 $r$ 处的重力加速度为
+\[
+\boxed{g = \frac{GM}{r^2} = g_0\frac{r_0^2}{r^2}.}
+\]
+
+(3) 火箭运动方程为 $m\frac{\dd\bm{v}}{\dd t} = \bm{F} + m\bm{g}$。因为推力 $\bm{F}$ 沿速度方向 $\hat{\bm{v}} = \frac{\dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi}{\sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}}$，将运动方程在极坐标径向 $\bm{e}_r$ 和横向 $\bm{e}_\varphi$ 投影，得
+\[
+\begin{cases}
+m\left(\ddot{r} - r\dot{\varphi}^2\right) = \dfrac{F\dot{r}}{\sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}} - mg_0\dfrac{r_0^2}{r^2}, \\[10pt]
+m\left(r\ddot{\varphi} + 2\dot{r}\dot{\varphi}\right) = \dfrac{Fr\dot{\varphi}}{\sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}}.
+\end{cases}
+\]
+由此解出 $\ddot{r}$ 和 $\ddot{\varphi}$：
+\[
+\boxed{
+\begin{aligned}
+\ddot{r} &= r\dot{\varphi}^2 - g_0\frac{r_0^2}{r^2} + \frac{F\dot{r}}{m\sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}}, \\
+\ddot{\varphi} &= -\frac{2\dot{r}\dot{\varphi}}{r} + \frac{F\dot{\varphi}}{m\sqrt{\dot{r}^2 + r^2\dot{\varphi}^2}}.
+\end{aligned}
+}
+\]
+\textbf{注：}原题中“(3) 导出用上述各量及 $n$ 表示的 $\dot{r}$ 及 $\ddot{\varphi}$ 的表达式”存在两处印刷笔误：$n$ 应为火箭瞬时质量 $m$（或推力质量比 $F/m$），$\dot{r}$ 应为径向加速度 $\ddot{r}$。
+\end{solution}
+
+
+
+\begin{problem}{6.5.9}
+火箭在无引力场和无阻力的情况下做直线运动, 设火箭的初始质量为 $m_{0}$ , 最终质量为 $m_{1}$ , 喷射的相对速率为常量 $v_{r}$ . 求从开始到全部燃料烧完时推力所做的功.
+\end{problem}
+\begin{solution}
+在无引力场、无阻力的直线运动中，火箭的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + v_r\frac{\dd m}{\dd t} = 0 \implies \dd v = -v_r\frac{\dd m}{m}.
+\]
+设火箭初速度为零，积分得任意时刻的速度：
+\[
+v(m) = -v_r\ln\frac{m}{m_0}.
+\]
+火箭所受推力为 $F = -v_r\frac{\dd m}{\dd t} > 0$（因为 $\frac{\dd m}{\dd t} < 0$）。从开始到燃料烧完（$m$ 从 $m_0$ 变为 $m_1$），推力所做的功为
+\[
+\begin{aligned}
+W &= \int F\,\dd x = \int \left(-v_r\frac{\dd m}{\dd t}\right)v\,\dd t = \int_{m_0}^{m_1} (-v_r)\left(-v_r\ln\frac{m}{m_0}\right)\dd m \\
+&= v_r^2 \int_{m_0}^{m_1} \ln\frac{m}{m_0}\,\dd m = v_r^2 \left[m\ln\frac{m}{m_0} - m\right]_{m_0}^{m_1} \\
+&= v_r^2\left(m_1\ln\frac{m_1}{m_0} - m_1 + m_0\right) = \boxed{m_1 v_r^2\left(\frac{m_0}{m_1} - 1 - \ln\frac{m_0}{m_1}\right).}
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.10}
+一根其上端受到一个向上的力 $F$ 作用的线密度为 $\mu$ 的均质链条, 垂直地下放到桌面上, 如图6.34所示. 求桌面以上的链条端点高度 $h$ 所满足的运动微分方程.
+\begin{center}
+\input{figures/chapter6/fig_6_5_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取竖直向上为正方向，以桌面以上的悬垂链条段作为变质量本体。在 $t$ 时刻，本体的质量为 $m = \mu h$，速度为 $v = \dot{h}$（下放过程 $\dot{h} < 0$）。
+
+本体受到的真实外力为上端拉力 $F$（向上）和重力 $-\mu hg$（向下）。将要落到桌面上的链条微元从本体分离时处于松弛状态，对本体无作用力（其速度由 $\dot{h}$ 变为 $0$ 是由桌面/已落链条的支持力 $N = \mu\dot{h}^2$ 完成的）。
+
+对 $t$ 时刻的本体直接应用牛顿第二定律（或等价地，在变质量方程中代入微粒外力 $N = \mu\dot{h}^2$，它恰好与附加项 $(v - u)\frac{\dd m}{\dd t} = \dot{h}(\mu\dot{h}) = \mu\dot{h}^2$ 抵消）：
+\[
+\mu h\ddot{h} = F - \mu hg.
+\]
+故桌面以上链条端点高度 $h$ 满足的运动微分方程为
+\[
+\boxed{\mu h\ddot{h} = F - \mu hg.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.11}
+火箭在真空和无引力情况下做直线运动,初始质量和最终质量分别为 $m_{0}$ 和 $m_{1}$ . 定义火箭的机械效率为燃料烧完后火箭的动能与所消耗的能量之比, 问齐奥尔可夫斯基数 $z = \frac{m_0}{m_1}$ 多大时火箭的效率最大. 设喷射速率 $v_{r}$ 不变.
+\end{problem}
+\begin{solution}
+在真空、无引力场的直线运动中，设初速为零。由齐奥尔科夫斯基公式，燃料烧完时火箭的末速度为
+\[
+v = v_r\ln\frac{m_0}{m_1} = v_r\ln z, \qquad z = \frac{m_0}{m_1} > 1.
+\]
+燃料烧完后火箭的动能为
+\[
+T = \frac{1}{2}m_1 v^2 = \frac{1}{2}m_1 v_r^2(\ln z)^2.
+\]
+若按第 6.5.9 题所求的推力做功 $W = m_1 v_r^2(z - 1 - \ln z)$ 作为分母，则效率函数为
+\[
+\eta(z) = \frac{T}{W} = \frac{(\ln z)^2}{2(z - 1 - \ln z)}.
+\]
+对 $z$ 求导：
+\[
+\frac{\dd\eta}{\dd z} = \frac{\frac{2\ln z}{z}(z - 1 - \ln z) - (\ln z)^2\left(1 - \frac{1}{z}\right)}{2(z - 1 - \ln z)^2} = \frac{\ln z}{2z(z - 1 - \ln z)^2}\left[2(z - 1) - (z + 1)\ln z\right].
+\]
+令分子为零得 $\ln z = \frac{2(z - 1)}{z + 1}$。然而，对于一切 $z > 1$，记 $g(z) = \ln z - \frac{2(z - 1)}{z + 1}$，有 $g(1) = 0$ 且
+\[
+g'(z) = \frac{1}{z} - \frac{4}{(z + 1)^2} = \frac{(z - 1)^2}{z(z + 1)^2} > 0,
+\]
+故对所有 $z > 1$ 都有 $\ln z > \frac{2(z - 1)}{z + 1}$，即 $\frac{\dd\eta}{\dd z} < 0$。这表明 $\eta(z)$ 在 $z > 1$ 上\textbf{严格单调递减}，当 $z \to 1^+$ 时 $\eta(z) \to 1^-$（不存在 $z > 1$ 的极大值点）。
+
+\textbf{物理上更标准的定义：}如果“所消耗的能量”指燃料释放的全部化学能（等于火箭末动能与已喷出燃气动能之和，即 $E_{\text{化}} = \frac{1}{2}(m_0 - m_1)v_r^2 = \frac{1}{2}m_1(z - 1)v_r^2$），则机械效率为
+\[
+\eta_{\text{化}}(z) = \frac{T}{E_{\text{化}}} = \frac{(\ln z)^2}{z - 1}.
+\]
+令 $\frac{\dd\eta_{\text{化}}}{\dd z} = 0$ 得超越方程
+\[
+\ln z = \frac{2(z - 1)}{z}.
+\]
+数值求解得此时齐奥尔科夫斯基数为
+\[
+\boxed{z = \frac{m_0}{m_1} \approx 4.922,}
+\]
+对应的最大效率为 $\eta_{\max} \approx 0.648$（即 $64.8\%$）。
+
+\textbf{注：}原书沿用了 6.5.9 题的推力做功 $W$ 计算 $\eta$，并在求解 $\ln z = \frac{2(z-1)}{z+1}$ 时因 $z$ 接近 $1$ 处函数值极小而误得出数值根 $z = 1.031$（$\eta = 0.9898$）；实际上该方程在 $z > 1$ 上无解，只有使用燃料总化学能 $E_{\text{化}} = \frac{1}{2}(m_0 - m_1)v_r^2$ 才存在物理上有意义的最大效率点 $z \approx 4.922$。
+\end{solution}
+
+
+
+\begin{problem}{6.5.12}
+物体沿水平轨道滑行, 燃气以不变的相对于物体的速率 $v_{r}$ 铅直地向下排出, 物体的初速度为 $v_{0}$ . 设物体的质量按规律 $m = m_{0} e^{-\alpha t}$ (其中 $\alpha$ 为常量) 变化, 滑动摩擦因数为 $\mu$ , 求此物体速度和位移的变化规律. 又问: 当 $\alpha$ 值多大时, 物体将以不变的速度运动?
+\end{problem}
+\begin{solution}
+建立直角坐标系：水平向前为 $x$ 轴（单位矢量 $\bm{i}$），竖直向上为 $y$ 轴（单位矢量 $\bm{j}$）。则 $\bm{v} = v\bm{i}$，排气相对速度 $\bm{v}_r = -v_r\bm{j}$，物体质量 $m(t) = m_0\mathrm{e}^{-\alpha t}$，$\frac{\dd m}{\dd t} = -\alpha m_0\mathrm{e}^{-\alpha t}$。
+
+变质量质点的矢量运动微分方程为
+\[
+m\frac{\dd\bm{v}}{\dd t} - \bm{v}_r\frac{\dd m}{\dd t} = -\mu N\bm{i} + (N - mg)\bm{j}.
+\]
+分别写出水平和竖直方向的分量方程：
+\[
+\begin{cases}
+m\dfrac{\dd v}{\dd t} = -\mu N, \\[6pt]
+v_r\dfrac{\dd m}{\dd t} = N - mg.
+\end{cases}
+\]
+由第二式及 $\frac{\dd m}{\dd t} = -\alpha m$ 得支持力为
+\[
+N = mg + v_r(-\alpha m) = m(g - \alpha v_r).
+\]
+（当 $\alpha v_r \geqslant g$ 时物体将脱离轨道，这里讨论仍在轨道上滑行的情况，即 $\alpha \leqslant \frac{g}{v_r}$。）
+将 $N$ 代入第一式并约去 $m$：
+\[
+\frac{\dd v}{\dd t} = -\mu(g - \alpha v_r).
+\]
+加速度为常量，由初始条件 $v(0) = v_0$、$s(0) = 0$ 积分得速度和位移的变化规律：
+\[
+\boxed{v(t) = v_0 - \mu(g - \alpha v_r)t, \qquad s(t) = v_0 t - \frac{1}{2}\mu(g - \alpha v_r)t^2.}
+\]
+物体以不变的速度运动时 $\frac{\dd v}{\dd t} = 0$，即 $g - \alpha v_r = 0$，解得
+\[
+\boxed{\alpha = \frac{g}{v_r}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.13}
+一球状尘埃在均匀密度的水蒸气云雾中形成液滴,降落时液滴上的沉积率正比于单位时间内液滴扫过的体积.如果液滴在云雾中由静止开始运动,求液滴的加速度值.
+\end{problem}
+\begin{solution}
+取竖直向下为正方向。由于水蒸气静止（微粒绝对速度 $u = 0$），液滴的变质量运动微分方程为
+\[
+m\frac{\dd v}{\dd t} + v\frac{\dd m}{\dd t} = mg.
+\]
+设液滴密度为 $\rho$，$t$ 时刻半径为 $r$，则
+\[
+m(t) = \frac{4}{3}\pi r^3 \rho \implies \frac{\dd m}{\dd t} = 4\pi r^2\rho\dot{r}.
+\]
+又由题意，沉积率正比于单位时间内液滴扫过的体积 $\pi r^2 v$，设比例系数为 $\alpha$，则
+\[
+\frac{\dd m}{\dd t} = \alpha\pi r^2 v.
+\]
+比较两式可得
+\[
+v = \frac{4\rho}{\alpha}\dot{r}.
+\]
+将 $m$、$v$、$\frac{\dd m}{\dd t}$ 代入运动方程：
+\[
+\left(\frac{4}{3}\pi r^3\rho\right)\left(\frac{4\rho}{\alpha}\ddot{r}\right) + \left(\frac{4\rho}{\alpha}\dot{r}\right)\left(4\pi r^2\rho\dot{r}\right) = \frac{4}{3}\pi r^3\rho g.
+\]
+化简并约去公共因子后得
+\[
+r\ddot{r} + 3\dot{r}^2 = \frac{\alpha g}{4\rho}r.
+\]
+用 $\ddot{r} = \frac{1}{2}\frac{\dd(\dot{r}^2)}{\dd r}$ 改写并乘以积分因子 $r^5$：
+\[
+\frac{1}{2}r^6\dd(\dot{r}^2) + 3r^5\dot{r}^2\,\dd r = \frac{\alpha g}{4\rho}r^6\,\dd r
+\implies \dd\left(\frac{1}{2}r^6\dot{r}^2\right) = \frac{\alpha g}{28\rho}\,\dd(r^7).
+\]
+由初始条件 $t = 0$ 时 $r = 0$、$\dot{r} = 0$ 积分得
+\[
+\frac{1}{2}r^6\dot{r}^2 = \frac{\alpha g}{28\rho}r^7 \implies \dot{r} = \sqrt{\frac{\alpha g}{14\rho}}\,r^{1/2}.
+\]
+分离变量再积分得
+\[
+2r^{1/2} = \sqrt{\frac{\alpha g}{14\rho}}\,t \implies r(t) = \frac{\alpha g}{56\rho}t^2.
+\]
+因此液滴的速度为
+\[
+v(t) = \frac{4\rho}{\alpha}\dot{r} = \frac{4\rho}{\alpha}\cdot\frac{\alpha g}{28\rho}t = \frac{1}{7}gt.
+\]
+故液滴的加速度为恒定值
+\[
+\boxed{a = \frac{\dd v}{\dd t} = \frac{1}{7}g.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.14}
+一质量为 $m_0$ 、横截面积为 $A$ 的宇宙飞船以速度 $v_0$ 航行，穿过一密度为 $\rho$ 的处于静止状态的尘云，如尘埃粘贴到宇宙飞船上。求以后宇宙飞船的运动（设 $A$ 不随时间变化）。
+\begin{center}
+\input{figures/chapter6/fig_6_5_14_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+尘埃静止（微粒速度 $u = 0$），且飞船在无外力空间航行，故动量守恒：
+\[
+\frac{\dd}{\dd t}(mv) = 0 \implies mv = m_0 v_0 \implies m = \frac{m_0 v_0}{v}.
+\]
+在 $\dd t$ 时间内飞船扫过并粘附的尘埃质量为 $\dd m = \rho A v\,\dd t$。对 $m = \frac{m_0 v_0}{v}$ 微分并与 $\dd m$ 相等：
+\[
+-\frac{m_0 v_0}{v^2}\,\dd v = \rho A v\,\dd t \implies -\frac{\dd v}{v^3} = \frac{\rho A}{m_0 v_0}\,\dd t.
+\]
+以飞船进入尘云时刻为 $t = 0$（此时 $v = v_0$），积分得
+\[
+\frac{1}{2}\left(\frac{1}{v^2} - \frac{1}{v_0^2}\right) = \frac{\rho A}{m_0 v_0}t
+\implies \frac{1}{v^2} = \frac{m_0 + 2\rho A v_0 t}{m_0 v_0^2}.
+\]
+故飞船速度随时间的变化规律为
+\[
+\boxed{v(t) = v_0\sqrt{\frac{m_0}{m_0 + 2\rho A v_0 t}}.}
+\]
+再对时间积分（$s(0) = 0$），得飞船位移随时间的变化规律：
+\[
+s(t) = \int_{0}^{t} v_0\sqrt{\frac{m_0}{m_0 + 2\rho A v_0 t'}}\,\dd t' = \boxed{\frac{\sqrt{m_0}}{\rho A}\left(\sqrt{m_0 + 2\rho A v_0 t} - \sqrt{m_0}\right).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.15}
+一股横截面积为 $A$ 、密度为 $\rho$ ，以绝对速度 $v_0$ 在水平方向运动的水流中，无弹性地射中一质量为 $m$ 的木块，即水离开木块时有相对于木块的水平速度分量为零。若木块与它在其上滑动的水平面间的摩擦因数为 $\mu$ 。求木块的最终速度。
+\end{problem}
+\begin{solution}
+设某时刻木块速度为 $v$（$v < v_0$）。在 $t \sim t + \dd t$ 时间内，射到木块上的水质量为
+\[
+\dd m = \rho A(v_0 - v)\,\dd t.
+\]
+这部分水在水平方向的速度由 $v_0$ 变为 $v$，动量增量为
+\[
+\dd p_{\text{水}} = (v - v_0)\,\dd m = -\rho A(v_0 - v)^2\,\dd t.
+\]
+当木块达到最终（恒定）速度 $v$ 后，木块自身的动量变化为零。对木块和 $\dd t$ 时间内与之作用的水组成的系统沿水平方向应用动量定理，系统所受水平外力仅为地面摩擦力 $-\mu mg$：
+\[
+-\rho A(v_0 - v)^2\,\dd t = -\mu mg\,\dd t \implies (v_0 - v)^2 = \frac{\mu mg}{\rho A}.
+\]
+因为 $v < v_0$，开方得 $v_0 - v = \sqrt{\frac{\mu mg}{\rho A}}$，故木块的最终速度为
+\[
+\boxed{v = v_0 - \sqrt{\frac{\mu mg}{\rho A}}.}
+\]
+（注：上述结果要求水流推力足以克服最大静摩擦力，即 $\rho A v_0^2 > \mu mg$，否则木块保持静止 $v = 0$。）
+\end{solution}
+
+
+
+\begin{problem}{6.5.16}
+一质量为 $M$ (无水时) 的水桶开始处于静止状态, 桶中装有质量为 $m$ 的水, 通过一根绳子施以恒力 $F$ 将桶从井中提上来, 桶中的水以不变的速率从桶中漏出来, 经过时间 $T$ 桶变成空的. 求变成空桶的瞬间桶的速度.
+\end{problem}
+\begin{solution}
+取水桶及桶中剩余水为变质量本体。水以恒定速率漏出，经过时间 $T$ 全部漏空，故漏水速率为 $\frac{m}{T}$，在 $t$ 时刻（$0 \leqslant t \leqslant T$）系统的总质量为
+\[
+M(t) = M + m - \frac{m}{T}t.
+\]
+水漏出时相对于桶的速度为零，因此变质量运动微分方程退化为
+\[
+\left(M + m - \frac{m}{T}t\right)\frac{\dd v}{\dd t} = F - \left(M + m - \frac{m}{T}t\right)g.
+\]
+分离变量并从 $t = 0,\ v = 0$ 积分到 $t = T,\ v = v(T)$：
+\[
+v(T) = \int_{0}^{T}\left(\frac{F}{M + m - \frac{m}{T}t} - g\right)\dd t = -\frac{FT}{m}\ln\left(M + m - \frac{m}{T}t\right)\Big|_{0}^{T} - gT.
+\]
+代入上下限得变成空桶瞬间的速度为
+\[
+\boxed{v(T) = \frac{FT}{m}\ln\left(\frac{M + m}{M}\right) - gT.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.5.17}
+一个砂漏如图 6.36 所示, 置于一个磅秤上, 容器的质量为 $M$ , 砂子质量为 $m$ . 在 $t < 0$ 时, 砂子置于容器的上部; $t = 0$ 时, 打开中间的活门, 让砂子下落, 若单位时间内有 $\lambda$ (正的常数) 的砂子离开容器的上部, 自由下落的距离为 $h$ . 问 $t \geqslant 0$ 时, 磅秤的读数将如何变化? 设砂子刚到达容器底部时, 上部还有砂子.
+\begin{center}
+\input{figures/chapter6/fig_6_5_17_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+记砂子自由下落高度 $h$ 所需时间为 $t_1 = \sqrt{\frac{2h}{g}}$，此时砂子到达容器底部前瞬间的速度为 $v_1 = \sqrt{2gh} = gt_1$。砂子全部离开上部所需时间为 $t_2 = \frac{m}{\lambda}$。由题意知 $t_1 < t_2$，全部砂子落至底部时刻为 $t_1 + t_2$。
+
+磅秤的读数等于磅秤对容器的支持力 $N$。分四个时间阶段讨论（各阶段容器及已静止砂子速度均为 $0$）：
+
+(1) $0 \leqslant t < t_1$（砂子开始下落但尚未到达底部）：
+此时空中下落砂子质量为 $\lambda t$，静止部分（容器与上部剩余砂子）质量为 $M + m - \lambda t$。分离砂子相对速度为零，不产生冲击力，故
+\[
+N = (M + m - \lambda t)g.
+\]
+
+(2) $t_1 \leqslant t < t_2$（上部继续漏砂，同时底部持续受到砂流冲击）：
+静止部分质量保持为 $M + m - \lambda t_1$。落至底部的砂流对底部施加向下的冲击力 $F_{\text{冲}} = \lambda v_1 = \lambda\sqrt{2gh} = \lambda g t_1$。因此支持力为
+\[
+N = (M + m - \lambda t_1)g + \lambda g t_1 = (M + m)g.
+\]
+
+(3) $t_2 \leqslant t < t_1 + t_2$（上部已空，空中剩余砂子继续落至底部）：
+静止部分（容器与底部砂子）质量为 $M + \lambda(t - t_1)$（因 $t - t_1$ 时刻以前离开上部的砂子已到达底部，而 $t_2 = m/\lambda$）。底部仍受向下的冲击力 $\lambda g t_1$，故
+\[
+N = [M + \lambda(t - t_1)]g + \lambda g t_1 = (M + \lambda t)g.
+\]
+
+(4) $t \geqslant t_1 + t_2$（全部砂子已静止在容器底部）：
+\[
+N = (M + m)g.
+\]
+
+综合以上四段，磅秤读数 $N(t)$ 的变化规律为
+\[
+\boxed{
+N(t) = \begin{cases}
+(M + m - \lambda t)g, & 0 \leqslant t < t_1, \\[4pt]
+(M + m)g, & t_1 \leqslant t < t_2, \\[4pt]
+(M + \lambda t)g, & t_2 \leqslant t < t_1 + t_2, \\[4pt]
+(M + m)g, & t \geqslant t_1 + t_2,
+\end{cases}
+\qquad \left(t_1 = \sqrt{\frac{2h}{g}},\quad t_2 = \frac{m}{\lambda}\right).
+}
+\]
+\end{solution}
+
+
+
+\section{位力定理}
+
+\begin{problem}{6.6.1}
+质点系中各质点的质量和矢径分别为 $m_{i}$ 和 $r_{i}$ ，分别受到净作用力 $F_{i}$ .
+
+(1) 如果 $\sum_{i} m_{i} \dot{r}_{i} \cdot r_{i}$ 始终保持有限，证明位力定理：
+
+\[
+\overline {{{T}}} = - \frac {1}{2} \overline {{{\sum_ {i} F _ {i} \cdot r _ {i}}}}
+\]
+
+其中 T 为系统的总动能，“——”表示对时间求平均；
+
+(2) 对于一个质点只受平方反比有心力的情况, 证明
+
+\[
+\overline {{T}} = - \frac {1}{2} \overline {{V}}
+\]
+
+其中 V 是势能.
+\end{problem}
+\begin{solution}
+(1) 证明位力定理：引入标量函数（位力函数）
+\[
+S = \sum_i m_i \dot{\bm{r}}_i \cdot \bm{r}_i.
+\]
+对时间求导，并利用牛顿第二定律 $m_i\ddot{\bm{r}}_i = \bm{F}_i$ 及动能定义 $T = \frac{1}{2}\sum_i m_i\dot{\bm{r}}_i^2$：
+\[
+\frac{\dd S}{\dd t} = \sum_i m_i \ddot{\bm{r}}_i \cdot \bm{r}_i + \sum_i m_i \dot{\bm{r}}_i \cdot \dot{\bm{r}}_i = \sum_i \bm{F}_i \cdot \bm{r}_i + 2T.
+\]
+在时间区间 $[0, \tau]$ 上取时间平均：
+\[
+\frac{1}{\tau}[S(\tau) - S(0)] = \overline{\sum_i \bm{F}_i \cdot \bm{r}_i} + 2\overline{T}.
+\]
+若运动为周期运动，取 $\tau$ 为周期（或其整数倍），则 $S(\tau) = S(0)$，左端恒为零；若运动为非周期有界运动，因 $S$ 始终有限，令 $\tau \to \infty$ 时左端趋于零。因此在两种情况下均有
+\[
+\overline{\sum_i \bm{F}_i \cdot \bm{r}_i} + 2\overline{T} = 0 \implies \boxed{\overline{T} = -\frac{1}{2}\overline{\sum_i \bm{F}_i \cdot \bm{r}_i}.}
+\]
+
+(2) 对于只受平方反比有心力 $\bm{F} = \frac{k}{r^3}\bm{r}$（有界轨道须为吸引中心，即 $k < 0$）作用的单个质点，取无穷远处势能为零，则势能为
+\[
+V(r) = -\int_{\infty}^{r} \frac{k}{r^2}\,\dd r = \frac{k}{r}.
+\]
+而
+\[
+\bm{F}\cdot\bm{r} = \frac{k}{r^3}(\bm{r}\cdot\bm{r}) = \frac{k}{r} = V(r).
+\]
+代入位力定理即得（适用于椭圆、圆等有界轨道）
+\[
+\boxed{\overline{T} = -\frac{1}{2}\overline{V}.}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{6.6.2}
+用位力定理解 6.1.15 题
+
+提示: 在质心平动参考系中对系统中一个质点使用位力定理.
+\end{problem}
+\begin{solution}
+在质心平动参考系中，由 6.1.15 题已求得质点 $m_1$ 所受合力为指向质心的线性有心力：
+\[
+\bm{F}_1 = -\frac{Gm_1(m_1 + m_2 + m_3)}{a^3}\bm{r}_1.
+\]
+由于三个质点绕质心做半径 $r_1$ 为常量的匀速圆周运动（角速度为 $\omega$），质点 $m_1$ 的动能和位力点积均为常量：
+\[
+T_1 = \frac{1}{2}m_1\omega^2 r_1^2, \qquad \bm{F}_1\cdot\bm{r}_1 = -\frac{Gm_1(m_1 + m_2 + m_3)}{a^3}r_1^2.
+\]
+对质点 $m_1$ 应用位力定理 $\overline{T}_1 = -\frac{1}{2}\overline{\bm{F}_1\cdot\bm{r}_1}$，得
+\[
+\frac{1}{2}m_1\omega^2 r_1^2 = \frac{Gm_1(m_1 + m_2 + m_3)}{2a^3}r_1^2.
+\]
+消去 $\frac{1}{2}m_1 r_1^2$，解得
+\[
+\boxed{\omega = \sqrt{\frac{G(m_1 + m_2 + m_3)}{a^3}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.6.3}
+有一群质量为 $m$ 的粒子, 它们围绕同一个中心做圆轨道运动, 每个粒子具有相同的动能 $T$ , 作用力只有相互间的万有引力. 求粒子数密度与离中心的距离 $r$ 间的函数关系 (假设密度是球对称的).
+\end{problem}
+\begin{solution}
+设距中心距离为 $r$ 的球面内包含的总质量为 $M(r)$。由于粒子分布球对称，由万有引力高斯定理可知，位于半径为 $r$ 处做圆周运动的单个粒子所受合力为
+\[
+\bm{F}(r) = -\frac{GM(r)m}{r^2}\bm{e}_r.
+\]
+该粒子的动能 $T$ 与半径 $r$ 均为常量，对其应用位力定理 $\overline{T} = -\frac{1}{2}\overline{\bm{F}(r)\cdot\bm{r}}$：
+\[
+T = -\frac{1}{2}\left[-\frac{GM(r)m}{r^2}\bm{e}_r\cdot(r\bm{e}_r)\right] = \frac{GM(r)m}{2r}.
+\]
+由此解出半径为 $r$ 的球内总质量：
+\[
+M(r) = \frac{2Tr}{Gm}.
+\]
+对 $r$ 微分，得厚度为 $\dd r$ 的球壳内的质量：
+\[
+\dd M(r) = \frac{2T}{Gm}\,\dd r.
+\]
+另一方面，若粒子数密度为 $n(r)$，则 $\dd M(r) = m\,n(r)\cdot 4\pi r^2\,\dd r$。联立两式得
+\[
+4\pi m r^2 n(r) = \frac{2T}{Gm} \implies \boxed{n(r) = \frac{T}{2\pi Gm^2 r^2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{6.6.4}
+证明: 如果作用于质点系的力 $F_{i}$ 是非摩擦力 $F_{i}^{\prime}$ 和正比于速度的摩擦力 $f_{i}$ 之和, 位力只与 $F_{i}^{\prime}$ 有关, 没有来自 $f_{i}$ 的贡献.
+\end{problem}
+\begin{solution}
+设正比于速度的摩擦力为 $\bm{f}_i = -k_i\dot{\bm{r}}_i$（各质点阻尼系数 $k_i$ 为常数；若按比例于动量写为 $\bm{f}_i = -k m_i\dot{\bm{r}}_i$，其中 $k$ 为共同常数）。
+
+计算摩擦力对位力的时间平均值：
+\[
+\begin{aligned}
+\sum_i \bm{f}_i\cdot\bm{r}_i &= -\sum_i k_i \dot{\bm{r}}_i\cdot\bm{r}_i = -\frac{1}{2}\frac{\dd}{\dd t}\left(\sum_i k_i r_i^2\right).
+\end{aligned}
+\]
+在时间区间 $[0, \tau]$ 上求平均：
+\[
+\overline{\sum_i \bm{f}_i\cdot\bm{r}_i} = -\frac{1}{2\tau}\int_{0}^{\tau}\frac{\dd}{\dd t}\left(\sum_i k_i r_i^2\right)\dd t = -\frac{1}{2\tau}\left[\sum_i k_i r_i^2(\tau) - \sum_i k_i r_i^2(0)\right].
+\]
+由于满足位力定理适用条件的有界运动中各质点坐标 $r_i$ 始终保持有限，因此周期运动取 $\tau$ 为周期时上式恒为零，非周期有界运动当 $\tau \to \infty$ 时上式趋于零，即
+\[
+\overline{\sum_i \bm{f}_i\cdot\bm{r}_i} = 0.
+\]
+代入位力定理得
+\[
+\boxed{\overline{T} = -\frac{1}{2}\overline{\sum_i (\bm{F}_i' + \bm{f}_i)\cdot\bm{r}_i} = -\frac{1}{2}\overline{\sum_i \bm{F}_i'\cdot\bm{r}_i}.}
+\]
+故位力只与非摩擦力 $\bm{F}_i'$ 有关，没有来自 $\bm{f}_i$ 的贡献。证毕。
+\end{solution}
+
+

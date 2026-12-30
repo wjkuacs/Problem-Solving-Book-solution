@@ -1,0 +1,5315 @@
+\chapter{振动和波}
+
+\section{简谐振动}
+
+\begin{problem}{3.1.1}
+一平台在竖直方向做简谐振动, 振幅为 $5 \mathrm{~cm}$ , 频率为 $\frac{10}{\pi} \mathrm{s}^{-1}$ , 在平台到达最低点时, 将一木块轻轻地放在平台上 (设木块质量远小于平台质量. 问:
+
+(1) 木块于何处离开平台？
+
+(2) 木块能达到的高度比平台能达到的高度高多少?
+\end{problem}
+\begin{solution}
+取竖直向上为 $x$ 轴正方向，坐标原点取在平台的平衡位置。设平台到达最低点时为计时零点 $t=0$，已知振幅 $A=5\mathrm{~cm}$，频率 $\nu=\frac{10}{\pi}\mathrm{~s}^{-1}$，故角频率为
+\[
+\omega = 2\pi\nu = 20\mathrm{~s}^{-1}.
+\]
+平台的运动学方程、速度和加速度分别为
+\[
+\begin{aligned}
+x(t) &= -5\cos 20t\ (\mathrm{cm}), \\
+\dot{x}(t) &= 100\sin 20t\ (\mathrm{cm/s}), \\
+\ddot{x}(t) &= 2000\cos 20t\ (\mathrm{cm/s^2}).
+\end{aligned}
+\]
+(1) 木块质量远小于平台质量，不改变平台的振动。木块与平台一起运动时，受重力 $mg$（向下）和平台支持力 $N$（向上），由牛顿第二定律有 $N - mg = m\ddot{x}$。木块离开平台的临界条件是 $N = 0$，即平台加速度恰好满足
+\[
+\ddot{x}(t_1) = -g.
+\]
+取 $g = 9.8\mathrm{~m/s^2} = 980\mathrm{~cm/s^2}$，则
+\[
+2000\cos 20t_1 = -980 \implies \cos 20t_1 = -0.49.
+\]
+此时木块与平台的位置坐标为
+\[
+x(t_1) = -5\cos 20t_1 = -5\times(-0.49) = 2.45\mathrm{~cm}.
+\]
+此后平台的向下加速度 $|\ddot{x}|$ 继续增大并大于 $g$，而木块脱离后仅受重力作用，加速度为 $-g$，故木块的速度将大于平台的速度，确实在 $x(t_1)=2.45\mathrm{~cm}$ 处离开平台。因此，木块在平衡位置上方 $\boxed{2.45\mathrm{~cm}}$ 处离开平台。
+
+(2) 在 $t_1$ 时刻（首次满足条件时 $20t_1 \in (\frac{\pi}{2}, \pi)$，故 $\sin 20t_1 > 0$），木块离开平台时的速度为
+\[
+\dot{x}(t_1) = 100\sin 20t_1 = 100\sqrt{1 - (-0.49)^2} \approx 87.2\mathrm{~cm/s}.
+\]
+木块离开平台后做竖直上抛运动，能达到的最高点坐标为
+\[
+x_{\mathrm{m}} = x(t_1) + \frac{[\dot{x}(t_1)]^2}{2g} = 2.45 + \frac{87.17^2}{2\times 980} \approx 6.33\mathrm{~cm}.
+\]
+而平台能达到的最高点坐标为 $A = 5\mathrm{~cm}$，故木块能达到的高度比平台能达到的高度高
+\[
+\Delta h = x_{\mathrm{m}} - A = 6.33 - 5 = \boxed{1.33\mathrm{~cm}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.2}
+图 3.1 中质量为 2kg 的物体从平衡位置拉开并释放后以 $\frac{\pi}{6}s$ 的周期在光滑的水平面上沿直线振动.
+
+(1) 将它由平衡位置拉开 2cm 需要多大作
+
+用力？
+
+(2) 如果将一小质量块放在 2kg 质量块上, 它们之间的静摩擦因数为 0.1, 问: 2kg 物体的振动振幅不超过何值时, 小质量块对它无相对运动? (假定附加小质量块后对振动周期的影响可以忽略)
+\begin{center}
+\input{figures/chapter3/fig_3_1_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 物体质量 $m = 2\mathrm{~kg}$，简谐振动周期 $T = \frac{\pi}{6}\mathrm{~s}$，则角频率为
+\[
+\omega = \frac{2\pi}{T} = 12\mathrm{~s}^{-1}.
+\]
+系统的等效劲度系数为
+\[
+k = m\omega^2 = 2 \times 12^2 = 288\mathrm{~N/m}.
+\]
+将物体由平衡位置拉开 $x = 2\mathrm{~cm} = 0.02\mathrm{~m}$，至少需要的作用力大小为
+\[
+F = kx = 288 \times 0.02 = \boxed{5.76\mathrm{~N}}.
+\]
+
+(2) 设小质量块质量为 $m'$，附加后对振动周期的影响忽略不计，振动方程仍可写为 $x = A\cos\omega t$，其加速度大小为 $|\ddot{x}| = A\omega^2|\cos\omega t|$，最大加速度为 $A\omega^2$。小质量块在水平方向仅受静摩擦力作用，要使两者无相对滑动，最大静摩擦力所能提供的最大加速度 $\mu g$ 必须不小于 $A\omega^2$，即
+\[
+m' A\omega^2 \leqslant \mu m' g \implies A \leqslant \frac{\mu g}{\omega^2}.
+\]
+代入 $\mu = 0.1$、$g = 9.8\mathrm{~m/s^2}$、$\omega = 12\mathrm{~s}^{-1}$，得
+\[
+A \leqslant \frac{0.1 \times 9.8}{12^2} \approx \boxed{6.81\times 10^{-3}\mathrm{~m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.3}
+在劲度系数为 $k$ 的弹簧下悬挂一质量为 $m$ 的盘子, 处于静止状态. 有一质量也为 $m$ 的物体, 自比原静止的盘子高 $h$ 处由静止落下, 与盘子做完全弹性碰撞 (碰撞时机械能不损失), 求:
+
+(1) 头两次碰撞期间盘子的运动；
+
+(2) 用作图法求第三次碰撞的时间(取第一次碰撞时 t=0).
+\end{problem}
+\begin{solution}
+(1) 取盘子静止时的平衡位置为坐标原点 $O$，$x$ 轴竖直向下为正方向。物体从高 $h$ 处自由下落，刚要与盘子发生第一次碰撞时的速度为 $v_0 = \sqrt{2gh}$。
+
+设第一次碰撞后物体速度为 $v$，盘子速度为 $V$。由动量守恒和机械能守恒定律（两者质量均为 $m$）：
+\[
+\begin{aligned}
+mv + mV &= m\sqrt{2gh}, \\
+\frac{1}{2}mv^2 + \frac{1}{2}mV^2 &= \frac{1}{2}m(\sqrt{2gh})^2 = mgh.
+\end{aligned}
+\]
+解得两组解：一组为碰前状态 $v=\sqrt{2gh},\ V=0$；另一组即为碰后状态：
+\[
+v = 0, \qquad V = \sqrt{2gh}.
+\]
+可见，完全弹性正碰使两等质量物体交换速度。
+
+第一次碰撞后至第二次碰撞前，盘子受重力和弹簧弹力作用。因平衡位置 $x=0$ 处已有 $mg = kx_{\mathrm{st}}$，合力为 $-kx$，故盘子做简谐振动，其运动微分方程为
+\[
+m\ddot{x} = -kx \implies \ddot{x} + \omega^2 x = 0, \qquad \omega = \sqrt{\frac{k}{m}}.
+\]
+通解为
+\[
+x(t) = A\cos(\omega t + \alpha).
+\]
+由初始条件 $t=0$ 时 $x(0)=0$、$\dot{x}(0)=V=\sqrt{2gh}$，得
+\[
+A\cos\alpha = 0, \qquad -A\omega\sin\alpha = \sqrt{2gh},
+\]
+取 $\alpha = -\frac{\pi}{2}$，则振幅 $A = \sqrt{\frac{2mgh}{k}}$。因此，头两次碰撞期间盘子的运动方程为
+\[
+\boxed{x(t) = \sqrt{\frac{2mgh}{k}}\sin\left(\sqrt{\frac{k}{m}}\,t\right)}.
+\]
+
+(2) 物体在第一次碰撞后以零初速度做自由落体运动，运动方程为 $x_1(t) = \frac{1}{2}gt^2$（$x$ 轴向下为正），其在 $x\text{--}t$ 图上是一条过原点、开口向上的抛物线。盘子的运动是一条正弦曲线，两条曲线的第一个正交点 $(t_2, x_2)$ 即为第二次碰撞的时刻与位置。
+
+由于物体与盘子质量相同且发生完全弹性碰撞，第二次碰撞时双方再次交换速度：
+\begin{itemize}
+\item 碰撞后，盘子仍做角频率为 $\omega = \sqrt{k/m}$ 的简谐振动（周期不变，但振幅与初相位改变），其在 $x\text{--}t$ 图上的正弦曲线在 $(t_2, x_2)$ 处与碰撞前物体的抛物线\textbf{相切}；
+\item 碰撞后，物体仍以加速度 $g$ 做竖直下抛/上抛运动，其在 $x\text{--}t$ 图上的抛物线是由第一次碰撞后的抛物线平移而来，且在 $(t_2, x_2)$ 处与碰撞前盘子的正弦曲线\textbf{相切}。
+\end{itemize}
+在同一 $x\text{--}t$ 坐标系中作出第二次碰撞后盘子的正弦曲线与物体的抛物线，它们的下一个交点横坐标即为第三次碰撞的时间 $t_3$（因题目未给定 $m, k, h$ 的具体数值，该交点只能通过作图法示意性确定）。
+
+\textbf{注：}若给定 $m, k, h$ 的具体数值，可按上述规则精确作出两段曲线求得第三次碰撞时间 $t_3$ 与位置 $x_3$。另外，若第二次碰撞时物体速率小于盘子速率，碰后物体能量增加、盘子能量减小，故盘子的振幅会减小；反之则增大。
+\end{solution}
+
+
+
+\begin{problem}{3.1.4}
+两个完全相同的圆柱体, 它们的轴平行, 且在同一水平面上, 相距为 $2L$ , 以相同的角速率按图 3.3 所示方向绕轴快速转动, 在圆柱体上放一均质木板, 木板与圆柱体之间的滑动摩擦因数为 $\mu$ . 开始把木板放在平衡位置偏右 $x_0$ 的位置, 且给它一个向右的初速度 $v_0$ , 求木板的运动.
+\begin{center}
+\input{figures/chapter3/fig_3_1_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设均质木板的质量为 $m$，取水平向右为 $x$ 轴正方向，坐标原点 $O$ 取在两圆柱体轴线的中垂面上（即木板的平衡位置）。设木板中心位于 $x$ 处时，左、右两圆柱体对木板的支持力分别为 $N_1$、$N_2$，竖直方向平衡方程为
+\[
+N_1 + N_2 - mg = 0.
+\]
+由于木板沿水平面运动，对固定点 $O$ 的角动量为 $\vec{J} = x\vec{i}\times m\dot{x}\vec{i} = \vec{0}$，故 $\frac{\dd\vec{J}}{\dd t} = \vec{0}$，木板所受合外力矩为零（顺时针为正或逆时针为正）：
+\[
+N_2 L - N_1 L - mgx = 0.
+\]
+联立以上两式，解得两支持力为
+\[
+N_1 = \frac{mg(L - x)}{2L}, \qquad N_2 = \frac{mg(L + x)}{2L}.
+\]
+两圆柱体快速转动时，左圆柱体相对木板向右运动，对木板的滑动摩擦力向右，大小为 $\mu N_1$；右圆柱体相对木板向左运动，对木板的滑动摩擦力向左，大小为 $\mu N_2$。由水平方向牛顿第二定律：
+\[
+m\ddot{x} = \mu N_1 - \mu N_2 = \mu\frac{mg(L - x)}{2L} - \mu\frac{mg(L + x)}{2L} = -\frac{\mu mg}{L}x.
+\]
+化简得简谐振动微分方程：
+\[
+\ddot{x} + \omega^2 x = 0, \qquad \omega = \sqrt{\frac{\mu g}{L}}.
+\]
+其通解为 $x(t) = A\cos(\omega t + \alpha)$。由初始条件 $t=0$ 时 $x(0)=x_0$、$\dot{x}(0)=v_0$，有
+\[
+A\cos\alpha = x_0, \qquad -A\omega\sin\alpha = v_0.
+\]
+从而
+\[
+A = \sqrt{x_0^2 + \frac{v_0^2}{\omega^2}} = \sqrt{x_0^2 + \frac{v_0^2 L}{\mu g}}, \qquad \tan\alpha = -\frac{v_0}{\omega x_0} = -\frac{v_0}{x_0}\sqrt{\frac{L}{\mu g}}.
+\]
+因题目暗含 $x_0 > 0, v_0 > 0$（偏右 $x_0$ 且向右初速 $v_0$），故 $\cos\alpha > 0, \sin\alpha < 0$，$\alpha$ 在第四象限，取 $\alpha = -\arctan\left(\frac{v_0}{x_0}\sqrt{\frac{L}{\mu g}}\right)$。因此，木板的运动方程为
+\[
+\boxed{x(t) = \sqrt{x_0^2 + \frac{v_0^2 L}{\mu g}}\cos\left[\sqrt{\frac{\mu g}{L}}\,t - \arctan\left(\frac{v_0}{x_0}\sqrt{\frac{L}{\mu g}}\right)\right]}.
+\]
+\textbf{注：}上述结论成立的条件是木板不翻倒（$|x(t)| < L$）且两圆柱体边缘线速度大于木板的最大速度 $A\omega$。
+\end{solution}
+
+
+
+\begin{problem}{3.1.5}
+质量为 $m$ 和 $2m$ 的两质点系在一个不可伸长的轻绳两端，并搭在光滑的滑轮上，在 $m$ 的下端用原长为 $a$ 、劲度系数 $k = \frac{mg}{a}$ 的质量可忽略的弹簧与另一个质量为 $m$ 的质点相连。
+
+开始时从下列状态:三个质点均静止;绳被拉紧;弹簧为原长开始运动.求:
+
+(1) 任何时刻两质量为 m 的质点间的距离；
+
+(2) 绳子张力；
+
+(3) 弹簧对质点的作用力.
+\end{problem}
+\begin{solution}
+取竖直向下为正方向，用 $x_1, x_2, x_3$ 分别表示质量为 $2m$、上面质量为 $m$、下面质量为 $m$ 的三个质点在某时刻的位置坐标。设绳子张力为 $T$，弹簧弹力为 $f$（伸长为正），弹簧伸长量为 $\xi$。
+
+三个质点的牛顿第二定律方程分别为：
+\[
+\begin{aligned}
+2m\ddot{x}_1 &= 2mg - T, \\
+m\ddot{x}_2 &= mg + f - T, \\
+m\ddot{x}_3 &= mg - f.
+\end{aligned}
+\]
+由胡克定律，$f = k\xi = \frac{mg}{a}\xi$。设绳长为 $L_{\mathrm{r}}$、滑轮半径为 $r$，则几何约束为
+\[
+x_1 + x_2 = L_{\mathrm{r}} - \pi r = \text{常量}, \qquad x_3 = x_2 + a + \xi.
+\]
+对时间求二阶导数得
+\[
+\ddot{x}_2 = -\ddot{x}_1, \qquad \ddot{x}_3 = -\ddot{x}_1 + \ddot{\xi}.
+\]
+将 $f$ 和加速度约束代入第二、三个动力学方程，得到：
+\[
+\begin{aligned}
+2m\ddot{x}_1 &= 2mg - T, \\
+-m\ddot{x}_1 &= mg + \frac{mg}{a}\xi - T, \\
+-m\ddot{x}_1 + m\ddot{\xi} &= mg - \frac{mg}{a}\xi.
+\end{aligned}
+\]
+用第一式减去第二式，得 $3m\ddot{x}_1 = mg - \frac{mg}{a}\xi$，即
+\[
+\ddot{x}_1 = \frac{g}{3}\left(1 - \frac{\xi}{a}\right).
+\]
+将此式代入第三式消去 $\ddot{x}_1$：
+\[
+-\frac{mg}{3}\left(1 - \frac{\xi}{a}\right) + m\ddot{\xi} = mg - \frac{mg}{a}\xi \implies \ddot{\xi} + \frac{4g}{3a}\xi = \frac{4}{3}g.
+\]
+这是关于 $\xi - a$ 的简谐振动方程，其通解为
+\[
+\xi(t) = a + A\cos\left(2\sqrt{\frac{g}{3a}}\,t + \alpha\right).
+\]
+由初始条件 $t=0$ 时 $\xi(0) = 0$、$\dot{\xi}(0) = 0$，得 $A = -a,\ \alpha = 0$，故
+\[
+\xi(t) = a\left[1 - \cos\left(2\sqrt{\frac{g}{3a}}\,t\right)\right].
+\]
+由此可得各问结果：
+
+(1) 两质量为 $m$ 的质点间的距离为
+\[
+L(t) = a + \xi(t) = \boxed{a\left[2 - \cos\left(2\sqrt{\frac{g}{3a}}\,t\right)\right]}.
+\]
+
+(2) 由第一式及 $\ddot{x}_1 = \frac{g}{3}(1 - \xi/a) = \frac{g}{3}\cos\left(2\sqrt{\frac{g}{3a}}\,t\right)$，得绳子张力为
+\[
+T(t) = 2mg - 2m\ddot{x}_1 = \boxed{2mg\left[1 - \frac{1}{3}\cos\left(2\sqrt{\frac{g}{3a}}\,t\right)\right]}.
+\]
+
+(3) 弹簧对质点的作用力大小为
+\[
+f(t) = \frac{mg}{a}\xi(t) = \boxed{mg\left[1 - \cos\left(2\sqrt{\frac{g}{3a}}\,t\right)\right]}.
+\]
+\textbf{注：}原书解中在反解 $T$ 时误将 $\frac{2g}{a}\xi$ 印刷为 $\frac{2g}{a}\dot{\xi}$，但最终 $T$ 的结果正确。
+\end{solution}
+
+
+
+\begin{problem}{3.1.6}
+一质点被一根轻弹性绳系于固定点 $A$ ，绳的固有长度为 $a$ ，当悬挂质点平衡后，绳的长度为 $a + b$ ，今质点从 $A$ 点静止下降，求质点落到最低点与 $A$ 点间的距离以及此过程所用的时间。
+\end{problem}
+\begin{solution}
+设质点质量为 $m$，弹性绳的劲度系数为 $k$。悬挂质点平衡时绳长为 $a+b$，故伸长量为 $b$，由平衡条件有
+\[
+mg = kb \implies k = \frac{mg}{b}.
+\]
+取竖直向下为 $x$ 轴正方向，原点 $O$ 取在质点的平衡位置处。
+
+\textbf{第一阶段（自由落体）：}质点从固定点 $A$（$x = -(a+b)$）静止下落至绳刚拉直的位置 $B$（$x = -b$），只受重力作用。下落距离为 $a$，所用时间 $t_1$ 和到达 $B$ 点时的速率 $v_0$ 分别为
+\[
+t_1 = \sqrt{\frac{2a}{g}}, \qquad v_0 = \sqrt{2ga}.
+\]
+
+\textbf{第二阶段（简谐振动）：}质点经过 $B$ 点继续向下运动直至最低点 $D$，弹性绳被拉长，运动微分方程为
+\[
+m\ddot{x} = mg - k(x + b) = -\frac{mg}{b}x \implies \ddot{x} + \frac{g}{b}x = 0.
+\]
+通解为
+\[
+x(t) = C\cos\left[\sqrt{\frac{g}{b}}(t - t_1) + \alpha\right].
+\]
+由 $t = t_1$ 时的初始条件 $x(t_1) = -b$、$\dot{x}(t_1) = v_0 = \sqrt{2ga}$，得
+\[
+C\cos\alpha = -b, \qquad -C\sqrt{\frac{g}{b}}\sin\alpha = \sqrt{2ga} \implies C\sin\alpha = -\sqrt{2ab}.
+\]
+平方相加得振幅
+\[
+C = \sqrt{b^2 + 2ab}.
+\]
+因 $\cos\alpha < 0, \sin\alpha < 0$，$\alpha$ 位于第三象限，取主值表示：
+\[
+\alpha = \arctan\sqrt{\frac{2a}{b}} - \pi.
+\]
+故此阶段的运动方程为
+\[
+x(t) = \sqrt{b^2 + 2ab}\cos\left[\sqrt{\frac{g}{b}}(t - t_1) + \arctan\sqrt{\frac{2a}{b}} - \pi\right].
+\]
+质点第一次到达最低点 $D$ 时，相位由负值 $\alpha \in (-\pi, -\frac{\pi}{2})$ 增加到 $0$（此时 $\dot{x}=0$ 且 $x$ 取极大值 $+C$），即
+\[
+\sqrt{\frac{g}{b}}(t_2 - t_1) + \arctan\sqrt{\frac{2a}{b}} - \pi = 0.
+\]
+因此，从 $A$ 点落到最低点所用的总时间为
+\[
+t_2 = t_1 + \sqrt{\frac{b}{g}}\left(\pi - \arctan\sqrt{\frac{2a}{b}}\right) = \boxed{\sqrt{\frac{2a}{g}} + \sqrt{\frac{b}{g}}\left(\pi - \arctan\sqrt{\frac{2a}{b}}\right)}.
+\]
+最低点处 $x(t_2) = C = \sqrt{b^2 + 2ab}$，故最低点与 $A$ 点间的距离为
+\[
+d = a + b + x(t_2) = \boxed{a + b + \sqrt{b^2 + 2ab}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.7}
+滑轮上绕有不可伸长的轻绳, 绳上悬一弹簧, 弹簧的另一端挂一质量为 $m$ 的物体, 当滑轮等角速度转动时, 物体以等速度 $v_{0}$ 下降, 此时弹簧伸长量为 $\lambda$ . 如将滑轮突然停住, 求此后运动中弹簧的最大伸长量和绳子的最大张力.
+\begin{center}
+\input{figures/chapter3/fig_3_1_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取滑轮突然停住的时刻为 $t=0$，取此时物体的位置为坐标原点 $O$，$x$ 轴竖直向下为正。物体匀速下降时处于平衡状态，弹簧伸长量为 $\lambda$，故有
+\[
+mg - k\lambda = 0 \implies k = \frac{mg}{\lambda}.
+\]
+滑轮停住后，物体在重力与弹簧弹力作用下做简谐振动，其运动微分方程为
+\[
+m\ddot{x} = mg - k(x + \lambda) = -kx = -\frac{mg}{\lambda}x \implies \ddot{x} + \frac{g}{\lambda}x = 0.
+\]
+通解为
+\[
+x(t) = A\cos\left(\sqrt{\frac{g}{\lambda}}\,t + \alpha\right).
+\]
+由初始条件 $t=0$ 时 $x(0)=0$、$\dot{x}(0)=v_0$，定得 $A = v_0\sqrt{\frac{\lambda}{g}}$，$\alpha = -\frac{\pi}{2}$。因此
+\[
+x(t) = v_0\sqrt{\frac{\lambda}{g}}\sin\left(\sqrt{\frac{g}{\lambda}}\,t\right).
+\]
+弹簧的最大伸长量为
+\[
+\Delta l_{\max} = \lambda + x_{\max} = \boxed{\lambda + v_0\sqrt{\frac{\lambda}{g}}}.
+\]
+绳子的最大张力等于弹簧伸长量最大时的弹力：
+\[
+T_{\max} = k\Delta l_{\max} = \frac{mg}{\lambda}\left(\lambda + v_0\sqrt{\frac{\lambda}{g}}\right) = \boxed{mg\left(1 + \frac{v_0}{\sqrt{\lambda g}}\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.8}
+如果通过实心的均质分布的无自转动的地球沿一条直径钻一小隧道，一块石头从地球的一边从静止开始让它掉入隧道，经 $t_{1}=\frac{\pi}{\omega_{0}}$ 时间后在地球的另一边会看到它。如果石头不是掉入而是以速度 $v_{0}$ 抛入，问 $v_{0}$ 应当多大才能使它经 $t_{2}=\frac{1}{2}t_{1}$ 时间后在地球的另一边出现？答案用 $\omega_{0}$ 和地球的半径R给出。
+\end{problem}
+\begin{solution}
+在均匀实心无自转地球的直径隧道内，石块距地心 $x$ 处仅受到半径为 $x$ 的球内地球质量的万有引力作用，该引力大小为 $F(x) = -\frac{GMm}{R^3}x$，是指向地心的线性恢复力。因此不论初始条件如何，石块均做角频率为 $\omega = \sqrt{\frac{GM}{R^3}}$ 的简谐振动。
+
+取地心为 $x$ 轴原点，石块出发的隧道口为 $x = R$，则运动学方程一般形式为
+\[
+x(t) = A\cos(\omega t + \alpha).
+\]
+当石块从 $x=R$ 处静止释放时（$x(0)=R,\ \dot{x}(0)=0$），有 $A=R,\ \alpha=0$，即 $x(t) = R\cos\omega t$。到达另一隧道口 $x=-R$ 时满足 $\omega t_1 = \pi$，即 $t_1 = \frac{\pi}{\omega}$。已知 $t_1 = \frac{\pi}{\omega_0}$，故 $\omega = \omega_0$。
+
+现改用初速度 $v_0$ 从 $x=R$ 处向地心方向抛入，初始条件为 $t=0$ 时 $x(0)=R,\ \dot{x}(0)=-v_0$，且要求在 $t_2 = \frac{1}{2}t_1 = \frac{\pi}{2\omega_0}$ 时到达另一端 $x(t_2) = -R$。代入 $x(t) = A\cos(\omega_0 t + \alpha)$ 得：
+\[
+\begin{aligned}
+R &= A\cos\alpha, \\
+-v_0 &= -A\omega_0\sin\alpha \implies v_0 = A\omega_0\sin\alpha, \\
+-R &= A\cos\left(\frac{\pi}{2} + \alpha\right) = -A\sin\alpha \implies R = A\sin\alpha.
+\end{aligned}
+\]
+比较后两式，立即得
+\[
+\boxed{v_0 = R\omega_0}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.9}
+一根不计质量、不可伸长的绳子，穿过光滑的水平桌面上的小孔，两端分别连着质量分别为 $m_{1}$ 和 $m_{2}$ 的两个物体。 $m_{1}$ 在水平桌面上做半径为 $r_{0}$ 的圆周运动时， $m_{2}$ 静止不动，如图3.8所示。今给 $m_{2}$ 一个向下的极小的冲量，证明 $m_{2}$ 将做简谐振动，并求出其振动周期（小孔的摩擦力可忽略不计）。
+\begin{center}
+\input{figures/chapter3/fig_3_1_9_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+以桌面小孔为坐标原点，在水平桌面上用平面极坐标 $(r, \varphi)$ 描述 $m_1$ 的运动，用竖直向下的坐标 $z$ 描述 $m_2$ 的运动。设绳子张力为 $T$，则两物体的运动方程为：
+\[
+\begin{aligned}
+m_1(\ddot{r} - r\dot{\varphi}^2) &= -T, \\
+m_1(r\ddot{\varphi} + 2\dot{r}\dot{\varphi}) &= \frac{m_1}{r}\frac{\dd}{\dd t}(r^2\dot{\varphi}) = 0, \\
+m_2\ddot{z} &= m_2 g - T.
+\end{aligned}
+\]
+由第二式知角动量守恒，即 $r^2\dot{\varphi} = \text{常量}$。初始时 $m_1$ 做半径为 $r_0$ 的匀速圆周运动，$m_2$ 静止，故有
+\[
+m_1 r_0\dot{\varphi}_0^2 = T_0 = m_2 g \implies r_0^4\dot{\varphi}_0^2 = \frac{m_2 g r_0^3}{m_1}.
+\]
+因此任意时刻均有
+\[
+r^2\dot{\varphi} = r_0^2\dot{\varphi}_0 \implies r\dot{\varphi}^2 = \frac{m_2 g r_0^3}{m_1 r^3}.
+\]
+代入第一式得
+\[
+m_1\ddot{r} - \frac{m_2 g r_0^3}{r^3} = -T.
+\]
+由于绳子不可伸长，$r + z = \text{常量}$，故 $\ddot{r} = -\ddot{z}$。由第三式得 $-m_2\ddot{r} = m_2 g - T$。两式相减消去 $T$：
+\[
+(m_1 + m_2)\ddot{r} = \frac{m_2 g r_0^3}{r^3} - m_2 g.
+\]
+给 $m_2$ 一个极小冲量后，$m_1$ 偏离平衡半径 $r_0$ 做小幅运动。令 $r = r_0 + \xi$（$|\xi| \ll r_0$），并作一阶泰勒展开：
+\[
+\frac{r_0^3}{r^3} = \left(1 + \frac{\xi}{r_0}\right)^{-3} \approx 1 - \frac{3\xi}{r_0}.
+\]
+代入动力学方程并注意到 $\ddot{r} = \ddot{\xi}$，得到
+\[
+(m_1 + m_2)\ddot{\xi} + \frac{3m_2 g}{r_0}\xi = 0.
+\]
+因为 $z - z_0 = -\xi$（$z_0$ 为 $m_2$ 原静止位置），故 $m_2$ 的位移 $\zeta = z - z_0$ 满足完全相同的方程：
+\[
+\ddot{\zeta} + \frac{3m_2 g}{(m_1 + m_2)r_0}\zeta = 0.
+\]
+这就证明了 $m_2$ 将在原静止位置附近做简谐振动，其角频率和周期分别为
+\[
+\omega = \sqrt{\frac{3m_2 g}{(m_1 + m_2)r_0}}, \qquad \boxed{T = 2\pi\sqrt{\frac{(m_1 + m_2)r_0}{3m_2 g}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.10}
+一质量为 $M$ 的质点在势能 $V(x) = -kxe^{-ax}(k$ 和 $a$ 均为正值、常量)的影响下沿 $x$ 轴运动, 求平衡位置和在此平衡位置附近做小幅振动的周期. 若 $k$ 和 (或) $a$ 是负的常数, 情况如何?
+\end{problem}
+\begin{solution}
+质点所受的保守力为
+\[
+f(x) = -\frac{\dd V(x)}{\dd x} = -\frac{\dd}{\dd x}\left(-kxe^{-ax}\right) = ke^{-ax}(1 - ax).
+\]
+令 $f(x) = 0$，由于 $e^{-ax} > 0$，解得唯一的平衡位置为
+\[
+\boxed{x_0 = \frac{1}{a}}.
+\]
+令质点相对于平衡位置的位移为 $\xi = x - \frac{1}{a}$，则运动方程 $M\ddot{x} = f(x)$ 化为
+\[
+M\ddot{\xi} = ke^{-1 - a\xi}(-a\xi) = -\frac{ka}{e}\xi e^{-a\xi}.
+\]
+在平衡位置附近做小幅振动（$|a\xi| \ll 1$），将 $e^{-a\xi} \approx 1 - a\xi + \cdots$ 展开并只保留至 $\xi$ 的一阶项，得
+\[
+M\ddot{\xi} = -\frac{ka}{e}\xi \implies \ddot{\xi} + \frac{ka}{eM}\xi = 0.
+\]
+当 $k > 0, a > 0$ 时，$ka > 0$，故 $x_0 = \frac{1}{a}$ 为稳定平衡位置，质点在其附近做简谐振动，周期为
+\[
+\boxed{T = 2\pi\sqrt{\frac{eM}{ka}}}.
+\]
+讨论 $k$ 和（或）$a$ 为负的情形：
+\begin{itemize}
+\item 若 $k < 0$ 且 $a < 0$，则仍有 $ka > 0$，方程形式不变，$x_0 = \frac{1}{a}$（位于负半轴）仍为稳定平衡位置，小幅振动周期仍为 $T = 2\pi\sqrt{\frac{eM}{ka}}$；
+\item 若 $k$ 和 $a$ 异号（$ka < 0$），则 $V''(x_0) = \frac{ka}{e} < 0$，$x_0 = \frac{1}{a}$ 为不稳定平衡位置，偏离后受力背离平衡位置，不能在平衡位置附近做周期振动。
+\end{itemize}
+\textbf{注：}原书解中计算 $f(x)$ 的中间行误将 $-akxe^{-ax}$ 印为 $+akxe^{-ax}$，但后续结果正确。
+\end{solution}
+
+
+
+\begin{problem}{3.1.11}
+悬挂在原点的“单摆”，两边用旋轮线
+
+\[
+x = a (\varphi - \sin \varphi), y = a (1 - \cos \varphi)
+\]
+
+(其中 $\varphi$ 为产生旋轮线的半径为 a 的圆轮转过的角度)做成挡板来对“单摆”的摆长加以限制,如图所示.“单摆”由长度为 4a 的不可伸长的轻绳和摆锤构成.证明:
+
+(1) 摆锤的轨迹是一条旋轮线；
+
+(2) 摆锤的运动是周期运动, 其周期为 $T = 2\pi \sqrt{\frac{4a}{g}}$ , 与摆幅无关.
+
+提示:用自然坐标的运动微分方程,证明 $\sin\theta$ 做简谐振动, $\theta$ 是摆线的直线部分与 y 轴的夹角.
+\begin{center}
+\input{figures/chapter3/fig_3_1_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+\textbf{证明：}(1) 设摆线在某时刻与左侧（或右侧）旋轮线挡板相切于点 $P$，直线部分为 $PM$，与竖直向下方向（$y$ 轴正方向）的夹角为 $\theta$。挡板旋轮线的参数方程为
+\[
+x = a(\varphi - \sin\varphi), \qquad y = a(1 - \cos\varphi),
+\]
+其中 $P$ 点对应参数 $\varphi$。由于直线 $PM$ 与挡板在 $P$ 点相切，有
+\[
+\tan\theta = \frac{\dd x}{\dd y} = \frac{\dd x/\dd\varphi}{\dd y/\dd\varphi} = \frac{a(1 - \cos\varphi)}{a\sin\varphi} = \frac{2\sin^2(\varphi/2)}{2\sin(\varphi/2)\cos(\varphi/2)} = \tan\frac{\varphi}{2},
+\]
+故 $\theta = \frac{\varphi}{2}$。
+
+挡板弧段 $OP$ 的长度为
+\[
+s = \int_0^\varphi \sqrt{\left(\frac{\dd x}{\dd\varphi}\right)^2 + \left(\frac{\dd y}{\dd\varphi}\right)^2}\,\dd\varphi = a\int_0^\varphi \sqrt{2(1-\cos\varphi)}\,\dd\varphi = 2a\int_0^\varphi \sin\frac{\varphi}{2}\,\dd\varphi = 4a\left(1 - \cos\frac{\varphi}{2}\right).
+\]
+因摆绳总长为 $4a$，故直线部分长度为
+\[
+PM = 4a - s = 4a\cos\frac{\varphi}{2}.
+\]
+设摆锤 $M$ 的坐标为 $(x', y')$，则
+\[
+\begin{aligned}
+x' &= x + PM\sin\theta = a(\varphi - \sin\varphi) + 4a\cos\frac{\varphi}{2}\sin\frac{\varphi}{2} = a(\varphi + \sin\varphi), \\
+y' &= y + PM\cos\theta = a(1 - \cos\varphi) + 4a\cos^2\frac{\varphi}{2} = a(3 + \cos\varphi).
+\end{aligned}
+\]
+引入新参数 $\phi = \varphi - \pi$ 并作坐标平移 $x'' = x' - a\pi$、$y'' = y' - 2a$，则
+\[
+\begin{aligned}
+x'' &= a[\phi + \pi + \sin(\phi + \pi)] - a\pi = a(\phi - \sin\phi), \\
+y'' &= a[3 + \cos(\phi + \pi)] - 2a = a(1 - \cos\phi).
+\end{aligned}
+\]
+这正是与挡板完全相同（生成圆半径同为 $a$）的一条旋轮线，只是平移了一个位置。
+
+(2) 设摆锤质量为 $m$，取自然坐标系，以 $\vec{\tau}$ 表示轨迹切向单位矢量（取沿 $\varphi$ 增大方向为正），$s'$ 为摆锤沿轨迹的弧长。摆锤的切向运动方程为
+\[
+m\frac{\dd v'}{\dd t} = mg\vec{j}\cdot\vec{\tau} = mg\frac{\dd y'}{\dd s'}.
+\]
+由 (1) 的结果求微分：
+\[
+\dd x' = a(1 + \cos\varphi)\,\dd\varphi, \qquad \dd y' = -a\sin\varphi\,\dd\varphi,
+\]
+故弧长微元为
+\[
+\dd s' = \sqrt{(\dd x')^2 + (\dd y')^2} = a\sqrt{(1+\cos\varphi)^2 + \sin^2\varphi}\,\dd\varphi = 2a\cos\frac{\varphi}{2}\,\dd\varphi.
+\]
+代入切向力表达式得
+\[
+mg\frac{\dd y'}{\dd s'} = mg\frac{-a\sin\varphi}{2a\cos(\varphi/2)} = -mg\sin\frac{\varphi}{2} = -mg\sin\theta.
+\]
+另一方面，利用 $\varphi = 2\theta$ 可将弧长微元写为
+\[
+\dd s' = 2a\cos\theta\,\dd(2\theta) = 4a\,\dd(\sin\theta),
+\]
+从而
+\[
+v' = \frac{\dd s'}{\dd t} = 4a\frac{\dd(\sin\theta)}{\dd t}, \qquad \frac{\dd v'}{\dd t} = 4a\frac{\dd^2(\sin\theta)}{\dd t^2}.
+\]
+代入切向运动方程并约去 $m$，得到
+\[
+\frac{\dd^2(\sin\theta)}{\dd t^2} + \frac{g}{4a}\sin\theta = 0.
+\]
+上式对任意摆角 $\theta$ 均成立（无需小角近似），表明 $\sin\theta$ 严格做角频率为 $\omega = \sqrt{\frac{g}{4a}}$ 的简谐振动。因此摆锤的运动是等时周期运动，周期为
+\[
+\boxed{T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{4a}{g}}},
+\]
+与摆幅无关。
+\end{solution}
+
+
+
+\begin{problem}{3.1.12}
+若放置在光滑的水平面上的弹簧振动系统,弹簧的质量不可忽略,证明系统的振动周期为
+
+\[
+T = 2 \pi \sqrt {\frac {M + m / 3}{k}}
+\]
+
+其中 m 为弹簧的质量, k 为弹簧的劲度系数, M 为系于弹簧上的物体的质量.
+
+提示: 可将弹簧等效于一个弹簧振子: 质量可忽略的弹簧的原长和劲度系数均与质量不可忽略的弹簧一样, 连在弹簧上的物体质量为 $m'$ , 先证明 $m' = \frac{1}{3}m$ .
+\end{problem}
+\begin{solution}
+\textbf{证明：}设弹簧处于自然长度（平衡位置）时物体位于 $x = 0$，某时刻物体的位移为 $x$，速度为 $\dot{x}$，此时弹簧总长为 $l$。假设弹簧质量分布均匀且各处伸长均匀，则距固定端 $x'$（$0 \leqslant x' \leqslant l$）处的微元 $\dd x'$ 的质量为 $\dd m = \frac{m}{l}\,\dd x'$，其速度与距固定端的距离成正比，即
+\[
+v(x') = \frac{x'}{l}\dot{x}.
+\]
+整个弹簧的动能为
+\[
+E_{k,\mathrm{s}} = \int_0^l \frac{1}{2}\left(\frac{m}{l}\,\dd x'\right)\left(\frac{x'}{l}\dot{x}\right)^2 = \frac{m\dot{x}^2}{2l^3}\int_0^l x'^2\,\dd x' = \frac{1}{6}m\dot{x}^2 = \frac{1}{2}\left(\frac{1}{3}m\right)\dot{x}^2.
+\]
+弹簧的弹性势能为 $E_p = \frac{1}{2}kx^2$，物体的动能为 $E_{k,M} = \frac{1}{2}M\dot{x}^2$。因此该弹簧等效于一个质量可忽略、劲度系数仍为 $k$、末端附加质量为 $m' = \frac{1}{3}m$ 的弹簧振子。
+
+水平面光滑，系统机械能守恒：
+\[
+E = \frac{1}{2}M\dot{x}^2 + \frac{1}{2}\left(\frac{1}{3}m\right)\dot{x}^2 + \frac{1}{2}kx^2 = \text{常量}.
+\]
+两边对时间求导得
+\[
+\left(M + \frac{1}{3}m\right)\dot{x}\ddot{x} + kx\dot{x} = 0 \implies \left(M + \frac{1}{3}m\right)\ddot{x} + kx = 0.
+\]
+这是角频率为 $\omega = \sqrt{\frac{k}{M + m/3}}$ 的简谐振动方程，故系统的振动周期为
+\[
+\boxed{T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{M + m/3}{k}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.13}
+一个质量为 $m$ 的小物体放在光滑的水平面上被两个原长为 $l_0$ 、劲度系数为 $k$ 的弹簧约束，在图3.11所示的平衡位置附近做小振动。
+
+(1)求小振动的角频率；
+
+(2) 如果弹簧原长变为 $2l_{0}$ ，运动将会发生什么定性变化？
+\begin{center}
+\input{figures/chapter3/fig_3_1_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+以平衡位置为原点 $O$，沿弹簧方向取 $x$ 轴，水平面内垂直于弹簧方向取 $y$ 轴。设两固定端分别位于 $(-2l_0, 0)$ 与 $(2l_0, 0)$（即弹簧处于平衡位置时各伸长至长度 $2l_0$）。
+
+(1) 当小物体位于 $(x, y)$ 时，左、右两弹簧的长度分别为
+\[
+l_1 = \sqrt{(2l_0 + x)^2 + y^2}, \qquad l_2 = \sqrt{(2l_0 - x)^2 + y^2}.
+\]
+由胡克定律和牛顿第二定律，精确的运动方程为
+\[
+\begin{aligned}
+m\ddot{x} &= -k(l_1 - l_0)\frac{2l_0 + x}{l_1} + k(l_2 - l_0)\frac{2l_0 - x}{l_2}, \\
+m\ddot{y} &= -k(l_1 - l_0)\frac{y}{l_1} - k(l_2 - l_0)\frac{y}{l_2}.
+\end{aligned}
+\]
+在小振动条件下，$|x|, |y| \ll l_0$。保留至 $x, y$ 的一阶小量：
+\[
+\begin{aligned}
+l_1 &\approx 2l_0 + x, \qquad l_2 \approx 2l_0 - x, \\
+\frac{2l_0 \pm x}{l_{1,2}} &\approx 1, \qquad \frac{y}{l_{1,2}} \approx \frac{y}{2l_0}.
+\end{aligned}
+\]
+代入方程得
+\[
+\begin{aligned}
+m\ddot{x} &\approx -k(l_0 + x) + k(l_0 - x) = -2kx, \\
+m\ddot{y} &\approx -k(l_0)\frac{y}{2l_0} - k(l_0)\frac{y}{2l_0} = -ky.
+\end{aligned}
+\]
+因此，$x$ 与 $y$ 两个方向的微振动解耦，均为简谐振动，其角频率分别为
+\[
+\boxed{\omega_x = \sqrt{\frac{2k}{m}}, \qquad \omega_y = \sqrt{\frac{k}{m}}}.
+\]
+
+(2) 若两弹簧原长改为 $2l_0$，则平衡位置处弹簧均无伸长（无预张力）。在动力学方程中将 $l_0$ 替换为 $2l_0$：
+\[
+\begin{aligned}
+m\ddot{x} &= -k(l_1 - 2l_0)\frac{2l_0 + x}{l_1} + k(l_2 - 2l_0)\frac{2l_0 - x}{l_2}, \\
+m\ddot{y} &= -k(l_1 - 2l_0)\frac{y}{l_1} - k(l_2 - 2l_0)\frac{y}{l_2}.
+\end{aligned}
+\]
+对于 $x$ 方向，一阶近似仍给出
+\[
+m\ddot{x} \approx -2kx \implies \omega_x = \sqrt{\frac{2k}{m}},
+\]
+仍做简谐振动。对于 $y$ 方向，当 $x=0$（或保留最低非零阶小量）时，
+\[
+l_{1,2} = 2l_0\sqrt{1 + \frac{y^2}{4l_0^2}} \approx 2l_0\left(1 + \frac{y^2}{8l_0^2}\right) = 2l_0 + \frac{y^2}{4l_0},
+\]
+所以
+\[
+m\ddot{y} \approx -2k\cdot\frac{y^2}{4l_0}\cdot\frac{y}{2l_0} = -\frac{k}{4l_0^2}y^3.
+\]
+可见，$y$ 方向的恢复力与位移的三次方成正比，\textbf{不再是简谐振动}（周期随振幅增大而减小），但受力仍总是指向平衡位置，故仍是围绕平衡位置的非线性周期振动。
+\end{solution}
+
+
+
+\begin{problem}{3.1.14}
+一个机器内某零件的振动规律为
+
+\[
+x = 0. 4 \sin \omega t + 0. 3 \cos \omega t
+\]
+
+x 的单位为 cm, $\omega = 20s^{-1}$ . 求这个振动的振幅、最大速度及最大加速度.
+
+\[
+x = A \cos (\omega t + \alpha) = A \cos \omega t \cos \alpha - A \sin \omega t \sin \alpha
+\]
+
+与 $x = 0.4\sin \omega t + 0.3\cos \omega t$ 比较，可得
+
+\[
+A \mathrm{cos} \alpha = 0. 3, \quad A \mathrm{sin} \alpha = - 0. 4
+\]
+
+解得
+
+\[
+A = \sqrt {(0 . 3) ^ {2} + (- 0 . 4) ^ {2}} = 0. 5 (\mathrm{cm})
+\]
+
+\[
+v _ {\max} = A w = 0. 5 \times 2 0 = 1 0 (\mathrm{cm} \cdot \mathrm{s} ^ {- 1})
+\]
+
+\[
+a _ {\max} = A w ^ {2} = 0. 5 \times (2 0) ^ {2} = 2 0 0 (\mathrm{cm} \cdot \mathrm{s} ^ {- 2})
+\]
+\end{problem}
+\begin{solution}
+将振动规律写成余弦形式：
+\[
+x = A\cos(\omega t + \alpha) = A\cos\alpha\cos\omega t - A\sin\alpha\sin\omega t.
+\]
+与已知式 $x = 0.4\sin\omega t + 0.3\cos\omega t$（单位：$\mathrm{cm}$）比较系数，得
+\[
+A\cos\alpha = 0.3\mathrm{~cm}, \qquad A\sin\alpha = -0.4\mathrm{~cm}.
+\]
+因此振动的振幅为
+\[
+A = \sqrt{0.3^2 + (-0.4)^2} = \boxed{0.5\mathrm{~cm}}.
+\]
+已知 $\omega = 20\mathrm{~s}^{-1}$，故最大速度与最大加速度分别为
+\[
+\begin{aligned}
+v_{\max} &= A\omega = 0.5 \times 20 = \boxed{10\mathrm{~cm/s}}, \\
+a_{\max} &= A\omega^2 = 0.5 \times 20^2 = \boxed{200\mathrm{~cm/s^2}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.15}
+判断下列振动是否周期运动,若是周期运动,求出它的周期.
+
+期 $T = \sqrt{2}\pi .$
+\end{problem}
+\begin{solution}
+\textbf{注：}源数据（OCR 提取）在本题题干处发生严重截断，丢失了待判断的具体振动表达式（仅残留原书答案末句“期 $T = \sqrt{2}\pi$。”）。请对照原书纸质版或清晰 PDF 页面补全题干后再作具体判断。
+
+一般判据如下：若合振动为若干简谐振动 $x(t) = \sum_i A_i\cos(\omega_i t + \alpha_i)$（各周期为 $T_i = 2\pi/\omega_i$）的叠加，则该振动为周期运动的充要条件是任意两频率之比 $\omega_i/\omega_j$（或周期之比 $T_j/T_i$）均为有理数；此时合振动的周期等于各分振动周期的最小公倍数 $T = \mathrm{lcm}(T_1, T_2, \dots)$。若存在两个频率之比为无理数，则合振动为非周期（准周期）运动。
+\end{solution}
+
+
+
+\begin{problem}{3.1.16}
+两个在同一直线上做频率相同的简谐振动的合振动的振幅为 $10\mathrm{cm}$ , 合振动的相位超前第一个振动 $\frac{\pi}{6}$ , 第一个振动的振幅 $A_{1} = 8.0\mathrm{cm}$ . 求第二个振动的振幅 $A_{2}$ 及它与第一个振动的相位差.
+\end{problem}
+\begin{solution}
+设两个分振动与合振动分别为
+\[
+\begin{aligned}
+x_1 &= A_1\cos(\omega t + \alpha_1) = 8.0\cos(\omega t + \alpha_1)\ (\mathrm{cm}), \\
+x_2 &= A_2\cos(\omega t + \alpha_2), \\
+x &= x_1 + x_2 = A\cos(\omega t + \alpha) = 10\cos\left(\omega t + \alpha_1 + \frac{\pi}{6}\right)\ (\mathrm{cm}).
+\end{aligned}
+\]
+由振幅矢量关系 $\vec{A} = \vec{A}_1 + \vec{A}_2$，即 $\vec{A}_2 = \vec{A} - \vec{A}_1$，且 $\vec{A}$ 与 $\vec{A}_1$ 的夹角为 $\alpha - \alpha_1 = \frac{\pi}{6}$。
+
+由余弦定理可得第二个振动的振幅为
+\[
+A_2 = \sqrt{A^2 + A_1^2 - 2AA_1\cos\frac{\pi}{6}} = \sqrt{10^2 + 8.0^2 - 2\times 10\times 8.0\times\frac{\sqrt{3}}{2}} \approx \boxed{5.04\mathrm{~cm}}.
+\]
+将 $\vec{A}_2 = \vec{A} - \vec{A}_1$ 沿 $\vec{A}_1$ 方向及其垂直方向投影：
+\[
+\begin{aligned}
+A_2\cos(\alpha_2 - \alpha_1) &= A\cos\frac{\pi}{6} - A_1 = 10\times\frac{\sqrt{3}}{2} - 8.0 \approx 0.6603\mathrm{~cm} > 0, \\
+A_2\sin(\alpha_2 - \alpha_1) &= A\sin\frac{\pi}{6} = 5.0\mathrm{~cm} > 0.
+\end{aligned}
+\]
+故 $\alpha_2 - \alpha_1$ 在第一象限，第二个振动与第一个振动的相位差为
+\[
+\alpha_2 - \alpha_1 = \arctan\left(\frac{A\sin\frac{\pi}{6}}{A\cos\frac{\pi}{6} - A_1}\right) = \arctan\left(\frac{5.0}{5\sqrt{3} - 8.0}\right) \approx \boxed{82.5^\circ}\ (\text{或 } 1.44\mathrm{~rad}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.17}
+一弹簧振子的劲度系数 $k_{1} = 9.8\mathrm{N}/$ $\mathbf{m}$ ，质量 $m = 9.8\times 10^{-2}\mathrm{kg}$ ，它的影子水平地投射在一屏上，该屏的质量 $M = 0.98\mathrm{kg}$ ，通过劲度系数 $k_{2}$ $= 98\mathrm{N / m}$ 的弹簧挂起来，如图3.13所示．开始时，把它们都从平衡位置拉下 $0.10\mathrm{m}$ ，先释放弹簧振子，如果要使影子在屏上振动的振幅为 $0.050\mathrm{m}$ ，问要过多长时间释放屏？并写出影子在屏上的振动方程.
+\begin{center}
+\input{figures/chapter3/fig_3_1_17_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取竖直向下为正方向，原点分别取在振子 $m$ 与屏 $M$ 的平衡位置，坐标记为 $x_1$ 与 $x_2$。两系统的固有角频率分别为
+\[
+\omega_1 = \sqrt{\frac{k_1}{m}} = \sqrt{\frac{9.8}{9.8\times 10^{-2}}} = 10\mathrm{~s}^{-1}, \qquad
+\omega_2 = \sqrt{\frac{k_2}{M}} = \sqrt{\frac{98}{0.98}} = 10\mathrm{~s}^{-1}.
+\]
+两角频率相等，记为 $\omega = 10\mathrm{~s}^{-1}$。设释放振子时为 $t=0$，经时间 $t_0$（$t_0 > 0$）后释放屏，则两者的运动方程为
+\[
+x_1 = 0.10\cos 10t\ (\mathrm{m}), \qquad x_2 = 0.10\cos 10(t - t_0)\ (\mathrm{m}).
+\]
+影子在屏上的坐标为相对位移 $x = x_1 - x_2$。要求合振动为
+\[
+x = 0.10\cos 10t - 0.10\cos(10t - 10t_0) = 0.050\cos(10t + \alpha).
+\]
+展开左边并比较 $\cos 10t$ 与 $\sin 10t$ 的系数，得
+\[
+\begin{aligned}
+0.10(1 - \cos 10t_0) &= 0.050\cos\alpha, \\
+-0.10\sin 10t_0 &= -0.050\sin\alpha.
+\end{aligned}
+\]
+两式平方相加：
+\[
+0.10^2(2 - 2\cos 10t_0) = 0.050^2 \implies \cos 10t_0 = \frac{2\times 0.10^2 - 0.050^2}{2\times 0.10^2} = 0.875.
+\]
+因此
+\[
+10t_0 = \pm\arccos 0.875 + 2n\pi \approx \pm 0.5054 + 2n\pi.
+\]
+因须 $t_0 > 0$，得释放屏的时间间隔为
+\[
+\boxed{t_0 = (\pm 0.0505 + 0.628n)\mathrm{~s}},
+\]
+其中取正号时 $n = 0, 1, 2, \dots$，取负号时 $n = 1, 2, 3, \dots$。
+
+再求初相位 $\alpha$：
+\[
+\cos\alpha = \frac{0.10(1 - 0.875)}{0.050} = 0.25, \qquad \sin\alpha = \frac{0.10}{0.050}\sin 10t_0 = \pm 2\sqrt{1 - 0.875^2}.
+\]
+故 $\alpha = \pm\arccos 0.25 \approx \pm 1.318\mathrm{~rad}$。影子在屏上的振动方程为
+\[
+\boxed{x = 0.050\cos(10t \pm 1.318)\ (\mathrm{m})}.
+\]
+（其中 $+1.318$ 对应 $t_0 = (0.0505 + 0.628n)\mathrm{~s}$，$-1.318$ 对应 $t_0 = (-0.0505 + 0.628n)\mathrm{~s}$。）
+\end{solution}
+
+
+
+\begin{problem}{3.1.18}
+用旋转矢量法证明，在同一直线上的 N 个简谐振动，它们有相同的振幅 $A_{0}$ 、相同的角频率 $\omega_{0}$ 、相位依次超前 $\delta$ ，即
+
+\[
+x _ {i} = A _ {0} \cos [ \omega t + (i - 1) \delta ] \quad (i = 1, 2, \dots , N)
+\]
+
+叠加后的合振动
+
+\[
+x = \sum_ {i = 1} ^ {N} x _ {i} = A _ {0} \frac {\sin \left(\frac {1}{2} N \delta\right)}{\sin \left(\frac {1}{2} \delta\right)} \cos \left[ \omega t + \frac {1}{2} (N - 1) \delta \right]
+\]
+
+提示:考虑 N 个振幅矢量都是一个圆上的弦,每个振幅矢量是正多边形的一条边.
+\end{problem}
+\begin{solution}
+\textbf{证明：}将每个简谐振动 $x_i = A_0\cos[\omega t + (i-1)\delta]$（$i=1,2,\dots,N$）用一个长度为 $A_0$、以角速度 $\omega$ 逆时针旋转的矢量 $\vec{A}_i$ 表示。在 $t=0$ 时刻，矢量 $\vec{A}_1$ 位于参考轴（$x$ 轴）方向，后续各矢量依次比前一个矢量超前角度 $\delta$。
+
+将这 $N$ 个矢量首尾相接构成一条折线，合振动矢量为从 $\vec{A}_1$ 的起点指向 $\vec{A}_N$ 的终点的矢量 $\vec{A}$。由于各矢量长度均为 $A_0$ 且相邻两矢量的夹角（外角）均为 $\delta$，该折线构成一个正多边形的 $N$ 条连续边，所有顶点均位于同一个外接圆上。
+
+设该外接圆半径为 $R$，每条边 $\vec{A}_i$ 所对的圆心角为 $\delta$，故由几何关系有
+\[
+A_0 = 2R\sin\frac{\delta}{2}.
+\]
+合矢量 $\vec{A}$ 是折线首尾两点间的弦，所对的圆心角为 $N\delta$，故合振动的振幅为
+\[
+A = 2R\sin\frac{N\delta}{2} = A_0\frac{\sin\left(\frac{1}{2}N\delta\right)}{\sin\left(\frac{1}{2}\delta\right)}.
+\]
+合矢量 $\vec{A}$ 与第一个矢量 $\vec{A}_1$ 的夹角等于从 $\vec{A}_1$ 终点到 $\vec{A}_N$ 终点那段弦所对的圆周角。该弦包含 $N-1$ 条边，所对圆心角为 $(N-1)\delta$，故其圆周角（即合振动相对于 $x_1$ 的相位差）为
+\[
+\alpha = \frac{1}{2}(N-1)\delta.
+\]
+因此，叠加后的合振动方程为
+\[
+\boxed{x = \sum_{i=1}^N x_i = A_0\frac{\sin\left(\frac{1}{2}N\delta\right)}{\sin\left(\frac{1}{2}\delta\right)}\cos\left[\omega t + \frac{1}{2}(N-1)\delta\right]}.
+\]
+（当 $\delta \to 2k\pi$，$k\in\mathbb{Z}$ 时，由洛必达法则或极限知 $A = NA_0$，合振动为同相叠加。）
+\end{solution}
+
+
+
+\begin{problem}{3.1.19}
+有两支标有 $256\mathrm{Hz}$ 的音叉, 一支是标准的, 另一支是待校正的. 同时敲击两支音叉, 在半分钟内能听到 45 拍, 若在待校正的音叉上适当涂蜡, 从少逐渐增多, 在半分钟内听到的拍数先减少到听不见拍声, 而后又增多, 问待校正音叉原来的频率多大?
+\end{problem}
+\begin{solution}
+标准音叉的频率为 $\nu_1 = 256\mathrm{~Hz}$，设待校正音叉原来的频率为 $\nu_2$。同时敲击时，在 $\Delta t = 30\mathrm{~s}$ 内听到 $45$ 拍，则拍频为
+\[
+|\nu_2 - \nu_1| = \frac{45}{30} = 1.5\mathrm{~Hz}.
+\]
+故待校正音叉原来的频率可能为 $256 + 1.5 = 257.5\mathrm{~Hz}$ 或 $256 - 1.5 = 254.5\mathrm{~Hz}$。
+
+在音叉上涂蜡会增大其有效振动质量（而不改变弹性），由振动频率 $\nu \propto \sqrt{k/m}$ 可知，涂蜡越多，音叉频率 $\nu_2$ 越低。实验中随着涂蜡逐渐增多，拍频 $|\nu_2 - \nu_1|$ 先减小到 $0$（听不见拍声，此时 $\nu_2 = \nu_1$），而后又增大（此时 $\nu_2 < \nu_1$）。这说明未涂蜡时必有 $\nu_2 > \nu_1$，因此
+\[
+\nu_2 = \nu_1 + 1.5 = \boxed{257.5\mathrm{~Hz}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.20}
+画出在互相垂直的两个方向振动的合成运动的轨道,并在图上标明运动方向.
+
+\[
+x = A \sin \omega t, y = B \sin \left(\omega t - \frac {\pi}{3}\right); \tag {1}
+\]
+
+(2) $x = A\sin \omega t, y = B\sin \left(2\omega t + \frac{5}{4}\pi\right)$ .
+\end{problem}
+\begin{solution}
+(1) 已知 $x = A\sin\omega t$，$y = B\sin\left(\omega t - \frac{\pi}{3}\right)$。利用正弦和角公式消去时间 $t$：
+\[
+\frac{y}{B} = \frac{x}{A}\cos\frac{\pi}{3} - \sqrt{1 - \frac{x^2}{A^2}}\sin\frac{\pi}{3} \implies \left(\frac{y}{B} - \frac{x}{2A}\right)^2 = \frac{3}{4}\left(1 - \frac{x^2}{A^2}\right).
+\]
+整理得斜椭圆方程：
+\[
+\boxed{\frac{x^2}{A^2} + \frac{y^2}{B^2} - \frac{xy}{AB} = \frac{3}{4}}.
+\]
+该椭圆内切于矩形 $|x|\leqslant A,\ |y|\leqslant B$ 中。检查运动方向：在 $t=0$ 时，$(x, y) = (0, -\frac{\sqrt{3}}{2}B)$，速度为 $(\dot{x}, \dot{y}) = (A\omega, \frac{1}{2}B\omega)$，即向右上方运动。因此质点沿椭圆\textbf{逆时针}方向运动。
+
+(2) 已知 $x = A\sin\omega t$，$y = B\sin\left(2\omega t + \frac{5\pi}{4}\right)$。频率比 $\omega_x : \omega_y = 1 : 2$，合成轨迹是一条闭合的“8”字形（或扭曲的）利萨如图形，内切于矩形 $|x|\leqslant A,\ |y|\leqslant B$。
+
+取一个周期 $T = \frac{2\pi}{\omega}$ 内的关键点列表（令 $\theta = \omega t$）：
+\[
+\begin{array}{c|ccccc}
+\theta & 0 & \frac{\pi}{4} & \frac{\pi}{2} & \frac{3\pi}{4} & \pi \\ \hline
+x/A & 0 & \frac{\sqrt{2}}{2} & 1 & \frac{\sqrt{2}}{2} & 0 \\
+y/B & -\frac{\sqrt{2}}{2} & -1 & \frac{\sqrt{2}}{2} & 1 & -\frac{\sqrt{2}}{2}
+\end{array}
+\]
+继续描点：$\theta = \frac{5\pi}{4}$ 时 $(-\frac{\sqrt{2}}{2}, -1)$；$\theta = \frac{3\pi}{2}$ 时 $(-1, \frac{\sqrt{2}}{2})$；$\theta = \frac{7\pi}{4}$ 时 $(-\frac{\sqrt{2}}{2}, 1)$；$\theta = 2\pi$ 时回到 $(0, -\frac{\sqrt{2}}{2})$。
+
+由此可见，轨迹关于 $y$ 轴对称，自 $(0, -\frac{\sqrt{2}}{2}B)$ 出发向右下方至 $(\frac{\sqrt{2}}{2}A, -B)$，向上经右边缘 $(A, \frac{\sqrt{2}}{2}B)$ 至 $(\frac{\sqrt{2}}{2}A, B)$，再向左下方穿过 $y$ 轴的 $(0, -\frac{\sqrt{2}}{2}B)$ 到 $(-\frac{\sqrt{2}}{2}A, -B)$，继而绕左半圈经 $(-A, \frac{\sqrt{2}}{2}B)$ 和 $(-\frac{\sqrt{2}}{2}A, B)$ 回到起点。
+
+\textbf{注：}若需直观图形，请用上述关键点及切线方向绘出斜椭圆（逆时针）与对称闭合利萨如图形（标明 $\theta = 0, \frac{\pi}{4}, \frac{\pi}{2}, \dots$ 的顺序与箭头）。
+\end{solution}
+
+
+
+\begin{problem}{3.1.21}
+图 3.18 中的各图是在相互垂直的两个方向振动合成的利萨如图形: 已知水平方向的振动的角频率为 $\omega$ , 求竖直方向的振动的角频率.
+
+(a)
+
+(b)
+
+(c)
+\begin{center}
+\input{figures/chapter3/fig_3_1_21_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter3/fig_3_1_21_2.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter3/fig_3_1_21_3.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+对于互相垂直的两个简谐振动合成的闭合利萨如图形，设水平与竖直方向的角频率分别为 $\omega_x = \omega$、$\omega_y$，则
+\[
+\frac{\omega_y}{\omega_x} = \frac{T_x}{T_y} = \frac{\text{垂直线与图形的最大交点数}}{\text{水平线与图形的最大交点数}} = \frac{n_y}{n_x}.
+\]
+由图 3.18 的几何特征（与原书题图核对）：
+
+(a) 水平方向完成 $2$ 个周期时，竖直方向完成 $1.5$ 个周期（即 $2T_x = 1.5T_y$），故
+\[
+\omega_y = \frac{1.5}{2}\omega_x = \boxed{\frac{3}{4}\omega}.
+\]
+
+(b) 水平方向完成 $3$ 个周期时，竖直方向完成 $2$ 个周期（即 $3T_x = 2T_y$），故
+\[
+\omega_y = \frac{2}{3}\omega_x = \boxed{\frac{2}{3}\omega}.
+\]
+
+(c) 水平方向完成 $3$ 个周期时，竖直方向完成 $1$ 个周期（即 $3T_x = T_y$），故
+\[
+\omega_y = \frac{1}{3}\omega_x = \boxed{\frac{1}{3}\omega}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.22}
+在图 3.19 所示的示波器荧光屏上显示的利萨如图形中, 已知水平偏转讯号的频率为 $100\mathrm{Hz}$ , 若运行方向如图中箭头所示, 且 $t = 0$ 时位于 $S$ 点. 试写出水平偏转讯号和竖直偏转讯号的表示式, 并求出 $P, Q$ 两点的 $x$ 坐标.
+\begin{center}
+\input{figures/chapter3/fig_3_1_22_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由水平偏转讯号频率 $\nu_x = 100\mathrm{~Hz}$，得角频率
+\[
+\omega_x = 2\pi\nu_x = 200\pi\mathrm{~s}^{-1}.
+\]
+由图 3.19 的利萨如图形可知，一个闭合周期内 $T_x = 1.5 T_y$，即水平与竖直方向的周期比 $T_x : T_y = 3 : 2$，故竖直偏转讯号的角频率为
+\[
+\omega_y = \frac{T_x}{T_y}\omega_x = \frac{3}{2}\times 200\pi = 300\pi\mathrm{~s}^{-1}.
+\]
+在 $t=0$ 时，光点位于 $S(A, -B)$ 处：
+\begin{itemize}
+\item 对 $x$ 方向，$x(0) = A$（正最大位移），故初相位为 $0$，即
+\[
+\boxed{x = A\cos(200\pi t)};
+\]
+\item 对 $y$ 方向，$y(0) = -B$（负最大位移），故初相位为 $-\pi$（或 $\pi$），即
+\[
+\boxed{y = B\cos(300\pi t - \pi) = -B\cos(300\pi t)}.
+\]
+\end{itemize}
+光点自 $S(A, -B)$ 出发沿图中箭头方向运动：
+\begin{itemize}
+\item 首次到达 $P$ 点时，$y = 0$ 且 $\dot{y} > 0$，即 $300\pi t_P - \pi = -\frac{\pi}{2}$，解得 $t_P = \frac{1}{600}\mathrm{~s}$。此时 $P$ 点的 $x$ 坐标为
+\[
+x_P = A\cos\left(200\pi\times\frac{1}{600}\right) = A\cos\frac{\pi}{3} = \boxed{\frac{1}{2}A}.
+\]
+\item 继续运动首次到达 $Q$ 点时，$y = B$，即 $300\pi t_Q - \pi = 0$，解得 $t_Q = \frac{1}{300}\mathrm{~s}$。此时 $Q$ 点的 $x$ 坐标为
+\[
+x_Q = A\cos\left(200\pi\times\frac{1}{300}\right) = A\cos\frac{2\pi}{3} = \boxed{-\frac{1}{2}A}.
+\]
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{3.1.23}
+上题中, 若 t=0 时位于 P 点, 写出水平、竖直两方向偏转讯号的表示式.
+\end{problem}
+\begin{solution}
+利用上题结论：当计时零点选在 $S$ 点时，光点到达 $P$ 点的时刻为 $t_P = \frac{1}{600}\mathrm{~s}$，且上题的偏转讯号为
+\[
+x(t') = A\cos(200\pi t'), \qquad y(t') = B\cos(300\pi t' - \pi).
+\]
+现将计时零点移至 $P$ 点，作时间平移变换 $t' = t + t_P = t + \frac{1}{600}\mathrm{~s}$，代入上两式即得：
+\[
+\begin{aligned}
+x &= A\cos\left[200\pi\left(t + \frac{1}{600}\right)\right] = \boxed{A\cos\left(200\pi t + \frac{\pi}{3}\right)}, \\
+y &= B\cos\left[300\pi\left(t + \frac{1}{600}\right) - \pi\right] = \boxed{B\cos\left(300\pi t - \frac{\pi}{2}\right) = B\sin(300\pi t)}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.1.24}
+对图 3.20 所示的各周期运动进行谐波分析.
+
+(a)
+
+(b)
+
+(c)
+\begin{center}
+\input{figures/chapter3/fig_3_1_24_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter3/fig_3_1_24_2.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter3/fig_3_1_24_3.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+任意周期为 $T$（基频 $\omega = \frac{2\pi}{T}$）的周期函数 $x(t)$ 可展开为傅里叶级数：
+\[
+x(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\bigl[a_n\cos(n\omega t) + b_n\sin(n\omega t)\bigr],
+\]
+其中傅里叶系数为
+\[
+a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega t)\,\dd t \quad (n=0,1,2,\dots), \qquad
+b_n = \frac{2}{T}\int_0^T x(t)\sin(n\omega t)\,\dd t \quad (n=1,2,\dots).
+\]
+
+(a) 方波：在一个周期 $[0, T]$ 内，
+\[
+x(t) = \begin{cases}
+A, & 0 \leqslant t < \frac{T}{4}, \\
+-A, & \frac{T}{4} < t < \frac{3T}{4}, \\
+A, & \frac{3T}{4} < t \leqslant T.
+\end{cases}
+\]
+由对称性知 $x(t)$ 是偶函数，故 $b_n = 0$，且在一个周期内平均值为零，$a_0 = 0$。余弦系数为
+\[
+\begin{aligned}
+a_n &= \frac{2A}{T}\left[\int_0^{T/4}\cos(n\omega t)\,\dd t - \int_{T/4}^{3T/4}\cos(n\omega t)\,\dd t + \int_{3T/4}^T \cos(n\omega t)\,\dd t\right] \\
+&= \frac{2A}{n\omega T}\left[\sin\frac{n\pi}{2} - \left(\sin\frac{3n\pi}{2} - \sin\frac{n\pi}{2}\right) + \left(0 - \sin\frac{3n\pi}{2}\right)\right] \\
+&= \frac{4A}{n\pi}\sin\frac{n\pi}{2},
+\end{aligned}
+\]
+其中利用了 $\omega T = 2\pi$ 与 $\sin\frac{3n\pi}{2} = -\sin\frac{n\pi}{2}$。故
+\[
+\boxed{x(t) = \frac{4A}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin\left(\frac{n\pi}{2}\right)\cos(n\omega t) = \frac{4A}{\pi}\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}\cos\bigl[(2k+1)\omega t\bigr]}.
+\]
+
+(b) 三角波：在一个周期 $[0, T]$ 内，
+\[
+x(t) = \begin{cases}
+A\left(1 - \frac{\omega}{\pi}t\right), & 0 \leqslant t \leqslant \frac{T}{2}, \\
+A\left(-1 + \frac{\omega}{\pi}t\right), & \frac{T}{2} \leqslant t \leqslant T.
+\end{cases}
+\]
+$x(t)$ 为偶函数，故 $b_n = 0$。直流分量为
+\[
+a_0 = \frac{2}{T}\cdot 2\int_0^{T/2} A\left(1 - \frac{2}{T}t\right)\dd t = A.
+\]
+利用偶函数性质计算 $a_n$：
+\[
+\begin{aligned}
+a_n &= \frac{4A}{T}\int_0^{T/2}\left(1 - \frac{2t}{T}\right)\cos(n\omega t)\,\dd t \\
+&= \frac{4A}{T}\left[\left.\left(1 - \frac{2t}{T}\right)\frac{\sin(n\omega t)}{n\omega}\right|_0^{T/2} + \frac{2}{n\omega T}\int_0^{T/2}\sin(n\omega t)\,\dd t\right] \\
+&= \frac{8A}{n^2\omega^2 T^2}\bigl[1 - \cos(n\pi)\bigr] = \frac{2A}{n^2\pi^2}\bigl[1 - (-1)^n\bigr].
+\end{aligned}
+\]
+当 $n$ 为偶数时 $a_n = 0$；当 $n = 2k+1$ 为奇数时 $a_n = \frac{4A}{(2k+1)^2\pi^2}$。故
+\[
+\boxed{x(t) = \frac{A}{2} + \frac{4A}{\pi^2}\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2}\cos\bigl[(2k+1)\omega t\bigr]}.
+\]
+
+(c) 锯齿波：在一个周期 $[0, T)$ 内，
+\[
+x(t) = \frac{A\omega}{2\pi}t = \frac{A}{T}t \qquad (0 \leqslant t < T).
+\]
+计算各系数：
+\[
+a_0 = \frac{2}{T}\int_0^T \frac{A}{T}t\,\dd t = A,
+\]
+\[
+a_n = \frac{2A}{T^2}\int_0^T t\cos(n\omega t)\,\dd t = \frac{2A}{T^2}\left[\left.\frac{t\sin(n\omega t)}{n\omega}\right|_0^T + \left.\frac{\cos(n\omega t)}{n^2\omega^2}\right|_0^T\right] = 0,
+\]
+\[
+b_n = \frac{2A}{T^2}\int_0^T t\sin(n\omega t)\,\dd t = \frac{2A}{T^2}\left[\left.-\frac{t\cos(n\omega t)}{n\omega}\right|_0^T + \frac{1}{n\omega}\int_0^T \cos(n\omega t)\,\dd t\right] = -\frac{2A}{n\omega T} = -\frac{A}{n\pi}.
+\]
+故
+\[
+\boxed{x(t) = \frac{A}{2} - \frac{A}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin(n\omega t)}.
+\]
+\end{solution}
+
+
+
+\section{阻尼振动和受迫振动}
+
+\begin{problem}{3.2.1}
+一质量为 $m$ 的质点在恢复力 $-kx$ 和阻力 $-r\dot{x}(k$ 和 $r$ 均为正的常量)的作用下运动, 其中 $x$ 是质点偏离平衡位置的位移. 对于固定的 $k$ 和一般的初始条件, $r = r_0$ 为何值时回到平衡位置所需的时间最短. 如果 $r > r_0$ , 是否可能对于特定的初始条件, 比 $r = r_0$ 能更快回到平衡位置? 如果 $r < r_0$ 呢?
+\end{problem}
+\begin{solution}
+质点的运动微分方程为
+\[
+m\ddot{x} + r\dot{x} + kx = 0.
+\]
+对应的特征方程为 $m\lambda^2 + r\lambda + k = 0$，其根为
+\[
+\lambda_{1,2} = \frac{-r \pm \sqrt{r^2 - 4mk}}{2m}.
+\]
+(1) 对于固定的 $k, m$ 和\textbf{一般}的初始条件，衰减速率由特征根中实部最大（即最靠近零）的根决定。当判别式 $r^2 - 4mk = 0$，即
+\[
+\boxed{r_0 = 2\sqrt{mk}}
+\]
+时，系统处于\textbf{临界阻尼}状态，此时 $\lambda_1 = \lambda_2 = -\sqrt{\frac{k}{m}}$，没有振荡，且比过阻尼慢衰减项 $\exp\left(\frac{-r+\sqrt{r^2-4mk}}{2m}t\right)$ 衰减得更快，因此对一般初始条件回到平衡位置所需时间最短。
+
+(2) 当 $r > r_0$（过阻尼）时，通解为
+\[
+x(t) = C_1 e^{\lambda_+ t} + C_2 e^{\lambda_- t}, \qquad \lambda_{\pm} = \frac{-r \pm \sqrt{r^2 - 4mk}}{2m} < 0.
+\]
+\textbf{可能}存在特定初始条件使其比临界阻尼更快回到平衡位置：例如取初始条件满足
+\[
+\dot{x}_0 = \lambda_- x_0 = -\frac{r + \sqrt{r^2 - 4mk}}{2m}x_0,
+\]
+此时 $C_1 = 0,\ C_2 = x_0$，解为纯快衰减模式 $x(t) = x_0 e^{\lambda_- t}$。因为
+\[
+|\lambda_-| = \frac{r + \sqrt{r^2 - 4mk}}{2m} > \frac{r_0}{2m} = \sqrt{\frac{k}{m}},
+\]
+所以在同样的时间内其衰减速度严格快于临界阻尼解 $x_{\mathrm{cr}}(t) = \bigl[x_0 + (\dot{x}_0 + \frac{r_0}{2m}x_0)t\bigr]e^{-\frac{r_0}{2m}t}$。
+（此外，若初速度足够大且指向平衡位置，使 $\dot{x}_0 < \lambda_- x_0$（设 $x_0>0$），过阻尼也可更快地首次穿过 $x=0$，但这里从渐近衰减意义上快衰减模式已严格更快。）
+
+(3) 当 $r < r_0$（欠阻尼）时，通解为
+\[
+x(t) = Ae^{-\beta t}\cos(\omega_d t + \alpha), \qquad \beta = \frac{r}{2m} < \frac{r_0}{2m}, \quad \omega_d = \sqrt{\frac{k}{m} - \beta^2}.
+\]
+由于包络衰减因子 $e^{-\beta t}$ 的衰减率 $\beta$ 严格小于临界阻尼的衰减率 $\beta_0 = \frac{r_0}{2m}$，对于任何初始条件，振幅包络都不可能比临界阻尼衰减得更快，因此\textbf{不可能}在一般意义下（使振动停止于平衡位置）比 $r = r_0$ 更快回到平衡位置。
+\end{solution}
+
+
+
+\begin{problem}{3.2.2}
+如图 3.21 所示, 质量为 m=2000kg 的重物以 v=3cm/s 的速度匀速运动, 与质量可以忽略不计的弹簧及阻尼器相碰撞后一起做自由阻尼振动. 已知弹簧的劲度系数 k=48020N/m, 阻尼
+
+器的阻尼系数 $\gamma = 1960\mathrm{N}\mathrm{s / m}$ ，问重物在碰撞后多少时间达到最大位移？最大位移多大？解沿 $v$ 的方向取 $x$ 轴，与阻尼器刚碰撞处取为 $x = 0$ ，此时 $t = 0$ 
+
+\[
+m \dot {x} = - k x - \gamma \dot {x}
+\]
+
+令 $\beta = \frac{\gamma}{2m},\omega_0^2 = \frac{k}{m}$ ，上式可改写为
+
+\[
+\dot {x} + 2 \beta \dot {x} + \omega_ {0} ^ {2} x = 0
+\]
+
+相应的特征方程为
+
+\[
+\begin{array}{r l} & r ^ {2} + 2 \beta r + \omega_ {0} ^ {2} = 0 \\ & r = - \beta \pm \sqrt {\beta^ {2} - \omega_ {0} ^ {2}} \\ & \omega_ {0} = \sqrt {\frac {k}{m}} = \sqrt {\frac {4 8 0 2 0}{2 0 0 0}} = 4. 9 \mathrm{s} ^ {- 1} \\ & \beta = \frac {\gamma}{2 m} = \frac {1 9 6 0}{2 \times 2 0 0 0} = 0. 4 9 \mathrm{s} ^ {- 1} \end{array}
+\]
+
+$\beta<\omega_{0}$ ，为弱阻尼情况，通解为
+
+\[
+x = A e ^ {- \beta t} \cos (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t + \alpha)
+\]
+
+初始条件: t=0 时, x=0, $\dot{x}=v$ .
+
+解得
+
+\[
+\begin{array}{r l} \dot {x} & = - \beta A \mathrm{e} ^ {- \beta t} \cos (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t + \alpha) \\ & - A \sqrt {\omega_ {0} ^ {2} - \beta^ {2}} \mathrm{e} ^ {- \beta t} \sin (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t + \alpha) \\ & A \cos \alpha = 0 \\ & - \beta A \cos \alpha - A \sqrt {\omega_ {0} ^ {2} - \beta^ {2}} \sin \alpha = v \\ & \alpha = - \frac {\pi}{2}, A = \frac {v}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \end{array}
+\]
+
+\[
+\begin{array}{c} x = \frac {v}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \mathrm{e} ^ {- \beta t} \sin (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t) \\ \dot {x} = - \frac {\beta v}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \mathrm{e} ^ {- \beta t} \sin (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t) + v \mathrm{e} ^ {- \beta t} \cos (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t) \end{array}
+\]
+
+重物达到最大位移时， $\dot{x} = 0$ ，此时 $t = t_1$ 
+
+\[
+\begin{array}{r l} & {- \frac {\beta v}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \sin (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t _ {1}) + v \cos (\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t _ {1}) = 0} \\ & {\qquad t _ {1} = \frac {1}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \arctan \left(\frac {\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}}{\beta}\right) = 0. 3 0 \mathrm{s}} \end{array}
+\]
+
+最大位移为
+
+\[
+x \left(t _ {1}\right) = \frac {v}{\sqrt {\omega_ {0} ^ {2} - \beta^ {2}}} \mathrm{e} ^ {- \beta t _ {1}} \sin \left(\sqrt {\omega_ {0} ^ {2} - \beta^ {2}} t _ {1}\right) = 5. 2 8 \times 1 0 ^ {- 3} \mathrm{m}
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_2_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取重物初速度 $\vec{v}$ 的方向为 $x$ 轴正方向，刚接触弹簧与阻尼器时的位置为 $x = 0$，并记此时 $t = 0$。碰撞后重物与弹簧、阻尼器一起做自由阻尼振动，运动微分方程为
+\[
+m\ddot{x} + \gamma\dot{x} + kx = 0 \implies \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = 0,
+\]
+其中
+\[
+\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{48020}{2000}} = 4.9\mathrm{~s}^{-1}, \qquad
+\beta = \frac{\gamma}{2m} = \frac{1960}{2\times 2000} = 0.49\mathrm{~s}^{-1}.
+\]
+因 $\beta < \omega_0$，属于弱阻尼情况，阻尼角频率为
+\[
+\omega_d = \sqrt{\omega_0^2 - \beta^2} = \sqrt{4.9^2 - 0.49^2} \approx 4.875\mathrm{~s}^{-1}.
+\]
+通解为 $x(t) = Ae^{-\beta t}\cos(\omega_d t + \alpha)$。由初始条件 $t=0$ 时 $x(0) = 0$、$\dot{x}(0) = v = 0.03\mathrm{~m/s}$，得 $\alpha = -\frac{\pi}{2}$，$A = \frac{v}{\omega_d}$，故位移与速度分别为
+\[
+\begin{aligned}
+x(t) &= \frac{v}{\omega_d}e^{-\beta t}\sin(\omega_d t), \\
+\dot{x}(t) &= v e^{-\beta t}\left[\cos(\omega_d t) - \frac{\beta}{\omega_d}\sin(\omega_d t)\right].
+\end{aligned}
+\]
+重物首次达到最大位移时 $\dot{x}(t_1) = 0$，即 $\tan(\omega_d t_1) = \frac{\omega_d}{\beta}$，故
+\[
+t_1 = \frac{1}{\omega_d}\arctan\left(\frac{\omega_d}{\beta}\right) = \frac{1}{4.875}\arctan\left(\frac{4.875}{0.49}\right) \approx \boxed{0.302\mathrm{~s}}\ (\text{约 } 0.30\mathrm{~s}).
+\]
+最大位移为
+\[
+x(t_1) = \frac{v}{\omega_d}e^{-\beta t_1}\sin(\omega_d t_1) = \frac{0.03}{4.875}e^{-0.49\times 0.3016}\sin(4.875\times 0.3016) \approx \boxed{5.28\times 10^{-3}\mathrm{~m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.3}
+一个有阻尼的弹簧振子系统, $m = 100\mathrm{kg}, k = 10000\mathrm{N / m}$ , 处于临界阻尼情况,由 $t = 0$ 时, $x_0 = 2.5\mathrm{cm}, \dot{x}_0 = -30\mathrm{cm / s}$ 开始运动. 问质量块将于几秒后到达平衡位置? 达到平衡位置后最远能移动多大距离?
+\end{problem}
+\begin{solution}
+系统处于临界阻尼状态，故
+\[
+\beta = \omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{10000}{100}} = 10\mathrm{~s}^{-1}.
+\]
+临界阻尼振动的通解为 $x(t) = (A + Bt)e^{-\beta t}$。代入初始条件 $t=0$ 时 $x(0) = x_0 = 0.025\mathrm{~m}$、$\dot{x}(0) = \dot{x}_0 = -0.30\mathrm{~m/s}$，得 $A = x_0$、$B = \dot{x}_0 + \beta x_0$，即
+\[
+x(t) = \bigl[x_0 + (\dot{x}_0 + \beta x_0)t\bigr]e^{-\beta t} = (0.025 - 0.05t)e^{-10t}\ (\mathrm{m}).
+\]
+(1) 到达平衡位置时 $x(t_1) = 0$，即
+\[
+x_0 + (\dot{x}_0 + \beta x_0)t_1 = 0 \implies t_1 = -\frac{x_0}{\dot{x}_0 + \beta x_0} = -\frac{0.025}{-0.30 + 10\times 0.025} = \boxed{0.5\mathrm{~s}}.
+\]
+(2) 越过平衡位置后达到最远距离时，速度为零，即 $\dot{x}(t_2) = 0$。对 $x(t)$ 求导：
+\[
+\dot{x}(t) = \bigl[(\dot{x}_0 + \beta x_0) - \beta x_0 - \beta(\dot{x}_0 + \beta x_0)t\bigr]e^{-\beta t} = (-0.30 + 0.50t)e^{-10t}.
+\]
+令 $\dot{x}(t_2) = 0$，得
+\[
+t_2 = \frac{1}{\beta} - \frac{x_0}{\dot{x}_0 + \beta x_0} = 0.1 + 0.5 = 0.6\mathrm{~s}.
+\]
+此时位置为
+\[
+x(t_2) = (0.025 - 0.05\times 0.6)e^{-10\times 0.6} = -0.005 e^{-6} \approx -1.24\times 10^{-5}\mathrm{~m}.
+\]
+故达到平衡位置后最远能移动的距离为
+\[
+|x(t_2)| = \boxed{1.24\times 10^{-5}\mathrm{~m}}.
+\]
+\textbf{注：}原书解中误将 $t_2$ 的符号表达式写为 $\frac{x_0}{\beta(\dot{x}_0 + \beta x_0)}$，正确表达式应为 $\frac{1}{\beta} - \frac{x_0}{\dot{x}_0 + \beta x_0}$；原书代入数值后的 $t_2 = 0.6\mathrm{~s}$ 及最终位移结果正确。
+\end{solution}
+
+
+
+\begin{problem}{3.2.4}
+如图 3.22 所示, 质量为 m 的薄板挂在弹簧的下端, 若空气的阻力可以不计,在空气中的振动周期为 $T_{1}$ ，在某液体中的振动周期为 $T_{2}$ ，液体的阻力可表示为 $-2\eta A v$ ，其中 A 为薄板的面积，v 为速度，
+
+$\eta$ 为液体的黏度，试证 $\eta = \frac{2\pi m}{AT_1T_2}\cdot \sqrt{T_2^2 - T_1^2}.$
+\begin{center}
+\input{figures/chapter3/fig_3_2_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+\textbf{证明：}在空气中不计阻力时，薄板做无阻尼简谐振动，周期为
+\[
+T_1 = \frac{2\pi}{\omega_0} \implies \omega_0 = \frac{2\pi}{T_1},
+\]
+其中 $\omega_0 = \sqrt{k/m}$。
+
+在黏性液体中，薄板受阻力 $-2\eta A\dot{x}$，运动微分方程为
+\[
+m\ddot{x} + 2\eta A\dot{x} + kx = 0 \implies \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = 0,
+\]
+其中阻尼因子 $\beta = \frac{\eta A}{m}$。在液体中的阻尼振动角频率为 $\omega_d = \sqrt{\omega_0^2 - \beta^2}$，周期为
+\[
+T_2 = \frac{2\pi}{\omega_d} = \frac{2\pi}{\sqrt{\omega_0^2 - \beta^2}} \implies \omega_0^2 - \beta^2 = \frac{4\pi^2}{T_2^2}.
+\]
+将 $\omega_0 = \frac{2\pi}{T_1}$ 和 $\beta = \frac{\eta A}{m}$ 代入上式：
+\[
+\frac{\eta^2 A^2}{m^2} = \frac{4\pi^2}{T_1^2} - \frac{4\pi^2}{T_2^2} = \frac{4\pi^2(T_2^2 - T_1^2)}{T_1^2 T_2^2}.
+\]
+开方即得
+\[
+\boxed{\eta = \frac{2\pi m}{AT_1 T_2}\sqrt{T_2^2 - T_1^2}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.5}
+在图 3.23 所示系统中, 刚杆质量可忽略不计, 图中质量 m、弹簧的劲度系数 k、阻尼器阻尼系数 $\gamma$ 以及距离 a、b、l 均为已知. 写出运动微分方程. 由此求出做弱阻尼振动的角频率 $\omega_{d}$ 以及临界阻尼时 $\gamma = \gamma_{cr}$ 与其余各量间必须满足的关系.
+\begin{center}
+\input{figures/chapter3/fig_3_2_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设刚杆相对水平平衡位置转过微小角位移 $\theta$（向下为正）。忽略刚杆质量，系统绕固定铰链轴的转动惯量为 $I = ml^2$。在微小角位移近似下：
+\begin{itemize}
+\item 弹簧形变约为 $b\theta$，恢复力矩为 $-k(b\theta)\cdot b = -kb^2\theta$；
+\item 阻尼器端点速度约为 $a\dot{\theta}$，阻尼力矩为 $-\gamma(a\dot{\theta})\cdot a = -\gamma a^2\dot{\theta}$；
+\item 重力矩为 $mgl$（若以水平位置为 $\theta=0$）。
+\end{itemize}
+由定轴转动角动量定理（或直接由绕静平衡位置的小角位移 $\theta$ 测量，此时静重力矩与弹簧预压缩力矩相抵消），有
+\[
+ml^2\ddot{\theta} = -kb^2\theta - \gamma a^2\dot{\theta} \quad (\text{若自无压缩水平位置计角，右端含常数项 } mgl).
+\]
+整理为标准阻尼振动方程：
+\[
+\boxed{\ddot{\theta} + \frac{\gamma a^2}{ml^2}\dot{\theta} + \frac{kb^2}{ml^2}\theta = 0}\quad\left(\text{自无压缩位置计角时右端为 }\frac{g}{l}\right).
+\]
+与 $\ddot{\theta} + 2\beta\dot{\theta} + \omega_0^2\theta = 0$ 比较，得
+\[
+\omega_0 = \frac{b}{l}\sqrt{\frac{k}{m}}, \qquad \beta = \frac{\gamma a^2}{2ml^2}.
+\]
+因此，弱阻尼振动（$\beta < \omega_0$）的角频率为
+\[
+\omega_d = \sqrt{\omega_0^2 - \beta^2} = \sqrt{\frac{kb^2}{ml^2} - \left(\frac{\gamma a^2}{2ml^2}\right)^2} = \boxed{\frac{1}{2ml^2}\sqrt{4mkb^2 l^2 - \gamma^2 a^4}}.
+\]
+临界阻尼条件为 $\beta_{\mathrm{cr}} = \omega_0$，即
+\[
+\frac{\gamma_{\mathrm{cr}} a^2}{2ml^2} = \frac{b}{l}\sqrt{\frac{k}{m}} \implies \boxed{\gamma_{\mathrm{cr}} = \frac{2bl}{a^2}\sqrt{mk}}.
+\]
+\textbf{注：}原书解中 $\omega_d$ 根号外的分母误漏了 $l$ 的一次方（印成了 $\frac{1}{2ml}$），量纲检验可知应为 $\frac{1}{2ml^2}$。
+\end{solution}
+
+
+
+\begin{problem}{3.2.6}
+质量为 0.2kg 的物体, 悬于劲度系数为 80N/m 的弹簧下, 此物体还受到阻力 $-\gamma v$ 的作用, v 是物体的速度. 若阻尼振动的频率为无阻尼振动频率的 $\frac{\sqrt{3}}{2}$ 倍, 阻尼系数 $\gamma$ 多大? 此系统 Q 值多大? 振动经 10 个整周后, 振幅减弱到原振幅的几分之几?
+\end{problem}
+\begin{solution}
+已知 $m = 0.2\mathrm{~kg}$，$k = 80\mathrm{~N/m}$，故无阻尼固有角频率为
+\[
+\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{80}{0.2}} = 20\mathrm{~s}^{-1}.
+\]
+由题意，阻尼振动角频率 $\omega_d = \sqrt{\omega_0^2 - \beta^2} = \frac{\sqrt{3}}{2}\omega_0$，平方得
+\[
+\omega_0^2 - \beta^2 = \frac{3}{4}\omega_0^2 \implies \beta = \frac{1}{2}\omega_0 = 10\mathrm{~s}^{-1}.
+\]
+(1) 阻尼系数为
+\[
+\gamma = 2m\beta = m\omega_0 = \sqrt{mk} = \sqrt{0.2\times 80} = \boxed{4\mathrm{~N\cdot s/m}}.
+\]
+
+(2) 阻尼振动周期为 $T_d = \frac{2\pi}{\omega_d} = \frac{2\pi}{\frac{\sqrt{3}}{2}\omega_0}$，故对数减缩量
+\[
+\beta T_d = \frac{1}{2}\omega_0 \cdot \frac{4\pi}{\sqrt{3}\omega_0} = \frac{2\pi}{\sqrt{3}}.
+\]
+按品质因数定义 $Q = 2\pi\frac{E(t)}{E(t)-E(t+T_d)}$（因为 $E \propto e^{-2\beta t}$），精确值为
+\[
+Q = \frac{2\pi}{1 - e^{-2\beta T_d}} = \frac{2\pi}{1 - e^{-4\pi/\sqrt{3}}} \approx \boxed{6.29}.
+\]
+
+(3) 经过 $10$ 个整周后，振幅之比为
+\[
+\frac{A}{A_0} = e^{-10\beta T_d} = e^{-20\pi/\sqrt{3}} \approx \boxed{1.76\times 10^{-16}}\ (\text{约 } 1.8\times 10^{-16}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.7}
+演奏钢琴上频率为 256Hz 的音键时, 1s 后振动能量减至初始值的一半. 问系统的 Q 值多大? 若高八度的音调(512Hz)也在 1s 后振动能量减至初始值的一半, 其 Q 值多大?
+\end{problem}
+\begin{solution}
+振动能量正比于振幅的平方，即 $E(t) = E_0 e^{-2\beta t}$。已知 $t = 1\mathrm{~s}$ 后能量减至初始值的一半：
+\[
+e^{-2\beta\cdot 1} = \frac{1}{2} \implies \beta = \frac{1}{2}\ln 2 \approx 0.347\mathrm{~s}^{-1}.
+\]
+(1) 对于 $\nu_1 = 256\mathrm{~Hz}$ 的音键：
+\[
+\omega_{01} = 2\pi\nu_1 = 2\pi\times 256 \approx 1608\mathrm{~s}^{-1} \gg \beta.
+\]
+在弱阻尼近似下，品质因数为
+\[
+Q_1 \approx \frac{\omega_{01}}{2\beta} = \frac{2\pi\times 256}{\ln 2} \approx \boxed{2.32\times 10^3}.
+\]
+
+(2) 对于高八度的音调 $\nu_2 = 512\mathrm{~Hz}$，同样在 $1\mathrm{~s}$ 后能量减半，故 $\beta$ 不变，且 $\omega_{02} = 2\omega_{01} \gg \beta$。因此其品质因数为
+\[
+Q_2 \approx \frac{\omega_{02}}{2\beta} = 2Q_1 = \frac{2\pi\times 512}{\ln 2} \approx \boxed{4.64\times 10^3}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.8}
+根据经典电磁理论,一个加速运动的电子在单位时间内辐射的能量为 $ke^{2}a^{2}/c^{3}$ , 其中 $k=6\times10^{9}Nm^{2}/C^{2}, e=1.60\times10^{-19}C$ (注意 k、e 的单位中的 C 是库仑, 勿与光速 c 混淆) $c=3.0\times10^{8}m/s, a$ 为电子的瞬时加速度.
+
+(1) 若一电子沿一直线以频率 $\nu$ 及振幅 A 进行振荡, 假定每一周的运动可用 $x = A \cos(2\pi \nu t)$ 描述, 问在振荡一周的时间内, 它辐射了多少能量?
+
+(2) 此振子之 Q 值多大?
+
+(3) 在电子的运动的能量降至初始值的一半以前, 振荡已经历了多少个周期?
+\end{problem}
+\begin{solution}
+(1) 已知 $x(t) = A\cos(2\pi\nu t)$，求二阶导数得瞬时加速度：
+\[
+a(t) = \ddot{x}(t) = -A(2\pi\nu)^2\cos(2\pi\nu t).
+\]
+在一个周期 $T = \frac{1}{\nu}$ 内，电子辐射的总能量为
+\[
+\begin{aligned}
+\Delta E &= \int_0^T \frac{ke^2 a^2}{c^3}\,\dd t = \frac{ke^2 A^2(2\pi\nu)^4}{c^3}\int_0^T \cos^2(2\pi\nu t)\,\dd t \\
+&= \frac{16\pi^4 ke^2\nu^4 A^2}{c^3}\cdot\frac{T}{2} = \boxed{\frac{8\pi^4 ke^2\nu^3 A^2}{c^3}}.
+\end{aligned}
+\]
+
+(2) 振子的总机械能为
+\[
+E = \frac{1}{2}m\omega_0^2 A^2 = \frac{1}{2}m(2\pi\nu)^2 A^2 = 2\pi^2 m\nu^2 A^2.
+\]
+按品质因数定义，
+\[
+Q = 2\pi\frac{E}{\Delta E} = 2\pi\cdot\frac{2\pi^2 m\nu^2 A^2}{8\pi^4 ke^2\nu^3 A^2 / c^3} = \boxed{\frac{mc^3}{2\pi ke^2\nu}}.
+\]
+
+(3) 在弱阻尼近似下，$Q \approx \frac{\omega_0}{2\beta}$，即 $2\beta \approx \frac{\omega_0}{Q}$。能量按 $E(t) = E_0 e^{-2\beta t}$ 衰减，降至初始值一半所需的时间 $t$ 满足
+\[
+e^{-2\beta t} = \frac{1}{2} \implies t = \frac{\ln 2}{2\beta} \approx \frac{Q\ln 2}{\omega_0}.
+\]
+因此所经历的周期数为
+\[
+N = \frac{t}{T} = \frac{\omega_0 t}{2\pi} \approx \frac{Q\ln 2}{2\pi} = \boxed{\frac{mc^3\ln 2}{4\pi^2 ke^2\nu}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.9}
+有一阻尼振子, 质量 $m = 0.2 \mathrm{~kg}, k = 80 \mathrm{~N} / \mathrm{m}, \gamma = 4 \mathrm{~N} \mathrm{~s} / \mathrm{m}$ , 受到强迫力 $F = F_{0} \cos \Omega t$ 作用, $F_{0} = 2 \mathrm{~N}, \Omega = 30 \mathrm{~s}^{-1}$ , 求:
+
+(1) 稳态运动 $x = B \cos(\Omega t - \phi)$ 中的 B 和 $\phi$ ;
+
+(2) 一周内反抗阻力耗散的机械能；
+
+(3) 输入的平均功率.
+\end{problem}
+\begin{solution}
+(1) 强迫振动的运动微分方程为
+\[
+m\ddot{x} + \gamma\dot{x} + kx = F_0\cos\Omega t \implies \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = f_0\cos\Omega t,
+\]
+其中
+\[
+\omega_0^2 = \frac{k}{m} = \frac{80}{0.2} = 400\mathrm{~s}^{-2}, \qquad
+\beta = \frac{\gamma}{2m} = \frac{4}{2\times 0.2} = 10\mathrm{~s}^{-1}, \qquad
+f_0 = \frac{F_0}{m} = \frac{2}{0.2} = 10\mathrm{~N/kg}.
+\]
+已知 $\Omega = 30\mathrm{~s}^{-1}$，将稳态解 $x(t) = B\cos(\Omega t - \phi)$ 代入方程，由振幅矢量法可得：
+\[
+\begin{aligned}
+B &= \frac{f_0}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\beta^2\Omega^2}} = \frac{10}{\sqrt{(400 - 900)^2 + (2\times 10\times 30)^2}} = \frac{10}{\sqrt{250000 + 360000}} \approx \boxed{0.0128\mathrm{~m}}.
+\end{aligned}
+\]
+相位滞后角 $\phi \in (0, \pi)$ 满足
+\[
+\tan\phi = \frac{2\beta\Omega}{\omega_0^2 - \Omega^2} = \frac{600}{-500} = -1.2.
+\]
+因 $\Omega > \omega_0$，分母为负，故 $\phi$ 为钝角：
+\[
+\phi = \pi - \arctan 1.2 \approx \boxed{0.721\pi}\ (\text{或 } 2.27\mathrm{~rad},\ 129.8^\circ).
+\]
+
+(2) 稳态振动一周（$T = \frac{2\pi}{\Omega}$）内反抗阻力耗散的机械能为
+\[
+|W_d| = \int_0^T \gamma\dot{x}^2\,\dd t = \gamma B^2\Omega^2\int_0^T \sin^2(\Omega t - \phi)\,\dd t = \frac{1}{2}\gamma B^2\Omega^2 T = \pi\gamma B^2\Omega.
+\]
+代入数值：
+\[
+|W_d| = \pi\times 4\times (0.01280)^2\times 30 \approx \boxed{0.0618\mathrm{~J}}.
+\]
+
+(3) 稳态时，一周内强迫力输入的能量恰好等于反抗阻力耗散的机械能，故输入的平均功率为
+\[
+\overline{P}_F = \frac{|W_d|}{T} = \frac{|W_d|\Omega}{2\pi} = \frac{1}{2}\gamma B^2\Omega^2 \approx \boxed{0.295\mathrm{~W}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.10}
+如图 3.25 所示,作用于质量块上的强迫力 $F(t) = F_0\sin \Omega t$ , 弹簧支承端有运动, $x_s = a\cos \Omega t, \Omega \neq \sqrt{\frac{k}{m}}$ , $k$ 为弹簧的劲度系数, $m$ 为质量块的质量, 求稳态振动.
+\begin{center}
+\input{figures/chapter3/fig_3_2_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+质量块的运动微分方程为
+\[
+m\ddot{x} = -k(x - x_s) + F(t).
+\]
+代入 $x_s = a\cos\Omega t$、$F(t) = F_0\sin\Omega t$，并令 $\omega_0^2 = \frac{k}{m}$，整理得
+\[
+\ddot{x} + \omega_0^2 x = \frac{ka}{m}\cos\Omega t + \frac{F_0}{m}\sin\Omega t.
+\]
+将右端合成为单一余弦项：
+\[
+\frac{ka}{m}\cos\Omega t + \frac{F_0}{m}\sin\Omega t = f_0\cos(\Omega t - \alpha),
+\]
+其中
+\[
+f_0 = \frac{1}{m}\sqrt{F_0^2 + k^2 a^2}, \qquad \alpha = \arctan\left(\frac{F_0}{ka}\right).
+\]
+（更准确地，$\cos\alpha = \frac{ka}{\sqrt{F_0^2 + k^2 a^2}},\ \sin\alpha = \frac{F_0}{\sqrt{F_0^2 + k^2 a^2}}$。）
+因系统无阻尼且 $\Omega \neq \omega_0$，设稳态特解为 $x(t) = B\cos(\Omega t - \alpha)$，代入方程得
+\[
+(\omega_0^2 - \Omega^2)B = f_0 \implies B = \frac{f_0}{\omega_0^2 - \Omega^2} = \frac{\sqrt{F_0^2 + k^2 a^2}}{k - m\Omega^2}.
+\]
+因此，稳态振动方程为
+\[
+\boxed{x(t) = \frac{\sqrt{F_0^2 + k^2 a^2}}{k - m\Omega^2}\cos\left[\Omega t - \arctan\left(\frac{F_0}{ka}\right)\right]}.
+\]
+（当 $k - m\Omega^2 < 0$ 时，亦可写为正振幅形式 $\frac{\sqrt{F_0^2 + k^2 a^2}}{m\Omega^2 - k}\cos(\Omega t - \alpha - \pi)$。）
+\end{solution}
+
+
+
+\begin{problem}{3.2.11}
+图 3.28 所示的系统中, 弹簧悬点上下做简谐振动, $x_{s} = \frac{v_{0}}{\omega}\sin \omega t$ , 初始条件为 $x(0) = 0$ , $\dot{x}(0) = v_{0}$ , 弹簧的劲度系数为 $k$ , 质量块的质量为 $m$ , $\omega = \sqrt{\frac{k}{m}}$ . 求质量块的运动学方程.
+\begin{center}
+\input{figures/chapter3/fig_3_2_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取悬点位于 $x_s = 0$ 时质量块的平衡位置为坐标原点 $O$，则运动微分方程为
+\[
+m\ddot{x} = -k(x - x_s) = -kx + k\frac{v_0}{\omega}\sin\omega t.
+\]
+因 $\omega = \sqrt{k/m}$，上式化为共振形式的非齐次线性常微分方程：
+\[
+\ddot{x} + \omega^2 x = v_0\omega\sin\omega t.
+\]
+对应的齐次方程的两个线性无关解为 $x_1 = \cos\omega t$、$x_2 = \sin\omega t$，其朗斯基行列式为
+\[
+W = x_1\dot{x}_2 - \dot{x}_1 x_2 = \omega(\cos^2\omega t + \sin^2\omega t) = \omega.
+\]
+由常数变易法，取特解为
+\[
+\begin{aligned}
+x^*(t) &= -x_1\int_0^t \frac{x_2\cdot v_0\omega\sin\omega\tau}{\omega}\,\dd\tau + x_2\int_0^t \frac{x_1\cdot v_0\omega\sin\omega\tau}{\omega}\,\dd\tau \\
+&= -v_0\cos\omega t\int_0^t \sin^2\omega\tau\,\dd\tau + v_0\sin\omega t\int_0^t \sin\omega\tau\cos\omega\tau\,\dd\tau \\
+&= -v_0\cos\omega t\left(\frac{t}{2} - \frac{\sin 2\omega t}{4\omega}\right) + v_0\sin\omega t\left(\frac{\sin^2\omega t}{2\omega}\right) \\
+&= -\frac{1}{2}v_0 t\cos\omega t + \frac{v_0}{2\omega}\sin\omega t\bigl(\cos^2\omega t + \sin^2\omega t\bigr) \\
+&= -\frac{1}{2}v_0 t\cos\omega t + \frac{v_0}{2\omega}\sin\omega t.
+\end{aligned}
+\]
+（其中 $\frac{v_0}{2\omega}\sin\omega t$ 本身是齐次解，可并入通解的 $B\sin\omega t$ 项。）故方程通解为
+\[
+x(t) = A\cos\omega t + B\sin\omega t - \frac{1}{2}v_0 t\cos\omega t.
+\]
+代入初始条件：
+\begin{itemize}
+\item $t=0$ 时 $x(0) = A = 0$；
+\item $\dot{x}(t) = B\omega\cos\omega t - \frac{1}{2}v_0\cos\omega t + \frac{1}{2}v_0\omega t\sin\omega t$，故 $\dot{x}(0) = B\omega - \frac{1}{2}v_0 = v_0 \implies B = \frac{3v_0}{2\omega}$。
+\end{itemize}
+因此，质量块的运动学方程为
+\[
+\boxed{x(t) = \frac{3v_0}{2\omega}\sin\omega t - \frac{1}{2}v_0 t\cos\omega t}, \qquad \omega = \sqrt{\frac{k}{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.12}
+如图 3.29 所示, 单摆悬点沿水平方向做简谐振动, $x_{s}=a\sin\omega t$ , 已知摆长为 l, 摆锤质量为 m, 求微幅稳态振动中 $\theta$ 随时间的变化规律.
+\begin{center}
+\input{figures/chapter3/fig_3_2_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取随悬点一起平动的非惯性参考系，摆锤除受重力 $mg$、绳拉力外，还受水平惯性力 $-m\ddot{x}_s$。对悬点应用角动量定理（取摆角 $\theta$ 自竖直向下向右为正）：
+\[
+ml^2\ddot{\theta} = -mgl\sin\theta - m\ddot{x}_s l\cos\theta.
+\]
+由 $x_s = a\sin\omega t$ 得 $\ddot{x}_s = -a\omega^2\sin\omega t$。在微幅振动条件下（$|\theta| \ll 1$），作近似 $\sin\theta \approx \theta$、$\cos\theta \approx 1$，方程化为
+\[
+\ddot{\theta} + \frac{g}{l}\theta = \frac{a\omega^2}{l}\sin\omega t.
+\]
+记固有角频率 $\omega_0 = \sqrt{\frac{g}{l}}$。设稳态解（隐含 $\omega \neq \omega_0$）为 $\theta(t) = B\sin\omega t$，代入方程得
+\[
+(\omega_0^2 - \omega^2)B = \frac{a\omega^2}{l} \implies B = \frac{a\omega^2}{g - l\omega^2}.
+\]
+因此，微幅稳态振动中 $\theta$ 随时间的变化规律为
+\[
+\boxed{\theta(t) = \frac{a\omega^2}{g - l\omega^2}\sin\omega t}.
+\]
+\textbf{注：}原书解中两处笔误将 $\sin\theta \approx \theta$ 印为 $\sin\theta \approx 0$，将 $\theta = B\sin(\omega t - \phi)$ 印为 $x = B\sin(\omega t - \phi)$，正确变量应为 $\theta$。
+\end{solution}
+
+
+
+\begin{problem}{3.2.13}
+图 3.30 所示系统中, 刚性杆 $AB$ 的质量可忽略不计, $B$ 端作用的强迫力 $F(t) = F_0 \sin \omega t$ , 图中 $m, k, \gamma, l$ 均为已知量。写出系统的运动微分方程, 并求下列情况下质量 $m$ 做上下稳态振动的振幅:
+
+(1)系统发生共振；
+
+(2) $\omega$ 等于固有频率 $\omega_0$ 的一半.
+\begin{center}
+\input{figures/chapter3/fig_3_2_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设刚杆 $AB$ 偏离平衡位置转过微小角位移 $\theta$。忽略杆的质量，系统绕固定轴 $A$ 的转动惯量为 $I = ml^2$。由图 3.30，阻尼器距 $A$ 点 $2l$，弹簧与强迫力作用端 $B$ 距 $A$ 点 $3l$。对固定轴 $A$ 应用角动量定理：
+\[
+ml^2\ddot{\theta} = -\gamma(2l\dot{\theta})\cdot 2l - k(3l\theta)\cdot 3l + F(t)\cdot 3l.
+\]
+代入 $F(t) = F_0\sin\omega t$ 并整理，得到系统的运动微分方程：
+\[
+\boxed{\ddot{\theta} + \frac{4\gamma}{m}\dot{\theta} + \frac{9k}{m}\theta = \frac{3F_0}{ml}\sin\omega t}.
+\]
+与标准形式 $\ddot{\theta} + 2\beta\dot{\theta} + \omega_0^2\theta = f_0\sin\omega t$ 比较，得
+\[
+\beta = \frac{2\gamma}{m}, \qquad \omega_0 = 3\sqrt{\frac{k}{m}}, \qquad f_0 = \frac{3F_0}{ml}.
+\]
+稳态角振幅为
+\[
+\Theta = \frac{f_0}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}}.
+\]
+注意题目问的是\textbf{质量 $m$ 做上下稳态振动的振幅}，即 $B = l\Theta$（原书仅给出了角振幅 $\Theta$）：
+
+(1) 系统发生位移共振时，驱动频率为 $\omega = \omega_r = \sqrt{\omega_0^2 - 2\beta^2}$，此时角振幅达到最大：
+\[
+\Theta_r = \frac{f_0}{2\beta\sqrt{\omega_0^2 - \beta^2}} = \frac{3F_0/(ml)}{\frac{4\gamma}{m}\sqrt{\frac{9k}{m} - \frac{4\gamma^2}{m^2}}} = \frac{F_0}{4\gamma l\sqrt{\frac{k}{m} - \frac{4\gamma^2}{9m^2}}}.
+\]
+故质量 $m$ 上下振动的振幅为
+\[
+B_r = l\Theta_r = \boxed{\frac{F_0}{4\gamma\sqrt{\frac{k}{m} - \frac{4\gamma^2}{9m^2}}}}.
+\]
+
+(2) 当 $\omega = \frac{1}{2}\omega_0$ 时，角振幅为
+\[
+\Theta = \frac{f_0}{\sqrt{\left(\frac{3}{4}\omega_0^2\right)^2 + \beta^2\omega_0^2}} = \frac{4f_0}{3\omega_0^2\sqrt{1 + \frac{16\beta^2}{9\omega_0^2}}} = \frac{4F_0}{9kl\sqrt{1 + \frac{64\gamma^2}{81mk}}}.
+\]
+故质量 $m$ 上下振动的振幅为
+\[
+B = l\Theta = \boxed{\frac{4F_0}{9k\sqrt{1 + \frac{64\gamma^2}{81mk}}}}.
+\]
+\textbf{注：}原书解中最终结果漏乘了力臂 $l$，实际给出的是角振幅 $\Theta$；此处已明确给出角振幅 $\Theta$ 和质量 $m$ 的线振幅 $B = l\Theta$。
+\end{solution}
+
+
+
+\begin{problem}{3.2.14}
+图 3.31 中所有刚性杆质量均可忽略不计, m、k、 $\gamma$ 和 l 均为已知, 弹簧支承端有运动, $x_{s}=a\sin\omega t$ . 求系统的固有频率 $\omega_{0}$ 、阻尼比 $\zeta\left(=\frac{\beta}{\omega_{0}}\right)$ 及微幅稳态振动的振幅.
+\begin{center}
+\input{figures/chapter3/fig_3_2_14_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设刚杆相对静平衡位置转过微小角位移 $\theta$。由图 3.31，质量 $m$ 距转轴 $2l$，转动惯量 $I = m(2l)^2 = 4ml^2$；弹簧和阻尼器距转轴均为 $l$。忽略刚杆质量，对转轴应用角动量定理（取静平衡位置为 $\theta=0$，静重力矩与弹簧预变形力矩抵消）：
+\[
+4ml^2\ddot{\theta} = -k(l\theta - x_s)l - \gamma(l\dot{\theta})l.
+\]
+代入 $x_s = a\sin\omega t$，整理得
+\[
+\ddot{\theta} + \frac{\gamma}{4m}\dot{\theta} + \frac{k}{4m}\theta = \frac{ka}{4ml}\sin\omega t.
+\]
+与标准形式 $\ddot{\theta} + 2\beta\dot{\theta} + \omega_0^2\theta = f_0\sin\omega t$ 比较，得系统的固有角频率、阻尼因子与驱动力项幅值：
+\[
+\boxed{\omega_0 = \sqrt{\frac{k}{4m}} = \frac{1}{2}\sqrt{\frac{k}{m}}}, \qquad \beta = \frac{\gamma}{8m}, \qquad f_0 = \frac{ka}{4ml}.
+\]
+阻尼比为
+\[
+\zeta = \frac{\beta}{\omega_0} = \frac{\gamma/(8m)}{\frac{1}{2}\sqrt{k/m}} = \boxed{\frac{\gamma}{4\sqrt{mk}}}.
+\]
+记频率比 $r = \frac{\omega}{\omega_0} = 2\omega\sqrt{\frac{m}{k}}$，则微幅稳态振动的\textbf{角振幅}为
+\[
+\Theta = \frac{f_0}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}} = \frac{f_0}{\omega_0^2\sqrt{(1-r^2)^2 + (2\zeta r)^2}} = \boxed{\frac{a}{l\sqrt{(1-r^2)^2 + (2\zeta r)^2}}}.
+\]
+（若指质量块 $m$ 的线振幅，则为 $B_m = 2l\Theta = \frac{2a}{\sqrt{(1-r^2)^2 + (2\zeta r)^2}}$。）
+\end{solution}
+
+
+
+\begin{problem}{3.2.15}
+一个无阻尼的弹簧振子的受迫振动, 若强迫力的角频率 $\Omega = 5\mathrm{s}^{-1}$ 时发生共振, 给质量块增加 $1\mathrm{kg}$ 的质量, 当 $\Omega = 4.8\mathrm{s}^{-1}$ 时发生共振. 求弹簧振子原来的质量块的质量及弹簧的劲度系数.
+\end{problem}
+\begin{solution}
+无阻尼弹簧振子发生共振时，驱动频率等于系统的固有频率 $\omega_0 = \sqrt{\frac{k}{m}}$。由题设两次共振条件可得：
+\[
+\frac{k}{m} = 5^2 = 25, \qquad \frac{k}{m + 1} = 4.8^2 = 23.04.
+\]
+两式相除得
+\[
+\frac{m + 1}{m} = \frac{25}{23.04} \implies m = \frac{23.04}{25 - 23.04} = \frac{23.04}{1.96} \approx \boxed{11.8\mathrm{~kg}}.
+\]
+弹簧的劲度系数为
+\[
+k = 25m \approx 25\times 11.755 \approx \boxed{294\mathrm{~N/m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.16}
+如图 3.32 所示,一台自由运行的马达,为了减少其振动被放置在一块薄的橡皮垫上,马达埋入橡皮垫 10cm. 估算马达出现最大竖直振动时的转速(每分钟转数).
+\begin{center}
+\input{figures/chapter3/fig_3_2_16_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+将马达不转动部分（质量 $m$）与橡皮垫（等效劲度系数 $k$）视作竖直弹簧振子。马达静止平衡时埋入橡皮垫的深度 $x_0 = 10\mathrm{~cm} = 0.10\mathrm{~m}$，故
+\[
+mg = kx_0 \implies k = \frac{mg}{x_0}.
+\]
+系统的固有角频率为
+\[
+\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{g}{x_0}}.
+\]
+忽略阻尼，当转子质心微小偏心引起的周期强迫力频率与固有频率相等（$\omega = \omega_0$）时，发生共振，竖直振动振幅最大。此时对应的转速（每分钟转数）为
+\[
+n = \frac{\omega_0}{2\pi}\times 60 = \frac{30}{\pi}\sqrt{\frac{g}{x_0}} = \frac{30}{\pi}\sqrt{\frac{9.8}{0.10}} \approx \boxed{94.5\mathrm{~r/min}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.17}
+如图 3.33 所示, 一辆汽车沿 x 方向行驶并保持不变的水平速度 v, 汽车经过一个隆起部分, 其形状为
+
+\[
+y _ {0} = A \left(1 - \cos \frac {\pi x}{l}\right)
+\]
+
+$(0 \leqslant x \leqslant 2l)$ , 其他地方 $y_0 = 0$ . 求汽车在经过隆起部分时在竖直方向的运动. 将汽车简化为一个质量为 $m$ 的质点放在一个原长为 $l_0$ 、劲度系数为 $k$ 的弹簧上。忽略一切阻力并假定弹簧始终保持竖直。
+\begin{center}
+\input{figures/chapter3/fig_3_2_17_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+汽车在水平方向做匀速运动，$x = vt$。经过隆起部分（$0 \leqslant x \leqslant 2l$，即 $0 \leqslant t \leqslant \frac{2l}{v}$）时，地面高度为
+\[
+y_0(t) = A\left(1 - \cos\frac{\pi vt}{l}\right).
+\]
+在竖直方向，弹簧压缩量为 $l_0 - (y - y_0)$，故牛顿第二定律为
+\[
+m\ddot{y} = -k(y - y_0 - l_0) - mg = -k\left(y - A - l_0 + \frac{mg}{k}\right) - kA\cos\left(\frac{\pi v}{l}t\right).
+\]
+作变量代换 $Y = y - A - l_0 + \frac{mg}{k}$，方程化为
+\[
+m\ddot{Y} + kY = -kA\cos\left(\frac{\pi v}{l}t\right).
+\]
+记固有角频率 $\omega_0 = \sqrt{\frac{k}{m}}$，设 $\frac{\pi v}{l} \neq \omega_0$，特解为 $Y^* = B\cos\left(\frac{\pi v}{l}t\right)$，代入得
+\[
+\left[k - m\left(\frac{\pi v}{l}\right)^2\right]B = -kA \implies B = \frac{k l^2 A}{m\pi^2 v^2 - k l^2}.
+\]
+通解为
+\[
+y(t) = c_1\cos\left(\sqrt{\frac{k}{m}}\,t\right) + c_2\sin\left(\sqrt{\frac{k}{m}}\,t\right) + \frac{k l^2 A}{m\pi^2 v^2 - k l^2}\cos\left(\frac{\pi v}{l}t\right) + A + l_0 - \frac{mg}{k}.
+\]
+初始条件：在 $t=0$ 时汽车刚驶上隆起部分，此前沿平直路面平衡行驶，故 $y(0) = l_0 - \frac{mg}{k}$、$\dot{y}(0) = 0$。代入得：
+\[
+\begin{aligned}
+c_1 + \frac{k l^2 A}{m\pi^2 v^2 - k l^2} + A &= 0 \implies c_1 = \frac{m\pi^2 v^2 A}{k l^2 - m\pi^2 v^2}, \\
+c_2\sqrt{\frac{k}{m}} &= 0 \implies c_2 = 0.
+\end{aligned}
+\]
+因此，汽车经过隆起部分（$0 \leqslant t \leqslant \frac{2l}{v}$）时在竖直方向的运动方程为
+\[
+\boxed{y(t) = \frac{A}{k l^2 - m\pi^2 v^2}\left[m\pi^2 v^2\cos\left(\sqrt{\frac{k}{m}}\,t\right) - k l^2\cos\left(\frac{\pi v}{l}t\right)\right] + A + l_0 - \frac{mg}{k}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.18}
+一个由凸轮激励的、有阻尼的弹簧振子，如图3.34所示，凸轮使顶杆 $A$ 在铅垂方向按锯齿波规律做周期性运动，凸轮的升程为 $h$ ，周期为 $T$ ，顶杆又通过劲度系数为 $k_{1}$ 的弹簧使有阻尼的弹簧振子振动．弹簧振子的弹簧的劲度系数为 $k$ ，质量块质量为 $m$ ，阻尼系数为 $\gamma$ .求质量块的稳态振动.
+\begin{center}
+\input{figures/chapter3/fig_3_2_18_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter3/fig_3_2_18_2.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取竖直向上为 $x$ 轴正方向，原点取在没有下部弹簧 $k_1$ 及凸轮装置时质量块的平衡位置。设顶杆 $A$ 的位移为 $y(t)$，则质量块的运动微分方程为
+\[
+m\ddot{x} = -kx - k_1(x - y) - \gamma\dot{x} \implies \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = \frac{k_1}{m}y(t),
+\]
+其中 $\beta = \frac{\gamma}{2m}$，$\omega_0^2 = \frac{k + k_1}{m}$。
+
+由题意，$y(t)$ 是周期为 $T$（基频 $\omega = \frac{2\pi}{T}$）、升程为 $h$ 的锯齿波，在 $0 < t < T$ 内 $y(t) = \frac{h}{T}t$。利用 3.1.24 题 (c) 的傅里叶级数展开结果，驱动项为
+\[
+\frac{k_1}{m}y(t) = \frac{k_1 h}{2m} - \frac{k_1 h}{m\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin\left(\frac{2\pi n}{T}t\right).
+\]
+常数项 $\frac{k_1 h}{2m}$ 仅引起平衡位置的静态上移：
+\[
+x_0 = \frac{k_1 h}{2m\omega_0^2} = \frac{k_1 h}{2(k + k_1)}.
+\]
+对于第 $n$ 次谐波驱动项 $f_n(t) = -\frac{k_1 h}{m\pi n}\sin\left(\frac{2\pi n}{T}t\right)$，其对应的稳态响应为
+\[
+x_n(t) = -C_n\sin\left(\frac{2\pi n}{T}t - \phi_n\right),
+\]
+其中振幅与滞后相角分别为
+\[
+\begin{aligned}
+C_n &= \frac{k_1 h / (m\pi n)}{\sqrt{\left(\frac{k+k_1}{m} - \frac{4\pi^2 n^2}{T^2}\right)^2 + \frac{\gamma^2}{m^2}\cdot\frac{4\pi^2 n^2}{T^2}}} = \frac{k_1 h}{\pi n\sqrt{\left(k + k_1 - \frac{4\pi^2 m n^2}{T^2}\right)^2 + \frac{4\pi^2\gamma^2 n^2}{T^2}}}, \\
+\phi_n &= \arctan\left[\frac{2\pi n\gamma T}{(k + k_1)T^2 - 4\pi^2 m n^2}\right] \quad \bigl(\phi_n \in (0, \pi)\bigr).
+\end{aligned}
+\]
+由线性系统的叠加原理，质量块的稳态振动为
+\[
+\boxed{x(t) = \frac{k_1 h}{2(k + k_1)} - \frac{k_1 h}{\pi}\sum_{n=1}^{\infty}\frac{\sin\left(\frac{2\pi n}{T}t - \phi_n\right)}{n\sqrt{\left(k + k_1 - \frac{4\pi^2 m n^2}{T^2}\right)^2 + \frac{4\pi^2\gamma^2 n^2}{T^2}}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.2.19}
+(1)一个有阻尼的受迫谐振子,它的运动微分方程为
+
+\[
+m \ddot {x} = - m \omega_ {0} ^ {2} x - \gamma \dot {x} + A \cos \omega t
+\]
+
+它的平均能量损耗率多大？
+
+(2) 一个非谐振子的运动微分方程为
+
+\[
+m \ddot {x} = - m \omega_ {0} ^ {2} x + \alpha x ^ {2} + A \cos \omega t
+\]
+
+其中 $\alpha$ 为一个小的常量, t=0 时, x=0, $\dot{x}=0$ , 求此后的运动到 $\alpha$ 的一次项.
+\end{problem}
+\begin{solution}
+(1) 运动方程可写为 $\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = \frac{A}{m}\cos\omega t$，其中 $\beta = \frac{\gamma}{2m}$。稳态振动解为
+\[
+x(t) = B\cos(\omega t - \phi),
+\]
+其中
+\[
+B = \frac{A}{\sqrt{m^2(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}}, \qquad \tan\phi = \frac{\gamma\omega}{m(\omega_0^2 - \omega^2)}\quad \bigl(\phi\in(0,\pi)\bigr).
+\]
+稳态时强迫力的平均输入功率等于克服阻力的平均耗散功率：
+\[
+\overline{P}_{\mathrm{loss}} = \frac{1}{T}\int_0^T \gamma\dot{x}^2\,\dd t = \frac{\gamma B^2\omega^2}{T}\int_0^T \sin^2(\omega t - \phi)\,\dd t = \frac{1}{2}\gamma\omega^2 B^2.
+\]
+代入 $B$ 的表达式，得平均能量损耗率（克服阻力做功的平均功率）为
+\[
+\boxed{\overline{P}_{\mathrm{loss}} = \frac{\gamma\omega^2 A^2}{2\bigl[m^2(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2\bigr]}}.
+\]
+（若指系统总机械能的平均变化率 $-\frac{\overline{\dd E}}{\dd t}$，则因强迫力输入功率恰好补偿阻力耗散功率，稳态时为 $0$。）
+
+(2) 方程为 $m\ddot{x} + m\omega_0^2 x - \alpha x^2 = A\cos\omega t$。用微扰法求至 $\alpha$ 的一次项，设
+\[
+x(t) = x_0(t) + \alpha x_1(t).
+\]
+代入方程并按 $\alpha$ 的幂次展开，比较 $\alpha^0$ 与 $\alpha^1$ 的系数得：
+\[
+\begin{aligned}
+\ddot{x}_0 + \omega_0^2 x_0 &= \frac{A}{m}\cos\omega t, \\
+\ddot{x}_1 + \omega_0^2 x_1 &= \frac{1}{m}x_0^2.
+\end{aligned}
+\]
+初始条件分别为 $x_0(0)=\dot{x}_0(0)=0$ 和 $x_1(0)=\dot{x}_1(0)=0$。
+
+先解零级方程（假设 $\omega \neq \omega_0$），特解为 $x_0^* = \frac{A}{m(\omega_0^2 - \omega^2)}\cos\omega t$，结合齐次解及初始条件得
+\[
+x_0(t) = \frac{A}{m(\omega_0^2 - \omega^2)}(\cos\omega t - \cos\omega_0 t).
+\]
+将 $x_0(t)$ 代入一级方程右端并利用积化和差：
+\[
+\begin{aligned}
+\ddot{x}_1 + \omega_0^2 x_1 &= \frac{A^2}{2m^3(\omega_0^2 - \omega^2)^2}\Bigl[2 + \cos 2\omega t + \cos 2\omega_0 t \\
+&\qquad\qquad\qquad\qquad - 2\cos(\omega + \omega_0)t - 2\cos(\omega - \omega_0)t\Bigr].
+\end{aligned}
+\]
+逐项求特解（假设 $\omega \neq 2\omega_0$ 且 $2\omega \neq \omega_0$），利用 $(\omega_0^2 - \Omega^2)^{-1}$ 系数：
+\begin{itemize}
+\item 常数项 $2$ $\to$ $\frac{2}{\omega_0^2}\cdot\frac{1}{2} = \frac{1}{\omega_0^2}$；
+\item $\cos 2\omega t$ $\to$ $\frac{\cos 2\omega t}{2(\omega_0^2 - 4\omega^2)}$；
+\item $\cos 2\omega_0 t$ $\to$ $\frac{\cos 2\omega_0 t}{2(\omega_0^2 - 4\omega_0^2)} = -\frac{\cos 2\omega_0 t}{6\omega_0^2}$；
+\item $-2\cos(\omega+\omega_0)t$ $\to$ $\frac{-\cos(\omega+\omega_0)t}{\omega_0^2 - (\omega+\omega_0)^2} = \frac{\cos(\omega+\omega_0)t}{\omega(\omega+2\omega_0)}$；
+\item $-2\cos(\omega-\omega_0)t$ $\to$ $\frac{-\cos(\omega-\omega_0)t}{\omega_0^2 - (\omega-\omega_0)^2} = \frac{\cos(\omega-\omega_0)t}{\omega(\omega-2\omega_0)}$。
+\end{itemize}
+加上齐次解 $c_{11}\cos\omega_0 t + c_{21}\sin\omega_0 t$，由 $\dot{x}_1(0)=0$ 得 $c_{21}=0$；由 $x_1(0)=0$ 得
+\[
+c_{11} = -\frac{A^2}{m^3(\omega_0^2 - \omega^2)^2}\left[\frac{5}{6\omega_0^2} + \frac{1}{2(\omega_0^2 - 4\omega^2)} + \frac{2}{\omega^2 - 4\omega_0^2}\right].
+\]
+故准确到 $\alpha$ 一次项的解为 $x(t) = x_0(t) + \alpha x_1(t)$，其中
+\[
+\begin{aligned}
+x_1(t) &= \frac{A^2}{m^3(\omega_0^2 - \omega^2)^2}\Bigg\{
+\frac{1}{\omega_0^2} - \left[\frac{5}{6\omega_0^2} + \frac{1}{2(\omega_0^2 - 4\omega^2)} + \frac{2}{\omega^2 - 4\omega_0^2}\right]\cos\omega_0 t \\
+&\qquad + \frac{\cos 2\omega t}{2(\omega_0^2 - 4\omega^2)} - \frac{\cos 2\omega_0 t}{6\omega_0^2}
++ \frac{\cos(\omega+\omega_0)t}{\omega(\omega+2\omega_0)} + \frac{\cos(\omega-\omega_0)t}{\omega(\omega-2\omega_0)}
+\Bigg\}.
+\end{aligned}
+\]
+\textbf{注：}原书解中 $c_{11}$ 的化简式有代数错误（分子与分母均不匹配），且 $x_1(t)$ 最终行中 $\frac{\cos(\omega-\omega_0)t}{\omega(\omega-2\omega_0)}$ 的符号误印为负号；上述表达式已通过代入 $t=0$ 与微分方程逐项验证。
+\end{solution}
+
+
+
+\begin{problem}{3.2.20}
+无阻尼的非线性自由振动,质量为 m 的振子受力
+
+\[
+F (x) = - k x + m \lambda x ^ {2}
+\]
+
+其中 $\lambda$ 是小常量，求振子满足初始条件 t=0 时 $x(0)=A,\dot{x}(0)=0$ 的一级和二级近似解.
+\end{problem}
+\begin{solution}
+运动微分方程为（令 $\omega_0^2 = \frac{k}{m}$）：
+\[
+\ddot{x} + \omega_0^2 x - \lambda x^2 = 0.
+\]
+由于在非线性自由振动中直接作正则微扰会在二级近似出现长期项（共振项 $t\sin\omega_0 t$），故采用消除长期项的庞加莱\text{--}林德斯特（Poincaré--Lindstedt）方法，同时展开位移与频率：
+\[
+x(t) = x_0(t) + \lambda x_1(t) + \lambda^2 x_2(t) + \cdots, \qquad
+\omega_0^2 = \omega^2 + \alpha_1\lambda + \alpha_2\lambda^2 + \cdots.
+\]
+代入原方程并按 $\lambda$ 的幂次收集各阶方程：
+\[
+\begin{aligned}
+O(\lambda^0):\quad &\ddot{x}_0 + \omega^2 x_0 = 0, \\
+O(\lambda^1):\quad &\ddot{x}_1 + \omega^2 x_1 = x_0^2 - \alpha_1 x_0, \\
+O(\lambda^2):\quad &\ddot{x}_2 + \omega^2 x_2 = 2x_0 x_1 - \alpha_1 x_1 - \alpha_2 x_0.
+\end{aligned}
+\]
+初始条件为 $x_0(0)=A,\ \dot{x}_0(0)=0$，以及 $x_n(0)=\dot{x}_n(0)=0$（$n=1,2$）。
+
+\textbf{零级近似：}
+\[
+x_0(t) = A\cos\omega t.
+\]
+
+\textbf{一级近似：}代入 $x_0$ 得
+\[
+\ddot{x}_1 + \omega^2 x_1 = A^2\cos^2\omega t - \alpha_1 A\cos\omega t = \frac{A^2}{2} + \frac{A^2}{2}\cos 2\omega t - \alpha_1 A\cos\omega t.
+\]
+为消除长期项，必须令共振项 $\cos\omega t$ 的系数为零，故 $\alpha_1 = 0$。于是
+\[
+\ddot{x}_1 + \omega^2 x_1 = \frac{A^2}{2} + \frac{A^2}{2}\cos 2\omega t.
+\]
+满足 $x_1(0)=\dot{x}_1(0)=0$ 的解为
+\[
+x_1(t) = \frac{A^2}{6\omega^2}(3 - 2\cos\omega t - \cos 2\omega t).
+\]
+因此，\textbf{一级近似解}为（此时 $\omega = \omega_0$）：
+\[
+\boxed{x(t) = A\cos\omega_0 t + \frac{\lambda A^2}{6\omega_0^2}(3 - 2\cos\omega_0 t - \cos 2\omega_0 t)}.
+\]
+
+\textbf{二级近似：}将 $\alpha_1=0$ 及 $x_0, x_1$ 代入 $O(\lambda^2)$ 方程：
+\[
+\begin{aligned}
+\ddot{x}_2 + \omega^2 x_2 &= -\alpha_2 A\cos\omega t + \frac{A^3}{3\omega^2}\cos\omega t\,(3 - 2\cos\omega t - \cos 2\omega t) \\
+&= -\alpha_2 A\cos\omega t + \frac{A^3}{\omega^2}\cos\omega t - \frac{A^3}{3\omega^2}(1 + \cos 2\omega t) - \frac{A^3}{6\omega^2}(\cos 3\omega t + \cos\omega t) \\
+&= \left(\frac{5A^3}{6\omega^2} - \alpha_2 A\right)\cos\omega t - \frac{A^3}{3\omega^2} - \frac{A^3}{3\omega^2}\cos 2\omega t - \frac{A^3}{6\omega^2}\cos 3\omega t.
+\end{aligned}
+\]
+消除共振项 $\cos\omega t$，得
+\[
+\alpha_2 = \frac{5A^2}{6\omega^2}.
+\]
+其余项的特解为
+\[
+x_2^*(t) = -\frac{A^3}{3\omega^4} + \frac{A^3}{9\omega^4}\cos 2\omega t + \frac{A^3}{48\omega^4}\cos 3\omega t.
+\]
+加上齐次解并由 $x_2(0)=\dot{x}_2(0)=0$ 定出常数，得
+\[
+x_2(t) = \frac{A^3}{144\omega^4}(-48 + 29\cos\omega t + 16\cos 2\omega t + 3\cos 3\omega t).
+\]
+（检验：$t=0$ 时 $-48 + 29 + 16 + 3 = 0$，且 $\cos 2\omega t$ 系数检验：$(\omega^2 - 4\omega^2)\cdot\frac{16}{144} = -3\cdot\frac{1}{9} = -\frac{1}{3}$，完全正确！）
+
+因此，\textbf{二级近似解}为
+\[
+\boxed{
+\begin{aligned}
+x(t) &= A\cos\omega t + \frac{\lambda A^2}{6\omega^2}(3 - 2\cos\omega t - \cos 2\omega t) \\
+&\quad + \frac{\lambda^2 A^3}{144\omega^4}(-48 + 29\cos\omega t + 16\cos 2\omega t + 3\cos 3\omega t),
+\end{aligned}
+}
+\]
+其中角频率修正为
+\[
+\omega^2 = \omega_0^2 - \frac{5A^2}{6\omega_0^2}\lambda^2.
+\]
+\textbf{注：}原书解中在求 $\cos 2\omega t$ 项特解时误把 $-\frac{1}{3\omega^2} \div (\omega^2 - 4\omega^2)$ 算成了 $+\frac{2}{9\omega^4}$（应为 $+\frac{1}{9\omega^4}$），从而导致 $x_2(t)$ 中 $\cos\omega t$ 与 $\cos 2\omega t$ 的系数（$13$ 和 $32$）有误；正确系数如上所示为 $29$ 和 $16$。
+\end{solution}
+
+
+
+\begin{problem}{3.2.21}
+已知一个单摆的悬挂点做强迫竖直小振动 $\eta(t)=\eta_{0}\cos\omega t$ ，此单摆由长为 L 的无质量杆和杆端的质点组成。
+
+(1) 假设单摆摆角振幅很小, $\eta_{0}\ll L$ ,求摆角 $\varphi$ 满足的运动微分方程;
+
+(2) 求满足初始条件 t=0 时 $\varphi=a,\dot{\varphi}=0$ 的一级近似解；
+
+(3) $w$ 为何值时发生共振, 写出共振时满足式(2)给的初始条件的一级近似解.
+\end{problem}
+\begin{solution}
+(1) 设质点质量为 $m$，取随悬挂点做竖直平动的非惯性参考系。质点除受重力外还受惯性力 $-m\ddot{\eta}$。对悬挂点应用角动量定理：
+\[
+mL^2\ddot{\varphi} = -m(g + \ddot{\eta})L\sin\varphi.
+\]
+由 $\eta(t) = \eta_0\cos\omega t$ 得 $\ddot{\eta} = -\eta_0\omega^2\cos\omega t$。在微幅摆动近似下（$\sin\varphi \approx \varphi$），得摆角满足的运动微分方程（马蒂厄方程）：
+\[
+\boxed{\ddot{\varphi} + \left(\frac{g}{L} - \frac{\eta_0\omega^2}{L}\cos\omega t\right)\varphi = 0}.
+\]
+
+(2) 记 $\omega_0^2 = \frac{g}{L}$ 及小参数 $\lambda = \frac{\eta_0}{L} \ll 1$。作微扰展开 $\varphi(t) = \varphi_0(t) + \lambda\varphi_1(t)$，代入方程并按 $\lambda$ 的幂次分阶：
+\[
+\begin{aligned}
+O(\lambda^0):\quad &\ddot{\varphi}_0 + \omega_0^2\varphi_0 = 0, \\
+O(\lambda^1):\quad &\ddot{\varphi}_1 + \omega_0^2\varphi_1 = \omega^2\varphi_0\cos\omega t.
+\end{aligned}
+\]
+由初始条件 $\varphi_0(0)=a,\ \dot{\varphi}_0(0)=0$ 得 $\varphi_0(t) = a\cos\omega_0 t$。代入一级方程右端：
+\[
+\ddot{\varphi}_1 + \omega_0^2\varphi_1 = a\omega^2\cos\omega_0 t\cos\omega t = \frac{1}{2}a\omega^2\bigl[\cos(\omega + \omega_0)t + \cos(\omega - \omega_0)t\bigr].
+\]
+当 $\omega \neq 2\omega_0$ 时，逐项求特解并加上齐次解：
+\[
+\varphi_1(t) = c_1\cos\omega_0 t + c_2\sin\omega_0 t - \frac{a\omega}{2(2\omega_0 + \omega)}\cos(\omega + \omega_0)t + \frac{a\omega}{2(2\omega_0 - \omega)}\cos(\omega - \omega_0)t.
+\]
+由 $\varphi_1(0) = 0,\ \dot{\varphi}_1(0) = 0$ 得 $c_2 = 0$ 及
+\[
+c_1 = \frac{a\omega}{2(2\omega_0 + \omega)} - \frac{a\omega}{2(2\omega_0 - \omega)} = \frac{a\omega^2}{\omega^2 - 4\omega_0^2}.
+\]
+因此，一级近似解为
+\[
+\boxed{
+\begin{aligned}
+\varphi(t) &= a\cos\omega_0 t + \frac{\eta_0 a}{L}\left[\frac{\omega^2}{\omega^2 - 4\omega_0^2}\cos\omega_0 t - \frac{\omega}{2(2\omega_0 + \omega)}\cos(\omega + \omega_0)t + \frac{\omega}{2(2\omega_0 - \omega)}\cos(\omega - \omega_0)t\right],
+\end{aligned}
+}
+\]
+其中 $\omega_0 = \sqrt{\frac{g}{L}}$。
+
+(3) 由 (2) 的分母 $2\omega_0 - \omega = 0$ 可见，当驱动角频率为
+\[
+\boxed{\omega = 2\omega_0 = 2\sqrt{\frac{g}{L}}}
+\]
+时发生主参量共振。若按原书采用的消除长期项法（记此时振动基频为 $\tilde{\omega}$，令 $\omega_0^2 = \tilde{\omega}^2 + \alpha_1\lambda$），则方程化为
+\[
+\ddot{\varphi}_0 + \tilde{\omega}^2\varphi_0 = 0, \qquad \ddot{\varphi}_1 + \tilde{\omega}^2\varphi_1 = -\alpha_1\varphi_0 + 4\tilde{\omega}^2\varphi_0\cos 2\tilde{\omega}t.
+\]
+由 $\varphi_0 = a\cos\tilde{\omega}t$，右端为
+\[
+(2\tilde{\omega}^2 - \alpha_1)a\cos\tilde{\omega}t + 2\tilde{\omega}^2 a\cos 3\tilde{\omega}t.
+\]
+消除 $\cos\tilde{\omega}t$ 项得 $\alpha_1 = 2\tilde{\omega}^2$，从而
+\[
+\tilde{\omega}^2 = \frac{\omega_0^2}{1 + 2\lambda} \approx \omega_0^2\left(1 - \frac{2\eta_0}{L}\right) \implies \tilde{\omega} \approx \left(1 - \frac{\eta_0}{L}\right)\omega_0.
+\]
+余下方程 $\ddot{\varphi}_1 + \tilde{\omega}^2\varphi_1 = 2\tilde{\omega}^2 a\cos 3\tilde{\omega}t$ 满足 $\varphi_1(0)=\dot{\varphi}_1(0)=0$ 的解为 $\varphi_1 = \frac{a}{4}(\cos\tilde{\omega}t - \cos 3\tilde{\omega}t)$，故得到有界周期近似解：
+\[
+\varphi(t) = a\cos\tilde{\omega}t + \frac{\eta_0 a}{4L}(\cos\tilde{\omega}t - \cos 3\tilde{\omega}t), \qquad \tilde{\omega} \approx \left(1 - \frac{\eta_0}{L}\right)\omega_0.
+\]
+\textbf{注：}严格的数学物理分析表明，对于马蒂厄方程在参量共振点 $\omega = 2\omega_0$ 处，上述无界增长并不能通过单纯频移消除——其真实解的振幅随时间按指数规律增长（不稳定舌区）；此处按消除长期项法求得的 $\tilde{\omega} \approx (1 - \eta_0/L)\omega_0$ 实际上对应于主参量共振不稳定区的下边界周期解。此外，原书 (2) 中最后一项分子漏印了 $a$，(3) 末尾 $\tilde{\omega}$ 定义处误将 $\omega_0$ 印为 $\omega$。
+\end{solution}
+
+
+
+\section{简谐波}
+
+\begin{problem}{3.3.1}
+一平面简谐波
+
+\[
+y = 0. 2 \sin [ \pi (0. 5 x - 3 0 t) ]
+\]
+
+x、y 的单位为厘米，t 的单位为秒．求波的振幅、波长、频率、波速以及 x=1cm 处质元振动的初相位．
+\end{problem}
+\begin{solution}
+将所给平面简谐波方程化为标准形式 $y = A\cos\left[\omega\left(t - \frac{x}{v}\right) + \alpha\right]$：
+\[
+y = 0.2\sin[\pi(0.5x - 30t)] = 0.2\cos\left[\frac{\pi}{2} - \pi(0.5x - 30t)\right] = 0.2\cos\left[30\pi\left(t - \frac{x}{60}\right) + \frac{\pi}{2}\right].
+\]
+对比各项系数（已知 $x, y$ 单位为 $\mathrm{cm}$，$t$ 单位为 $\mathrm{s}$）：
+\begin{itemize}
+\item 振幅：$\boxed{A = 0.2\mathrm{~cm}}$；
+\item 角频率 $\omega = 30\pi\mathrm{~s}^{-1}$，故频率：$\boxed{\nu = \frac{\omega}{2\pi} = 15\mathrm{~s}^{-1}}$；
+\item 波速：$\boxed{v = 60\mathrm{~cm/s}}$；
+\item 波长：$\boxed{\lambda = \frac{v}{\nu} = \frac{60}{15} = 4\mathrm{~cm}}$；
+\item 初相位 $\alpha = \frac{\pi}{2}$，故在 $x = 1\mathrm{~cm}$ 处质元振动的初相位为
+\[
+\varphi_0(1) = -\frac{30\pi}{60}\times 1 + \frac{\pi}{2} = \boxed{0}.
+\]
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{3.3.2}
+一波的频率为 $20s^{-1}$ ，波速为 $80m \cdot s^{-1}$ ，振幅为 0.02m，求：
+
+(1) 波的相位相差 $45^{\circ}$ 的两个点间的距离；
+
+(2) 在一给定点处, 时间相隔 0.01s 的两位移之相位差;
+
+(3) 在一给定点处, 时间相隔 0.01s 的质元的两个位置的最大距离;
+
+(4) 在一给定点处, 质元的振动相位相差 $45^{\circ}$ 的质元的两个位置的最大距离.
+\end{problem}
+\begin{solution}
+由 $\nu = 20\mathrm{~s}^{-1}$、$v = 80\mathrm{~m/s}$、$A = 0.02\mathrm{~m}$，得 $\omega = 2\pi\nu = 40\pi\mathrm{~s}^{-1}$，波长 $\lambda = \frac{v}{\nu} = 4\mathrm{~m}$。波动方程可写为
+\[
+y(x, t) = 0.02\cos\left[40\pi\left(t - \frac{x}{80}\right)\right]\ (\mathrm{m}).
+\]
+(1) 同一时刻，相位差为 $\Delta\varphi = 45^\circ = \frac{\pi}{4}$ 的两点间距离为
+\[
+\left|\frac{40\pi}{80}(x_2 - x_1)\right| = \frac{\pi}{4} \implies |x_2 - x_1| = \boxed{0.5\mathrm{~m}}.
+\]
+
+(2) 在给定点处，时间相隔 $\Delta t = 0.01\mathrm{~s}$ 的两位移之相位差为
+\[
+\Delta\varphi = \omega\Delta t = 40\pi\times 0.01 = \boxed{\frac{2\pi}{5}}\ (\text{或 } 72^\circ).
+\]
+
+(3) 同一质元在相隔 $\Delta t = 0.01\mathrm{~s}$ 的两个时刻的位移差为
+\[
+y(x, t + 0.01) - y(x, t) = 0.02\cos\left(\Phi + \frac{2\pi}{5}\right) - 0.02\cos\Phi = -0.04\sin\frac{\pi}{5}\sin\left(\Phi + \frac{\pi}{5}\right),
+\]
+其中 $\Phi = 40\pi(t - x/80)$。故两位置的最大距离为
+\[
+\Delta y_{\max} = 0.04\sin\frac{\pi}{5} \approx \boxed{0.0235\mathrm{~m}}.
+\]
+
+(4) 同样，对于相位差为 $\Delta\varphi = 45^\circ = \frac{\pi}{4}$ 的两个位置，其最大距离为
+\[
+\Delta y_{\max}' = 2A\sin\frac{\Delta\varphi}{2} = 0.04\sin\frac{\pi}{8} \approx \boxed{0.0153\mathrm{~m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.3}
+一列沿长弦线向 $x$ 正方向传播的平面简谐波，位于 $x = x_{1} = 0$ 及 $x = x_{2} = 1\mathrm{m}$ 处两质元的简谐振动如下：
+
+\[
+y _ {1} = 0. 2 \sin 3 \pi t, y _ {2} = 0. 2 \sin \left(3 \pi t + \frac {\pi}{8}\right)
+\]
+
+$y$ 的单位为米， $t$ 的单位为秒．求：
+
+(1) 频率；
+
+(2) 波长 $\lambda;$ 
+
+(3) 波速 v;
+
+(4) 该两质元的相对速率的最大值.
+\begin{center}
+\input{figures/chapter3/fig_3_3_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 由 $x = x_1 = 0$ 处质元的振动方程 $y_1 = 0.2\sin 3\pi t$，知角频率 $\omega = 3\pi\mathrm{~s}^{-1}$，故频率为
+\[
+\nu = \frac{\omega}{2\pi} = \boxed{1.5\mathrm{~s}^{-1}}\ (\mathrm{Hz}).
+\]
+
+(2) 向 $x$ 正方向传播的简谐波可写为
+\[
+y(x, t) = 0.2\sin\left[3\pi\left(t - \frac{x}{v}\right)\right].
+\]
+在 $x = x_2 = 1\mathrm{~m}$ 处，有 $y_2 = 0.2\sin\left(3\pi t + \frac{\pi}{8}\right)$。比较相位并考虑波向 $+x$ 方向传播（$v > 0$）：
+\[
+-\frac{3\pi\times 1}{v} = \frac{\pi}{8} - 2n\pi \qquad (n = 1, 2, 3, \dots).
+\]
+解得波速（第 (3) 问）：
+\[
+\boxed{v = \frac{24}{16n - 1}\mathrm{~m/s}} \qquad (n = 1, 2, 3, \dots).
+\]
+由此得波长（第 (2) 问）：
+\[
+\lambda = \frac{v}{\nu} = \boxed{\frac{16}{16n - 1}\mathrm{~m}} \qquad (n = 1, 2, 3, \dots).
+\]
+
+(4) 两质元的振动速度分别为
+\[
+\dot{y}_1 = 0.6\pi\cos 3\pi t, \qquad \dot{y}_2 = 0.6\pi\cos\left(3\pi t + \frac{\pi}{8}\right).
+\]
+它们的相对速度为
+\[
+\dot{y}_2 - \dot{y}_1 = 0.6\pi\left[\cos\left(3\pi t + \frac{\pi}{8}\right) - \cos 3\pi t\right] = -1.2\pi\sin\frac{\pi}{16}\sin\left(3\pi t + \frac{\pi}{16}\right).
+\]
+故相对速率的最大值为
+\[
+|\dot{y}_2 - \dot{y}_1|_{\max} = 1.2\pi\sin\frac{\pi}{16} \approx \boxed{0.736\mathrm{~m/s}}.
+\]
+\textbf{注：}原书解中在最后一步计算 $1.2\pi\sin\frac{\pi}{16}$ 时漏乘了 $\pi$，误得出 $0.234\mathrm{~m/s}$；正确值应为 $0.736\mathrm{~m/s}$。
+\end{solution}
+
+
+
+\begin{problem}{3.3.4}
+一平面简谐波以 $50\mathrm{m / s}$ 的速率沿 $x$ 负方向传播，在 $t = 1\mathrm{s}$ 时的波形如图3.37所示，写出此波的运动学方程，并画出 $t = 1\mathrm{s}$ 时各质元的 $\frac{\partial y}{\partial t} - x$ 图.
+\begin{center}
+\input{figures/chapter3/fig_3_3_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+从图 3.37 所示 $t = 1\mathrm{~s}$ 时的波形图可读出振幅 $A = 10\mathrm{~mm} = 0.01\mathrm{~m}$，波长 $\lambda = 20\mathrm{~m}$。已知波速 $v = 50\mathrm{~m/s}$，故频率与角频率为
+\[
+\nu = \frac{v}{\lambda} = 2.5\mathrm{~s}^{-1}, \qquad \omega = 2\pi\nu = 5\pi\mathrm{~s}^{-1}.
+\]
+波沿 $x$ 负方向传播，运动学方程可写为
+\[
+y(x, t) = 0.01\cos\left[5\pi\left(t + \frac{x}{50}\right) + \alpha\right]\ (\mathrm{m}).
+\]
+由图知在 $t = 1\mathrm{~s}$、$x = 0$ 处，$y = 0.005\mathrm{~m}$，且因波向左传播，该处右侧为波峰正在左移（即下一时刻 $y$ 增大），故 $\left.\frac{\partial y}{\partial t}\right|_{x=0,t=1} > 0$。于是：
+\[
+\begin{aligned}
+0.01\cos(5\pi + \alpha) &= 0.005 \implies \cos(5\pi + \alpha) = \frac{1}{2}, \\
+-0.05\pi\sin(5\pi + \alpha) &> 0 \implies \sin(5\pi + \alpha) < 0.
+\end{aligned}
+\]
+可见 $5\pi + \alpha = -\frac{\pi}{3} + 2n\pi$，取主值 $\alpha = \frac{2\pi}{3}$。因此波的运动学方程为
+\[
+\boxed{y(x, t) = 0.01\cos\left[5\pi\left(t + \frac{x}{50}\right) + \frac{2\pi}{3}\right]\ (\mathrm{m})}.
+\]
+对时间求偏导得质元振动速度：
+\[
+\frac{\partial y}{\partial t} = -0.05\pi\sin\left[5\pi\left(t + \frac{x}{50}\right) + \frac{2\pi}{3}\right] = 0.05\pi\cos\left[5\pi\left(t + \frac{x}{50}\right) + \frac{7\pi}{6}\right]\ (\mathrm{m/s}).
+\]
+在 $t = 1\mathrm{~s}$ 时，各质元的 $\frac{\partial y}{\partial t}\text{--}x$ 关系为
+\[
+\left.\frac{\partial y}{\partial t}\right|_{t=1} = 0.05\pi\cos\left(\frac{\pi}{10}x + \frac{\pi}{6}\right)\ (\mathrm{m/s}),
+\]
+其图形是一条幅值为 $0.05\pi\mathrm{~m/s}$、空间周期（波长）为 $20\mathrm{~m}$ 的余弦曲线：在 $x = -\frac{5}{3}\mathrm{~m}$ 处取得正向最大值 $0.05\pi\mathrm{~m/s}$，在 $x = \frac{10}{3}\mathrm{~m}$ 处为零，在 $x = \frac{25}{3}\mathrm{~m}$ 处取得负向最大值 $-0.05\pi\mathrm{~m/s}$。
+\end{solution}
+
+
+
+\begin{problem}{3.3.5}
+一根均匀的长弦线, 线密度为 0.02kg/m, 被 50N 的力拉紧, 弦线的一端 x=0
+
+做简谐振动, 振幅为 0.02m, 周期为 1s, t=0 时, 位移 y 为 0.01m, $\frac{\partial y}{\partial t}$ 为负值. 写出向 x 正方向传播的简谐波的运动学方程.
+\end{problem}
+\begin{solution}
+已知线密度 $\eta = 0.02\mathrm{~kg/m}$，张力 $T_0 = 50\mathrm{~N}$，故弦波波速为
+\[
+v = \sqrt{\frac{T_0}{\eta}} = \sqrt{\frac{50}{0.02}} = 50\mathrm{~m/s}.
+\]
+已知振幅 $A = 0.02\mathrm{~m}$，周期 $T = 1\mathrm{~s}$，故角频率 $\omega = \frac{2\pi}{T} = 2\pi\mathrm{~s}^{-1}$。向 $x$ 正方向传播的简谐波方程为
+\[
+y(x, t) = 0.02\cos\left[2\pi\left(t - \frac{x}{50}\right) + \alpha\right]\ (\mathrm{m}).
+\]
+其质元振动速度为
+\[
+\frac{\partial y}{\partial t} = -0.04\pi\sin\left[2\pi\left(t - \frac{x}{50}\right) + \alpha\right].
+\]
+由 $t = 0, x = 0$ 处 $y = 0.01\mathrm{~m}$、$\frac{\partial y}{\partial t} < 0$，得
+\[
+0.02\cos\alpha = 0.01 \implies \cos\alpha = \frac{1}{2}, \qquad -0.04\pi\sin\alpha < 0 \implies \sin\alpha > 0.
+\]
+故 $\alpha$ 在第一象限，取 $\alpha = \frac{\pi}{3}$。因此所求波动方程为
+\[
+\boxed{y(x, t) = 0.02\cos\left[2\pi\left(t - \frac{x}{50}\right) + \frac{\pi}{3}\right]\ (\mathrm{m})}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.6}
+一脉冲从长弦线的一端行进至另一端,需时0.1秒,弦线跨过一滑轮后悬一质量为弦线质量100倍的重物,问弦线的长度多大?
+\end{problem}
+\begin{solution}
+设弦线长度为 $l$，线密度为 $\eta$，所悬重物质量为 $m$。由题意 $m = 100\eta l$，弦中张力 $T_0 = mg$，故波速为
+\[
+v = \sqrt{\frac{T_0}{\eta}} = \sqrt{\frac{mg}{m/(100l)}} = \sqrt{100gl}.
+\]
+脉冲走完全长 $l$ 需时 $t = 0.1\mathrm{~s}$，故
+\[
+l = vt = t\sqrt{100gl} \implies l = 100gt^2 = 100\times 9.8\times (0.1)^2 = \boxed{9.8\mathrm{~m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.7}
+在拉紧的弦线上传播一个脉冲：
+
+\[
+y (x, t) = \frac {b ^ {3}}{b ^ {2} + (a x + u t) ^ {2}}
+\]
+
+其中 $a, b, u$ 均为正值常量，问：
+
+(1) 此介质是色散介质吗？说明理由；
+
+(2) 该脉冲速率多大？方向如何？
+
+(3) 弦线上 x=0 处质元在 t=1 时的振动速度.
+\end{problem}
+\begin{solution}
+(1) \textbf{此介质是无色散介质。}因为色散介质中不同频率的简谐波波速不同，脉冲在传播中形状会逐渐展宽畸变；而本脉冲函数 $y(x, t) = f(ax + ut)$ 仅通过组合变量 $\xi = ax + ut$ 依赖 $x$ 和 $t$：在任意时刻 $t$，位置 $x = -\frac{ut}{a} + c$ 处的位移满足
+\[
+y\left(-\frac{ut}{a} + c,\ t\right) = \frac{b^3}{b^2 + (ac)^2} = y(c,\ 0),
+\]
+可见脉冲在传播过程中\textbf{形状完全保持不变}，故所有频率分量的相速度相同，介质是无色散的。
+
+(2) 令相位（组合变量）为常量：$ax + ut = \text{常量}$，对时间求导得
+\[
+v = \frac{\dd x}{\dd t} = -\frac{u}{a}.
+\]
+因此脉冲传播的速率为 $\boxed{\frac{u}{a}}$，方向为\textbf{沿 $x$ 轴负方向}。
+
+(3) 弦线上 $x = 0$ 处质元的位移为 $y(0, t) = \frac{b^3}{b^2 + u^2 t^2}$，对其关于 $t$ 求导得振动速度：
+\[
+\left.\frac{\partial y}{\partial t}\right|_{x=0} = -\frac{2b^3 u^2 t}{(b^2 + u^2 t^2)^2}.
+\]
+当 $t = 1$ 时，振动速度为
+\[
+\left.\frac{\partial y}{\partial t}\right|_{x=0,t=1} = \boxed{-\frac{2b^3 u^2}{(b^2 + u^2)^2}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.8}
+在两端固定、长度为 100m 的弦线上,有一如图 3.39 所示的脉冲以 40m/s 的速率向右行进,且保持其形状不变.
+
+(1) 定性地画出在脉冲处于图示位置时弦线各质元的振动速度的轮廓图；
+
+(2) 近似地估算弦线质元的最大振动速度；
+
+(3) 若弦线总质量为 2kg, 弦线中的张力有多大?
+\begin{center}
+\input{figures/chapter3/fig_3_3_8_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 由于脉冲保持形状不变以波速 $v_p = 40\mathrm{~m/s}$ 向右（$+x$ 方向）传播，位移满足 $y(x, t) = f(x - v_p t)$，故质元振动速度满足
+\[
+\frac{\partial y}{\partial t} = -v_p\frac{\partial y}{\partial x}.
+\]
+由图 3.39 的三角形脉冲轮廓可知：在 $39\mathrm{~m} < x < 40\mathrm{~m}$ 段斜率 $\frac{\partial y}{\partial x} > 0$（约为 $+0.1$），故振动速度向下（为负）；在 $40\mathrm{~m} < x < 41\mathrm{~m}$ 段斜率 $\frac{\partial y}{\partial x} < 0$（约为 $-0.1$），故振动速度向上（为正）；其余区间斜率为 $0$，振动速度为 $0$。因此速度轮廓图为分段阶跃状矩形脉冲：
+\[
+\frac{\partial y}{\partial t} \approx \begin{cases}
+0, & 0 \leqslant x \leqslant 39\mathrm{~m}, \\
+-v, & 39\mathrm{~m} < x < 40\mathrm{~m}, \\
++v, & 40\mathrm{~m} < x < 41\mathrm{~m}, \\
+0, & x \geqslant 41\mathrm{~m}.
+\end{cases}
+\]
+
+(2) 由图 3.39 中三角形脉冲的斜率估算（高 $0.1\mathrm{~m}$、半底宽 $1\mathrm{~m}$）：
+\[
+\left|\frac{\partial y}{\partial x}\right|_{\max} \approx \frac{0.1}{1} = 0.1,
+\]
+故质元最大振动速度约为
+\[
+v = v_p\left|\frac{\partial y}{\partial x}\right|_{\max} \approx 40\times 0.1 = \boxed{4\mathrm{~m/s}}.
+\]
+
+(3) 弦线长 $l = 100\mathrm{~m}$，总质量 $m = 2\mathrm{~kg}$，线密度 $\eta = \frac{m}{l} = 0.02\mathrm{~kg/m}$。由弦波波速公式 $v_p = \sqrt{\frac{T_0}{\eta}}$ 得张力：
+\[
+T_0 = \eta v_p^2 = 0.02\times 40^2 = \boxed{32\mathrm{~N}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.9}
+一个对称的三角形脉冲在弦线上沿 $x$ 正方向运动, 其最大高度为 $0.4 \mathrm{~m}$ , 全长为 $1.0 \mathrm{~m}$ , 波速为 $24 \mathrm{~m} / \mathrm{s}$ , 在 $t = 0$ 时, 整个脉冲位于 $x = 0$ 至 $x = 1 \mathrm{~m}$ 之间. 画出 $x = 1 \mathrm{~m}$ 处质元振动速度随时间变化的曲线.
+\end{problem}
+\begin{solution}
+已知对称三角形脉冲最大高度 $h = 0.4\mathrm{~m}$，全长 $w = 1.0\mathrm{~m}$（半宽 $0.5\mathrm{~m}$），故前沿斜率为 $\frac{\partial y}{\partial x} = -\frac{0.4}{0.5} = -0.8$，后沿斜率为 $\frac{\partial y}{\partial x} = +0.8$。
+
+脉冲沿 $x$ 正方向以 $v = 24\mathrm{~m/s}$ 运动，在 $t = 0$ 时位于 $[0, 1\mathrm{~m}]$ 之间。因此脉冲前沿在 $t = 0$ 时恰好到达 $x = 1\mathrm{~m}$，峰值在 $t_1 = \frac{0.5}{24} = \frac{1}{48}\mathrm{~s} \approx 0.0208\mathrm{~s}$ 时经过 $x = 1\mathrm{~m}$，后沿在 $t_2 = \frac{1.0}{24} = \frac{1}{24}\mathrm{~s} \approx 0.0417\mathrm{~s}$ 时离开 $x = 1\mathrm{~m}$。
+
+利用 $\frac{\partial y}{\partial t} = -v\frac{\partial y}{\partial x}$，可得 $x = 1\mathrm{~m}$ 处质元的振动速度随时间的变化规律为：
+\[
+\boxed{
+v_y(t) = \left.\frac{\partial y}{\partial t}\right|_{x=1} = \begin{cases}
+0, & t < 0, \\
++19.2\mathrm{~m/s}, & 0 < t < \frac{1}{48}\mathrm{~s}\ (\approx 0.0208\mathrm{~s}), \\
+-19.2\mathrm{~m/s}, & \frac{1}{48}\mathrm{~s} < t < \frac{1}{24}\mathrm{~s}\ (\approx 0.0417\mathrm{~s}), \\
+0, & t > \frac{1}{24}\mathrm{~s}.
+\end{cases}
+}
+\]
+其 $v_y\text{--}t$ 曲线由四段水平直线组成（在 $t=0,\ 0.0208\mathrm{~s},\ 0.0417\mathrm{~s}$ 处发生阶跃跳变）。
+\end{solution}
+
+
+
+\begin{problem}{3.3.10}
+气体或液体的压缩系数定义为 $k = -\frac{1}{\gamma} \frac{\mathrm{d}V}{\mathrm{d}p}$ , 这里 $-\mathrm{d}V$ 是压强增加 $\mathrm{d}p$ 时的体积减小量, 标准状态下空气的压缩系数比水约大 15000 倍.
+
+(1) 推导声波速度公式 $v=\frac{1}{\sqrt{k\rho}}$ ，其中 $\rho$ 是质量
+
+密度；
+
+(2) 在标准状态下, 空气中的声速约为 $330 \mathrm{~m} / \mathrm{s}$ , 水中的声速约为 $1470 \mathrm{~m} / \mathrm{s}$ , 假设水是充满了微小气泡的混合物, 微小气泡仅占总体积的 $1 \%$ (忽略由气泡引起的混合物的密度和纯水的密度之间的差异), 求混合物的压缩系数 $k$ , 再求混合物中的声速 $v$ 值, 并与纯水或空气中的声速 $v$ 值相比较.
+\end{problem}
+\begin{solution}
+(1) 设流体密度为 $\rho$，压缩系数定义为 $k = -\frac{1}{V}\frac{\dd V}{\dd p}$，即压强增量与体应变的线性关系为 $\Delta p = -\frac{1}{k}\frac{\Delta V}{V}$。
+
+考虑沿传播方向（$x$ 轴）截面积为 $S$、平衡厚度为 $\dd x$ 的柱形流体微元。声波传播时，其两端分别发生纵向位移 $y(x, t)$ 与 $y(x+\dd x, t)$，故体应变为
+\[
+\frac{\Delta V}{V} = \frac{S\bigl[y(x+\dd x, t) - y(x, t)\bigr]}{S\,\dd x} = \frac{\partial y}{\partial x}.
+\]
+因此附加压强为 $\Delta p = -\frac{1}{k}\frac{\partial y}{\partial x}$。该流体微元在 $x$ 方向所受净力为
+\[
+\dd F = \bigl[\Delta p(x) - \Delta p(x+\dd x)\bigr]S = -\frac{\partial(\Delta p)}{\partial x}S\,\dd x = \frac{1}{k}\frac{\partial^2 y}{\partial x^2}S\,\dd x.
+\]
+由牛顿第二定律 $\rho S\,\dd x\frac{\partial^2 y}{\partial t^2} = \dd F$，约去 $S\,\dd x$ 得一维声波方程：
+\[
+\frac{\partial^2 y}{\partial t^2} = \frac{1}{k\rho}\frac{\partial^2 y}{\partial x^2}.
+\]
+由此即得声波速度公式：
+\[
+\boxed{v = \frac{1}{\sqrt{k\rho}}}.
+\]
+
+(2) 设总体积 $V = V_1 + V_2$，其中气泡占 $V_1 = 0.01V$，纯水占 $V_2 = 0.99V$。压强变化 $\dd p$ 时，总体积变化 $\dd V = \dd V_1 + \dd V_2$，故混合物的等效压缩系数为
+\[
+k = -\frac{1}{V}\frac{\dd V_1 + \dd V_2}{\dd p} = \frac{V_1}{V}\left(-\frac{1}{V_1}\frac{\dd V_1}{\dd p}\right) + \frac{V_2}{V}\left(-\frac{1}{V_2}\frac{\dd V_2}{\dd p}\right) = 0.01k_1 + 0.99k_2.
+\]
+已知 $k_1 = 15000k_2$，故
+\[
+\boxed{k = (0.01\times 15000 + 0.99\times 1)k_2 = 151k_2}.
+\]
+忽略气泡引起的密度变化（$\rho \approx \rho_{\text{水}}$），混合物中的声速为
+\[
+v = \frac{1}{\sqrt{k\rho}} = \frac{1}{\sqrt{151k_2\rho_{\text{水}}}} = \frac{v_{\text{水}}}{\sqrt{151}} = \frac{1470}{\sqrt{151}} \approx \boxed{120\mathrm{~m/s}}.
+\]
+可见，仅含 $1\%$ 微小气泡的水，其声速不仅远小于纯水中的声速（$1470\mathrm{~m/s}$），甚至比标准状态下空气中的声速（$330\mathrm{~m/s}$）还要小得多。
+
+\textbf{注：}原题干中定义式 $k = -\frac{1}{\gamma}\frac{\dd V}{\dd p}$ 存在 OCR 识别笔误，正确应为 $k = -\frac{1}{V}\frac{\dd V}{\dd p}$。
+\end{solution}
+
+
+
+\begin{problem}{3.3.11}
+(1) 写出在弦中传播基波的频率与弦的物理性质、几何性质的关系；
+
+(2) 从牛顿运动定律出发, 分析一小段弦所发生的变化导出上述关系.
+\end{problem}
+\begin{solution}
+(1) 长度为 $l$、张力为 $T$、线密度为 $\eta$ 的两端固定弦线中传播的基波频率为
+\[
+\boxed{\nu = \frac{1}{2l}\sqrt{\frac{T}{\eta}}}.
+\]
+
+(2) 考虑弦线上 $x \sim x + \dd x$ 之间的一小段微元，设其在微小横振动下偏离平衡位置 $y(x, t)$，左右两端切线与水平方向的倾角分别为 $\theta_1$、$\theta_2$，张力大小分别为 $T_1$、$T_2$。忽略重力，在小振幅条件下 $\cos\theta_1 \approx \cos\theta_2 \approx 1$，水平方向合力近似为零，故
+\[
+T_1\cos\theta_1 = T_2\cos\theta_2 \approx T.
+\]
+竖直方向（$y$ 方向）合力为
+\[
+\begin{aligned}
+F_y &= T_2\sin\theta_2 - T_1\sin\theta_1 = T(\tan\theta_2 - \tan\theta_1) \\
+&= T\left[\left.\frac{\partial y}{\partial x}\right|_{x+\dd x} - \left.\frac{\partial y}{\partial x}\right|_x\right] \approx T\frac{\partial^2 y}{\partial x^2}\,\dd x.
+\end{aligned}
+\]
+由牛顿第二定律 $\eta\,\dd x\frac{\partial^2 y}{\partial t^2} = F_y$，约去 $\dd x$ 得弦振动方程：
+\[
+\frac{\partial^2 y}{\partial t^2} = \frac{T}{\eta}\frac{\partial^2 y}{\partial x^2}.
+\]
+由此可知弦中横波的波速为 $v = \sqrt{\frac{T}{\eta}}$。对于两端固定的长为 $l$ 的弦，基波驻波两端为波节、中点为波腹，故基波波长 $\lambda = 2l$。由 $v = \lambda\nu$ 即得基波频率：
+\[
+\nu = \frac{v}{\lambda} = \frac{1}{2l}\sqrt{\frac{T}{\eta}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.12}
+声音在气体中的速度由下式计算: $v = \sqrt{\text{绝热体积模量/密度}}$ .
+
+(1) 证明此公式的量纲是对的；
+
+(2) 此公式隐含着认为声音在空气中的传播是准静态过程,但从另一方面,在空气分子的方均根速率大致为 500m/s 的温度下,空气中的声速大致为 340m/s,那么这种过程为什么能够是准静态的?
+\end{problem}
+\begin{solution}
+(1) 体积模量的定义为 $K = -V\frac{\dd p}{\dd V}$。在理想气体准静态绝热过程中，$pV^\gamma = \text{常量}$，求微分得 $K = \gamma p$，其中 $\gamma$ 为无量纲比热容比。因此 $K$ 与压强 $p$ 具有相同量纲：
+\[
+[K] = [p] = \frac{\mathrm{MLT^{-2}}}{\mathrm{L^2}} = \mathrm{ML^{-1}T^{-2}}.
+\]
+又密度量纲为 $[\rho] = \mathrm{ML^{-3}}$，故
+\[
+\left[\sqrt{\frac{K}{\rho}}\right] = \left(\frac{\mathrm{ML^{-1}T^{-2}}}{\mathrm{ML^{-3}}}\right)^{1/2} = \left(\mathrm{L^2 T^{-2}}\right)^{1/2} = \mathrm{LT^{-1}} = [v].
+\]
+公式量纲正确。
+
+(2) 判断一个过程能否近似视为准静态过程，关键是比较系统局部恢复热动平衡所需的\textbf{弛豫时间} $\tau$ 与外界宏观状态变化的特征时间（即声波周期 $T$）。
+
+尽管声速（$\sim 340\mathrm{~m/s}$）与分子热运动的方均根速率（$\sim 500\mathrm{~m/s}$）属于同一数量级，但气体分子的弛豫时间 $\tau$ 由两次碰撞之间的平均自由时间决定：在常温常压下，空气分子平均自由程 $\bar{\lambda} \sim 10^{-7}\mathrm{~m}$，故弛豫时间 $\tau \sim \bar{\lambda}/\bar{v} \sim 2\times 10^{-10}\mathrm{~s}$。而人耳可听声波的频率上限约为 $20\mathrm{~kHz}$，其最短周期也有 $T = 5\times 10^{-5}\mathrm{~s}$（对应波长约 $1.7\times 10^{-2}\mathrm{~m} \gg \bar{\lambda}$）。在一个声波周期内，每个分子已发生约 $10^5$ 次碰撞，完全满足 $\tau \ll T$。因此在宏观测度（远大于分子平均自由程、远小于波长）的小体积元内，气体在声波传播过程中始终近似处于局部热动平衡态，从而可以按准静态绝热过程处理。
+\end{solution}
+
+
+
+\begin{problem}{3.3.13}
+若有下述两列波在介质中传播：
+
+\[
+y _ {1} = A \sin (5 x - 1 0 t), y _ {2} = A \sin (4 x - 9 t)
+\]
+
+式中 x、y 以米为单位，t 以秒为单位。
+
+(1) 写出合成波的方程；
+
+(2) 求群速度 $v_{g}$ ;
+
+(3) 求出合成波中振幅为零的两相邻点间的距离；
+
+(4) 说明此介质是否是色散介质,说明理由.
+\end{problem}
+\begin{solution}
+(1) 利用和差化积公式 $\sin\alpha + \sin\beta = 2\sin\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2}$，合成波方程为
+\[
+y = y_1 + y_2 = A\sin(5x - 10t) + A\sin(4x - 9t) = \boxed{2A\cos\left[\frac{1}{2}(x - t)\right]\sin\left[\frac{1}{2}(9x - 19t)\right]}.
+\]
+
+(2) 合成波的振幅包络因子为 $2A\cos\left[\frac{1}{2}(x - t)\right]$，令其相位 $\frac{1}{2}(x - t) = \text{常量}$，得群速度为
+\[
+v_g = \frac{\dd x}{\dd t} = \boxed{1\mathrm{~m/s}}\ (\text{也可由 } \frac{\Delta\omega}{\Delta k} = \frac{10-9}{5-4} = 1\mathrm{~m/s}\text{ 得到}).
+\]
+
+(3) 同一时刻 $t$，振幅为零的点满足 $\cos\left[\frac{1}{2}(x - t)\right] = 0$，即
+\[
+\frac{1}{2}(x_n - t) = \frac{\pi}{2} + n\pi \qquad (n \in \mathbb{Z}).
+\]
+相邻两点对应的 $n$ 相差 $1$，故其距离为
+\[
+\frac{1}{2}(x_{n+1} - x_n) = \pi \implies \Delta x = \boxed{2\pi\mathrm{~m}}.
+\]
+
+(4) \textbf{此介质是色散介质。}因为组成合成波的两列不同频率简谐波具有不同的相速度：
+\[
+v_1 = \frac{\omega_1}{k_1} = \frac{10}{5} = 2\mathrm{~m/s}, \qquad v_2 = \frac{\omega_2}{k_2} = \frac{9}{4} = 2.25\mathrm{~m/s},
+\]
+即 $v_1 \neq v_2$（且群速度 $v_g = 1\mathrm{~m/s}$ 也不等于相速度），合成波形随时间不断变化。
+\end{solution}
+
+
+
+\begin{problem}{3.3.14}
+两个不同的音叉在完全相同的两段长绳上产生稳定的简谐波, 振幅 $A_{1} = 2A_{2}$ , 波长 $\lambda_{1} = \frac{1}{2}\lambda_{2}$ . 设绳子除了与音叉交换能量外, 不与其他物体交换能量. 求两音叉给予绳子的平均功率之比.
+\end{problem}
+\begin{solution}
+简谐波沿弦线传播的平均功率为
+\[
+\overline{P} = \frac{1}{2}\eta\omega^2 A^2 v,
+\]
+其中 $\eta$ 为弦的线密度，$v$ 为波速。两段长绳完全相同（且隐含张力相同），故 $\eta$ 与 $v$ 均相同。由 $\omega = 2\pi\nu = \frac{2\pi v}{\lambda}$ 可知 $\frac{\omega_1}{\omega_2} = \frac{\lambda_2}{\lambda_1} = 2$。又已知 $\frac{A_1}{A_2} = 2$，故两音叉给予绳子的平均功率之比为
+\[
+\frac{\overline{P}_1}{\overline{P}_2} = \left(\frac{\omega_1}{\omega_2}\right)^2\left(\frac{A_1}{A_2}\right)^2 = \left(\frac{\lambda_2}{\lambda_1}\right)^2\left(\frac{A_1}{A_2}\right)^2 = 2^2\times 2^2 = \boxed{16}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.15}
+一正弦式空气波沿直径为 0.14m 的圆柱形管子的轴向传播, 波的强度为 $9.0 \times 10^{-3} J/m^{2} \cdot s$ , 频率为 300Hz, 波速为 300m/s, 求:
+
+(1) 波中平均能量密度和最大能量密度；
+
+(2) 每两个相邻质元同振动相位面间的区域中含有的机械能.
+\end{problem}
+\begin{solution}
+(1) 已知波强 $I = 9.0\times 10^{-3}\mathrm{~W/m^2}$，波速 $v = 300\mathrm{~m/s}$。由 $I = \bar{\varepsilon}v$ 得平均能量密度：
+\[
+\bar{\varepsilon} = \frac{I}{v} = \frac{9.0\times 10^{-3}}{300} = \boxed{3.0\times 10^{-5}\mathrm{~J/m^3}}.
+\]
+对于行进的平面简谐波，能量密度在 $0$ 与 $2\bar{\varepsilon}$ 之间随 $\sin^2[\omega(t-x/v)]$ 变化，故最大能量密度为
+\[
+\varepsilon_{\max} = 2\bar{\varepsilon} = \boxed{6.0\times 10^{-5}\mathrm{~J/m^3}}.
+\]
+
+(2) 相邻两个同相位面间的距离等于一个波长：
+\[
+\lambda = \frac{v}{\nu} = \frac{300}{300} = 1.0\mathrm{~m}.
+\]
+该圆柱形区域的体积为 $V = \frac{1}{4}\pi d^2\lambda$，其中 $d = 0.14\mathrm{~m}$。因该区域恰好覆盖完整的一个空间周期，其内含有的机械能为
+\[
+E = \bar{\varepsilon}V = 3.0\times 10^{-5}\times\frac{1}{4}\pi\times (0.14)^2\times 1.0 \approx \boxed{4.62\times 10^{-7}\mathrm{~J}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.16}
+一波源以 $3.5 \times 10^{4} \mathrm{~W}$ 的功率发射球面电磁波，在某处测得该波的平均能量密度为 $7.8 \times 10^{-15} \mathrm{~J} / \mathrm{m}^{3}$ . 求该处离波源的距离. 电磁波的传播速度为 $3.0 \times 10^{8} \mathrm{~m} / \mathrm{s}$ .
+\end{problem}
+\begin{solution}
+无吸收均匀介质中，各向同性点波源发射的球面波总功率通过半径为 $r$ 的球面时满足能量守恒：
+\[
+\overline{P} = 4\pi r^2 I(r) = 4\pi r^2\bar{\varepsilon}(r)v.
+\]
+解出距离 $r$ 并代入 $\overline{P} = 3.5\times 10^4\mathrm{~W}$、$\bar{\varepsilon} = 7.8\times 10^{-15}\mathrm{~J/m^3}$、$v = 3.0\times 10^8\mathrm{~m/s}$：
+\[
+r = \sqrt{\frac{\overline{P}}{4\pi\bar{\varepsilon}v}} = \sqrt{\frac{3.5\times 10^4}{4\pi\times 7.8\times 10^{-15}\times 3.0\times 10^8}} \approx \boxed{3.45\times 10^4\mathrm{~m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.3.17}
+两列平面简谐波
+
+\[
+\begin{array}{r l} & y _ {1} = A _ {1} \cos \left[ \omega_ {1} \left(t - \frac {x}{v}\right) + \alpha_ {1} \right] \\ & y _ {2} = A _ {2} \cos \left[ \omega_ {2} \left(t - \frac {x}{v}\right) + \alpha_ {2} \right] \end{array}
+\]
+
+同时在同一介质中传播,分别讨论 $\omega_{1}\neq\omega_{2}$ 及 $\omega_{1}=\omega_{2}$ 两种情况下波强是否等于两波分别单独传播时的波强之和.
+\end{problem}
+\begin{solution}
+合成波为 $y = y_1 + y_2$，其质元振动速度为
+\[
+\frac{\partial y}{\partial t} = -A_1\omega_1\sin\Phi_1 - A_2\omega_2\sin\Phi_2,
+\]
+其中 $\Phi_i = \omega_i\left(t - \frac{x}{v}\right) + \alpha_i$（$i=1,2$）。平方后利用降幂与积化和差公式：
+\[
+\begin{aligned}
+\left(\frac{\partial y}{\partial t}\right)^2 &= \frac{1}{2}A_1^2\omega_1^2(1 - \cos 2\Phi_1) + \frac{1}{2}A_2^2\omega_2^2(1 - \cos 2\Phi_2) \\
+&\quad + A_1 A_2\omega_1\omega_2\bigl[\cos(\Phi_1 - \Phi_2) - \cos(\Phi_1 + \Phi_2)\bigr].
+\end{aligned}
+\]
+对同向传播的平面简谐波，动能密度与势能密度处处相等，故瞬时总能量密度 $\varepsilon = \rho\left(\frac{\partial y}{\partial t}\right)^2$。对足够长的时间 $\tau$（例如当 $\omega_1, \omega_2$ 可公度时取 $T_1, T_2$ 的最小公倍数）求时间平均：
+\[
+\bar{\varepsilon} = \frac{\rho}{\tau}\int_0^\tau \left(\frac{\partial y}{\partial t}\right)^2\,\dd t, \qquad I = \bar{\varepsilon}v.
+\]
+注意单个分波的波强为 $I_i = \frac{1}{2}\rho A_i^2\omega_i^2 v$（$i=1,2$）。下面分两种情况讨论：
+
+\textbf{情况一：$\omega_1 \neq \omega_2$。}此时 $\cos 2\Phi_1$、$\cos 2\Phi_2$、$\cos(\Phi_1 + \Phi_2)$ 及 $\cos(\Phi_1 - \Phi_2)$ 均为随时间振荡的简谐项，其长时间平均值为零。因此
+\[
+\bar{\varepsilon} = \frac{1}{2}\rho A_1^2\omega_1^2 + \frac{1}{2}\rho A_2^2\omega_2^2, \qquad \boxed{I = I_1 + I_2}.
+\]
+即合波强\textbf{等于}两波分别单独传播时的波强之和。
+
+\textbf{情况二：$\omega_1 = \omega_2 = \omega$。}此时前三个余弦项的时间平均值仍为零，但交叉项中的相位差 $\Phi_1 - \Phi_2 = \alpha_1 - \alpha_2$ 与时间无关，其平均值为常数 $\cos(\alpha_1 - \alpha_2)$。因此
+\[
+\bar{\varepsilon} = \frac{1}{2}\rho A_1^2\omega^2 + \frac{1}{2}\rho A_2^2\omega^2 + \rho A_1 A_2\omega^2\cos(\alpha_1 - \alpha_2),
+\]
+\[
+\boxed{I = I_1 + I_2 + \rho A_1 A_2\omega^2 v\cos(\alpha_1 - \alpha_2) = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos(\alpha_1 - \alpha_2)}.
+\]
+除 $\alpha_1 - \alpha_2 = \left(k + \frac{1}{2}\right)\pi$（$k\in\mathbb{Z}$）的特殊情况外，由于出现干涉项 $2\sqrt{I_1 I_2}\cos(\alpha_1 - \alpha_2)$，合波强一般\textbf{不等于}两波单独传播时的波强之和。
+
+\textbf{注：}原书解中干涉项漏印了介质密度因子 $\rho$，正确式应包含 $\rho$（即 $\rho A_1 A_2\omega^2 v\cos(\alpha_1 - \alpha_2) = 2\sqrt{I_1 I_2}\cos(\alpha_1 - \alpha_2)$）。此外源 OCR 文本在公式推导中有一行乱码，已完全重推清洗。
+\end{solution}
+
+
+
+\section{边界效应和干涉}
+
+\begin{problem}{3.4.1}
+设反射波的振动方向仍保持入射波的振动方向, 若介质的杨氏模量值为切变模量值的 3 倍, 试用惠更斯原理求出一列纵波的反射波是一列横波的入射角以及一列在入射面内振动的横波的反射波为一列纵波的入射角, (不考虑这样的入射波、反射波能否遵从波的叠加原理的问题).
+\end{problem}
+\begin{solution}
+设介质密度为 $\rho$，杨氏模量为 $Y$，切变模量为 $N$。题设 $Y = 3N$，且按本题所取纵波、横波波速关系 $v_l = \sqrt{\frac{Y}{\rho}}$、$v_t = \sqrt{\frac{N}{\rho}}$，有
+\[
+\frac{v_l}{v_t} = \sqrt{\frac{Y}{N}} = \sqrt{3} \implies v_l = \sqrt{3}\,v_t.
+\]
+按题设要求，反射波保持入射波的振动方向：
+\begin{itemize}
+\item 纵波振动方向平行于波线，横波（在入射面内振动）振动方向垂直于波线。
+\item 若纵波反射为横波（或横波反射为纵波）而振动方向不变，则\textbf{入射线与反射线必须相互垂直}，即入射角 $i$ 与反射角 $r$ 满足
+\[
+i + r = 90^\circ.
+\]
+\end{itemize}
+由惠更斯原理推导反射定律（考虑时间 $\Delta t$ 内入射波前与反射子波包迹构成的直角三角形）：
+\begin{itemize}
+\item 对纵波入射、横波反射：入射波在 $\Delta t$ 内走过距离 $v_l\Delta t$，反射子波在 $\Delta t$ 内走过半径 $v_t\Delta t$，设界面截段长为 $AC$，则
+\[
+\sin i = \frac{v_l\Delta t}{AC}, \qquad \sin r = \frac{v_t\Delta t}{AC} \implies \frac{\sin i}{\sin r} = \frac{v_l}{v_t} = \sqrt{3}.
+\]
+代入 $r = 90^\circ - i$（即 $\sin r = \cos i$），得
+\[
+\tan i = \sqrt{3} \implies \boxed{i = 60^\circ}.
+\]
+\item 对入射面内振动的横波入射、纵波反射：同理有
+\[
+\frac{\sin i}{\sin r} = \frac{v_t}{v_l} = \frac{1}{\sqrt{3}}.
+\]
+代入 $r = 90^\circ - i$，得
+\[
+\tan i = \frac{1}{\sqrt{3}} \implies \boxed{i = 30^\circ}.
+\]
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{3.4.2}
+有一稀奇的现象,当风从声源向观察者吹时,人们偶而听到来自远方的声音,惊人的清楚.
+
+(1) 说明这个现象不能用“随风而来”来解释, 即均匀的风速不能说明这个现象;
+
+(2) 吹遍地面的风, 有一垂直的速度梯度, 在地面附近可近似表示为 $v = ky^2$ , 这里 $y$ 是离地面的高度, $k$ 是常数. 对于给定的 $k$ 值和声速 $v_{s}$ , 计算顺风时出现声强最大增强处离声源的距离 $s$ ;
+
+提示: 可以假定声波线遵循下列轨道: $y = h \sin \frac{\pi x}{s}$ .
+
+（3）人们还注意到，甚至在无风时，声音在湖面上传播也有增强现象。在这种情况下，将发生什么？
+\end{problem}
+\begin{solution}
+(1) 如果声音只是“随风而来”，即空气以均匀速度整体平动，那么声波各处的波速均相同，波线仍为直线（仅发生整体平移）。在这种情况下，沿风向传播的声音在风所经过的各处都会随距离均匀减弱，不可能出现在远处某处声音特别清楚、而比该处稍近或稍远反而较弱的现象。
+
+这一现象实际上是由声波在非均匀（存在速度梯度或温度梯度）介质中的连续折射引起的。当风速随高度增大时，声波波前上部相对于地面的波速大于下部，由惠更斯原理可知波线会向下弯曲：从声源斜向上发出的声波先远离地面，达到某一最高点后又弯回地面，在远处某一区域重新会聚，从而使该处的声强显著增强。
+
+(2) 设无风时（即 $y=0$ 地面处）的声速为 $v_{\mathrm{s}}$，在高度 $y$ 处沿 $x$ 方向的风速为 $v = ky^2$。设波线与竖直方向（$y$ 轴）的夹角（即入射角）为 $\theta$。考虑高度从 $y$ 变为 $y+\dd y$ 的薄空气层，波线沿波法线方向在静止参考系中的有效波速为 $v_{\mathrm{s}} + v\sin\theta$（其中 $v_{\mathrm{s}}$ 为相对于空气的声速，$v\sin\theta$ 为风速沿波传播方向的分量）。
+
+由折射定律
+\[
+\frac{v_{\mathrm{s}} + v\sin\theta}{v_{\mathrm{s}} + (v + \dd v)\sin(\theta + \dd\theta)} = \frac{\sin\theta}{\sin(\theta + \dd\theta)},
+\]
+展开 $\sin(\theta + \dd\theta) \approx \sin\theta + \cos\theta\,\dd\theta$ 并交叉相乘：
+\[
+\bigl(v_{\mathrm{s}} + v\sin\theta\bigr)\bigl(\sin\theta + \cos\theta\,\dd\theta\bigr) = \bigl[v_{\mathrm{s}} + (v+\dd v)\sin\theta + v\cos\theta\,\dd\theta\bigr]\sin\theta.
+\]
+略去高阶小量并化简，得
+\[
+v_{\mathrm{s}}\cos\theta\,\dd\theta = \sin^2\theta\,\dd v,
+\]
+即
+\[
+\frac{\dd v}{v_{\mathrm{s}}} = \frac{\cos\theta\,\dd\theta}{\sin^2\theta} = \frac{\dd(\sin\theta)}{\sin^2\theta}.
+\]
+将 $v = ky^2$、$\dd v = 2ky\,\dd y$ 代入，并从地面 $(y=0,\;\theta=\theta_0)$ 积分至波线最高点 $(y=h,\;\theta=\frac{\pi}{2})$：
+\[
+\int_{0}^{h} \frac{2ky\,\dd y}{v_{\mathrm{s}}} = \int_{\theta_0}^{\pi/2} \frac{\dd(\sin\theta)}{\sin^2\theta} = \left[-\frac{1}{\sin\theta}\right]_{\theta_0}^{\pi/2},
+\]
+得到
+\[
+\frac{k}{v_{\mathrm{s}}}h^2 = \frac{1}{\sin\theta_0} - 1.
+\]
+根据提示，假定波线轨道为
+\[
+y = h\sin\frac{\pi x}{s},
+\]
+其中 $s$ 为波线重新落回地面时离声源的水平距离。求导得
+\[
+\cot\theta = \frac{\dd y}{\dd x} = \frac{\pi h}{s}\cos\frac{\pi x}{s}.
+\]
+在 $x=0$（$y=0$）处，$\theta=\theta_0$，故
+\[
+\frac{1}{\sin\theta_0} = \sqrt{1 + \cot^2\theta_0} = \sqrt{1 + \left(\frac{\pi h}{s}\right)^2}.
+\]
+代入前面的积分结果，有
+\[
+\frac{k}{v_{\mathrm{s}}}h^2 = \sqrt{1 + \left(\frac{\pi h}{s}\right)^2} - 1.
+\]
+两边加 $1$ 后平方：
+\[
+1 + \frac{2k}{v_{\mathrm{s}}}h^2 + \frac{k^2}{v_{\mathrm{s}}^2}h^4 = 1 + \frac{\pi^2 h^2}{s^2}.
+\]
+消去 $1$ 和 $h^2$（$h > 0$），解得
+\[
+\boxed{s = \frac{\pi v_{\mathrm{s}}}{\sqrt{k(2v_{\mathrm{s}} + kh^2)}} = \frac{\pi v_{\mathrm{s}}}{\sqrt{kv_{\mathrm{s}}(1 + \csc\theta_0)}}}.
+\]
+
+(3) 水的比热容比空气大得多，因此在白天阳光照射下，湖水表面温度低于上方空气温度，即湖面以上一定高度范围内气温随高度递增。由于气体中的声速 $v_{\mathrm{s}} \propto \sqrt{T}$，声速也随高度递增，形成与顺风时类似的正垂直声速梯度。于是声波发生连续折射而向下弯曲，在湖面远处的某些区域出现声音显著增强的现象。而在夜晚，湖水降温慢于空气，湖面气温高于上方空气，声速随高度递减，波线向上弯曲远离湖面，便不会出现这种增强现象。
+\end{solution}
+
+
+
+\begin{problem}{3.4.3}
+当平面简谐波垂直入射于两种介质的界面时,证明:对于没有耗散和吸收的无色散介质,在任何时刻,入射波的波强等于反射波的波强和透射波的波强之和.
+\end{problem}
+\begin{solution}
+以沿 $x$ 轴放置、在 $x=0$ 处连接的两种无色散、无耗散的半无限长均匀介质为例（例如两根在 $x=0$ 处相连、张力均为 $T_0$、线密度分别为 $\eta_1$ 和 $\eta_2$ 的弦线，或截面积均为 $S$ 的弹性介质）。设 $x<0$ 为介质 $1$（波速 $v_1$），$x>0$ 为介质 $2$（波速 $v_2$）。
+
+一列平面简谐波沿 $+x$ 方向从介质 $1$ 垂直入射到界面 $x=0$，设入射波、反射波和透射波的表达式分别为
+\[
+\begin{aligned}
+y_1(x,t) &= A\cos(\omega t - k_1 x), \qquad k_1 = \frac{\omega}{v_1}, \\
+y_1'(x,t) &= B\cos(\omega t + k_1 x + \alpha_1), \\
+y_2(x,t) &= C\cos(\omega t - k_2 x + \alpha_2), \qquad k_2 = \frac{\omega}{v_2}.
+\end{aligned}
+\]
+在界面 $x=0$ 处，由位移连续与作用力（斜率/压强）连续条件（以弦线为例，$T_0$ 连续，故 $\frac{\partial y}{\partial x}$ 连续；一般弹性纵波为 $\rho v^2 \frac{\partial y}{\partial x}$ 连续），有
+\[
+\begin{cases}
+y_1(0,t) + y_1'(0,t) = y_2(0,t), \\[4pt]
+-T_0\left.\dfrac{\partial(y_1 + y_1')}{\partial x}\right|_{x=0} + T_0\left.\dfrac{\partial y_2}{\partial x}\right|_{x=0} = 0.
+\end{cases}
+\]
+若采用复数振幅（或像 3.4.6 中证明 $\sin\alpha_1 = \sin\alpha_2 = 0$，取 $\alpha_1 = \alpha_2 = 0$），在任意时刻 $t$ 均成立，可得
+\[
+\begin{cases}
+A + B = C, \\[4pt]
+-\dfrac{A}{v_1} + \dfrac{B}{v_1} + \dfrac{C}{v_2} = 0.
+\end{cases}
+\]
+联立解得
+\[
+B = \frac{v_2 - v_1}{v_1 + v_2}A, \qquad C = \frac{2v_2}{v_1 + v_2}A.
+\]
+对弦线波，$v_1 = \sqrt{T_0/\eta_1}$、$v_2 = \sqrt{T_0/\eta_2}$，故 $\frac{\eta_2}{\eta_1} = \frac{v_1^2}{v_2^2}$。各波的瞬时波强（单位时间内通过垂直于传播方向单位面积的瞬时能流密度）为：
+\[
+\begin{aligned}
+I_1 &= \rho_1 v_1 \left(\frac{\partial y_1}{\partial t}\right)^2 = \rho_1 v_1 \omega^2 A^2 \sin^2(\omega t - k_1 x), \\
+I_1' &= \rho_1 v_1 \left(\frac{\partial y_1'}{\partial t}\right)^2 = \rho_1 v_1 \omega^2 B^2 \sin^2(\omega t + k_1 x), \\
+I_2 &= \rho_2 v_2 \left(\frac{\partial y_2}{\partial t}\right)^2 = \rho_2 v_2 \omega^2 C^2 \sin^2(\omega t - k_2 x),
+\end{aligned}
+\]
+其中对弦线而言 $\rho_i = \eta_i / S$（截面积 $S$ 相同），即 $\rho_i v_i = \frac{T_0}{S v_i}$。在界面 $x=0$ 处，三个 $\sin^2(\omega t)$ 因子完全相同，因此只需比较 $\rho_1 v_1 A^2$ 与 $\rho_1 v_1 B^2 + \rho_2 v_2 C^2$：
+\[
+\begin{aligned}
+\frac{I_1' + I_2}{I_1}\bigg|_{x=0} &= \frac{B^2}{A^2} + \frac{\rho_2 v_2}{\rho_1 v_1}\frac{C^2}{A^2} = \frac{B^2}{A^2} + \frac{v_1}{v_2}\frac{C^2}{A^2} \\
+&= \frac{(v_2 - v_1)^2}{(v_1 + v_2)^2} + \frac{v_1}{v_2}\frac{4v_2^2}{(v_1 + v_2)^2} \\
+&= \frac{v_2^2 - 2v_1 v_2 + v_1^2 + 4v_1 v_2}{(v_1 + v_2)^2} = \frac{(v_1 + v_2)^2}{(v_1 + v_2)^2} = 1.
+\end{aligned}
+\]
+即在界面处任意时刻均有
+\[
+I_1 = I_1' + I_2.
+\]
+同理，对于一般无色散、无耗散的弹性介质（如平面声波垂直入射，特性阻抗 $Z_i = \rho_i v_i$），界面边界条件给出 $B = \frac{Z_1 - Z_2}{Z_1 + Z_2}A$、$C = \frac{2Z_1}{Z_1 + Z_2}A$（对于位移振幅），同样有
+\[
+\frac{I_1' + I_2}{I_1}\bigg|_{x=0} = \frac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2} + \frac{Z_2}{Z_1}\frac{4Z_1^2}{(Z_1 + Z_2)^2} = \frac{(Z_1 + Z_2)^2}{(Z_1 + Z_2)^2} = 1.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{3.4.4}
+两根连在一起的弦线, 线密度分别为 $\eta_{1}$ 和 $\eta_{2}$ , 设想有一波从弦线 2 向弦线 1 传播, 设入射波方程为
+
+\[
+y _ {2} = A \cos (\omega t - k _ {2} x) \quad (x <   0)
+\]
+
+边界位于 $x = 0$ 处．试分别求出 $\frac{\eta_2}{\eta_1} = \frac{1}{4}$ 和 $\frac{\eta_2}{\eta_1} = 9$ 时的反射波、透射波的数学表达式.
+\end{problem}
+\begin{solution}
+本题中波从弦线 $2$（$x<0$）传向弦线 $1$（$x>0$），与 3.4.3 中介质编号正好对调。设两根弦线的张力均为 $T_0$，则波速 $v_1 = \sqrt{T_0/\eta_1}$，$v_2 = \sqrt{T_0/\eta_2}$。
+
+设反射波和透射波分别为
+\[
+\begin{aligned}
+y_2'(x,t) &= B\cos(\omega t + k_2 x) \qquad (x < 0), \\
+y_1(x,t) &= C\cos(\omega t - k_1 x) \qquad (x > 0),
+\end{aligned}
+\]
+其中 $k_1 = \omega/v_1$，$k_2 = \omega/v_2$。由界面 $x=0$ 处的连续性条件 $y_2 + y_2' = y_1$ 和 $\frac{\partial(y_2+y_2')}{\partial x} = \frac{\partial y_1}{\partial x}$，将 3.4.3 的结果下标 $1,2$ 对调，得
+\[
+\begin{aligned}
+B &= \frac{v_1 - v_2}{v_1 + v_2}A = \frac{\sqrt{\eta_2} - \sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A, \\
+C &= \frac{2v_1}{v_1 + v_2}A = \frac{2\sqrt{\eta_2}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A.
+\end{aligned}
+\]
+
+(1) 当 $\frac{\eta_2}{\eta_1} = \frac{1}{4}$ 时，$\sqrt{\frac{\eta_2}{\eta_1}} = \frac{1}{2}$，代入上式得
+\[
+B = \frac{\frac{1}{2} - 1}{\frac{1}{2} + 1}A = -\frac{1}{3}A, \qquad C = \frac{2 \times \frac{1}{2}}{\frac{1}{2} + 1}A = \frac{2}{3}A.
+\]
+故反射波和透射波为
+\[
+\boxed{y_2' = -\frac{1}{3}A\cos(\omega t + k_2 x) = \frac{1}{3}A\cos(\omega t + k_2 x - \pi), \quad y_1 = \frac{2}{3}A\cos(\omega t - k_1 x)}.
+\]
+
+(2) 当 $\frac{\eta_2}{\eta_1} = 9$ 时，$\sqrt{\frac{\eta_2}{\eta_1}} = 3$，代入上式得
+\[
+B = \frac{3 - 1}{3 + 1}A = \frac{1}{2}A, \qquad C = \frac{2 \times 3}{3 + 1}A = \frac{3}{2}A.
+\]
+故反射波和透射波为
+\[
+\boxed{y_2' = \frac{1}{2}A\cos(\omega t + k_2 x), \quad y_1 = \frac{3}{2}A\cos(\omega t - k_1 x)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.5}
+一列波从线密度为 $\eta_{1}$ 的弦线传向线密度为 $\eta_{2}$ 的弦线，在连接点处反射波和透射波振幅之比 $r$ 、相位关系与 $\eta_{1}, \eta_{2}$ 间有何关系？
+\end{problem}
+\begin{solution}
+由 3.4.3 的结果，波从线密度为 $\eta_1$ 的弦线入射到线密度为 $\eta_2$ 的弦线时，反射波和透射波的带符号振幅分别为
+\[
+B = \frac{v_2 - v_1}{v_1 + v_2}A = \frac{\sqrt{\eta_1} - \sqrt{\eta_2}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A, \qquad C = \frac{2v_2}{v_1 + v_2}A = \frac{2\sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A.
+\]
+因此，连接点处反射波和透射波的振幅（正值）之比为
+\[
+r = \left|\frac{B}{C}\right| = \frac{|\sqrt{\eta_1} - \sqrt{\eta_2}|}{2\sqrt{\eta_1}} = \frac{1}{2}\left|1 - \sqrt{\frac{\eta_2}{\eta_1}}\right|.
+\]
+由于 $C > 0$（透射波与入射波始终同相），反射波与透射波（亦即与入射波）的相位关系由 $B$ 的符号决定：
+
+- 当 $\eta_2 > \eta_1$（从波疏弦射向波密弦）时，$B < 0$，反射波与透射波**相位相反**（相差 $\pi$），且
+\[
+r = \frac{1}{2}\left(\sqrt{\frac{\eta_2}{\eta_1}} - 1\right) \implies \boxed{\frac{\eta_2}{\eta_1} = (1 + 2r)^2}.
+\]
+
+- 当 $\eta_2 < \eta_1$（从波密弦射向波疏弦）时，$B > 0$，反射波与透射波**相位相同**，且
+\[
+r = \frac{1}{2}\left(1 - \sqrt{\frac{\eta_2}{\eta_1}}\right) \implies \boxed{\frac{\eta_2}{\eta_1} = (1 - 2r)^2} \quad \left(0 \leqslant r < \frac{1}{2}\right).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.6}
+平面声波自空气中垂直入射到水面上, 求振幅反射系数 $\frac{B}{A}$ 和振幅透射系数 $\frac{C}{A}$ 
+
+提示:空气和水的体积弹性模量不同,在界面处, $\frac{\partial(y_{1}+y'_{1})}{\partial x}=\frac{\partial y_{2}}{\partial x}$ 的边界条件需作修改.
+\end{problem}
+\begin{solution}
+设空气为介质 $1$（密度 $\rho_1$、体积弹性模量 $K_1$、声速 $v_1 = \sqrt{K_1/\rho_1}$），水为介质 $2$（密度 $\rho_2$、体积弹性模量 $K_2$、声速 $v_2 = \sqrt{K_2/\rho_2}$），分界面位于 $x=0$。
+
+设入射波、反射波和透射波的质元位移方程分别为
+\[
+\begin{aligned}
+y_1(x,t) &= A\cos(\omega t - k_1 x), \\
+y_1'(x,t) &= B\cos(\omega t + k_1 x + \alpha_1), \\
+y_2(x,t) &= C\cos(\omega t - k_2 x + \alpha_2),
+\end{aligned}
+\]
+其中 $k_1 = \omega/v_1$，$k_2 = \omega/v_2$。声压 $p = -K\frac{\partial y}{\partial x}$。
+
+在界面 $x=0$ 处，需满足位移连续和声压连续两个边界条件：
+\[
+\begin{cases}
+y_1 + y_1' = y_2, \\[4pt]
+K_1\dfrac{\partial(y_1 + y_1')}{\partial x} = K_2\dfrac{\partial y_2}{\partial x}.
+\end{cases}
+\]
+将各波表达式代入并展开，比较任意时刻 $t$ 两边 $\cos\omega t$ 和 $\sin\omega t$ 的系数，得
+\[
+\begin{aligned}
+A + B\cos\alpha_1 &= C\cos\alpha_2, \\
+B\sin\alpha_1 &= C\sin\alpha_2, \\
+K_1 k_1 (A - B\cos\alpha_1) &= K_2 k_2 C\cos\alpha_2, \\
+-K_1 k_1 B\sin\alpha_1 &= K_2 k_2 C\sin\alpha_2.
+\end{aligned}
+\]
+将第 $2$、$4$ 式看作关于 $\sin\alpha_1$ 和 $\sin\alpha_2$ 的齐次线性方程组，其系数行列式为
+\[
+\begin{vmatrix}
+B & -C \\
+-K_1 k_1 B & -K_2 k_2 C
+\end{vmatrix} = -(K_1 k_1 + K_2 k_2)BC \neq 0
+\]
+（因反射波、透射波均存在，且 $K_1 k_1 + K_2 k_2 > 0$）。故只有零解 $\sin\alpha_1 = \sin\alpha_2 = 0$。取 $\alpha_1 = \alpha_2 = 0$（允许 $B, C$ 取负值来表示反相），第 $1$、$3$ 式化为
+\[
+\begin{cases}
+A + B = C, \\
+K_1 k_1 (A - B) = K_2 k_2 C.
+\end{cases}
+\]
+联立解得
+\[
+\frac{B}{A} = \frac{K_1 k_1 - K_2 k_2}{K_1 k_1 + K_2 k_2}, \qquad \frac{C}{A} = \frac{2K_1 k_1}{K_1 k_1 + K_2 k_2}.
+\]
+利用 $K_i = \rho_i v_i^2$ 和 $k_i = \frac{\omega}{v_i}$，有 $K_i k_i = \rho_i v_i \omega$，消去公因子 $\omega$ 得位移振幅反射系数和透射系数：
+\[
+\boxed{\frac{B}{A} = \frac{\rho_1 v_1 - \rho_2 v_2}{\rho_1 v_1 + \rho_2 v_2}, \qquad \frac{C}{A} = \frac{2\rho_1 v_1}{\rho_1 v_1 + \rho_2 v_2}}.
+\]
+（由于水的特性阻抗 $\rho_2 v_2 \gg \rho_1 v_1$，故 $B/A \approx -1$，$C/A \ll 1$，几乎发生全反射且反射波位移反相。）
+\end{solution}
+
+
+
+\begin{problem}{3.4.7}
+一长列振幅为 $A$ 的波包, 主要由角频率很接近 $\omega_0$ 的波组成, 它在一根无限长的线密度为 $\eta$ 、张力为 $T$ 的弦上传播. 波包碰到弦上一个质量为 $m$ 的小珠, 设 $mg \ll T$ .
+
+(1) 求透射波振幅；
+
+(2) 在 $m, \omega_{0}$ 很大的极限下，透射波振幅与 $\omega_{0}$ 有何关系？
+\begin{center}
+\input{figures/chapter3/fig_3_4_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 弦上的波满足一维波动方程
+\[
+\frac{\partial^2 y}{\partial t^2} - \frac{T}{\eta}\frac{\partial^2 y}{\partial x^2} = 0,
+\]
+波速 $v = \sqrt{T/\eta}$。由于波包主要由角频率很接近 $\omega_0$ 的波组成，可视为角频率为 $\omega_0$、波数 $k = \frac{\omega_0}{v} = \omega_0\sqrt{\frac{\eta}{T}}$ 的平面简谐波。
+
+取弦线为 $x$ 轴，小珠平衡位置为 $x=0$，波从 $x<0$ 入射。使用复数形式，设 $x<0$ 与 $x>0$ 上的波分别为
+\[
+\begin{aligned}
+y_1(x,t) &= A\mathrm{e}^{\mathrm{i}(kx - \omega_0 t)} + B\mathrm{e}^{-\mathrm{i}(kx + \omega_0 t)} \qquad (x < 0), \\
+y_2(x,t) &= C\mathrm{e}^{\mathrm{i}(kx - \omega_0 t)} \qquad (x > 0),
+\end{aligned}
+\]
+其中 $A$ 为实数，$B, C$ 为复振幅。
+
+在 $x=0$ 处，由弦线连续性 $y_1(0,t) = y_2(0,t)$ 得
+\[
+A + B = C.
+\]
+对小珠应用牛顿第二定律（因 $mg \ll T$，忽略重力；微幅振动下 $\sin\theta \approx \tan\theta = \frac{\partial y}{\partial x}$）：
+\[
+m\left.\frac{\partial^2 y_2}{\partial t^2}\right|_{x=0} = T\left.\frac{\partial y_2}{\partial x}\right|_{x=0} - T\left.\frac{\partial y_1}{\partial x}\right|_{x=0}.
+\]
+代入复数解并消去 $\mathrm{e}^{-\mathrm{i}\omega_0 t}$：
+\[
+-m\omega_0^2 C = \mathrm{i}kT C - \mathrm{i}kT(A - B),
+\]
+整理得
+\[
+A - B = \left(1 + \frac{m\omega_0^2}{\mathrm{i}kT}\right)C.
+\]
+将上式与 $A + B = C$ 相加，得
+\[
+2A = \left(2 + \frac{m\omega_0^2}{\mathrm{i}kT}\right)C \implies C = \frac{2A}{2 - \mathrm{i}\dfrac{m\omega_0^2}{kT}}.
+\]
+取模并代入 $kT = \omega_0\sqrt{\eta T}$，得透射波振幅为
+\[
+\boxed{|C| = \frac{2A}{\sqrt{4 + \left(\dfrac{m\omega_0^2}{kT}\right)^2}} = \frac{2A}{\sqrt{4 + \dfrac{m^2\omega_0^2}{\eta T}}}}.
+\]
+
+(2) 在 $m, \omega_0$ 很大的极限下，即 $\frac{m^2\omega_0^2}{\eta T} \gg 4$ 时，分母中的 $4$ 可以忽略，得
+\[
+\boxed{|C| \approx \frac{2A}{m\omega_0}\sqrt{\eta T}},
+\]
+即透射波振幅与 $\omega_0$ 成反比（频率越高、小珠质量越大，波越难透过，越接近固定端全反射）。
+\end{solution}
+
+
+
+\begin{problem}{3.4.8}
+一列简谐波沿线密度为 $\eta$ 、张力为 $T_0$ 的弦线从右入射，被套在竖直棒上的无质量小环反射，如图3.51所示，环受到的摩擦力的大小与速率成正比，比例系数为 $\gamma$ 。求振幅的反射系数 $\frac{B}{A}$ ，并讨论 $\gamma \to \infty$ 和 $\gamma \to 0$ 的两极限情况。
+\begin{center}
+\input{figures/chapter3/fig_3_4_8_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取弦线平衡位置为 $x$ 轴，小环所在处为 $x=0$，弦线在 $x>0$ 一侧。设波速 $v = \sqrt{T_0/\eta}$，波数 $k = \omega/v$。入射波（沿 $-x$ 方向传播）、反射波（沿 $+x$ 方向传播）及小环的运动分别为
+\[
+\begin{aligned}
+y_1(x,t) &= A\cos\!\left[\omega\!\left(t + \frac{x}{v}\right)\right], \\
+y_1'(x,t) &= B\cos\!\left[\omega\!\left(t - \frac{x}{v}\right) + \alpha_1\right], \\
+y(t) &= C\cos(\omega t + \alpha).
+\end{aligned}
+\]
+在 $x=0$ 处，小环无质量，受右侧弦线的竖直拉力 $T_0\left.\frac{\partial(y_1 + y_1')}{\partial x}\right|_{x=0}$ 与竖直棒的摩擦力 $F_{\mu} = -\gamma\frac{\dd y}{\dd t}$ 作用而平衡，故边界条件为
+\[
+\begin{cases}
+y(t) = y_1(0,t) + y_1'(0,t), \\[4pt]
+T_0\left.\dfrac{\partial(y_1 + y_1')}{\partial x}\right|_{x=0} - \gamma\dfrac{\dd y}{\dd t} = 0.
+\end{cases}
+\]
+代入各表达式，比较任意时刻 $\cos\omega t$ 与 $\sin\omega t$ 的系数：
+- 由第一式得
+\[
+A + B\cos\alpha_1 = C\cos\alpha, \qquad B\sin\alpha_1 = C\sin\alpha.
+\]
+- 由第二式得
+\[
+-\frac{T_0}{v}\omega A\sin\omega t + \frac{T_0}{v}\omega B\sin(\omega t + \alpha_1) = -\gamma\omega C\sin(\omega t + \alpha),
+\]
+消去 $\omega$ 后比较系数：
+\[
+\frac{T_0}{v}(-A + B\cos\alpha_1) = -\gamma C\cos\alpha, \qquad \frac{T_0}{v}B\sin\alpha_1 = -\gamma C\sin\alpha.
+\]
+将含 $\sin\alpha_1, \sin\alpha$ 的两式视为齐次线性方程组，其系数行列式为 $-\left(\frac{T_0}{v} + \gamma\right)BC$。因为 $T_0/v + \gamma > 0$，故必有 $\sin\alpha_1 = \sin\alpha = 0$。取 $\alpha_1 = \alpha = 0$（允许 $B/A$ 取正或负值以反映同相或反相），得到
+\[
+\begin{cases}
+A + B = C, \\[4pt]
+\dfrac{T_0}{v}(B - A) = -\gamma C.
+\end{cases}
+\]
+联立解得
+\[
+\boxed{\frac{B}{A} = \frac{T_0 - \gamma v}{T_0 + \gamma v} = \frac{\sqrt{\eta T_0} - \gamma}{\sqrt{\eta T_0} + \gamma}}, \qquad \frac{C}{A} = \frac{2T_0}{T_0 + \gamma v} = \frac{2\sqrt{\eta T_0}}{\sqrt{\eta T_0} + \gamma}.
+\]
+
+**极限讨论**：
+- 当 $\gamma \to \infty$ 时，$\frac{B}{A} \to -1$（且 $C \to 0$），相当于**固定端**全反射（反射波与入射波反相，有半波损失）。
+- 当 $\gamma \to 0$ 时，$\frac{B}{A} \to 1$（且 $C \to 2A$），相当于**自由端**全反射（反射波与入射波同相，无半波损失）。
+- 特别地，当 $\gamma = \sqrt{\eta T_0}$ 时，$\frac{B}{A} = 0$，达到阻抗匹配，入射波能量全部被小环摩擦耗散，无反射波。
+
+\textbf{注：}原书解答末尾将 $\frac{B}{A}$ 与 $\frac{C}{A}$ 中的 $\gamma v$ 误印为 $\gamma\omega$，且将 $\frac{C}{A}$ 的分子 $2T_0$ 误印为 $2\gamma\omega$；此处已由方程组重新严格解出并订正。
+\end{solution}
+
+
+
+\begin{problem}{3.4.9}
+若上题的小环具有质量 $m$ ，环与竖直棒间无摩擦，有一列角频率为 $\omega$ 的简谐波被小环反射，求振幅的反射系数 $\frac{B}{A}$ 及与入射波的相位差。（设 $mg \ll T_0$ ）.
+\end{problem}
+\begin{solution}
+取弦线平衡位置为 $x$ 轴（弦线位于 $x>0$），小环位于 $x=0$。波速 $v = \sqrt{T_0/\eta}$，波数 $k = \omega/v$。采用复数形式表示从右侧入射的简谐波、反射波以及小环的位移：
+\[
+y_1(x,t) = A\mathrm{e}^{\mathrm{i}(\omega t + kx)}, \qquad y_1'(x,t) = \tilde{B}\mathrm{e}^{\mathrm{i}(\omega t - kx)}, \qquad y(t) = \tilde{C}\mathrm{e}^{\mathrm{i}\omega t},
+\]
+其中 $A$ 为实数，$\tilde{B} = B\mathrm{e}^{\mathrm{i}\varphi}$（$B > 0$）为反射波复振幅，$\varphi$ 为反射波相对入射波的相位差。
+
+在 $x=0$ 处，小环与竖直棒无摩擦且忽略重力（$mg \ll T_0$），边界条件为
+\[
+\begin{cases}
+y(t) = y_1(0,t) + y_1'(0,t), \\[4pt]
+m\ddot{y}(t) = T_0\left.\dfrac{\partial(y_1 + y_1')}{\partial x}\right|_{x=0}.
+\end{cases}
+\]
+代入复数解并消去 $\mathrm{e}^{\mathrm{i}\omega t}$：
+\[
+\begin{cases}
+\tilde{C} = A + \tilde{B}, \\
+-m\omega^2 \tilde{C} = \mathrm{i}kT_0(A - \tilde{B}).
+\end{cases}
+\]
+利用 $kT_0 = \frac{\omega}{v}T_0 = \omega\sqrt{\eta T_0}$，消去 $\tilde{C}$ 并除以 $\omega$：
+\[
+-m\omega(A + \tilde{B}) = \mathrm{i}\sqrt{\eta T_0}(A - \tilde{B}).
+\]
+整理得
+\[
+\bigl(\mathrm{i}\sqrt{\eta T_0} - m\omega\bigr)\tilde{B} = \bigl(\mathrm{i}\sqrt{\eta T_0} + m\omega\bigr)A,
+\]
+因此复振幅反射系数为
+\[
+\frac{\tilde{B}}{A} = \frac{\sqrt{\eta T_0} - \mathrm{i}m\omega}{\sqrt{\eta T_0} + \mathrm{i}m\omega} = \frac{\eta T_0 - m^2\omega^2 - 2\mathrm{i}m\omega\sqrt{\eta T_0}}{\eta T_0 + m^2\omega^2}.
+\]
+由此可得：
+1. **振幅反射系数**：由于分子与分母互为共轭复数，其模为 $1$，即发生全反射：
+\[
+\boxed{\left|\frac{\tilde{B}}{A}\right| = \frac{B}{A} = 1}.
+\]
+2. **反射波与入射波的相位差** $\varphi = \arg(\tilde{B}/A)$：
+\[
+\boxed{\varphi = -2\arctan\!\left(\frac{m\omega}{\sqrt{\eta T_0}}\right)},
+\]
+或等价地表示为
+\[
+\cos\varphi = \frac{\eta T_0 - m^2\omega^2}{\eta T_0 + m^2\omega^2}, \qquad \sin\varphi = -\frac{2m\omega\sqrt{\eta T_0}}{\eta T_0 + m^2\omega^2}.
+\]
+可见当 $m \to 0$ 时，$\varphi \to 0$（自由端同相反射）；当 $m \to \infty$ 时，$\varphi \to -\pi$（固定端反相反射）。
+
+\textbf{注：}若按原书写法令 $\frac{B}{A} = -1$（即将负号吸收进振幅比），则余相位差 $\alpha_1 = \varphi + \pi$ 满足 $\cos\alpha_1 = \frac{m^2\omega^2 - \eta T_0}{m^2\omega^2 + \eta T_0}$、$\tan\alpha_1 = \frac{2m\omega\sqrt{\eta T_0}}{m^2\omega^2 - \eta T_0}$，两者物理结果完全等价。
+\end{solution}
+
+
+
+\begin{problem}{3.4.10}
+线密度为 $\eta$ 的一根长弦处在张力 $T_{0}$ 下，一点质量 m 附着在弦上某一点，从
+
+左边入射一角频率为 $\omega$ 的波沿这弦传播，设 $mg \ll T_{0}$ .
+
+(1) 计算被点质量 m 反射的那部分能量与入射能量之比；
+
+(2) 假定点质量 $m$ 被一线密度为 $\eta' (\gg \eta)$ 、长度 $l = \frac{m}{\eta'}$ 的短弦代替，固定 $m$ 值不变，变 $l$ 和 $\eta', l$ 满足什么条件，上述结果能近似成立？
+\end{problem}
+\begin{solution}
+(1) 取弦线平衡位置为 $x$ 轴，点质量 $m$ 所在处为 $x=0$，波从左侧（$x<0$）向右入射。波速 $v = \sqrt{T_0/\eta}$，波数 $k = \omega/v = \omega\sqrt{\eta/T_0}$。使用复数形式，设
+\[
+\begin{aligned}
+y_1(x,t) &= A\mathrm{e}^{\mathrm{i}(\omega t - kx)}, \qquad & y_1'(x,t) &= \tilde{B}\mathrm{e}^{\mathrm{i}(\omega t + kx)} \quad &(x < 0), \\
+y_2(x,t) &= \tilde{C}\mathrm{e}^{\mathrm{i}(\omega t - kx)} \quad &(x > 0).
+\end{aligned}
+\]
+在 $x=0$ 处，忽略重力（$mg \ll T_0$），位移连续与牛顿第二定律给出
+\[
+\begin{cases}
+A + \tilde{B} = \tilde{C}, \\[4pt]
+m\left.\dfrac{\partial^2 y_2}{\partial t^2}\right|_{x=0} = T_0\left.\dfrac{\partial y_2}{\partial x}\right|_{x=0} - T_0\left.\dfrac{\partial(y_1 + y_1')}{\partial x}\right|_{x=0}.
+\end{cases}
+\]
+代入复数解并消去 $\mathrm{e}^{\mathrm{i}\omega t}$，得
+\[
+-m\omega^2 \tilde{C} = -\mathrm{i}kT_0 \tilde{C} + \mathrm{i}kT_0(A - \tilde{B}).
+\]
+将 $\tilde{C} = A + \tilde{B}$ 代入上式：
+\[
+-m\omega^2(A + \tilde{B}) = -2\mathrm{i}kT_0 \tilde{B} \implies \tilde{B}\bigl(m\omega^2 - 2\mathrm{i}kT_0\bigr) = -m\omega^2 A.
+\]
+故复反射系数为
+\[
+\frac{\tilde{B}}{A} = -\frac{m\omega^2}{m\omega^2 - 2\mathrm{i}kT_0}.
+\]
+由于反射波与入射波在同一介质（同一弦线）中传播，能量之比等于振幅平方之比：
+\[
+\frac{I'}{I} = \left|\frac{\tilde{B}}{A}\right|^2 = \frac{m^2\omega^4}{m^2\omega^4 + 4k^2 T_0^2}.
+\]
+利用 $kT_0 = \frac{\omega}{v}T_0 = \omega\sqrt{\eta T_0}$，化简得
+\[
+\boxed{\frac{I'}{I} = \frac{m^2\omega^2}{m^2\omega^2 + 4\eta T_0}}.
+\]
+
+(2) 当点质量 $m$ 被一线密度为 $\eta' \gg \eta$、长度 $l = m/\eta'$ 的短弦代替时，要使其仍可近似视为集中质量（即短弦各部分近似同相振动，其两端的相位差远小于 $1$），短弦长度 $l$ 必须远小于该段短弦上的波长 $\lambda'$，同时远小于原弦上的波长 $\lambda$：
+\[
+l \ll \lambda = \frac{2\pi}{k} = \frac{2\pi}{\omega}\sqrt{\frac{T_0}{\eta}},
+\]
+更严格地，由于短弦波速 $v' = \sqrt{T_0/\eta'}$ 更小，短弦上的波长 $\lambda' = \frac{2\pi}{\omega}\sqrt{\frac{T_0}{\eta'}} = \frac{2\pi}{\omega}\sqrt{\frac{T_0 l}{m}}$，要求 $k'l \ll 1$ 即
+\[
+l \ll \frac{T_0}{m\omega^2} \quad \text{且} \quad l \ll \frac{2\pi}{\omega}\sqrt{\frac{T_0}{\eta}}.
+\]
+\textbf{注：}原书给出的是 $l \ll \lambda = \frac{2\pi}{\omega}\sqrt{\frac{T_0}{\eta}}$，严格来说短弦内波相位变化小还需满足 $k'l = \omega\sqrt{\frac{ml}{T_0}} \ll 1$。
+\end{solution}
+
+
+
+\begin{problem}{3.4.11}
+一个点质量 $m$ 附在线密度为 $\eta$ 、张力为 $T$ 的无限长的弦上，同时和一个劲度系数为 $k$ 的弹簧相连，并受到一个外加的力 $F(t)$ ，如图3.52所示。点质量运动时，它在弦上产生一个起始波。
+
+(1)求质点的运动微分方程和弦的运动方程；
+
+(2) 若 $F(t)=F_{0}\cos\omega t$ ，求辐射到弦上的平均功率（不考虑瞬变过程）；
+
+(3) 如果没有驱动力, 点质量的振动将衰减掉, 证明它与弦耦合引起的阻尼等同于一个摩擦阻力 $f = -\gamma v$ , 其中 $v$ 是点质量的速度, 求 $\gamma$ 与弦的参数之间的关系.
+\begin{center}
+\input{figures/chapter3/fig_3_4_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 设平衡位置时弦沿 $x$ 轴水平伸展，点质量 $m$ 位于 $x=0$ 处。弦的左右两段 $y_1(x,t)$（$x<0$）与 $y_2(x,t)$（$x>0$）均满足一维波动方程
+\[
+\frac{\partial^2 y_1}{\partial t^2} - v^2\frac{\partial^2 y_1}{\partial x^2} = 0 \quad (x < 0), \qquad \frac{\partial^2 y_2}{\partial t^2} - v^2\frac{\partial^2 y_2}{\partial x^2} = 0 \quad (x > 0),
+\]
+其中波速 $v = \sqrt{T/\eta}$。
+
+在 $x=0$ 处，位移连续：$y_1(0,t) = y_2(0,t) \equiv y(t)$。对点质量 $m$ 应用牛顿第二定律（以平衡位置为原点，弹簧力与重力合力为 $-ky$），得质点的运动微分方程：
+\[
+\boxed{m\frac{\dd^2 y}{\dd t^2} = T\left.\frac{\partial y_2}{\partial x}\right|_{x=0} - T\left.\frac{\partial y_1}{\partial x}\right|_{x=0} - ky + F(t)}.
+\]
+由于波从 $x=0$ 向两侧无限远处辐射（无反射波），弦的运动方程具有行波形式：
+\[
+y_1(x,t) = y\!\left(t + \frac{x}{v}\right) \quad (x \leqslant 0), \qquad y_2(x,t) = y\!\left(t - \frac{x}{v}\right) \quad (x \geqslant 0).
+\]
+
+(3) 先证明等效阻尼关系：由上述行波形式，利用链式法则求偏导得
+\[
+\left.\frac{\partial y_1}{\partial x}\right|_{x=0} = \frac{1}{v}\dot{y}(t), \qquad \left.\frac{\partial y_2}{\partial x}\right|_{x=0} = -\frac{1}{v}\dot{y}(t).
+\]
+因此，左右两段弦对点质量 $m$ 的竖直合力为
+\[
+f = T\left.\frac{\partial y_2}{\partial x}\right|_{x=0} - T\left.\frac{\partial y_1}{\partial x}\right|_{x=0} = -\frac{2T}{v}\dot{y}(t) = -2\sqrt{\eta T}\,\dot{y}(t).
+\]
+这与摩擦阻力 $f = -\gamma\dot{y}$ 的形式完全相同，故等效阻尼系数为
+\[
+\boxed{\gamma = 2\sqrt{\eta T}}.
+\]
+当没有驱动力 $F(t)=0$ 时，质点运动方程化为有阻尼自由振动方程 $m\ddot{y} + 2\sqrt{\eta T}\,\dot{y} + ky = 0$，其振动将不断衰减（能量通过弹性波向弦的两端辐射）。
+
+(2) 当 $F(t) = F_0\cos\omega t$ 时，质点运动方程为标准的受迫振动方程：
+\[
+m\ddot{y} + \gamma\dot{y} + ky = F_0\cos\omega t, \qquad \gamma = 2\sqrt{\eta T}.
+\]
+其稳态解为 $y(t) = A\cos(\omega t - \varphi)$，其中振幅为
+\[
+A = \frac{F_0}{\sqrt{(k - m\omega^2)^2 + \gamma^2\omega^2}} = \frac{F_0}{\sqrt{(k - m\omega^2)^2 + 4\eta T\omega^2}},
+\]
+初相 $\varphi$ 满足 $\tan\varphi = \frac{2\sqrt{\eta T}\,\omega}{k - m\omega^2}$。
+
+瞬时辐射到弦上的功率等于质点克服弦的等效阻尼力 $-f$ 所做的功率：
+\[
+P(t) = \gamma\dot{y}^2 = 2\sqrt{\eta T}\,A^2\omega^2\sin^2(\omega t - \varphi).
+\]
+对一个周期 $T_0 = 2\pi/\omega$ 取平均，由于 $\langle\sin^2(\omega t - \varphi)\rangle = \frac{1}{2}$，得平均辐射功率为
+\[
+\boxed{\bar{P} = \sqrt{\eta T}\,A^2\omega^2 = \frac{\sqrt{\eta T}\,F_0^2\omega^2}{(k - m\omega^2)^2 + 4\eta T\omega^2}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.12}
+由劲度系数为 $k$ 、原长为 $a$ 的非常多相同的弹簧连结的非常长的珠子链，如图3.53所示，每个珠子沿 $x$ 方向做无阻尼振动，除一个珠子质量为 $m_0$ 外，其余的质量均为 $m (> m_0)$ ，不计弹簧质量。
+
+(1)求在远离那个特殊的珠子处传播的波的波矢和角频率之间的关系；
+
+(2) 当一个波矢为 k 的波碰到这个特殊珠子时, 反射概率多大?
+\begin{center}
+\input{figures/chapter3/fig_3_4_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设特殊珠子（质量 $m_0$）编号为 $n=0$，其余珠子（质量 $m$）编号为 $n = \pm 1, \pm 2, \dots$，第 $n$ 个珠子偏离平衡位置的位移为 $x_n(t)$。
+
+(1) 对于远离特殊珠子的普通珠子（$n \neq 0$），它受到左右两根弹簧的弹力，运动方程为
+\[
+m\ddot{x}_n = k(x_{n+1} - x_n) - k(x_n - x_{n-1}) = k(x_{n+1} - 2x_n + x_{n-1}).
+\]
+试解行波 $x_n(t) = A\mathrm{e}^{\mathrm{i}(\omega t - k_w n a)}$（为避免与弹簧劲度系数 $k$ 混淆，这里暂用 $k_w$ 表示波矢，最后再写回 $k$）。代入方程并消去 $A\mathrm{e}^{\mathrm{i}(\omega t - k_w n a)}$：
+\[
+-m\omega^2 = k\bigl(\mathrm{e}^{-\mathrm{i}k_w a} - 2 + \mathrm{e}^{\mathrm{i}k_w a}\bigr) = 2k(\cos k_w a - 1) = -4k\sin^2\!\left(\frac{k_w a}{2}\right).
+\]
+因此色散关系为（将波矢记回题目中的 $k$，劲度系数记为 $K$，或直接用绝对表述）：
+\[
+\boxed{\omega^2 = \frac{2K}{m}(1 - \cos ka) = \frac{4K}{m}\sin^2\!\left(\frac{ka}{2}\right)}, \qquad \omega = 2\sqrt{\frac{K}{m}}\left|\sin\!\left(\frac{ka}{2}\right)\right|,
+\]
+其中 $K$ 为题中弹簧的劲度系数。
+
+(2) 设一列角频率为 $\omega$、波矢为 $k$ 的波从左侧（$n < 0$）入射到特殊珠子 $n=0$，产生反射波和透射波：
+\[
+x_n(t) = \begin{cases}
+A\mathrm{e}^{\mathrm{i}(\omega t - kna)} + B\mathrm{e}^{\mathrm{i}(\omega t + kna)}, & n \leqslant 0, \\
+C\mathrm{e}^{\mathrm{i}(\omega t - kna)}, & n \geqslant 0.
+\end{cases}
+\]
+在 $n=0$ 处，由位移一致条件得
+\[
+A + B = C.
+\]
+对特殊珠子 $n=0$ 列写运动方程：
+\[
+m_0\ddot{x}_0 = K(x_1 - 2x_0 + x_{-1}).
+\]
+代入 $x_0 = C\mathrm{e}^{\mathrm{i}\omega t}$、$x_1 = C\mathrm{e}^{\mathrm{i}(\omega t - ka)}$、$x_{-1} = \bigl(A\mathrm{e}^{\mathrm{i}ka} + B\mathrm{e}^{-\mathrm{i}ka}\bigr)\mathrm{e}^{\mathrm{i}\omega t}$，消去 $\mathrm{e}^{\mathrm{i}\omega t}$：
+\[
+-m_0\omega^2 C = K\bigl(C\mathrm{e}^{-\mathrm{i}ka} - 2C + A\mathrm{e}^{\mathrm{i}ka} + B\mathrm{e}^{-\mathrm{i}ka}\bigr).
+\]
+将 $C = A + B$ 代入右边并化简：
+\[
+\begin{aligned}
+-m_0\omega^2(A+B) &= K\bigl[A(\mathrm{e}^{\mathrm{i}ka} + \mathrm{e}^{-\mathrm{i}ka} - 2) + B(2\mathrm{e}^{-\mathrm{i}ka} - 2)\bigr] \\
+&= K\bigl[-2A(1 - \cos ka) - 2B(1 - \mathrm{e}^{-\mathrm{i}ka})\bigr].
+\end{aligned}
+\]
+利用色散关系 $\omega^2 = \frac{2K}{m}(1 - \cos ka)$ 代入左边，两边同除以 $-2K$：
+\[
+\frac{m_0}{m}(1 - \cos ka)(A + B) = A(1 - \cos ka) + B(1 - \mathrm{e}^{-\mathrm{i}ka}).
+\]
+整理求解 $\frac{B}{A}$：
+\[
+\frac{B}{A} = \frac{(m_0 - m)(1 - \cos ka)}{m(1 - \mathrm{e}^{-\mathrm{i}ka}) - m_0(1 - \cos ka)} = \frac{(m_0 - m)(1 - \cos ka)}{(m - m_0)(1 - \cos ka) + \mathrm{i}m\sin ka}.
+\]
+因此反射概率（反射能流与入射能流之比）为
+\[
+\boxed{R = \left|\frac{B}{A}\right|^2 = \frac{(m - m_0)^2(1 - \cos ka)^2}{(m - m_0)^2(1 - \cos ka)^2 + m^2\sin^2 ka} = \frac{(m - m_0)^2\tan^2(ka/2)}{m^2 + (m - m_0)^2\tan^2(ka/2)}}.
+\]
+（当 $m_0 = m$ 时 $R = 0$，无反射；当波从右方入射时，由对称性得相同的反射概率。）
+\end{solution}
+
+
+
+\begin{problem}{3.4.13}
+一质量为 $m$ 、原长为 $l$ 的弹簧, 其劲度系数为 $k$ . 弹簧的一端固定, 另一端系一质量为 $M$ 的物体, 水平放置. $M$ 在光滑的水平面上运动.
+
+(1) 导出该系统纵向振动的波动方程；
+
+(2) 求出作为 $m$ 的函数的最小简正频率。这里 $M$ 和 $k$ 都是有限的，且 $m \ll M$ 。
+\end{problem}
+\begin{solution}
+(1) 取弹簧固定端为原点 $x=0$，平衡位置时弹簧沿 $x$ 轴伸展至 $x=l$（$M$ 位于此处）。设平衡位置在 $x$ 处的弹簧微元 $[x,\,x+\dd x]$ 在 $t$ 时刻的纵向位移为 $u(x,t)$。
+
+弹簧的线密度为 $\eta = m/l$，胡克定律给出的局部张力（纵向弹性力）为
+\[
+F(x,t) = kl\frac{\partial u}{\partial x}.
+\]
+对微元 $[x,\,x+\dd x]$ 应用牛顿第二定律：
+\[
+\eta\,\dd x\,\frac{\partial^2 u}{\partial t^2} = F(x+\dd x,t) - F(x,t) = kl\frac{\partial^2 u}{\partial x^2}\,\dd x.
+\]
+故该系统纵向振动的波动方程为
+\[
+\boxed{\frac{\partial^2 u}{\partial t^2} - v^2\frac{\partial^2 u}{\partial x^2} = 0, \qquad v = \sqrt{\frac{kl}{\eta}} = l\sqrt{\frac{k}{m}}}.
+\]
+边界条件为：
+- 固定端 $x=0$ 处：$u(0,t) = 0$；
+- 连接物体 $M$ 的 $x=l$ 处：物体受弹簧力 $-F(l,t) = -kl\left.\frac{\partial u}{\partial x}\right|_{x=l}$，故
+\[
+M\left.\frac{\partial^2 u}{\partial t^2}\right|_{x=l} = -kl\left.\frac{\partial u}{\partial x}\right|_{x=l}.
+\]
+
+(2) 设简正模解为 $u(x,t) = X(x)\cos(\omega t + \varphi)$。代入波动方程得 $X'' + \frac{\omega^2}{v^2}X = 0$。由 $X(0)=0$ 得
+\[
+X(x) = A\sin\!\left(\frac{\omega x}{v}\right).
+\]
+代入 $x=l$ 处的边界条件：
+\[
+-M\omega^2 \sin\!\left(\frac{\omega l}{v}\right) = -kl\frac{\omega}{v}\cos\!\left(\frac{\omega l}{v}\right).
+\]
+利用 $v^2 = kl^2/m$（即 $\frac{kl}{v} = \frac{mv}{l}$），整理得特征（超越）方程：
+\[
+\frac{\omega l}{v}\tan\!\left(\frac{\omega l}{v}\right) = \frac{m}{M}.
+\]
+令 $\xi = \frac{\omega_1 l}{v}$ 为最小正根。因 $m \ll M$，有 $\xi \ll 1$。将 $\tan\xi$ 作泰勒展开至 $\xi^3$ 项：
+\[
+\tan\xi = \xi + \frac{1}{3}\xi^3 + O(\xi^5).
+\]
+代入特征方程：
+\[
+\xi^2 + \frac{1}{3}\xi^4 \approx \frac{m}{M}.
+\]
+视其为关于 $r = \xi^2$ 的二次方程 $r^2 + 3r - \frac{3m}{M} = 0$，取正根并展开至 $\left(\frac{m}{M}\right)^2$ 阶：
+\[
+r = \frac{3}{2}\left(\sqrt{1 + \frac{4m}{3M}} - 1\right) \approx \frac{3}{2}\left[\frac{2m}{3M} - \frac{1}{8}\left(\frac{4m}{3M}\right)^2\right] = \frac{m}{M}\left(1 - \frac{m}{3M}\right).
+\]
+因为 $\omega_1^2 = \frac{v^2}{l^2}r = \frac{k}{m}r$，所以
+\[
+\omega_1^2 \approx \frac{k}{M}\left(1 - \frac{m}{3M}\right) \approx \frac{k}{M + \frac{1}{3}m},
+\]
+即最小简正频率为
+\[
+\boxed{\omega_1 \approx \sqrt{\frac{k}{M}\left(1 - \frac{m}{3M}\right)} \approx \sqrt{\frac{k}{M + \frac{1}{3}m}}}.
+\]
+（这正是计入弹簧有效质量 $\frac{1}{3}m$ 后的经典结果。）
+\end{solution}
+
+
+
+\begin{problem}{3.4.14}
+一根无限长的细绳, 线密度为 $\eta$ , 张力为 $T$ . 在 $t = 0$ 时, 绳偏离平衡位置的位移为 $f(x)$ . 初始速度为 $g(x)$ , 求 $t > 0$ 时绳子的运动.
+\end{problem}
+\begin{solution}
+细绳的横振动满足一维波动方程
+\[
+\frac{\partial^2 y}{\partial t^2} - v^2\frac{\partial^2 y}{\partial x^2} = 0, \qquad v = \sqrt{\frac{T}{\eta}},
+\]
+初始条件为 $y(x,0) = f(x)$，$\left.\frac{\partial y}{\partial t}\right|_{t=0} = g(x)$。
+
+该方程的达朗贝尔通解为两列反向传播的行波之和：
+\[
+y(x,t) = f_1(x - vt) + f_2(x + vt),
+\]
+其中 $f_1, f_2$ 为待定的二阶可微函数。代入初始条件：
+\[
+\begin{cases}
+f_1(x) + f_2(x) = f(x), \\
+-v f_1'(x) + v f_2'(x) = g(x).
+\end{cases}
+\]
+将第二式除以 $v$ 后对 $x$ 积分，得
+\[
+-f_1(x) + f_2(x) = \frac{1}{v}\int_{0}^{x} g(x')\,\dd x' + C,
+\]
+其中 $C$ 为积分常数。与第一式联立解出 $f_1$ 与 $f_2$：
+\[
+\begin{aligned}
+f_1(x) &= \frac{1}{2}\left[f(x) - \frac{1}{v}\int_{0}^{x} g(x')\,\dd x' - C\right], \\
+f_2(x) &= \frac{1}{2}\left[f(x) + \frac{1}{v}\int_{0}^{x} g(x')\,\dd x' + C\right].
+\end{aligned}
+\]
+将 $f_1(x - vt)$ 和 $f_2(x + vt)$ 代回通解，常数 $C$ 相互抵消，即得 $t > 0$ 时绳子的运动方程（达朗贝尔公式）：
+\[
+\boxed{y(x,t) = \frac{1}{2}\bigl[f(x - vt) + f(x + vt)\bigr] + \frac{1}{2v}\int_{x - vt}^{x + vt} g(x')\,\dd x'}, \qquad v = \sqrt{\frac{T}{\eta}}.
+\]
+\textbf{注：}原书推导末尾将积分前的系数 $\frac{1}{2v}$ 误印为 $\frac{1}{4}$（即 $\frac{1}{2}\left[\dots + \frac{1}{2}\int\right]$），从量纲 $[g\,\dd x/v] = [L]$ 可立即确认正确系数为 $\frac{1}{2v}$。
+\end{solution}
+
+
+
+\begin{problem}{3.4.15}
+一根线密度为 $\eta$ 、张力为 $T$ 的绳， $x = 0$ 端固定， $x = l$ 端终止在一个不计质量的环上，环能在一垂直棒上无摩擦自由滑动、写 $x = l$ 端的边界条件，并求振动的简正模。
+\end{problem}
+\begin{solution}
+绳的横振动满足一维波动方程
+\[
+\frac{\partial^2 y}{\partial t^2} - v^2\frac{\partial^2 y}{\partial x^2} = 0, \qquad v = \sqrt{\frac{T}{\eta}}.
+\]
+**边界条件**：
+- $x=0$ 端固定：$y(0,t) = 0$。
+- $x=l$ 端系于无质量且无摩擦的滑环上，环在竖直方向所受合力为零，即绳的竖直张力分量为零，故边界条件为
+\[
+\boxed{\left.\frac{\partial y}{\partial x}\right|_{x=l} = 0}.
+\]
+
+**求解简正模**：用分离变量法，令 $y(x,t) = X(x)\mathcal{T}(t)$，代入波动方程并除以 $v^2 X\mathcal{T}$：
+\[
+\frac{\mathcal{T}''(t)}{v^2 \mathcal{T}(t)} = \frac{X''(x)}{X(x)} = -k^2,
+\]
+其中 $k = \omega/v > 0$ 为分离常数。分别解得
+\[
+\mathcal{T}(t) = A\cos\omega t + B\sin\omega t, \qquad X(x) = C\cos kx + D\sin kx.
+\]
+由 $y(0,t) = 0$ 得 $X(0) = C = 0$，故 $X(x) = D\sin kx$。再由 $\left.\frac{\partial y}{\partial x}\right|_{x=l} = 0$ 得
+\[
+X'(l) = Dk\cos kl = 0.
+\]
+对于非平凡解，要求 $\cos kl = 0$，即
+\[
+k_n l = \left(n - \frac{1}{2}\right)\pi = \frac{(2n-1)\pi}{2}, \qquad n = 1, 2, 3, \dots
+\]
+因此简正频率和简正模分别为
+\[
+\boxed{\omega_n = \frac{(2n-1)\pi}{2l}\sqrt{\frac{T}{\eta}}, \qquad y_n(x,t) = \sin\!\left[\frac{(2n-1)\pi x}{2l}\right]\bigl(A_n\cos\omega_n t + B_n\sin\omega_n t\bigr)} \quad (n=1,2,3,\dots).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.16}
+若上题环的质量为 $m$ ，求振动的简正模，并证明： $m \to \infty$ 时，简正模趋于两端固定的情况。
+\end{problem}
+\begin{solution}
+与 3.4.15 相比，波动方程和 $x=0$ 处的边界条件 $y(0,t)=0$ 均不变；在 $x=l$ 处，环具有质量 $m$，竖直方向受到绳的拉力 $-T\left.\frac{\partial y}{\partial x}\right|_{x=l}$（忽略重力），故牛顿第二定律给出边界条件
+\[
+m\left.\frac{\partial^2 y}{\partial t^2}\right|_{x=l} = -T\left.\frac{\partial y}{\partial x}\right|_{x=l}.
+\]
+用分离变量法，由波动方程及 $X(0)=0$ 得简正模空间部分为 $X(x) = D\sin kx$，时间部分为 $\mathcal{T}(t) = A\cos\omega t + B\sin\omega t$，其中 $k = \omega/v = \omega\sqrt{\eta/T}$。
+
+代入 $x=l$ 处的边界条件：
+\[
+-m\omega^2 \sin kl = -Tk\cos kl \implies \frac{\omega}{v}\tan kl = \frac{m\omega^2}{T}.
+\]
+利用 $T = \eta v^2$，化简为本征值（超越）方程：
+\[
+\boxed{\tan(k_n l) = \frac{\eta}{m k_n} \quad \text{即} \quad (k_n l)\tan(k_n l) = \frac{\eta l}{m}}.
+\]
+该方程的正根 $k_n$（$n=1,2,3,\dots$）决定系统的简正频率 $\omega_n = k_n\sqrt{T/\eta}$ 和简正模：
+\[
+\boxed{y_n(x,t) = \sin(k_n x)\bigl(A_n\cos\omega_n t + B_n\sin\omega_n t\bigr)}.
+\]
+
+**证明 $m \to \infty$ 时趋于两端固定**：
+当 $m \to \infty$ 时，方程右侧 $\frac{\eta l}{m} \to 0$，于是本征方程化为
+\[
+\tan(k_n l) = 0 \implies k_n l = n\pi \quad (n = 1, 2, 3, \dots).
+\]
+对应的简正频率为
+\[
+\omega_n = \frac{n\pi}{l}\sqrt{\frac{T}{\eta}} \quad (n = 1, 2, 3, \dots),
+\]
+简正模为 $y_n(x,t) = \sin\!\left(\frac{n\pi x}{l}\right)(A_n\cos\omega_n t + B_n\sin\omega_n t)$，这正是两端固定（$x=0$ 与 $x=l$ 均为波节）的弦的简正模。
+\end{solution}
+
+
+
+\begin{problem}{3.4.17}
+两种线密度的弦线在 $x = 0$ 处连接， $x > 0$ 处， $\eta = \eta_{2}, x < 0$ 处， $\eta = \eta_{1}$ ，张力为 $T$ 。一列简谐波从弦线1入射到连接点。分别 $\eta_{1} > \eta_{2}$ 和 $\eta_{1} < \eta_{2}$ 两种情况，讨论反射波、透
+
+\[
+\begin{array}{r l} M \frac {\mathrm{d} ^ {2} y _ {n}}{\mathrm{d} t ^ {2}} & = T \left(\frac {y _ {n + 1} - y _ {n}}{a}\right) - T \left(\frac {y _ {n} - y _ {n - 1}}{a}\right) \\ & = \frac {T}{a} (y _ {n + 1} - 2 y _ {n} + y _ {n - 1}) \quad n = 1, 2, \dots , N \end{array}
+\]
+
+其中 $y_0 = y_{n + 1} = 0$ 
+
+由于 $N$ 相当大, 要用第十章求少自由度的小振动的简正模式的办法, 解 $N \times N$ 的行列式是困难的. 可用求解3.4.12的办法.
+
+在同一振动模式中,各珠子有同样的角频率,相位
+
+相同或相反,振幅不同,其解可写成
+
+\[
+y _ {n} = A _ {n} \cos (\omega t + \varphi) \quad n = 1, 2, \dots , N
+\]
+
+参照两端固定的弦的振动模式是各种驻波,对此珠子链,试用
+
+\[
+A _ {n} = A \sin k n a + B \cos k n a \quad n = 0, 1, \dots , N + 1
+\]
+
+由边界条件 $A_0 = 0$ 得 $B = 0$ ，故
+
+\[
+A _ {n} = A \sin k n a
+\]
+
+$A_{N + 1} = 0, \sin k(N + 1)a = 0$ ，即 $\sin kL = 0$ 
+
+\[
+k _ {m} l = m \pi ,
+\]
+
+\[
+k _ {m} = \frac {m \pi}{L}, m = 1, 2, \dots , N
+\]
+
+将
+
+$y_{n} = A\sin knacos(\omega t + \varphi)$ 代入方程组，得
+
+\[
+M \omega^ {2} \sin k n a = \frac {T}{a} [ \sin k (n + 1) a - 2 \sin k n a + \sin k (n - 1) a ]
+\]
+
+用三角公式 $\sin \alpha +\sin \beta = 2\sin \frac{\alpha + \beta}{2}\cos \frac{\alpha - \beta}{2}$ 
+
+上式化为
+
+\[
+- M \omega^ {2} = \frac {2 T}{a} (\cos k a - 1)
+\]
+
+故
+
+\[
+\omega_ {m} ^ {2} = \frac {2 T}{M a} \left(1 - \cos \frac {m \pi a}{L}\right) m = 1, 2, \dots , N
+\]
+
+作几点附带说明：
+
+\[
+1) y _ {n} = A \sin k _ {m} n a \cos (\omega_ {m} t + \varphi_ {m})
+\]
+
+用 $\sin \alpha \cos \beta = \frac{1}{2} [\sin (\alpha +\beta) + \sin (\alpha -\beta)]$ 可改写为
+
+\[
+y _ {n} = \frac {1}{2} A \left[ \sin \left(k _ {m} n a + \omega_ {m} t + \varphi_ {m}\right) + \sin \left(k _ {m} n a - \omega_ {m} t - \varphi_ {m}\right) \right]
+\]
+
+第一项表示向左边传播的波,第二项表示向右边传播的波.
+
+波的传播速度有两种计算方法:考虑向右传播的波
+
+\[
+\sin (k _ {m} n a - \omega_ {m} t - \varphi_ {n})
+\]
+
+考虑相邻的两个珠子的振动在紧挨的处于同相位的两个时刻
+
+\[
+\begin{array}{r l} k _ {m} n a - \omega_ {m} t _ {1} - \varphi_ {m} & = k _ {m} (n + 1) a - \omega_ {m} t _ {2} - \varphi_ {m} \\ v _ {m} & = \frac {a}{t _ {2} - t _ {1}} = \frac {\omega_ {m}}{k _ {m}} \end{array}
+\]
+
+令 $\omega_{m}^{2} = \frac{2T}{Ma} (1 - \cos k_{m}a),\frac{\omega_{m}}{k_{m}}\neq$ 常量(对于不同的 $\omega_{m}$ ).说明对于不同角频率的振动，其相
+
+位的传播速度是不同的.
+
+波速的另一种计算方法是把 $y_{n}$ 改成 $y(x)$ 的形式： $\sin (k_m n a - \omega_m t - \varphi_m)$ 改成 $\sin (k_m x - \omega_m t - \varphi_m) = -\sin \left[\omega_m \left(t - \frac{k_m}{\omega_m} x\right) + \varphi_m\right]$ ，即可看出 $v_m = \frac{\omega_m}{k_m}$ .
+
+2) 考虑连续的极限情况．保持 L 不变，令 $N \to \infty, a \to 0, \frac{M}{a} = \eta$ 
+
+\[
+\begin{array}{r l}\omega_ {m} ^ {2}&= \frac {2 T}{M a} (1 - \cos k _ {m} a) = \frac {4 T}{M a} \sin^ {2} \frac {1}{2} k _ {m} a\\&= \frac {4 T}{M a} \cdot \left(\frac {1}{2} k _ {m} a\right) ^ {2} \left(\frac {\sin \frac {1}{2} k _ {m} a}{\frac {1}{2} k _ {m} a}\right) ^ {2}\\&\rightarrow \frac {4 T}{M a} \cdot \frac {1}{4} k _ {m} a ^ {2} = \frac {T}{\eta} k _ {m} ^ {2} = \frac {T}{\eta} \frac {m ^ {2} \pi^ {2}}{L ^ {2}}\\&\omega_ {m} \rightarrow \frac {m \pi}{L} \sqrt {\frac {T}{\eta}}\end{array}
+\]
+
+与两端固定的连续弦的情况完全相同.
+
+3)对于有 N 个珠子的珠子链, $k_{m}=\frac{m\pi}{L}$ , m 可取 1,2, $\cdots$ , N,为什么不再往下取值? 这是因为这个系统具有 N 个自由度,由第十章讲的小振动理论可知,它至多有 N 个简正频率.这里也可以看到,当 $n=N+1$ 时,L 等于 $N+1$ 个半波长,所有珠子在此“振动模式”中都保持不动,这是没有意义的.
+\begin{center}
+\input{figures/chapter3/fig_3_4_17_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+一列简谐波从弦线 $1$（$x<0$，线密度 $\eta_1$，波速 $v_1 = \sqrt{T/\eta_1}$）向右入射到连接点 $x=0$，进入弦线 $2$（$x>0$，线密度 $\eta_2$，波速 $v_2 = \sqrt{T/\eta_2}$）。
+
+设入射波、反射波和透射波的表达式分别为
+\[
+\begin{aligned}
+y_1(x,t) &= A\cos(\omega t - k_1 x) \qquad &(x < 0), \\
+y_1'(x,t) &= B\cos(\omega t + k_1 x) \qquad &(x < 0), \\
+y_2(x,t) &= C\cos(\omega t - k_2 x) \qquad &(x > 0),
+\end{aligned}
+\]
+其中 $k_1 = \omega/v_1$，$k_2 = \omega/v_2$，允许 $B, C$ 取负值表示与入射波反相（相差 $\pi$）。
+
+在连接点 $x=0$ 处，由位移连续与竖直方向受力平衡（张力 $T$ 相同）可得边界条件：
+\[
+\begin{cases}
+A + B = C, \\
+k_1(A - B) = k_2 C.
+\end{cases}
+\]
+利用 $k_i = \omega\sqrt{\eta_i/T}$，联立解得
+\[
+\boxed{B = \frac{\sqrt{\eta_1} - \sqrt{\eta_2}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A, \qquad C = \frac{2\sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A}.
+\]
+
+分两种情况讨论：
+1. **当 $\eta_1 > \eta_2$（从波密弦射向波疏弦）时**：
+   - 反射波：$0 < B < A$，振幅 $|B| = \frac{\sqrt{\eta_1} - \sqrt{\eta_2}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A < A$，与入射波**相位相同**（无半波损失）。
+   - 透射波：$A < C < 2A$，振幅 $C = \frac{2\sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A > A$，与入射波**相位相同**。
+
+2. **当 $\eta_1 < \eta_2$（从波疏弦射向波密弦）时**：
+   - 反射波：$-A < B < 0$，振幅 $|B| = \frac{\sqrt{\eta_2} - \sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A < A$，与入射波**相位相反**（相差 $\pi$，有半波损失）。
+   - 透射波：$0 < C < A$，振幅 $C = \frac{2\sqrt{\eta_1}}{\sqrt{\eta_1} + \sqrt{\eta_2}}A < A$，与入射波**相位相同**。
+
+\textbf{注：}原数据中本题题干与 `ref` 混入了前一题（珠子链简正模）的 OCR 文本；此处按本题正确题干（两种线密度弦线在 $x=0$ 处连接）给出了完整推导与讨论。
+\end{solution}
+
+
+
+\begin{problem}{3.4.19}
+$S_{1}, S_{2}$ 是两相干波源，相距 $\frac{1}{4}$ 波长， $S_{1}$ 比 $S_{2}$ 相位超前 $\frac{\pi}{2}$ . 设两波在 $S_{1}, S_{2}$ 连线上的强度相同，均为 $I_{0}$ ，且不随距离变化，问 $S_{1}, S_{2}$ 连线上在 $S_{1}$ 外侧各点处的强度 $I_{1}$ 多大？在 $S_{2}$ 外侧各点处的强度 $I_{2}$ 多大？
+\begin{center}
+\input{figures/chapter3/fig_3_4_19_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取 $S_1 S_2$ 连线为 $x$ 轴，令 $S_1$ 位于 $x = -\frac{\lambda}{4}$，$S_2$ 位于 $x = 0$（相距 $d = \frac{\lambda}{4}$）。因两波在连线上强度均为 $I_0$，故两波振幅相同，设为 $A$（满足 $I_0 = \frac{1}{2}\rho\omega^2 A^2 v$）。
+
+设 $S_2$ 的初相位为 $0$，则 $S_1$ 的初相位为 $+\frac{\pi}{2}$（超前 $\frac{\pi}{2}$）。
+
+(1) **在 $S_1$ 外侧（$x < -\frac{\lambda}{4}$）**：两波均沿 $-x$ 方向传播，到场点 $x$ 的波程分别为 $r_1 = -\frac{\lambda}{4} - x$ 和 $r_2 = -x$。两波表达式为
+\[
+\begin{aligned}
+y_1 &= A\cos\!\left[\omega t - \frac{2\pi}{\lambda}\!\left(-\frac{\lambda}{4} - x\right) + \frac{\pi}{2}\right] = A\cos\!\left[\omega\!\left(t + \frac{x}{v}\right) + \pi\right] = -A\cos\!\left[\omega\!\left(t + \frac{x}{v}\right)\right], \\
+y_2 &= A\cos\!\left[\omega t - \frac{2\pi}{\lambda}(-x)\right] = A\cos\!\left[\omega\!\left(t + \frac{x}{v}\right)\right].
+\end{aligned}
+\]
+两波相位差为 $\pi$（完全相消），合振动 $y = y_1 + y_2 = 0$，故声强为
+\[
+\boxed{I_1 = 0}.
+\]
+
+(2) **在 $S_2$ 外侧（$x > 0$）**：两波均沿 $+x$ 方向传播，到场点 $x$ 的波程分别为 $r_1 = x + \frac{\lambda}{4}$ 和 $r_2 = x$。两波表达式为
+\[
+\begin{aligned}
+y_1 &= A\cos\!\left[\omega t - \frac{2\pi}{\lambda}\!\left(x + \frac{\lambda}{4}\right) + \frac{\pi}{2}\right] = A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right], \\
+y_2 &= A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right].
+\end{aligned}
+\]
+两波同相叠加（完全相长），合振动 $y = y_1 + y_2 = 2A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right]$，振幅为 $2A$，故强度为
+\[
+\boxed{I_2 = 4I_0}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.20}
+$S_{1}, S_{2}$ 是两相干波源，相距 $30\mathrm{m}$ ， $S_{1}, S_{2}$ 的相位相反，频率 $\nu = 100\mathrm{Hz}$ ，波速 $\nu = 400\mathrm{m/s}$ ，在 $S_{1}, S_{2}$ 连线上两波振幅相同，不随距离变化，求 $S_{1}, S_{2}$ 连线上因干涉而静止的点的位置。
+\end{problem}
+\begin{solution}
+取 $S_1 S_2$ 连线为 $x$ 轴，令 $S_1$ 位于 $x=0$，$S_2$ 位于 $x=30\,\mathrm{m}$。已知频率 $\nu = 100\,\mathrm{Hz}$，波速 $v = 400\,\mathrm{m/s}$，故波长为
+\[
+\lambda = \frac{v}{\nu} = \frac{400}{100} = 4\,\mathrm{m}.
+\]
+设两波振幅均为 $A$，且 $S_1$ 的初相位为 $0$，$S_2$ 的初相位为 $\pi$（相位相反）。在连线上 $0 \leqslant x \leqslant 30\,\mathrm{m}$ 范围内，两列相向传播的波为
+\[
+\begin{aligned}
+y_1(x,t) &= A\cos\!\left[2\pi\nu\!\left(t - \frac{x}{v}\right)\right] = A\cos\!\left(200\pi t - \frac{\pi}{2}x\right), \\
+y_2(x,t) &= A\cos\!\left[2\pi\nu\!\left(t - \frac{30 - x}{v}\right) + \pi\right] = A\cos\!\left(200\pi t + \frac{\pi}{2}x - 14\pi\right) = A\cos\!\left(200\pi t + \frac{\pi}{2}x\right).
+\end{aligned}
+\]
+两波叠加形成驻波：
+\[
+y(x,t) = y_1 + y_2 = 2A\cos\!\left(\frac{\pi}{2}x\right)\cos(200\pi t).
+\]
+因干涉而静止的点即驻波波节，满足 $\cos\!\left(\frac{\pi}{2}x\right) = 0$，即
+\[
+\frac{\pi}{2}x = (2n + 1)\frac{\pi}{2} \implies x = 2n + 1 \quad (n \in \mathbb{Z}).
+\]
+在 $0 \leqslant x \leqslant 30\,\mathrm{m}$ 的连线上，$n = 0, 1, 2, \dots, 14$，故静止点的位置为
+\[
+\boxed{x = 1,\, 3,\, 5,\, \dots,\, 29\,\mathrm{m}} \quad (\text{距 } S_1 \text{ 处，共 } 15 \text{ 个点}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.21}
+图中 $O$ 处有一波源，沿 $x$ 轴向两边发射振幅为 $A$ 、角频率为 $\omega$ 的简谐波，波速为 $v$ . $BC$ 为波密介质的反射面，入射波在此被完全反射， $BC$ 位于 $x = -d$ 处，若 $d = \frac{5}{4}\lambda, \lambda$ 为波长，求出 $x > -d$ 各处波动的数学表达式。设波源的初相位为零。
+\begin{center}
+\input{figures/chapter3/fig_3_4_21_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+波源位于 $x=0$，初相位为 $0$，向两侧发出的简谐波为
+\[
+y_1(x,t) = \begin{cases}
+A\cos\!\left[\omega\!\left(t + \dfrac{x}{v}\right)\right], & x \leqslant 0, \\[6pt]
+A\cos\!\left[\omega\!\left(t - \dfrac{x}{v}\right)\right], & x \geqslant 0.
+\end{cases}
+\]
+向左传播的波在位于 $x = -d = -\frac{5}{4}\lambda$ 的波密介质反射面 $BC$ 处发生完全反射（有半波损失，相位突变 $\pi$）。反射波向右传播，到 $x > -d$ 任意点相对于波源处的总路程为 $d + (x + d) = x + 2d$，故反射波表达式为
+\[
+y_2(x,t) = A\cos\!\left[\omega\!\left(t - \frac{x + 2d}{v}\right) + \pi\right].
+\]
+因为 $d = \frac{5}{4}\lambda$，有 $\frac{\omega \cdot 2d}{v} = \frac{2\pi}{\lambda}\cdot\frac{5}{2}\lambda = 5\pi$，故
+\[
+y_2(x,t) = A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right) - 5\pi + \pi\right] = A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right].
+\]
+在 $x > -d$ 各处，合振动 $y = y_1 + y_2$ 分两段给出：
+- **在 $-d < x \leqslant 0$ 区间**（两波反向传播，形成驻波）：
+\[
+y(x,t) = A\cos\!\left[\omega\!\left(t + \frac{x}{v}\right)\right] + A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right] = 2A\cos\!\left(\frac{\omega x}{v}\right)\cos\omega t.
+\]
+（检验：$x = -d = -\frac{5}{4}\lambda$ 时，$\cos\!\left(-\frac{5\pi}{2}\right) = 0$，确为波节。）
+
+- **在 $x \geqslant 0$ 区间**（两波同向同相传播，形成振幅加倍的行波）：
+\[
+y(x,t) = A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right] + A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right] = 2A\cos\!\left[\omega\!\left(t - \frac{x}{v}\right)\right].
+\]
+综上：
+\[
+\boxed{y(x,t) = \begin{cases}
+2A\cos\!\left(\dfrac{\omega x}{v}\right)\cos\omega t, & -d < x \leqslant 0, \\[8pt]
+2A\cos\!\left[\omega\!\left(t - \dfrac{x}{v}\right)\right], & x \geqslant 0.
+\end{cases}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.22}
+在弦线上传播的波,其表达式为
+
+\[
+y = 3 \cos \left[ 2 \pi \left(\frac {t}{0 . 1} - \frac {x}{1 0}\right) - \frac {\pi}{2} \right]
+\]
+
+为在弦线上形成驻波，在 $x = 1$ 处为波节
+
+(1) 写出应叠加的波的表达式；
+
+(2) 写出形成的驻波的表达式；
+
+(3) 若弦线的线密度为 $1.0\mathrm{g/cm}$ , 求相邻两波节之间的总能量。所给的表达式中, $x$ 、 $y$ 均以米为单位, $t$ 以秒为单位。
+\end{problem}
+\begin{solution}
+已知入射波为
+\[
+y(x,t) = 3\cos\!\left[2\pi\!\left(\frac{t}{0.1} - \frac{x}{10}\right) - \frac{\pi}{2}\right] = 3\cos\!\left(20\pi t - \frac{\pi}{5}x - \frac{\pi}{2}\right).
+\]
+由此可知：振幅 $A = 3\,\mathrm{m}$，周期 $T = 0.1\,\mathrm{s}$，角频率 $\omega = 20\pi\,\mathrm{rad/s}$，波长 $\lambda = 10\,\mathrm{m}$。
+
+(1) 要形成驻波，所叠加的波应与原波振幅、频率、波长相同，但传播方向相反（沿 $-x$ 方向）：
+\[
+y'(x,t) = 3\cos\!\left[2\pi\!\left(\frac{t}{0.1} + \frac{x}{10}\right) + \alpha\right] = 3\cos\!\left(20\pi t + \frac{\pi}{5}x + \alpha\right).
+\]
+在 $x = 1\,\mathrm{m}$ 处为波节，两波在此处相位相反（相位差为 $\pi$）：
+\[
+\left(\frac{\pi}{5}\cdot 1 + \alpha\right) - \left(-\frac{\pi}{5}\cdot 1 - \frac{\pi}{2}\right) = (2n + 1)\pi \quad (n \in \mathbb{Z}).
+\]
+取 $n=0$，解得
+\[
+\alpha = \pi - \frac{2\pi}{5} - \frac{\pi}{2} = \frac{\pi}{10}.
+\]
+故应叠加的波的表达式为
+\[
+\boxed{y'(x,t) = 3\cos\!\left[2\pi\!\left(\frac{t}{0.1} + \frac{x}{10}\right) + \frac{\pi}{10}\right]}.
+\]
+
+(2) 利用和差化积公式 $\cos\theta_1 + \cos\theta_2 = 2\cos\frac{\theta_1+\theta_2}{2}\cos\frac{\theta_1-\theta_2}{2}$，合成驻波为
+\[
+\boxed{y_{\mathrm{s}}(x,t) = y + y' = 6\cos\!\left(\frac{\pi}{5}x + \frac{3\pi}{10}\right)\cos\!\left(20\pi t - \frac{\pi}{5}\right)}.
+\]
+（检验：$x=1$ 时 $\cos\!\left(\frac{\pi}{5} + \frac{3\pi}{10}\right) = \cos\frac{\pi}{2} = 0$，确为波节。）
+
+(3) 线密度 $\eta = 1.0\,\mathrm{g/cm} = 0.1\,\mathrm{kg/m}$。相邻两波节间距为 $\frac{\lambda}{2} = 5\,\mathrm{m}$，取区间 $x \in [1, 6]\,\mathrm{m}$。驻波在该区间内的总机械能守恒，等于所有质元同时通过平衡位置时的总动能。各质元最大速率为
+\[
+v_{\max}(x) = \left|\frac{\partial y_{\mathrm{s}}}{\partial t}\right|_{\max} = 6 \times 20\pi \left|\cos\!\left(\frac{\pi}{5}x + \frac{3\pi}{10}\right)\right| = 120\pi \left|\cos\!\left(\frac{\pi}{5}x + \frac{3\pi}{10}\right)\right|.
+\]
+故相邻两波节之间的总能量为
+\[
+E = \int_{1}^{6} \frac{1}{2}\eta\,v_{\max}^2(x)\,\dd x = \frac{1}{2}\times 0.1 \times (120\pi)^2 \int_{1}^{6} \cos^2\!\left(\frac{\pi}{5}x + \frac{3\pi}{10}\right)\dd x.
+\]
+由于 $\int_1^6 \cos^2\!\left(\frac{\pi}{5}x + \frac{3\pi}{10}\right)\dd x = \frac{1}{2}\times(6-1) = \frac{5}{2}$，得
+\[
+\boxed{E = 0.05 \times 14400\pi^2 \times \frac{5}{2} = 1800\pi^2\,\mathrm{J} \approx 1.78 \times 10^4\,\mathrm{J}}.
+\]
+\textbf{注：}原书中间步骤将 $1.0\times 10^{-3}/10^{-2}$ 误印为 $10^{-4}$、$6\cdot 20\pi$ 误印为 $6.20\pi$、$\frac{\pi}{5}x$ 误印为 $\frac{\pi}{3}x$，但最终结果 $1.78\times 10^4\,\mathrm{J}$ 正确。
+\end{solution}
+
+
+
+\begin{problem}{3.4.23}
+在位于 $x$ 轴的弦线上有一驻波，测得 $x = n + \frac{5}{6} (\mathrm{m}) (n = 0, \pm 1, \pm 2, \dots)$ 处为波节，在波腹处，最大位移 $y_{\max}$ 为 $5\mathrm{m}$ ，从平衡位置到最大位移历时 $0.5\mathrm{s}$ ，以弦线上所有质元均处于平衡位置时开始计时，写出该驻波的表达式。
+\end{problem}
+\begin{solution}
+由题设，驻波波节位于 $x = n + \frac{5}{6}\,\mathrm{m}$（$n \in \mathbb{Z}$），故相邻波节间距为
+\[
+\frac{\lambda}{2} = 1\,\mathrm{m} \implies \lambda = 2\,\mathrm{m}, \qquad k = \frac{2\pi}{\lambda} = \pi\,\mathrm{m}^{-1}.
+\]
+波腹最大位移为 $y_{\max} = 5\,\mathrm{m}$，即驻波振幅 $2A = 5\,\mathrm{m}$。
+
+质元从平衡位置到最大位移历时 $0.5\,\mathrm{s}$，这等于四分之一周期：
+\[
+\frac{T}{4} = 0.5\,\mathrm{s} \implies T = 2\,\mathrm{s}, \qquad \omega = \frac{2\pi}{T} = \pi\,\mathrm{rad/s}.
+\]
+因 $t=0$ 时所有质元均处于平衡位置（$y(x,0) = 0$），时间因子取 $\sin\omega t = \sin(\pi t)$。设空间因子为 $\cos(kx + \alpha) = \cos(\pi x + \alpha)$，代入波节条件 $x = n + \frac{5}{6}$：
+\[
+\pi\!\left(n + \frac{5}{6}\right) + \alpha = \left(k' + \frac{1}{2}\right)\pi \quad (k' \in \mathbb{Z}).
+\]
+取 $k' = n$，解得 $\alpha = \frac{\pi}{2} - \frac{5\pi}{6} = -\frac{\pi}{3}$。故驻波表达式为
+\[
+\boxed{y(x,t) = 5\cos\!\left(\pi x - \frac{\pi}{3}\right)\sin(\pi t) \quad (\mathrm{m})}.
+\]
+（注：若取 $k' = n+1$ 或改用 $\sin$ 形式表示空间因子，等价于整体相差符号，同样正确。）
+\end{solution}
+
+
+
+\begin{problem}{3.4.24}
+设平面横波 1 沿 BP 方向传播, 它在 B 点的振动方程为
+
+\[
+y _ {1} = 0. 2 \times 1 0 ^ {- 2} \cos 2 \pi t (\mathrm{m})
+\]
+
+平面横波 2 沿 CP 方向传播, 它在 C 点的振动方程为
+
+\[
+y _ {2} = 0. 2 \times 1 0 ^ {- 2} \cos (2 \pi t + \pi) (\mathrm{m})
+\]
+
+t 以秒计 .P 与 B、C 分别相距 0.40m 和 0.50m, BP、CP 的夹角 $\theta=60^{\circ}$ ，波速为 $0.20ms^{-1}$ ，求：
+
+(1) 两波传到 P 处时引起质元振动的相位差；
+
+(2) 分别考虑横波的振动方向均垂直于纸面和均平行于纸面两种情况, P 处质元合振动的振幅.
+\begin{center}
+\input{figures/chapter3/fig_3_4_24_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由振动方程知角频率 $\omega = 2\pi\,\mathrm{rad/s}$，周期 $T = 1\,\mathrm{s}$，频率 $\nu = 1\,\mathrm{Hz}$。波速 $v = 0.20\,\mathrm{m/s}$，故波长为
+\[
+\lambda = \frac{v}{\nu} = 0.20\,\mathrm{m}.
+\]
+
+(1) 两列波分别沿 $BP$（距离 $r_1 = BP = 0.40\,\mathrm{m}$）和 $CP$（距离 $r_2 = CP = 0.50\,\mathrm{m}$）传播到 $P$ 点时，产生的振动方程为
+\[
+\begin{aligned}
+y_{1P} &= 0.2\times 10^{-2}\cos\!\left(2\pi t - \frac{2\pi r_1}{\lambda}\right) = 0.2\times 10^{-2}\cos\!\left(2\pi t - \frac{0.40}{0.20}\times 2\pi\right) = 0.2\times 10^{-2}\cos(2\pi t), \\
+y_{2P} &= 0.2\times 10^{-2}\cos\!\left(2\pi t - \frac{2\pi r_2}{\lambda} + \pi\right) = 0.2\times 10^{-2}\cos\!\left(2\pi t - \frac{0.50}{0.20}\times 2\pi + \pi\right) = 0.2\times 10^{-2}\cos(2\pi t - 4\pi) = 0.2\times 10^{-2}\cos(2\pi t).
+\end{aligned}
+\]
+因此两波传到 $P$ 点时引起质元振动的相位差为
+\[
+\boxed{\Delta\varphi = 0} \quad (\text{同相}).
+\]
+
+(2) 设两波振幅均为 $A = 0.2\times 10^{-2}\,\mathrm{m}$。
+- 若两横波振动方向均**垂直于纸面**，则两振动方向平行且同相，合振幅为
+\[
+\boxed{A_{\perp} = A + A = 0.4\times 10^{-2}\,\mathrm{m}}.
+\]
+- 若两横波振动方向均**平行于纸面**，则两横波振动方向分别垂直于传播方向 $BP$ 和 $CP$，故两振动方向的夹角等于 $\angle BPC = 60^\circ$。因两振动同相，按矢量合成得合振幅为
+\[
+\boxed{A_{\parallel} = \sqrt{A^2 + A^2 + 2A^2\cos 60^\circ} = 2A\cos 30^\circ = 0.2\sqrt{3}\times 10^{-2}\,\mathrm{m} \approx 0.346\times 10^{-2}\,\mathrm{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.25}
+图 3.61 中画的是演示声波的干涉的仪器的示意图, S 为声源, D 为耳朵或其他声音探测器, 路径 SAD 的长度是固定的, 路径 SBD 的长度可以变化. 干涉仪内是空气, 空气中声速为 $330 \, ms^{-1}$ . 现测得声音强度在 B 的第一位置时为极小值 100 单位, 渐增至 B 距第一位置为 $1.65 \times 10^{-2} \, m$ 的第二位置时, 有极大值 900 单位, 求:
+
+(1)声波频率；
+
+(2) 抵达探测器 D 经 A 和经 B 的两波的振幅之比(SBD 路程长于 SAD);
+
+(3) 解释为什么同一声源发出的这两个波会有不同的振幅.
+\begin{center}
+\input{figures/chapter3/fig_3_4_25_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 设滑动部分 $B$ 从第一位置（极小值）移动到第二位置（极大值）的距离为 $\Delta d = 1.65\times 10^{-2}\,\mathrm{m}$。由于 $B$ 处管子往返两段均增加了 $\Delta d$，路径 $SBD$ 的总路程增量等于半个波长：
+\[
+\Delta L = 2\Delta d = \frac{\lambda}{2} \implies \lambda = 4\Delta d = 4\times 1.65\times 10^{-2} = 6.60\times 10^{-2}\,\mathrm{m}.
+\]
+已知空气中声速 $v = 330\,\mathrm{m/s}$，故声波频率为
+\[
+\boxed{\nu = \frac{v}{\lambda} = \frac{330}{6.60\times 10^{-2}} = 5000\,\mathrm{Hz}}.
+\]
+
+(2) 设经 $SAD$ 和 $SBD$ 到达 $D$ 的两波振幅分别为 $A_1$ 和 $A_2$（因 $SBD$ 长于 $SAD$，通常 $A_1 > A_2$）。声强正比于振幅平方，故极小值和极大值强度满足
+\[
+\frac{I_{\max}}{I_{\min}} = \frac{(A_1 + A_2)^2}{(A_1 - A_2)^2} = \frac{900}{100} = 9.
+\]
+开方得
+\[
+\frac{A_1 + A_2}{A_1 - A_2} = 3 \implies A_1 + A_2 = 3A_1 - 3A_2 \implies 2A_1 = 4A_2.
+\]
+故振幅之比为
+\[
+\boxed{\frac{A_1}{A_2} = 2:1}.
+\]
+
+(3) 同一声源发出的两列声波分别经过长度不同的路径 $SAD$ 和 $SBD$ 到达 $D$。由于空气阻尼、管壁摩擦及反射损耗等能量耗散作用，路程越长损耗越大，因此到达 $D$ 点时两波振幅不同（较短路径的 $A_1$ 大于较长路径的 $A_2$）。
+\end{solution}
+
+
+
+\begin{problem}{3.4.26}
+图 3.62 中所示的是某一时刻入射波的波形图, 分别就 BC 是波密介质和波疏介质的反射面的两种情况, 画出此刻反射波波形的示意图(注意未说做完全反射, 反射波振幅一般应小于入射波振幅).
+\begin{center}
+\input{figures/chapter3/fig_3_4_26_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设入射波向右传播至反射面 $BC$，反射波向左传播。在未发生完全反射的一般情况下，反射波振幅小于入射波振幅（$|B| < A$），波形形状与入射波沿水平方向（传播方向）左右镜像对称。
+
+1. **$BC$ 为波密介质反射面**：
+   在反射面处发生**半波损失**（相位突变 $\pi$，波形上下倒置）。绘制方法：先将原波形以 $BC$ 为对称轴镜像到右侧，再将右侧波峰与波谷上下翻转，最后按比例缩小振幅并画上向左的传播箭头（若把已过 $BC$ 面的虚线部分直接翻折回左侧，则波峰变波谷、波谷变波峰，且前沿在左、振幅比入射波小）。
+
+2. **$BC$ 为波疏介质反射面**：
+   在反射面处**无半波损失**（相位不变，波形不倒置）。绘制方法：将入射波形以 $BC$ 为对称轴左右镜像反转（保持波峰仍为波峰、波谷仍为波谷），按反射系数缩小振幅，并标注向左的传播方向箭头。
+\end{solution}
+
+
+
+\begin{problem}{3.4.27}
+一根线密度为 $0.15\mathrm{g / cm}$ 的弦线，其一端与频率为 $50\mathrm{Hz}$ 的音叉相连，另一端跨过一定滑轮后悬一质量为 $M$ 的重物，音叉到滑轮的距离为 $1\mathrm{m}$ 。音叉振动时，为使弦线上形成一个、二个、三个波腹，重物的质量 $M$ 应各取何值？音叉振动的振幅很小，近似认为处于波节。
+\end{problem}
+\begin{solution}
+弦线线密度 $\eta = 0.15\,\mathrm{g/cm} = 0.015\,\mathrm{kg/m}$，长度 $l = 1\,\mathrm{m}$，频率 $\nu = 50\,\mathrm{Hz}$，张力 $T = Mg$（取 $g = 9.8\,\mathrm{m/s}^2$）。
+
+由于音叉端与滑轮端均视为波节，弦上形成 $n$ 个波腹的驻波条件为
+\[
+l = n\frac{\lambda_n}{2} \implies \lambda_n = \frac{2l}{n}.
+\]
+又由波速公式 $v = \lambda_n \nu = \sqrt{\frac{T}{\eta}} = \sqrt{\frac{Mg}{\eta}}$，解得
+\[
+M = \frac{\eta v^2}{g} = \frac{\eta(2l\nu)^2}{n^2 g} = \frac{4\eta l^2 \nu^2}{n^2 g}.
+\]
+代入数据：$4\eta l^2 \nu^2 = 4 \times 0.015 \times 1^2 \times 50^2 = 150\,\mathrm{N}$，得 $M = \frac{150}{9.8 n^2} \approx \frac{15.3}{n^2}\,\mathrm{kg}$。
+
+- $n = 1$（一个波腹）：$\boxed{M = 15.3\,\mathrm{kg}}$；
+- $n = 2$（两个波腹）：$\boxed{M = 3.83\,\mathrm{kg}}$（约 $3.8\,\mathrm{kg}$）；
+- $n = 3$（三个波腹）：$\boxed{M = 1.70\,\mathrm{kg}}$（约 $1.7\,\mathrm{kg}$）。
+\end{solution}
+
+
+
+\begin{problem}{3.4.28}
+两个同频率、同响度的音叉在某一点 A 处是节点, 即两音叉同时发声, 在 A 点听到的强度为零, 可任何一个音叉单独发声时, 在 A 点听到的强度都为 $I_{0}$ , 这与能量守恒定律有矛盾吗?
+\end{problem}
+\begin{solution}
+**不矛盾。**
+
+两音叉单独发声时在 $A$ 点声强均为 $I_0$，表示每列波在 $A$ 点的振幅相等，设为 $A$。两音叉同时发声时发生干涉：能量并没有消失，而是在空间中发生了**重新分布**。
+
+- 在相消干涉处（如波节 $A$ 点），合振幅为零，声强为 $I_{\min} = 0$；
+- 在相长干涉处（波腹点），合振幅为 $2A$，声强为 $I_{\max} = 4I_0$（是单独发声时两倍声强 $2I_0$ 的两倍）。
+
+从空间平均（或总能量）看，设两列同频率、同振幅、反向传播的波叠加形成驻波 $y = 2A\sin(kx)\cos(\omega t)$。在任意一个半波长区间 $[0, \lambda/2]$ 内，驻波的总能量等于所有质元处于平衡位置时的总动能：
+\[
+E = \int_{0}^{\lambda/2} \frac{1}{2}\eta\left(\frac{\partial y}{\partial t}\right)_{\max}^2 \dd x = \int_{0}^{\lambda/2} 2\eta\omega^2 A^2\sin^2(kx)\,\dd x = \frac{1}{2}\eta\omega^2 A^2\lambda.
+\]
+而每列行波单独存在时，在 $[0, \lambda/2]$ 内的平均总能量为
+\[
+E_1 = E_2 = \int_{0}^{\lambda/2} \eta\omega^2 A^2\sin^2(\omega t - kx)\,\dd x = \frac{1}{4}\eta\omega^2 A^2\lambda.
+\]
+显然有 $E = E_1 + E_2$，因此空间总能量严格守恒。
+\end{solution}
+
+
+
+\begin{problem}{3.4.29}
+长 $l$ 、线密度 $\eta$ 的均质弦线两端固定，在强大张力 $T_0$ 作用下处于直线平衡位置，在离一端距离 $a$ 处作用一个简谐力 $F = F_0\cos \omega t$ ，其中 $F_0, \omega$ 为常量，若 $\sin \left(\omega \sqrt{\frac{\eta}{T_0} l}\right) \neq 0$ ，求弦线的运动学方程。
+\end{problem}
+\begin{solution}
+设波速 $v = \sqrt{T_0/\eta}$，波数 $k = \omega/v = \omega\sqrt{\eta/T_0}$。将弦线在驱动点 $x=a$ 处分成左右两段：
+- $0 \leqslant x \leqslant a$ 段位移记为 $y_1(x,t)$；
+- $a \leqslant x \leqslant l$ 段位移记为 $y_2(x,t)$。
+
+两段弦均满足无阻尼一维波动方程 $\frac{\partial^2 y_i}{\partial t^2} - v^2\frac{\partial^2 y_i}{\partial x^2} = 0$（$i=1,2$）。
+
+由受迫振动的稳态特性，两段均以驱动角频率 $\omega$ 振动，且满足固定端条件 $y_1(0,t)=0$ 与 $y_2(l,t)=0$。故可设为
+\[
+\begin{aligned}
+y_1(x,t) &= A_1\sin(kx)\cos\omega t \qquad &(0 \leqslant x \leqslant a), \\
+y_2(x,t) &= A_2\sin\!\bigl[k(l - x)\bigr]\cos\omega t \qquad &(a \leqslant x \leqslant l).
+\end{aligned}
+\]
+在驱动力作用点 $x=a$ 处，必须满足两个衔接条件：
+1. **位移连续**：$y_1(a,t) = y_2(a,t)$，得
+\[
+A_1\sin(ka) = A_2\sin\!\bigl[k(l - a)\bigr].
+\]
+2. **竖直方向合力为零**（集中力与两段弦的张力竖直分量平衡）：
+\[
+T_0\left.\frac{\partial y_2}{\partial x}\right|_{x=a} - T_0\left.\frac{\partial y_1}{\partial x}\right|_{x=a} + F_0\cos\omega t = 0.
+\]
+代入 $y_1, y_2$ 并消去 $\cos\omega t$：
+\[
+-kT_0 A_2\cos\!\bigl[k(l - a)\bigr] - kT_0 A_1\cos(ka) + F_0 = 0,
+\]
+即
+\[
+A_1\cos(ka) + A_2\cos\!\bigl[k(l - a)\bigr] = \frac{F_0}{kT_0}.
+\]
+联立求解 $A_1, A_2$，利用三角恒等式 $\sin\!\bigl[k(l-a)\bigr]\cos(ka) + \cos\!\bigl[k(l-a)\bigr]\sin(ka) = \sin(kl)$（题设 $\sin(kl) \neq 0$，保证分母不为零，即不发生共振），得
+\[
+A_1 = \frac{F_0\sin\!\bigl[k(l - a)\bigr]}{kT_0\sin(kl)}, \qquad A_2 = \frac{F_0\sin(ka)}{kT_0\sin(kl)}.
+\]
+因此弦线的稳态运动学方程为
+\[
+\boxed{y(x,t) = \begin{cases}
+\dfrac{F_0\sin\!\bigl[k(l - a)\bigr]}{kT_0\sin(kl)}\sin(kx)\cos\omega t, & 0 \leqslant x \leqslant a, \\[10pt]
+\dfrac{F_0\sin(ka)}{kT_0\sin(kl)}\sin\!\bigl[k(l - x)\bigr]\cos\omega t, & a \leqslant x \leqslant l,
+\end{cases}}
+\]
+其中 $k = \omega\sqrt{\eta/T_0}$。
+\end{solution}
+
+
+
+\begin{problem}{3.4.30}
+试用分离变量法作为受迫振动重解上题,并证明所得结果是一致的.
+\end{problem}
+\begin{solution}
+在受迫振动框架下，将集中简谐力表示为线密度力 $f(x,t) = F_0\delta(x - a)\cos\omega t$，其中 $\delta(x-a)$ 为狄拉克 $\delta$ 函数。弦线的强迫波动方程为
+\[
+\frac{\partial^2 y}{\partial t^2} - v^2\frac{\partial^2 y}{\partial x^2} = \frac{F_0}{\eta}\delta(x - a)\cos\omega t, \qquad v = \sqrt{\frac{T_0}{\eta}},
+\]
+边界条件为 $y(0,t) = y(l,t) = 0$。
+
+**第一步：分离变量求解**。
+将 $y(x,t)$ 按两端固定弦的完备正交简正模 $\sin\!\left(\frac{n\pi x}{l}\right)$ 展开：
+\[
+y(x,t) = \sum_{n=1}^{\infty} q_n(t)\sin\!\left(\frac{n\pi x}{l}\right).
+\]
+同时将 $\delta(x-a)$ 在 $[0,l]$ 上展开为傅里叶正弦级数：
+\[
+\delta(x - a) = \sum_{n=1}^{\infty} c_n\sin\!\left(\frac{n\pi x}{l}\right), \qquad c_n = \frac{2}{l}\int_{0}^{l} \delta(x - a)\sin\!\left(\frac{n\pi x}{l}\right)\dd x = \frac{2}{l}\sin\!\left(\frac{n\pi a}{l}\right).
+\]
+将两展开式代入波动方程，比较每一阶模态 $\sin\!\left(\frac{n\pi x}{l}\right)$ 的系数，得各简正坐标满足的受迫振动方程：
+\[
+\ddot{q}_n + \omega_n^2 q_n = \frac{2F_0}{\eta l}\sin\!\left(\frac{n\pi a}{l}\right)\cos\omega t,
+\]
+其中固有角频率 $\omega_n = \frac{n\pi v}{l}$。在非共振条件 $\sin(kl) \neq 0$（即 $\omega \neq \omega_n$）下，稳态特解为
+\[
+q_n(t) = \frac{2F_0}{\eta l(\omega_n^2 - \omega^2)}\sin\!\left(\frac{n\pi a}{l}\right)\cos\omega t.
+\]
+利用 $T_0 = \eta v^2$ 与 $\omega = kv$，有 $\eta(\omega_n^2 - \omega^2) = T_0\!\left[\left(\frac{n\pi}{l}\right)^2 - k^2\right]$。故稳态解的级数形式为
+\[
+\boxed{y(x,t) = \frac{2F_0}{T_0 l}\sum_{n=1}^{\infty} \frac{\sin\!\left(\frac{n\pi a}{l}\right)\sin\!\left(\frac{n\pi x}{l}\right)}{\left(\frac{n\pi}{l}\right)^2 - k^2}\cos\omega t}.
+\]
+
+**第二步：证明与 3.4.29 的分段解完全一致**。
+记 3.4.29 的空间部分为
+\[
+g(x) = \begin{cases}
+\dfrac{F_0\sin\!\bigl[k(l-a)\bigr]}{kT_0\sin(kl)}\sin(kx), & 0 \leqslant x \leqslant a, \\[8pt]
+\dfrac{F_0\sin(ka)}{kT_0\sin(kl)}\sin\!\bigl[k(l-x)\bigr], & a \leqslant x \leqslant l.
+\end{cases}
+\]
+将其在 $[0,l]$ 上展开为傅里叶正弦级数 $g(x) = \sum_{n=1}^{\infty} b_n\sin\!\left(\frac{n\pi x}{l}\right)$。由于 $g(x)$ 在 $[0,l]$ 上满足 $g'' + k^2 g = 0$（$x \neq a$），$g(0)=g(l)=0$，$g(x)$ 连续且 $g'(a^+) - g'(a^-) = -\frac{F_0}{T_0}$，分部积分两次得：
+\[
+\begin{aligned}
+b_n &= \frac{2}{l}\int_{0}^{l} g(x)\sin\!\left(\frac{n\pi x}{l}\right)\dd x \\
+&= \frac{2}{l}\left[-\frac{l}{n\pi}g(x)\cos\!\left(\frac{n\pi x}{l}\right)\right]_0^l + \frac{2}{n\pi}\int_0^l g'(x)\cos\!\left(\frac{n\pi x}{l}\right)\dd x.
+\end{aligned}
+\]
+第一项为零。对第二项分 $0 \to a$ 和 $a \to l$ 两段再分部积分一次：
+\[
+\begin{aligned}
+b_n &= \frac{2l}{n^2\pi^2}\left[g'(a^-) - g'(a^+)\right]\sin\!\left(\frac{n\pi a}{l}\right) - \frac{2l}{n^2\pi^2}\int_0^l g''(x)\sin\!\left(\frac{n\pi x}{l}\right)\dd x \\
+&= \frac{2l}{n^2\pi^2}\frac{F_0}{T_0}\sin\!\left(\frac{n\pi a}{l}\right) + \frac{2l}{n^2\pi^2}k^2\int_0^l g(x)\sin\!\left(\frac{n\pi x}{l}\right)\dd x \\
+&= \frac{2l}{n^2\pi^2}\frac{F_0}{T_0}\sin\!\left(\frac{n\pi a}{l}\right) + \frac{k^2 l^2}{n^2\pi^2} b_n.
+\end{aligned}
+\]
+移项解出 $b_n$：
+\[
+b_n = \frac{2F_0}{T_0 l}\frac{\sin\!\left(\frac{n\pi a}{l}\right)}{\left(\frac{n\pi}{l}\right)^2 - k^2}.
+\]
+这与分离变量法得到的级数系数完全相同，从而证明了两种解法所得结果完全一致。
+
+\textbf{注：}原数据中本题 `ref` 在末尾出现 OCR 重复乱码，此处已独立完成完整的分离变量推导及傅里叶正弦级数等价性证明。
+\end{solution}
+
+
+
+\begin{problem}{3.4.31}
+一作用于单位长度的强迫力 $f(x,t) = f_0\sin \left(\frac{n\pi x}{l}\right)\cos \omega t$ (其中 $f_0, n, \omega$ 均为常量, $n$ 为正整数)加于两端固定的、长 $l$ 、张力为一、线密度为 $\eta$ 的绳上, 绳子受到与速度成正比的阻力, 单位长度绳所受阻力的阻尼系数为 $\gamma$ , 求绳子的稳态运动.
+\end{problem}
+\begin{solution}
+设绳的张力为 $\tau$，线密度为 $\eta$，单位长度阻尼系数为 $\gamma$。绳子横振动的强迫阻尼波动方程为
+\[
+\eta\frac{\partial^2 y}{\partial t^2} + \gamma\frac{\partial y}{\partial t} - \tau\frac{\partial^2 y}{\partial x^2} = f_0\sin\!\left(\frac{n\pi x}{l}\right)\cos\omega t,
+\]
+两端固定边界条件为 $y(0,t) = y(l,t) = 0$。
+
+由于外力在空间上只含第 $n$ 阶简正模 $\sin\!\left(\frac{n\pi x}{l}\right)$，稳态解必然只激发该模态。设稳态解为
+\[
+y(x,t) = A\sin\!\left(\frac{n\pi x}{l}\right)\cos(\omega t - \phi).
+\]
+为计算简便，使用复数形式：令 $\tilde{y}(x,t) = \tilde{A}\sin\!\left(\frac{n\pi x}{l}\right)\mathrm{e}^{\mathrm{i}\omega t}$，外力为 $f_0\sin\!\left(\frac{n\pi x}{l}\right)\mathrm{e}^{\mathrm{i}\omega t}$。代入波动方程并消去 $\sin\!\left(\frac{n\pi x}{l}\right)\mathrm{e}^{\mathrm{i}\omega t}$：
+\[
+\left(-\eta\omega^2 + \mathrm{i}\gamma\omega + \frac{n^2\pi^2}{l^2}\tau\right)\tilde{A} = f_0.
+\]
+解得复振幅为
+\[
+\tilde{A} = \frac{f_0}{\left(\dfrac{n^2\pi^2\tau}{l^2} - \eta\omega^2\right) + \mathrm{i}\gamma\omega}.
+\]
+取实部得到振幅 $A = |\tilde{A}|$ 和相位滞后 $\phi$：
+\[
+\boxed{y(x,t) = \frac{f_0}{\sqrt{\left(\dfrac{n^2\pi^2\tau}{l^2} - \eta\omega^2\right)^2 + \gamma^2\omega^2}}\sin\!\left(\frac{n\pi x}{l}\right)\cos(\omega t - \phi)},
+\]
+其中
+\[
+\tan\phi = \frac{\gamma\omega}{\dfrac{n^2\pi^2\tau}{l^2} - \eta\omega^2}, \qquad \phi \in (0, \pi).
+\]
+\textbf{注：}题干中“张力为一”系原书/OCR 将 $\tau$ 误识为“一”，解答中已统一记为 $\tau$。
+\end{solution}
+
+
+
+\begin{problem}{3.4.32}
+一均匀细绳长度为 $l$ ，单位长度质量为 $\eta$ ，在平面 $(x, y)$ 内做横向小振动，它的端点 $(0, 0)$ 和 $(l, 0)$ 分别固定，张力为 $\tau$ ，振动时，受到与速度有关的摩擦力，如微元长 $\delta l$ ，有横向速度 $v$ ，则摩擦力为 $-\gamma v \delta l$ ，小振动 $y(x, t)$ 满足下列偏微分方程和边界条件：
+
+\[
+\begin{array}{c} \frac {\partial^ {2} y}{\partial t ^ {2}} + a \frac {\partial y}{\partial t} = b \frac {\partial^ {2} y}{\partial x ^ {2}} \\ y (0, t) = 0, y (l, t) = 0 \end{array}
+\]
+
+(1) 写出常量 a 和 b;
+
+(2) 假定 $a^2 < \frac{b}{l^2}$ , 求 $y(x, t)$ (通解);
+
+(3) 设 $y(x,0) = 0$ , $\dot{y}(x,0) = A\sin (3\pi x / l) + B\sin (5\pi x / l)$ , 其中 $A, B$ 为常量, 求 $y(x,t)$ ;
+
+(4) 假设改为 $a=0,\dot{y}(x,0)=0$ ,
+
+\[
+y (x, 0) = \left\{ \begin{array}{c c} A x & 0 \leqslant x \leqslant \frac {1}{2} l \\ A (l - x) & \frac {1}{2} l \leqslant x \leqslant l \end{array} \right.
+\]
+
+求 $y(x,t)$
+\end{problem}
+\begin{solution}
+(1) 取长度为 $\dd x$ 的细绳微元，它受到两端的张力作用（合力竖直分量为 $\tau\frac{\partial^2 y}{\partial x^2}\,\dd x$）以及阻力 $-\gamma\frac{\partial y}{\partial t}\,\dd x$。由牛顿第二定律：
+\[
+\eta\,\dd x\,\frac{\partial^2 y}{\partial t^2} = \tau\frac{\partial^2 y}{\partial x^2}\,\dd x - \gamma\frac{\partial y}{\partial t}\,\dd x.
+\]
+两边除以 $\eta\,\dd x$ 并移项：
+\[
+\frac{\partial^2 y}{\partial t^2} + \frac{\gamma}{\eta}\frac{\partial y}{\partial t} = \frac{\tau}{\eta}\frac{\partial^2 y}{\partial x^2}.
+\]
+与题给方程 $\frac{\partial^2 y}{\partial t^2} + a\frac{\partial y}{\partial t} = b\frac{\partial^2 y}{\partial x^2}$ 比较，得
+\[
+\boxed{a = \frac{\gamma}{\eta}, \qquad b = \frac{\tau}{\eta}}.
+\]
+
+(2) 用分离变量法，令 $y(x,t) = X(x)\mathcal{T}(t)$，代入方程并除以 $bX\mathcal{T}$：
+\[
+\frac{\mathcal{T}'' + a\mathcal{T}'}{b\mathcal{T}} = \frac{X''}{X} = -\lambda.
+\]
+由边界条件 $X(0) = X(l) = 0$，得本征值与本征函数：
+\[
+\lambda_n = \left(\frac{n\pi}{l}\right)^2, \qquad X_n(x) = \sin\!\left(\frac{n\pi x}{l}\right) \quad (n = 1, 2, 3, \dots).
+\]
+时间函数 $\mathcal{T}_n(t)$ 满足常微分方程
+\[
+\mathcal{T}_n'' + a\mathcal{T}_n' + b\left(\frac{n\pi}{l}\right)^2 \mathcal{T}_n = 0.
+\]
+其特征方程为 $r^2 + ar + b\left(\frac{n\pi}{l}\right)^2 = 0$。因题设 $a^2 < \frac{b}{l^2}$，故对所有 $n \geqslant 1$ 均有
+\[
+a^2 - 4b\left(\frac{n\pi}{l}\right)^2 < \frac{b}{l^2}(1 - 4\pi^2) < 0,
+\]
+即所有模态均为欠阻尼振动。令阻尼角频率
+\[
+\omega_n = \sqrt{\frac{n^2\pi^2 b}{l^2} - \frac{a^2}{4}} = \sqrt{\frac{n^2\pi^2\tau}{l^2\eta} - \frac{\gamma^2}{4\eta^2}},
+\]
+则 $\mathcal{T}_n(t) = \mathrm{e}^{-\frac{a}{2}t}\bigl(C_n\cos\omega_n t + D_n\sin\omega_n t\bigr)$。通解为
+\[
+\boxed{y(x,t) = \mathrm{e}^{-\frac{a}{2}t}\sum_{n=1}^{\infty} \bigl(C_n\cos\omega_n t + D_n\sin\omega_n t\bigr)\sin\!\left(\frac{n\pi x}{l}\right)}.
+\]
+
+(3) 由初始条件 $y(x,0) = 0$ 得所有 $C_n = 0$。再对 $t$ 求导并令 $t=0$：
+\[
+\dot{y}(x,0) = \sum_{n=1}^{\infty} D_n\omega_n\sin\!\left(\frac{n\pi x}{l}\right) = A\sin\!\left(\frac{3\pi x}{l}\right) + B\sin\!\left(\frac{5\pi x}{l}\right).
+\]
+比较系数可知只有 $n=3$ 和 $n=5$ 两项非零：$D_3 = \frac{A}{\omega_3}$，$D_5 = \frac{B}{\omega_5}$。故
+\[
+\boxed{y(x,t) = \mathrm{e}^{-\frac{a}{2}t}\left[\frac{A}{\omega_3}\sin\!\left(\frac{3\pi x}{l}\right)\sin(\omega_3 t) + \frac{B}{\omega_5}\sin\!\left(\frac{5\pi x}{l}\right)\sin(\omega_5 t)\right]},
+\]
+其中 $\omega_3 = \sqrt{\frac{9\pi^2 b}{l^2} - \frac{a^2}{4}}$，$\omega_5 = \sqrt{\frac{25\pi^2 b}{l^2} - \frac{a^2}{4}}$。
+
+(4) 当 $a=0$ 时，$\omega_n = \frac{n\pi}{l}\sqrt{\frac{\tau}{\eta}}$。由 $\dot{y}(x,0) = 0$ 得所有 $D_n = 0$，故
+\[
+y(x,t) = \sum_{n=1}^{\infty} C_n\sin\!\left(\frac{n\pi x}{l}\right)\cos(\omega_n t).
+\]
+由初始位移条件计算傅里叶正弦系数 $C_n$：
+\[
+\begin{aligned}
+C_n &= \frac{2}{l}\left[\int_{0}^{l/2} Ax\sin\!\left(\frac{n\pi x}{l}\right)\dd x + \int_{l/2}^{l} A(l-x)\sin\!\left(\frac{n\pi x}{l}\right)\dd x\right].
+\end{aligned}
+\]
+利用对称性，两段积分在 $n$ 为偶数时相互抵消，在 $n$ 为奇数时相等，直接分部积分计算第一段可得
+\[
+\int_0^{l/2} x\sin\!\left(\frac{n\pi x}{l}\right)\dd x = -\frac{l^2}{2n\pi}\cos\!\left(\frac{n\pi}{2}\right) + \frac{l^2}{n^2\pi^2}\sin\!\left(\frac{n\pi}{2}\right).
+\]
+同样第二段为 $+\frac{l^2}{2n\pi}\cos\!\left(\frac{n\pi}{2}\right) + \frac{l^2}{n^2\pi^2}\sin\!\left(\frac{n\pi}{2}\right)$。两段相加，余弦项抵消，得
+\[
+C_n = \frac{4Al}{n^2\pi^2}\sin\!\left(\frac{n\pi}{2}\right).
+\]
+因此
+\[
+\boxed{y(x,t) = \frac{4Al}{\pi^2}\sum_{n=1}^{\infty} \frac{1}{n^2}\sin\!\left(\frac{n\pi}{2}\right)\sin\!\left(\frac{n\pi x}{l}\right)\cos(\omega_n t), \qquad \omega_n = \frac{n\pi}{l}\sqrt{\frac{\tau}{\eta}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.33}
+一条长 $l$ 、线密度为 $\eta$ 的软绳，上端固定，下端自由，在一个平面内做微小横振动。
+
+(1) 导出偏微分方程, 并由此导出关于振动模式的微分方程;
+
+(2) 用幂级数解法求解此微分方程(不把方程变为贝塞尔方程求解), 然后用数值解法近似算出最低简正频率.
+\end{problem}
+\begin{solution}
+(1) 取软绳下端（自由端）为原点 $x=0$，$x$ 轴竖直向上（上端固定于 $x=l$）。绳上坐标为 $x$ 处下方绳段的质量为 $\eta x$，故平衡时该处张力为
+\[
+T(x) = \eta g x.
+\]
+对微元 $[x,\,x+\dd x]$ 的微小横向位移 $y(x,t)$ 应用牛顿第二定律：
+\[
+\eta\,\dd x\,\frac{\partial^2 y}{\partial t^2} = \frac{\partial}{\partial x}\!\left(T(x)\frac{\partial y}{\partial x}\right)\dd x = \eta g\frac{\partial}{\partial x}\!\left(x\frac{\partial y}{\partial x}\right)\dd x.
+\]
+消去 $\eta\,\dd x$，得到横向小振动的偏微分方程：
+\[
+\boxed{\frac{\partial^2 y}{\partial t^2} = g\frac{\partial}{\partial x}\!\left(x\frac{\partial y}{\partial x}\right) = g\!\left(x\frac{\partial^2 y}{\partial x^2} + \frac{\partial y}{\partial x}\right)}.
+\]
+边界条件为：上端固定 $y(l,t) = 0$，下端（$x=0$）位移有限。
+
+分离变量，令 $y(x,t) = X(x)\mathcal{T}(t)$，代入并除以 $gX\mathcal{T}$：
+\[
+\frac{\mathcal{T}''}{g\mathcal{T}} = \frac{x X'' + X'}{X} = -\lambda \qquad (\lambda = \omega^2/g > 0).
+\]
+故时间方程为 $\mathcal{T}'' + \omega^2\mathcal{T} = 0$（$\omega = \sqrt{\lambda g}$），关于振动模式的微分方程为
+\[
+\boxed{x X'' + X' + \lambda X = 0}.
+\]
+
+(2) 采用幂级数解法，设
+\[
+X(x) = \sum_{n=0}^{\infty} a_n x^n.
+\]
+求导后代入 $x X'' + X' + \lambda X = 0$：
+\[
+\sum_{n=0}^{\infty} \bigl[(n+1)^2 a_{n+1} + \lambda a_n\bigr] x^n = 0.
+\]
+得到递推关系：
+\[
+a_{n+1} = -\frac{\lambda}{(n+1)^2} a_n \implies a_n = \frac{(-\lambda)^n}{(n!)^2} a_0.
+\]
+故通解中在 $x=0$ 处保持有限的解为（实际上即 $J_0(2\sqrt{\lambda x})$）
+\[
+X(x) = a_0 \sum_{n=0}^{\infty} \frac{(-\lambda x)^n}{(n!)^2} = a_0\!\left(1 - \lambda x + \frac{(\lambda x)^2}{4} - \frac{(\lambda x)^3}{36} + \frac{(\lambda x)^4}{576} - \frac{(\lambda x)^5}{14400} + \cdots\right).
+\]
+由固定端边界条件 $X(l) = 0$，令 $p = \lambda l$，得频率方程：
+\[
+f(p) = 1 - p + \frac{p^2}{4} - \frac{p^3}{36} + \frac{p^4}{576} - \frac{p^5}{14400} + \cdots = 0.
+\]
+其导数为
+\[
+f'(p) = -1 + \frac{p}{2} - \frac{p^2}{12} + \frac{p^3}{144} - \frac{p^4}{2880} + \cdots.
+\]
+用牛顿切线法 $p_{k+1} = p_k - \frac{f(p_k)}{f'(p_k)}$ 求最小正根：
+- 取初值 $p_1 = 1.4$：
+  $f(1.4) \approx 1 - 1.4 + 0.49 - 0.07622 + 0.00667 - 0.00037 = 0.02008$；
+  $f'(1.4) \approx -1 + 0.7 - 0.16333 + 0.01906 - 0.00133 = -0.44560$；
+  $p_2 = 1.4 - \frac{0.02008}{-0.44560} \approx 1.445$。
+- 再迭代一次：$p_2 = 1.445$ 时 $f(1.445) \approx 7.64\times 10^{-4}$，$f'(1.445) \approx -0.43$（精确到四位小数约为 $p = 1.446$，即 $p = j_{0,1}^2/4 = (2.4048)^2/4 \approx 1.4458$）。
+
+取三位有效数字得 $\lambda_{\min}l = p \approx 1.45$。因此最低简正频率为
+\[
+\boxed{\omega_{\min} = \sqrt{\lambda_{\min} g} = \sqrt{1.45\,\frac{g}{l}} \approx 1.20\sqrt{\frac{g}{l}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.4.34}
+一根长度为 l、线密度为 $\eta$ 的细绳以角速度 $\Omega$ 绕一根垂直的轴在水平面内转动，同时细绳在竖直方向做小振动，如图 3.67 所示．求简正频率（重力可忽略不计）.
+
+提示: 勒让德多项式 $p_{l}(\cos\theta)$ 满足的方程为
+
+\[
+\frac {\mathrm{d}}{\mathrm{d} \cos \theta} \left(\sin^ {2} \theta \frac {\mathrm{d} p _ {l}}{\mathrm{d} \cos \theta}\right) = - l (l + 1) p _ {l} \quad l = 0, 1, 2, \dots
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_4_34_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取转轴与绳的连接点为原点 $x=0$，绳在水平面内的平衡位置沿径向（$x$ 轴）从 $x=0$ 伸展至 $x=l$（自由端）。设绳做匀速圆周运动（角速度 $\Omega$），平衡时距原点 $x$ 处的张力 $T(x)$ 提供外侧绳段 $[x,l]$ 所需的向心力：
+\[
+T(x) = \int_{x}^{l} \eta\Omega^2 x'\,\dd x' = \frac{1}{2}\eta\Omega^2(l^2 - x^2).
+\]
+（注意在自由端 $x=l$ 处 $T(l)=0$。）
+
+考虑绳在竖直方向的微小振动 $y(x,t)$，忽略重力。对微元 $[x,\,x+\dd x]$ 应用牛顿第二定律：
+\[
+\eta\,\dd x\,\frac{\partial^2 y}{\partial t^2} = \frac{\partial}{\partial x}\!\left(T(x)\frac{\partial y}{\partial x}\right)\dd x = \frac{1}{2}\eta\Omega^2\frac{\partial}{\partial x}\!\left[(l^2 - x^2)\frac{\partial y}{\partial x}\right]\dd x.
+\]
+消去 $\eta\,\dd x$，得到波动方程：
+\[
+\frac{\partial^2 y}{\partial t^2} = \frac{1}{2}\Omega^2\frac{\partial}{\partial x}\!\left[(l^2 - x^2)\frac{\partial y}{\partial x}\right].
+\]
+边界条件为：固定端 $y(0,t)=0$，自由端 $x=l$ 处位移 $y(l,t)$ 保持有限。
+
+用分离变量法，令 $y(x,t) = X(x)\mathcal{T}(t)$，代入并除以 $\frac{1}{2}\Omega^2 X\mathcal{T}$：
+\[
+\frac{2\mathcal{T}''}{\Omega^2\mathcal{T}} = \frac{1}{X}\frac{\dd}{\dd x}\!\left[(l^2 - x^2)\frac{\dd X}{\dd x}\right] = -\lambda.
+\]
+因此时间方程为 $\mathcal{T}'' + \frac{\lambda}{2}\Omega^2\mathcal{T} = 0$，简正角频率满足 $\omega = \sqrt{\frac{\lambda}{2}}\,\Omega$。
+
+在空间方程中作无量纲代换 $u = \frac{x}{l} \in [0, 1]$，则
+\[
+\frac{\dd}{\dd u}\!\left[(1 - u^2)\frac{\dd X}{\dd u}\right] + \lambda X = 0.
+\]
+这正是标准**勒让德方程**。要使解在 $u=1$（自由端 $x=l$）处保持有限，本征值 $\lambda$ 必须取
+\[
+\lambda = m(m + 1) \qquad (m = 0, 1, 2, \dots),
+\]
+对应的有限解为勒让德多项式 $X(u) = P_m(u) = P_m(x/l)$。
+
+再由固定端边界条件 $y(0,t)=0$，即 $P_m(0) = 0$。因为偶次勒让德多项式是偶函数且 $P_{2k}(0) \neq 0$，只有奇次勒让德多项式满足 $P_m(0)=0$，故
+\[
+m = 2n - 1 \qquad (n = 1, 2, 3, \dots).
+\]
+此时 $\lambda_n = (2n-1)(2n) = 2n(2n-1)$，代入 $\omega_n = \sqrt{\frac{\lambda_n}{2}}\,\Omega$ 得简正频率为
+\[
+\boxed{\omega_n = \sqrt{n(2n - 1)}\,\Omega \qquad (n = 1, 2, 3, \dots)}.
+\]
+（例如基频为 $\omega_1 = \Omega$，第一泛音为 $\omega_2 = \sqrt{6}\,\Omega$。）
+\end{solution}
+
+
+
+\section{声波}
+
+\begin{problem}{3.5.1}
+一开管风琴管(两端开口)的基频为 300Hz, 一闭管风琴管(一端封闭)的第二泛音和该开管风琴管的第二泛音频率相同, 问两根管子的长度各是多少? 空气中声速为 330m/s.
+\end{problem}
+\begin{solution}
+空气中声速 $v = 330\,\mathrm{m/s}$。
+
+1. **开管（两端开口）**：两端为位移波腹，谐振频率为
+\[
+\nu_{\text{开},n} = \frac{nv}{2l_{\text{开}}} \qquad (n = 1, 2, 3, \dots).
+\]
+已知基频（$n=1$）为 $\nu_{\text{开},1} = 300\,\mathrm{Hz}$，故开管长度为
+\[
+\boxed{l_{\text{开}} = \frac{v}{2\nu_{\text{开},1}} = \frac{330}{2 \times 300} = 0.55\,\mathrm{m}}.
+\]
+开管的第二泛音对应 $n=3$，其频率为
+\[
+\nu_{\text{开},3} = 3\nu_{\text{开},1} = 3 \times 300 = 900\,\mathrm{Hz}.
+\]
+
+2. **闭管（一端封闭）**：闭端为波节，开端为波腹，谐振频率只含奇次谐波：
+\[
+\nu_{\text{闭},k} = \frac{(2k-1)v}{4l_{\text{闭}}} \qquad (k = 1, 2, 3, \dots).
+\]
+第二泛音对应 $k=3$（即五次谐波 $5\nu_{\text{闭},1}$）。由题意 $\nu_{\text{闭},3} = \nu_{\text{开},3} = 900\,\mathrm{Hz}$：
+\[
+\frac{5v}{4l_{\text{闭}}} = 900\,\mathrm{Hz} \implies \boxed{l_{\text{闭}} = \frac{5 \times 330}{4 \times 900} = \frac{11}{24}\,\mathrm{m} \approx 0.458\,\mathrm{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.2}
+一小提琴的弦的质量为 $2.0\mathrm{g}$ , 它的两固定点之间的距离为 $50\mathrm{cm}$ , 不按手指演奏时发出的声音是 $A$ 调 $440\mathrm{Hz}$ . 试问要奏出 $C$ 调 $528\mathrm{Hz}$ , 手指应按在什么位置? 弦线张力多大?
+\end{problem}
+\begin{solution}
+已知弦长 $l = 0.50\,\mathrm{m}$，弦质量 $m = 2.0\times 10^{-3}\,\mathrm{kg}$，空弦基频 $\nu_1 = 440\,\mathrm{Hz}$。
+
+1. **按指位置**：两端固定弦的基频为 $\nu = \frac{v}{2l}$。按指后波速 $v$ 不变，故 $\nu l = \nu' l'$。要奏出 $\nu' = 528\,\mathrm{Hz}$，有效弦长应为
+\[
+l' = \frac{\nu_1}{\nu'}l = \frac{440}{528} \times 50\,\mathrm{cm} = \frac{5}{6}\times 50\,\mathrm{cm} = 41.7\,\mathrm{cm}.
+\]
+因此手指应按在距上端固定点 $50 - 41.7 = \boxed{8.3\,\mathrm{cm}}$ 处（即有效振动弦长为 $41.7\,\mathrm{cm}$）。
+
+2. **弦线张力**：线密度 $\eta = \frac{m}{l}$，波速 $v = 2l\nu_1 = \sqrt{\frac{T}{\eta}}$，故
+\[
+T = \eta v^2 = \frac{m}{l}(2l\nu_1)^2 = 4ml\nu_1^2 = 4 \times 2.0\times 10^{-3} \times 0.50 \times 440^2 \approx \boxed{774\,\mathrm{N}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.3}
+有一口井,侧面是竖直的,井中有水,它可与 $7\mathrm{Hz}$ 和 $7\mathrm{Hz}$ 以上的某些频率发生共鸣,井内的空气密度为 $1.1\mathrm{kg} / \mathrm{m}^3$ ,压强为 $9.5\times 10^{4}\mathrm{Pa}$ ,比热容比为 $\frac{7}{5}$ .试问这井水的水面有多深?比 $7\mathrm{Hz}$ 高的多大频率也能发生共鸣?
+\end{problem}
+\begin{solution}
+1. **井水深度**：首先计算井内空气中的绝热声速：
+\[
+v = \sqrt{\frac{\gamma p}{\rho}} = \sqrt{\frac{\frac{7}{5}\times 9.5\times 10^4}{1.1}} \approx 347.7\,\mathrm{m/s}.
+\]
+竖直水井可视为一端封闭（水面）、一端开口（井口）的闭管。基频 $\nu_1 = 7\,\mathrm{Hz}$ 对应 $h = \frac{\lambda_1}{4} = \frac{v}{4\nu_1}$，故井水深度为
+\[
+\boxed{h = \frac{v}{4\nu_1} = \frac{347.7}{4 \times 7} \approx 12.4\,\mathrm{m}} \quad (\text{约 } 12\,\mathrm{m}).
+\]
+
+2. **其他共鸣频率**：闭管只能激发基频的奇数倍谐波：
+\[
+\nu_n = (2n - 1)\nu_1 \qquad (n = 2, 3, 4, \dots),
+\]
+即比 $7\,\mathrm{Hz}$ 高的共鸣频率为 $\boxed{21\,\mathrm{Hz},\; 35\,\mathrm{Hz},\; 49\,\mathrm{Hz},\; \dots}$。
+\end{solution}
+
+
+
+\begin{problem}{3.5.4}
+一小提琴的弦长 $31.6\mathrm{cm}$ , 线密度为 $0.65\mathrm{g/m}$ , 将此弦放在扬声器附近, 扬声器由一频率可变的音频振荡器来策动. 当振荡器的频率从 $500\mathrm{Hz}$ 到 $1500\mathrm{Hz}$ 连续改变时, 发现小提琴的弦只在 $880\mathrm{Hz}$ 与 $1320\mathrm{Hz}$ 这两个频率发生振动. 试问弦中的张力有多大?
+\end{problem}
+\begin{solution}
+已知弦长 $l = 0.316\,\mathrm{m}$，线密度 $\eta = 0.65\times 10^{-3}\,\mathrm{kg/m}$。
+
+弦在 $500\,\mathrm{Hz}$ 至 $1500\,\mathrm{Hz}$ 之间**只**在 $880\,\mathrm{Hz}$ 和 $1320\,\mathrm{Hz}$ 发生共振，说明它们是相邻的两阶谐波。设分别为第 $n$ 和第 $n+1$ 阶谐波，则 $\nu_n = n\nu_1 = 880\,\mathrm{Hz}$，$\nu_{n+1} = (n+1)\nu_1 = 1320\,\mathrm{Hz}$。
+
+两式相除：
+\[
+\frac{n+1}{n} = \frac{1320}{880} = \frac{3}{2} \implies n = 2.
+\]
+于是基频为 $\nu_1 = \frac{880}{2} = 440\,\mathrm{Hz}$，波速为
+\[
+v = 2l\nu_1 = 2 \times 0.316 \times 440 = 278.08\,\mathrm{m/s}.
+\]
+由 $v = \sqrt{T/\eta}$ 解得弦中张力：
+\[
+\boxed{T = \eta v^2 = 0.65\times 10^{-3} \times (278.08)^2 \approx 50.3\,\mathrm{N}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.5}
+一直立圆柱形管子, 上端开口, 可以往里灌水, 当管中水面离管口距离为 $15.95 \mathrm{~cm} 、 48.45 \mathrm{~cm}$ 和 $80.95 \mathrm{~cm}$ 时, 相继地观察到一个频率为 $512 \mathrm{~Hz}$ 的音叉发生的空气柱共振, 如图 3.68 所示.
+
+(1) 求出在空气中的声速；
+
+(2) 精确地指出该管邻近顶端波腹的位置；
+
+(3) 如果上述测量是二年级大学生所做,你如何评价他的工作.
+\begin{center}
+\input{figures/chapter3/fig_3_5_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 相邻两次空气柱共振对应的水面下降距离等于半个波长：
+\[
+\frac{\lambda}{2} = 48.45 - 15.95 = 32.50\,\mathrm{cm}, \qquad 80.95 - 48.45 = 32.50\,\mathrm{cm}.
+\]
+故声波波长为 $\lambda = 65.00\,\mathrm{cm} = 0.650\,\mathrm{m}$。已知音叉频率 $\nu = 512\,\mathrm{Hz}$，空气中的声速为
+\[
+\boxed{v = \lambda\nu = 0.650 \times 512 = 332.8\,\mathrm{m/s} \approx 333\,\mathrm{m/s}}.
+\]
+
+(2) 第一次共振时，水面（波节）到邻近管口波腹的距离应为四分之一波长：
+\[
+\frac{\lambda}{4} = \frac{65.00}{4} = 16.25\,\mathrm{cm}.
+\]
+而测得水面离管口距离为 $15.95\,\mathrm{cm}$，故波腹位于管口**上方（管外）**
+\[
+\boxed{\Delta l = 16.25 - 15.95 = 0.30\,\mathrm{cm}} \text{ 处}.
+\]
+
+(3) 测得的标准空气声速结果（约 $333\,\mathrm{m/s}$，对应室温约 $2\text{--}3\,^\circ\mathrm{C}$）与精确值非常吻合，而且用如此简易的实验装置就能准确测出管口末端修正值 $0.30\,\mathrm{cm}$。尽管仅凭人耳听觉判断共鸣极强点往往存在主观误差，但该同学的测量数据高度自洽、精度很高，工作非常出色。
+\end{solution}
+
+
+
+\begin{problem}{3.5.6}
+小提琴上的琴弦长 L，可认为两端是固定的，空弦的基频为 $\nu_{0}$ ，提琴手在离一
+
+端 $\frac{L}{4}$ 距离处用弓拉弦，另外用手轻轻按在弦的中点。
+
+(1) 问在这些条件下,他能激发的最低频率多大?示意地画出弦振动时的形状;
+
+(2) 在此条件下,一次谐波的频率多大?
+\begin{center}
+\input{figures/chapter3/fig_3_5_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+两端固定空弦的基频为 $\nu_0 = \frac{v}{2L}$，其中 $v$ 为弦上波速。手轻按在弦的中点 $x = L/2$ 处，迫使该点成为**波节**，因此只能激发在 $x = L/2$ 处有波节的振动模式，即原空弦的**偶次谐波** $n = 2, 4, 6, \dots$（对应波长 $\lambda_n = \frac{2L}{n}$）。
+
+(1) 在 $\frac{L}{4}$ 处用弓拉弦，要求该处不是波节。对于 $n=2$ 模态，波节在 $0,\;\frac{L}{2},\;L$，而波腹正好在 $\frac{L}{4}$ 与 $\frac{3L}{4}$ 处，因此可以被强烈激发。其频率为
+\[
+\boxed{\nu_{\min} = \frac{v}{\lambda_2} = \frac{v}{L} = 2\nu_0}.
+\]
+弦振动时的形状为两个等长、反相的半波（呈“$\mathrm{S}$”形，两端与中点为波节，$\frac{L}{4}$ 与 $\frac{3L}{4}$ 为波腹）。
+
+(2) 下一阶允许被激发的谐波（此条件下的第一泛音/次低频模态）：
+- 对于 $n=4$ 模态，波节位于 $0,\;\frac{L}{4},\;\frac{L}{2},\;\frac{3L}{4},\;L$。因为拉弓点 $x = \frac{L}{4}$ 恰为波节，所以 $n=4$ 模态**不能被激发**。
+- 对于 $n=6$ 模态，波节在 $0,\;\frac{L}{6},\;\frac{2L}{6},\;\frac{L}{2},\;\frac{4L}{6},\;\frac{5L}{6},\;L$，而 $\frac{L}{4}$ 位于波节 $\frac{L}{6}$ 与 $\frac{L}{3}$ 之间（恰为波腹！），故可以被激发。
+
+因此，在此条件下能激发的下一个更高频率（第一泛音）为
+\[
+\boxed{\nu = 6\nu_0}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.7}
+一长为 0.5m 的小提琴弦, 其基频为 200Hz.
+
+(1) 横向脉冲在此弦上的传播速度多大?
+
+(2) 画出一脉冲在弦的端点反射前后的图形；
+
+(3) 画出此弦比基频较高的两种振动模式的草图, 并给出它们的频率.
+\end{problem}
+\begin{solution}
+(1) 已知弦长 $L = 0.5\,\mathrm{m}$，基频 $\nu_1 = 200\,\mathrm{Hz}$。基频对应波长 $\lambda_1 = 2L = 1.0\,\mathrm{m}$，故横向脉冲传播速度为
+\[
+\boxed{v = \lambda_1\nu_1 = 2L\nu_1 = 2 \times 0.5 \times 200 = 200\,\mathrm{m/s}}.
+\]
+
+(2) 弦的端点是**固定端**，脉冲到达端点反射时发生半波损失（波形倒置，且前后左右镜像反转）：
+- 反射前：一个向端点（例如向右）传播的正向（向上凸起）脉冲；
+- 反射后：一个从端点离开（向左）传播的反向（向下凹陷）脉冲，形状与入射脉冲关于端点对称并上下翻转。
+
+(3) 比基频较高的两种振动模式为：
+- **第二振动模式（第一泛音）**：$n=2$，弦上形成两个半波（波节在 $0,\;L/2,\;L$），频率为
+\[
+\boxed{\nu_2 = 2\nu_1 = 400\,\mathrm{Hz}}.
+\]
+- **第三振动模式（第二泛音）**：$n=3$，弦上形成三个半波（波节在 $0,\;L/3,\;2L/3,\;L$），频率为
+\[
+\boxed{\nu_3 = 3\nu_1 = 600\,\mathrm{Hz}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.8}
+在两个相距为 100cm 的固定点之间张紧一根弦，在 100Hz～350Hz 的频率范围内,仅有以下频率能被激发:160Hz、240Hz、320Hz,这些振动模式的波长各是多少?
+\begin{center}
+\input{figures/chapter3/fig_3_5_8_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+两端固定弦的谐振频率为 $\nu_n = n\nu_1$（$n=1,2,3,\dots$），对应波长 $\lambda_n = \frac{2L}{n}$，其中弦长 $L = 100\,\mathrm{cm} = 1.0\,\mathrm{m}$。
+
+在 $100\,\mathrm{Hz} \sim 350\,\mathrm{Hz}$ 范围内依次激发的频率为 $160\,\mathrm{Hz},\;240\,\mathrm{Hz},\;320\,\mathrm{Hz}$，相邻频率差均为
+\[
+\nu_1 = 240 - 160 = 320 - 240 = 80\,\mathrm{Hz}.
+\]
+（检验：基频 $\nu_1 = 80\,\mathrm{Hz} < 100\,\mathrm{Hz}$，故不在给定区间内；$2\nu_1 = 160\,\mathrm{Hz}$，$3\nu_1 = 240\,\mathrm{Hz}$，$4\nu_1 = 320\,\mathrm{Hz}$，$5\nu_1 = 400\,\mathrm{Hz} > 350\,\mathrm{Hz}$，完全吻合。）
+
+因此，这三个振动模式分别对应 $n = 2,\;3,\;4$，其波长各为：
+- $160\,\mathrm{Hz}$（$n=2$）：$\boxed{\lambda_2 = \frac{2L}{2} = L = 100\,\mathrm{cm} = 1.0\,\mathrm{m}}$；
+- $240\,\mathrm{Hz}$（$n=3$）：$\boxed{\lambda_3 = \frac{2L}{3} = \frac{200}{3}\,\mathrm{cm} \approx 66.7\,\mathrm{cm}}$；
+- $320\,\mathrm{Hz}$（$n=4$）：$\boxed{\lambda_4 = \frac{2L}{4} = \frac{L}{2} = 50\,\mathrm{cm} = 0.50\,\mathrm{m}}$。
+\end{solution}
+
+
+
+\begin{problem}{3.5.9}
+抓住或夹住细铝杆的中点, 铝杆长 1m, 沿着杆的轴线纵向用锤子打击杆的一端, 产生 2500Hz 的声波.
+
+(1) 求铝杆中的声速；
+
+(2) 要激发 3750Hz 的声波, 手应抓在杆的什么地方? 打击不同端有差别吗?
+
+（3）假如像原来那样，手握杆的中点，但在端点横向而不是纵向打击杆，定性解释为什么合成的声波频率比原来的低。
+\end{problem}
+\begin{solution}
+铝杆两端自由，故两端始终为纵波的**位移波腹**。
+
+(1) 夹住中点时，中点成为波节，最低频率模式（基频）对应杆长等于半个波长：$L = \frac{\lambda_1}{2}$。已知 $L = 1\,\mathrm{m}$，$\nu_1 = 2500\,\mathrm{Hz}$，故铝杆中的纵波声速为
+\[
+\boxed{v_{\mathrm{l}} = \lambda_1\nu_1 = 2L\nu_1 = 2 \times 1 \times 2500 = 5000\,\mathrm{m/s}}.
+\]
+
+(2) 要激发 $\nu = 3750\,\mathrm{Hz}$ 的声波，对应波长应为
+\[
+\lambda = \frac{v_{\mathrm{l}}}{\nu} = \frac{5000}{3750} = \frac{4}{3}\,\mathrm{m} = \frac{4}{3}L.
+\]
+即杆长 $L = \frac{3}{4}\lambda$，两端为波腹时，从任一端算起第一个波节位于 $\frac{\lambda}{4} = \frac{L}{3}$ 处。因此，手应抓在**离杆的任一端 $\frac{1}{3}\,\mathrm{m}$ 处**（即杆的三等分点）。从对称性考虑，无论抓哪一个三等分点，打击杆的任意一端都会激发同一驻波模式（无差别）。
+
+(3) 纵向打击激发的是**纵波**，其波速 $v_{\mathrm{l}} = \sqrt{Y/\rho}$（$Y$ 为杨氏模量）；而横向打击激发的是**横波（弯曲波）**，其波速由切变模量 $G$（及截面弯曲刚度）决定，由于一般固体材料的切变模量小于杨氏模量（$G < Y$），且细杆弯曲波速明显低于纵波声速，在相同的波长（同样握住杆的中点）下，由 $\nu = v/\lambda$ 可知，横向打击产生的声波频率明显低于纵向打击产生的频率。
+\end{solution}
+
+
+
+\begin{problem}{3.5.10}
+在温度为 300K 的空气中, 假设频率为 $10^{3}$ Hz 的平面驻声波引起压强变化的幅值为 $1 \, dyn/cm^{2}$ (周围压强为 $10^{6} \, dyn/cm^{2}$ ). 试估计此波动引起空气分子位移振幅的量值.
+\end{problem}
+\begin{solution}
+已知温度 $T = 300\,\mathrm{K}$，频率 $\nu = 10^3\,\mathrm{Hz}$，压强振幅 $\Delta p_{\mathrm{m}} = 1\,\mathrm{dyn/cm}^2 = 0.1\,\mathrm{Pa}$，环境压强 $p_0 = 10^6\,\mathrm{dyn/cm}^2 = 10^5\,\mathrm{Pa}$。
+
+空气的摩尔质量 $\mu \approx 29\times 10^{-3}\,\mathrm{kg/mol}$，比热容比 $\gamma = 1.4$，普适气体常数 $R = 8.31\,\mathrm{J/(mol\cdot K)}$。空气密度为
+\[
+\rho = \frac{\mu p_0}{RT} = \frac{29\times 10^{-3} \times 10^5}{8.31 \times 300} \approx 1.16\,\mathrm{kg/m}^3.
+\]
+空气中的声速为
+\[
+v = \sqrt{\frac{\gamma RT}{\mu}} = \sqrt{\frac{1.4 \times 8.31 \times 300}{29\times 10^{-3}}} \approx 347\,\mathrm{m/s}.
+\]
+对平面声波，压强振幅与空气分子位移振幅 $y_{\mathrm{m}}$ 满足关系 $\Delta p_{\mathrm{m}} = \rho v \omega y_{\mathrm{m}} = 2\pi\rho v \nu y_{\mathrm{m}}$，因此
+\[
+\boxed{y_{\mathrm{m}} = \frac{\Delta p_{\mathrm{m}}}{2\pi\rho v\nu} = \frac{0.1}{2\pi \times 1.16 \times 347 \times 10^3} \approx 4.0\times 10^{-8}\,\mathrm{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.11}
+(1)对于一端封闭的管子,画出其第二振动模式的空气位移图和压强变化图;
+
+(2) 上述第二振动模式的频率与基频有何关系?
+\end{problem}
+\begin{solution}
+(1) 对于一端封闭（$x=0$）、一端开口（$x=L$）的管子：
+- **空气位移** $s(x,t)$：闭端（$x=0$）为波节，开端（$x=L$）为波腹。第二振动模式（第一泛音）在管内包含 $\frac{3}{4}$ 个波长，即 $L = \frac{3}{4}\lambda_2$。空间分布为 $s(x) = s_{\mathrm{m}}\sin\!\left(\frac{3\pi x}{2L}\right)$，在 $x=0$ 与 $x=\frac{2}{3}L$ 处为位移波节，在 $x=\frac{1}{3}L$ 与 $x=L$ 处为位移波腹。
+- **压强变化** $\Delta p(x,t) = -K\frac{\partial s}{\partial x}$：与位移波空间上相位相差 $\frac{\pi}{2}$（波节与波腹互换）。空间分布为 $\Delta p(x) = -\Delta p_{\mathrm{m}}\cos\!\left(\frac{3\pi x}{2L}\right)$，在 $x=0$ 与 $x=\frac{2}{3}L$ 处为压强波腹，在 $x=\frac{1}{3}L$ 与 $x=L$ 处为压强波节。
+
+(2) **频率关系**：
+- 基频（第一振动模式）：$L = \frac{\lambda_1}{4} \implies \lambda_1 = 4L$，$\nu_1 = \frac{v}{4L}$；
+- 第二振动模式：$L = \frac{3\lambda_2}{4} \implies \lambda_2 = \frac{4L}{3}$，$\nu_2 = \frac{3v}{4L}$。
+
+故两者关系为
+\[
+\boxed{\nu_2 = 3\nu_1}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.12}
+一吉他弦线长 $80\mathrm{cm}$ , 其基频为 $400\mathrm{Hz}$ , 做此基频的振动, 使弦中点的最大位移为 $2\mathrm{cm}$ , 如弦中张力 $T_{0} = 10^{6}\mathrm{dyn}$ , 试问作用于弦支承端点的作用力的垂直于弦平衡位置的分量的最大值有多大?
+\end{problem}
+\begin{solution}
+已知弦长 $l = 0.80\,\mathrm{m}$，基频 $\nu_1 = 400\,\mathrm{Hz}$，中点最大位移（振幅）$A = 2\,\mathrm{cm} = 0.02\,\mathrm{m}$，张力 $T_0 = 10^6\,\mathrm{dyn} = 10\,\mathrm{N}$。
+
+基频驻波表达式为
+\[
+y(x,t) = A\sin\!\left(\frac{\pi x}{l}\right)\cos(\omega t), \qquad \omega = 2\pi\nu_1.
+\]
+作用于支承端点 $x=0$ 的作用力垂直于平衡位置的分量为
+\[
+F(t) = T_0\left.\frac{\partial y}{\partial x}\right|_{x=0} = T_0 A\frac{\pi}{l}\cos(\omega t).
+\]
+（注意到 $\frac{\pi}{l} = \frac{2\pi}{\lambda_1} = \frac{\omega}{v}$，其中 $v = 2l\nu_1 = 640\,\mathrm{m/s}$，$\omega = 800\pi\,\mathrm{rad/s}$。）
+
+因此该垂直分力的最大值为
+\[
+\boxed{F_{\max} = T_0 A\frac{\pi}{l} = 10 \times 0.02 \times \frac{\pi}{0.80} = \frac{\pi}{4}\,\mathrm{N} \approx 0.785\,\mathrm{N}} \quad (\text{约 } 0.79\,\mathrm{N}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.13}
+一根长 L 的弦由两种线密度的弦相连而成, 右边 $\frac{2}{3}L$ 长的弦线密度为 $\eta$ , 左边 $\frac{1}{3}L$ 长的弦线密度为 $4\eta$ , 张力为 $T_{0}$ , 两端固定. 求基频和第一、第二、第三、第四泛音频率.
+\end{problem}
+\begin{solution}
+取两段弦的连接点为原点 $x=0$。左侧弦长 $L_1 = \frac{1}{3}L$，线密度 $\eta_1 = 4\eta$，波速 $v_1 = \sqrt{\frac{T_0}{4\eta}} = \frac{1}{2}\sqrt{\frac{T_0}{\eta}}$；右侧弦长 $L_2 = \frac{2}{3}L$，线密度 $\eta_2 = \eta$，波速 $v_2 = \sqrt{\frac{T_0}{\eta}} = 2v_1$。
+
+两段弦上的波数分别为 $k_1 = \frac{\omega}{v_1}$ 和 $k_2 = \frac{\omega}{v_2} = \frac{k_1}{2}$。值得注意的是，两段弦的相位长度恰好相等：
+\[
+k_1 L_1 = k_1\frac{L}{3} = \frac{k_1}{2}\cdot\frac{2L}{3} = k_2 L_2 \equiv \theta = \frac{\omega L}{3v_1}.
+\]
+两端固定（$x=-L_1$ 与 $x=L_2$ 均为波节），故简正模空间部分可设为
+\[
+X_1(x) = A_1\sin\!\bigl[k_1(x + L_1)\bigr] \quad (-L_1 \leqslant x \leqslant 0), \qquad X_2(x) = A_2\sin\!\bigl[k_2(L_2 - x)\bigr] \quad (0 \leqslant x \leqslant L_2).
+\]
+在连接点 $x=0$ 处，由位移连续与斜率连续（张力 $T_0$ 均匀）：
+\[
+\begin{cases}
+A_1\sin\theta = A_2\sin\theta, \\
+A_1 k_1\cos\theta = -A_2 k_2\cos\theta.
+\end{cases}
+\]
+分两种情况讨论：
+1. **$\sin\theta = 0$**：此时 $\theta = n_1\pi$（$n_1 = 1, 2, 3, \dots$），即 $\omega = \frac{3n_1\pi v_1}{L} = \frac{3n_1\pi}{2L}\sqrt{\frac{T_0}{\eta}}$，频率为
+\[
+\nu = \frac{3n_1}{4L}\sqrt{\frac{T_0}{\eta}} \qquad (n_1 = 1, 2, 3, \dots).
+\]
+2. **$\sin\theta \neq 0$**：由第一式得 $A_1 = A_2$，代入第二式得 $(k_1 + k_2)\cos\theta = 0 \implies \cos\theta = 0$，即 $\theta = \left(n_2 - \frac{1}{2}\right)\pi$（$n_2 = 1, 2, 3, \dots$），故
+\[
+\nu = \frac{3(2n_2 - 1)}{8L}\sqrt{\frac{T_0}{\eta}} \qquad (n_2 = 1, 2, 3, \dots).
+\]
+
+合并以上两族频率，得到全部简正频率为 $\nu_m = \frac{3m}{8L}\sqrt{\frac{T_0}{\eta}}$（$m = 1, 2, 3, \dots$）：
+- 基频（$m=1$）：$\boxed{\nu_1 = \frac{3}{8L}\sqrt{\frac{T_0}{\eta}}}$；
+- 第一泛音（$m=2$）：$\boxed{\nu_2 = \frac{3}{4L}\sqrt{\frac{T_0}{\eta}}}$；
+- 第二泛音（$m=3$）：$\boxed{\nu_3 = \frac{9}{8L}\sqrt{\frac{T_0}{\eta}}}$；
+- 第三泛音（$m=4$）：$\boxed{\nu_4 = \frac{3}{2L}\sqrt{\frac{T_0}{\eta}}}$；
+- 第四泛音（$m=5$）：$\boxed{\nu_5 = \frac{15}{8L}\sqrt{\frac{T_0}{\eta}}}$。
+\end{solution}
+
+
+
+\begin{problem}{3.5.14}
+线密度为 $\eta$ 、长为 $l$ 的琴弦两端固定，受张力 $T_0$ 作用，设在 $t = 0$ 时，将弦的中点由平衡位置拨到距离 $s(s \ll l)$ 处，使形成一等腰三角形，然后将弦静止释放．求弦的运动．
+\end{problem}
+\begin{solution}
+琴弦的横振动满足一维波动方程
+\[
+\frac{\partial^2 y}{\partial t^2} - v^2\frac{\partial^2 y}{\partial x^2} = 0, \qquad v = \sqrt{\frac{T_0}{\eta}},
+\]
+边界条件为 $y(0,t) = y(l,t) = 0$。
+
+初始条件为静止释放 $\left.\frac{\partial y}{\partial t}\right|_{t=0} = 0$，且初始位移呈等腰三角形：
+\[
+y(x,0) = f(x) = \begin{cases}
+\dfrac{2s}{l}x, & 0 \leqslant x \leqslant \dfrac{l}{2}, \\[8pt]
+\dfrac{2s}{l}(l - x), & \dfrac{l}{2} \leqslant x \leqslant l.
+\end{cases}
+\]
+由分离变量法并利用 $\dot{y}(x,0) = 0$，通解为
+\[
+y(x,t) = \sum_{n=1}^{\infty} A_n\sin\!\left(\frac{n\pi x}{l}\right)\cos(\omega_n t), \qquad \omega_n = \frac{n\pi}{l}\sqrt{\frac{T_0}{\eta}}.
+\]
+系数 $A_n$ 由 $f(x)$ 的傅里叶正弦展开决定（与 3.4.32(4) 中取 $A = \frac{2s}{l}$ 完全相同）：
+\[
+A_n = \frac{2}{l}\left[\int_0^{l/2} \frac{2s}{l}x\sin\!\left(\frac{n\pi x}{l}\right)\dd x + \int_{l/2}^{l} \frac{2s}{l}(l-x)\sin\!\left(\frac{n\pi x}{l}\right)\dd x\right] = \frac{8s}{n^2\pi^2}\sin\!\left(\frac{n\pi}{2}\right).
+\]
+注意到当 $n$ 为偶数时 $A_n = 0$；当 $n = 2k+1$（$k=0,1,2,\dots$）为奇数时，$\sin\!\left(\frac{n\pi}{2}\right) = (-1)^k$。因此弦的运动方程为
+\[
+\boxed{y(x,t) = \frac{8s}{\pi^2}\sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)^2}\sin\!\left[\frac{(2k+1)\pi x}{l}\right]\cos\!\left[\frac{(2k+1)\pi}{l}\sqrt{\frac{T_0}{\eta}}\,t\right]}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.15}
+密度为 $\rho_{1}$ 、声速为 $v_{1}$ 的介质 1，与密度为 $\rho_{2}$ 、声速为 $v_{2}$ 的介质 2 间有一不可渗透的平面界面，一列压强振幅为 A、频率为 $\nu$ 的平面声波自介质 1 垂直射向界面。
+
+(1) 写出在界面上的边界条件；
+
+(2) 用边界条件求出自界面反射回介质 1 的波的压强振幅 $A'$ 和透射到介质 2 的波的压强振幅 $B$ .
+\end{problem}
+\begin{solution}
+取不可渗透界面位于 $x=0$，介质 $1$ 位于 $x<0$，介质 $2$ 位于 $x>0$。设入射波、反射波与透射波的**声压**分别为
+\[
+\begin{aligned}
+p_1(x,t) &= A\cos(\omega t - k_1 x), \\
+p_1'(x,t) &= A'\cos(\omega t + k_1 x), \\
+p_2(x,t) &= B\cos(\omega t - k_2 x),
+\end{aligned}
+\]
+其中 $\omega = 2\pi\nu$，$k_1 = \omega/v_1$，$k_2 = \omega/v_2$，允许 $A', B$ 为负值表示与入射声压反相。
+
+(1) **界面 $x=0$ 处的边界条件**：
+- **声压连续**：$p_1(0,t) + p_1'(0,t) = p_2(0,t)$；
+- **质元法向速度连续**：$u_1(0,t) + u_1'(0,t) = u_2(0,t)$（因界面不可渗透且两介质不分离）。
+
+(2) 对沿 $+x$ 方向传播的平面行波，声压与质元速度满足 $u = +\frac{p}{\rho v}$；对沿 $-x$ 方向传播的平面行波，满足 $u = -\frac{p}{\rho v}$。因此，在 $x=0$ 处的两个边界条件化为
+\[
+\begin{cases}
+A + A' = B, \\[6pt]
+\dfrac{A}{\rho_1 v_1} - \dfrac{A'}{\rho_1 v_1} = \dfrac{B}{\rho_2 v_2}.
+\end{cases}
+\]
+将 $B = A + A'$ 代入第二式：
+\[
+\rho_2 v_2(A - A') = \rho_1 v_1(A + A') \implies (\rho_1 v_1 + \rho_2 v_2)A' = (\rho_2 v_2 - \rho_1 v_1)A.
+\]
+解得反射波和透射波的压强振幅为
+\[
+\boxed{A' = \frac{\rho_2 v_2 - \rho_1 v_1}{\rho_1 v_1 + \rho_2 v_2}A, \qquad B = \frac{2\rho_2 v_2}{\rho_1 v_1 + \rho_2 v_2}A}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.16}
+两根相同的钢琴弦在保持相同的张力时有相同的基频,设基频为 600Hz,试问当这两根弦同时振动时,使其中一根弦增加多大百分比的张力,每秒发生 6 个拍?
+\end{problem}
+\begin{solution}
+两根相同的钢琴弦长度 $l$ 与线密度 $\eta$ 相同，其基频为
+\[
+\nu = \frac{1}{2l}\sqrt{\frac{T_0}{\eta}} \propto \sqrt{T_0} \implies T_0 \propto \nu^2.
+\]
+设其中一根弦增加张力后频率升至 $\nu' = \nu + \nu_{\text{拍}} = 600 + 6 = 606\,\mathrm{Hz}$，则所需张力增加的百分比为
+\[
+\frac{\Delta T_0}{T_0} = \frac{T_0' - T_0}{T_0} = \frac{\nu'^2 - \nu^2}{\nu^2} = \frac{606^2 - 600^2}{600^2} = \frac{367236 - 360000}{360000} \approx \boxed{0.0201 \;\; (\text{约 } 2.0\%)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.17}
+设有两列声波,一列在空气中,另一列在水中,如果这两列声波的强度相等,水中声波的压强振幅与空气中声波的压强振幅之比多大?若这两列波的压强振幅相等,它们的声强之比多大?
+\end{problem}
+\begin{solution}
+平面简谐声波的声强 $I$ 与压强振幅 $p_{\mathrm{m}}$ 的关系为
+\[
+I = \frac{p_{\mathrm{m}}^2}{2\rho v}.
+\]
+设空气和水中的密度与声速分别为 $\rho_{\mathrm{a}}, v_{\mathrm{a}}$ 和 $\rho_{\mathrm{w}}, v_{\mathrm{w}}$。
+
+1. **声强相等（$I_{\mathrm{w}} = I_{\mathrm{a}}$）时**：
+\[
+\frac{p_{\mathrm{mw}}^2}{2\rho_{\mathrm{w}} v_{\mathrm{w}}} = \frac{p_{\mathrm{ma}}^2}{2\rho_{\mathrm{a}} v_{\mathrm{a}}} \implies \boxed{\frac{p_{\mathrm{mw}}}{p_{\mathrm{ma}}} = \sqrt{\frac{\rho_{\mathrm{w}} v_{\mathrm{w}}}{\rho_{\mathrm{a}} v_{\mathrm{a}}}}}.
+\]
+
+2. **压强振幅相等（$p_{\mathrm{mw}} = p_{\mathrm{ma}}$）时**：
+\[
+\boxed{\frac{I_{\mathrm{w}}}{I_{\mathrm{a}}} = \frac{\rho_{\mathrm{a}} v_{\mathrm{a}}}{\rho_{\mathrm{w}} v_{\mathrm{w}}}}.
+\]
+（取典型值 $\rho_{\mathrm{a}} \approx 1.2\,\mathrm{kg/m}^3,\; v_{\mathrm{a}} \approx 340\,\mathrm{m/s}$；$\rho_{\mathrm{w}} \approx 1000\,\mathrm{kg/m}^3,\; v_{\mathrm{w}} \approx 1480\,\mathrm{m/s}$，则 $\frac{\rho_{\mathrm{w}} v_{\mathrm{w}}}{\rho_{\mathrm{a}} v_{\mathrm{a}}} \approx 3.6\times 10^3$，故 $\frac{p_{\mathrm{mw}}}{p_{\mathrm{ma}}} \approx 60$，$\frac{I_{\mathrm{w}}}{I_{\mathrm{a}}} \approx 2.8\times 10^{-4}$。）
+\end{solution}
+
+
+
+\begin{problem}{3.5.18}
+两端开口的长为 $l$ 的风琴管可用来测量亚音速风洞中空气的马赫数 $v / c$ ，其中 $v$ 是空气的流动速度， $c$ 是在静止空气中的声速。观察到当风琴管固定在洞中不动时，与周期为 $T$ 的基波发生共振。若 $v / c = \frac{1}{2}$ ，求 $T / T_0, T_0$ 是风琴管置于静止空气中时在基波发生共振的基波周期。
+\end{problem}
+\begin{solution}
+风琴管两端开口，基波共振时管长 $l$ 等于半个波长。
+
+- **在静止空气中**：顺、逆风方向的声速均为 $c$。基波周期为 $T_0$，则声波在管内往返一次所需时间等于一个周期：
+\[
+T_0 = \frac{l}{c} + \frac{l}{c} = \frac{2l}{c}.
+\]
+- **在流速为 $v$（$v < c$）的风洞中**：声波顺气流方向的对地速度为 $c + v$，逆气流方向的对地速度为 $c - v$。形成驻波共振时，声波沿管长往返一次所需时间等于基波周期 $T$：
+\[
+T = \frac{l}{c + v} + \frac{l}{c - v} = \frac{2lc}{c^2 - v^2} = \frac{2l/c}{1 - (v/c)^2}.
+\]
+因此，周期之比为
+\[
+\boxed{\frac{T}{T_0} = \frac{1}{1 - \left(\dfrac{v}{c}\right)^2}}.
+\]
+当马赫数 $\frac{v}{c} = \frac{1}{2}$ 时，得
+\[
+\boxed{\frac{T}{T_0} = \frac{1}{1 - \frac{1}{4}} = \frac{4}{3}}.
+\]
+\textbf{注：}原书将周期比误作 $\frac{T}{T_0} = \frac{1}{1 + v/c}$，忽略了声波必须在管内**往返**反射（顺风 $c+v$、逆风 $c-v$）才能形成驻波共振的物理事实。
+\end{solution}
+
+
+
+\begin{problem}{3.5.19}
+一汽笛发出频率为 $1000\mathrm{Hz}$ 的声音，该汽笛以 $10\mathrm{m / s}$ 的速率离开你向一悬崖运动，空气中的声速为 $330\mathrm{m / s}$ . 试问：
+
+(1) 你听到的直接从汽笛传来的声波的频率多大?
+
+(2) 你听到从悬崖反射回来的声波频率多大?
+
+(3) 你能否听到拍频？
+\end{problem}
+\begin{solution}
+已知波源频率 $\nu_0 = 1000\,\mathrm{Hz}$，汽笛速率 $u_{\mathrm{s}} = 10\,\mathrm{m/s}$，空气声速 $v = 330\,\mathrm{m/s}$，观察者静止（$u_0 = 0$）。
+
+(1) **直接传来的声波**：汽笛远离观察者运动，由多普勒公式得
+\[
+\boxed{\nu_1 = \frac{v}{v + u_{\mathrm{s}}}\nu_0 = \frac{330}{330 + 10}\times 1000 \approx 971\,\mathrm{Hz}}.
+\]
+
+(2) **从悬崖反射回来的声波**：汽笛正朝悬崖运动，故悬崖接收到并反射回来的声波频率为
+\[
+\boxed{\nu_2 = \frac{v}{v - u_{\mathrm{s}}}\nu_0 = \frac{330}{330 - 10}\times 1000 \approx 1031\,\mathrm{Hz}}.
+\]
+（因悬崖与观察者均静止，反射波传到观察者处的频率不再发生二次频移。）
+
+(3) 两列声波的频率差为
+\[
+\Delta\nu = \nu_2 - \nu_1 = 1031 - 971 = 60\,\mathrm{Hz}.
+\]
+由于拍频过高（远大于人耳一般能清晰分辨的约 $7\text{--}10\,\mathrm{Hz}$），人耳无法分辨声音强弱的周期性起伏，因此**听不到拍频**。
+\end{solution}
+
+
+
+\begin{problem}{3.5.20}
+一卡车在其车顶上装有两个扬声器,一个朝前,一个朝后,此卡车以 $1\mathrm{m / s}$ 的速度向你驶来,如果扬声器都以 $1000\mathrm{Hz}$ 的频率振动,问你听到的由直接传来的声音和由汽车后一建筑物反射的回声形成的拍频等于多少? (取声速为 $330\mathrm{m / s}$ )
+\end{problem}
+\begin{solution}
+已知扬声器频率 $\nu_0 = 1000\,\mathrm{Hz}$，卡车速度 $v_{\mathrm{s}} = 1\,\mathrm{m/s}$，声速 $c = 330\,\mathrm{m/s}$。
+
+1. **直接传来的声音**（前扬声器向你驶来）：
+\[
+\nu_1 = \frac{c}{c - v_{\mathrm{s}}}\nu_0 = \frac{330}{330 - 1}\times 1000 \approx 1003.0\,\mathrm{Hz}.
+\]
+
+2. **由后方建筑物反射的回声**（后扬声器远离建筑物运动，建筑物与你均静止）：
+\[
+\nu_2 = \frac{c}{c + v_{\mathrm{s}}}\nu_0 = \frac{330}{330 + 1}\times 1000 \approx 997.0\,\mathrm{Hz}.
+\]
+
+3. **拍频**：
+\[
+\boxed{\nu_{\text{拍}} = \nu_1 - \nu_2 = 1003.0 - 997.0 = 6.0\,\mathrm{Hz}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.21}
+一大学生手持一振动频率为 $440\mathrm{Hz}$ 的音叉以 $1.2\mathrm{m / s}$ 的速度从一座墙走开。问从墙反射出的回声的音调高于还是低于音叉的音调？大学生听到的拍频多大？声音的速度为 $330\mathrm{m / s}$
+\end{problem}
+\begin{solution}
+已知音叉频率 $\nu_0 = 440\,\mathrm{Hz}$，大学生离开墙的速度 $u = 1.2\,\mathrm{m/s}$，声速 $c = 330\,\mathrm{m/s}$。
+
+1. **墙接收到的频率**（波源远离墙）：
+\[
+\nu' = \frac{c}{c + u}\nu_0 = \frac{330}{330 + 1.2}\times 440 \approx 438.4\,\mathrm{Hz}.
+\]
+2. **大学生听到的回声频率**（观察者远离作为二次声源的墙）：
+\[
+\nu'' = \frac{c - u}{c}\nu' = \frac{c - u}{c + u}\nu_0 = \frac{330 - 1.2}{330 + 1.2}\times 440 \approx 436.8\,\mathrm{Hz}.
+\]
+因此，从墙反射出的回声的音调**低于**音叉的音调。
+
+3. **大学生听到的拍频**：
+\[
+\boxed{\nu_{\text{拍}} = \nu_0 - \nu'' = 440 - 436.8 = 3.2\,\mathrm{Hz}} \quad (\text{约 } 3\,\mathrm{Hz}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.22}
+血液在动脉中流动的速度可以用超声波多普勒频移来测量．假定频率为 $1.5\times10^{6}Hz$ 的超声波被以1m/s速度流动的血液反射回来，若超声波在人体组织中的速度为1500m/s，且超声波以非常小的角度入射，如图3.75所示．求入射和反射波之间的频率移动 $\Delta\nu$ .
+\begin{center}
+\input{figures/chapter3/fig_3_5_22_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+已知超声波频率 $\nu = 1.5\times 10^6\,\mathrm{Hz}$，血液流速 $v = 1\,\mathrm{m/s}$，组织中声速 $c = 1500\,\mathrm{m/s}$，入射角很小（$\cos\theta \approx 1$）。
+
+超声波被流动的血液反射时发生**两次**多普勒频移：
+1. 血液作为运动接收者，接收到的频率为
+\[
+\nu' = \frac{c - v}{c}\nu.
+\]
+2. 血液作为运动波源（远离探头），反射回探头的频率为
+\[
+\nu'' = \frac{c}{c + v}\nu' = \frac{c - v}{c + v}\nu.
+\]
+因此入射波与反射波之间的频率移动为
+\[
+\boxed{\Delta\nu = \nu - \nu'' = \nu\!\left(1 - \frac{c - v}{c + v}\right) = \frac{2v}{c + v}\nu \approx \frac{2v}{c}\nu = \frac{2 \times 1}{1500}\times 1.5\times 10^6 = 2000\,\mathrm{Hz}}.
+\]
+（若血液朝向探头流动，则 $\nu'' = \frac{c+v}{c-v}\nu$，频移大小同样约为 $\frac{2v}{c}\nu = 2000\,\mathrm{Hz}$。）
+
+\textbf{注：}原书解答中仅计算了单程频移 $\Delta\nu = \frac{v}{c}\nu = 1000\,\mathrm{Hz}$，遗漏了反射时作为运动波源的第二次多普勒频移。
+\end{solution}
+
+
+
+\begin{problem}{3.5.23}
+一站在铁路轨道边的学生听到火车向他驶来和离他而去的汽笛声的频率分别为 250Hz 和 200Hz, 假定声音在空气中的速度为 340m/s, 问火车的速度多大?
+\end{problem}
+\begin{solution}
+设火车原汽笛频率为 $\nu_0$，速率为 $v$，声速为 $c = 340\,\mathrm{m/s}$。由多普勒公式：
+- 驶来时：$\nu_1 = \frac{c}{c - v}\nu_0 = 250\,\mathrm{Hz}$；
+- 离去时：$\nu_2 = \frac{c}{c + v}\nu_0 = 200\,\mathrm{Hz}$。
+
+两式消去 $\nu_0$：
+\[
+\nu_1(c - v) = \nu_2(c + v) \implies v(\nu_1 + \nu_2) = c(\nu_1 - \nu_2).
+\]
+解得火车速度为
+\[
+\boxed{v = \frac{\nu_1 - \nu_2}{\nu_1 + \nu_2}c = \frac{250 - 200}{250 + 200}\times 340 = \frac{340}{9}\,\mathrm{m/s} \approx 37.8\,\mathrm{m/s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.24}
+一个声学运动探测器发射 50kHz 的信号并接收回声, 如果回声有多普勒频移大于 100Hz, 运动物体就被记录下来. 设空气中的声速为 330m/s, 要被探测器记录, 运动物体需以多大的速率向着或离开探测器运动?
+\end{problem}
+\begin{solution}
+已知发射频率 $\nu = 50\,\mathrm{kHz} = 5.0\times 10^4\,\mathrm{Hz}$，声速 $c = 330\,\mathrm{m/s}$，最小检测频移 $|\Delta\nu| = 100\,\mathrm{Hz}$。
+
+运动物体反射回声时经历两次多普勒频移：
+- 若物体以速率 $v$ **向着**探测器运动，回声频率为 $\nu' = \frac{c + v}{c - v}\nu$，频移 $\Delta\nu = \frac{2v}{c - v}\nu$。
+- 若物体以速率 $v$ **离开**探测器运动，回声频率为 $\nu' = \frac{c - v}{c + v}\nu$，频移 $|\Delta\nu| = \frac{2v}{c + v}\nu$。
+
+由于 $|\Delta\nu| \ll \nu$（即 $v \ll c$），可近似为 $|\Delta\nu| \approx \frac{2v}{c}\nu$，因此
+\[
+\boxed{v \geqslant \frac{|\Delta\nu|}{2\nu}c = \frac{100}{2 \times 5.0\times 10^4}\times 330 = 0.33\,\mathrm{m/s}}.
+\]
+即运动物体需以不小于 $0.33\,\mathrm{m/s}$ 的速率向着或离开探测器运动。
+\end{solution}
+
+
+
+\begin{problem}{3.5.25}
+火车以 25m/s 的速率行驶, 汽笛声的频率为 500Hz, 一个人站在离铁轨 100m 处, 当人与汽笛的连线与铁轨垂直时取为 t=0, 问 t 为何值时, 人听到的汽笛声的频率比原频率低 25Hz? 空气中声速为 330m/s.
+\end{problem}
+\begin{solution}
+已知火车速率 $v = 25\,\mathrm{m/s}$，汽笛原频率 $\nu = 500\,\mathrm{Hz}$，声速 $c = 330\,\mathrm{m/s}$，观察者到铁轨的垂直距离 $d = 100\,\mathrm{m}$。
+
+人听到的频率比原频率低 $25\,\mathrm{Hz}$，即 $\nu' = 500 - 25 = 475\,\mathrm{Hz} < \nu$，说明此时火车正在**驶离**观察者（位于 $t > 0$ 的一侧）。设发出该声波的时刻为 $t_1$，此时火车沿铁轨距垂足距离为 $x = v t_1$，火车与人连线同铁轨的夹角为 $\theta$，则火车远离人的径向分速度为 $v_r = v\cos\theta$。
+
+由多普勒公式：
+\[
+\nu' = \frac{c}{c + v_r}\nu \implies v_r = c\!\left(\frac{\nu}{\nu'} - 1\right) = 330\left(\frac{500}{475} - 1\right) = \frac{330}{19} \approx 17.37\,\mathrm{m/s}.
+\]
+由此得
+\[
+\cos\theta = \frac{v_r}{v} = \frac{17.37}{25} \approx 0.6947, \qquad \sin\theta = \sqrt{1 - \cos^2\theta} \approx 0.7193, \qquad \cot\theta = \frac{\cos\theta}{\sin\theta} \approx 0.9659.
+\]
+于是声波发出时刻 $t_1$ 及传播到观察者所需时间 $t_2$ 分别为：
+\[
+\begin{aligned}
+t_1 &= \frac{x}{v} = \frac{d\cot\theta}{v} = \frac{100 \times 0.9659}{25} \approx 3.86\,\mathrm{s}, \\
+t_2 &= \frac{\sqrt{d^2 + x^2}}{c} = \frac{d}{c\sin\theta} = \frac{100}{330 \times 0.7193} \approx 0.42\,\mathrm{s}.
+\end{aligned}
+\]
+故观察者听到该频率汽笛声的时刻为
+\[
+\boxed{t = t_1 + t_2 = 3.86 + 0.42 = 4.28\,\mathrm{s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.26}
+声波从波源水平地传向接收器, 波源的速率为 u, 接收器的速率为 v, 向同一方向运动, 另有速率为 w 的风也水平地从波源吹向接收器. 若波源发射的声波频率为 $\nu$ , 静止空气中的声速为 V. 设风向也与波源、接收器的运动方向一致. 试证: 接收器收到的频率为
+
+\[
+\nu = \frac {V - v + w}{V - u + w} \nu
+\]
+
+并说明此式的适用范围.
+\end{problem}
+\begin{solution}
+**证明**：取随风以速度 $w$ 沿 $+x$ 方向平动的空气参考系（在此参考系中空气静止，声速为 $V$）。
+
+根据伽利略速度变换，波源、接收器相对于空气的速度分别为：
+\[
+u' = u - w \quad (\text{沿 } +x \text{ 方向，即靠近接收器}), \qquad v' = v - w \quad (\text{沿 } +x \text{ 方向，即远离波源}).
+\]
+在空气静止参考系中直接应用多普勒公式：
+\[
+\nu' = \frac{V - v'}{V - u'}\nu.
+\]
+将 $u' = u - w$ 和 $v' = v - w$ 代入，即得
+\[
+\boxed{\nu' = \frac{V - (v - w)}{V - (u - w)}\nu = \frac{V - v + w}{V - u + w}\nu}.
+\]
+（注意：频率是与参考系无关的量，在地面参考系中观察到的频率仍为 $\nu'$。）
+
+**适用范围**：
+1. 必须有 $V - u' > 0$，即 **$u < V + w$**（波源相对于空气的速度小于声速，否则将产生激波/冲击波，多普勒公式失效）；
+2. 必须有 $V - v' > 0$，即 **$v < V + w$**（否则接收器相对于空气以超音速远离波源，声波永远追不上接收器）。
+
+综上，适用条件为 $\boxed{u < V + w \text{ 且 } v < V + w}$。
+\end{solution}
+
+
+
+\begin{problem}{3.5.27}
+频率为 $\nu_{0}$ 的声源，在距地面 h 高度处以匀速 u 沿 x 方向做水平运动，一观察者位于地面 x=0 处，t=0 时，声源正经过他的上空，设声速为 v，试证：
+
+(1) t 时刻接收到的信号是声源 $t_{s}$ 时发出的，
+
+\[
+t _ {s} = \frac {v ^ {2}}{v ^ {2} - u ^ {2}} \left\{t - \frac {1}{v} \left[ h ^ {2} \left(1 - \frac {u ^ {2}}{v ^ {2}}\right) + u ^ {2} t ^ {2} \right] ^ {\frac {1}{2}} \right\}
+\]
+
+(2) $t$ 时刻所接收到的信号的频率作为发出时刻 $t_s$ 的函数为
+
+\[
+\nu (t _ {s}) = \frac {\nu_ {0}}{1 + \frac {u}{v} \frac {u t _ {s}}{(h ^ {2} + u ^ {2} t _ {s} ^ {2}) ^ {1 / 2}}}
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_5_27_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 在 $t_s$ 时刻，声源位于点 $S(ut_s,\,h)$，发出的声信号经过时间 $(t - t_s)$ 传播到位于原点 $O(0,0)$ 的观察者处。由声程等于声速乘以传播时间，有
+\[
+v(t - t_s) = \sqrt{h^2 + u^2 t_s^2}.
+\]
+两边平方并整理为关于 $t_s$ 的一元二次方程：
+\[
+v^2(t^2 - 2tt_s + t_s^2) = h^2 + u^2 t_s^2 \implies (v^2 - u^2)t_s^2 - 2v^2 t t_s + (v^2 t^2 - h^2) = 0.
+\]
+用求根公式求解：
+\[
+t_s = \frac{v^2 t \pm \sqrt{v^4 t^2 - (v^2 - u^2)(v^2 t^2 - h^2)}}{v^2 - u^2}.
+\]
+化简判别式：
+\[
+v^4 t^2 - \bigl[v^4 t^2 - v^2 h^2 - u^2 v^2 t^2 + u^2 h^2\bigr] = v^2\left[h^2\!\left(1 - \frac{u^2}{v^2}\right) + u^2 t^2\right].
+\]
+由于信号发出时刻必早于接收时刻（$t_s < t$），对于亚音速情况（$u < v$），上式必须取负号（若取正号，当 $t=0$ 时给出 $t_s > 0$，违背因果律）。故
+\[
+\boxed{t_s = \frac{v^2}{v^2 - u^2}\left\{t - \frac{1}{v}\left[h^2\!\left(1 - \frac{u^2}{v^2}\right) + u^2 t^2\right]^{1/2}\right\}}.
+\]
+证毕。
+
+(2) 设 $t_s$ 时刻声源位置 $S(ut_s,\,h)$ 到观察者 $O(0,0)$ 的连线与 $x$ 轴夹角为 $\theta$，则
+\[
+\cos\theta = \frac{ut_s}{\sqrt{h^2 + u^2 t_s^2}}.
+\]
+声源速度 $\vec{u}$ 沿着背离观察者方向（即 $\vec{OS}$ 方向）的分量为
+\[
+u_{\parallel} = u\cos\theta = \frac{u^2 t_s}{\sqrt{h^2 + u^2 t_s^2}}.
+\]
+（当 $t_s < 0$ 时，$u_{\parallel} < 0$ 表示声源正在靠近观察者；当 $t_s > 0$ 时，$u_{\parallel} > 0$ 表示正在远离观察者。）
+
+由多普勒公式，观察者静止时接收到的频率为
+\[
+\boxed{\nu(t_s) = \frac{v}{v + u_{\parallel}}\nu_0 = \frac{\nu_0}{1 + \dfrac{u}{v}\dfrac{ut_s}{\bigl(h^2 + u^2 t_s^2\bigr)^{1/2}}}}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{3.5.28}
+频率为 500Hz 的音叉以 5.0rad/s 的匀角速在半径为 6.0m 的圆周上运动。试求在距圆心 1.2m 处的人听到的最高和最低频率各为多少？设声速为 330m/s。
+\end{problem}
+\begin{solution}
+已知音叉频率 $\nu_0 = 500\,\mathrm{Hz}$，角速度 $\omega = 5.0\,\mathrm{rad/s}$，圆周半径 $R = 6.0\,\mathrm{m}$，声速 $v = 330\,\mathrm{m/s}$。
+
+音叉做匀速圆周运动的线速度大小为
+\[
+u = \omega R = 5.0 \times 6.0 = 30\,\mathrm{m/s}.
+\]
+人位于圆周内距圆心 $d = 1.2\,\mathrm{m} < R$ 处。由几何关系，从该点作圆周的两条切线时，音叉速度 $\vec{u}$ 完全沿切线方向指向人（远离人），此时径向分速度 $u_{\parallel}$ 分别达到最大靠近值 $+u$ 和最大远离值 $-u$（与 $d$ 的具体值无关，只要 $d < R$ 即可存在这样的切点！）。
+
+因此，人听到的最高频率和最低频率分别为：
+\[
+\begin{aligned}
+\nu_{\max} &= \frac{v}{v - u}\nu_0 = \frac{330}{330 - 30}\times 500 = \boxed{550\,\mathrm{Hz}}, \\[4pt]
+\nu_{\min} &= \frac{v}{v + u}\nu_0 = \frac{330}{330 + 30}\times 500 = \frac{16500}{36}\,\mathrm{Hz} \approx \boxed{458\,\mathrm{Hz}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.29}
+声音在大气中的传播速度为 330m/s，一
+
+过．问当观察者刚听到飞机隆隆声时，飞机离他的正上方的水平距离有多远？
+\end{problem}
+\begin{solution}
+超音速飞机（速度 $u_{\mathrm{s}} = 660\,\mathrm{m/s} > v = 330\,\mathrm{m/s}$）在高度 $h = 8000\,\mathrm{m}$ 处水平飞行，产生圆锥形冲击波（马赫锥）。
+
+设某时刻飞机在 $O$ 点发出的声波到达地面观察者 $A$ 处耗时 $t$，则 $OA = vt$，而此时飞机已飞至 $S$ 点，航程为 $OS = u_{\mathrm{s}} t$。马赫锥半顶角 $\theta$ 满足
+\[
+\sin\theta = \frac{v}{u_{\mathrm{s}}} = \frac{330}{660} = \frac{1}{2} \implies \theta = 30^\circ.
+\]
+观察者正上方点为 $B$（$AB = h$），由直角三角形 $\triangle ABS$ 与 $\triangle OAS$ 相似（或由 $\tan\theta = \frac{h}{BS}$），得飞机离观察者正上方的水平距离为
+\[
+\boxed{BS = h\cot\theta = \frac{h}{v}\sqrt{u_{\mathrm{s}}^2 - v^2} = \frac{8000}{330}\sqrt{660^2 - 330^2} = 8000\sqrt{3}\,\mathrm{m} \approx 13856\,\mathrm{m}}.
+\]
+\textbf{注：}本题题干在源数据中因 OCR 截断缺失了飞行高度 $h = 8000\,\mathrm{m}$ 与飞机速度 $u_{\mathrm{s}} = 660\,\mathrm{m/s}$，此处据原书解答（`ref`）补全并核验。
+\end{solution}
+
+
+
+\begin{problem}{3.5.30}
+若声音在空气中的速度为 c，声源沿 x 方向运动，运动速度为 v.
+
+(1) v<c 的情况, t=0 时, 一个声脉冲由坐标原点发出, 画出 t 时刻的波阵面和 t 时刻声源位置之间的关系, 仔细地对所作的图加以标记, 以 t 时刻波源作为原点, 写出波阵面位置的方程;
+
+(2) v>c 的情况, 声源发出连续信号, 画出由运动声源所产生的波前, 说明作图的依据, 写下联系波前形状和其他一些已知量的方程.
+\end{problem}
+\begin{solution}
+(1) **$v < c$（亚音速）的情况**：
+在 $t=0$ 时，声源在原坐标原点 $O(0,0)$ 发出一个球面声脉冲。到 $t$ 时刻：
+- 声波波阵面是以 $O(0,0)$ 为球心、半径为 $R = ct$ 的球面；
+- 声源沿 $+x$ 方向移动到 $S(vt,\,0)$ 处（因 $vt < ct$，声源仍位于该球面波阵面内部）。
+
+以 $t$ 时刻声源位置 $S(vt,\,0)$ 为新坐标原点（设新坐标 $x' = x - vt,\; y' = y,\; z' = z$），则原波阵面方程 $x^2 + y^2 + z^2 = c^2 t^2$ 写为
+\[
+\boxed{(x' + vt)^2 + y'^2 + z'^2 = c^2 t^2}.
+\]
+
+(2) **$v > c$（超音速）的情况**：
+在任意较早时刻 $t_i$（$0 \leqslant t_i < t$），声源位于 $S_i(vt_i,\,0)$，它发出的球面声波到 $t$ 时刻扩散为以 $S_i$ 为球心、半径为 $r_i = c(t - t_i)$ 的球面。因为 $v > c$，声源跑在它所发出的所有球面波之前。
+
+这些不同时刻发出的一族球面波在 $t$ 时刻的公共包络面是一个**以当前声源位置 $S(vt,\,0)$ 为顶点、以 $x$ 轴为对称轴的圆锥面**（即马赫锥/冲击波波前）。从顶点 $S$ 向任意球心 $S_i$ 的波面作切线（切点为 $P_i$），在直角三角形 $\triangle S P_i S_i$ 中有
+\[
+\sin\theta = \frac{r_i}{SS_i} = \frac{c(t - t_i)}{v(t - t_i)} = \frac{c}{v},
+\]
+与 $t_i$ 无关。因此，波前圆锥的半顶角（马赫角） $\theta$ 满足
+\[
+\boxed{\sin\theta = \frac{c}{v}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{3.5.31}
+一架飞机在上空做水平飞行, 某时刻, 地面上的人同时听到飞机的隆隆声的位置在通过 $(2\sqrt{3} \times 10^{3}, \sqrt{2} \times 10^{2})$ 点的下述曲线上:
+
+\[
+x ^ {2} - 3 y ^ {2} - 2 \sqrt {3} \times 1 0 ^ {3} x + 6 \times 1 0 ^ {4} = 0
+\]
+
+x、y 在地面上, 均以米为单位. 能否从此曲线求出马赫角 $\alpha$ 、飞机飞行的高度 h, 并说明飞机航行的方向.
+\end{problem}
+\begin{solution}
+地面上同时听到飞机隆隆声的曲线是马赫锥面与地平面 $z=0$ 的交线（双曲线）。
+
+将题目给出的曲线方程配方：
+\[
+x^2 - 3y^2 - 2\sqrt{3}\times 10^3 x + 6\times 10^4 = 0
+\]
+即
+\[
+\bigl(x - \sqrt{3}\times 10^3\bigr)^2 - 3y^2 = 3\times 10^6 - 6\times 10^4 = 2.94\times 10^6.
+\]
+（检验点 $\bigl(2\sqrt{3}\times 10^3,\;\sqrt{2}\times 10^2\bigr)$ 代入左边：$( \sqrt{3}\times 10^3)^2 - 3(\sqrt{2}\times 10^2)^2 = 3\times 10^6 - 6\times 10^4 = 2.94\times 10^6$，确实位于该双曲线的 $x > \sqrt{3}\times 10^3$ 右支上。）
+
+另一方面，设某时刻飞机位于空间点 $(x_0, 0, h)$，沿平行于 $x$ 轴的方向水平飞行，马赫角（圆锥半顶角）为 $\alpha$，则马赫锥面方程为
+\[
+y^2 + (z - h)^2 = \tan^2\alpha\cdot(x - x_0)^2.
+\]
+令 $z = 0$ 得地面交线方程：
+\[
+(x - x_0)^2 - \cot^2\alpha\cdot y^2 = h^2\cot^2\alpha.
+\]
+将两式系数逐项比较，得：
+1. **顶点横坐标**：$x_0 = \sqrt{3}\times 10^3\,\mathrm{m}$；
+2. **马赫角 $\alpha$**：
+\[
+\cot^2\alpha = 3 \implies \tan\alpha = \frac{1}{\sqrt{3}} \implies \boxed{\alpha = 30^\circ};
+\]
+3. **飞行高度 $h$**：
+\[
+h^2\cot^2\alpha = 3h^2 = 2.94\times 10^6 \implies h^2 = 9.8\times 10^5 \implies \boxed{h = 700\sqrt{2}\,\mathrm{m} \approx 990\,\mathrm{m}}.
+\]
+4. **飞行方向**：马赫锥的开口朝向飞机飞行的**反方向**。已知地面上的实际交线通过点 $\bigl(2\sqrt{3}\times 10^3,\;\sqrt{2}\times 10^2\bigr)$，其横坐标 $x = 2\sqrt{3}\times 10^3 > x_0 = \sqrt{3}\times 10^3$，说明马赫锥的地面交线是向右（$+x$ 方向）开口的双曲线右支。因此，飞机正沿 **$-x$ 方向**水平飞行。
+\end{solution}
+
+

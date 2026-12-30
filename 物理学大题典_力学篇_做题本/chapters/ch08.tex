@@ -1,0 +1,2258 @@
+\chapter{流体力学基础}
+
+\section{流体运动学}
+
+\begin{problem}{8.1.1}
+已知流体运动的速度场为
+
+\[
+v _ {x} = x + t, \quad v _ {y} = y + t, \quad v _ {z} = 0
+\]
+
+求用拉格朗日变量表示的速度分布.
+\end{problem}
+\begin{solution}
+由欧拉速度场可得流体质元的轨道微分方程组：
+\[
+\frac{\dd x}{\dd t} = x + t, \qquad \frac{\dd y}{\dd t} = y + t, \qquad \frac{\dd z}{\dd t} = 0.
+\]
+先求解第一式，将其改写为
+\[
+\dd x - (x + t)\,\dd t = 0.
+\]
+选取积分因子 $\varphi(t) = \mathrm{e}^{-t}$，两边同乘 $\mathrm{e}^{-t}$ 得
+\[
+\mathrm{e}^{-t}\,\dd x - x\mathrm{e}^{-t}\,\dd t - t\mathrm{e}^{-t}\,\dd t = 0.
+\]
+利用分部积分
+\[
+-\int t\mathrm{e}^{-t}\,\dd t = \int t\,\dd(\mathrm{e}^{-t}) = t\mathrm{e}^{-t} - \int \mathrm{e}^{-t}\,\dd t = (t + 1)\mathrm{e}^{-t} + C_0,
+\]
+故微分方程可写成全微分形式：
+\[
+\dd\!\left[(x + t + 1)\mathrm{e}^{-t}\right] = 0 \implies x = C_1\mathrm{e}^t - (t + 1).
+\]
+设 $t = 0$ 时质元位于初始位置 $(x_0, y_0, z_0)$，则 $C_1 = x_0 + 1$，于是
+\[
+x(x_0, t) = (x_0 + 1)\mathrm{e}^t - (t + 1), \qquad v_x = \frac{\partial x}{\partial t} = (x_0 + 1)\mathrm{e}^t - 1.
+\]
+关于 $y$ 的方程与 $x$ 同型，同理可得
+\[
+y(y_0, t) = (y_0 + 1)\mathrm{e}^t - (t + 1), \qquad v_y = \frac{\partial y}{\partial t} = (y_0 + 1)\mathrm{e}^t - 1.
+\]
+由 $\frac{\dd z}{\dd t} = 0$ 及初始条件得 $z = z_0$，$v_z = 0$。
+
+因此，用拉格朗日变量 $(x_0, y_0, z_0, t)$ 表示的速度分布为
+\[
+\boxed{v_x = (x_0 + 1)\mathrm{e}^t - 1, \qquad v_y = (y_0 + 1)\mathrm{e}^t - 1, \qquad v_z = 0.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.2}
+某一流体流动的拉格朗日描述是
+
+\[
+x = \sqrt {x _ {0} ^ {2} + y _ {0} ^ {2}} \cos \left(\omega t + \arctan \frac {y _ {0}}{x _ {0}}\right)
+\]
+
+\[
+y = \sqrt {x _ {0} ^ {2} + y _ {0} ^ {2}} \sin \left(\omega t + \arctan \frac {y _ {0}}{x _ {0}}\right)
+\]
+
+其中 $\omega$ 是常量, 求出用欧拉方式描述的速度场.
+\end{problem}
+\begin{solution}
+在拉格朗日描述下，保持初始坐标 $(x_0, y_0)$ 不变，对时间 $t$ 求偏导即得流体质元的速度分量：
+\[
+\begin{aligned}
+v_x &= \frac{\partial x}{\partial t} = -\omega\sqrt{x_0^2 + y_0^2}\sin\!\left(\omega t + \arctan\frac{y_0}{x_0}\right) = -\omega y, \\
+v_y &= \frac{\partial y}{\partial t} = \omega\sqrt{x_0^2 + y_0^2}\cos\!\left(\omega t + \arctan\frac{y_0}{x_0}\right) = \omega x.
+\end{aligned}
+\]
+由此已消去拉格朗日变量 $(x_0, y_0)$，故用欧拉方式描述的速度场为
+\[
+\boxed{\bm{v}(x, y) = -\omega y\,\bm{i} + \omega x\,\bm{j}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.3}
+流体运动的速度场为
+
+\[
+v _ {z} = y z t, \quad v _ {y} = z x t, \quad v _ {z} = 0
+\]
+
+问当 $t = 10$ 时，在点(2,5,3)处的质元的加速度为何值？
+\end{problem}
+\begin{solution}
+由欧拉描述下的加速度公式
+\[
+\bm{a} = \frac{\partial \bm{v}}{\partial t} + (\bm{v}\cdot\nabla)\bm{v},
+\]
+将 $v_x = yzt$、$v_y = zxt$、$v_z = 0$ 代入各分量式：
+\[
+\begin{aligned}
+a_x &= \frac{\partial v_x}{\partial t} + v_x\frac{\partial v_x}{\partial x} + v_y\frac{\partial v_x}{\partial y} + v_z\frac{\partial v_x}{\partial z} \\
+    &= yz + (yzt)\cdot 0 + (zxt)(zt) + 0 = yz + xz^2 t^2, \\
+a_y &= \frac{\partial v_y}{\partial t} + v_x\frac{\partial v_y}{\partial x} + v_y\frac{\partial v_y}{\partial y} + v_z\frac{\partial v_y}{\partial z} \\
+    &= zx + (yzt)(zt) + (zxt)\cdot 0 + 0 = zx + yz^2 t^2, \\
+a_z &= \frac{\partial v_z}{\partial t} + (\bm{v}\cdot\nabla)v_z = 0.
+\end{aligned}
+\]
+将 $t = 10$ 及 $(x, y, z) = (2, 5, 3)$ 代入，得
+\[
+\begin{aligned}
+a_x &= 5\times 3 + 2\times 3^2\times 10^2 = 1815, \\
+a_y &= 3\times 2 + 5\times 3^2\times 10^2 = 4506, \\
+a_z &= 0.
+\end{aligned}
+\]
+因此，该处质元的加速度为
+\[
+\boxed{\bm{a} = (1815,\, 4506,\, 0)\quad\text{即}\quad a_x = 1815,\; a_y = 4506,\; a_z = 0.}
+\]
+
+\textbf{注：}原题干中第一式印作 $v_z = yzt$，系印刷/识别笔误，结合后续 $v_z = 0$ 及原书解答应为 $v_x = yzt$。
+\end{solution}
+
+
+
+\begin{problem}{8.1.4}
+流体沿 x 方向定常运动, 速度按线性规律递增, 已知流体质元流经相距 l =
+
+50cm 的 A、B 两点的速度 $v_{A}=2ms^{-1}$ 、 $v_{B}=6ms^{-1}$ ，如图 8.1 所示。试求流经这两点时质元的加速度。
+\begin{center}
+\input{figures/chapter8/fig_8_1_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取 $A$ 点为 $x$ 轴原点，沿流体运动方向为正方向。因速度沿 $x$ 方向按线性规律递增，可设
+\[
+v(x) = \alpha + \beta x,
+\]
+其中 $\alpha$、$\beta$ 为常量。由已知条件：
+- 在 $A$ 点 ($x = 0$)：$v_A = 2\,\mathrm{m\cdot s^{-1}} \implies \alpha = 2\,\mathrm{m\cdot s^{-1}}$；
+- 在 $B$ 点 ($x = l = 0.50\,\mathrm{m}$)：$v_B = 6\,\mathrm{m\cdot s^{-1}} \implies \beta = \frac{v_B - v_A}{l} = \frac{6 - 2}{0.50} = 8\,\mathrm{s^{-1}}$。
+
+因此 $v(x) = 2 + 8x$（单位：$\mathrm{m\cdot s^{-1}}$，$x$ 以 $\mathrm{m}$ 计）。由于流动是定常的，$\frac{\partial v}{\partial t} = 0$，质元加速度为
+\[
+a(x) = \frac{\partial v}{\partial t} + v\frac{\partial v}{\partial x} = (2 + 8x)\cdot 8 = 16(1 + 4x)\quad (\mathrm{m\cdot s^{-2}}).
+\]
+分别代入 $x_A = 0$ 和 $x_B = 0.50\,\mathrm{m}$，得
+\[
+\boxed{a_A = 16\,\mathrm{m\cdot s^{-2}}, \qquad a_B = 48\,\mathrm{m\cdot s^{-2}},}
+\]
+方向均沿 $x$ 轴正向。
+\end{solution}
+
+
+
+\begin{problem}{8.1.5}
+流体在平面上做定常流动,其速度场用极坐标表示为
+
+\[
+\boldsymbol {v} (r, \varphi) = b r e _ {\varphi}
+\]
+
+其中 b 为常量, 求该流动的加速度场.
+\end{problem}
+\begin{solution}
+将极坐标速度场 $\bm{v}(r,\varphi) = br\,\bm{e}_\varphi$ 变换为直角坐标表示。因 $\bm{e}_\varphi = -\sin\varphi\,\bm{i} + \cos\varphi\,\bm{j}$，$x = r\cos\varphi$，$y = r\sin\varphi$，故
+\[
+v_x = -br\sin\varphi = -by, \qquad v_y = br\cos\varphi = bx.
+\]
+由于流动定常，$\frac{\partial\bm{v}}{\partial t} = \bm{0}$，由 $\bm{a} = (\bm{v}\cdot\nabla)\bm{v}$ 得
+\[
+\begin{aligned}
+a_x &= v_x\frac{\partial v_x}{\partial x} + v_y\frac{\partial v_x}{\partial y} = (-by)\cdot 0 + (bx)(-b) = -b^2 x, \\
+a_y &= v_x\frac{\partial v_y}{\partial x} + v_y\frac{\partial v_y}{\partial y} = (-by)(b) + (bx)\cdot 0 = -b^2 y.
+\end{aligned}
+\]
+故该流动的加速度场为
+\[
+\boxed{\bm{a} = -b^2(x\,\bm{i} + y\,\bm{j}) = -b^2 r\,\bm{e}_r.}
+\]
+（此流动相当于以角速度 $b$ 绕原点做刚体式圆周转动，加速度即为向心加速度。）
+\end{solution}
+
+
+
+\begin{problem}{8.1.6}
+已知一定常流动的速度场为
+
+\[
+v _ {x} = 2 k x, \quad v _ {y} = 2 k y, \quad v _ {z} = - 4 k z
+\]
+
+其中 k 为常量, 试求通过 $(1,1,1)$ 点的流线方程.
+\end{problem}
+\begin{solution}
+定常流动的流线满足微分方程
+\[
+\frac{\dd x}{v_x} = \frac{\dd y}{v_y} = \frac{\dd z}{v_z} \implies \frac{\dd x}{2kx} = \frac{\dd y}{2ky} = \frac{\dd z}{-4kz}.
+\]
+由前两项得
+\[
+\frac{\dd x}{x} = \frac{\dd y}{y} \implies \ln|x| = \ln|y| + \ln C_1 \implies x = c_1 y.
+\]
+由第一、三项得
+\[
+-2\frac{\dd x}{x} = \frac{\dd z}{z} \implies \ln|z| = -2\ln|x| + \ln C_2 \implies z = \frac{c_2}{x^2}.
+\]
+将点 $(1, 1, 1)$ 代入以上两式，定出积分常数 $c_1 = 1$，$c_2 = 1$。故通过点 $(1, 1, 1)$ 的流线方程为
+\[
+\boxed{x = y, \qquad z = \frac{1}{x^2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.7}
+已知某运动的速度场为
+
+\[
+\boldsymbol {v} = (1 + A t) \boldsymbol {i} + 2 x \boldsymbol {j}
+\]
+
+其中 $A$ 为常量. 求：
+
+(1) $t=t_{0}$ 时通过 $(x_{0},y_{0})$ 点的流线方程；
+
+(2) $t=t_{0}$ 时位于 $(x_{0},y_{0})$ 点的流体质元的轨道方程；
+
+(3) $t=t_{0}$ 时位于 $(x_{0},y_{0})$ 点的流体质元在t时刻的速度.
+\end{problem}
+\begin{solution}
+由 $\bm{v} = (1 + At)\bm{i} + 2x\bm{j}$，知 $v_x = 1 + At$，$v_y = 2x$。
+
+(1) \textbf{流线方程：}在流线方程中将时间 $t$ 视为固定参量 $t_0$，有
+\[
+\frac{\dd x}{1 + At_0} = \frac{\dd y}{2x}.
+\]
+从点 $(x_0, y_0)$ 积分至 $(x, y)$：
+\[
+\int_{x_0}^{x} 2x\,\dd x = \int_{y_0}^{y} (1 + At_0)\,\dd y \implies x^2 - x_0^2 = (1 + At_0)(y - y_0).
+\]
+即
+\[
+\boxed{x^2 - x_0^2 = (1 + At_0)(y - y_0)\quad\text{（当 }1 + At_0 \neq 0\text{ 时亦可写为 }y - y_0 = \frac{x^2 - x_0^2}{1 + At_0}\text{）}.}
+\]
+
+(2) \textbf{轨道方程：}流体质元的轨道满足
+\[
+\frac{\dd x}{\dd t} = 1 + At, \qquad \frac{\dd y}{\dd t} = 2x.
+\]
+由第一式，从 $t_0$ 积分到 $t$（初始条件 $x(t_0) = x_0$）：
+\[
+x - x_0 = \int_{t_0}^{t} (1 + At')\,\dd t' = (t - t_0) + \frac{1}{2}A(t^2 - t_0^2).
+\]
+将 $x(t)$ 代入第二式并积分（初始条件 $y(t_0) = y_0$）：
+\[
+\begin{aligned}
+y - y_0 &= 2\int_{t_0}^{t}\left[x_0 + (t' - t_0) + \frac{1}{2}A(t'^2 - t_0^2)\right]\dd t' \\
+        &= 2x_0(t - t_0) + (t - t_0)^2 + \frac{1}{3}A\left(t^3 - 3t_0^2 t + 2t_0^3\right).
+\end{aligned}
+\]
+故轨道方程（以 $t$ 为参数）为
+\[
+\boxed{\begin{aligned}
+x &= x_0 + (t - t_0) + \frac{1}{2}A(t^2 - t_0^2), \\
+y &= y_0 + 2x_0(t - t_0) + (t - t_0)^2 + \frac{1}{3}A(t^3 - 3t_0^2 t + 2t_0^3).
+\end{aligned}}
+\]
+
+(3) \textbf{质元在 $t$ 时刻的速度：}将 (2) 中运动学方程对时间 $t$ 求导，得
+\[
+v_x = \frac{\dd x}{\dd t} = 1 + At, \qquad v_y = \frac{\dd y}{\dd t} = 2x_0 + 2(t - t_0) + A(t^2 - t_0^2),
+\]
+写成矢量形式为
+\[
+\boxed{\bm{v}(t) = (1 + At)\bm{i} + \left[2x_0 + 2(t - t_0) + A(t^2 - t_0^2)\right]\bm{j}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.8}
+流体运动的速度分布若为
+
+\[
+\boldsymbol {v} = (x + t) \boldsymbol {i} - (y - t) \boldsymbol {j}
+\]
+
+求通过 $(-1,-1)$ 点的流线及t=0时通过 $(-1,-1)$ 点的迹线.
+\end{problem}
+\begin{solution}
+速度分量为 $v_x = x + t$，$v_y = -(y - t)$。
+
+\textbf{流线方程：}将 $t$ 视为固定参量，流线满足
+\[
+\frac{\dd x}{x + t} = \frac{\dd y}{-(y - t)}.
+\]
+积分得
+\[
+\ln|x + t| = -\ln|y - t| + \ln|C| \implies (x + t)(y - t) = C.
+\]
+代入点 $(-1, -1)$ 定出常数 $C = (-1 + t)(-1 - t) = 1 - t^2$。展开化简得
+\[
+(x + t)(y - t) = 1 - t^2 \implies xy + yt - xt - 1 = 0.
+\]
+故通过 $(-1, -1)$ 点的流线方程（$t$ 为参量）为
+\[
+\boxed{xy + (y - x)t - 1 = 0.}
+\]
+
+\textbf{迹线方程：}流体质元满足常微分方程组
+\[
+\frac{\dd x}{\dd t} = x + t, \qquad \frac{\dd y}{\dd t} = -y + t.
+\]
+对第一式采用积分因子 $\mathrm{e}^{-t}$（或常数变易法）：
+\[
+\frac{\dd}{\dd t}(x\mathrm{e}^{-t}) = t\mathrm{e}^{-t} \implies x\mathrm{e}^{-t} = -(t + 1)\mathrm{e}^{-t} + c_1 \implies x = c_1\mathrm{e}^t - (t + 1).
+\]
+对第二式采用积分因子 $\mathrm{e}^t$：
+\[
+\frac{\dd}{\dd t}(y\mathrm{e}^t) = t\mathrm{e}^t \implies y\mathrm{e}^t = (t - 1)\mathrm{e}^t + c_2 \implies y = c_2\mathrm{e}^{-t} + (t - 1).
+\]
+由初始条件 $t = 0$ 时 $x = -1$、$y = -1$，得 $c_1 = 0$、$c_2 = 0$。故迹线的参数方程为
+\[
+x = -(t + 1), \qquad y = t - 1.
+\]
+消去参量 $t$，得迹线方程为
+\[
+\boxed{x + y + 2 = 0.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.9}
+流体运动的轨迹为
+
+\[
+x = x _ {0} \mathrm{e} ^ {- 2 b t}, \quad y = y _ {0} \mathrm{e} ^ {b t}, \quad z = z _ {0} \mathrm{e} ^ {b t}
+\]
+
+其中 b 为非零常量. 判断此流动是否定常流动?
+\end{problem}
+\begin{solution}
+对拉格朗日轨迹方程关于时间 $t$ 求导，得速度分量：
+\[
+\begin{aligned}
+v_x &= \frac{\dd x}{\dd t} = -2bx_0\mathrm{e}^{-2bt} = -2bx, \\
+v_y &= \frac{\dd y}{\dd t} = by_0\mathrm{e}^{bt} = by, \\
+v_z &= \frac{\dd z}{\dd t} = bz_0\mathrm{e}^{bt} = bz.
+\end{aligned}
+\]
+故欧拉速度场为
+\[
+\bm{v}(x, y, z) = -2bx\,\bm{i} + by\,\bm{j} + bz\,\bm{k}.
+\]
+因为 $\frac{\partial\bm{v}}{\partial t} = \bm{0}$（速度场不显含时间 $t$），所以\boxed{\text{此流动是定常流动}}。
+\end{solution}
+
+
+
+\begin{problem}{8.1.10}
+对 8.1.5 题所述的流体运动, 如取以恒定速度 $V$ 沿 $x$ 轴向正方向运动的参考系 $S'$ , 固连于它的两个坐标轴 $x'$ 、 $y'$ 轴分别与 $x$ 、 $y$ 轴平行, 且 $t=0$ 时, 两坐标系完全重合. 问在 $S'$ 系中看此流动是否是定常流动? 给出 $t$ 时刻通过任意点 $(x'_{0}, y'_{0})$ 的流线方程.
+\end{problem}
+\begin{solution}
+由题 8.1.5，在 $S$ 系中速度场的直角坐标分量为
+\[
+v_x = -by, \qquad v_y = bx.
+\]
+伽利略坐标变换为
+\[
+x = x' + Vt, \qquad y = y'.
+\]
+速度变换为
+\[
+\begin{aligned}
+v'_{x'} &= v_x - V = -by' - V, \\
+v'_{y'} &= v_y = bx = b(x' + Vt).
+\end{aligned}
+\]
+由于 $\frac{\partial v'_{y'}}{\partial t} = bV \neq 0$（当 $b \neq 0, V \neq 0$ 时），所以在 $S'$ 系中看此流动\boxed{\text{不是定常流动}}。
+
+在 $S'$ 系中，$t$ 时刻的流线方程（将 $t$ 视为固定参量）满足
+\[
+\frac{\dd x'}{-by' - V} = \frac{\dd y'}{b(x' + Vt)}.
+\]
+分离变量并从 $(x'_0, y'_0)$ 积分至 $(x', y')$：
+\[
+\int_{x'_0}^{x'} b(x' + Vt)\,\dd x' + \int_{y'_0}^{y'} (by' + V)\,\dd y' = 0.
+\]
+积出并整理（同乘 $2/b$）得
+\[
+(x' + Vt)^2 + \left(y' + \frac{V}{b}\right)^2 = (x'_0 + Vt)^2 + \left(y'_0 + \frac{V}{b}\right)^2.
+\]
+故 $t$ 时刻通过 $(x'_0, y'_0)$ 点的流线方程为
+\[
+\boxed{(x' + Vt)^2 + \left(y' + \frac{V}{b}\right)^2 = (x'_0 + Vt)^2 + \left(y'_0 + \frac{V}{b}\right)^2,}
+\]
+这是一组圆心位于 $\left(-Vt,\,-\frac{V}{b}\right)$ 的同心圆。
+\end{solution}
+
+
+
+\begin{problem}{8.1.11}
+判断下述不可压缩流体的运动是否可能存在：
+
+(1) $v_{x} = x, v_{y} = y, v_{z} = z$ ; 
+
+(2) $v_{x}=2x^{2}+y,v_{y}=2y^{2}+z,v_{z}=-4(x+y)z+xy;$ 
+
+(3) $v_{x}=yzt,v_{y}=xzt,v_{z}=xyt.$
+\end{problem}
+\begin{solution}
+由质量守恒导出的连续性方程为
+\[
+\frac{\dd\rho}{\dd t} + \rho\,\nabla\cdot\bm{v} = 0.
+\]
+对于不可压缩流体，$\rho$ 为常量，$\frac{\dd\rho}{\dd t} = 0$，因此必须满足不可压缩条件
+\[
+\nabla\cdot\bm{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z} = 0.
+\]
+
+(1) $\nabla\cdot\bm{v} = \frac{\partial x}{\partial x} + \frac{\partial y}{\partial y} + \frac{\partial z}{\partial z} = 1 + 1 + 1 = 3 \neq 0$，故\boxed{\text{不可能存在}}。
+
+(2) $\nabla\cdot\bm{v} = \frac{\partial(2x^2 + y)}{\partial x} + \frac{\partial(2y^2 + z)}{\partial y} + \frac{\partial[-4(x+y)z + xy]}{\partial z} = 4x + 4y - 4(x + y) = 0$，故\boxed{\text{可能存在}}。
+
+(3) $\nabla\cdot\bm{v} = \frac{\partial(yzt)}{\partial x} + \frac{\partial(xzt)}{\partial y} + \frac{\partial(xyt)}{\partial z} = 0 + 0 + 0 = 0$，故\boxed{\text{可能存在}}。
+\end{solution}
+
+
+
+\begin{problem}{8.1.12}
+分别判断 8.1.5 题, 8.1.9 题所述流动的流体是不是不可压缩流体?
+\end{problem}
+\begin{solution}
+不可压缩流体的连续性方程要求 $\nabla\cdot\bm{v} = 0$。
+
+\textbf{对题 8.1.5：}速度场为 $\bm{v}(r,\varphi) = br\,\bm{e}_\varphi$，即 $v_r = 0$，$v_\varphi = br$。在极坐标下计算散度：
+\[
+\nabla\cdot\bm{v} = \frac{1}{r}\frac{\partial(r v_r)}{\partial r} + \frac{1}{r}\frac{\partial v_\varphi}{\partial\varphi} = 0 + \frac{1}{r}\frac{\partial(br)}{\partial\varphi} = 0.
+\]
+（或在直角坐标下 $v_x = -by$，$v_y = bx$，得 $\nabla\cdot\bm{v} = 0$。）因此，题 8.1.5 中的流体\boxed{\text{是不可压缩流体}}（满足不可压缩条件）。
+
+\textbf{对题 8.1.9：}由题 8.1.9 的解答，速度场为 $v_x = -2bx$，$v_y = by$，$v_z = bz$。其散度为
+\[
+\nabla\cdot\bm{v} = \frac{\partial(-2bx)}{\partial x} + \frac{\partial(by)}{\partial y} + \frac{\partial(bz)}{\partial z} = -2b + b + b = 0.
+\]
+因此，题 8.1.9 中的流体\boxed{\text{也是不可压缩流体}}（满足不可压缩条件）。
+\end{solution}
+
+
+
+\begin{problem}{8.1.13}
+某流体沿截面积不变的直圆管流动,流速为
+
+\[
+v = \frac {1}{2} (v _ {1} + v _ {2}) + \frac {1}{2} (v _ {2} - v _ {1}) \mathrm{th} x
+\]
+
+其中 $v_{1}, v_{2}$ 为常量，在 $x = -\infty$ 处，密度 $\rho = \rho_{1}$ . 问此流体是否可压缩？并求沿管道的密度分布.
+\end{problem}
+\begin{solution}
+流动为一维定常流动，计算速度散度：
+\[
+\nabla\cdot\bm{v} = \frac{\dd v}{\dd x} = \frac{1}{2}(v_2 - v_1)\operatorname{sech}^2 x.
+\]
+当 $v_1 \neq v_2$ 时，$\nabla\cdot\bm{v} \neq 0$，故\boxed{\text{此流体是可压缩的}}（若 $v_1 = v_2$，则 $v$ 为常数，不可压缩）。
+
+由定常一维流动的连续性方程 $\frac{\dd(\rho v)}{\dd x} = 0$，即
+\[
+\rho(x)v(x) = \text{常量}.
+\]
+当 $x \to -\infty$ 时，$\tanh x \to -1$，故 $v(-\infty) = \frac{1}{2}(v_1 + v_2) - \frac{1}{2}(v_2 - v_1) = v_1$，且已知 $\rho(-\infty) = \rho_1$。于是
+\[
+\rho(x)v(x) = \rho_1 v_1 \implies \rho(x) = \frac{\rho_1 v_1}{v(x)}.
+\]
+代入 $v(x)$ 的表达式，得沿管道的密度分布为
+\[
+\boxed{\rho(x) = \frac{\rho_1 v_1}{\frac{1}{2}(v_1 + v_2) + \frac{1}{2}(v_2 - v_1)\tanh x}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.1.14}
+判断以下流动的类型: 定常不定常, 有旋无旋, 如果是无旋的, 求出速度势, 流体可否压缩?
+
+\[
+\begin{array}{l} \text {(1)} v _ {x} = - \frac {2 x y z}{(x ^ {2} + y ^ {2}) ^ {2}}, \quad v _ {y} = \frac {(x ^ {2} - y ^ {2}) z}{(x ^ {2} + y ^ {2}) ^ {2}}, \quad v _ {z} = \frac {y}{x ^ {2} + y ^ {2}}; \\ \text {(2)} v _ {r} = (n + 1) a r ^ {n} e ^ {- k (n + 1) \varphi}, \quad v _ {\varphi} = - k (n + 1) a r ^ {n} e ^ {- k (n + 1)} \varphi , \quad v _ {z} = 0, \end{array}
+\]
+
+其中 $k, n, a$ 均为常量.
+\end{problem}
+\begin{solution}
+(1) \textbf{定常性：}速度各分量均不显含时间 $t$，即 $\frac{\partial\bm{v}}{\partial t} = \bm{0}$，故为\textbf{定常流动}。
+
+\textbf{有旋性：}计算旋度 $\nabla\times\bm{v}$ 的各分量：
+\[
+\begin{aligned}
+(\nabla\times\bm{v})_x &= \frac{\partial v_z}{\partial y} - \frac{\partial v_y}{\partial z} = \frac{(x^2 + y^2) - 2y^2}{(x^2 + y^2)^2} - \frac{x^2 - y^2}{(x^2 + y^2)^2} = 0, \\
+(\nabla\times\bm{v})_y &= \frac{\partial v_x}{\partial z} - \frac{\partial v_z}{\partial x} = -\frac{2xy}{(x^2 + y^2)^2} - \left(-\frac{2xy}{(x^2 + y^2)^2}\right) = 0, \\
+\frac{\partial v_y}{\partial x} &= \frac{2xz(x^2 + y^2) - 4x(x^2 - y^2)z}{(x^2 + y^2)^3} = \frac{2xz(3y^2 - x^2)}{(x^2 + y^2)^3}, \\
+\frac{\partial v_x}{\partial y} &= \frac{-2xz(x^2 + y^2) + 8xy^2 z}{(x^2 + y^2)^3} = \frac{2xz(3y^2 - x^2)}{(x^2 + y^2)^3}, \\
+(\nabla\times\bm{v})_z &= \frac{\partial v_y}{\partial x} - \frac{\partial v_x}{\partial y} = 0.
+\end{aligned}
+\]
+故 $\nabla\times\bm{v} = \bm{0}$，流动是\textbf{无旋的}（除奇线 $x = y = 0$ 外）。
+
+\textbf{速度势：}由 $\bm{v} = \nabla\phi$，注意到
+\[
+\frac{\partial\phi}{\partial z} = v_z = \frac{y}{x^2 + y^2} \implies \phi = \frac{yz}{x^2 + y^2} + f(x, y).
+\]
+分别对 $x, y$ 求偏导并与 $v_x, v_y$ 比较：
+\[
+\frac{\partial\phi}{\partial x} = -\frac{2xyz}{(x^2 + y^2)^2} + \frac{\partial f}{\partial x} = v_x \implies \frac{\partial f}{\partial x} = 0,
+\]
+\[
+\frac{\partial\phi}{\partial y} = \frac{(x^2 - y^2)z}{(x^2 + y^2)^2} + \frac{\partial f}{\partial y} = v_y \implies \frac{\partial f}{\partial y} = 0.
+\]
+故 $f(x,y) = C$（常量）。取常量为零，得速度势
+\[
+\phi = \frac{yz}{x^2 + y^2}.
+\]
+
+\textbf{可压缩性：}计算散度 $\nabla\cdot\bm{v}$：
+\[
+\begin{aligned}
+\frac{\partial v_x}{\partial x} &= \frac{-2yz(x^2 + y^2) + 8x^2 yz}{(x^2 + y^2)^3} = \frac{2yz(3x^2 - y^2)}{(x^2 + y^2)^3}, \\
+\frac{\partial v_y}{\partial y} &= \frac{-2yz(x^2 + y^2) - 4y(x^2 - y^2)z}{(x^2 + y^2)^3} = -\frac{2yz(3x^2 - y^2)}{(x^2 + y^2)^3}, \\
+\frac{\partial v_z}{\partial z} &= 0.
+\end{aligned}
+\]
+相加得 $\nabla\cdot\bm{v} = 0$，故流体是\textbf{不可压缩的}。
+
+综上，(1) 为\boxed{\text{定常、无旋、不可压缩流动，速度势 }\phi = \frac{yz}{x^2 + y^2}\text{（可差一任意常数）}}。
+
+\medskip
+(2) \textbf{定常性：}速度各分量均不显含时间 $t$，故为\textbf{定常流动}。
+
+\textbf{有旋性：}在柱坐标下计算旋度。因 $v_z = 0$ 且 $v_r, v_\varphi$ 与 $z$ 无关，仅 $z$ 分量可能非零：
+\[
+\begin{aligned}
+(\nabla\times\bm{v})_z &= \frac{1}{r}\frac{\partial(rv_\varphi)}{\partial r} - \frac{1}{r}\frac{\partial v_r}{\partial\varphi} \\
+&= \frac{1}{r}\frac{\partial}{\partial r}\!\left[-k(n+1)ar^{n+1}\mathrm{e}^{-k(n+1)\varphi}\right] - \frac{1}{r}\frac{\partial}{\partial\varphi}\!\left[(n+1)ar^n\mathrm{e}^{-k(n+1)\varphi}\right] \\
+&= -k(n+1)^2 ar^{n-1}\mathrm{e}^{-k(n+1)\varphi} - \left[-k(n+1)^2 ar^{n-1}\mathrm{e}^{-k(n+1)\varphi}\right] = 0.
+\end{aligned}
+\]
+故 $\nabla\times\bm{v} = \bm{0}$，流动是\textbf{无旋的}。
+
+\textbf{速度势：}在柱坐标下由 $\frac{\partial\phi}{\partial r} = v_r$、$\frac{1}{r}\frac{\partial\phi}{\partial\varphi} = v_\varphi$、$\frac{\partial\phi}{\partial z} = 0$，先对 $r$ 积分：
+\[
+\phi = \int (n+1)ar^n\mathrm{e}^{-k(n+1)\varphi}\,\dd r + f(\varphi) = ar^{n+1}\mathrm{e}^{-k(n+1)\varphi} + f(\varphi).
+\]
+再求 $\frac{1}{r}\frac{\partial\phi}{\partial\varphi}$ 并与 $v_\varphi$ 比较：
+\[
+\frac{1}{r}\frac{\partial\phi}{\partial\varphi} = -k(n+1)ar^n\mathrm{e}^{-k(n+1)\varphi} + \frac{1}{r}f'(\varphi) = v_\varphi \implies f'(\varphi) = 0,
+\]
+故 $f(\varphi) = C$（常量）。取零点常数为 $0$，得
+\[
+\phi = ar^{n+1}\mathrm{e}^{-k(n+1)\varphi}.
+\]
+
+\textbf{可压缩性：}在柱坐标下计算散度：
+\[
+\begin{aligned}
+\nabla\cdot\bm{v} &= \frac{1}{r}\frac{\partial(rv_r)}{\partial r} + \frac{1}{r}\frac{\partial v_\varphi}{\partial\varphi} + \frac{\partial v_z}{\partial z} \\
+&= (n+1)^2 ar^{n-1}\mathrm{e}^{-k(n+1)\varphi} + k^2(n+1)^2 ar^{n-1}\mathrm{e}^{-k(n+1)\varphi} \\
+&= (1 + k^2)(n+1)^2 ar^{n-1}\mathrm{e}^{-k(n+1)\varphi}.
+\end{aligned}
+\]
+（注意：$\frac{\partial}{\partial\varphi}[-k(n+1)ar^n\mathrm{e}^{-k(n+1)\varphi}] = +k^2(n+1)^2 ar^n\mathrm{e}^{-k(n+1)\varphi}$，故系数为 $1 + k^2$ 而非原书的 $1 - k^2$！）只要 $a \neq 0$ 且 $n \neq -1$，因 $1 + k^2 > 0$，恒有 $\nabla\cdot\bm{v} \neq 0$，故流体是\textbf{可压缩的}。
+
+综上，(2) 为\boxed{\text{定常、无旋、可压缩流动，速度势 }\phi = ar^{n+1}\mathrm{e}^{-k(n+1)\varphi}\text{（可差一任意常数）}}。
+
+\textbf{注：}题干中 (2) 式 $v_\varphi$ 的指数存在排版笔误，应为 $\mathrm{e}^{-k(n+1)\varphi}$。此外，原书解答中将 $\nabla\cdot\bm{v}$ 的系数误写作 $1 - k^2$，正确计算应为 $1 + k^2$（恒正，从而无需排除 $k = \pm 1$）。
+\end{solution}
+
+
+
+\begin{problem}{8.2.1}
+一根横截面积为 $1\mathrm{cm}^2$ 的管子铅直地连在一个容器上，容器高度为 $1\mathrm{cm}$ ，横截面积为 $100\mathrm{cm}^2$ 。今把水注入到离容器底面的高度 $100\mathrm{cm}$ ，管子上端封闭，并将水面上方的
+
+气体抽空,求:
+
+(1) 水对容器底面的作用力：
+
+(2) 系统内水的重量；
+
+(3) 解释(1)问和(2)问所得数值为何不同?
+
+（4）如置于磅秤上，磅秤示重多大？（容器质量可忽略不计）.
+\end{problem}
+\begin{solution}
+已知管子截面积 $S_1 = 1\,\mathrm{cm}^2 = 10^{-4}\,\mathrm{m}^2$，容器截面积 $S_2 = 100\,\mathrm{cm}^2 = 10^{-2}\,\mathrm{m}^2$，容器高 $h_2 = 1\,\mathrm{cm} = 0.01\,\mathrm{m}$，总水深 $h = 100\,\mathrm{cm} = 1.00\,\mathrm{m}$，管内水柱高 $h_1 = h - h_2 = 0.99\,\mathrm{m}$，水的密度 $\rho = 10^3\,\mathrm{kg\cdot m^{-3}}$，水面上方为真空 ($p_0 = 0$)。
+
+(1) 容器底面的压强为 $p = \rho gh$，故水对容器底面的作用力为
+\[
+F = pS_2 = \rho ghS_2 = 10^3 \times 9.8 \times 1.00 \times 10^{-2} = \boxed{98\,\mathrm{N}.}
+\]
+
+(2) 系统内水的总体积为 $V = S_2 h_2 + S_1 h_1 = 10^{-2}\times 0.01 + 10^{-4}\times 0.99 = 1.99\times 10^{-4}\,\mathrm{m}^3$，水的重量为
+\[
+W = \rho Vg = 10^3 \times 1.99\times 10^{-4} \times 9.8 = \boxed{1.95\,\mathrm{N}.}
+\]
+
+(3) 水对容器底面的作用力 $F$ 大于水的重量 $W$，是因为在平衡时容器的\textbf{顶壁}还对水施加了向下的压力。在容器顶部（除管口外），水对顶壁有向上的压强 $p_{\text{顶}} = \rho g h_1$，根据牛顿第三定律，顶壁对水施加向下的力
+\[
+F_{\text{顶}} = \rho g h_1(S_2 - S_1) = 10^3 \times 9.8 \times 0.99 \times (10^{-2} - 10^{-4}) = 96.05\,\mathrm{N}.
+\]
+对整体水柱做竖直方向力平衡检查：
+\[
+W + F_{\text{顶}} = 1.95 + 96.05 = 98.00\,\mathrm{N} = F,
+\]
+两者正好相等（帕斯卡桶裂实验原理）。
+
+(4) 以容器、管子和水整体为研究对象，容器质量忽略不计，外部只有重力和磅秤的支持力 $N$，故磅秤示重等于水的总重量：
+\[
+N = W = \boxed{1.95\,\mathrm{N}\quad\text{（即 }0.199\,\mathrm{kgf}\text{）}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.2}
+设一盛着水的长方体水箱以与水平面夹角为 $\alpha$ 的恒力 $F$ 往斜面上拉，斜面的倾角为 $\theta$ 。取固连于水箱的 $x, y, z$ 坐标，如图 8.7 所示。水箱置于水平面上静止时，水面高度为 $h$ ，水箱 $x$ 方向的边长为 $L_{1}, z$ 方向的边长为 $L_{2}$ ，水的密度为 $\rho$ ，大气压强为 $p_{0}$ ，求相对于水箱平衡后：
+
+(1)水的压强分布 $\rho(x,y)$ ;
+
+(2) x=0 处的水箱壁受到的总压力 N;
+
+(水箱的质量可以忽略不计.)
+\begin{center}
+\input{figures/chapter8/fig_8_2_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 取固连于水箱的坐标系（非惯性系），设水箱沿斜面（$x$ 轴正向）的加速度为 $a$。由于水箱质量忽略不计，仅考虑水的质量 $m = \rho L_1 L_2 h$，沿斜面方向有
+\[
+ma = F\cos(\alpha - \theta) \implies a = \frac{F\cos(\alpha - \theta)}{\rho L_1 L_2 h}.
+\]
+（注意：这里假定斜面光滑、无摩擦力。）
+
+在水箱参考系中，单位质量水所受的彻体力（重力与惯性力之和）为
+\[
+\bm{f} = -(a + g\sin\theta)\bm{i} - g\cos\theta\,\bm{j}.
+\]
+由流体静力学平衡方程 $\nabla p = \rho\bm{f}$ 得
+\[
+\frac{\partial p}{\partial x} = -\rho(a + g\sin\theta), \qquad \frac{\partial p}{\partial y} = -\rho g\cos\theta, \qquad \frac{\partial p}{\partial z} = 0.
+\]
+积分得
+\[
+p(x, y) = -\rho(a + g\sin\theta)x - \rho g\cos\theta\,y + C.
+\]
+因水面为平面且水体积不变（假定水不溢出且箱底完全被水覆盖），水面必通过静止水面的中点 $\left(\frac{L_1}{2},\, h\right)$，此处 $p = p_0$。代入定出 $C$：
+\[
+C = p_0 + \frac{1}{2}\rho L_1(a + g\sin\theta) + \rho gh\cos\theta.
+\]
+故压强分布为
+\[
+\boxed{p(x, y) = p_0 - \rho(a + g\sin\theta)\left(x - \frac{L_1}{2}\right) - \rho g(y - h)\cos\theta,\qquad a = \frac{F\cos(\alpha - \theta)}{\rho L_1 L_2 h}.}
+\]
+
+(2) 在 $x = 0$ 处的侧壁上，压强分布为
+\[
+p(0, y) = p_0 + \frac{1}{2}\rho L_1(a + g\sin\theta) - \rho g(y - h)\cos\theta.
+\]
+设该侧壁处的水面高度为 $H$，由 $p(0, H) = p_0$ 解得
+\[
+H = h + \frac{L_1(a + g\sin\theta)}{2g\cos\theta}.
+\]
+水对 $x = 0$ 处水箱壁的总压力沿 $-x$ 方向（即 $-\bm{i}$ 方向），其大小为
+\[
+\begin{aligned}
+N &= \int_0^H p(0, y)\,L_2\,\dd y \\
+  &= \int_0^H \left[p_0 + \frac{1}{2}\rho L_1(a + g\sin\theta) - \rho g(y - h)\cos\theta\right]L_2\,\dd y \\
+  &= \left[p_0 + \frac{1}{2}\rho L_1(a + g\sin\theta)\right]L_2 H - \frac{1}{2}\rho g L_2\cos\theta\left(H^2 - 2Hh\right).
+\end{aligned}
+\]
+注意到 $\frac{1}{2}\rho L_1(a + g\sin\theta) = \rho g(H - h)\cos\theta$，上式也可简洁地化简为
+\[
+\boxed{\bm{N} = -\left(p_0 L_2 H + \frac{1}{2}\rho g L_2 H^2\cos\theta\right)\bm{i},}
+\]
+其中 $H = h + \frac{L_1(a + g\sin\theta)}{2g\cos\theta}$，$a = \frac{F\cos(\alpha - \theta)}{\rho L_1 L_2 h}$。
+
+\textbf{注：}题干中 (1) 问的 $\rho(x,y)$ 系 $p(x,y)$ 之笔误；此外以上结果假定水箱在加速过程中水未溢出且底面仍处处被水覆盖。
+\end{solution}
+
+
+
+\begin{problem}{8.2.3}
+在平行放置的半径为 $a$ 、相距为 $2b$ 的两个金属环之间张一肥皂薄膜，如图 8.8 所示。求肥皂膜达到平衡后的形状（重力忽略不计）。
+\begin{center}
+\input{figures/chapter8/fig_8_2_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立柱坐标系 $(r, \varphi, z)$，以两环连线为 $z$ 轴，两环中点为原点，故两环分别位于 $z = \pm b$ 处，半径为 $r(\pm b) = a$。由轴对称性，肥皂膜形状可表示为 $r = r(z)$。
+
+设肥皂膜的表面张力系数为 $\sigma$。由于肥皂膜有内外两个表面，在 $z$ 截面处薄膜沿 $z$ 方向的表面张力分量为
+\[
+F_z(z) = 2\sigma\cdot 2\pi r\cos\theta,
+\]
+其中 $\theta$ 为薄膜母线的切线与 $z$ 轴的夹角，满足 $\tan\theta = \frac{\dd r}{\dd z}$。不计重力，截取 $z \sim z + \dd z$ 之间的一圈薄膜微元，其沿 $z$ 方向受力平衡：
+\[
+F_z(z + \dd z) - F_z(z) = 0 \implies \frac{\dd}{\dd z}(r\cos\theta) = 0.
+\]
+积分得 $r\cos\theta = r_0$，其中 $r_0$ 为最小截面（位于 $z = 0$，此处 $\theta = 0$）的半径。
+
+由 $\cos\theta = \frac{1}{\sqrt{1 + \tan^2\theta}} = \frac{1}{\sqrt{1 + (\dd r/\dd z)^2}}$，得微分方程
+\[
+\frac{r}{\sqrt{1 + (\dd r/\dd z)^2}} = r_0 \implies \frac{\dd r}{\dd z} = \pm\sqrt{\frac{r^2}{r_0^2} - 1}.
+\]
+对 $z > 0$（取正号）从 $(0, r_0)$ 积分至 $(z, r)$：
+\[
+\int_0^z \dd z = \int_{r_0}^r \frac{r_0\,\dd r}{\sqrt{r^2 - r_0^2}} \implies z = r_0\operatorname{arcosh}\!\left(\frac{r}{r_0}\right).
+\]
+因此平衡后肥皂膜为一悬链面（catenoid）：
+\[
+\boxed{r(z) = r_0\cosh\!\left(\frac{z}{r_0}\right),}
+\]
+其中颈部半径 $r_0$ 由边界条件 $r(b) = a$ 确定：
+\[
+\boxed{a = r_0\cosh\!\left(\frac{b}{r_0}\right).}
+\]
+因 $\cosh(z/r_0)$ 是偶函数，此方程对 $-b \le z \le b$ 均成立。
+\end{solution}
+
+
+
+\begin{problem}{8.2.4}
+一桶水围绕它的竖直对称轴以恒定的角速度 $\omega$ 旋转, 求稳定后水的表面的形状.
+\end{problem}
+\begin{solution}
+建立随圆桶一起绕竖直对称轴（$z$ 轴）以角速度 $\omega$ 转动的柱坐标系 $(r, \varphi, z)$，原点取在旋转稳定后水面的最低点（$r = 0, z = 0$ 处）。
+
+在转动参考系中，水处于相对静止状态，单位质量水所受的彻体力（重力与惯性离心力之和）为
+\[
+\bm{f} = \omega^2 r\,\bm{e}_r - g\,\bm{k}.
+\]
+由流体静力学平衡方程 $\nabla p = \rho\bm{f}$ 得
+\[
+\frac{\partial p}{\partial r} = \rho\omega^2 r, \qquad \frac{\partial p}{\partial\varphi} = 0, \qquad \frac{\partial p}{\partial z} = -\rho g.
+\]
+即
+\[
+\dd p = \rho\omega^2 r\,\dd r - \rho g\,\dd z.
+\]
+积分得压强分布：
+\[
+p(r, z) = \frac{1}{2}\rho\omega^2 r^2 - \rho gz + C.
+\]
+在自由液面最低点 $(r = 0, z = 0)$ 处 $p = p_0$（大气压），定出 $C = p_0$。自由表面是等压面 $p = p_0$，代入得水面形状方程为
+\[
+\frac{1}{2}\rho\omega^2 r^2 - \rho gz = 0 \implies \boxed{z = \frac{\omega^2}{2g}r^2.}
+\]
+这是一个以竖直轴为对称轴、开口向上的旋转抛物面。
+\end{solution}
+
+
+
+\begin{problem}{8.2.5}
+若上题的圆桶半径为 R，装入密度为 $\rho$ 的不可压缩的液体，不转动时可装到桶底以上 h 处，以恒定角速度 $\omega$ 转动后达到稳定状态，液体既未溢出，底部仍处处充满液体。求：
+
+(1) 在底部上方高度为 $z$ 处的圆桶壁上的压强 $p_1(z)$ 的表达式；
+
+(2) 沿轴线在底部上方高度为 z 处的压强 $p_{0}(z)$ 的表达式；
+
+(3) 在一位静止的观察者看来, 流体的运动是不是无旋流动?
+\end{problem}
+\begin{solution}
+建立随圆桶一起绕竖直对称轴（$z$ 轴）以恒定角速度 $\omega$ 旋转的柱坐标系 $(r, \varphi, z)$，原点取在桶底圆心处，$z$ 轴竖直向上。
+
+由题 8.2.4，转动参考系中的压强分布为
+\[
+p(r, z) = \frac{1}{2}\rho\omega^2 r^2 - \rho gz + C.
+\]
+自由表面为等压面 $p(r, z_s) = p_0$（大气压），故表面方程为
+\[
+z_s(r) = z_0 + \frac{\omega^2}{2g}r^2,
+\]
+其中 $z_0 = z_s(0)$ 为轴线处的液面高度。由不可压缩液体的体积守恒：
+\[
+\int_0^R z_s(r)\cdot 2\pi r\,\dd r = \pi R^2 h.
+\]
+计算积分：
+\[
+2\pi\int_0^R\left(z_0 r + \frac{\omega^2}{2g}r^3\right)\dd r = \pi R^2 z_0 + \frac{\pi\omega^2 R^4}{4g} = \pi R^2 h,
+\]
+解得轴线处液面高度为
+\[
+z_0 = h - \frac{\omega^2 R^2}{4g}.
+\]
+（底部仍处处充满液体要求 $z_0 \ge 0$，即 $\omega^2 R^2 \le 4gh$。）
+
+在自由表面轴线处 $(r = 0, z = z_0)$ 有 $p = p_0$，代入压强式定出常数 $C = p_0 + \rho gz_0 = p_0 + \rho gh - \frac{1}{4}\rho\omega^2 R^2$。因此桶内各处的压强分布为
+\[
+p(r, z) = p_0 + \rho g(h - z) + \frac{1}{2}\rho\omega^2\left(r^2 - \frac{R^2}{2}\right).
+\]
+
+(1) 在圆桶壁（$r = R$）处，底部上方高度为 $z$ 处的压强为
+\[
+\boxed{p_1(z) = p_0 + \rho g(h - z) + \frac{1}{4}\rho\omega^2 R^2\qquad\left(0 \le z \le h + \frac{\omega^2 R^2}{4g}\right).}
+\]
+
+(2) 沿轴线（$r = 0$）处，底部上方高度为 $z$ 处的压强为
+\[
+\boxed{p_0(z) = p_0 + \rho g(h - z) - \frac{1}{4}\rho\omega^2 R^2\qquad\left(0 \le z \le h - \frac{\omega^2 R^2}{4g}\right).}
+\]
+
+(3) 在静止观察者看来，液体做刚体式转动，速度场为 $\bm{v} = \omega r\,\bm{e}_\varphi$（$v_r = v_z = 0$）。在柱坐标下计算旋度：
+\[
+\nabla\times\bm{v} = \frac{1}{r}\frac{\partial(rv_\varphi)}{\partial r}\,\bm{k} = \frac{1}{r}\frac{\partial(\omega r^2)}{\partial r}\,\bm{k} = 2\omega\,\bm{k} \neq \bm{0}.
+\]
+故\boxed{\text{不是无旋流动，而是有旋流动（涡度为 }2\omega\bm{k}\text{）}}。
+
+\textbf{注：}原书 OCR 文本中本题解答与下一题（8.2.6）发生了串行合并，以上为独立完整推导。
+\end{solution}
+
+
+
+\begin{problem}{8.2.7}
+杆式天平被用来测量密度 $\rho_{1}$ 很低、体积为 $V_{1}$ 的固体的质量 $m_{1}$ . 将固体放在天平的左盘, 将具有很高密度的金属砝码放在天平的右盘, 使之达到平衡.
+
+(1) 如先在空气中实现平衡, 然后将天平罩抽成真空, 还能保持平衡吗? 若不能, 哪边的盘子将下沉?
+
+(2) 确定在空气(密度为 $\rho_{A}$ ) 中达到平衡测得的质量 $m_{1}$ 的百分数误差.
+\end{problem}
+\begin{solution}
+设天平为等臂天平（力臂为 $l$），左盘固体真实质量为 $m_1$、密度为 $\rho_1$、体积为 $V_1 = m_1/\rho_1$；右盘金属砝码真实质量为 $m_2$、密度为 $\rho_2$、体积为 $V_2 = m_2/\rho_2$，且 $\rho_1 \ll \rho_2$。
+
+(1) 在空气中达到平衡时，考虑空气浮力，力矩平衡方程为
+\[
+(m_1 g - \rho_A V_1 g)l = (m_2 g - \rho_A V_2 g)l \implies m_1 - m_2 = \rho_A(V_1 - V_2).
+\]
+由于 $\rho_1 \ll \rho_2$ 且 $m_1 \approx m_2$，必有 $V_1 \gg V_2$，因此 $m_1 - m_2 > 0$，即 $m_1 > m_2$。当将天平罩抽成真空后，空气浮力消失，左盘重力矩 $m_1 gl$ 大于右盘重力矩 $m_2 gl$，故\boxed{\text{不能保持平衡，置有固体的左盘将下沉}}。
+
+(2) 由于 $V_2 \ll V_1$，在空气中测得的固体质量为 $m_2 \approx m_1 - \rho_A V_1$，因此测量的百分数误差为
+\[
+\frac{m_1 - m_2}{m_1} \times 100\% \approx \frac{\rho_A V_1}{\rho_1 V_1}\times 100\% = \boxed{\frac{\rho_A}{\rho_1}\times 100\%.}
+\]
+可见固体密度 $\rho_1$ 越低，相对误差越大。
+\end{solution}
+
+
+
+\begin{problem}{8.2.8}
+组成天体的一种假想物质具有状态方程
+
+\[
+p = \frac {1}{2} k \rho^ {2}
+\]
+
+其中 p 是压强, $\rho$ 是质量密度, k 为常量.
+
+(1) 证明对于这种物质, 在流体静力学平衡条件下, 密度和引力势之间有线性关系,
+
+注意正比项的代数符号；
+
+(2) 写出在流体静力学平衡时密度所满足的微分方程, 可用什么边界条件或别的物理约束?
+
+(3) 假定是球对称的, 求出平衡时天体的半径.
+\end{problem}
+\begin{solution}
+(1) 在天体自身引力场中，单位质量物质所受彻体力为 $\bm{f} = -\nabla U$（其中 $U$ 为引力势）。流体静力学平衡方程为
+\[
+\nabla p = \rho\bm{f} = -\rho\nabla U.
+\]
+将状态方程 $p = \frac{1}{2}k\rho^2$ 代入左边，得 $\nabla p = k\rho\nabla\rho$，于是
+\[
+k\rho\nabla\rho = -\rho\nabla U \implies \nabla(U + k\rho) = \bm{0}\quad (\rho > 0).
+\]
+积分即得
+\[
+\boxed{U = -k\rho + C\quad (C\text{ 为常量}),}
+\]
+证明了在流体静力学平衡下，密度 $\rho$ 与引力势 $U$ 之间满足线性关系，且比例系数为负（$-k$ 或 $-1/k$）。
+
+(2) 引力势满足泊松方程 $\nabla^2 U = 4\pi G\rho$。对 $\nabla U = -k\nabla\rho$ 两边取散度并代入泊松方程，得
+\[
+-k\nabla^2\rho = 4\pi G\rho \implies \boxed{\nabla^2\rho + \frac{4\pi G}{k}\rho = 0.}
+\]
+物理约束与边界条件：
+- 在天体表面（边缘）处压强 $p = 0$，由状态方程知 $\rho = 0$；
+- 在天体内部各处要求 $\rho \ge 0$ 且处处有限（特别是中心处 $\rho(0)$ 有限，引力场 $\nabla U = \bm{0}$）。
+
+(3) 假定天体球对称，即 $\rho = \rho(r)$。在球坐标下，方程化为
+\[
+\frac{\dd^2\rho}{\dd r^2} + \frac{2}{r}\frac{\dd\rho}{\dd r} + \omega^2\rho = 0,\qquad \omega = \sqrt{\frac{4\pi G}{k}}.
+\]
+作变量代换 $u(r) = r\rho(r)$，则 $\frac{\dd^2\rho}{\dd r^2} + \frac{2}{r}\frac{\dd\rho}{\dd r} = \frac{1}{r}\frac{\dd^2 u}{\dd r^2}$，方程化为
+\[
+\frac{\dd^2 u}{\dd r^2} + \omega^2 u = 0.
+\]
+通解为 $u(r) = A\sin\omega r + B\cos\omega r$，即
+\[
+\rho(r) = \frac{A\sin\omega r + B\cos\omega r}{r}.
+\]
+由中心 $r = 0$ 处密度有限，必有 $B = 0$，故
+\[
+\rho(r) = A\frac{\sin\omega r}{r}.
+\]
+在表面 $r = R$ 处 $\rho(R) = 0$，得 $\omega R = n\pi$ ($n = 1, 2, \dots$)。又要求天体内部 ($0 < r < R$) 处处 $\rho(r) \ge 0$，只能取 $n = 1$，即 $\omega R = \pi$。因此平衡时天体的半径为
+\[
+\boxed{R = \frac{\pi}{\omega} = \sqrt{\frac{\pi k}{4G}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.9}
+为描述由于行星的缓慢转动使赤道鼓起, 计算旋转的表面形状. 假定行星完全由不可压缩的密度为 $\rho$ 、总质量为 $M$ 以恒定角速度 $\omega$ 转动的流体组成. 转动时, 行星中心至两极的平衡距离为 $R_{p}$ .
+
+(1) 写出本题的流体静力学平衡方程；
+
+(2) 作粗糙近似, 即用靠近表面处引力场写为 $-\frac{GM}{r^2} e_r$ , 求行星表面附近的压强;
+
+(3) 求出行星表面的方程；
+
+（4）如赤道鼓起 $R_{e} - R_{p}$ 是行星半径的小部分，对(3)问得到的表达式作近似，用以描述表面对球状的偏离；
+
+（5）对于地球的情形 $(R_{p}=6400\mathrm{km},M=6\times10^{24}\mathrm{kg})$ ，对赤道鼓起的高度作一数值估计.
+\end{problem}
+\begin{solution}
+建立随行星一起绕极轴（$z$ 轴）以角速度 $\omega$ 旋转的球坐标系 $(r, \theta, \varphi)$，原点在行星中心，纬度 $\lambda = \frac{\pi}{2} - \theta$。
+
+(1) 单位质量流体所受的彻体力为自身引力 $\bm{F}_1 = -F_1\bm{e}_r$ 与惯性离心力
+\[
+\bm{F}_2 = \omega^2 r\cos\lambda\,(\cos\lambda\,\bm{e}_r + \sin\lambda\,\bm{e}_\theta)
+\]
+之和。由平衡方程 $\nabla p = \rho(\bm{F}_1 + \bm{F}_2)$ 及球坐标梯度公式，得分量形式：
+\[
+\boxed{\begin{aligned}
+\frac{\partial p}{\partial r} &= \rho(-F_1 + \omega^2 r\cos^2\lambda), \\
+\frac{1}{r}\frac{\partial p}{\partial\theta} &= -\frac{1}{r}\frac{\partial p}{\partial\lambda} = \rho\omega^2 r\cos\lambda\sin\lambda, \\
+\frac{\partial p}{\partial\varphi} &= 0.
+\end{aligned}}
+\]
+
+(2) 近似取 $F_1 = \frac{GM}{r^2}$，则全微分为
+\[
+\dd p = \left(-\frac{\rho GM}{r^2} + \rho\omega^2 r\cos^2\lambda\right)\dd r - \rho\omega^2 r^2\cos\lambda\sin\lambda\,\dd\lambda = \dd\!\left(\frac{\rho GM}{r} + \frac{1}{2}\rho\omega^2 r^2\cos^2\lambda\right).
+\]
+积分得
+\[
+p(r, \lambda) = \frac{\rho GM}{r} + \frac{1}{2}\rho\omega^2 r^2\cos^2\lambda + C.
+\]
+设纬度 $\lambda$ 处行星表面半径为 $R(\lambda)$，表面处 $p = 0$，于是
+\[
+p(r, \lambda) = \rho GM\left(\frac{1}{r} - \frac{1}{R}\right) + \frac{1}{2}\rho\omega^2(r^2 - R^2)\cos^2\lambda.
+\]
+在表面以下深度 $h \ll R$ 处，$r = R - h$，展开至 $h$ 的一阶项：$\frac{1}{r} - \frac{1}{R} \approx \frac{h}{R^2}$，$r^2 - R^2 \approx -2Rh$，故表面附近的压强为
+\[
+\boxed{p(h, \lambda) \approx \rho\left(\frac{GM}{R^2} - \omega^2 R\cos^2\lambda\right)h.}
+\]
+
+(3) 行星表面为等压面 $p = 0$（亦即有效势 $U = -\frac{GM}{r} - \frac{1}{2}\omega^2 r^2\cos^2\lambda$ 的等势面）。代入两极处的边界条件 $\lambda = \pm\frac{\pi}{2}$，$r = R_p$，得常数 $C = -\frac{\rho GM}{R_p}$。故行星表面方程为
+\[
+\boxed{\frac{GM}{r} + \frac{1}{2}\omega^2 r^2\cos^2\lambda = \frac{GM}{R_p}.}
+\]
+
+(4) 在赤道处 $\lambda = 0$，$r = R_e$，代入上式得
+\[
+\frac{GM}{R_e} + \frac{1}{2}\omega^2 R_e^2 = \frac{GM}{R_p} \implies \frac{R_e - R_p}{R_p} = \frac{\omega^2 R_e^3}{2GM}.
+\]
+当 $R_e - R_p \ll R_p$ 时，右边可用 $R_p$ 近似代替 $R_e$，得
+\[
+\boxed{\frac{R_e - R_p}{R_p} \approx \frac{\omega^2 R_p^3}{2GM},\qquad\text{且一般纬度处}\quad \frac{r(\lambda) - R_p}{R_p} \approx \frac{\omega^2 R_p^3}{2GM}\cos^2\lambda.}
+\]
+
+(5) 对地球代入 $R_p = 6.4\times 10^6\,\mathrm{m}$，$M = 6\times 10^{24}\,\mathrm{kg}$，$G = 6.67\times 10^{-11}\,\mathrm{N\cdot m^2\cdot kg^{-2}}$，$\omega = \frac{2\pi}{24\times 3600\,\mathrm{s}} \approx 7.27\times 10^{-5}\,\mathrm{s^{-1}}$：
+\[
+\frac{R_e - R_p}{R_p} \approx \frac{(7.27\times 10^{-5})^2\times (6.4\times 10^6)^3}{2\times 6.67\times 10^{-11}\times 6\times 10^{24}} \approx 1.73\times 10^{-3} = 0.17\%,
+\]
+\[
+R_e - R_p \approx 1.73\times 10^{-3}\times 6.4\times 10^6\,\mathrm{m} \approx \boxed{1.1\times 10^4\,\mathrm{m} = 11\,\mathrm{km}.}
+\]
+
+\textbf{注：}原书 (5) 问代入分式时将 $\omega = 7.27\times 10^{-5}\,\mathrm{s^{-1}}$ 误印作 $7.37\times 10^{-5}$，此处已更正，结果均约为 $11\,\mathrm{km}$。此外，此粗糙近似未计入赤道鼓起本身产生的四极引力势，故仅为地球真实赤道鼓起（约 $21.4\,\mathrm{km}$）的一半左右。
+\end{solution}
+
+
+
+\begin{problem}{8.2.10}
+用图 8.13 所示的 U 形管测量汽车的加速度. 当汽车加速行驶时, 测得 h = 100mm, 求汽车的加速度(图中 L = 200mm).
+\begin{center}
+\input{figures/chapter8/fig_8_2_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立随汽车一起加速的直角坐标系（非惯性系），$x$ 轴沿汽车加速前进方向，$y$ 轴竖直向上。在汽车参考系中，U 形管内液体处于相对平衡，单位质量彻体力为 $\bm{f} = -a\bm{i} - g\bm{j}$。
+
+由 $\nabla p = \rho\bm{f}$ 得
+\[
+\frac{\partial p}{\partial x} = -\rho a, \qquad \frac{\partial p}{\partial y} = -\rho g \implies p(x, y) = -\rho(ax + gy) + C.
+\]
+设左臂 ($x = 0$) 液面高度为 $y_1$，右臂 ($x = L$) 液面高度为 $y_2$，且 $y_1 - y_2 = h$。两液面处压强均等于大气压 $p_0$：
+\[
+-\rho gy_1 + C = -\rho(aL + gy_2) + C \implies aL = g(y_1 - y_2) = gh.
+\]
+代入 $h = 100\,\mathrm{mm} = 0.100\,\mathrm{m}$，$L = 200\,\mathrm{mm} = 0.200\,\mathrm{m}$，$g = 9.8\,\mathrm{m\cdot s^{-2}}$：
+\[
+a = \frac{h}{L}g = \frac{0.100}{0.200}\times 9.8 = \boxed{4.9\,\mathrm{m\cdot s^{-2}}.}
+\]
+
+\textbf{注：}原书 OCR 文本漏掉小数点误印作 $49\,\mathrm{m\cdot s^{-2}}$，正确值为 $4.9\,\mathrm{m\cdot s^{-2}}$。
+\end{solution}
+
+
+
+\begin{problem}{8.2.11}
+具有铅垂轴的、半径为 $r$ 的半球内盛满液体。求被两个互相垂直的平面所切出的八分之一球面上压力的合力 $N$ 及其作用线。设自由面上压力为零，液体的密度为 $\rho$ 。解 考虑 $x \geqslant 0, y \geqslant 0, z \geqslant 0$ 的处于四分之一的半球内的液体为系统。
+
+对八分之一球面的压力的合力 $N$ 可写成
+
+\[
+N = N _ {x} \boldsymbol {i} + N _ {y} \boldsymbol {j} + N _ {z} \boldsymbol {k}
+\]
+
+$N_{x}$ 等于 $x \leqslant 0, y \geqslant 0, z \geqslant 0$ 处四分之一半球内的液体对系统的作用力.
+
+界面 OAB 上在 $z \sim z + dz$ 间作用于系统的压力为
+
+\[
+\mathrm{d} N _ {x} = \rho g z \sqrt {r ^ {2} - z ^ {2}} \mathrm{d} z
+\]
+
+通过 OAB 面对系统的作用力
+
+\[
+\begin{array}{r l} N _ {x} & = \int_ {0} ^ {r} \rho g z \sqrt {r ^ {2} - z ^ {2}} \mathrm{d} z \\ & = - \frac {1}{2} \rho g \int \sqrt {r ^ {2} - z ^ {2}} \mathrm{d} (- z ^ {2}) = \frac {1}{3} \rho g r ^ {3} \end{array}
+\]
+
+根据对称性,可以写出
+
+\[
+N _ {y} = \frac {1}{3} \rho g r ^ {3}
+\]
+
+$N_{z}$ 的大小等于八分之一球面 $ABC$ 对系统的作用力的 $z$ 方向的分量，等于这八分之一球体内液体的重量，
+
+所以
+
+\[
+\begin{array}{r l} N _ {z} & = \frac {1}{8} \times \frac {4}{3} \pi r ^ {3} \rho g = \frac {1}{6} \pi \rho g r ^ {3} \\ N & = \frac {1}{3} \rho g r ^ {3} i + \frac {1}{3} \rho g r ^ {3} j + \frac {1}{6} \pi \rho g r ^ {3} k \\ N & = \sqrt {N _ {x} ^ {2} + N _ {y} ^ {2} + N _ {z} ^ {2}} = \frac {1}{6} \rho g r \sqrt {8 + \pi^ {2}} \end{array}
+\]
+
+八分之一球面 $ABC$ 上各处的压力均沿球面的法线方向, 其作用线都汇交于球心 $O$ , 其合力的作用线亦必通过共点力系的作用线交点 $O$ , 设合力的作用点为 $(x, y, z)$ , 则
+
+\[
+N \times (x i + y j + z k) = 0
+\]
+
+\[
+\begin{array}{r l} & {\left| \begin{array}{c c c} i & j & k \\ N _ {x} & N _ {y} & N _ {z} \\ x & y & z \end{array} \right| = 0} \\ & {N _ {x} y - N _ {y} x = 0} \\ & {N _ {y} z - N _ {z} y = 0} \end{array}
+\]
+
+代入 $N_{x}, N_{y}, N_{z}$ , 从上述两个方程可得
+
+\[
+x = y, \quad z = \frac {\pi}{2} y
+\]
+
+作用线是这两个平面的交线,作用点是此交线与八分之一球面 ABC 的交点.两式与 $x^{2}+y^{2}+z^{2}=r^{2}$ 联立解得
+
+\[
+x = y = \frac {2 r}{\sqrt {8 + \pi^ {2}}}, \quad z = \frac {\pi r}{\sqrt {8 + \pi^ {2}}}
+\]
+
+作用线也可表示为参数方程形式，
+
+\[
+x = \frac {2 r}{\sqrt {8 + \pi^ {2}}} t, \quad y = \frac {2 r}{\sqrt {8 + \pi^ {2}}} t, \quad z = \frac {\pi r}{\sqrt {8 + \pi^ {2}}} t
+\]
+
+其中 t 为参数.
+\begin{center}
+\input{figures/chapter8/fig_8_2_11_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter8/fig_8_2_11_2.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取球心 $O$ 为原点，建立坐标系使 $z$ 轴竖直向下（自由液面在 $z = 0$ 处，压强 $p(z) = \rho gz$），并研究位于第一卦限 ($x \ge 0, y \ge 0, z \ge 0$) 的八分之一球体内的液体。
+
+设八分之一球面 $ABC$ 上的液体压力合力为 $\bm{N} = N_x\bm{i} + N_y\bm{j} + N_z\bm{k}$。
+
+(1) \textbf{合力分量及大小：}由水平投影原理，$N_x$ 等于该球面在 $yz$ 平面上的投影面（半径为 $r$ 的四分之一圆 $OAB$）所受的压力：
+\[
+N_x = \int_0^r \rho gz\sqrt{r^2 - z^2}\,\dd z = -\frac{1}{2}\rho g\int_0^r \sqrt{r^2 - z^2}\,\dd(r^2 - z^2) = \left[-\frac{1}{3}\rho g(r^2 - z^2)^{3/2}\right]_0^r = \frac{1}{3}\rho gr^3.
+\]
+由对称性，
+\[
+N_y = \frac{1}{3}\rho gr^3.
+\]
+竖直分量 $N_z$ 等于该八分之一球体内液体的重量：
+\[
+N_z = \rho g\cdot\frac{1}{8}\left(\frac{4}{3}\pi r^3\right) = \frac{1}{6}\pi\rho gr^3.
+\]
+因此，合力矢量及其大小为
+\[
+\boxed{\bm{N} = \frac{1}{3}\rho gr^3\bm{i} + \frac{1}{3}\rho gr^3\bm{j} + \frac{1}{6}\pi\rho gr^3\bm{k}, \qquad N = \sqrt{N_x^2 + N_y^2 + N_z^2} = \frac{1}{6}\rho gr^3\sqrt{8 + \pi^2}.}
+\]
+
+(2) \textbf{合力的作用线：}球面各处压力均沿球面法线方向，作用线全部汇交于球心 $O$，故合力 $\bm{N}$ 的作用线必通过球心 $O$ 且平行于 $\bm{N}$。对作用线上任意点 $\bm{r} = (x, y, z)$ 有 $\bm{N}\times\bm{r} = \bm{0}$，即
+\[
+\frac{x}{N_x} = \frac{y}{N_y} = \frac{z}{N_z} \implies \boxed{x = y, \qquad z = \frac{\pi}{2}y.}
+\]
+也可写成参数方程形式：
+\[
+x = \frac{2r}{\sqrt{8 + \pi^2}}t, \qquad y = \frac{2r}{\sqrt{8 + \pi^2}}t, \qquad z = \frac{\pi r}{\sqrt{8 + \pi^2}}t\quad (t\text{ 为参数}).
+\]
+作用线与八分之一球面的交点（压力中心）为
+\[
+\left(\frac{2r}{\sqrt{8 + \pi^2}},\; \frac{2r}{\sqrt{8 + \pi^2}},\; \frac{\pi r}{\sqrt{8 + \pi^2}}\right).
+\]
+
+\textbf{注：}题干中误将原书解答一并混入，且其中的合力大小式漏印了 $r^3$ 的指数（印作 $r$），正确结果应为 $N = \frac{1}{6}\rho gr^3\sqrt{8 + \pi^2}$。
+\end{solution}
+
+
+
+\begin{problem}{8.2.12}
+证明:任意曲面在彻体力仅有重力的静止流体中,所受的总压力的水平分量等于该曲面在垂直面上的投影面积上所受的总压力.
+\end{problem}
+\begin{solution}
+建立直角坐标系，$z$ 轴沿竖直方向，设所考察的水平方向单位矢量为 $\bm{n}_h$（不失一般性可取 $\bm{n}_h = \bm{i}$，即 $x$ 轴方向，垂直于 $yz$ 竖直平面）。
+
+在曲面上任取一面元 $\dd S$，其指向流体一侧（或受力方向）的单位法矢量为 $\bm{n}$。该面元所受的流体压力为 $\dd\bm{F} = p\,\bm{n}\,\dd S$（按指向曲面一侧约定），其沿水平方向 $\bm{n}_h$ 的分量为
+\[
+\dd F_h = \dd\bm{F}\cdot\bm{n}_h = p(\bm{n}\cdot\bm{n}_h)\,\dd S = p\cos\alpha\,\dd S,
+\]
+其中 $\alpha$ 是法矢量 $\bm{n}$ 与水平方向 $\bm{n}_h$ 的夹角，也正是面元 $\dd S$ 与垂直于 $\bm{n}_h$ 的竖直平面之间的夹角。因此 $\cos\alpha\,\dd S = \dd S_\perp$ 是面元 $\dd S$ 在该竖直面上的有向投影面积。
+
+因为静止流体中彻体力仅有重力，由平衡方程 $\nabla p = -\rho g\bm{k}$ 可知，压强 $p = p(z)$ 仅是竖直坐标 $z$ 的函数，与水平坐标无关。于是对整个曲面 $S$ 积分得
+\[
+F_h = \int_S p(z)(\bm{n}\cdot\bm{n}_h)\,\dd S = \iint_{S_\perp} p(z)\,\dd S_\perp = \int p(z)l(z)\,\dd z,
+\]
+其中 $S_\perp$ 是曲面 $S$ 在垂直于 $\bm{n}_h$ 的竖直面上的投影面积，$l(z)$ 为投影面在高度 $z$ 处的水平宽度。右端正是该垂直投影面积 $S_\perp$ 上所受的总压力。证毕。
+
+（若流体中还有其他非竖直方向的彻体力，则压强 $p$ 还依赖水平坐标 $x, y$，上述等式不再成立。）
+\end{solution}
+
+
+
+\begin{problem}{8.2.13}
+一半径为 R 的圆柱形容器, 其顶盖中心装有一敞口的测压管(见图 8.17). 容器装满密度为 $\rho$ 的水, 测压管中的水面比顶盖高 h, 大气压为 $p_{0}$ , 当容器绕其对称轴以角速度 $\omega$ 旋转时, 顶盖受到水向上的作用力有多大?
+\begin{center}
+\input{figures/chapter8/fig_8_2_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立随容器绕对称轴（$z$ 轴）以角速度 $\omega$ 旋转的柱坐标系 $(r, \varphi, z)$，原点取在顶盖中心，$z$ 轴竖直向上。
+
+在转动参考系中，水处于相对平衡，单位质量彻体力为 $\bm{f} = \omega^2 r\,\bm{e}_r - g\,\bm{k}$。由平衡方程 $\nabla p = \rho\bm{f}$ 得
+\[
+\frac{\partial p}{\partial r} = \rho\omega^2 r, \qquad \frac{\partial p}{\partial\varphi} = 0, \qquad \frac{\partial p}{\partial z} = -\rho g.
+\]
+积分得
+\[
+p(r, z) = \frac{1}{2}\rho\omega^2 r^2 - \rho gz + C.
+\]
+在测压管液面处 ($r = 0, z = h$)，压强为大气压 $p_0$，故 $C = p_0 + \rho gh$，从而
+\[
+p(r, z) = p_0 + \frac{1}{2}\rho\omega^2 r^2 - \rho g(z - h).
+\]
+在顶盖处 ($z = 0$)，压强分布为 $p(r, 0) = p_0 + \rho gh + \frac{1}{2}\rho\omega^2 r^2$。对整个顶盖面积积分，得顶盖受到水向上的作用力为
+\[
+\begin{aligned}
+F &= \int_0^R p(r, 0)\cdot 2\pi r\,\dd r \\
+  &= 2\pi\int_0^R\left[(p_0 + \rho gh)r + \frac{1}{2}\rho\omega^2 r^3\right]\dd r \\
+  &= 2\pi\left[\frac{1}{2}(p_0 + \rho gh)R^2 + \frac{1}{8}\rho\omega^2 R^4\right] \\
+  &= \boxed{\pi R^2\left(p_0 + \rho gh + \frac{1}{4}\rho\omega^2 R^2\right).}
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.14}
+一离心分离机, 其容器半径为 $R$ , 高度为 $H$ . 容器静止时装水高度为 $h$ , 水的密度为 $\rho$ . 为使水不溢出, 角速度不能超过何值?
+\end{problem}
+\begin{solution}
+建立随容器绕竖直对称轴（$z$ 轴）以角速度 $\omega$ 旋转的柱坐标系，原点在容器底部中心。由题 8.2.4，稳定后水的自由表面是旋转抛物面：
+\[
+z_s(r) = z_0 + \frac{\omega^2}{2g}r^2,
+\]
+其中 $z_0$ 为轴线 ($r = 0$) 处的液面高度。
+
+水刚好不溢出的临界条件是：边缘处 ($r = R$) 液面恰好达到容器口高度 $H$，即
+\[
+z_s(R) = z_0 + \frac{\omega_{\max}^2 R^2}{2g} = H \implies z_0 = H - \frac{\omega_{\max}^2 R^2}{2g}.
+\]
+由于水不可压缩，旋转前后的体积相等：
+\[
+\int_0^R z_s(r)\cdot 2\pi r\,\dd r = \pi R^2 h.
+\]
+计算左边积分：
+\[
+2\pi\int_0^R\left(z_0 r + \frac{\omega_{\max}^2}{2g}r^3\right)\dd r = \pi R^2\left(z_0 + \frac{\omega_{\max}^2 R^2}{4g}\right) = \pi R^2\left(H - \frac{\omega_{\max}^2 R^2}{4g}\right).
+\]
+令其等于 $\pi R^2 h$，得
+\[
+H - \frac{\omega_{\max}^2 R^2}{4g} = h \implies \boxed{\omega_{\max} = \frac{2}{R}\sqrt{g(H - h)}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.15}
+设有单位质量受到的彻体力场为：
+
+\[
+\begin{array}{l} F _ {x} = \frac {1}{2} (y ^ {2} + z ^ {2}) + 2 \lambda (y + z) x \\ F _ {y} = \frac {1}{2} (z ^ {2} + x ^ {2}) + 2 \mu (z + x) y \\ F _ {z} = \frac {1}{2} (x ^ {2} + y ^ {2}) + 2 \nu (x + y) z \end{array}
+\]
+
+其中 $\lambda, \mu, \nu$ 均为常数. 问 $\lambda, \mu, \nu$ 为何值时, 在此力场作用下的均质流体可能达到平衡.
+\end{problem}
+\begin{solution}
+对于均质（不可压缩、密度 $\rho$ 为常量）流体，静力学平衡方程为
+\[
+\nabla p = \rho\bm{F} \implies \bm{F} = \nabla\!\left(\frac{p}{\rho}\right).
+\]
+因此均质流体可能达到平衡的必要（在单连通区域内也是充分）条件是彻体力场为保守场（无旋场），即
+\[
+\nabla\times\bm{F} = \bm{0}.
+\]
+计算给定彻体力场的各偏导数：
+\[
+\begin{aligned}
+\frac{\partial F_x}{\partial y} &= y + 2\lambda x, & \frac{\partial F_y}{\partial x} &= x + 2\mu y, \\
+\frac{\partial F_y}{\partial z} &= z + 2\mu y, & \frac{\partial F_z}{\partial y} &= y + 2\nu z, \\
+\frac{\partial F_z}{\partial x} &= x + 2\nu z, & \frac{\partial F_x}{\partial z} &= z + 2\lambda x.
+\end{aligned}
+\]
+要使 $\nabla\times\bm{F} = \bm{0}$ 恒成立，必须满足
+\[
+\frac{\partial F_x}{\partial y} = \frac{\partial F_y}{\partial x}, \qquad \frac{\partial F_y}{\partial z} = \frac{\partial F_z}{\partial y}, \qquad \frac{\partial F_z}{\partial x} = \frac{\partial F_x}{\partial z},
+\]
+即比较同名项系数得 $2\lambda = 1$、$2\mu = 1$、$2\nu = 1$。因此当且仅当
+\[
+\boxed{\lambda = \mu = \nu = \frac{1}{2}}
+\]
+时，均质流体在此力场作用下可能达到平衡。
+\end{solution}
+
+
+
+\begin{problem}{8.2.16}
+一个充满水的密闭容器,以等角速度 $\omega$ 绕一水平轴旋转,能否达到相对平衡?如能达到相对平衡,求出等压面方程.
+\end{problem}
+\begin{solution}
+取固连于密闭容器的直角坐标系 $(x, y, z)$，其中 $x$ 轴为水平转轴，随容器绕 $x$ 轴以等角速度 $\omega$ 转动。
+
+在此转动参考系中，单位质量水所受的彻体力包括惯性离心力和重力。惯性离心力为 $\omega^2(y\bm{j} + z\bm{k})$，而重力在转动坐标系中的分量随时间周期性变化（方向相对容器不断旋转）：
+\[
+\bm{F} = \omega^2 y\,\bm{j} + \omega^2 z\,\bm{k} - g\cos(\omega t + \alpha)\,\bm{j} + g\sin(\omega t + \alpha)\,\bm{k}.
+\]
+由于彻体力 $\bm{F}$ 显含时间 $t$（重力方向相对于容器不断改变），压强梯度 $\nabla p = \rho\bm{F}$ 随时间变化，故水\boxed{\text{不能达到相对平衡}}。
+\end{solution}
+
+
+
+\begin{problem}{8.2.17}
+图 8.18 中圆形截面的活塞直径 d=4cm，圆柱体状重物 W 的底面直径 D=24cm。当作用在活塞上的力 F 为 100N 时，能举起重物的质量多大？
+\begin{center}
+\input{figures/chapter8/fig_8_2_17_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+根据帕斯卡原理，密闭液体中各处压强相等，即活塞处压强与大圆柱体底面处压强相等：
+\[
+\frac{F}{\frac{1}{4}\pi d^2} = \frac{W}{\frac{1}{4}\pi D^2} = \frac{mg}{\frac{1}{4}\pi D^2}.
+\]
+解得能举起的重物质量为
+\[
+m = \frac{F}{g}\left(\frac{D}{d}\right)^2 = \frac{100}{9.8}\times\left(\frac{24}{4}\right)^2 = \frac{3600}{9.8} \approx \boxed{367\,\mathrm{kg}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.18}
+许多初等教科书表述流体静力学的帕斯卡原理为：“封闭液体压强的任何变化可无缩减地、瞬时地传递到该液体的所有其他部分。”这是否违背相对论？解释清楚这里
+
+所说时“瞬时地”意味着什么？
+\end{problem}
+\begin{solution}
+\boxed{\text{这并不违背相对论。}}
+
+理由如下：
+1. 帕斯卡原理中的“瞬时地传递”是针对\textbf{理想不可压缩流体}这一简化物理模型而言的。现实中没有任何流体是绝对不可压缩的，不可压缩模型只是一种近似（正如低速宏观力学采用牛顿力学并不违背相对论一样）。
+2. 在实际流体中，压强的变化（扰动）是以该流体中的\textbf{声速} $c_s$ 传播的（远小于真空光速 $c$）。由于通常容器的线度 $L$ 很小而液体声速 $c_s$ 相当大（例如水中声速约 $1500\,\mathrm{m\cdot s^{-1}}$），压强扰动传遍整个容器所需的时间 $\Delta t \sim L/c_s$ 极短，在所讨论的宏观准静态时间尺度上可以忽略不计，这就是所谓“瞬时地”的物理含义。
+\end{solution}
+
+
+
+\begin{problem}{8.2.19}
+如图 8.19 所示, 盛水容器底部开有直径 $d = 5\mathrm{cm}$ 的圆孔, 用空心金属球封住. 球重 2.45N, 半径 $r = 4\mathrm{cm}$ , 水深 $H = 20\mathrm{cm}$ . 试求升起该球所需之力.
+\begin{center}
+\input{figures/chapter8/fig_8_2_19_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+已知圆孔直径 $d = 0.05\,\mathrm{m}$，球半径 $r = 0.04\,\mathrm{m}$，球重 $W = 2.45\,\mathrm{N}$，水深 $H = 0.20\,\mathrm{m}$。
+
+采用“补面法”计算水对球体的总压力：假设圆孔处也有水，则球面受完整浮力 $F_B = \rho gV$（$V$ 为球在容器底面以上部分的体积，即整个球体减去圆孔下方的球冠体积）。再减去假设存在的水在圆孔处对球底施加的向上压力 $\rho gH\cdot\frac{\pi d^2}{4}$，即得实际水对球体向上的总作用力：
+\[
+F_{\text{水}} = \rho gV - \rho gH\cdot\frac{\pi d^2}{4}.
+\]
+设球心到容器底面的距离为 $z_0 = \sqrt{r^2 - (d/2)^2} = \sqrt{0.04^2 - 0.025^2} \approx 0.03122\,\mathrm{m}$。球体在底面以上的体积为
+\[
+\begin{aligned}
+V &= \frac{4}{3}\pi r^3 - \int_{z_0}^r \pi(r^2 - z^2)\,\dd z \\
+  &= \frac{4}{3}\pi r^3 - \pi\left[r^2(r - z_0) - \frac{1}{3}(r^3 - z_0^3)\right] \\
+  &= \frac{2}{3}\pi r^3 + \pi z_0\left(r^2 - \frac{1}{3}z_0^2\right) = \frac{2}{3}\pi r^3 + \pi\sqrt{r^2 - \frac{d^2}{4}}\left(\frac{2}{3}r^2 + \frac{d^2}{12}\right).
+\end{aligned}
+\]
+代入数值计算得
+\[
+V = 1.3404\times 10^{-4} + 1.2507\times 10^{-4} = 2.591\times 10^{-4}\,\mathrm{m}^3.
+\]
+于是升起该球所需的最小拉力为
+\[
+\begin{aligned}
+F &= W - F_{\text{水}} = W - \rho gV + \rho gH\cdot\frac{\pi d^2}{4} \\
+  &= 2.45 - 10^3\times 9.8\times 2.591\times 10^{-4} + 10^3\times 9.8\times 0.20\times\frac{\pi}{4}(0.05)^2 \\
+  &= 2.45 - 2.539 + 3.848 \approx \boxed{3.76\,\mathrm{N}.}
+\end{aligned}
+\]
+
+\textbf{注：}原书解答代入数值时将球重 $W = 2.45\,\mathrm{N}$ 误印作 $3.45$，但最终结果 $3.76\,\mathrm{N}$ 确实是由 $W = 2.45\,\mathrm{N}$ 算得的。
+\end{solution}
+
+
+
+\begin{problem}{8.2.20}
+一个均质的正立方体木块, 边长为 $1\mathrm{m}$ , 加重物后浸入水中达到平衡时, 恰好一半浸入水中, 重心位置如图 8.20(a) 所示, 当木块转过 $45^{\circ}$ 角, 如图 8.20(b) 所示. 求此位置木块受到的恢复力矩.
+\begin{center}
+\input{figures/chapter8/fig_8_2_20_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+木块边长 $L = 1\,\mathrm{m}$，平衡时恰好一半浸入水中，故木块（含重物）的总重量等于所受浮力：
+\[
+W = F_B = \rho g\cdot\frac{1}{2}L^3 = 10^3\times 9.8\times\frac{1}{2}\times 1^3 = 4.9\times 10^3\,\mathrm{N}.
+\]
+由图 8.20(a)，平衡时木块重心 $G$ 位于几何中心 $O$ 正下方（浸水部分形心处），距 $O$ 点距离为 $d = 0.25\,\mathrm{m}$。当木块绕中心转过 $\theta = 45^\circ$ 角后，水面恰好沿木块的对角面，此时浸水部分是一个关于通过 $O$ 点的竖直面对称的三角形棱柱，故浮力 $F_B$ 的作用线仍通过木块几何中心 $O$（竖直向上）。
+
+因此，浮力 $F_B$ 与重力 $W$ 构成一对恢复力偶，其力臂为 $d\sin 45^\circ$，恢复力矩的大小为
+\[
+M = W\cdot d\sin 45^\circ = 4.9\times 10^3\times 0.25\times\frac{\sqrt{2}}{2} \approx \boxed{866\,\mathrm{N\cdot m}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.2.21}
+一个空间站是一个充满空气的半径为 $a$ 的大圆筒, 圆筒围绕其对称轴以角速度 $\omega$ 自旋, 以提供边缘的加速度等于地球表面的重力加速度. 若空间站内部温度 $T$ 是常数, 求圆筒中心处的压强与边缘处的压强之比.
+\end{problem}
+\begin{solution}
+建立随空间站一起绕对称轴（$z$ 轴）以角速度 $\omega$ 旋转的柱坐标系 $(r, \varphi, z)$。假定空气随圆筒同步转动并处于等温 ($T = \text{常量}$) 相对平衡状态，单位质量空气所受的惯性离心力为 $\bm{F} = \omega^2 r\,\bm{e}_r$。
+
+由平衡方程 $\nabla p = \rho\bm{F}$ 及轴对称性得
+\[
+\frac{\dd p}{\dd r} = \rho\omega^2 r.
+\]
+设空气的摩尔质量为 $\mu$，由理想气体状态方程 $p = \frac{\rho}{\mu}RT$ 得 $\rho = \frac{\mu p}{RT}$。代入平衡方程并分离变量：
+\[
+\frac{\dd p}{p} = \frac{\mu\omega^2}{RT}r\,\dd r.
+\]
+从中心 ($r = 0$) 积分至边缘 ($r = a$)：
+\[
+\ln\frac{p(a)}{p(0)} = \frac{\mu\omega^2 a^2}{2RT}.
+\]
+由题意，边缘向心加速度等于重力加速度 $g$，即 $\omega^2 a = g$。代入上式并取指数得
+\[
+\frac{p(0)}{p(a)} = \boxed{\exp\!\left(-\frac{\mu ga}{2RT}\right).}
+\]
+
+\textbf{注：}如原书所指出，严格说来理想流体无黏性，不会随圆筒同步转动；此处系按常规做法认为存在微弱黏性使空气与圆筒达到同步刚体转动平衡后再应用理想气体状态方程。
+\end{solution}
+
+
+
+\begin{problem}{8.2.22}
+一个由气体组成的、半径为 $R$ 的球状物体具有球对称性，密度 $\rho = \rho(r)$ ，引力势 $U = U(r)$ ，由压力支承自身的引力，压强 $p = p(r)$ . 下列哪些式子是物体的引力势能 $V$ 的正确表达式. 而另一些仅差一个正的或负的数字因子.
+
+\[
+\begin{array}{l l} \text {(i)} - 4 \pi \int_ {0} ^ {R} \rho \frac {\mathrm{d} U}{\mathrm{d} r} r ^ {3} \mathrm{d} r, & \text {(ii)} \frac {1}{G} \int_ {0} ^ {R} \left(\frac {\mathrm{d} U}{\mathrm{d} r}\right) ^ {2} r ^ {2} \mathrm{d} r \\ \text {(iii)} 2 \pi \int_ {0} ^ {R} \rho U r ^ {2} \mathrm{d} r, & \text {(iv)} - 4 \pi \int_ {0} ^ {R} p r ^ {2} \mathrm{d} r \end{array}
+\]
+\end{problem}
+\begin{solution}
+孤立球对称自引力气体系统的引力势能定义为
+\[
+V = \frac{1}{2}\int_0^R \rho(r)U(r)\cdot 4\pi r^2\,\dd r = 2\pi\int_0^R \rho U r^2\,\dd r.
+\]
+以下逐一检验四个表达式：
+
+- \textbf{(iii)} $2\pi\int_0^R \rho U r^2\,\dd r$：与上述定义完全一致，故 \textbf{(iii) 正确}。
+
+- \textbf{(i)} 设半径 $r$ 以内的质量为 $M(r) = \int_0^r 4\pi r'^2\rho(r')\,\dd r'$。球对称引力场满足 $\frac{\dd U}{\dd r} = \frac{GM(r)}{r^2}$。系统引力势能也可通过逐层将质量元 $\dd M = 4\pi r^2\rho\,\dd r$ 从无穷远搬运到半径 $r$ 处得到：
+\[
+V = -\int_0^R \frac{GM(r)}{r}\,\dd M = -\int_0^R \left(r\frac{\dd U}{\dd r}\right)\left(4\pi r^2\rho\,\dd r\right) = -4\pi\int_0^R \rho\frac{\dd U}{\dd r}r^3\,\dd r.
+\]
+故 \textbf{(i) 正确}。
+
+- \textbf{(ii)} 由泊松方程 $\frac{1}{r^2}\frac{\dd}{\dd r}\!\left(r^2\frac{\dd U}{\dd r}\right) = 4\pi G\rho$，将其代入 (iii) 并将积分上限延拓到全空间（因 $r > R$ 处 $\rho = 0$）：
+\[
+V = \frac{1}{2G}\int_0^\infty U\frac{\dd}{\dd r}\!\left(r^2\frac{\dd U}{\dd r}\right)\dd r = \frac{1}{2G}\left[Ur^2\frac{\dd U}{\dd r}\right]_0^\infty - \frac{1}{2G}\int_0^\infty \left(\frac{\dd U}{\dd r}\right)^2 r^2\,\dd r.
+\]
+因 $r \to \infty$ 时 $U \sim -GM/r$、$\frac{\dd U}{\dd r} \sim GM/r^2$，边界项在 $\infty$ 和 $0$ 处均为零，得
+\[
+V = -\frac{1}{2G}\int_0^\infty \left(\frac{\dd U}{\dd r}\right)^2 r^2\,\dd r.
+\]
+因此若积分上限为 $\infty$，则 (ii) 与正确表达式 $V$ 相差一个因子 $-\frac{1}{2}$。（但若如题干所写积分上限仅为 $R$，由于在表面处 $\frac{\dd U}{\dd r}\big|_{r=R} = \frac{GM}{R^2} \neq 0$，边界项 $-\frac{GM^2}{2R}$ 不为零，故仅差一个数字因子的说法严格成立需将上限改为 $\infty$。）
+
+- \textbf{(iv)} 利用流体静力学平衡方程 $\frac{\dd p}{\dd r} = -\rho\frac{\dd U}{\dd r}$ 以及表面边界条件 $p(R) = 0$，对 (iv) 分部积分：
+\[
+\begin{aligned}
+-4\pi\int_0^R p r^2\,\dd r &= -\frac{4\pi}{3}\int_0^R p\,\dd(r^3) = -\frac{4\pi}{3}\left(\left[pr^3\right]_0^R - \int_0^R r^3\frac{\dd p}{\dd r}\,\dd r\right) \\
+&= -\frac{4\pi}{3}\int_0^R \rho\frac{\dd U}{\dd r}r^3\,\dd r = \frac{1}{3}V.
+\end{aligned}
+\]
+故 \textbf{(iv) 不正确，与 $V$ 相差一个因子 $\frac{1}{3}$}（即 $V = -12\pi\int_0^R pr^2\,\dd r$）。
+
+\boxed{\text{正确表达式为 (i) 与 (iii)；(iv) 等于 }\frac{1}{3}V\text{；(ii) 在上限改为 }\infty\text{ 后等于 }-2V\text{（差因子 }-\frac{1}{2}\text{）。}}
+
+\textbf{注：}原书在讨论 (ii) 时误写为 $\left.\frac{\dd U}{\dd r}\right|_{r=R} = 0$ 而略去了球外的引力场能（对于均匀球体，球外场能贡献 $-\frac{GM^2}{2R}$，占总引力势能 $-\frac{3GM^2}{5R}$ 的 $\frac{5}{6}$）。
+\end{solution}
+
+
+
+\section{流体动力学}
+
+\begin{problem}{8.3.1}
+如图 8.21 所示, 一低速风洞具有开口式的试验段, 其横截面直径为 $d$ , 一杯式酒精压力计连接于风洞较粗段上, 此处横截面的直径为 $D$ . 当重力作用下的、密度为 $\rho$ 的理想气体流过时, 压力计高度读数为 $h$ , 大气压强为 $p_0$ . 酒精密度为 $\rho'$ , 流动是定常的. 求试验段流体的速度.
+\begin{center}
+\input{figures/chapter8/fig_8_3_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设风洞粗段（直径 $D$）和开口试验段（直径 $d$）中气体的流速分别为 $v_1$、$v_2$，压强分别为 $p_1$、$p_2$。
+
+由不可压缩流体的连续性方程：
+\[
+\frac{1}{4}\pi D^2 v_1 = \frac{1}{4}\pi d^2 v_2 \implies v_1 = \left(\frac{d}{D}\right)^2 v_2.
+\]
+对粗段与试验段水平中心线上的两点应用伯努利方程：
+\[
+p_1 + \frac{1}{2}\rho v_1^2 = p_2 + \frac{1}{2}\rho v_2^2.
+\]
+试验段为开口式，故 $p_2 = p_0$（大气压）；由酒精压力计读数 $h$ 得 $p_1 = p_0 + \rho' gh$（忽略气体柱本身引起的微小压强差）。于是
+\[
+\frac{1}{2}\rho\left(v_2^2 - v_1^2\right) = p_1 - p_2 = \rho' gh.
+\]
+代入 $v_1 = (d/D)^2 v_2$ 得
+\[
+\frac{1}{2}\rho v_2^2\left(1 - \frac{d^4}{D^4}\right) = \rho' gh \implies \boxed{v_2 = \frac{D^2}{\sqrt{D^4 - d^4}}\sqrt{\frac{2\rho' gh}{\rho}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.2}
+密度为 $\rho$ 的水从一大容器流入一喇叭型导管, 入口和出口处截面积分别为
+
+$S_{1}$ 和 $S_{2}$ ，导管长 H，如图 8.22 所示，大气压强为 $p_{0}$ ，运动是定常的，问 h 多大时，导管入口处压强为零。
+\begin{center}
+\input{figures/chapter8/fig_8_3_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设喇叭形导管入口（截面积 $S_1$）和出口（截面积 $S_2$）处的流速分别为 $v_1$、$v_2$，入口处压强为 $p_1$，出口处为大气压 $p_0$。以导管出口所在水平面为重力势能零面。
+
+由连续性方程：
+\[
+S_1 v_1 = S_2 v_2 \implies v_1 = \frac{S_2}{S_1}v_2.
+\]
+由大容器自由表面（流速近似为零、压强 $p_0$、高度 $h + H$）到导管出口写伯努利方程：
+\[
+p_0 + \rho g(h + H) = p_0 + \frac{1}{2}\rho v_2^2 \implies h = \frac{v_2^2}{2g} - H.
+\]
+再由导管入口（$p_1 = 0$、高度 $H$）到导管出口（$p_0$、高度 $0$）写伯努利方程：
+\[
+0 + \frac{1}{2}\rho v_1^2 + \rho gH = p_0 + \frac{1}{2}\rho v_2^2.
+\]
+代入 $v_1 = \frac{S_2}{S_1}v_2$ 整理得
+\[
+\frac{1}{2}\rho v_2^2\left(\frac{S_2^2}{S_1^2} - 1\right) = p_0 - \rho gH \implies v_2^2 = \frac{2(p_0 - \rho gH)S_1^2}{\rho(S_2^2 - S_1^2)}.
+\]
+代入 $h = \frac{v_2^2}{2g} - H$ 得
+\[
+h = \frac{S_1^2}{S_2^2 - S_1^2}\left(\frac{p_0}{\rho g} - H\right) - H = \boxed{\frac{S_1^2}{S_2^2 - S_1^2}\left(\frac{p_0}{\rho g} - \frac{S_2^2}{S_1^2}H\right).}
+\]
+（实际能达到 $p_1 = 0$ 要求 $S_2 > S_1$ 且 $\frac{p_0}{\rho g} \ge \frac{S_2^2}{S_1^2}H$。）
+\end{solution}
+
+
+
+\begin{problem}{8.3.3}
+如图 8.23 所示, 压强为 $1.08 \times 10^{5}$ Pa 的空气以 $30 \, ms^{-1}$ 的速度从 A、B 两个进口流进箱内，进口面积都为 $5cm^{2}$ ，箱内的空气经过 C 排气口排入大气，排气压强等于大气压强，为 $1.013 \times 10^{5}Pa$ 。气体不可压缩，密度为 $1.225kg/m^{3}$ ，进出口 A、B、C 处于同一高度，设为定常流动。试求反作用力 $R_{1}$ 和 $R_{2}$ 。
+\begin{center}
+\input{figures/chapter8/fig_8_3_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+已知 $p_A = p_B = 1.08\times 10^5\,\mathrm{Pa}$，$p_C = p_0 = 1.013\times 10^5\,\mathrm{Pa}$，$v_A = v_B = 30\,\mathrm{m\cdot s^{-1}}$，$S_A = S_B = 5\times 10^{-4}\,\mathrm{m^2}$，$\rho = 1.225\,\mathrm{kg\cdot m^{-3}}$。
+
+质量流量为
+\[
+Q_A = Q_B = \rho v_A S_A = 1.225\times 30\times 5\times 10^{-4} = 1.8375\times 10^{-2}\,\mathrm{kg\cdot s^{-1}},
+\]
+\[
+Q_C = Q_A + Q_B = 2\rho v_A S_A = 3.675\times 10^{-2}\,\mathrm{kg\cdot s^{-1}}.
+\]
+对进口 $A$ 和出口 $C$ 应用伯努利方程（三口等高，且箱内空气流动视为无黏定常流）：
+\[
+p_A + \frac{1}{2}\rho v_A^2 = p_C + \frac{1}{2}\rho v_C^2 \implies v_C = \sqrt{\frac{2(p_A - p_C)}{\rho} + v_A^2}.
+\]
+代入数据得
+\[
+v_C = \sqrt{\frac{2\times (1.08 - 1.013)\times 10^5}{1.225} + 30^2} = \sqrt{10938.8 + 900} \approx 108.8\,\mathrm{m\cdot s^{-1}}.
+\]
+
+取箱体及其内部空气为控制体。由图 8.23，进口 $A$ 沿 $-x$（向左）进入，进口 $B$ 沿与水平成 $45^\circ$ 角向左上进入（具有 $-x$ 和 $+y$ 分量），出口 $C$ 沿 $-y$（向下）流出。支座反作用力 $R_2$ 向左、$R_1$ 向上，故支座对控制体的作用力分别为 $R_2$ 向右（$+x$）和 $R_1$ 向下（$-y$）。外部大气压强 $p_0 = p_C$ 作用在封闭表面上，故净表压作用在各开口处。
+
+- 沿 $-x$（向左）方向应用动量定理 $\sum F_{-x} = \dot{p}_{-x,\text{out}} - \dot{p}_{-x,\text{in}}$：
+\[
+(p_A - p_0)S_A + (p_B - p_0)S_B\cos 45^\circ - R_2 = 0 - \left(Q_A v_A + Q_B v_B\cos 45^\circ\right),
+\]
+解得
+\[
+\begin{aligned}
+R_2 &= \left[(p_A - p_0) + \rho v_A^2\right]S_A(1 + \cos 45^\circ) \\
+    &= \left(6700 + 1.225\times 30^2\right)\times 5\times 10^{-4}\times (1 + 0.7071) \\
+    &\approx \boxed{6.66\,\mathrm{N}\quad(\text{向左}).}
+\end{aligned}
+\]
+
+- 沿 $+y$（向上）方向应用动量定理 $\sum F_{+y} = \dot{p}_{+y,\text{out}} - \dot{p}_{+y,\text{in}}$：
+\[
+(p_B - p_0)S_B\sin 45^\circ - R_1 = (-Q_C v_C) - Q_B v_B\sin 45^\circ,
+\]
+解得
+\[
+\begin{aligned}
+R_1 &= \left[(p_B - p_0) + \rho v_B^2\right]S_B\sin 45^\circ + Q_C v_C \\
+    &= \left(6700 + 1.225\times 30^2\right)\times 5\times 10^{-4}\times 0.7071 + 0.03675\times 108.8 \\
+    &= 2.759 + 3.999 \approx \boxed{6.76\,\mathrm{N}\quad(\text{向上}).}
+\end{aligned}
+\]
+
+\textbf{注：}原书解答中存在三处笔误：(1) 将空气密度误抄为 $1.255\,\mathrm{kg\cdot m^{-3}}$；(2) 动量方程右端漏写负号导致代数式写出 $-\rho v_A^2 S_A$（但其数值结果 $R_2 = 6.66\,\mathrm{N}$ 实际上是用 $+\rho v_A^2 S_A$ 算出的）；(3) 由伯努利方程求 $v_C$ 时根号内误将 $+v_A^2$ 写成 $-v_A^2$，从而误得 $v_C \approx 100\,\mathrm{m\cdot s^{-1}}$ 和 $R_1 = 5.65\,\mathrm{N}$。以上已全部修正。
+\end{solution}
+
+
+
+\begin{problem}{8.3.4}
+水塔的蓄水箱底离地面的高度 $H_0 = 20\mathrm{m}$ , 其横截面为半径 $R = 2\mathrm{m}$ 的圆, 蓄水深 $h = 1\mathrm{m}$ , 如果用装在高 $H_1 = 5\mathrm{m}$ 处截面积为 $2\mathrm{cm}^2$ 的水龙头放水, 假定始终都是定常流动, 问需多久才能将水放完?
+\end{problem}
+\begin{solution}
+设某时刻蓄水箱中水面高出箱底为 $x$，此时水面下降速度为 $v_0 = -\frac{\dd x}{\dd t}$，水龙头出口流速为 $v$。
+
+由连续性方程：
+\[
+Sv = \pi R^2 v_0 \implies v = \frac{\pi R^2}{S}v_0,
+\]
+其中 $S = 2\,\mathrm{cm}^2 = 2\times 10^{-4}\,\mathrm{m^2}$，$R = 2\,\mathrm{m}$。
+
+对蓄水箱自由水面与水龙头出口应用伯努利方程（两端压强均为大气压 $p_0$）：
+\[
+p_0 + \frac{1}{2}\rho v_0^2 + \rho g(H_0 + x) = p_0 + \frac{1}{2}\rho v^2 + \rho gH_1.
+\]
+代入 $v = \frac{\pi R^2}{S}v_0$，解得
+\[
+v_0 = -\frac{\dd x}{\dd t} = \sqrt{\frac{2gS^2}{\pi^2 R^4 - S^2}(H_0 - H_1 + x)}.
+\]
+分离变量并对 $x$ 从 $h$ 积到 $0$：
+\[
+\begin{aligned}
+t &= \sqrt{\frac{\pi^2 R^4 - S^2}{2gS^2}}\int_0^h \frac{\dd x}{\sqrt{H_0 - H_1 + x}} \\
+  &= \sqrt{\frac{2(\pi^2 R^4 - S^2)}{gS^2}}\left(\sqrt{H_0 - H_1 + h} - \sqrt{H_0 - H_1}\right).
+\end{aligned}
+\]
+代入 $R = 2\,\mathrm{m}$，$S = 2\times 10^{-4}\,\mathrm{m^2}$，$H_0 = 20\,\mathrm{m}$，$H_1 = 5\,\mathrm{m}$，$h = 1\,\mathrm{m}$，$g = 9.8\,\mathrm{m\cdot s^{-2}}$：
+\[
+t \approx \sqrt{\frac{2\pi^2\times 16}{9.8\times 4\times 10^{-8}}}\left(\sqrt{16} - \sqrt{15}\right) \approx \boxed{3.61\times 10^3\,\mathrm{s}\approx 1.00\,\mathrm{h}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.5}
+洒水车的大水槽的后端底部有一小孔, 当洒水车以匀加速 a 前进时, 后端水面的高度为 h. 求此刻水从小孔流出的速率. (以洒水车为参考系)
+\end{problem}
+\begin{solution}
+建立固连于洒水车的坐标系，原点取在水槽后端底部小孔处，$x$ 轴水平向前，$y$ 轴竖直向上。
+
+在洒水车参考系中，水槽内水做准静态相对平衡，单位质量彻体力为 $\bm{f} = -a\bm{i} - g\bm{j}$。由平衡方程 $\nabla p = \rho\bm{f}$ 得
+\[
+\frac{\partial p}{\partial x} = -\rho a, \qquad \frac{\partial p}{\partial y} = -\rho g \implies p(x, y) = -\rho ax - \rho gy + C.
+\]
+后端自由水面处 ($x = 0, y = h$) 压强为大气压 $p_0$，故 $C = p_0 + \rho gh$，从而
+\[
+p(x, y) = p_0 + \rho gh - \rho(ax + gy).
+\]
+在小孔内侧附近 ($x \approx 0, y \approx 0$)，压强为 $p_{\text{内}} = p_0 + \rho gh$，流速近似为零；小孔外侧压强为 $p_0$，流出速率为 $v$。对小孔内外两点应用伯努利方程（惯性力场为保守场，小孔内外距离极小，惯性力势差可忽略）：
+\[
+p_0 + \rho gh = p_0 + \frac{1}{2}\rho v^2 \implies \boxed{v = \sqrt{2gh}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.6}
+半径为 R 的圆柱形水槽绕自身的铅直对称轴以匀角速 $\omega$ 转动, 水槽侧壁有一小孔, 水面最低处在小孔上方 h 处. 求此刻水从小孔流出时相对于水槽的速率.
+\end{problem}
+\begin{solution}
+建立随水槽绕竖直对称轴（$z$ 轴）以角速度 $\omega$ 旋转的柱坐标系 $(r, \varphi, z)$，原点取在对称轴上与侧壁小孔同高处。
+
+在转动参考系中，水槽内的水处于准静态相对平衡，单位质量彻体力为 $\bm{f} = \omega^2 r\,\bm{e}_r - g\,\bm{k}$。由平衡方程 $\nabla p = \rho\bm{f}$ 得
+\[
+p(r, z) = \frac{1}{2}\rho\omega^2 r^2 - \rho gz + C.
+\]
+在水面最低处 ($r = 0, z = h$)，压强为大气压 $p_0$，定出 $C = p_0 + \rho gh$，故
+\[
+p(r, z) = p_0 + \rho gh + \frac{1}{2}\rho\omega^2 r^2 - \rho gz.
+\]
+在小孔内侧附近 ($r = R, z = 0$)，流速近似为零，压强为 $p_{\text{内}} = p_0 + \rho gh + \frac{1}{2}\rho\omega^2 R^2$；小孔外侧压强为 $p_0$，流出速率为 $v$。对小孔内外同一流线上的两点应用伯努利方程：
+\[
+p_0 + \rho gh + \frac{1}{2}\rho\omega^2 R^2 = p_0 + \frac{1}{2}\rho v^2 \implies \boxed{v = \sqrt{2gh + \omega^2 R^2}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.7}
+密度为 $\rho$ 的理想流体通过截面积为正方形的、水平的圆弧形管道(见图8.26)做定常流动, 正方形边长为 $2L$ , 圆形轨道的中心线的半径为 $R$ , 测得通道在同一高度上内外侧压差为 $\Delta p$ , 通道内水流速度为 $v_{r} = v_{z} = 0, v_{\varphi} = \frac{A}{r}$ , $A$ 为待定常数. 试证明通过通道的水流质量流量为
+
+\[
+Q = \sqrt {\frac {2 \rho L \Delta p}{R}} (R ^ {2} - L ^ {2}) \ln \left(\frac {R + L}{R - L}\right)
+\]
+\begin{center}
+\input{figures/chapter8/fig_8_3_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+\textbf{证明：}先验证该定常流动是否无旋。在柱坐标下，因 $v_r = v_z = 0$，$v_\varphi = A/r$，有
+\[
+\begin{aligned}
+(\nabla\times\bm{v})_r &= -\frac{\partial v_\varphi}{\partial z} = 0, \\
+(\nabla\times\bm{v})_\varphi &= \frac{\partial v_r}{\partial z} - \frac{\partial v_z}{\partial r} = 0, \\
+(\nabla\times\bm{v})_z &= \frac{1}{r}\frac{\partial(rv_\varphi)}{\partial r} - \frac{1}{r}\frac{\partial v_r}{\partial\varphi} = \frac{1}{r}\frac{\partial A}{\partial r} - 0 = 0.
+\end{aligned}
+\]
+故 $\nabla\times\bm{v} = \bm{0}$，该定常流动是无旋的。因此伯努利常数在整个流场内处处相等（不限于同一流线）。
+
+对同一高度上内外侧壁 ($r_1 = R - L$ 与 $r_2 = R + L$) 两点应用伯努利方程：
+\[
+p_1 + \frac{1}{2}\rho\left(\frac{A}{R - L}\right)^2 = p_2 + \frac{1}{2}\rho\left(\frac{A}{R + L}\right)^2.
+\]
+于是内外压差为
+\[
+\Delta p = p_2 - p_1 = \frac{1}{2}\rho A^2\left[\frac{1}{(R - L)^2} - \frac{1}{(R + L)^2}\right] = \frac{2\rho RLA^2}{(R^2 - L^2)^2}.
+\]
+解出常数 $A$：
+\[
+A = (R^2 - L^2)\sqrt{\frac{\Delta p}{2\rho RL}}.
+\]
+正方形通道的竖直高度为 $2L$，故通过通道的质量流量为
+\[
+\begin{aligned}
+Q &= \int_{R-L}^{R+L} \rho v_\varphi(r)\cdot 2L\,\dd r = 2\rho AL\int_{R-L}^{R+L}\frac{\dd r}{r} = 2\rho AL\ln\!\left(\frac{R + L}{R - L}\right) \\
+  &= \sqrt{\frac{2\rho L\Delta p}{R}}\,(R^2 - L^2)\ln\!\left(\frac{R + L}{R - L}\right).
+\end{aligned}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{8.3.8}
+密度为 $\rho$ 的理想流体做定常流动, 其流场的速度分布为
+
+\[
+\boldsymbol {v} = \left\{ \begin{array}{l l} r \omega e \varphi & 0 \leqslant r \leqslant r _ {0} \\ \frac {r _ {0} ^ {2} \omega}{r} e \varphi & r \geqslant r _ {0} \end{array} \right.
+\]
+
+其中 $\omega$ 为常量，求此流场的压强分布. 设 $r \to \infty$ 时， $p = p_0$ 为周围的大气压强（不计重力的影响）.
+
+提示: 可采用绕对称轴以恒定角速度 $\omega$ 转动的参考系或解用柱坐标表示的微分方程，
+
+\[
+\frac {\partial \boldsymbol {v}}{\partial t} + \boldsymbol {v} \cdot \nabla \boldsymbol {v} = \boldsymbol {F} - \frac {1}{\rho} \nabla p
+\]
+\end{problem}
+\begin{solution}
+这是一个经典的兰金涡（Rankine vortex）模型。在柱坐标下，因 $v_r = v_z = 0$、$v_\varphi = v_\varphi(r)$、流动定常且不计重力，欧拉方程的径向分量简化为
+\[
+\frac{\dd p}{\dd r} = \rho\frac{v_\varphi^2}{r},
+\]
+且 $\frac{\partial p}{\partial\varphi} = \frac{\partial p}{\partial z} = 0$，即压强仅是 $r$ 的函数。
+
+\textbf{(1) 外部区域 ($r \ge r_0$)：}$v_\varphi = \frac{r_0^2\omega}{r}$，故
+\[
+\frac{\dd p}{\dd r} = \frac{\rho r_0^4\omega^2}{r^3}.
+\]
+积分得 $p(r) = -\frac{\rho r_0^4\omega^2}{2r^2} + C_2$。由 $r \to \infty$ 时 $p = p_0$，定出 $C_2 = p_0$，故
+\[
+p(r) = p_0 - \frac{\rho r_0^4\omega^2}{2r^2}\qquad (r \ge r_0).
+\]
+
+\textbf{(2) 内部区域 ($0 \le r \le r_0$)：}$v_\varphi = r\omega$，故
+\[
+\frac{\dd p}{\dd r} = \rho\omega^2 r.
+\]
+积分得 $p(r) = \frac{1}{2}\rho\omega^2 r^2 + C_1$。由边界 $r = r_0$ 处压强连续：
+\[
+\frac{1}{2}\rho\omega^2 r_0^2 + C_1 = p_0 - \frac{1}{2}\rho\omega^2 r_0^2 \implies C_1 = p_0 - \rho\omega^2 r_0^2.
+\]
+故内部压强为
+\[
+p(r) = p_0 - \rho r_0^2\omega^2 + \frac{1}{2}\rho r^2\omega^2\qquad (0 \le r \le r_0).
+\]
+
+综上，整个流场的压强分布为
+\[
+\boxed{p(r) = \begin{cases}
+p_0 - \rho r_0^2\omega^2 + \dfrac{1}{2}\rho r^2\omega^2, & 0 \le r \le r_0, \\[8pt]
+p_0 - \dfrac{\rho r_0^4\omega^2}{2r^2}, & r \ge r_0.
+\end{cases}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.9}
+理想流体沿水平圆环做二维定常流动, 不计重力的影响, 若 $v_{r}=0, v_{\varphi}$ 不随 $\varphi$ 变化, 试求:
+
+(1) p 和 $v_{\varphi}$ 、r 满足的微分方程；
+
+(2) 分别对 $v_{\varphi}=k$ 、 $v_{\varphi}=kr$ 和 $v_{\varphi}=\frac{k}{r}$ 三种情况写出 p 与 r 的函数关系.
+\end{problem}
+\begin{solution}
+(1) 在柱坐标下，因流动二维定常 ($v_r = v_z = 0$、$\frac{\partial}{\partial t} = 0$)、不计重力 ($\bm{F} = \bm{0}$) 且 $v_\varphi$ 不随 $\varphi$ 变化，欧拉运动方程 $\frac{\partial\bm{v}}{\partial t} + (\bm{v}\cdot\nabla)\bm{v} = -\frac{1}{\rho}\nabla p$ 的各分量为
+\[
+-\frac{v_\varphi^2}{r} = -\frac{1}{\rho}\frac{\partial p}{\partial r}, \qquad \frac{\partial p}{\partial\varphi} = 0, \qquad \frac{\partial p}{\partial z} = 0.
+\]
+因此 $p$ 仅是 $r$ 的函数，满足微分方程
+\[
+\boxed{\frac{\dd p}{\dd r} = \rho\frac{v_\varphi^2}{r}.}
+\]
+
+(2) 分别代入三种 $v_\varphi(r)$ 积分（$c$ 为积分常数）：
+
+- 当 $v_\varphi = k$ 时：$\frac{\dd p}{\dd r} = \frac{\rho k^2}{r} \implies \boxed{p = \rho k^2\ln r + c.}$
+
+- 当 $v_\varphi = kr$ 时：$\frac{\dd p}{\dd r} = \rho k^2 r \implies \boxed{p = \frac{1}{2}\rho k^2 r^2 + c.}$
+
+- 当 $v_\varphi = \frac{k}{r}$ 时：$\frac{\dd p}{\dd r} = \frac{\rho k^2}{r^3} \implies \boxed{p = -\frac{\rho k^2}{2r^2} + c.}$
+
+\textbf{注：}原书在第三种情况 $v_\varphi = k/r$ 积分时漏写了分母中的因子 $2$，误印作 $-\frac{\rho k^2}{r^2} + c$，正确结果应为 $-\frac{\rho k^2}{2r^2} + c$。
+\end{solution}
+
+
+
+\begin{problem}{8.3.10}
+密度为 $\rho$ 的理想流体运动的速度势 $\phi = a(x^2 - y^2)$ , 其中 $a$ 为常量, 若静止处压强为 $p_0$ , 求压强分布 (不计重力).
+\end{problem}
+\begin{solution}
+由速度势 $\phi = a(x^2 - y^2)$ 得速度场为
+\[
+\bm{v} = \nabla\phi = 2ax\,\bm{i} - 2ay\,\bm{j}.
+\]
+该流动为理想流体定常无旋流动（$\nabla\times\bm{v} = \bm{0}$ 且不计重力），故整个流场满足统一的伯努利积分：
+\[
+p + \frac{1}{2}\rho v^2 = \text{常量}.
+\]
+在静止处 ($v = 0$，即原点 $x = y = 0$)，已知 $p = p_0$，故常量为 $p_0$。代入 $v^2 = v_x^2 + v_y^2 = 4a^2(x^2 + y^2)$ 得
+\[
+p + \frac{1}{2}\rho\cdot 4a^2(x^2 + y^2) = p_0 \implies \boxed{p(x, y) = p_0 - 2\rho a^2(x^2 + y^2).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.11}
+一种自己有引力作用的气体在没有压力的情况下球对称膨胀,未给膨胀的初条件,但知当密度为 $\rho_0$ 时,在离中心半径为 $R_0$ 处的表面流体元的速率为 $v_0$ ,即 $v(R_0) = v_0$ .
+
+(1) 求 $v(R)$ ;
+
+(2) 用 $v_{0}, R_{0}$ 和 $\rho_{0}$ 描述气体的最终结局.
+\end{problem}
+\begin{solution}
+(1) 设半径为 $R_0$ 时气体总质量为 $M = \frac{4}{3}\pi R_0^3\rho_0$（此处默认 $R_0$ 时刻密度均匀分布为 $\rho_0$）。由于气体没有压力且保持球对称膨胀，各球壳互不穿越，最外层单位质量表面流体元仅受内部总质量 $M$ 的万有引力作用，机械能守恒：
+\[
+\frac{1}{2}v^2 - \frac{GM}{R} = \frac{1}{2}v_0^2 - \frac{GM}{R_0}.
+\]
+代入 $M = \frac{4}{3}\pi R_0^3\rho_0$，解得
+\[
+\boxed{v(R) = \sqrt{v_0^2 + \frac{8}{3}\pi GR_0^3\rho_0\left(\frac{1}{R} - \frac{1}{R_0}\right)}.}
+\]
+
+(2) 令临界逃逸速度 $v_c = \sqrt{\frac{2GM}{R_0}} = \sqrt{\frac{8}{3}\pi GR_0^2\rho_0}$，气体的最终结局按 $v_0$ 与 $v_c$ 的关系分三种情况：
+- \textbf{若 $v_0 < v_c$（即 $3v_0^2 < 8\pi GR_0^2\rho_0$）：}表面流体元膨胀到最大半径
+\[
+R_{\max} = \frac{8\pi GR_0^3\rho_0}{8\pi GR_0^2\rho_0 - 3v_0^2}
+\]
+时速度减为零，随后由于没有压力支撑，将在自身引力作用下开始回落坍缩（最终可能发生引力坍缩或形成振荡）。
+- \textbf{若 $v_0 = v_c$（即 $3v_0^2 = 8\pi GR_0^2\rho_0$）：}气体将无限膨胀，且 $R \to \infty$ 时 $v(R) \to 0$。
+- \textbf{若 $v_0 > v_c$（即 $3v_0^2 > 8\pi GR_0^2\rho_0$）：}气体将无限膨胀至无穷远，且渐近速率为 $v_\infty = \sqrt{v_0^2 - \frac{8}{3}\pi GR_0^2\rho_0}$。
+
+\textbf{注：}原书解答未区分 $v_0$ 与临界逃逸速度 $v_c$ 的大小关系，且在无压力假设下误称气体会在 $R_{\max}$ 处“达到平衡”。严格而言，在无压力条件下达到 $R_{\max}$ 后只会开始引力回落坍缩。
+\end{solution}
+
+
+
+\begin{problem}{8.3.12}
+(1)一艘质量为 $M$ 的船浮在有竖直侧壁的深水槽中，一块质量为 $m$ 的石头
+
+投入船内,槽中的水平面升高多少? 如果石头没击中船而是落入水中,水平面升高多少?(如果需要,你可以对水槽、船和石头假设一个合理的形状);
+
+(2) 一个两臂有不同的截面积 $A_{1}, A_{2}$ 的 U 形管装入不可压缩的液体, 液面高度为 $d$ , 如图 8.28 所示. 空气被冲击性地吹入管的一端, 忽略表面张力效应和液体的黏性, 定量地描述液体
+
+以后的运动.
+\begin{center}
+\input{figures/chapter8/fig_8_3_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 设水和石头的密度分别为 $\rho_w$、$\rho_r$，船和水槽均为竖直侧壁长方体，水平截面积分别为 $S_b$、$S_t$。
+
+- \textbf{石头投入船内时：}船仍漂浮，排开水的增加体积为 $\Delta V_1 = \frac{m}{\rho_w}$。引起水槽水面上升的高度满足 $S_t\Delta H_1 = \Delta V_1$？注意：严格来说，当船体下沉 $\Delta h = \frac{m}{\rho_w S_b}$ 且水面上升 $\Delta H_1$ 时，船在绝对坐标系中下沉量为 $\Delta h - \Delta H_1$，排入周围空隙的水体积满足
+\[
+(S_t - S_b)\Delta H_1 = S_b(\Delta h - \Delta H_1) \implies S_t\Delta H_1 = S_b\Delta h = \frac{m}{\rho_w},
+\]
+即
+\[
+\boxed{\Delta H_1 = \frac{m}{\rho_w S_t}.}
+\]
+
+- \textbf{石头落入水中（沉底）时：}船的排水深度不变，石头本身排开水的体积为 $\Delta V_2 = \frac{m}{\rho_r}$，同理整个水槽水面升高量为
+\[
+S_t\Delta H_2 = \frac{m}{\rho_r} \implies \boxed{\Delta H_2 = \frac{m}{\rho_r S_t}.}
+\]
+（注意：因为石头的密度 $\rho_r > \rho_w$，所以 $\Delta H_2 < \Delta H_1$。）
+
+(2) 设两臂自由液面偏离平衡高度 $d$ 的微小位移分别为 $x_1$（向上为正）和 $x_2$（向下为正）。由不可压缩液体的连续性方程：
+\[
+A_1 x_1 = A_2 x_2, \qquad A_1\dot{x}_1 = A_2\dot{x}_2, \qquad A_1\ddot{x}_1 = A_2\ddot{x}_2.
+\]
+液体做无旋不定常理想流动，应用拉格朗日积分（不稳定伯努利方程）：
+\[
+\frac{\partial\phi_1}{\partial t} + \frac{1}{2}v_1^2 + g(d + x_1) + \frac{p_0}{\rho} = \frac{\partial\phi_2}{\partial t} + \frac{1}{2}v_2^2 + g(d - x_2) + \frac{p_0}{\rho}.
+\]
+在小振幅近似下，忽略二阶小量 $v_1^2, v_2^2$，并近似取两竖直臂内（$U$ 形管底部弯管长度忽略不计）速度势的时间导数：
+\[
+\frac{\partial\phi_1}{\partial t} \approx \ddot{x}_1 d, \qquad \frac{\partial\phi_2}{\partial t} \approx -\ddot{x}_2 d.
+\]
+代入拉格朗日积分得
+\[
+(\ddot{x}_1 + \ddot{x}_2)d + g(x_1 + x_2) = 0.
+\]
+由于 $x_2 = \frac{A_1}{A_2}x_1$，上式可写为
+\[
+\left(1 + \frac{A_1}{A_2}\right)\left(\ddot{x}_1 + \frac{g}{d}x_1\right) = 0 \implies \ddot{x}_1 + \frac{g}{d}x_1 = 0, \qquad \ddot{x}_2 + \frac{g}{d}x_2 = 0.
+\]
+故液体将做角频率为
+\[
+\boxed{\omega = \sqrt{\frac{g}{d}}}
+\]
+的简谐振动（当忽略底部水平段长度时，振动频率与两臂截面积 $A_1, A_2$ 之比无关）。
+
+\textbf{注：}第 (1) 问中，原书答案写作 $\frac{m}{\rho_w(S_t - S_b)}$ 和 $\frac{m}{\rho_r(S_t - S_b)}$，未计入船随水面同步上升所带来的排水体积补偿；若以水位绝对升高量计，分母应为水槽总面积 $S_t$ 而非 $S_t - S_b$。
+\end{solution}
+
+
+
+\begin{problem}{8.3.13}
+一个半径为 $R$ 的球在不可压缩的 $(\nabla \cdot \boldsymbol{v}(\boldsymbol{r}) = 0, \boldsymbol{v}(\boldsymbol{r})$ 为以球为参考系时在位矢 $\bm{r}$ 处流体的速度）、无黏性理想流体中做速度为 $\bm{u}$ 的匀速运动。
+
+(1) 以球为参考系, 求流体流过球表面任何点时的速度 v.
+
+(2) 求出球的表面处的压强分布；
+
+(3) 求保持球做匀速运动所必需的力.
+\begin{center}
+\input{figures/chapter8/fig_8_3_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 取球为参考系，球心为原点建立球坐标系 $(r, \theta, \varphi)$，令无穷远处流体来流速度沿 $\theta = \pi$ 方向（即 $\bm{v}|_{r\to\infty} = -\bm{u} = -u\cos\theta\,\bm{e}_r + u\sin\theta\,\bm{e}_\theta$）。
+
+因流体不可压缩且无旋，存在速度势 $\phi$ 满足 $\bm{v} = \nabla\phi$ 和拉普拉斯方程 $\nabla^2\phi = 0$。边界条件为：
+- 球面不可穿透：$\left.\frac{\partial\phi}{\partial r}\right|_{r=R} = 0$；
+- 无穷远处均匀来流：$\phi|_{r\to\infty} = -ur\cos\theta$。
+
+由轴对称性（$\phi$ 与 $\varphi$ 无关），拉普拉斯方程的通解可展开为勒让德多项式级数：
+\[
+\phi(r, \theta) = \sum_{n=0}^{\infty}\left(a_n r^n + b_n r^{-n-1}\right)P_n(\cos\theta).
+\]
+由无穷远处边界条件得 $a_1 = -u$，其余 $a_n = 0$ ($n \neq 1$)。再由球面边界条件：
+\[
+\left.\frac{\partial\phi}{\partial r}\right|_{r=R} = -u\cos\theta + \sum_{n=0}^{\infty}(-n - 1)b_n R^{-n-2}P_n(\cos\theta) = 0,
+\]
+得 $b_1 = -\frac{1}{2}uR^3$，其余 $b_n = 0$ ($n \neq 1$)。因此速度势为
+\[
+\phi(r, \theta) = -u\left(r + \frac{R^3}{2r^2}\right)\cos\theta.
+\]
+在球面 ($r = R$) 处，$v_r = \left.\frac{\partial\phi}{\partial r}\right|_{r=R} = 0$，切向速度为
+\[
+v_\theta(R, \theta) = \left.\frac{1}{R}\frac{\partial\phi}{\partial\theta}\right|_{r=R} = \frac{1}{R}\cdot u\left(R + \frac{R}{2}\right)\sin\theta = \frac{3}{2}u\sin\theta.
+\]
+故球面各处流速为
+\[
+\boxed{\bm{v}(R, \theta) = \frac{3}{2}u\sin\theta\,\bm{e}_\theta.}
+\]
+
+(2) 在球参考系中，理想流体定常无旋流动满足伯努利方程（不计重力）：
+\[
+p(R, \theta) + \frac{1}{2}\rho v^2(R, \theta) = p_0 + \frac{1}{2}\rho u^2,
+\]
+其中 $p_0$ 为无穷远处压强。代入 $v(R, \theta) = \frac{3}{2}u\sin\theta$ 得球面压强分布：
+\[
+\boxed{p(R, \theta) = p_0 + \frac{1}{2}\rho u^2\left(1 - \frac{9}{4}\sin^2\theta\right).}
+\]
+
+(3) 由轴对称性，流体对球的阻力沿来流方向（$\theta = \pi$ 方向）：
+\[
+F = \int_0^\pi p(R, \theta)\cos\theta\cdot 2\pi R^2\sin\theta\,\dd\theta.
+\]
+注意到 $p(R, \theta)$ 是 $\cos\theta$ 的偶函数，而被积函数中的 $\cos\theta$ 为奇函数，在 $[0, \pi]$ 上积分恒为零（$\int_0^\pi \cos\theta\sin\theta\,\dd\theta = 0$，$\int_0^\pi \sin^3\theta\cos\theta\,\dd\theta = 0$），故 $F = 0$。
+
+因此，保持球做匀速运动所需的力为
+\[
+\boxed{F = 0.}
+\]
+（此即著名的达朗贝尔佯谬：无黏理想流体对匀速运动物体不产生阻力。）
+\end{solution}
+
+
+
+\begin{problem}{8.3.14}
+两个倾斜的、可视为无穷大的平行平板，倾角为 $\alpha$ ，相距为 $b$ ，如图8.31所示.其间有密度为 $\rho$ 、黏度为 $\eta$ 的不可压缩流体做定常的二维流动，平均速度为 $\bar{v}$ ，考虑重力的影响，求图中1、2两点的压强差.
+\begin{center}
+\input{figures/chapter8/fig_8_3_14_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立坐标系：$x$ 轴沿平行平板向上（与流动方向相反），$z$ 轴垂直于平板向上，两平板位于 $z = 0$ 和 $z = b$。
+
+由于是二维定常不可压缩层流，$v_x = v(z)$，$v_y = v_z = 0$。取体积元 $\dd x\,\dd y\,\dd z$ 列力平衡方程：
+
+- 沿 $z$ 方向：
+\[
+\frac{\partial p}{\partial z} = -\rho g\cos\alpha \implies p(x, z) = -\rho gz\cos\alpha + f(x).
+\]
+
+- 沿 $x$ 方向（平衡压强差、黏性力与重力分量）：
+\[
+-\frac{\partial p}{\partial x} + \eta\frac{\dd^2 v}{\dd z^2} - \rho g\sin\alpha = 0 \implies \frac{\partial p}{\partial x} = \eta\frac{\dd^2 v}{\dd z^2} - \rho g\sin\alpha.
+\]
+上式左端仅可能是 $x$ 的函数，右端仅可能是 $z$ 的函数，故必等于同一常量。令 $\frac{\dd^2 v}{\dd z^2} = \frac{1}{\eta}\left(\frac{\partial p}{\partial x} + \rho g\sin\alpha\right) = \text{常量}$，积分两次得
+\[
+v(z) = \frac{1}{2\eta}\left(\frac{\partial p}{\partial x} + \rho g\sin\alpha\right)z^2 + c_1 z + c_2.
+\]
+利用无滑移边界条件 $v(0) = 0$ 和 $v(b) = 0$，定出 $c_2 = 0$、$c_1 = -\frac{b}{2\eta}\left(\frac{\partial p}{\partial x} + \rho g\sin\alpha\right)$，故
+\[
+v(z) = \frac{1}{2\eta}\left(\frac{\partial p}{\partial x} + \rho g\sin\alpha\right)z(z - b).
+\]
+计算断面平均速度 $\bar{v}$（沿 $-x$ 方向流动时，取 $\bar{v} > 0$，则 $v_x$ 的平均值为 $-\bar{v}$）：
+\[
+-\bar{v} = \frac{1}{b}\int_0^b v(z)\,\dd z = -\frac{b^2}{12\eta}\left(\frac{\partial p}{\partial x} + \rho g\sin\alpha\right) \implies \frac{\partial p}{\partial x} = \frac{12\eta\bar{v}}{b^2} - \rho g\sin\alpha.
+\]
+（注意：若图 8.31 中 $x$ 轴沿流向，$1$ 在上游、$2$ 在下游，间距为 $L$，且 $z_2 - z_1 = h$，则有统一的压降关系。）结合 $\frac{\partial p}{\partial z} = -\rho g\cos\alpha$，沿流向（取 $x$ 轴与流动方向一致，此时 $\frac{\partial p}{\partial x} = -\frac{12\eta\bar{v}}{b^2} - \rho g\sin\alpha$）：
+\[
+\dd p = -\left(\frac{12\eta\bar{v}}{b^2} + \rho g\sin\alpha\right)\dd x - \rho g\cos\alpha\,\dd z.
+\]
+积分得 1、2 两点的压强差（$x_2 - x_1 = L$，$z_2 - z_1 = h$）：
+\[
+\boxed{p_2 - p_1 = -\left(\frac{12\eta\bar{v}}{b^2} + \rho g\sin\alpha\right)L - \rho gh\cos\alpha.}
+\]
+
+\textbf{注：}此处最后表达沿用了原书图 8.31 中 $L = x_2 - x_1$、$h = z_2 - z_1$ 的符号约定（即 $x$ 轴沿流动方向向下）。
+\end{solution}
+
+
+
+\begin{problem}{8.3.15}
+如图 8.33, 某不可压缩的密度为 $\rho$ 、黏度为 $\eta$ 的流体, 在重力作用下沿倾角为 $\alpha$ 的固定平面做二维的定常层流型流动, 流层厚度为 $b$ , 有自由表面, 求:
+
+(1) 垂直于纸面的单位宽度流量；
+
+(2) 在自由表面下深度 d 为何值, 该处的流速等于流动的平均速度.
+\begin{center}
+\input{figures/chapter8/fig_8_3_15_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立坐标系：$x$ 轴沿斜面流动方向向下，$z$ 轴垂直于斜面向上，固定底板位于 $z = 0$，自由表面位于 $z = b$。
+
+因存在自由表面且沿斜面匀速定常流动，$\frac{\partial p}{\partial x} = 0$。取体积元 $\dd x\,\dd y\,\dd z$，沿 $x$ 方向受力平衡（黏性切应力与重力沿斜面分量平衡）：
+\[
+\eta\frac{\dd^2 v}{\dd z^2} + \rho g\sin\alpha = 0 \implies \frac{\dd^2 v}{\dd z^2} = -\frac{\rho g}{\eta}\sin\alpha.
+\]
+积分一次得
+\[
+\frac{\dd v}{\dd z} = -\frac{\rho g}{\eta}z\sin\alpha + c_1.
+\]
+在自由表面 $z = b$ 处切应力为零，即 $\left.\frac{\dd v}{\dd z}\right|_{z=b} = 0$，定出 $c_1 = \frac{\rho g}{\eta}b\sin\alpha$。再积分一次，并利用底板无滑移边界条件 $v(0) = 0$（得 $c_2 = 0$），得速度分布：
+\[
+v(z) = \frac{\rho g}{2\eta}\left(2bz - z^2\right)\sin\alpha.
+\]
+
+(1) 垂直于纸面的单位宽度体积流量 $q$ 为
+\[
+q = \int_0^b v(z)\,\dd z = \frac{\rho g\sin\alpha}{2\eta}\int_0^b(2bz - z^2)\,\dd z = \frac{\rho g\sin\alpha}{2\eta}\left(b^3 - \frac{b^3}{3}\right) = \boxed{\frac{\rho gb^3}{3\eta}\sin\alpha.}
+\]
+
+(2) 断面平均速度为
+\[
+\bar{v} = \frac{q}{b} = \frac{\rho gb^2}{3\eta}\sin\alpha.
+\]
+设自由表面下深度 $d$ 处（即 $z = b - d$）的流速等于 $\bar{v}$，代入速度分布式：
+\[
+\frac{\rho g}{2\eta}\left[2b(b - d) - (b - d)^2\right]\sin\alpha = \frac{\rho gb^2}{3\eta}\sin\alpha.
+\]
+化简得
+\[
+b^2 - d^2 = \frac{2}{3}b^2 \implies d^2 = \frac{1}{3}b^2 \implies \boxed{d = \frac{\sqrt{3}}{3}b \approx 0.577b.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.16}
+以长为 $1\mathrm{m}$ 、半径为 $1\mathrm{mm}$ 的圆形管道连接两水槽。试求两水槽水面差为 $50\mathrm{cm}$ 时管道中心线处的流速及流量。已知水在 $20^{\circ}\mathrm{C}$ 时黏度为 $1.00\times 10^{-3}\mathrm{Ns / m}^2$
+\end{problem}
+\begin{solution}
+已知管长 $L = 1\,\mathrm{m}$，半径 $R = 1\,\mathrm{mm} = 10^{-3}\,\mathrm{m}$，水位差 $h = 0.50\,\mathrm{m}$，水的密度 $\rho = 10^3\,\mathrm{kg\cdot m^{-3}}$，黏度 $\eta = 1.00\times 10^{-3}\,\mathrm{N\cdot s\cdot m^{-2}}$，压强差 $p_1 - p_2 = \rho gh = 4.9\times 10^3\,\mathrm{Pa}$。
+
+(1) 圆管层流的速度分布为 $v(r) = \frac{p_1 - p_2}{4\eta L}(R^2 - r^2)$，中心线处 ($r = 0$) 流速最大：
+\[
+v(0) = \frac{\rho gh R^2}{4\eta L} = \frac{10^3\times 9.8\times 0.50\times (10^{-3})^2}{4\times 1.00\times 10^{-3}\times 1} = \boxed{1.225\,\mathrm{m\cdot s^{-1}} \approx 1.23\,\mathrm{m\cdot s^{-1}}.}
+\]
+
+(2) 由泊肃叶公式，质量流量为
+\[
+Q = \frac{\pi\rho(p_1 - p_2)R^4}{8\eta L} = \frac{\pi\times 10^3\times 4.9\times 10^3\times (10^{-3})^4}{8\times 1.00\times 10^{-3}\times 1} \approx \boxed{1.92\times 10^{-3}\,\mathrm{kg\cdot s^{-1}}}
+\]
+（体积流量为 $Q_V = Q/\rho \approx 1.92\times 10^{-6}\,\mathrm{m^3\cdot s^{-1}}$）。
+\end{solution}
+
+
+
+\begin{problem}{8.3.17}
+以 $400\mathrm{kW}$ 的泵在 $4\mathrm{km}$ 的距离上要以 $1.5\mathrm{m}^3/\mathrm{s}$ 通过一水平圆管输送重燃油。若效率为 $75\%$ ，此油的密度为 $0.92\mathrm{g/cm}^3$ ，黏度为 $0.19\mathrm{Pas}$ 。求圆管的半径至少多大？
+\end{problem}
+\begin{solution}
+已知泵的输入功率为 $400\,\mathrm{kW}$，效率为 $75\%$，故有效功率为
+\[
+N = 400\times 10^3\times 0.75 = 3.00\times 10^5\,\mathrm{W}.
+\]
+体积流量 $Q_V = \frac{Q}{\rho} = 1.5\,\mathrm{m^3\cdot s^{-1}}$，管长 $L = 4\times 10^3\,\mathrm{m}$，黏度 $\eta = 0.19\,\mathrm{Pa\cdot s}$。
+
+由 $N = (p_1 - p_2)Q_V$ 及泊肃叶公式 $Q_V = \frac{\pi(p_1 - p_2)R^4}{8\eta L}$，消去 $p_1 - p_2$ 得
+\[
+N = \frac{8\eta LQ_V^2}{\pi R^4} \implies R = \left(\frac{8\eta LQ_V^2}{\pi N}\right)^{1/4}.
+\]
+代入数据计算：
+\[
+R = \left(\frac{8\times 0.19\times 4\times 10^3\times 1.5^2}{\pi\times 3.00\times 10^5}\right)^{1/4} \approx (0.01451)^{1/4} \approx \boxed{0.347\,\mathrm{m}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.18}
+就一定常的圆管中的层流, 离中心线 r 多大处的速度等于平均速度?
+\end{problem}
+\begin{solution}
+定常圆管层流的速度分布为
+\[
+v(r) = \frac{p_1 - p_2}{4\eta L}(R^2 - r^2).
+\]
+断面平均速度为
+\[
+\bar{v} = \frac{1}{\pi R^2}\int_0^R v(r)\cdot 2\pi r\,\dd r = \frac{p_1 - p_2}{2\eta LR^2}\int_0^R(R^2 r - r^3)\,\dd r = \frac{(p_1 - p_2)R^2}{8\eta L}.
+\]
+令 $v(r) = \bar{v}$：
+\[
+\frac{p_1 - p_2}{4\eta L}(R^2 - r^2) = \frac{(p_1 - p_2)R^2}{8\eta L} \implies R^2 - r^2 = \frac{R^2}{2} \implies \boxed{r = \frac{\sqrt{2}}{2}R \approx 0.707R.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{8.3.19}
+水在 $20^{\circ}C$ 时通过一直径为 0.20m 的水平圆管，当平均速度为 2.5m/s 时，管中每米有 3.77Pa/m 的压强降落。问与用泊肃叶公式计算的所需压强降落比较有多大的误差？水在此温度下的黏度为 $1.53 \times 10^{-3}Pas$ 。
+\end{problem}
+\begin{solution}
+已知管径 $D = 0.20\,\mathrm{m}$（半径 $R = 0.10\,\mathrm{m}$），平均速度 $\bar{v} = 2.5\,\mathrm{m\cdot s^{-1}}$，黏度 $\eta = 1.53\times 10^{-3}\,\mathrm{Pa\cdot s}$。
+
+按泊肃叶公式，平均速度与单位长度压降的关系为
+\[
+\bar{v} = \frac{(p_1 - p_2)R^2}{8\eta L} \implies \left(\frac{p_1 - p_2}{L}\right)_{\text{理论}} = \frac{8\eta\bar{v}}{R^2}.
+\]
+代入数据得
+\[
+\left(\frac{p_1 - p_2}{L}\right)_{\text{理论}} = \frac{8\times 1.53\times 10^{-3}\times 2.5}{(0.10)^2} = 3.06\,\mathrm{Pa\cdot m^{-1}}.
+\]
+与实际测得的压强降落 $3.77\,\mathrm{Pa\cdot m^{-1}}$ 比较，相对误差为
+\[
+\frac{3.77 - 3.06}{3.06}\times 100\% \approx \boxed{23.2\%.}
+\]
+
+\textbf{注：}原书将 $3.06\,\mathrm{Pa\cdot m^{-1}}$ 先四舍五入为 $3.1\,\mathrm{Pa\cdot m^{-1}}$ 后算得误差 $21.6\%$；不作中间舍入的精确值为 $23.2\%$。
+\end{solution}
+
+
+
+\begin{problem}{8.3.20}
+密度 $\rho = 0.93\mathrm{g} / \mathrm{cm}^3$ 、黏度 $\eta = 1.48\times 10^{-1}\mathrm{Pas}$ 的原油沿一半径 $r = 1.27\mathrm{cm}$ 的铅直圆管做定常的层流流动.相距 $15\mathrm{m}$ 的上下两个压力计的读数分别为 $1.72\times 10^{5}\mathrm{Pa}$ 和 $4.13\times 10^{5}\mathrm{Pa}$ .
+
+(1) 确定流动的方向；
+
+(2) 求出流量.
+\end{problem}
+\begin{solution}
+已知原油密度 $\rho = 930\,\mathrm{kg\cdot m^{-3}}$，黏度 $\eta = 0.148\,\mathrm{Pa\cdot s}$，管半径 $R = 1.27\times 10^{-2}\,\mathrm{m}$，管长 $L = 15\,\mathrm{m}$，上端压强 $p_{\text{上}} = 1.72\times 10^5\,\mathrm{Pa}$，下端压强 $p_{\text{下}} = 4.13\times 10^5\,\mathrm{Pa}$。
+
+(1) \textbf{判断流动方向：}铅直圆管内定常层流的等效压降驱动项为
+\[
+\frac{p_{\text{下}} - p_{\text{上}}}{L} - \rho g = \frac{4.13\times 10^5 - 1.72\times 10^5}{15} - 930\times 9.8 = 16066.7 - 9114 = 6.95\times 10^3\,\mathrm{Pa\cdot m^{-1}} > 0.
+\]
+由于下端压强除抵消液柱重力压差 $\rho gL$ 外仍有剩余压差推动流体向上，故\boxed{\text{流动方向为自下而上}}。
+
+(2) \textbf{计算质量流量：}由考虑重力的铅直圆管泊肃叶公式：
+\[
+\begin{aligned}
+Q &= \frac{\pi\rho R^4}{8\eta}\left(\frac{p_{\text{下}} - p_{\text{上}}}{L} - \rho g\right) \\
+  &= \frac{\pi\times 930\times (1.27\times 10^{-2})^4}{8\times 0.148}\times 6.953\times 10^3 \\
+  &\approx \boxed{0.446\,\mathrm{kg\cdot s^{-1}}}
+\end{aligned}
+\]
+（体积流量为 $Q_V = Q/\rho \approx 4.80\times 10^{-4}\,\mathrm{m^3\cdot s^{-1}}$）。
+
+\textbf{注：}原书 OCR 文本在计算中误将 $6.95\times 10^3\,\mathrm{Pa\cdot m^{-1}}$ 印作 $6.95\times 10^4$，从而把质量流量错印为 $4.46\,\mathrm{kg\cdot s^{-1}}$；正确值为 $0.446\,\mathrm{kg\cdot s^{-1}}$。
+\end{solution}
+
+
+
+\begin{problem}{8.3.21}
+设 8.3.4 题的水塔中, 蓄水箱是大容器, 其中的水是黏性流体, 黏度为 $\eta = 1.00 \times 10^{-3} \mathrm{Pas}$ .
+
+(1) 假定流体做定常的层流流动, 求流量;
+
+(2) 若水是理想流体, 并假定做定常的层流流动, 求流量;
+
+(3) 计算雷诺数, 判断流动的真实类型.
+\end{problem}
+\begin{solution}
+沿用题 8.3.4 参数：$H_0 = 20\,\mathrm{m}$，$H_1 = 5\,\mathrm{m}$，$h = 1\,\mathrm{m}$，$L = H_0 - H_1 = 15\,\mathrm{m}$，出口截面积 $S = 2\times 10^{-4}\,\mathrm{m^2}$（等效管半径 $R = \sqrt{S/\pi} \approx 7.98\times 10^{-3}\,\mathrm{m}$），$\rho = 10^3\,\mathrm{kg\cdot m^{-3}}$，$\eta = 1.00\times 10^{-3}\,\mathrm{Pa\cdot s}$。
+
+(1) \textbf{黏性层流流动：}设水管内等效驱动压降梯度为 $\alpha = \frac{p_{B'} - p_0 + \rho gL}{L}$（$B'$ 为蓄水箱出口刚刚进入水管处）。由泊肃叶公式得平均速度与质量流量：
+\[
+\bar{v} = \frac{R^2}{8\eta}\alpha, \qquad Q = \pi\rho R^2\bar{v} = \frac{\pi\rho R^4}{8\eta}\alpha.
+\]
+将水从箱面 $B$（流速近似为零）流至 $B'$ 的短程视为理想流动，应用伯努利方程：
+\[
+p_0 + \rho gh = p_{B'} + \frac{1}{2}\rho\bar{v}^2 \implies p_{B'} - p_0 = \rho gh - \frac{1}{2}\rho\bar{v}^2.
+\]
+代入 $\alpha L = p_{B'} - p_0 + \rho gL$ 得
+\[
+\alpha L = \rho g(h + L) - \frac{1}{2}\rho\left(\frac{R^2}{8\eta}\alpha\right)^2,
+\]
+整理为关于 $\alpha$ 的二次方程：
+\[
+\frac{\rho R^4}{128\eta^2}\alpha^2 + L\alpha - \rho g(h + L) = 0.
+\]
+取正根（因 $\alpha > 0$）：
+\[
+\alpha = \frac{64\eta^2}{\rho R^4}\left[\sqrt{L^2 + \frac{\rho^2 gR^4}{32\eta^2}(h + L)} - L\right].
+\]
+故质量流量为
+\[
+Q = 8\pi\eta\left[\sqrt{(H_0 - H_1)^2 + \frac{\rho^2 gR^4}{32\eta^2}(h + H_0 - H_1)} - (H_0 - H_1)\right].
+\]
+代入数值计算得
+\[
+\boxed{Q \approx 3.18\,\mathrm{kg\cdot s^{-1}}\quad\text{（精确计算 }3.185\,\mathrm{kg\cdot s^{-1}}\text{）}.}
+\]
+
+(2) \textbf{理想流体：}由伯努利方程，出口流速 $v = \sqrt{2g(h + H_0 - H_1)} = \sqrt{2\times 9.8\times 16} \approx 17.71\,\mathrm{m\cdot s^{-1}}$，质量流量为
+\[
+Q_{\text{理想}} = \rho Sv = 10^3\times 2\times 10^{-4}\times 17.71 \approx \boxed{3.54\,\mathrm{kg\cdot s^{-1}}.}
+\]
+
+(3) \textbf{雷诺数与流态判断：}在 (1) 中平均流速为 $\bar{v} = \frac{Q}{\rho S} = \frac{3.185}{10^3\times 2\times 10^{-4}} \approx 15.9\,\mathrm{m\cdot s^{-1}}$。以管半径 $R$ 为特征长度（原书约定）：
+\[
+Re = \frac{\rho\bar{v}R}{\eta} = \frac{10^3\times 15.92\times 7.98\times 10^{-3}}{1.00\times 10^{-3}} \approx \boxed{1.27\times 10^5}
+\]
+（若按工程常用管径 $D = 2R$ 定义，则 $Re_D = \frac{\rho\bar{v}D}{\eta} \approx 2.54\times 10^5$）。
+
+无论按何种定义，雷诺数都远远超过了圆管层流的临界值（约 $1000\sim 2300$），因此\boxed{\text{真实流动不是层流，而是湍流}}。
+\end{solution}
+
+
+
+\begin{problem}{8.3.22}
+试用纳维尔-斯托克斯方程导出适用于不可压缩的黏性流体在不计重力的圆管中做定常流动的关于流量的泊肃叶公式.
+\end{problem}
+\begin{solution}
+\textbf{证明：}不可压缩黏性流体的纳维-斯托克斯（Navier-Stokes）方程为
+\[
+\rho\frac{\partial\bm{v}}{\partial t} + \rho(\bm{v}\cdot\nabla)\bm{v} - \eta\nabla^2\bm{v} + \nabla p = \rho\bm{F}.
+\]
+建立柱坐标系 $(r, \varphi, z)$，$z$ 轴沿圆管中心轴线。由题意：
+- 流动定常：$\frac{\partial\bm{v}}{\partial t} = \bm{0}$；
+- 不计重力（彻体力为零）：$\bm{F} = \bm{0}$；
+- 轴对称定常层流：$v_r = v_\varphi = 0$，$v_z = v(r)$（由连续性方程 $\frac{\partial v_z}{\partial z} = 0$ 得 $v$ 与 $z$ 无关，由轴对称性得 $v$ 与 $\varphi$ 无关）。
+
+于是对流项 $(\bm{v}\cdot\nabla)\bm{v} = v\frac{\partial v}{\partial z}\bm{k} = \bm{0}$，方程化为
+\[
+\nabla p = \eta\nabla^2(v\bm{k}).
+\]
+写成分量形式：
+\[
+\frac{\partial p}{\partial r} = 0, \qquad \frac{\partial p}{\partial\varphi} = 0, \qquad \frac{\partial p}{\partial z} = \frac{\eta}{r}\frac{\dd}{\dd r}\!\left(r\frac{\dd v}{\dd r}\right).
+\]
+第三式左端仅可能与 $z$ 有关，右端仅可能与 $r$ 有关，故两者必等于同一常量。设长为 $L$ 的圆管两端压强分别为 $p_1$、$p_2$（$p_1 > p_2$），则
+\[
+\frac{\dd p}{\dd z} = -\frac{p_1 - p_2}{L}.
+\]
+于是有常微分方程
+\[
+\frac{\eta}{r}\frac{\dd}{\dd r}\!\left(r\frac{\dd v}{\dd r}\right) = -\frac{p_1 - p_2}{L} \implies \dd\!\left(r\frac{\dd v}{\dd r}\right) = -\frac{p_1 - p_2}{\eta L}r\,\dd r.
+\]
+积分一次得
+\[
+r\frac{\dd v}{\dd r} = -\frac{p_1 - p_2}{2\eta L}r^2 + c_1 \implies \frac{\dd v}{\dd r} = -\frac{p_1 - p_2}{2\eta L}r + \frac{c_1}{r}.
+\]
+再积分一次得
+\[
+v(r) = -\frac{p_1 - p_2}{4\eta L}r^2 + c_1\ln r + c_2.
+\]
+由轴线 $r = 0$ 处速度有限，必有 $c_1 = 0$；由管壁 $r = R$ 处无滑移条件 $v(R) = 0$，定出 $c_2 = \frac{p_1 - p_2}{4\eta L}R^2$。因此流速分布为抛物面规律：
+\[
+v(r) = \frac{p_1 - p_2}{4\eta L}(R^2 - r^2).
+\]
+对圆管横截面积分，得单位时间内通过圆管的质量流量（泊肃叶公式）：
+\[
+Q = \rho\int_0^R v(r)\cdot 2\pi r\,\dd r = \frac{2\pi\rho(p_1 - p_2)}{4\eta L}\int_0^R(R^2 r - r^3)\,\dd r = \boxed{\frac{\pi\rho R^4(p_1 - p_2)}{8\eta L}.}
+\]
+（对应的体积流量为 $Q_V = \frac{\pi R^4(p_1 - p_2)}{8\eta L}$。）证毕。
+\end{solution}
+
+

@@ -1,0 +1,5531 @@
+\chapter{质点动力学}
+
+\section{牛顿运动定律}
+
+\begin{problem}{2.1.1}
+质量为 $M$ 的人通过质量可以不计、不可伸长的绳子和摩擦可忽略的定滑轮，
+
+将质量为 m 的重物提起, 如图 2.1 所示. 分两种情况: (1) 物
+
+体匀速上升；(2)物体以加速度 $a$ 上升.求人对地面的压力.
+\begin{center}
+\input{figures/chapter2/fig_2_1_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绳子张力为 $T$，地面对人的支持力（向上）为 $N$。由牛顿第三定律，人对地面的压力（向下）大小等于 $N$。
+
+(1) 重物匀速上升时，重物与人均处于平衡状态：
+\[
+\begin{aligned}
+T - mg &= 0, \\
+N + T - Mg &= 0.
+\end{aligned}
+\]
+解得
+\[
+N = Mg - T = \boxed{(M - m)g},
+\]
+方向竖直向下（要求 $M \geqslant m$，否则人将被拉离地面）。
+
+(2) 重物以加速度 $a$ 竖直向上运动时，对重物和人分别列动力学与平衡方程：
+\[
+\begin{aligned}
+T - mg &= ma, \\
+N + T - Mg &= 0.
+\end{aligned}
+\]
+由第一式得 $T = m(g + a)$，代入第二式得
+\[
+N = Mg - T = \boxed{(M - m)g - ma},
+\]
+方向竖直向下（要求 $(M - m)g \geqslant ma$）。
+
+\textbf{注：}原书 OCR 第 (2) 问末行将 $N = Mg - T = (M - m)g - ma$ 误印为 $(M - m)g + ma$，此处已予更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.2}
+图 2.2 中人的质量 $m_{1}=60kg$ ，人所站着的底板质量 $m_{2}=20kg$ ，绳子和滑轮质量均可忽略不计。人要用多大的力拉住绳子，才能保持自己和底板静止不动。
+\begin{center}
+\input{figures/chapter2/fig_2_1_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绕过最下面滑轮的绳子张力为 $T$（由于绳子和滑轮质量不计且忽略摩擦，同一根轻绳各处张力相等）。人向下拉绳子的力大小等于该段绳子的张力 $T$。
+
+由下而上逐个隔离轻滑轮列平衡方程：
+\begin{itemize}
+\item 最下面动滑轮受两段向上张力 $T$，故悬挂该滑轮的绳子张力为 $2T$；
+\item 中间动滑轮受两段向上张力 $2T$，故悬挂该滑轮的绳子张力为 $4T$；
+\item 最上面动滑轮受两段向上张力 $4T$，故系在天花板上的绳子张力为 $8T$。
+\end{itemize}
+
+取三个滑轮、人、底板及连接它们的绳子为整体系统，竖直方向平衡方程为
+\[
+8T - (m_1 + m_2)g = 0.
+\]
+代入 $m_1 = 60\,\mathrm{kg}$、$m_2 = 20\,\mathrm{kg}$、$g = 9.8\,\mathrm{m/s^2}$，得
+\[
+T = \frac{1}{8}(m_1 + m_2)g = \frac{1}{8}\times(60 + 20)\times 9.8\,\mathrm{N} = \boxed{98\,\mathrm{N}}.
+\]
+故人需用 $\boxed{98\,\mathrm{N}}$ 的力向下拉住绳子。
+\end{solution}
+
+
+
+\begin{problem}{2.1.3}
+跨过一个无摩擦定滑轮的一根绳子,一端挂有9kg质量,另一端挂有7kg质量,如图2.3所示.求加速度和绳中的张力.
+
+解得
+\begin{center}
+\input{figures/chapter2/fig_2_1_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设 $m_1 = 9\,\mathrm{kg}$，$m_2 = 7\,\mathrm{kg}$，绳中张力为 $T$。由于绳子不可伸长且滑轮无摩擦、质量不计，两物块加速度大小均为 $a$，$m_1$ 向下加速，$m_2$ 向上加速。
+
+对 $m_1$ 和 $m_2$ 分别列牛顿第二定律方程：
+\[
+\begin{aligned}
+m_1 a &= m_1 g - T, \\
+m_2 a &= T - m_2 g.
+\end{aligned}
+\]
+两式相加消去 $T$，得
+\[
+a = \frac{m_1 - m_2}{m_1 + m_2}g = \frac{9 - 7}{9 + 7}\times 9.8\,\mathrm{m/s^2} = \boxed{1.225\,\mathrm{m/s^2}}.
+\]
+将 $a$ 代入第一式（或第二式）得绳中张力
+\[
+T = \frac{2m_1 m_2}{m_1 + m_2}g = \frac{2\times 9\times 7}{9 + 7}\times 9.8\,\mathrm{N} = \boxed{77.175\,\mathrm{N} \approx 77.2\,\mathrm{N}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.4}
+图 2.4 中滑轮及绳子质量均可忽略不计, 所有的接触均是光滑的. 分两种情况: (1) 要使 $m_{1}, m_{2}, M$ 之间无相对运动; (2) 要使 $M$ 保持静止, 必须施以 $M$ 的水平力 $F$ 多大? $M$ 对水平面的压力 $N$ 多大?
+\begin{center}
+\input{figures/chapter2/fig_2_1_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绳子张力为 $T$。由于所有接触面均光滑且滑轮、绳子质量不计，各段绳子张力均为 $T$。
+
+(1) 要使 $m_1, m_2, M$ 之间无相对运动，则三者具有共同的水平向右加速度 $a$，且竖直方向无加速度。
+对 $m_2$ 竖直方向列平衡方程：
+\[
+T = m_2 g.
+\]
+对 $m_1$ 水平方向列牛顿第二定律方程：
+\[
+m_1 a = T = m_2 g \implies a = \frac{m_2}{m_1}g.
+\]
+以 $m_1, m_2, M$ 及滑轮为整体系统，水平与竖直方向方程分别为
+\[
+F = (m_1 + m_2 + M)a = \boxed{\frac{m_2(m_1 + m_2 + M)}{m_1}g},
+\]
+\[
+N = \boxed{(m_1 + m_2 + M)g}.
+\]
+
+(2) 要使 $M$ 保持静止，则 $m_1$ 向右的加速度与 $m_2$ 向下的加速度大小相等，设为 $a$。对 $m_1, m_2$ 分别列方程：
+\[
+\begin{aligned}
+m_1 a &= T, \\
+m_2 a &= m_2 g - T.
+\end{aligned}
+\]
+解得
+\[
+a = \frac{m_2}{m_1 + m_2}g, \qquad T = \frac{m_1 m_2}{m_1 + m_2}g.
+\]
+因 $m_2$ 在水平方向无运动，故 $M$ 与 $m_2$ 之间无水平弹力。以 $M$ 和滑轮为系统，水平方向仅受向右的推力 $F$ 和向左的绳子张力 $T$，平衡条件给出
+\[
+F = T = \boxed{\frac{m_1 m_2}{m_1 + m_2}g}.
+\]
+竖直方向对系统（$m_1, m_2, M$ 及滑轮）列牛顿第二定律方程：
+\[
+(M + m_1 + m_2)g - N = m_2 a,
+\]
+故 $M$ 对水平面的压力大小等于地面对 $M$ 的支持力 $N$：
+\[
+N = (M + m_1 + m_2)g - \frac{m_2^2}{m_1 + m_2}g = \boxed{\left(M + m_1 + \frac{m_1 m_2}{m_1 + m_2}\right)g}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.5}
+图 2.5 中小车质量 M、重物质量 m 以及固定斜面的倾角 $\alpha$ 都是已知的，绳子不可伸长，绳子和滑轮的质量以及整个装置中的摩擦力均可略去不计，求小车和重物的加速度.
+\begin{center}
+\input{figures/chapter2/fig_2_1_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由滑轮组几何关系可知：当小车 $M$（及与其相连的滑轮 1 的轮心）沿斜面向上移动距离 $x$ 时，滑轮 3 的轮心向下移动距离 $2x$，重物 $m$ 向下移动距离 $4x$。对时间求二阶导数，得加速度约束关系：
+\[
+a_m = 4a_M.
+\]
+设连接重物 $m$ 的绳子张力为 $T$，由于绳子和滑轮质量及摩擦均可忽略，由各滑轮受力平衡可知：绕过滑轮 3 的绳子张力为 $T$，绕过滑轮 1 的绳子张力为 $2T$，故滑轮 1 拉动小车 $M$ 沿斜面向上的合力为 $4T$。
+
+取 $M$ 沿斜面向上为正、$m$ 竖直向下为正，列牛顿第二定律方程：
+\[
+\begin{aligned}
+m a_m &= mg - T, \\
+M a_M &= 4T - Mg\sin\alpha.
+\end{aligned}
+\]
+由第一式得 $T = m(g - a_m) = m(g - 4a_M)$，代入第二式：
+\[
+M a_M = 4m(g - 4a_M) - Mg\sin\alpha \implies (M + 16m)a_M = (4m - M\sin\alpha)g.
+\]
+解得小车 $M$ 沿斜面向上的加速度及重物 $m$ 向下的加速度分别为
+\[
+a_M = \boxed{\frac{4m - M\sin\alpha}{M + 16m}g}, \qquad a_m = \boxed{\frac{4(4m - M\sin\alpha)}{M + 16m}g}.
+\]
+（若结果为负，表示实际加速度方向与所设正方向相反。）
+
+\textbf{注：}原书 OCR 式 (1) 将 $a_m = 4a_M$ 误印为 $a_M = 4a_M$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.6}
+三块质量均为 $m$ 的相同物块叠放在水平面上, 如图 2.6 所示. 各接触面间的摩擦因数均为 $\mu$ , 有一从零不断加大的水平力 $F$ 作用在最下面的物块上. 问 $F$ 达多大时, 最下面的物块才能有对上面两物块的相对运动.
+\begin{center}
+\input{figures/chapter2/fig_2_1_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设三块物块从上到下依次为 $1, 2, 3$。当水平力 $F$ 逐渐增大时，先考虑最下面物块 $3$ 与地面发生相对滑动后，物块 $3$ 与上面两物块 $1, 2$ 将要发生而尚未发生相对滑动的临界状态。
+
+此时三块物块具有共同的加速度 $a$：
+\begin{itemize}
+\item 物块 $3$ 与地面间的滑动摩擦力为 $f_{\text{地}} = 3\mu mg$（向左）；
+\item 物块 $2, 3$ 间的静摩擦力达到最大值 $f_{23} = 2\mu mg$（对物块 $3$ 向左，对物块 $1, 2$ 向右）。
+\end{itemize}
+分别以三块物块整体及物块 $3$ 为研究对象，列水平方向牛顿第二定律方程：
+\[
+\begin{aligned}
+3ma &= F - 3\mu mg, \\
+ma &= F - 3\mu mg - 2\mu mg.
+\end{aligned}
+\]
+由第二式得 $a = \frac{F}{m} - 5\mu g$，代入第一式：
+\[
+3F - 15\mu mg = F - 3\mu mg \implies 2F = 12\mu mg \implies F = 6\mu mg.
+\]
+故当水平力 $F$ \boxed{F>6\mu mg}\ (略大于) 时，最下面的物块才能相对上面两物块发生相对运动。（此时物块 $1, 2$ 间所需静摩擦力为 $ma = \mu mg$，恰好达到最大静摩擦。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.7}
+质量为 $M$ 的木板静置于水平桌面上(如图2.7所示)，一端 $A$ 与桌边对齐，木板上放着一质量为 $m$ 的小物体，它离板的 $A$ 端距离 $l$ ，桌面长 $L$ .现在板的另一端 $B$ 有一恒定的水平力 $F$ 作用，要将木板从小物体下抽出，又不至于使小物体从桌边落到地上.若各接触面的摩擦因数均为 $\mu ,F$ 至少多大？
+\begin{center}
+\input{figures/chapter2/fig_2_1_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+要使水平力 $F$ 最小，小物体应恰好滑到桌边时速度减为零。
+
+小物体在木板上滑动期间（设历时 $t$），受木板给的向前滑动摩擦力 $\mu mg$，加速度为 $a_1 = \mu g$；脱离木板后在桌面上滑行，受桌面给的向后滑动摩擦力 $\mu mg$，加速度为 $a_2 = -\mu g$。
+
+由于小物体从静止开始加速，再以等大加速度减速至静止，故加速与减速位移相等，各占总距离 $L - l$ 的一半：
+\[
+\frac{1}{2}(L - l) = \frac{1}{2}\mu g t^2.
+\]
+在时间 $t$ 内，木板在恒力 $F_{\min}$ 作用下做匀加速直线运动，设加速度为 $a$，其位移应为 $l + \frac{1}{2}(L - l) = \frac{1}{2}(L + l)$：
+\[
+\frac{1}{2}(L + l) = \frac{1}{2}at^2.
+\]
+由以上两式之比可得
+\[
+a = \frac{L + l}{L - l}\mu g.
+\]
+对木板列水平方向牛顿第二定律方程（受拉力 $F_{\min}$、小物体向后的摩擦力 $\mu mg$、桌面向后的摩擦力 $\mu(M + m)g$）：
+\[
+Ma = F_{\min} - \mu mg - \mu(M + m)g.
+\]
+解得所需最小水平力为
+\[
+F_{\min} = Ma + \mu(M + 2m)g = \mu g\left[M\frac{L + l}{L - l} + M + 2m\right] = \boxed{2\mu g\,\frac{(M + m)L - ml}{L - l}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.8}
+一块砖以初速度 $1.5\mathrm{m / s}$ 在一与水平面成 $30^{\circ}$ 角的斜面上向上运动，摩擦因数 $\mu = \frac{\sqrt{3}}{12}$ . 问经 $0.5\mathrm{s}$ 后，此砖离它的初始位置有多远？
+\end{problem}
+\begin{solution}
+因向上滑动与向下滑动时摩擦力方向相反，加速度不同，须先判断在 $t = 0.5\,\mathrm{s}$ 内砖块是否已到达最高点。
+
+取沿斜面向上为正方向，设砖块质量为 $m$。上滑时加速度为
+\[
+a_1 = -g\sin 30^\circ - \mu g\cos 30^\circ = -\left(\frac{1}{2} + \frac{\sqrt{3}}{12}\cdot\frac{\sqrt{3}}{2}\right)g = -\frac{5}{8}g.
+\]
+到达最高点所需时间为
+\[
+t_1 = \frac{0 - v_0}{a_1} = \frac{1.5}{\frac{5}{8}\times 9.8}\,\mathrm{s} \approx 0.2449\,\mathrm{s} < 0.5\,\mathrm{s}.
+\]
+因此砖块在 $t_1 = 0.2449\,\mathrm{s}$ 时到达最高点，随后从静止开始沿斜面下滑，下滑加速度大小为
+\[
+a_2 = g\sin 30^\circ - \mu g\cos 30^\circ = \left(\frac{1}{2} - \frac{\sqrt{3}}{12}\cdot\frac{\sqrt{3}}{2}\right)g = \frac{3}{8}g.
+\]
+$t = 0.5\,\mathrm{s}$ 时砖块距初始位置沿斜面向上的距离为
+\[
+\begin{aligned}
+s &= s_1 - s_2 = \left(v_0 t_1 + \frac{1}{2}a_1 t_1^2\right) - \frac{1}{2}a_2(0.5 - t_1)^2 \\
+  &= \frac{v_0^2}{2|a_1|} - \frac{1}{2}\times\frac{3}{8}\times 9.8\times(0.5 - 0.2449)^2 \\
+  &\approx 0.1837 - 0.1196 = \boxed{0.064\,\mathrm{m}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.9}
+两个无质量的小环在一个处于铅垂面内的光滑圆环上滑动,一穿过两环的光滑弦线上带有三个重物,两个在两端,一个在两环之间.如果当小环 $A$ 、 $B$ 在离开圆环最高点 $H$ 对环心 $O$ 的张角 $30^{\circ}$ 时处于平衡,如图2.8所示.求系在弦线上的三重物 $D$ 、 $E$ 、 $G$ 的质量之间的关系.
+\begin{center}
+\input{figures/chapter2/fig_2_1_9_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由于小环与光滑大圆环间无摩擦，大圆环对小环 $A$、$B$ 的支持力分别沿半径 $OA$、$OB$ 方向。
+
+平衡时，悬垂段 $AD$、$BE$ 均竖直向下，平行于 $HO$，故
+\[
+\angle OAD = \angle OBE = 30^\circ.
+\]
+分别隔离轻小环 $A$ 和 $B$。因弦线光滑，同一小环两侧的弦线张力大小相等，小环只受两侧等大张力和沿半径方向的支持力。由平衡条件可知，支持力必平分两侧张力的夹角，即
+\[
+\angle OAG = \angle OAD = 30^\circ, \qquad \angle OBG = \angle OBE = 30^\circ.
+\]
+由此可知 $AG$ 与 $BG$ 均与竖直方向 $HO$ 成 $60^\circ$ 角，且 $G$ 点必在对称轴 $HO$ 上。
+
+再隔离重物 $G$：其受重力 $m_G g$（竖直向下）及两侧张力 $T_D = m_D g$、$T_E = m_E g$。由于三力共点平衡，且 $T_D$、$T_E$ 与竖直方向夹角均为 $60^\circ$，水平方向平衡给出
+\[
+T_D\sin 60^\circ = T_E\sin 60^\circ \implies m_D = m_E.
+\]
+竖直方向平衡给出
+\[
+T_D\cos 60^\circ + T_E\cos 60^\circ = m_G g \implies \frac{1}{2}m_D g + \frac{1}{2}m_E g = m_G g \implies m_G = m_D = m_E.
+\]
+因此三重物质量之间的关系为 $\boxed{m_D = m_E = m_G}$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.10}
+质量为 $m$ 的小环套在绳上, 绳子跨过定滑轮并在另一端系一质量为 $M$ 的物体. 若绳子不可伸长、不计质量, 绳子与滑轮间的摩擦力可忽略, 小环相对于绳子以加速度 $a$ 下落, 求小环与绳子间的摩擦力.
+\begin{center}
+\input{figures/chapter2/fig_2_1_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绳子张力为 $T$，绳子对小环向上的摩擦力为 $f$，物体 $M$ 向下的绝对加速度为 $a_M$。
+
+因绳子不可伸长，小环接触的那段绳子具有向上的加速度 $a_M$。小环相对绳子以加速度 $a$ 下落，故小环对地（惯性系）的向下绝对加速度为 $a - a_M$。
+
+对物体 $M$ 和小环 $m$ 分别列牛顿第二定律方程：
+\[
+\begin{aligned}
+M a_M &= Mg - T, \\
+m(a - a_M) &= mg - f.
+\end{aligned}
+\]
+取小环所在一侧的轻绳段为研究对象，其上端受向上张力 $T$，与小环接触处受小环向下的摩擦力 $f$，因绳子质量不计，故
+\[
+T = f.
+\]
+由第一式得 $a_M = g - \frac{f}{M}$，代入第二式：
+\[
+m\left(a - g + \frac{f}{M}\right) = mg - f \implies f\left(1 + \frac{m}{M}\right) = m(2g - a).
+\]
+解得小环与绳子间的摩擦力大小为
+\[
+f = \boxed{\frac{mM}{m + M}(2g - a)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.11}
+一个质量为 $m$ 的物体通过一根质量可以不计的绳子绕水平棒 $1\frac{1}{4}$ 周后于另一端加一水平力 $F$ , 如图2.10所示. 若绳子和棒之间的摩擦因数为 $\mu$ , 要使物体保持静止状态, 应施加多大的水平拉力?
+\begin{center}
+\input{figures/chapter2/fig_2_1_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+存在两种临界状态：$F = F_{\min} < mg$（重物有下滑趋势）和 $F = F_{\max} > mg$（重物有上滑趋势）。两种情况下，绳与水平棒间的摩擦力均为最大静摩擦，但方向相反。
+
+绳子绕水平棒 $1\frac{1}{4}$ 周，总包角为 $\theta_0 = \frac{5}{4}\times 2\pi = \frac{5}{2}\pi$。在绳子上取对应圆心角为 $\dd\varphi$ 的微元，法向平衡条件为
+\[
+\dd N = 2T\sin\frac{\dd\varphi}{2} \approx T\,\dd\varphi.
+\]
+
+(1) $F = F_{\min} < mg$ 时，绳子张力随 $\varphi$ 从重物端向施力端逐渐减小，微元切向平衡为
+\[
+T + \dd T + \mu\,\dd N = T \implies \dd T = -\mu T\,\dd\varphi.
+\]
+分离变量积分（$\varphi = 0$ 时 $T = mg$，$\varphi = \frac{5}{2}\pi$ 时 $T = F_{\min}$）：
+\[
+\int_{mg}^{F_{\min}} \frac{\dd T}{T} = -\int_0^{\frac{5}{2}\pi} \mu\,\dd\varphi \implies F_{\min} = mg\,\mathrm{e}^{-\frac{5}{2}\mu\pi}.
+\]
+
+(2) $F = F_{\max} > mg$ 时，张力从施力端向重物端逐渐减小，同理有 $\dd T = -\mu T\,\dd\varphi$，从 $T = F_{\max}$ 积到 $T = mg$：
+\[
+\int_{F_{\max}}^{mg} \frac{\dd T}{T} = -\int_0^{\frac{5}{2}\pi} \mu\,\dd\varphi \implies F_{\max} = mg\,\mathrm{e}^{\frac{5}{2}\mu\pi}.
+\]
+
+因此，要使物体保持静止，施加的水平拉力 $F$ 应满足
+\[
+\boxed{mg\,\mathrm{e}^{-\frac{5}{2}\mu\pi} \leqslant F \leqslant mg\,\mathrm{e}^{\frac{5}{2}\mu\pi}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.12}
+一根质量为 $M$ 的均质绳子, 两端固定在同一高度的两个钉子上, 在其中点挂一质量为 $m$ 的物体. 设 $\alpha, \beta$ 分别为在绳子中点和端点处绳子的切线方向与竖直方向的夹角, 如图 2.13 所示. 证明:
+
+\[
+\frac {\tan \alpha}{\tan \beta} = \frac {M + m}{m}
+\]
+\begin{center}
+\input{figures/chapter2/fig_2_1_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绳子中点处张力为 $T_1$，端点（钉子处）绳子张力为 $T_2$。
+
+对绳子中点处的结点列竖直方向平衡方程（下面挂着质量为 $m$ 的物体，张力为 $mg$）：
+\[
+2T_1\cos\alpha = mg.
+\]
+以整根绳子和重物为整体系统，列竖直方向平衡方程：
+\[
+2T_2\cos\beta = (M + m)g.
+\]
+再取从任一钉子到中点的半条绳子为研究对象，水平方向仅受两端张力的水平分量，由平衡方程得
+\[
+T_2\sin\beta = T_1\sin\alpha \implies \frac{T_2}{T_1} = \frac{\sin\alpha}{\sin\beta}.
+\]
+将前两式相除得
+\[
+\frac{T_2\cos\beta}{T_1\cos\alpha} = \frac{M + m}{m}.
+\]
+代入 $\frac{T_2}{T_1} = \frac{\sin\alpha}{\sin\beta}$，即得
+\[
+\frac{\sin\alpha\cos\beta}{\sin\beta\cos\alpha} = \frac{\tan\alpha}{\tan\beta} = \boxed{\frac{M + m}{m}}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.13}
+一质量为 $M$ 的均质链条套在一表面光滑、顶角为 $\alpha$ 、底面处于水平的正圆锥上保持静止，若链条平面平行于水平面，求链条中的张力.
+\end{problem}
+\begin{solution}
+由对称性可知，均质链条各处张力大小相等，设为 $T$。在链条上取对圆锥轴心张角为 $\dd\varphi$ 的微元，其质量为 $\dd M = \frac{M}{2\pi}\dd\varphi$。
+
+圆锥母线与竖直对称轴夹角为 $\frac{\alpha}{2}$，故光滑圆锥面对链条微元的支持力 $\dd N$ 与水平面的夹角为 $\frac{\alpha}{2}$，其竖直分量（向上）为 $\dd N\sin\frac{\alpha}{2}$，水平分量（指向轴心外侧）为 $\dd N\cos\frac{\alpha}{2}$。
+
+微元两端的张力 $T$ 的合力沿水平方向指向轴心，大小为 $2T\sin\frac{\dd\varphi}{2} \approx T\,\dd\varphi$。
+
+列水平与竖直方向的平衡方程：
+\[
+\begin{aligned}
+\dd N\cos\frac{\alpha}{2} &= T\,\dd\varphi, \\
+\dd N\sin\frac{\alpha}{2} &= \frac{Mg}{2\pi}\dd\varphi.
+\end{aligned}
+\]
+两式相除消去 $\dd N$ 和 $\dd\varphi$，解得链条中的张力为
+\[
+T = \boxed{\frac{Mg}{2\pi}\cot\frac{\alpha}{2}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.14}
+真空中有缺陷的、质量为 950kg 的卫星，被飞船用一根 50m 长、线密度为 1kg/m 的均质绳牵着以 $5m/s^{2}$ 的加速度做匀加速直线运动：
+
+(1) 飞船作用在绳上的力多大?
+
+(2) 计算绳的张力；
+
+(3) 飞船上的人精疲力竭睡着了,飞船助推器的控制电路之一发生短路,使加速度变为 $1 \, m/s^{2}$ 的减速度.这个事故会发生什么后果?
+\end{problem}
+\begin{solution}
+已知卫星质量 $m_{\text{星}} = 950\,\mathrm{kg}$，绳长 $L = 50\,\mathrm{m}$，线密度 $\lambda = 1\,\mathrm{kg/m}$，故绳子总质量 $m_{\text{绳}} = \lambda L = 50\,\mathrm{kg}$，系统加速度 $a = 5\,\mathrm{m/s^2}$。
+
+(1) 以绳和卫星整体为研究对象，飞船作用在绳上的力为
+\[
+F = (m_{\text{绳}} + m_{\text{星}})a = (50 + 950)\times 5\,\mathrm{N} = \boxed{5\times 10^3\,\mathrm{N}}.
+\]
+
+(2) 由于绳子有质量且加速运动，张力沿绳分布不均。取飞船与绳的连接点为原点 $x = 0$，指向卫星方向为 $x$ 轴正向。坐标 $x$ 处的张力 $T(x)$ 拉动卫星及后方长度为 $(L - x)$ 的绳段：
+\[
+T(x) = [m_{\text{星}} + \lambda(L - x)]a = [950 + 1\times(50 - x)]\times 5 = \boxed{5000 - 5x\,\mathrm{(N)}}\quad (0 \leqslant x \leqslant 50\,\mathrm{m}).
+\]
+
+(3) 事故发生后，飞船以减速度 $a' = 1\,\mathrm{m/s^2}$ 减速，而卫星仍保持原速度 $v_0$ 运动，绳子迅速松弛弯曲。若不计绳子在弯曲状态下的微小张力，经时间 $t$ 卫星追上飞船并发生碰撞：
+\[
+v_0 t - \left(v_0 t - \frac{1}{2}a' t^2\right) = L \implies \frac{1}{2}\times 1\times t^2 = 50 \implies t = \boxed{10\,\mathrm{s}}.
+\]
+故事故发生后大约 $10\,\mathrm{s}$（若考虑绳子张力的微小作用，则不到 $10\,\mathrm{s}$），卫星将与飞船发生碰撞。
+\end{solution}
+
+
+
+\begin{problem}{2.1.15}
+某人观察到一空间站始终停留在地球同一点的垂直上空. 问观察者位于地球的什么地方? 尽可能详细地描述一下此空间站的轨道.
+\end{problem}
+\begin{solution}
+(1) 空间站始终停留在地球同一点的垂直上空，说明它以与地球自转相同的角速度 $\omega$ 绕地心做匀速圆周运动。由于空间站只受指向地心的万有引力作用，其圆轨道所在平面必须包含地心；而该点随地球自转的圆周平面只有赤道平面包含地心。因此，\textbf{观察者必位于地球赤道上某处}。
+
+(2) 空间站的轨道是位于地球赤道平面内、以地心为圆心、自西向东运行的圆轨道，周期等于地球自转周期 $T = 24\,\mathrm{h}$（恒星日约 $8.616\times 10^4\,\mathrm{s}$，角速度 $\omega \approx 7.27\times 10^{-5}\,\mathrm{rad/s}$）。
+
+设空间站质量为 $m$，地球质量为 $M$、半径为 $R = 6.371\times 10^6\,\mathrm{m}$，轨道高度为 $h$。由万有引力提供向心力：
+\[
+\frac{GmM}{(R + h)^2} = m(R + h)\omega^2.
+\]
+利用地球表面重力加速度 $GM = gR^2$，得轨道半径与高度：
+\[
+r = R + h = \sqrt[3]{\frac{gR^2}{\omega^2}}, \qquad h = \sqrt[3]{\frac{gR^2}{\omega^2}} - R.
+\]
+代入 $g = 9.8\,\mathrm{m/s^2}$、$R = 6.371\times 10^6\,\mathrm{m}$、$\omega = 7.27\times 10^{-5}\,\mathrm{rad/s}$：
+\[
+h = \sqrt[3]{\frac{9.8\times(6.371\times 10^6)^2}{(7.27\times 10^{-5})^2}} - 6.371\times 10^6 \approx \boxed{3.59\times 10^7\,\mathrm{m}}.
+\]
+即该空间站位于赤道上空约 $3.59\times 10^4\,\mathrm{km}$ 的地球同步静止轨道上。
+\end{solution}
+
+
+
+\begin{problem}{2.1.16}
+公园里有一种转动水平圆盘, 孩子可以坐在盘面上任何地方. 当盘开始加快转速时, 如果摩擦力不够大, 孩子就可能滑出去. 设孩子的质量为 50kg, 摩擦因数为 0.4, 盘的角速度为 2rad/s, 问孩子坐在盘上不被滑开的最大半径多大?
+\end{problem}
+\begin{solution}
+孩子随水平圆盘以角速度 $\omega = 2\,\mathrm{rad/s}$ 匀速转动，所需的向心力由圆盘对孩子的静摩擦力提供。
+
+在刚要滑开的临界状态下，静摩擦力达到最大值 $f_{\max} = \mu mg$。设最大半径为 $R$，由牛顿第二定律得
+\[
+mR\omega^2 = \mu mg.
+\]
+解得
+\[
+R = \frac{\mu g}{\omega^2} = \frac{0.4\times 9.8}{2^2}\,\mathrm{m} = \boxed{0.98\,\mathrm{m}}.
+\]
+（该结果与孩子的质量无关。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.17}
+一小物体放在一半径为 $R$ 的水平圆盘上, 小物体与圆盘间的静摩擦因数为 $\mu$ . 若圆盘绕其轴的角速度逐渐增大到一个值时, 小物体滑出圆盘并最终落到比盘面低 $h$ 的地面上. 问从它离开圆盘的那一点算起, 小物体越过的水平距离多大?
+\end{problem}
+\begin{solution}
+设小物体质量为 $m$，离开圆盘时的切线速率为 $v$。
+
+在圆盘角速度增大到小物体刚要滑出的临界时刻，最大静摩擦力提供向心力：
+\[
+\frac{mv^2}{R} = \mu mg \implies v = \sqrt{\mu gR}.
+\]
+小物体离开圆盘后做平抛运动，设下落高度 $h$ 所需时间为 $t$，则
+\[
+h = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2h}{g}}.
+\]
+因此小物体越过的水平距离为
+\[
+l = vt = \sqrt{\mu gR}\cdot\sqrt{\frac{2h}{g}} = \boxed{\sqrt{2\mu Rh}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.18}
+太阳离银河系中心大约相距 $2.5 \times 10^{4}$ 光年, 近似地以 $1.7 \times 10^{8}$ 年的周期绕此中心做圆周运动. 地球离太阳的距离为 8 光分. 用以上数据, 求出以太阳质量作为单位的银河系的近似质量. 假定作用在太阳上的引力近似为银河系的质量集中在其中心时对太阳的引力.
+\end{problem}
+\begin{solution}
+设银河系、太阳和地球的质量分别为 $M, m_{\mathrm{s}}, m_{\mathrm{e}}$；太阳绕银河系中心的轨道半径和周期分别为 $R, T_{\mathrm{s}}$；地球绕太阳的轨道半径和周期分别为 $r, T_{\mathrm{e}}$。
+
+由万有引力提供向心力，对地球和太阳分别有
+\[
+\frac{Gm_{\mathrm{e}}m_{\mathrm{s}}}{r^2} = m_{\mathrm{e}}\frac{4\pi^2}{T_{\mathrm{e}}^2}r, \qquad \frac{Gm_{\mathrm{s}}M}{R^2} = m_{\mathrm{s}}\frac{4\pi^2}{T_{\mathrm{s}}^2}R.
+\]
+即
+\[
+m_{\mathrm{s}} = \frac{4\pi^2 r^3}{GT_{\mathrm{e}}^2}, \qquad M = \frac{4\pi^2 R^3}{GT_{\mathrm{s}}^2}.
+\]
+两式相除得
+\[
+\frac{M}{m_{\mathrm{s}}} = \left(\frac{R}{r}\right)^3\left(\frac{T_{\mathrm{e}}}{T_{\mathrm{s}}}\right)^2.
+\]
+统一单位：$R = 2.5\times 10^4\times 365\times 24\times 60\,\text{光分}$，$r = 8\,\text{光分}$，$T_{\mathrm{e}} = 1\,\text{年}$，$T_{\mathrm{s}} = 1.7\times 10^8\,\text{年}$。代入数据得
+\[
+\frac{M}{m_{\mathrm{s}}} = \left(\frac{2.5\times 10^4\times 365\times 24\times 60}{8}\right)^3\left(\frac{1}{1.7\times 10^8}\right)^2 \approx \boxed{1.53\times 10^{11}}.
+\]
+即银河系的质量约为太阳质量的 $1.53\times 10^{11}$ 倍。
+\end{solution}
+
+
+
+\begin{problem}{2.1.19}
+用以下近似数据计算地球和太阳的平均密度之比：
+
+$\theta$ 从地球上看太阳的角直径, $\theta=0.5^{\circ}$ ;
+
+l 为地球表面上纬度为 $1^{\circ}$ 的长度, l=100km;
+
+t 为地球公转周期, t=1 年=$3\times 10^{7}$s:
+
+g 为重力加速度, $g=10ms^{-2}$
+\end{problem}
+\begin{solution}
+设地球和太阳的质量、半径、平均密度分别为 $m_{\mathrm{e}}, R_{\mathrm{e}}, \rho_{\mathrm{e}}$ 和 $m_{\mathrm{s}}, R_{\mathrm{s}}, \rho_{\mathrm{s}}$，日地距离为 $r$。
+
+对地球表面物体，由万有引力近似等于重力：
+\[
+\frac{Gm_{\mathrm{e}}}{R_{\mathrm{e}}^2} = g \implies \frac{Gm_{\mathrm{e}}}{R_{\mathrm{e}}^3} = \frac{g}{R_{\mathrm{e}}}.
+\]
+已知地球表面纬度 $1^\circ$ 的弧长为 $l = \frac{\pi}{180}R_{\mathrm{e}}$，故 $R_{\mathrm{e}} = \frac{180l}{\pi}$，从而
+\[
+\frac{Gm_{\mathrm{e}}}{R_{\mathrm{e}}^3} = \frac{\pi g}{180l}.
+\]
+
+对地球绕太阳的公转运动，万有引力提供向心力：
+\[
+\frac{Gm_{\mathrm{s}}}{r^2} = r\left(\frac{2\pi}{t}\right)^2 \implies \frac{Gm_{\mathrm{s}}}{r^3} = \frac{4\pi^2}{t^2}.
+\]
+由太阳视直径 $\theta = 0.5^\circ = \frac{\pi}{360}\,\mathrm{rad}$，有 $2R_{\mathrm{s}} = r\theta$，即 $\frac{r}{R_{\mathrm{s}}} = \frac{720}{\pi}$。因此
+\[
+\frac{Gm_{\mathrm{s}}}{R_{\mathrm{s}}^3} = \frac{Gm_{\mathrm{s}}}{r^3}\left(\frac{r}{R_{\mathrm{s}}}\right)^3 = \frac{4\pi^2}{t^2}\left(\frac{720}{\pi}\right)^3.
+\]
+
+地球和太阳的平均密度之比为
+\[
+\frac{\rho_{\mathrm{e}}}{\rho_{\mathrm{s}}} = \frac{m_{\mathrm{e}}/R_{\mathrm{e}}^3}{m_{\mathrm{s}}/R_{\mathrm{s}}^3} = \frac{\frac{\pi g}{180l}}{\frac{4\pi^2}{t^2}\left(\frac{720}{\pi}\right)^3} = \frac{g\pi^2 t^2}{720^4 l}.
+\]
+代入 $g = 10\,\mathrm{m/s^2}$、$t = 3\times 10^7\,\mathrm{s}$、$l = 10^5\,\mathrm{m}$，得
+\[
+\frac{\rho_{\mathrm{e}}}{\rho_{\mathrm{s}}} = \frac{10\times\pi^2\times(3\times 10^7)^2}{720^4\times 10^5} \approx \boxed{3.3}.
+\]
+
+\textbf{注：}原书 OCR 中间步骤将 $\left(\frac{2\pi}{t}\right)^2$ 误印为 $\left(\frac{2\pi}{t}\right)^3$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.20}
+(1) 一个均质的球形物体以角速度 $\omega$ 绕对称轴转动, 如果仅仅靠自身的万有引力阻碍球体的离心分解, 该物体必须具有的最小密度多大? 用这一点估计巨蟹座中转速为每秒 30 转的脉冲星的最小密度. (这是公元 1054 年在中国广泛地被观察到的一个超新星爆发的遗迹!)
+
+(2) 如果脉冲星的质量与太阳的质量相当, 约为 $2 \times 10^{30} ~kg$ , 这个脉冲星的最大可能半径多大?
+
+(3) 若脉冲星的密度与核物质的密度相当, 它的半径多大?
+\end{problem}
+\begin{solution}
+(1) 设均质球体质量为 $m$、半径为 $R$、密度为 $\rho$。对球体表面纬度为 $\lambda$ 处的质元 $\Delta m$，其绕对称轴做圆周运动的半径为 $R\cos\lambda$，仅靠自身万有引力提供向心力而不发生离心分解的条件为
+\[
+\Delta m(R\cos\lambda)\omega^2 \leqslant \frac{Gm\Delta m}{R^2}\cos\lambda \implies \frac{Gm}{R^3} \geqslant \omega^2.
+\]
+对球体内部距球心 $r$ 处的质元，根据球壳定理，只有半径为 $r$ 的内部球体质量 $m(r) = \frac{r^3}{R^3}m$ 对其有万有引力，同样给出
+\[
+\Delta m\,r\omega^2 \leqslant \frac{Gm(r)\Delta m}{r^2} = \frac{Gm\Delta m}{R^3}r \implies \frac{Gm}{R^3} \geqslant \omega^2.
+\]
+可见该条件与质元位置无关。将 $m = \frac{4}{3}\pi R^3\rho$ 代入，得最小密度
+\[
+\rho_{\min} = \boxed{\frac{3\omega^2}{4\pi G}}.
+\]
+对转速 $n = 30\,\mathrm{r/s}$ 的巨蟹座脉冲星，$\omega = 2\pi n = 60\pi\,\mathrm{rad/s}$，代入 $G = 6.67\times 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$：
+\[
+\rho_{\min} = \frac{3\times(60\pi)^2}{4\pi\times 6.67\times 10^{-11}}\,\mathrm{kg/m^3} \approx \boxed{1.27\times 10^{14}\,\mathrm{kg/m^3}}.
+\]
+
+(2) 脉冲星质量 $M = 2\times 10^{30}\,\mathrm{kg}$，由 $\frac{4}{3}\pi R_{\max}^3\rho_{\min} = M$ 得最大可能半径
+\[
+R_{\max} = \sqrt[3]{\frac{3M}{4\pi\rho_{\min}}} = \sqrt[3]{\frac{3\times 2\times 10^{30}}{4\pi\times 1.27\times 10^{14}}}\,\mathrm{m} \approx \boxed{1.55\times 10^5\,\mathrm{m}}.
+\]
+
+(3) 取核物质密度 $\rho_{\text{核}} \approx \frac{m_{\mathrm{p}}}{\frac{4}{3}\pi R_0^3}$，其中质子质量 $m_{\mathrm{p}} = 1.67\times 10^{-27}\,\mathrm{kg}$，质子半径 $R_0 \approx 1.2\times 10^{-15}\,\mathrm{m}$，得
+\[
+\rho_{\text{核}} \approx \frac{1.67\times 10^{-27}}{\frac{4}{3}\pi\times(1.2\times 10^{-15})^3} \approx 2.3\times 10^{17}\,\mathrm{kg/m^3}.
+\]
+相应的脉冲星半径约为
+\[
+R = \sqrt[3]{\frac{3M}{4\pi\rho_{\text{核}}}} = \sqrt[3]{\frac{3\times 2\times 10^{30}}{4\pi\times 2.3\times 10^{17}}}\,\mathrm{m} \approx \boxed{1.3\times 10^4\,\mathrm{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.21}
+一顶角为 $2\alpha (\alpha > 45^{\circ})$ 的倒立的圆锥面，以恒定角速度 $\omega$ 绕其对称轴旋转，在内表面上距轴为 $r$ 处有一质点，若质点与锥面间的摩擦因数为 $\mu$ ，要使质点相对锥面静止， $\omega$ 应处于什么范围内？
+\end{problem}
+\begin{solution}
+设质点质量为 $m$，锥面对质点的支持力为 $N$，摩擦力为 $f$。质点随锥面做半径为 $r$、角速度为 $\omega$ 的匀速圆周运动。
+
+\textbf{最小角速度 $\omega_{\min}$：}质点有沿锥面向下滑动的趋势，最大静摩擦力 $f = \mu N$ 沿锥面向上。竖直方向与水平方向（指向转轴）方程为
+\[
+\begin{aligned}
+N\sin\alpha + \mu N\cos\alpha &= mg, \\
+N\cos\alpha - \mu N\sin\alpha &= mr\omega_{\min}^2.
+\end{aligned}
+\]
+消去 $N$ 得
+\[
+\omega_{\min} = \sqrt{\frac{g}{r}\frac{\cos\alpha - \mu\sin\alpha}{\sin\alpha + \mu\cos\alpha}}.
+\]
+该式仅当 $\mu < \cot\alpha$ 时为正实数。当 $\mu \geqslant \cot\alpha$ 时，即使 $\omega = 0$，平衡方程给出 $N = mg\sin\alpha$、$f = mg\cos\alpha = N\cot\alpha \leqslant \mu N$，质点仍能静止，故 $\omega_{\min} = 0$。
+
+\textbf{最大角速度 $\omega_{\max}$：}质点有沿锥面向上滑动的趋势，最大静摩擦力 $f = \mu N$ 沿锥面向下。将上述方程中 $\mu$ 换为 $-\mu$，得
+\[
+\omega_{\max} = \sqrt{\frac{g}{r}\frac{\cos\alpha + \mu\sin\alpha}{\sin\alpha - \mu\cos\alpha}}.
+\]
+该式仅当 $\mu < \tan\alpha$ 时有意义。当 $\mu \geqslant \tan\alpha$ 时，对任意 $\omega \geqslant \omega_{\min}$，由 $N = mg\sin\alpha + mr\omega^2\cos\alpha$、$f = mr\omega^2\sin\alpha - mg\cos\alpha$，有
+\[
+\mu N - f \geqslant N\tan\alpha - f = mg\frac{\sin^2\alpha}{\cos\alpha} + mg\cos\alpha = \frac{mg}{\cos\alpha} > 0,
+\]
+故不会上滑，即 $\omega_{\max} = \infty$。
+
+因题设 $\alpha > 45^\circ$，有 $\cot\alpha < 1 < \tan\alpha$。综上所述（若默认常规摩擦因数 $\mu < 1$，则只需前两种情况）：
+\begin{itemize}
+\item 当 $\mu < \cot\alpha$ 时：
+\[
+\boxed{\sqrt{\frac{g}{r}\frac{\cos\alpha - \mu\sin\alpha}{\sin\alpha + \mu\cos\alpha}} \leqslant \omega \leqslant \sqrt{\frac{g}{r}\frac{\cos\alpha + \mu\sin\alpha}{\sin\alpha - \mu\cos\alpha}}};
+\]
+\item 当 $\cot\alpha \leqslant \mu < \tan\alpha$ 时：
+\[
+\boxed{0 \leqslant \omega \leqslant \sqrt{\frac{g}{r}\frac{\cos\alpha + \mu\sin\alpha}{\sin\alpha - \mu\cos\alpha}}};
+\]
+\item 当 $\mu \geqslant \tan\alpha$ 时（理论上）：$\boxed{\omega \geqslant 0}$。
+\end{itemize}
+
+\textbf{注：}原书 OCR 中 $\mu < \tan\varphi$ 应为 $\mu < \tan\alpha$，$0 \leqslant \infty \leqslant \cdots$ 应为 $0 \leqslant \omega \leqslant \cdots$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.22}
+一圆柱形刚性杆上套一质量为 $m$ 的小环，杆绕通过一端的固定竖直轴以恒定角速度 $\omega$ 旋转，旋转时杆与竖直轴的夹角为 $\alpha$ 。若小环与杆间的摩擦因数为 $\mu$ ，以小环距杆的固定端的距离 $x$ 为坐标列出小环的运动微分方程。
+\end{problem}
+\begin{solution}
+取随杆转动的参考系。设杆从固定端（下端）沿斜向上方向伸出，与竖直向上转轴的夹角为 $\alpha$，取沿杆向上为 $x$ 轴正向。小环距转轴的垂直距离为 $x\sin\alpha$。
+
+在转动参考系中，小环受以下作用力：
+\begin{enumerate}
+\item 重力 $mg$：沿杆分量 $-mg\cos\alpha$，在竖直平面内垂直于杆的分量 $mg\sin\alpha$（斜向右下）；
+\item 惯性离轴力 $m\omega^2 x\sin\alpha$（水平向外）：沿杆分量 $m\omega^2 x\sin^2\alpha$，在竖直平面内垂直于杆的分量 $m\omega^2 x\sin\alpha\cos\alpha$（斜向右下）；
+\item 科里奥利力 $\bm{F}_{\mathrm{c}} = -2m\bm{\omega}\times\bm{v}'$：大小为 $2m\omega|\dot{x}|\sin\alpha$，方向垂直于杆和转轴所在的平面（设杆位于纸面右上方、$\bm{\omega}$ 竖直向上，则 $\dot{x} > 0$ 时 $\bm{F}_{\mathrm{c}}$ 垂直纸面向外）；
+\item 杆对小环的支持力 $\bm{N}$：分解为竖直平面内垂直于杆的分量 $N_1$ 和垂直纸面方向的分量 $N_2$，其大小 $N = \sqrt{N_1^2 + N_2^2}$；
+\item 摩擦力 $f = \mu N$：方向与相对速度 $\dot{x}$ 相反（$\dot{x} > 0$ 时沿杆向下，$\dot{x} < 0$ 时沿杆向上）。
+\end{enumerate}
+
+由垂直于杆方向受力平衡得
+\[
+\begin{aligned}
+N_1 &= mg\sin\alpha + m\omega^2 x\sin\alpha\cos\alpha, \\
+N_2 &= 2m\omega\dot{x}\sin\alpha, \\
+N &= \sqrt{N_1^2 + N_2^2} = m\sin\alpha\sqrt{(g + \omega^2 x\cos\alpha)^2 + 4\omega^2\dot{x}^2}.
+\end{aligned}
+\]
+沿杆方向的运动微分方程为
+\[
+\boxed{
+m\ddot{x} = \begin{cases}
+-mg\cos\alpha + m\omega^2 x\sin^2\alpha - \mu N, & \dot{x} > 0, \\
+-mg\cos\alpha + m\omega^2 x\sin^2\alpha + \mu N, & \dot{x} < 0,
+\end{cases}
+}
+\]
+其中 $N = \sqrt{(mg\sin\alpha + m\omega^2 x\sin\alpha\cos\alpha)^2 + (2m\omega\dot{x}\sin\alpha)^2}$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.23}
+质量为 m 的小球通过一根原长为 l、劲度系数为 k 的弹性绳系在光滑的水平台面上的 P 点，水平台面绕离 P 点距离为 b 的固定竖直轴以恒定的角速度 $\omega$ 转动。列出小球在弹性绳拉直状态下的运动微分方程。
+\end{problem}
+\begin{solution}
+取随水平台面转动的参考系。以 $P$ 为极点，转轴与台面交点 $O$ 指向 $P$ 的方向为极轴（$x$ 轴正向），$z$ 轴沿角速度 $\bm{\omega}$ 方向（竖直向上）。设小球的极坐标为 $(r, \varphi)$，台面内矢径 $\bm{r} = r\bm{e}_r$，且 $\overrightarrow{OP} = b\bm{i} = b(\cos\varphi\,\bm{e}_r - \sin\varphi\,\bm{e}_\varphi)$。
+
+在转动系中，小球在水平方向受到弹性绳拉力、惯性离轴力和科里奥利力：
+\begin{itemize}
+\item 弹性绳拉力（绳拉直时，$r \geqslant l$）：$\bm{F}_{\mathrm{el}} = -k(r - l)\bm{e}_r$；
+\item 惯性离轴力：
+\[
+\bm{F}_{\mathrm{cf}} = m\omega^2(\overrightarrow{OP} + \bm{r}) = m\omega^2\left[(r + b\cos\varphi)\bm{e}_r - b\sin\varphi\,\bm{e}_\varphi\right];
+\]
+\item 科里奥利力：
+\[
+\bm{F}_{\mathrm{c}} = -2m\bm{\omega}\times\bm{v}' = -2m\omega\bm{k}\times(\dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi) = 2m\omega r\dot{\varphi}\,\bm{e}_r - 2m\omega\dot{r}\,\bm{e}_\varphi.
+\]
+\end{itemize}
+将相对加速度 $\bm{a}' = (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi$ 代入转动系动力学方程，得极坐标下的运动微分方程：
+\[
+\boxed{
+\begin{aligned}
+m(\ddot{r} - r\dot{\varphi}^2) &= -k(r - l) + m\omega^2(r + b\cos\varphi) + 2m\omega r\dot{\varphi}, \\
+m(r\ddot{\varphi} + 2\dot{r}\dot{\varphi}) &= -m\omega^2 b\sin\varphi - 2m\omega\dot{r}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.24}
+质量为 M 的斜劈放在摩擦因数为 $\mu$ 的粗糙水平面上, 质量为 $m_{1}$ 的物体用不计质量、不可伸长的弦线挂起并跨过固连于斜劈的光滑滑轮与在无摩擦的斜劈面上滑动的质量为 $m_{2}$ 的物体相连, 斜劈面的倾角为 $\theta$ . 如图 2.17 所示.
+
+(1) 求当 $\mu$ 非常大时 $m_{1}$ 和 $m_{2}$ 的加速度以及弦线的张力；
+
+(2) 求使斜劈能保持静止的最小摩擦因数；
+
+(3) 若 $\mu$ 不够大, 斜劈不能保持静止, 有向左的加速度 $a_{M}$ , 求此 $a_{M}$ , 列出足够的方程即可, 不必解出 $a_{M}$ . 设滑轮很小, $m_{1}, M$ 紧靠时, 连结 $m_{1}$ 的弦线仍可视为在竖直方向.
+\begin{center}
+\input{figures/chapter2/fig_2_1_24_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 当 $\mu$ 非常大时，斜劈 $M$ 保持静止。设弦线张力为 $T$，$m_1$ 向下与 $m_2$ 沿斜面向上运动的加速度大小均为 $a$，则
+\[
+\begin{aligned}
+m_1 a &= m_1 g - T, \\
+m_2 a &= T - m_2 g\sin\theta.
+\end{aligned}
+\]
+解得
+\[
+a = \boxed{\frac{m_1 - m_2\sin\theta}{m_1 + m_2}g}, \qquad T = \boxed{\frac{m_1 m_2}{m_1 + m_2}(1 + \sin\theta)g}.
+\]
+
+(2) 考察斜劈 $M$ 的受力：除重力 $Mg$、地面支持力 $N$ 与静摩擦力 $f$ 外，还受 $m_2$ 的压力 $N_2 = m_2 g\cos\theta$（垂直斜面向左下方）以及滑轮两侧绳子的拉力（一段竖直向下为 $T$，一段沿斜面向右下为 $T$）。
+
+斜劈所受其他力在水平向右方向的合力为
+\[
+T\cos\theta - N_2\sin\theta = \frac{m_1 m_2}{m_1 + m_2}(1 + \sin\theta)g\cos\theta - m_2 g\cos\theta\sin\theta = \frac{m_2 g\cos\theta}{m_1 + m_2}(m_1 - m_2\sin\theta).
+\]
+因此水平平衡条件给出静摩擦力大小
+\[
+|f| = \frac{m_2 g\cos\theta}{m_1 + m_2}|m_2\sin\theta - m_1|.
+\]
+竖直方向平衡方程为
+\[
+\begin{aligned}
+N &= Mg + T(1 + \sin\theta) + N_2\cos\theta \\
+  &= Mg + \frac{m_1 m_2(1 + \sin\theta)^2 + m_2(m_1 + m_2)\cos^2\theta}{m_1 + m_2}g \\
+  &= \frac{M(m_1 + m_2) + 2m_1 m_2(1 + \sin\theta) + m_2^2\cos^2\theta}{m_1 + m_2}g.
+\end{aligned}
+\]
+其中用到了 $(1 + \sin\theta)^2 + \cos^2\theta = 2(1 + \sin\theta)$。由临界静止条件 $|f| \leqslant \mu N$，得最小摩擦因数为
+\[
+\mu_{\min} = \frac{|f|}{N} = \boxed{\frac{m_2\cos\theta\,|m_2\sin\theta - m_1|}{M(m_1 + m_2) + 2m_1 m_2(1 + \sin\theta) + m_2^2\cos^2\theta}}.
+\]
+
+(3) 当斜劈 $M$ 向左有加速度 $a_M$ 时，地面对 $M$ 的滑动摩擦力 $f = \mu N$ 向右。对 $M$ 用惯性参考系，对 $m_1, m_2$ 用固连于 $M$ 的平动非惯性系（需引入向右的惯性力 $m_1 a_M, m_2 a_M$）。设 $m_1$ 相对 $M$ 向上的加速度为 $a_{m1}$，$m_2$ 相对 $M$ 沿斜面向下的加速度为 $a_{m2}$，$m_1$ 与 $M$ 间的水平弹力为 $N_1$，$m_2$ 与 $M$ 间的弹力为 $N_2$，则可列出以下 7 个方程（含 7 个未知量 $a_M, a_{m1}, a_{m2}, T, N, N_1, N_2$）：
+\[
+\begin{aligned}
+m_1 a_{m1} &= T - m_1 g, \\
+N_1 - m_1 a_M &= 0, \\
+M a_M &= N_2\sin\theta - N_1 - T\cos\theta - \mu N, \\
+N &= Mg + T + T\sin\theta + N_2\cos\theta, \\
+m_2 a_{m2} &= m_2 a_M\cos\theta + m_2 g\sin\theta - T, \\
+N_2 + m_2 a_M\sin\theta - m_2 g\cos\theta &= 0, \\
+a_{m1} &= a_{m2}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.25}
+一质量为 M 的、上表面水平的楔形物体，在倾角为 $\alpha$ 的固定的光滑斜面上运动，楔形物体上放一质量为 m 的质点，如图 2.20 所示。若 m、M 间无摩擦，求：
+
+(1) $m$ 相对于 $M$ 的加速度；
+
+(2) $M$ 对斜面的压力.
+\begin{center}
+\input{figures/chapter2/fig_2_1_25_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设 $m$ 与 $M$ 间的弹力大小为 $R$，$M$ 受斜面的支持力为 $N$。由于所有接触面均光滑，质点 $m$ 在水平方向不受力，故其绝对加速度 $a_m$ 竖直向下；楔形物体 $M$ 的绝对加速度 $a_M$ 沿斜面向下。
+
+在惯性系中分别对 $m$、$M$ 列牛顿第二定律方程：
+\[
+\begin{aligned}
+m a_m &= mg - R, \\
+M a_M &= (Mg + R)\sin\alpha, \\
+N &= (Mg + R)\cos\alpha.
+\end{aligned}
+\]
+由几何约束（$m$ 始终在 $M$ 的水平上表面上），有
+\[
+a_m = a_M\sin\alpha.
+\]
+将 $R = m(g - a_m) = m(g - a_M\sin\alpha)$ 代入第二式：
+\[
+M a_M = (M + m)g\sin\alpha - m a_M\sin^2\alpha \implies a_M = \frac{(M + m)g\sin\alpha}{M + m\sin^2\alpha}.
+\]
+进而得到
+\[
+R = \frac{mMg\cos^2\alpha}{M + m\sin^2\alpha}, \qquad a_m = \frac{(M + m)g\sin^2\alpha}{M + m\sin^2\alpha}.
+\]
+
+(1) $m$ 相对于 $M$ 的加速度为 $\bm{a}_{mM} = \bm{a}_m - \bm{a}_M$。竖直分量为 $a_m - a_M\sin\alpha = 0$，水平分量大小等于 $a_M\cos\alpha$，方向水平向左：
+\[
+a_{mM} = a_M\cos\alpha = \boxed{\frac{(M + m)g\sin\alpha\cos\alpha}{M + m\sin^2\alpha}}\quad (\text{方向水平向左}).
+\]
+
+(2) $M$ 对斜面的压力大小等于斜面对 $M$ 的支持力 $N$：
+\[
+N = (Mg + R)\cos\alpha = \boxed{\frac{M(M + m)g\cos\alpha}{M + m\sin^2\alpha}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.26}
+图 2.22 中水平桌面上的滑块质量为 M，一条其两端分别系着质量为 $m_{1}$ 、 $m_{2}$ 
+
+的两个物体的不计质量、不可伸长的细绳套在滑块上，滑块、绳子与桌面相互间均无摩擦。试证明滑块的加速度为
+
+\[
+a = \frac {4 m _ {1} m _ {2}}{M (m _ {1} + m _ {2}) + 4 m _ {1} m _ {2}} g
+\]
+\begin{center}
+\input{figures/chapter2/fig_2_1_26_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设绳子张力为 $T$，$m_1$、$m_2$ 竖直向下的绝对加速度分别为 $a_1$、$a_2$，滑块 $M$ 沿水平桌面（向右）的绝对加速度为 $a$。
+
+分别对 $m_1$、$m_2$ 和 $M$ 列牛顿第二定律方程：
+\[
+\begin{aligned}
+m_1 a_1 &= m_1 g - T, \\
+m_2 a_2 &= m_2 g - T, \\
+M a &= 2T.
+\end{aligned}
+\]
+由桌边向下量取 $m_1, m_2$ 的坐标 $x_1, x_2$，沿桌面取滑块 $M$ 的坐标 $x$（远离桌边方向为正）。因绳长不变，有几何约束
+\[
+x_1 + x_2 - 2x = \text{常量} \implies a_1 + a_2 = 2a.
+\]
+（注：两段水平绳都连在滑块上，滑块向右移动 $\Delta x$ 时，绳子两端共放出 $2\Delta x$，故 $\Delta x_1 + \Delta x_2 = 2\Delta x$。）
+
+将 $a_1 = g - \frac{T}{m_1}$、$a_2 = g - \frac{T}{m_2}$ 代入约束方程：
+\[
+2g - T\left(\frac{1}{m_1} + \frac{1}{m_2}\right) = 2a.
+\]
+再将 $T = \frac{1}{2}Ma$ 代入：
+\[
+2g = \left[2 + \frac{M(m_1 + m_2)}{2m_1 m_2}\right]a = \frac{M(m_1 + m_2) + 4m_1 m_2}{2m_1 m_2}a.
+\]
+解得滑块的加速度为
+\[
+a = \boxed{\frac{4m_1 m_2}{M(m_1 + m_2) + 4m_1 m_2}g}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.27}
+$q_{1}, q_{2}$ 轴在竖直的 $xy$ 平面内，与 $x$ 轴的夹角分别为 $\alpha$ 和 $\beta$ . 一个抛射体在 $xy$ 平面内运动，今取 $q_{1}, q_{2}$ 为坐标，给出或导出抛射体的运动微分方程. 重力沿 $y$ 轴的负方向.
+\end{problem}
+\begin{solution}
+在直角坐标系 $(x, y)$ 中，抛射体的运动微分方程为
+\[
+\ddot{x} = 0, \qquad \ddot{y} = -g.
+\]
+由斜坐标 $q_1, q_2$ 与直角坐标的几何关系（允许两坐标系原点不重合，差常矢量 $(x_0, y_0)$）：
+\[
+\begin{aligned}
+x &= x_0 + q_1\cos\alpha + q_2\cos\beta, \\
+y &= y_0 + q_1\sin\alpha + q_2\sin\beta.
+\end{aligned}
+\]
+两边对时间 $t$ 求二阶导数，代入 $\ddot{x} = 0, \ddot{y} = -g$，得
+\[
+\begin{aligned}
+\ddot{q}_1\cos\alpha + \ddot{q}_2\cos\beta &= 0, \\
+\ddot{q}_1\sin\alpha + \ddot{q}_2\sin\beta &= -g.
+\end{aligned}
+\]
+这是关于 $\ddot{q}_1, \ddot{q}_2$ 的线性方程组，系数行列式为 $\cos\alpha\sin\beta - \sin\alpha\cos\beta = \sin(\beta - \alpha)$（假设两轴不共线，即 $\sin(\beta - \alpha) \neq 0$）。用克莱姆法则解出即得运动微分方程：
+\[
+\boxed{
+\ddot{q}_1 = \frac{g\cos\beta}{\sin(\beta - \alpha)}, \qquad \ddot{q}_2 = \frac{g\cos\alpha}{\sin(\alpha - \beta)} = -\frac{g\cos\alpha}{\sin(\beta - \alpha)}.
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.28}
+质量分别为 $M$ 和 $M + m$ 的两个人, 分别拉住跨过定滑轮两边的绳子往上爬. 开始时两人与滑轮的距离都是 $h$ , 都从静止开始爬. 设绳子不可伸长, 绳子质量与绳子、滑轮间的摩擦力均可不计. 证明: 如质量较轻的人在 $t$ 秒内爬到滑轮, 这时质量较重的人与滑轮的距离为 $\frac{m}{M + m}\left(h + \frac{1}{2} gt^2\right)$ .
+\end{problem}
+\begin{solution}
+设绳子张力为 $T$（可随时间任意变化），质量为 $M$ 和 $M + m$ 的两个人向上爬的绝对加速度分别为 $a_1(t)$ 和 $a_2(t)$。由于绳子质量不计、滑轮无摩擦，两人所受绳子向上的拉力大小相等，均为 $T$。
+
+对两人分别列牛顿第二定律方程：
+\[
+\begin{aligned}
+M a_1 &= T - Mg, \\
+(M + m)a_2 &= T - (M + m)g.
+\end{aligned}
+\]
+两式相减消去 $T$，得
+\[
+M a_1 - (M + m)a_2 = mg.
+\]
+由于两人均从静止开始，设 $t$ 时刻较轻的人和较重的人向上爬升的距离分别为 $s_1$ 和 $s_2$。将上式对时间从 $0$ 到 $t$ 积分两次，得
+\[
+M s_1 - (M + m)s_2 = \frac{1}{2}mgt^2.
+\]
+当 $t$ 时刻较轻的人爬到滑轮时，$s_1 = h$；设此时较重的人与滑轮的距离为 $l$，则 $s_2 = h - l$。代入上式：
+\[
+M h - (M + m)(h - l) = \frac{1}{2}mgt^2 \implies (M + m)l = m\left(h + \frac{1}{2}gt^2\right).
+\]
+解得
+\[
+l = \boxed{\frac{m}{M + m}\left(h + \frac{1}{2}gt^2\right)}.
+\]
+证毕。
+
+\textbf{注：}原书 OCR 末行公式分子误印为 $M$，正确结果应为 $m$（与题干一致）。
+\end{solution}
+
+
+
+\begin{problem}{2.1.29}
+一质量为 m 的跳水运动员, 初速为零地从 10m 跳台上跳下.
+
+(1) 求入水速度和从起跳到入水大致所用的时间；
+
+(2) 假定作用在跳水者身上水的浮力和他所受的重力正好抵消, 作用在他身上的水的黏滞力大小为 $bv^2$ , 试列出跳水员在水中垂直下沉的运动微分方程, 以边界条件 $x = 0$ 处 $v = v_0$ , 求解速度 $v$ 作为水面下深度 $x$ 的函数;
+
+(3) 若 $\frac{b}{m}=0.4m^{-1}$ ，求当 $v=\frac{1}{10}v$ 时的深度；
+
+(4) 求解跳水员在水下的垂直深度作为在水下的时间的函数.
+\end{problem}
+\begin{solution}
+(1) 运动员从 $h = 10\,\mathrm{m}$ 处做自由落体运动：
+\[
+h = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2\times 10}{9.8}}\,\mathrm{s} \approx \boxed{1.43\,\mathrm{s}},
+\]
+入水速率为
+\[
+v_0 = gt = \sqrt{2gh} = \sqrt{2\times 9.8\times 10}\,\mathrm{m/s} = \boxed{14.0\,\mathrm{m/s}}.
+\]
+
+(2) 取水面为原点 $x = 0$，竖直向下为 $x$ 轴正向。重力与浮力抵消，运动员仅受向上的黏滞阻力 $bv^2$。运动微分方程为
+\[
+m\ddot{x} = -b\dot{x}^2.
+\]
+利用 $\ddot{x} = v\frac{\dd v}{\dd x}$，上式改写为
+\[
+mv\frac{\dd v}{\dd x} = -bv^2 \implies \frac{\dd v}{v} = -\frac{b}{m}\dd x.
+\]
+按边界条件 $x = 0$ 时 $v = v_0$ 积分：
+\[
+\int_{v_0}^v \frac{\dd v'}{v'} = -\int_0^x \frac{b}{m}\dd x' \implies \ln\frac{v}{v_0} = -\frac{b}{m}x.
+\]
+故速度随深度的函数为
+\[
+v(x) = \boxed{v_0\mathrm{e}^{-\frac{b}{m}x}}.
+\]
+
+(3) 当 $v = \frac{1}{10}v_0$ 且 $\frac{b}{m} = 0.4\,\mathrm{m}^{-1}$ 时，
+\[
+\frac{1}{10} = \mathrm{e}^{-0.4x} \implies x = \frac{\ln 10}{0.4}\,\mathrm{m} \approx \boxed{5.76\,\mathrm{m}}.
+\]
+
+(4) 由 $\frac{\dd x}{\dd t} = v_0\mathrm{e}^{-\frac{b}{m}x}$ 分离变量积分（$t = 0$ 时 $x = 0$）：
+\[
+\int_0^x \mathrm{e}^{\frac{b}{m}x'}\dd x' = \int_0^t v_0\,\dd t' \implies \frac{m}{b}\left(\mathrm{e}^{\frac{b}{m}x} - 1\right) = v_0 t.
+\]
+解得水下深度随时间的变化关系为
+\[
+x(t) = \boxed{\frac{m}{b}\ln\left(1 + \frac{bv_0}{m}t\right)}.
+\]
+
+\textbf{注：}题干第 (3) 问中 $v = \frac{1}{10}v$ 为 $v = \frac{1}{10}v_0$ 的印刷笔误。
+\end{solution}
+
+
+
+\begin{problem}{2.1.30}
+一个质量为 $m$ 的质点以初速 $v$ 在 $y$ 方向投射到沿 $x$ 方向以不变速度 $V$ 运动着的水平皮带上并留在上面运动. 若质点与皮带间的滑动摩擦因数为 $\mu$ , 质点接触皮带的初位置取为固定的 $xy$ 坐标系的原点, 求质点在皮带上刚停止滑动时的 $xy$ 坐标.
+\end{problem}
+\begin{solution}
+取固连于皮带的直角坐标系 $OXY$，使其坐标轴分别与固定坐标系 $Oxy$ 平行，且 $t = 0$（质点落上皮带瞬间）两坐标系原点重合。因皮带以恒速 $V$ 沿 $x$ 方向运动，该参考系仍为惯性系，坐标变换为
+\[
+x = X + Vt, \qquad y = Y.
+\]
+在皮带参考系中，初始条件为 $t = 0$ 时 $X = 0, Y = 0, \dot{X} = -V, \dot{Y} = v$。
+
+质点在皮带上滑动时，滑动摩擦力大小恒为 $\mu mg$，方向始终与相对速度相反。由于初速度方向固定且合力始终沿初速度反方向，质点在皮带参考系中做匀减速直线运动，加速度大小为 $\mu g$。
+
+设相对初速度方向与 $+Y$ 轴的夹角为 $\alpha$，则
+\[
+\sin\alpha = \frac{V}{\sqrt{v^2 + V^2}}, \qquad \cos\alpha = \frac{v}{\sqrt{v^2 + V^2}}.
+\]
+停止滑动所需时间为
+\[
+t_1 = \frac{\sqrt{v^2 + V^2}}{\mu g}.
+\]
+在皮带参考系中滑动的总路程为
+\[
+s(t_1) = \frac{v^2 + V^2}{2\mu g}.
+\]
+故停止滑动瞬间在皮带参考系中的坐标为
+\[
+\begin{aligned}
+X(t_1) &= -s(t_1)\sin\alpha = -\frac{V\sqrt{v^2 + V^2}}{2\mu g}, \\
+Y(t_1) &= s(t_1)\cos\alpha = \frac{v\sqrt{v^2 + V^2}}{2\mu g}.
+\end{aligned}
+\]
+变换回固定坐标系 $xy$：
+\[
+\begin{aligned}
+x(t_1) &= X(t_1) + Vt_1 = -\frac{V\sqrt{v^2 + V^2}}{2\mu g} + \frac{V\sqrt{v^2 + V^2}}{\mu g} = \frac{V\sqrt{v^2 + V^2}}{2\mu g}, \\
+y(t_1) &= Y(t_1) = \frac{v\sqrt{v^2 + V^2}}{2\mu g}.
+\end{aligned}
+\]
+因此质点刚停止滑动时的固定坐标为
+\[
+\boxed{\left(\frac{V\sqrt{v^2 + V^2}}{2\mu g},\; \frac{v\sqrt{v^2 + V^2}}{2\mu g}\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.31}
+在水平的 $xy$ 平面内有一留声机转盘, 它以恒定的角速度 $\omega$ 绕过盘心的铅垂轴旋转. 在转盘上滑动的物体在水平方向受到两个真实力作用: 一个是大小为 $kr(r$ 为质点至盘心的距离, $k$ 为常量), 方向指向盘心的弹性力; 另一个是摩擦力, 与相对速度成正比, 比例系数为 $c, c$ 是正值常量, 物体可视为质点.
+
+(1) 如物体待在盘上任何位置均能相对转盘保持静止, 问 k 有多大?
+
+(2) 假设 k 是(1)问所得之值, 在一般的初始条件下, 求物体的相对速度 $\dot{x}$ 、 $\dot{y}$ ;
+
+(3) 用(2)的结果进而求 $x(t)$ 和 $y(t)$ .
+\end{problem}
+\begin{solution}
+取固连于转盘的直角坐标系 $Oxy$（原点在盘心，$z$ 轴沿 $\bm{\omega}$ 方向竖直向上）。
+
+(1) 若物体相对转盘静止，则速度、加速度和科里奥利力均为零，只需弹性力与惯性离轴力平衡：
+\[
+-kr + m\omega^2 r = 0 \implies k = \boxed{m\omega^2}.
+\]
+此条件与 $r$ 无关，故物体在盘上任何位置均能保持静止。
+
+(2) 当 $k = m\omega^2$ 时，弹性力与惯性离轴力处处抵消，物体只受黏滞摩擦力 $-c(\dot{x}\bm{i} + \dot{y}\bm{j})$ 和科里奥利力
+\[
+-2m\bm{\omega}\times\bm{v}' = -2m\omega\bm{k}\times(\dot{x}\bm{i} + \dot{y}\bm{j}) = 2m\omega(\dot{y}\bm{i} - \dot{x}\bm{j}).
+\]
+运动微分方程为
+\[
+\begin{aligned}
+m\ddot{x} &= -c\dot{x} + 2m\omega\dot{y}, \\
+m\ddot{y} &= -c\dot{y} - 2m\omega\dot{x}.
+\end{aligned}
+\]
+引入复变量 $z = x + \mathrm{i}y$，将第一式加上第二式乘以 $\mathrm{i}$，得
+\[
+m\ddot{z} + (c + 2m\omega\mathrm{i})\dot{z} = 0.
+\]
+这是关于 $\dot{z}$ 的一阶常系数线性齐次微分方程，直接积分为
+\[
+\dot{z} = \dot{z}_0\,\mathrm{e}^{-\left(\frac{c}{m} + 2\omega\mathrm{i}\right)t} = (\dot{x}_0 + \mathrm{i}\dot{y}_0)\mathrm{e}^{-\frac{c}{m}t}(\cos 2\omega t - \mathrm{i}\sin 2\omega t).
+\]
+分离实部与虚部，得相对速度分量：
+\[
+\boxed{
+\begin{aligned}
+\dot{x}(t) &= \mathrm{e}^{-\frac{c}{m}t}(\dot{x}_0\cos 2\omega t + \dot{y}_0\sin 2\omega t), \\
+\dot{y}(t) &= \mathrm{e}^{-\frac{c}{m}t}(-\dot{x}_0\sin 2\omega t + \dot{y}_0\cos 2\omega t).
+\end{aligned}
+}
+\]
+
+(3) 对 $\dot{z}(t)$ 从 $0$ 到 $t$ 积分（设初始位置 $z_0 = x_0 + \mathrm{i}y_0$）：
+\[
+\begin{aligned}
+z(t) &= z_0 + \dot{z}_0\int_0^t \mathrm{e}^{-\left(\frac{c}{m} + 2\omega\mathrm{i}\right)t'}\dd t' \\
+     &= z_0 + \frac{\dot{z}_0}{\frac{c}{m} + 2\omega\mathrm{i}}\left[1 - \mathrm{e}^{-\left(\frac{c}{m} + 2\omega\mathrm{i}\right)t}\right] \\
+     &= z_0 + \frac{m(c - 2m\omega\mathrm{i})(\dot{x}_0 + \mathrm{i}\dot{y}_0)}{c^2 + 4m^2\omega^2}\left[1 - \mathrm{e}^{-\frac{c}{m}t}(\cos 2\omega t - \mathrm{i}\sin 2\omega t)\right].
+\end{aligned}
+\]
+令
+\[
+\alpha = \frac{m(c\dot{x}_0 + 2m\omega\dot{y}_0)}{c^2 + 4m^2\omega^2}, \qquad \beta = \frac{m(c\dot{y}_0 - 2m\omega\dot{x}_0)}{c^2 + 4m^2\omega^2},
+\]
+则 $\frac{\dot{z}_0}{\frac{c}{m} + 2\omega\mathrm{i}} = \alpha + \mathrm{i}\beta$。展开并分离实部与虚部，得
+\[
+\boxed{
+\begin{aligned}
+x(t) &= x_0 + \alpha - \mathrm{e}^{-\frac{c}{m}t}(\alpha\cos 2\omega t + \beta\sin 2\omega t), \\
+y(t) &= y_0 + \beta - \mathrm{e}^{-\frac{c}{m}t}(\beta\cos 2\omega t - \alpha\sin 2\omega t),
+\end{aligned}
+}
+\]
+其中 $\alpha = \frac{m(c\dot{x}_0 + 2m\omega\dot{y}_0)}{c^2 + 4m^2\omega^2}$，$\beta = \frac{m(c\dot{y}_0 - 2m\omega\dot{x}_0)}{c^2 + 4m^2\omega^2}$。
+
+\textbf{注：}原书 OCR 第 (3) 问中展开 $\mathrm{e}^{-2\omega\mathrm{i}t}$ 时误写为 $\cos 2\omega t + \mathrm{i}\sin 2\omega t$，且 $y(t)$ 末项漏写系数 $c$，此处已完整更正并验算（$t=0$ 时 $x=x_0, y=y_0, \dot{x}=\dot{x}_0, \dot{y}=\dot{y}_0$）。
+\end{solution}
+
+
+
+\begin{problem}{2.1.32}
+一个质点垂直上抛, 初速为 $v_{0}$ , 如空气阻力与速率的平方成正比, 证明: 回到初始位置时的速率为 $\frac{v_{0} v_{t}}{(v_{0}^{2} + v_{t}^{2})^{1/2}}$ , 其中 $v_{t}$ 是极限速率.
+\end{problem}
+\begin{solution}
+取抛出点为原点 $x = 0$，竖直向上为 $x$ 轴正向。设单位质量的空气阻力大小为 $kv^2$（$k > 0$）。
+
+向下运动时，重力与阻力相平衡时加速度为零，即达到极限速率 $v_t$：
+\[
+-g + kv_t^2 = 0 \implies k = \frac{g}{v_t^2}.
+\]
+
+\textbf{上升阶段：}阻力与重力均向下，运动方程为
+\[
+v\frac{\dd v}{\dd x} = -(g + kv^2) \implies \frac{\dd(v^2)}{g + kv^2} = -2\,\dd x.
+\]
+从 $x = 0, v = v_0$ 积分到最高点 $x = x_{\max}, v = 0$：
+\[
+\frac{1}{k}\ln\frac{g}{g + kv_0^2} = -2x_{\max}.
+\]
+
+\textbf{下落阶段：}阻力向上、重力向下，运动方程为
+\[
+v\frac{\dd v}{\dd x} = -(g - kv^2) \implies -\frac{\dd(v^2)}{g - kv^2} = 2\,\dd x.
+\]
+从最高点 $x = x_{\max}, v = 0$ 积分到回到原点 $x = 0$（速率为 $v$）：
+\[
+\frac{1}{k}\ln\frac{g - kv^2}{g} = -2x_{\max}.
+\]
+
+比较两式，得
+\[
+\frac{g - kv^2}{g} = \frac{g}{g + kv_0^2} \implies 1 - \frac{v^2}{v_t^2} = \frac{1}{1 + v_0^2/v_t^2}.
+\]
+整理得
+\[
+\frac{v^2}{v_t^2} = \frac{v_0^2}{v_0^2 + v_t^2} \implies v = \boxed{\frac{v_0 v_t}{(v_0^2 + v_t^2)^{1/2}}}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.33}
+两个质量均为 $m$ 的质点 $A$ 和 $B$ 连在一个劲度系数为 $k$ 的弹簧的两端. 开始两质点静放在光滑的水平面上, 弹簧处于原长, 然后沿 $AB$ 方向给 $B$ 以恒力 $ka$ . 求两质点的运动学方程.
+\end{problem}
+\begin{solution}
+取初始时 $A$ 的位置为 $x = 0$，设弹簧原长为 $l$，$t$ 时刻 $A$ 的坐标为 $x$，$B$ 相对其初始位置（$l$）的位移为 $y$（即 $B$ 的实际坐标为 $y + l$），则弹簧伸长量为 $y - x$。
+
+对质点 $A$、$B$ 分别列牛顿第二定律方程：
+\[
+\begin{aligned}
+m\ddot{x} &= k(y - x), \\
+m\ddot{y} &= ka - k(y - x).
+\end{aligned}
+\]
+两式相减得相对位移 $u = y - x$ 的微分方程：
+\[
+m\ddot{u} = ka - 2ku \implies \ddot{u} + \omega^2\left(u - \frac{a}{2}\right) = 0,
+\]
+其中 $\omega = \sqrt{\frac{2k}{m}}$。通解为 $u = \frac{a}{2} + C\cos(\omega t + \alpha)$。由初始条件 $t = 0$ 时 $u = 0, \dot{u} = 0$，得 $\alpha = 0, C = -\frac{a}{2}$，故
+\[
+y - x = \frac{a}{2}(1 - \cos\omega t).
+\]
+将其代入 $A$ 的运动方程：
+\[
+\ddot{x} = \frac{k}{m}\cdot\frac{a}{2}(1 - \cos\omega t) = \frac{1}{4}\omega^2 a(1 - \cos\omega t).
+\]
+结合初始条件 $t = 0$ 时 $\dot{x} = 0, x = 0$，对 $t$ 积分两次：
+\[
+\dot{x} = \frac{1}{4}\omega^2 a t - \frac{1}{4}\omega a\sin\omega t,
+\]
+\[
+x(t) = \frac{1}{8}\omega^2 a t^2 - \frac{1}{4}a(1 - \cos\omega t).
+\]
+再由 $y(t) = x(t) + \frac{1}{2}a(1 - \cos\omega t)$ 得 $B$ 的运动学方程：
+\[
+\boxed{
+\begin{aligned}
+x(t) &= \frac{1}{8}a\omega^2 t^2 - \frac{1}{4}a(1 - \cos\omega t), \\
+y(t) &= \frac{1}{8}a\omega^2 t^2 + \frac{1}{4}a(1 - \cos\omega t),
+\end{aligned}
+}
+\]
+其中 $\omega = \sqrt{\frac{2k}{m}}$（若取 $B$ 的实际坐标为 $x_B$，则 $x_B(t) = l + y(t)$）。
+\end{solution}
+
+
+
+\begin{problem}{2.1.34}
+质量为 $m$ 的质点在阻力等于 $mk(v^3 + a^2 v)$ 的介质中运动, 其中 $k$ 和 $a$ 均为常量, 初速度为 $v_0$ . 求其路程与时间的关系, 并由此导出 $k \to 0$ 时的关系来检验所得结果的正确性.
+\end{problem}
+\begin{solution}
+质点的运动微分方程为
+\[
+m\frac{\dd v}{\dd t} = -mk(v^3 + a^2 v) \implies \frac{\dd v}{v(v^2 + a^2)} = -k\,\dd t.
+\]
+对左端进行部分分式分解：
+\[
+\frac{1}{v(v^2 + a^2)} = \frac{1}{a^2}\left(\frac{1}{v} - \frac{v}{v^2 + a^2}\right).
+\]
+代入并从 $t = 0, v = v_0$ 积分到 $t, v$：
+\[
+\frac{1}{a^2}\left[\ln v - \frac{1}{2}\ln(v^2 + a^2)\right]_{v_0}^v = -kt \implies \ln\frac{v}{\sqrt{v^2 + a^2}} - \ln\frac{v_0}{\sqrt{v_0^2 + a^2}} = -ka^2 t.
+\]
+故
+\[
+\frac{v^2}{v^2 + a^2} = \frac{v_0^2}{v_0^2 + a^2}\mathrm{e}^{-2ka^2 t}.
+\]
+解出 $v(t)$：
+\[
+v(t) = \frac{av_0\mathrm{e}^{-ka^2 t}}{\sqrt{a^2 + v_0^2 - v_0^2\mathrm{e}^{-2ka^2 t}}}.
+\]
+对时间积分求路程 $s(t)$（令 $p = \frac{v_0\mathrm{e}^{-ka^2 t}}{\sqrt{v_0^2 + a^2}}$，则 $\dd p = -ka^2 p\,\dd t$）：
+\[
+\begin{aligned}
+s(t) &= \int_0^t v(t')\,\dd t' = -\frac{1}{ka}\int_{p(0)}^{p(t)} \frac{\dd p}{\sqrt{1 - p^2}} \\
+     &= \boxed{\frac{1}{ka}\left[\arcsin\left(\frac{v_0}{\sqrt{v_0^2 + a^2}}\right) - \arcsin\left(\frac{v_0\mathrm{e}^{-ka^2 t}}{\sqrt{v_0^2 + a^2}}\right)\right]}.
+\end{aligned}
+\]
+
+\textbf{检验 $k \to 0$ 的极限：}利用洛必达法则对 $k$ 求导：
+\[
+\begin{aligned}
+\lim_{k \to 0} s(t) &= \lim_{k \to 0} \frac{1}{a}\left[-\frac{1}{\sqrt{1 - \frac{v_0^2\mathrm{e}^{-2ka^2 t}}{v_0^2 + a^2}}}\cdot\frac{v_0}{\sqrt{v_0^2 + a^2}}\mathrm{e}^{-ka^2 t}(-a^2 t)\right] \\
+&= \frac{1}{a}\cdot\frac{\sqrt{v_0^2 + a^2}}{a}\cdot\frac{v_0}{\sqrt{v_0^2 + a^2}}\cdot a^2 t = \boxed{v_0 t},
+\end{aligned}
+\]
+与无阻力时的匀速直线运动一致。
+\end{solution}
+
+
+
+\begin{problem}{2.1.35}
+质量为 $m$ 的质点静止地连在一弹簧的端点，弹簧的劲度系数为 $k$ ，并悬挂在固定支点上。当 $t = 0$ 时，对质点施一向下的恒力 $F$ ，作用时间为 $t_0$ 。证明：当外力去掉后，质点由其平衡位置 $x = x_0$ 所做的位移为
+
+\[
+x - x _ {0} = \frac {F}{k} [ \cos \omega (t - t _ {0}) - \cos \omega t ]
+\]
+
+其中 $\omega^{2}=\frac{k}{m}.$
+\end{problem}
+\begin{solution}
+取竖直向下为 $x$ 轴正向，弹簧自然长度处为原点，则平衡位置为 $x_0 = \frac{mg}{k}$。记 $\omega = \sqrt{\frac{k}{m}}$。
+
+\textbf{阶段一（$0 \leqslant t \leqslant t_0$）：}外力 $F$ 作用期间，运动方程为
+\[
+m\ddot{x} = -kx + mg + F \implies \ddot{x} + \omega^2(x - x_0) = \frac{F}{m}.
+\]
+通解为 $x(t) = x_0 + \frac{F}{k} + A\cos(\omega t + \alpha)$。由初始条件 $t = 0$ 时 $x = x_0, \dot{x} = 0$，得 $\alpha = 0, A = -\frac{F}{k}$，故
+\[
+x(t) = x_0 + \frac{F}{k}(1 - \cos\omega t), \qquad \dot{x}(t) = \frac{F}{k}\omega\sin\omega t.
+\]
+在 $t = t_0$ 撤去外力瞬间：
+\[
+x(t_0) = x_0 + \frac{F}{k}(1 - \cos\omega t_0), \qquad \dot{x}(t_0) = \frac{F}{k}\omega\sin\omega t_0.
+\]
+
+\textbf{阶段二（$t \geqslant t_0$）：}撤去外力后，运动方程为
+\[
+\ddot{x} + \omega^2(x - x_0) = 0,
+\]
+其通解可写为
+\[
+x - x_0 = B\cos\omega t + C\sin\omega t.
+\]
+代入 $t = t_0$ 时的连续条件：
+\[
+\begin{aligned}
+B\cos\omega t_0 + C\sin\omega t_0 &= \frac{F}{k}(1 - \cos\omega t_0), \\
+-B\sin\omega t_0 + C\cos\omega t_0 &= \frac{F}{k}\sin\omega t_0.
+\end{aligned}
+\]
+将第一式乘以 $\sin\omega t_0$ 加第二式乘以 $\cos\omega t_0$，得
+\[
+C = \frac{F}{k}\sin\omega t_0.
+\]
+将第一式乘以 $\cos\omega t_0$ 减第二式乘以 $\sin\omega t_0$，得
+\[
+B = \frac{F}{k}(\cos\omega t_0 - 1).
+\]
+代回通解并利用余弦差角公式：
+\[
+x - x_0 = \frac{F}{k}(\cos\omega t_0\cos\omega t + \sin\omega t_0\sin\omega t - \cos\omega t) = \boxed{\frac{F}{k}[\cos\omega(t - t_0) - \cos\omega t]}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.36}
+空间内有均匀的电场和磁场, $E=Ei,B=B(\cos\alpha i+\sin\alpha j)$ ,$\alpha$为常量.具有质量为m、电量为q的粒子在坐标系原点以初速 $v_{0}=\dot{x}_{0}i+\dot{y}_{0}j+\dot{z}_{0}k$ 开始运动.若重力可忽略不计,求质点以后的运动.
+\end{problem}
+\begin{solution}
+由洛伦兹力方程 $m\ddot{\bm{r}} = q\bm{E} + q\bm{v}\times\bm{B}$，将 $\bm{E} = E\bm{i}$、$\bm{B} = B(\cos\alpha\,\bm{i} + \sin\alpha\,\bm{j})$、$\bm{v} = \dot{x}\bm{i} + \dot{y}\bm{j} + \dot{z}\bm{k}$ 代入，记 $\omega = \frac{qB}{m}$，写成分量方程：
+\[
+\begin{aligned}
+\ddot{x} &= \frac{qE}{m} - \omega\dot{z}\sin\alpha, \\
+\ddot{y} &= \omega\dot{z}\cos\alpha, \\
+\ddot{z} &= \omega(\dot{x}\sin\alpha - \dot{y}\cos\alpha).
+\end{aligned}
+\]
+初始条件为 $t = 0$ 时 $x = y = z = 0$，$\dot{x} = \dot{x}_0$，$\dot{y} = \dot{y}_0$，$\dot{z} = \dot{z}_0$。
+
+对第三式求导，并将前两式代入消去 $\ddot{x}, \ddot{y}$：
+\[
+\dddot{z} + \omega^2\dot{z} = \frac{q\omega E}{m}\sin\alpha.
+\]
+对 $t$ 积分一次（记 $\ddot{z}_0 = \omega(\dot{x}_0\sin\alpha - \dot{y}_0\cos\alpha)$）：
+\[
+\ddot{z} + \omega^2 z = \ddot{z}_0 + \frac{q\omega E}{m}t\sin\alpha.
+\]
+这是常系数二阶线性非齐次微分方程，其特解为 $z^* = \frac{\ddot{z}_0}{\omega^2} + \frac{E}{B}t\sin\alpha$。结合初始条件 $z(0) = 0, \dot{z}(0) = \dot{z}_0$，解得
+\[
+z(t) = A(\cos\omega t - 1) + C\sin\omega t + \frac{E}{B}t\sin\alpha,
+\]
+其中
+\[
+A = -\frac{\ddot{z}_0}{\omega^2} = -\frac{\dot{x}_0\sin\alpha - \dot{y}_0\cos\alpha}{\omega}, \qquad C = \frac{1}{\omega}\left(\dot{z}_0 - \frac{E}{B}\sin\alpha\right).
+\]
+将 $z(t)$ 代入第二个分量方程积分一次（利用 $y(0) = 0, \dot{y}(0) = \dot{y}_0$）：
+\[
+\dot{y}(t) = \dot{y}_0 + \omega\cos\alpha\left[A(\cos\omega t - 1) + C\sin\omega t + \frac{E}{B}t\sin\alpha\right],
+\]
+再积分一次得
+\[
+y(t) = \dot{y}_0 t + \cos\alpha\left[A\sin\omega t - C(\cos\omega t - 1) - A\omega t + \frac{qE}{2m}t^2\sin\alpha\right].
+\]
+当 $\sin\alpha \neq 0$ 时，将第三个分量方程直接积分一次得 $\dot{z} - \dot{z}_0 = \omega(x\sin\alpha - y\cos\alpha)$。注意到
+\[
+\frac{\dot{z} - \dot{z}_0}{\omega} = -A\sin\omega t + C(\cos\omega t - 1),
+\]
+代入并整理得
+\[
+\begin{aligned}
+x(t) &= y(t)\cot\alpha + \frac{\dot{z} - \dot{z}_0}{\omega\sin\alpha} \\
+     &= -\sin\alpha\left[A\sin\omega t - C(\cos\omega t - 1)\right] + \dot{y}_0 t\cot\alpha - A\omega t\cos\alpha\cot\alpha + \frac{qE}{2m}t^2\cos^2\alpha.
+\end{aligned}
+\]
+（特例：当 $\sin\alpha = 0$ 时，$\bm{B} \parallel \bm{E}$，粒子在 $x$ 方向做匀加速直线运动 $x = \dot{x}_0 t + \frac{qE}{2m}t^2$，在 $yz$ 平面内做匀速率圆周运动。）
+
+综上所述，运动规律为（$\sin\alpha \neq 0$ 时）：
+\[
+\boxed{
+\begin{aligned}
+x(t) &= -\sin\alpha\left[A\sin\omega t - C(\cos\omega t - 1)\right] + \dot{y}_0 t\cot\alpha - A\omega t\cos\alpha\cot\alpha + \frac{qE}{2m}t^2\cos^2\alpha, \\
+y(t) &= \dot{y}_0 t + \cos\alpha\left[A\sin\omega t - C(\cos\omega t - 1) - A\omega t + \frac{qE}{2m}t^2\sin\alpha\right], \\
+z(t) &= A(\cos\omega t - 1) + C\sin\omega t + \frac{E}{B}t\sin\alpha,
+\end{aligned}
+}
+\]
+其中 $\omega = \frac{qB}{m}$，$A = -\frac{\dot{x}_0\sin\alpha - \dot{y}_0\cos\alpha}{\omega}$，$C = \frac{1}{\omega}\left(\dot{z}_0 - \frac{E}{B}\sin\alpha\right)$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.37}
+具有质量 m 和电量 q 的质点, 以速度 $V_{0}$ 垂直于电场方向进入按 E = $E_{0}\cos\omega t$ 规律变化的均匀电场, 若质点还受到一个跟速度一次幂成比例的阻力 R = -$\gamma$v, $\gamma$ 为正值常量. 求质点的运动(不计重力的作用).
+\end{problem}
+\begin{solution}
+取进入点为坐标原点，$V_0$ 方向为 $x$ 轴正向，$E_0$ 方向为 $y$ 轴正向。运动微分方程为
+\[
+\begin{aligned}
+m\ddot{x} &= -\gamma\dot{x}, \\
+m\ddot{y} &= -\gamma\dot{y} + qE_0\cos\omega t,
+\end{aligned}
+\]
+初始条件：$t = 0$ 时 $x = y = 0$，$\dot{x} = V_0$，$\dot{y} = 0$。
+
+\textbf{求 $x(t)$：}将第一式积分一次得 $m\dot{x} = -\gamma x + mV_0$。这是一阶常系数线性非齐次方程，特解为 $x^* = \frac{mV_0}{\gamma}$，齐次通解为 $c\,\mathrm{e}^{-\frac{\gamma}{m}t}$。由 $x(0) = 0$ 定出 $c = -\frac{mV_0}{\gamma}$，故
+\[
+x(t) = \frac{mV_0}{\gamma}\left(1 - \mathrm{e}^{-\frac{\gamma}{m}t}\right).
+\]
+
+\textbf{求 $y(t)$：}将第二式积分一次得
+\[
+m\dot{y} + \gamma y = \frac{qE_0}{\omega}\sin\omega t.
+\]
+设特解 $y^* = c_1\cos\omega t + c_2\sin\omega t$，代入并比较 $\cos\omega t$ 和 $\sin\omega t$ 的系数：
+\[
+\begin{aligned}
+m\omega c_2 + \gamma c_1 &= 0, \\
+-m\omega c_1 + \gamma c_2 &= \frac{qE_0}{\omega}.
+\end{aligned}
+\]
+解得
+\[
+c_1 = -\frac{mqE_0}{m^2\omega^2 + \gamma^2}, \qquad c_2 = \frac{\gamma qE_0}{\omega(m^2\omega^2 + \gamma^2)}.
+\]
+通解为 $y(t) = c'\mathrm{e}^{-\frac{\gamma}{m}t} + y^*(t)$。由 $y(0) = 0$ 得 $c' = -c_1 = \frac{mqE_0}{m^2\omega^2 + \gamma^2}$。
+
+因此质点的运动方程为
+\[
+\boxed{
+\begin{aligned}
+x(t) &= \frac{mV_0}{\gamma}\left(1 - \mathrm{e}^{-\frac{\gamma}{m}t}\right), \\
+y(t) &= \frac{mqE_0}{m^2\omega^2 + \gamma^2}\left(\mathrm{e}^{-\frac{\gamma}{m}t} - \cos\omega t + \frac{\gamma}{m\omega}\sin\omega t\right).
+\end{aligned}
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.38}
+一长度为 L 的水平封闭圆管绕其一端的竖直轴以恒定的角速度 $\omega$ 旋转，管内装有密度为 $\rho_{0}$ 的液体及一截面半径略小于管内径的长为 l、密度为 $\rho(\rho > \rho_{0})$ 的小圆柱体。开始时，小圆柱体紧靠轴并相对于圆管静止。问经多长时间小圆柱体到达管的另一端。
+\end{problem}
+\begin{solution}
+取随圆管转动的参考系，沿管轴线为 $x$ 轴，转轴处为 $x = 0$。设圆管横截面积为 $S$。
+
+先求管内液体在旋转时的压强分布 $p(x)$。取 $x$ 至 $x + \dd x$ 的液体微元，其受到的惯性离轴力与两侧液体压力差平衡：
+\[
+pS + \rho_0 S\,\dd x\cdot\omega^2 x - (p + \dd p)S = 0 \implies \dd p = \rho_0\omega^2 x\,\dd x.
+\]
+积分（令 $p(0) = p_0$，常数 $p_0$ 在压力差中抵消）得
+\[
+p(x) = p_0 + \frac{1}{2}\rho_0\omega^2 x^2.
+\]
+
+再考察左端位于 $x$、右端位于 $x + l$ 的小圆柱体（质量 $m = \rho lS$）。它沿管向外的惯性离轴力合力为
+\[
+F_{\mathrm{cf}} = \int_x^{x+l} \rho S\omega^2 x'\,\dd x' = \frac{1}{2}\rho\omega^2 Sl(2x + l).
+\]
+两端受到的液体压力合力（向外为正）为
+\[
+F_p = [p(x) - p(x + l)]S = -\frac{1}{2}\rho_0\omega^2 Sl(2x + l).
+\]
+因此小圆柱体的运动微分方程为
+\[
+\rho lS\,\ddot{x} = \frac{1}{2}(\rho - \rho_0)\omega^2 Sl(2x + l) \implies \ddot{x} = \frac{\rho - \rho_0}{2\rho}\omega^2(2x + l).
+\]
+利用 $\ddot{x} = \dot{x}\frac{\dd\dot{x}}{\dd x}$ 并按初始条件 $x = 0$ 时 $\dot{x} = 0$ 积分：
+\[
+\dot{x}^2 = \frac{\rho - \rho_0}{\rho}\omega^2(x^2 + lx) = \frac{\rho - \rho_0}{\rho}\omega^2\left[\left(x + \frac{l}{2}\right)^2 - \left(\frac{l}{2}\right)^2\right].
+\]
+小圆柱体从 $x = 0$ 运动到右端贴近管尾（$x = L - l$）所需时间为
+\[
+\begin{aligned}
+t &= \frac{1}{\omega}\sqrt{\frac{\rho}{\rho - \rho_0}}\int_0^{L-l} \frac{\dd x}{\sqrt{\left(x + \frac{l}{2}\right)^2 - \left(\frac{l}{2}\right)^2}} \\
+  &= \frac{1}{\omega}\sqrt{\frac{\rho}{\rho - \rho_0}}\left[\ln\left(x + \frac{l}{2} + \sqrt{x^2 + lx}\right)\right]_0^{L-l} \\
+  &= \boxed{\frac{1}{\omega}\sqrt{\frac{\rho}{\rho - \rho_0}}\ln\left[\frac{2L}{l} - 1 + \frac{2}{l}\sqrt{L(L - l)}\right]}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.39}
+一个质点以初始速率 $v_{0}$ 、仰角 $\alpha$ 抛出，若空气阻力与速率的平方成正比，比例系数为 $mk, m$ 为质点的质量。证明：
+
+(1) 运动微分方程可以写成
+
+\[
+\ddot {x} = - k \dot {x} \dot {s}, \quad \ddot {y} = - k \dot {y} \dot {s} - g
+\]
+
+其中 x 轴沿水平方向，y 轴竖直向上， $\dot{s}^{2}=\dot{x}^{2}+\dot{y}^{2}$ ;
+
+(2) 轨道微分方程可写为
+
+\[
+\frac {\mathrm{d} ^ {2} y}{\mathrm{d} x ^ {2}} = - g \mathrm{e} ^ {2 k s} / (v _ {0} \cos \alpha) ^ {2}
+\]
+
+其中 s 是自抛射点沿轨道经过的路程；
+
+(3) 忽略空气阻力时,积分上述轨道微分方程,可得抛物线形式的轨道.
+\end{problem}
+\begin{solution}
+(1) 设质点速度大小为 $v = \dot{s} = \sqrt{\dot{x}^2 + \dot{y}^2}$。空气阻力大小为 $mkv^2$，方向与速度相反，故其分量分别为 $-mkv^2\frac{\dot{x}}{v} = -mk\dot{x}\dot{s}$ 和 $-mkv^2\frac{\dot{y}}{v} = -mk\dot{y}\dot{s}$。由牛顿第二定律得
+\[
+m\ddot{x} = -mk\dot{x}\dot{s}, \qquad m\ddot{y} = -mk\dot{y}\dot{s} - mg.
+\]
+约去 $m$ 即得
+\[
+\boxed{\ddot{x} = -k\dot{x}\dot{s}, \qquad \ddot{y} = -k\dot{y}\dot{s} - g.}
+\]
+
+(2) 由链式法则 $\dot{y} = \frac{\dd y}{\dd x}\dot{x}$，对时间再求导得
+\[
+\ddot{y} = \ddot{x}\frac{\dd y}{\dd x} + \dot{x}^2\frac{\dd^2 y}{\dd x^2}.
+\]
+代入 (1) 中两式：
+\[
+-k\dot{x}\dot{s}\frac{\dd y}{\dd x} + \dot{x}^2\frac{\dd^2 y}{\dd x^2} = -k\dot{y}\dot{s} - g.
+\]
+注意到 $\dot{x}\frac{\dd y}{\dd x} = \dot{y}$，含阻力项恰好抵消，得
+\[
+\dot{x}^2\frac{\dd^2 y}{\dd x^2} = -g.
+\]
+另一方面，第一式可改写为 $\dot{x}\frac{\dd\dot{x}}{\dd x} = -k\dot{x}\frac{\dd s}{\dd x}\dot{x}$，即
+\[
+\frac{\dd\dot{x}}{\dot{x}} = -k\,\dd s.
+\]
+按初始条件 $s = 0$ 时 $\dot{x} = v_0\cos\alpha$ 积分，得
+\[
+\dot{x} = v_0\cos\alpha\,\mathrm{e}^{-ks} \implies \dot{x}^2 = (v_0\cos\alpha)^2\mathrm{e}^{-2ks}.
+\]
+代入 $\dot{x}^2\frac{\dd^2 y}{\dd x^2} = -g$，即得轨道微分方程：
+\[
+\boxed{\frac{\dd^2 y}{\dd x^2} = -\frac{g\,\mathrm{e}^{2ks}}{(v_0\cos\alpha)^2}.}
+\]
+
+(3) 忽略空气阻力即令 $k = 0$，方程化为
+\[
+\frac{\dd^2 y}{\dd x^2} = -\frac{g}{(v_0\cos\alpha)^2}.
+\]
+按初始条件 $x = 0$ 时 $\frac{\dd y}{\dd x} = \tan\alpha$、$y = 0$ 逐次积分两次，得
+\[
+\frac{\dd y}{\dd x} = -\frac{g}{(v_0\cos\alpha)^2}x + \tan\alpha,
+\]
+\[
+y = -\frac{g}{2(v_0\cos\alpha)^2}x^2 + x\tan\alpha = -\frac{g}{2(v_0\cos\alpha)^2}\left(x - \frac{v_0^2\sin 2\alpha}{2g}\right)^2 + \frac{v_0^2\sin^2\alpha}{2g}.
+\]
+这是一个开口向下的标准抛物线方程。
+
+\textbf{注：}原书 OCR 第 (3) 问末行将顶点纵坐标 $\frac{v_0^2\sin^2\alpha}{2g}$ 误印为 $\frac{1}{2}v_0^2 g\sin^2\alpha$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.40}
+有一光滑旋转抛物面,其方程为
+
+\[
+z = - \frac {1}{2} (x ^ {2} + y ^ {2})
+\]
+
+z 轴竖直向上. 在其顶点有一质量为 m 的小物体, 受到微小扰动后自静止开始下滑. 求抛
+
+物面对物体的作用力(取质点运动平面为 $xz$ 平面.)
+\end{problem}
+\begin{solution}
+在 $xz$ 平面内，抛物面截线方程为 $z = -\frac{1}{2}x^2$。设物体下滑时速率为 $v$，轨道切线与水平方向（$+x$ 轴）夹角为 $\theta$，抛物面对物体的支持力大小为 $N$（沿外法线方向指向右上方）。
+
+在自然坐标系中，切向与法向运动方程为
+\[
+\begin{aligned}
+m\frac{\dd v}{\dd t} &= mg\sin\theta, \\
+m\frac{v^2}{\rho} &= mg\cos\theta - N.
+\end{aligned}
+\]
+由 $\frac{\dd v}{\dd t} = v\frac{\dd v}{\dd s}$ 和 $\sin\theta = -\frac{\dd z}{\dd s}$，切向方程化为
+\[
+v\,\dd v = -g\,\dd z.
+\]
+从顶点 $z = 0, v = 0$ 积分得
+\[
+v^2 = -2gz = gx^2.
+\]
+又由曲线 $z = -\frac{1}{2}x^2$ 有 $z' = -x$、$z'' = -1$，故曲率半径和 $\cos\theta$ 为
+\[
+\rho = \frac{(1 + z'^2)^{3/2}}{|z''|} = (1 + x^2)^{3/2}, \qquad \cos\theta = \frac{1}{\sqrt{1 + \tan^2\theta}} = \frac{1}{\sqrt{1 + x^2}}.
+\]
+代入法向方程得
+\[
+N = mg\cos\theta - \frac{mv^2}{\rho} = \frac{mg}{(1 + x^2)^{1/2}} - \frac{mgx^2}{(1 + x^2)^{3/2}} = \boxed{\frac{mg}{(1 + x^2)^{3/2}}}.
+\]
+由于对所有 $x$ 均有 $N > 0$，小物体始终不会脱离该抛物面。
+\end{solution}
+
+
+
+\begin{problem}{2.1.41}
+一个 $3:4:5$ 的斜面固连在一转盘上, 如图 2.28 所示, 一木块静止在斜面上, 斜面和木块之间的静摩擦因数 $\mu_{s} = \frac{1}{4}$ . 求此木块能保持在离转盘中心的水平距离为 $40\mathrm{cm}$ 处相对转盘不动的最小转动角速度 $\omega$ .
+\begin{center}
+\input{figures/chapter2/fig_2_1_41_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由题图，$3:4:5$ 斜面的倾角 $\theta$ 满足 $\sin\theta = \frac{3}{5} = 0.6$、$\cos\theta = \frac{4}{5} = 0.8$。
+
+取随转盘转动的参考系。木块受重力 $mg$、支持力 $N$、静摩擦力 $f$ 及水平向外的惯性离轴力 $m\omega^2 r$（$r = 0.40\,\mathrm{m}$）。求最小角速度 $\omega$ 时，木块有沿斜面下滑的趋势，故最大静摩擦力 $f = \mu_s N$ 沿斜面向上。
+
+沿斜面方向与垂直于斜面方向列平衡方程：
+\[
+\begin{aligned}
+mg\sin\theta - m\omega^2 r\cos\theta - \mu_s N &= 0, \\
+N - mg\cos\theta - m\omega^2 r\sin\theta &= 0.
+\end{aligned}
+\]
+由第二式得 $N = m(g\cos\theta + \omega^2 r\sin\theta)$，代入第一式并解出 $\omega$：
+\[
+\omega = \sqrt{\frac{\sin\theta - \mu_s\cos\theta}{\cos\theta + \mu_s\sin\theta}\cdot\frac{g}{r}}.
+\]
+代入 $\sin\theta = 0.6$、$\cos\theta = 0.8$、$\mu_s = \frac{1}{4}$、$g = 9.8\,\mathrm{m/s^2}$、$r = 0.40\,\mathrm{m}$：
+\[
+\omega = \sqrt{\frac{0.6 - \frac{1}{4}\times 0.8}{0.8 + \frac{1}{4}\times 0.6}\times\frac{9.8}{0.40}} = \sqrt{\frac{0.4}{0.95}\times 24.5} \approx \boxed{3.21\,\mathrm{rad/s}}.
+\]
+
+\textbf{注：}原书 OCR 分母中误将 $\mu_s\sin\theta = \frac{1}{4}\times 0.6$ 写成 $\frac{1}{4}\times 0.4$，得出 $3.3\,\mathrm{rad/s}$；按正确数值应为 $3.21\,\mathrm{rad/s}$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.42}
+一水平转盘由静止开始启动，并以匀角加速度 $0.04\pi \mathrm{rad} / \mathrm{s}^2$ 加速。一小孩坐在离转盘 $6\mathrm{m}$ 远的椅子上，手中握着一个 $2\mathrm{kg}$ 的球。求转盘启动5s后那一瞬间，小孩为握住球必须施以的力的大小和方向。
+\end{problem}
+\begin{solution}
+取固连于转盘的直角坐标系 $Oxyz$：原点在转轴中心，$z$ 轴竖直向上（沿角加速度 $\dot{\bm{\omega}}$ 方向），$x$ 轴沿转轴指向球的位置。
+
+在 $t = 5\,\mathrm{s}$ 时：
+\[
+\dot{\bm{\omega}} = 0.04\pi\,\bm{k}\;\mathrm{rad/s^2}, \qquad \bm{\omega} = \dot{\bm{\omega}}t = 0.2\pi\,\bm{k}\;\mathrm{rad/s}, \qquad \bm{r} = 6\,\bm{i}\;\mathrm{m}.
+\]
+在转动参考系中，球相对静止（$\bm{v}' = \bm{0}, \bm{a}' = \bm{0}$），受力平衡方程为
+\[
+\bm{f} + m\bm{g} + m\omega^2\bm{r} - m\dot{\bm{\omega}}\times\bm{r} = \bm{0},
+\]
+其中 $\bm{f}$ 为小孩施于球的力，$m = 2\,\mathrm{kg}$，$\bm{g} = -9.8\,\bm{k}\;\mathrm{m/s^2}$。计算各项：
+\[
+\begin{aligned}
+m\bm{g} &= -19.6\,\bm{k}\;\mathrm{N}, \\
+m\omega^2\bm{r} &= 2\times(0.2\pi)^2\times 6\,\bm{i} \approx 4.74\,\bm{i}\;\mathrm{N}, \\
+-m\dot{\bm{\omega}}\times\bm{r} &= -2\times(0.04\pi\,\bm{k})\times(6\,\bm{i}) = -0.48\pi\,\bm{j} \approx -1.51\,\bm{j}\;\mathrm{N}.
+\end{aligned}
+\]
+解得小孩施于球的力为
+\[
+\bm{f} = \boxed{-4.74\,\bm{i} + 1.51\,\bm{j} + 19.6\,\bm{k}\;\mathrm{(N)}}.
+\]
+力的大小为
+\[
+|\bm{f}| = \sqrt{(-4.74)^2 + 1.51^2 + 19.6^2}\,\mathrm{N} \approx \boxed{20.2\,\mathrm{N}},
+\]
+其方向余弦分别为 $\cos\alpha \approx -0.235$（指向转轴内侧），$\cos\beta \approx 0.075$（沿切向），$\cos\gamma \approx 0.970$（竖直向上）。
+\end{solution}
+
+
+
+\begin{problem}{2.1.43}
+一个在竖直平面内半径为 $a$ 的圆环，以角速度 $\omega$ 绕其竖直直径旋转。一质量为 $m$ 的小球在环上无摩擦地滑动，如图2.30所示。
+
+(1) 在什么特殊条件下, 小球在 $\theta=0$ 处是稳定平衡?
+
+(2) 当 $\omega$ 为何值时, 小球可处于另一稳定平衡位置, 求出这时的 $\theta$ 值.
+\begin{center}
+\input{figures/chapter2/fig_2_1_43_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取随圆环转动的参考系。小球沿圆环切线方向受重力分量 $-mg\sin\theta$ 与惯性离轴力分量 $ma\omega^2\sin\theta\cos\theta$，故运动微分方程为
+\[
+ma\ddot{\theta} = -mg\sin\theta + ma\omega^2\sin\theta\cos\theta \implies \ddot{\theta} = \left(\omega^2\cos\theta - \frac{g}{a}\right)\sin\theta.
+\]
+
+(1) 在 $\theta = 0$ 附近做微小扰动，取 $\sin\theta \approx \theta$、$\cos\theta \approx 1$，线性化方程为
+\[
+\ddot{\theta} + \left(\frac{g}{a} - \omega^2\right)\theta = 0.
+\]
+当 $\frac{g}{a} - \omega^2 > 0$（即 $\omega < \sqrt{\frac{g}{a}}$）时，恢复力指向 $\theta = 0$，小球做简谐小振动，$\theta = 0$ 为稳定平衡位置。
+
+当 $\omega = \sqrt{\frac{g}{a}}$ 时，需保留更高阶小量 $\cos\theta \approx 1 - \frac{1}{2}\theta^2$，方程化为
+\[
+\ddot{\theta} \approx -\frac{1}{2}\omega^2\theta^3 = -\frac{g}{2a}\theta^3.
+\]
+可见 $\theta > 0$ 时 $\ddot{\theta} < 0$，$\theta < 0$ 时 $\ddot{\theta} > 0$，合力仍指向 $\theta = 0$，故 $\theta = 0$ 仍为稳定平衡位置。
+
+综上，小球在 $\theta = 0$ 处稳定平衡的条件是 $\boxed{\omega \leqslant \sqrt{\frac{g}{a}}}$。
+
+(2) 令 $\ddot{\theta} = 0$，除 $\sin\theta = 0$ 外，另一平衡位置满足
+\[
+\cos\theta_0 = \frac{g}{a\omega^2}.
+\]
+该解存在（且 $\theta_0 \neq 0$）的条件是 $\frac{g}{a\omega^2} < 1$，即 $\boxed{\omega > \sqrt{\frac{g}{a}}}$，此时
+\[
+\theta_0 = \boxed{\arccos\left(\frac{g}{a\omega^2}\right)} \quad (\text{由对称性，另一侧为 } -\theta_0).
+\]
+验证其稳定性：令 $\theta = \theta_0 + \varphi$（$|\varphi| \ll 1$），将 $\ddot{\theta}$ 在 $\theta_0$ 处泰勒展开至一阶：
+\[
+\ddot{\varphi} \approx \left(-\omega^2\sin^2\theta_0\right)\varphi = -\omega^2\left(1 - \frac{g^2}{a^2\omega^4}\right)\varphi.
+\]
+因为 $\omega > \sqrt{\frac{g}{a}}$，有 $\omega^2\left(1 - \frac{g^2}{a^2\omega^4}\right) > 0$，故 $\theta_0 = \pm\arccos\left(\frac{g}{a\omega^2}\right)$ 为稳定平衡位置（而此时 $\theta = 0$ 变为不稳定平衡位置）。
+\end{solution}
+
+
+
+\begin{problem}{2.1.44}
+一光滑的水平圆盘以角速度 $\omega$ 绕通过盘心的垂直轴转动. 在圆盘上位于离盘心距离 $R$ 的人给质量为 $m$ 的光滑硬币（忽略大小）朝向盘心方向的推力，使硬币得到相对于圆盘的初速度 $v$ . 证明：在圆盘上的人看来，在一段时间内 $[( \omega t)^2$ 可以忽略]运动是一条抛物线，给出这条抛物线的方程.
+\end{problem}
+\begin{solution}
+取固连于圆盘的直角坐标系 $Oxy$：原点在盘心，$z$ 轴沿角速度 $\bm{\omega}$ 方向竖直向上，$x$ 轴沿初始时刻硬币位置方向。
+
+硬币在水平方向不受真实力，在转动参考系中仅受惯性离轴力和科里奥利力：
+\[
+m\ddot{\bm{r}} = m\omega^2\bm{r} - 2m\bm{\omega}\times\dot{\bm{r}}.
+\]
+写成分量方程：
+\[
+\begin{aligned}
+\ddot{x} &= \omega^2 x + 2\omega\dot{y}, \\
+\ddot{y} &= \omega^2 y - 2\omega\dot{x}.
+\end{aligned}
+\]
+初始条件：$t = 0$ 时 $x = R, y = 0, \dot{x} = -v, \dot{y} = 0$。
+
+引入复变量 $z = x + \mathrm{i}y$，将第一式加上第二式乘以 $\mathrm{i}$：
+\[
+\ddot{z} + 2\omega\mathrm{i}\dot{z} - \omega^2 z = 0.
+\]
+特征方程 $(r + \omega\mathrm{i})^2 = 0$ 有重根 $r = -\omega\mathrm{i}$，故通解为
+\[
+z(t) = (c_1 + c_2 t)\mathrm{e}^{-\mathrm{i}\omega t}.
+\]
+由初始条件 $z(0) = R$、$\dot{z}(0) = -v$，定出 $c_1 = R$、$c_2 = -v + \mathrm{i}R\omega$，即
+\[
+z(t) = [R - vt + \mathrm{i}R\omega t]\mathrm{e}^{-\mathrm{i}\omega t}.
+\]
+展开实部与虚部：
+\[
+\begin{aligned}
+x(t) &= (R - vt)\cos\omega t + R\omega t\sin\omega t, \\
+y(t) &= -(R - vt)\sin\omega t + R\omega t\cos\omega t.
+\end{aligned}
+\]
+（检验：这等价于硬币在惯性系做匀速直线运动 $Z(t) = R + (-v + \mathrm{i}R\omega)t$ 后再乘 $\mathrm{e}^{-\mathrm{i}\omega t}$ 变换到转盘系。）
+
+当 $(\omega t)^2 \ll 1$ 时，取 $\cos\omega t \approx 1$、$\sin\omega t \approx \omega t$，并略去 $(\omega t)^2$ 及更高阶小量：
+\[
+\begin{aligned}
+x(t) &\approx R - vt, \\
+y(t) &\approx -(R - vt)\omega t + R\omega t = v\omega t^2.
+\end{aligned}
+\]
+消去时间参数 $t = \frac{R - x}{v}$，得轨道方程：
+\[
+\boxed{y = \frac{\omega}{v}(x - R)^2},
+\]
+这是一条抛物线。证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.45}
+卫星绕地球做圆轨道运动,卫星内的宇航员将一个小物体放在卫星质心和地心连线上离卫星质心 $\Delta r$ 处然后释放.求在卫星参考系中宇航员所看到的释放后物体的运动(设卫星像月球那样朝向地球的部分始终朝向地球).
+\end{problem}
+\begin{solution}
+取固连于卫星的坐标系 $Oxyz$：原点 $O$ 在卫星质心，$y$ 轴指向地心，$x$ 轴指向卫星运动方向，则角速度 $\bm{\omega} = \omega\bm{k}$（由卫星绕地公转角速度决定，满足 $\frac{GM}{R^3} = \omega^2$，$R$ 为轨道半径，$M$ 为地球质量）。
+
+在卫星参考系中，释放的小物体（质量 $m$）受四个力：
+\begin{enumerate}
+\item 地球引力 $\bm{F}_1 = \frac{GMm}{|\bm{R} - \bm{r}|^3}(\bm{R} - \bm{r})$，其中 $\bm{R} = R\bm{j}$，$\bm{r} = x\bm{i} + y\bm{j}$；
+\item 平动惯性力 $\bm{F}_2 = -\frac{GMm}{R^2}\bm{j} = -m\omega^2 R\bm{j}$；
+\item 惯性离轴力 $\bm{F}_3 = m\omega^2\bm{r} = m\omega^2(x\bm{i} + y\bm{j})$；
+\item 科里奥利力 $\bm{F}_4 = -2m\bm{\omega}\times\dot{\bm{r}} = 2m\omega(\dot{y}\bm{i} - \dot{x}\bm{j})$。
+\end{enumerate}
+
+对于 $|\bm{r}| \ll R$，将 $\bm{F}_1$ 展开至一阶小量：
+\[
+\begin{aligned}
+\bm{F}_1 &= \frac{GMm}{R^3}\left(1 - \frac{2y}{R} + \frac{r^2}{R^2}\right)^{-3/2}[(R - y)\bm{j} - x\bm{i}] \\
+         &\approx m\omega^2\left(1 + \frac{3y}{R}\right)[(R - y)\bm{j} - x\bm{i}] \\
+         &\approx m\omega^2[(R + 2y)\bm{j} - x\bm{i}].
+\end{aligned}
+\]
+将四个力相加（注意 $\bm{F}_1$ 中 $-m\omega^2 x\bm{i}$ 与 $\bm{F}_3$ 中 $+m\omega^2 x\bm{i}$ 抵消，$m\omega^2 R\bm{j}$ 与 $\bm{F}_2$ 抵消）：
+\[
+m\ddot{\bm{r}} = 2m\omega\dot{y}\bm{i} + (3m\omega^2 y - 2m\omega\dot{x})\bm{j}.
+\]
+写成分量方程（希尔/克洛希-威尔特希尔方程）：
+\[
+\begin{aligned}
+\ddot{x} &= 2\omega\dot{y}, \\
+\ddot{y} &= 3\omega^2 y - 2\omega\dot{x}.
+\end{aligned}
+\]
+初始条件：$t = 0$ 时 $x = 0, y = \Delta r, \dot{x} = 0, \dot{y} = 0$。
+
+积分第一式并代入初始条件得
+\[
+\dot{x} = 2\omega(y - \Delta r).
+\]
+代入第二式得
+\[
+\ddot{y} + \omega^2 y = 4\omega^2\Delta r.
+\]
+结合 $y(0) = \Delta r, \dot{y}(0) = 0$，解得
+\[
+y(t) = 4\Delta r - 3\Delta r\cos\omega t = \Delta r(4 - 3\cos\omega t).
+\]
+代回 $\dot{x}$ 的表达式得 $\dot{x} = 6\omega\Delta r(1 - \cos\omega t)$，结合 $x(0) = 0$ 积分得
+\[
+x(t) = 6\Delta r(\omega t - \sin\omega t).
+\]
+
+因此，物体在卫星参考系中的运动方程为
+\[
+\boxed{
+\begin{aligned}
+x(t) &= 6\Delta r(\omega t - \sin\omega t), \\
+y(t) &= \Delta r(4 - 3\cos\omega t).
+\end{aligned}
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.46}
+一质量为 $m$ 的质点用原长为 $l$ 、劲度系数为 $k$ 的弹簧挂起来， $t = 0$ 时，弹簧上端的支撑点开始上下按正弦函数做振动，振动的振幅为 $A$ ，角频率为 $\omega (\omega \neq \sqrt{k / m})$ 。求质点的运动。
+\end{problem}
+\begin{solution}
+设支撑点相对于固定参考系的竖直向下位移为 $x_s(t) = -A\sin\omega t$（向上起振），其加速度为 $\ddot{x}_s = A\omega^2\sin\omega t$。
+
+取固连于支撑点、竖直向下的 $x$ 轴为非惯性参考系。质点受到向上的弹性力 $-k(x - l)$、向下的重力 $mg$ 及惯性力 $-m\ddot{x}_s = -mA\omega^2\sin\omega t$。运动微分方程为
+\[
+m\ddot{x} = -k(x - l) + mg - mA\omega^2\sin\omega t.
+\]
+令 $y = x - \left(l + \frac{mg}{k}\right)$（即相对静平衡位置的位移），记 $\omega_0 = \sqrt{\frac{k}{m}}$，方程化为
+\[
+\ddot{y} + \omega_0^2 y = -A\omega^2\sin\omega t.
+\]
+$t = 0$ 瞬间质点在惯性系静止且处于静平衡位置，故在支撑点非惯性系中的初始条件为
+\[
+y(0) = 0, \qquad \dot{y}(0) = -\dot{x}_s(0) = \omega A.
+\]
+（$\omega \neq \omega_0$）非齐次方程的特解为 $y^* = \frac{A\omega^2}{\omega^2 - \omega_0^2}\sin\omega t$，故通解为
+\[
+y(t) = \frac{A\omega^2}{\omega^2 - \omega_0^2}\sin\omega t + c_1\sin\omega_0 t + c_2\cos\omega_0 t.
+\]
+代入初始条件：$y(0) = 0 \implies c_2 = 0$；
+\[
+\dot{y}(0) = \frac{A\omega^3}{\omega^2 - \omega_0^2} + c_1\omega_0 = \omega A \implies c_1 = -\frac{A\omega\omega_0}{\omega^2 - \omega_0^2}.
+\]
+因此质点相对支撑点的运动方程为
+\[
+\boxed{x(t) = l + \frac{mg}{k} + \frac{A\omega^2}{\omega^2 - \omega_0^2}\left(\sin\omega t - \frac{\omega_0}{\omega}\sin\omega_0 t\right)}, \qquad \omega_0 = \sqrt{\frac{k}{m}}.
+\]
+
+\textbf{注：}核验初速度：上式求导在 $t = 0$ 处为 $\frac{A\omega^2}{\omega^2 - \omega_0^2}(\omega - \omega_0^2/\omega) = \frac{A\omega(\omega^2 - \omega_0^2)}{\omega^2 - \omega_0^2} = \omega A$，完全准确！（原书 OCR 在 $\sin\omega_0 t$ 前误将 $\frac{\omega_0}{\omega}$ 写成 $\frac{\omega}{\omega_0}$；若改为支撑点在惯性系中的绝对坐标 $X(t) = x(t) - A\sin\omega t$，则绝对初速度为 $0$。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.47}
+一块光滑的水平板绕过板上一点的竖直轴做恒定角速度为 $\omega$ 的转动. 一质点用一根原长为零、劲度系数为 $k$ 的弹簧连接于轴与平板的交点. 若取开始时质点与交点 (取为坐标系原点) 的连线为 $x$ 轴, $z$ 轴沿 $\omega$ 的方向, 质点开始在 $(a,0)$ 处以 $(0,v_0)$ 的速度运动, 求质点的运动学方程 $x(t), y(t)$ .
+\end{problem}
+\begin{solution}
+取固连于水平板的直角坐标系 $Oxy$，$z$ 轴沿角速度 $\bm{\omega}$ 方向竖直向上。在转动参考系中，质点运动方程为
+\[
+m\ddot{\bm{r}} = -k\bm{r} + m\omega^2\bm{r} - 2m\bm{\omega}\times\dot{\bm{r}}.
+\]
+令 $\omega_0 = \sqrt{\frac{k}{m}}$，写成分量方程：
+\[
+\begin{aligned}
+\ddot{x} &= -(\omega_0^2 - \omega^2)x + 2\omega\dot{y}, \\
+\ddot{y} &= -(\omega_0^2 - \omega^2)y - 2\omega\dot{x}.
+\end{aligned}
+\]
+初始条件：$t = 0$ 时 $x = a, y = 0, \dot{x} = 0, \dot{y} = v_0$。
+
+引入复变量 $z = x + \mathrm{i}y$，将第一式加上第二式乘以 $\mathrm{i}$：
+\[
+2\omega\dot{y} - 2\omega\mathrm{i}\dot{x} = -2\omega\mathrm{i}(\dot{x} + \mathrm{i}\dot{y}) = -2\omega\mathrm{i}\dot{z},
+\]
+故得
+\[
+\ddot{z} + 2\omega\mathrm{i}\dot{z} + (\omega_0^2 - \omega^2)z = 0.
+\]
+特征方程 $r^2 + 2\omega\mathrm{i}r + (\omega_0^2 - \omega^2) = 0$ 可化为 $(r + \omega\mathrm{i})^2 = -\omega_0^2$，解得
+\[
+r = (-\omega \pm \omega_0)\mathrm{i}.
+\]
+因此通解为
+\[
+z(t) = C_1\,\mathrm{e}^{\mathrm{i}(\omega_0 - \omega)t} + C_2\,\mathrm{e}^{-\mathrm{i}(\omega_0 + \omega)t}.
+\]
+代入初始条件 $z(0) = a$、$\dot{z}(0) = \mathrm{i}v_0$：
+\[
+\begin{aligned}
+C_1 + C_2 &= a, \\
+(\omega_0 - \omega)C_1 - (\omega_0 + \omega)C_2 &= v_0.
+\end{aligned}
+\]
+解得两个实常数：
+\[
+C_1 = \frac{v_0 + a(\omega_0 + \omega)}{2\omega_0}, \qquad C_2 = \frac{a(\omega_0 - \omega) - v_0}{2\omega_0}.
+\]
+分离实部与虚部，得运动学方程：
+\[
+\boxed{
+\begin{aligned}
+x(t) &= \frac{v_0 + a(\omega_0 + \omega)}{2\omega_0}\cos(\omega_0 - \omega)t + \frac{a(\omega_0 - \omega) - v_0}{2\omega_0}\cos(\omega_0 + \omega)t, \\
+y(t) &= \frac{v_0 + a(\omega_0 + \omega)}{2\omega_0}\sin(\omega_0 - \omega)t - \frac{a(\omega_0 - \omega) - v_0}{2\omega_0}\sin(\omega_0 + \omega)t,
+\end{aligned}
+}
+\]
+其中 $\omega_0 = \sqrt{\frac{k}{m}}$。
+
+\textbf{注：}原书在合成复方程时误将 $-2\omega\mathrm{i}\dot{z}$ 写作 $+2\omega\mathrm{i}\dot{z}$，导致最终符号错误。本解答已用惯性系验证：$Z(t) = z(t)\mathrm{e}^{\mathrm{i}\omega t} = a\cos\omega_0 t + \mathrm{i}\frac{v_0 + a\omega}{\omega_0}\sin\omega_0 t$，完全满足 $\ddot{Z} + \omega_0^2 Z = 0$ 及初始条件 $Z(0)=a, \dot{Z}(0)=\mathrm{i}(v_0+a\omega)$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.48}
+考虑一组荷质比 e/m 都相同的带电粒子, 证明: 这些粒子在一个小的磁场 B (常矢量) 中的运动同在一个适当选择的角速度 $\omega$ 转动的参考系中看到的没有这个磁场的运动相同, 求这相应的 $\omega$ 值, 并对“小场”作出说明.
+\end{problem}
+\begin{solution}
+设粒子除了磁场力外，还受其他力 $\bm{F}_{\text{外}}$ 作用。
+
+在惯性系中，荷质比为 $e/m$ 的粒子在恒定均匀磁场 $\bm{B}$ 中受洛伦兹力 $e\bm{v}\times\bm{B}$，运动方程为
+\[
+m\ddot{\bm{r}} = \bm{F}_{\text{外}} + e\bm{v}\times\bm{B}.
+\]
+
+在无磁场但以恒定角速度 $\bm{\omega}$ 转动的参考系中，粒子受两个惯性力：科里奥利力 $-2m\bm{\omega}\times\bm{v}' = 2m\bm{v}'\times\bm{\omega}$ 和惯性离轴力 $-m\bm{\omega}\times(\bm{\omega}\times\bm{r})$，运动方程为
+\[
+m\ddot{\bm{r}}' = \bm{F}_{\text{外}} + 2m\bm{v}'\times\bm{\omega} - m\bm{\omega}\times(\bm{\omega}\times\bm{r}).
+\]
+
+若选取拉莫尔角速度
+\[
+\bm{\omega} = \boxed{\frac{e\bm{B}}{2m}} \quad (\text{方向与 }\bm{B}\text{ 平行，或按 }\bm{F}_{\mathrm{c}} = -2m\bm{\omega}\times\bm{v}\text{ 对照得 }\bm{\omega} = \frac{e\bm{B}}{2m}),
+\]
+则所有荷质比 $e/m$ 相同的粒子在同一转动系中的科里奥利力 $2m\bm{v}'\times\bm{\omega}$ 与磁场中的洛伦兹力 $e\bm{v}\times\bm{B}$ 形式完全相同。
+
+\textbf{关于“小场”的说明：}要使转动系中运动与有磁场时相同，必须能够忽略惯性离轴力（即比科里奥利力小得多）：
+\[
+m\omega^2 r \ll 2m\omega v \implies \omega \ll \frac{v}{r},
+\]
+等价于对磁场的要求
+\[
+\boxed{B \ll \frac{v}{r(e/m)}},
+\]
+其中 $v$ 为粒子典型速率，$r$ 为粒子到转轴的距离（若选转轴位于系统中心，则 $r$ 为系统运动区域的线度）。（在经典原子物理中，这正是拉莫尔定理成立的条件。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.49}
+一个质量为 $m$ 的质点在光滑的水平面上以角速度 $\omega$ 做匀速率圆周运动, 其向心力是通过一劲度系数为 $k$ 的弹簧提供的. 使质点突然获得一个很小的径向速度分量, 求所引起的径向振动的频率.
+\end{problem}
+\begin{solution}
+取弹簧固定端为极点，建立平面极坐标 $(r, \varphi)$。由于质点只受有心力（弹簧弹力），角动量守恒，极坐标运动方程为
+\[
+\begin{aligned}
+m(\ddot{r} - r\dot{\varphi}^2) &= -k(r - r_0), \\
+m(r\ddot{\varphi} + 2\dot{r}\dot{\varphi}) &= 0 \implies r^2\dot{\varphi} = h = \text{常量}.
+\end{aligned}
+\]
+设原匀速圆周运动的半径为 $R$、角速度为 $\omega$，则
+\[
+mR\omega^2 = k(R - r_0), \qquad h = R^2\omega.
+\]
+质点突然获得微小径向速度后，角动量 $h = R^2\omega$ 保持不变。令 $r = R + \Delta r$、$\dot{\varphi} = \omega + \Delta\dot{\varphi}$（$|\Delta r| \ll R$），由角动量守恒保留至一阶小量：
+\[
+(R + \Delta r)^2(\omega + \Delta\dot{\varphi}) = R^2\omega \implies \Delta\dot{\varphi} \approx -\frac{2\omega}{R}\Delta r.
+\]
+将 $r$ 与 $\dot{\varphi}$ 代入径向方程，保留至一阶小量并利用 $mR\omega^2 = k(R - r_0)$：
+\[
+m\left[\ddot{\Delta r} - 2R\omega\Delta\dot{\varphi} - \omega^2\Delta r\right] = -k\Delta r.
+\]
+代入 $\Delta\dot{\varphi} = -\frac{2\omega}{R}\Delta r$，整理得
+\[
+m\left(\ddot{\Delta r} + 4\omega^2\Delta r - \omega^2\Delta r\right) = -k\Delta r \implies \ddot{\Delta r} + \left(3\omega^2 + \frac{k}{m}\right)\Delta r = 0.
+\]
+故径向小振动的角频率为
+\[
+\omega_r = \boxed{\sqrt{3\omega^2 + \frac{k}{m}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.50}
+一个质量为 $M$ 的小珠套在光滑的水平的金属丝上, 另一个质量为 $m$ 的质点通过无质量的不可伸长的、长度为 $a$ 的绳子连在小珠上. 握住小珠与质点, 使绳子沿金属丝拉直, 然后突然释放. 求此后绳子张力与绳子、竖直线间夹角 $\theta$ 的关系.
+\end{problem}
+\begin{solution}
+设 $t$ 时刻小珠在水平金属丝上的坐标为 $x$（向右为正），绳子与竖直向下方向的夹角为 $\theta$（释放时 $\theta = \frac{\pi}{2}$），绳子张力为 $T$。
+
+以水平金属丝上的小珠为非惯性参考系（引入向左的惯性力 $-m\ddot{x}$），小珠和质点的动力学方程为：
+\[
+\begin{aligned}
+M\ddot{x} &= T\sin\theta, \\
+ma\ddot{\theta} + m\ddot{x}\cos\theta &= -mg\sin\theta, \\
+ma\dot{\theta}^2 - m\ddot{x}\sin\theta &= T - mg\cos\theta.
+\end{aligned}
+\]
+由水平动量守恒（或联立三式消去 $T$）得
+\[
+(M + m)\ddot{x} + ma\frac{\dd}{\dd t}(\dot{\theta}\cos\theta) = 0.
+\]
+结合初始条件 $\theta = \frac{\pi}{2}, \dot{\theta} = 0, \dot{x} = 0$ 积分一次：
+\[
+(M + m)\dot{x} + ma\dot{\theta}\cos\theta = 0 \implies \dot{x} = -\frac{ma}{M + m}\dot{\theta}\cos\theta.
+\]
+由系统机械能守恒（释放时动能与势能均取零）：
+\[
+\frac{1}{2}M\dot{x}^2 + \frac{1}{2}m\left[(\dot{x} + a\dot{\theta}\cos\theta)^2 + (a\dot{\theta}\sin\theta)^2\right] - mga\cos\theta = 0.
+\]
+将 $\dot{x} = -\frac{ma}{M+m}\dot{\theta}\cos\theta$ 代入并化简：
+\[
+\frac{1}{2}ma^2\dot{\theta}^2\left(1 - \frac{m}{M + m}\cos^2\theta\right) = mga\cos\theta \implies \dot{\theta}^2 = \frac{2(M + m)g\cos\theta}{a(M + m\sin^2\theta)}.
+\]
+对时间求导（消去 $2\dot{\theta}$）得
+\[
+\ddot{\theta} = -\frac{(M + m)g(M + m + m\cos^2\theta)\sin\theta}{a(M + m\sin^2\theta)^2}.
+\]
+将 $\dot{\theta}^2$ 与 $\ddot{\theta}$ 代入水平方程 $(M + m)\ddot{x} = ma(\dot{\theta}^2\sin\theta - \ddot{\theta}\cos\theta)$：
+\[
+\begin{aligned}
+(M + m)\ddot{x} &= \frac{m(M + m)g\sin\theta\cos\theta}{(M + m\sin^2\theta)^2}\left[2(M + m\sin^2\theta) + (M + m + m\cos^2\theta)\right] \\
+                &= \frac{m(M + m)g(3M + 2m + m\sin^2\theta)\sin\theta\cos\theta}{(M + m\sin^2\theta)^2}.
+\end{aligned}
+\]
+约去 $M + m$，再代入 $M\ddot{x} = T\sin\theta$，即得绳子张力：
+\[
+T = \boxed{\frac{Mmg(3M + 2m + m\sin^2\theta)\cos\theta}{(M + m\sin^2\theta)^2}}.
+\]
+（检验：$M \to \infty$ 时 $T \to 3mg\cos\theta$，回到单摆从水平释放的经典结果。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.51}
+质量分别为 $m$ 和 $M$ 的两个小环可在一光滑的竖直平面内的圆圈上运动，两环被一根无质量的、不可伸长的绳子连着。证明：只要绳子保持拉紧，绳子张力为 $2mMg\tan \alpha \cos \theta /(m + M)$ ，其中 $2\alpha$ 是绳子拉紧时对圈心所张的角， $\theta$ 是绳子与水平线间的夹角， $g$ 为重力加速度。
+\end{problem}
+\begin{solution}
+设圆圈半径为 $r$，两小环间绳子张力为 $T$。只要绳子保持拉紧，两小环对圆心 $O$ 的张角恒为 $2\alpha$。设绳子与水平线夹角为 $\theta$，则 $m$、$M$ 所在半径与竖直向上方向的夹角分别为 $\alpha + \theta$ 和 $\alpha - \theta$（绳子位于圆心上方时两环切向重力分量与张力切向分量清晰明确）。
+
+用自然坐标对 $m$ 和 $M$ 分别列切向运动方程（取 $m$ 逆时针为正，$M$ 顺时针为正，于是 $v_m = r(\dot{\theta})$ 方向与 $v_M = -r\dot{\theta}$ 对应）：
+\[
+\begin{aligned}
+mr\ddot{\theta} &= mg\sin(\alpha + \theta) - T\cos\alpha, \\
+-Mr\ddot{\theta} &= Mg\sin(\alpha - \theta) - T\cos\alpha.
+\end{aligned}
+\]
+两式分别除以 $m$ 和 $M$ 后相加，消去 $r\ddot{\theta}$：
+\[
+0 = g[\sin(\alpha + \theta) + \sin(\alpha - \theta)] - T\cos\alpha\left(\frac{1}{m} + \frac{1}{M}\right).
+\]
+利用和差化积公式 $\sin(\alpha + \theta) + \sin(\alpha - \theta) = 2\sin\alpha\cos\theta$，得
+\[
+T\cos\alpha\cdot\frac{m + M}{mM} = 2g\sin\alpha\cos\theta \implies T = \boxed{\frac{2mMg}{m + M}\tan\alpha\cos\theta}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.52}
+三个点源等距离地固定在一个半径为 $a$ 、圆心为原点的圆周上，每个点源对质量为 $m$ 的质点的作用力为引力 $F = -kR$ ，其中 $k$ 为正值常量， $R$ 为质点对点源的位矢。质点在 $t = 0$ 时放入力场，初始条件为 $r = r_0 \cdot r = v_0$ ，如图2.34所示。
+
+(1) 求解质点的运动, 用 $r_0, v_0$ 及其他参数表示 $\boldsymbol{r}(t)$ ;
+
+(2) 在什么条件下, 质点的运动轨道为圆?
+\begin{center}
+\input{figures/chapter2/fig_2_1_52_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 设三个点源对原点 $O$ 的位矢分别为 $\bm{r}_1, \bm{r}_2, \bm{r}_3$。因三者等距离分布在以 $O$ 为圆心的圆周上，由对称性知
+\[
+\bm{r}_1 + \bm{r}_2 + \bm{r}_3 = \bm{0}.
+\]
+质点在位矢 $\bm{r}$ 处受到的合力为
+\[
+\bm{F} = -k(\bm{r} - \bm{r}_1) - k(\bm{r} - \bm{r}_2) - k(\bm{r} - \bm{r}_3) = -3k\bm{r} + k(\bm{r}_1 + \bm{r}_2 + \bm{r}_3) = -3k\bm{r}.
+\]
+运动微分方程为 $m\ddot{\bm{r}} = -3k\bm{r}$。记 $\omega = \sqrt{\frac{3k}{m}}$，通解为
+\[
+\bm{r}(t) = \bm{A}\cos\omega t + \bm{B}\sin\omega t.
+\]
+代入初始条件 $\bm{r}(0) = \bm{r}_0$、$\dot{\bm{r}}(0) = \bm{v}_0$，得 $\bm{A} = \bm{r}_0$、$\bm{B} = \frac{\bm{v}_0}{\omega}$。故
+\[
+\bm{r}(t) = \boxed{\bm{r}_0\cos\left(\sqrt{\frac{3k}{m}}\,t\right) + \sqrt{\frac{m}{3k}}\,\bm{v}_0\sin\left(\sqrt{\frac{3k}{m}}\,t\right)}.
+\]
+
+(2) 轨道为圆要求 $|\bm{r}(t)|^2$ 与时间 $t$ 无关。展开：
+\[
+\begin{aligned}
+|\bm{r}(t)|^2 &= r_0^2\cos^2\omega t + \frac{m}{3k}v_0^2\sin^2\omega t + \sqrt{\frac{m}{3k}}(\bm{r}_0\cdot\bm{v}_0)\sin 2\omega t \\
+              &= \frac{1}{2}\left(r_0^2 + \frac{m}{3k}v_0^2\right) + \frac{1}{2}\left(r_0^2 - \frac{m}{3k}v_0^2\right)\cos 2\omega t + \sqrt{\frac{m}{3k}}(\bm{r}_0\cdot\bm{v}_0)\sin 2\omega t.
+\end{aligned}
+\]
+使 $\cos 2\omega t$ 与 $\sin 2\omega t$ 的系数同时为零，得轨道为圆的充要条件：
+\[
+\boxed{\bm{r}_0 \perp \bm{v}_0 \quad\text{且}\quad v_0 = \sqrt{\frac{3k}{m}}\,r_0}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.53}
+$n$ 个质点质量均为 $m$ , 任何两个质点间相互作用力为斥力, 大小与它们间的距离成正比, 比例系数为 $\mu m^2$ . 开始把它们静止地放在一个光滑的水平面上处于以 $O$ 为中心、 $a$ 为半径的圆圈上的对称位置. 证明: 同时释放后, 任一质点位于离 $O$ 点距离 $r$ 处时的速率为
+
+$\left[\mu nm(r^2 - a^2)\right]^{1/2}$ 提示： $2\left[\sin^2 \frac{\pi}{n} + \sin^2 \frac{2\pi}{n} + \cdots + \sin^2 \frac{(n-1)\pi}{n}\right] = n$ （ $n \geqslant 2$ ).
+\end{problem}
+\begin{solution}
+由对称性，释放后任一时刻 $n$ 个质点仍对称地分布在以 $O$ 为圆心、半径为 $r(t)$ 的圆周上，且每个质点所受合力均沿半径向外，切向合力为零。
+
+考虑位于圆周上任意一点 $A$ 的质点。其余第 $j$ 个质点（$j = 1, 2, \dots, n - 1$）与 $A$ 点对圆心 $O$ 的夹角为 $\frac{2j\pi}{n}$，其距离为
+\[
+d_j = 2r\sin\frac{j\pi}{n}.
+\]
+该质点对 $A$ 的斥力大小为 $\mu m^2 d_j$，其与半径 $OA$ 向外方向的夹角为 $\frac{\pi}{2} - \frac{j\pi}{n}$，故径向分量大小为
+\[
+F_{j, r} = \mu m^2 d_j\sin\frac{j\pi}{n} = 2\mu m^2 r\sin^2\frac{j\pi}{n}.
+\]
+对所有其他 $n - 1$ 个质点求和，并利用题目所给提示：
+\[
+m\ddot{r} = \sum_{j=1}^{n-1} 2\mu m^2 r\sin^2\frac{j\pi}{n} = \mu m^2 nr \implies \ddot{r} = \mu mnr.
+\]
+两边同乘 $\dot{r}$ 并对时间积分（$\frac{1}{2}\dd\dot{r}^2 = \frac{1}{2}\mu mn\,\dd r^2$），结合初始条件 $r = a$ 时 $\dot{r} = 0$：
+\[
+\dot{r}^2 = \mu mn(r^2 - a^2) \implies \dot{r} = \boxed{\left[\mu nm(r^2 - a^2)\right]^{1/2}}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.54}
+考虑一质量为 $m$ 的粒子在力 $\bm{F} = -kr$ 作用下运动，这里 $k$ 是正值常量， $\bm{r}$ 是粒子的位矢.
+
+(1) 证明粒子在一平面内运动；
+
+(2) 设在 $t = 0$ 时, $x = a, y = 0, \dot{x} = 0, \dot{y} = v_0$ , 求 $x(t)$ 和 $y(t)$ ;
+
+(3) 证明该轨道是一椭圆；
+
+(4) 求出周期.
+\end{problem}
+\begin{solution}
+(1) 因 $\bm{F} = -k\bm{r}$ 为有心力，力矩 $\bm{r}\times\bm{F} = \bm{r}\times(-k\bm{r}) = \bm{0}$。由牛顿第二定律：
+\[
+\frac{\dd}{\dd t}(\bm{r}\times\bm{v}) = \bm{v}\times\bm{v} + \bm{r}\times\frac{\dd\bm{v}}{\dd t} = \frac{1}{m}\bm{r}\times\bm{F} = \bm{0}.
+\]
+积分得 $\bm{r}\times\bm{v} = \bm{h}$（常矢量）。若 $\bm{h} \neq \bm{0}$，恒有 $\bm{r}\cdot\bm{h} = \bm{r}\cdot(\bm{r}\times\bm{v}) = 0$，即粒子始终在与常矢量 $\bm{h}$ 垂直的过原点平面内运动。（若 $\bm{h} = \bm{0}$，则粒子沿过原点的直线运动，同样在平面内。）
+
+(2) 记 $\omega = \sqrt{\frac{k}{m}}$，分量运动方程为
+\[
+\ddot{x} + \omega^2 x = 0, \qquad \ddot{y} + \omega^2 y = 0.
+\]
+通解为 $x = A\cos\omega t + B\sin\omega t$，$y = C\cos\omega t + D\sin\omega t$。代入初始条件 $x(0) = a, \dot{x}(0) = 0, y(0) = 0, \dot{y}(0) = v_0$，得
+\[
+\boxed{x(t) = a\cos\left(\sqrt{\frac{k}{m}}\,t\right), \qquad y(t) = \sqrt{\frac{m}{k}}\,v_0\sin\left(\sqrt{\frac{k}{m}}\,t\right).}
+\]
+
+(3) 由 (2) 中两式消去时间 $t$，利用 $\cos^2\omega t + \sin^2\omega t = 1$：
+\[
+\boxed{\frac{x^2}{a^2} + \frac{y^2}{\left(\sqrt{\frac{m}{k}}\,v_0\right)^2} = 1},
+\]
+这是中心在原点的标准椭圆方程。
+
+(4) 椭圆运动的周期等于简谐振动的周期：
+\[
+T = \frac{2\pi}{\omega} = \boxed{2\pi\sqrt{\frac{m}{k}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.55}
+质量分别为 $m$ 及 $m'$ 的两个质点，用未伸缩时长度为 $a$ 的弹性绳相连，绳的劲度系数 $k = \frac{2mm' \omega^2}{m + m'}$ . 将此系统放在光滑的水平管内，管子绕通过管上某点的竖直轴以恒定角速度 $\omega$ 转动. 开始时，两质点相对于管子是静止的，两质点间距为 $a$ . 试求此后任何时刻两质点间的距离.
+\end{problem}
+\begin{solution}
+取随水平管转动的参考系。先考虑两质点分居转轴两侧的情况，设它们到转轴的距离分别为 $x_1, x_2$（均取正），则两质点间距为 $s = x_1 + x_2$。
+
+在转动系中，两质点沿管轴方向受惯性离轴力和弹性绳拉力，运动微分方程为
+\[
+\begin{aligned}
+m\ddot{x}_1 &= m\omega^2 x_1 - k(x_1 + x_2 - a), \\
+m'\ddot{x}_2 &= m'\omega^2 x_2 - k(x_1 + x_2 - a).
+\end{aligned}
+\]
+将两式分别除以 $m$ 和 $m'$ 后相加，得到间距 $s = x_1 + x_2$ 的微分方程：
+\[
+\ddot{s} = \omega^2 s - k\left(\frac{1}{m} + \frac{1}{m'}\right)(s - a) = \omega^2 s - k\frac{m + m'}{mm'}(s - a).
+\]
+（若两质点在转轴同侧，设坐标 $x_2 > x_1$，则 $s = x_2 - x_1$，两式相减得到完全相同的微分方程。）
+
+代入题目所给劲度系数 $k = \frac{2mm'\omega^2}{m + m'}$：
+\[
+\ddot{s} = \omega^2 s - 2\omega^2(s - a) \implies \ddot{s} + \omega^2 s = 2\omega^2 a.
+\]
+通解为 $s(t) = 2a + A\cos(\omega t + \alpha)$。由初始条件 $t = 0$ 时 $s = a$、$\dot{s} = 0$，定出 $\alpha = 0$、$A = -a$。
+
+故任意时刻两质点间的距离为
+\[
+s(t) = \boxed{a(2 - \cos\omega t)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.56}
+质量为 $m$ 的小环套在半径为 $a$ 的光滑圆圈上，可在其上滑动。如圆圈在水平面内以恒定角速度 $\omega$ 绕圈上某点 $O$ 转动，转轴垂直于水平面。试求小环沿圆圈切线方向的运动微分方程。
+\end{problem}
+\begin{solution}
+取随圆圈转动的参考系，以圆圈中心 $C$ 为极点，延长线 $OC$（远离转轴 $O$ 的方向）为极轴，小环位置用极角 $\varphi$ 描述。
+
+在水平面内，小环受到圆圈的法向约束力、科里奥利力（因相对速度沿切线方向，科里奥利力沿法线方向）以及惯性离轴力 $m\omega^2 r'$（$r'$ 为小环到转轴 $O$ 的距离，方向沿 $O$ 指向小环）。
+
+由几何关系可知，在等腰三角形 $OCM$ 中（$OC = CM = a$），圆心角 $\angle OCM = \pi - \varphi$，故两底角均为 $\frac{\varphi}{2}$，弦长 $r' = 2a\cos\frac{\varphi}{2}$。
+
+惯性离轴力沿圆圈切线方向（$\varphi$ 增大方向为正）的分量为
+\[
+F_{\mathrm{cf}, \varphi} = -m\omega^2 r'\sin\frac{\varphi}{2} = -2m\omega^2 a\cos\frac{\varphi}{2}\sin\frac{\varphi}{2} = -m\omega^2 a\sin\varphi.
+\]
+因此小环沿圆圈切线方向的运动微分方程为
+\[
+ma\ddot{\varphi} = -m\omega^2 a\sin\varphi \implies \boxed{\ddot{\varphi} + \omega^2\sin\varphi = 0}.
+\]
+（该方程形式上与单摆微分方程完全相同，等效重力加速度为 $\omega^2 a$。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.57}
+两个粒子质量为 $m$ 、带正电荷 $q$ ，用劲度系数为 $k$ 、平衡长度为零的弹簧相连。沿水平方向有恒定电场 $E = E_0 i$ ，考虑粒子之间的库仑力，忽略磁效应、辐射效应和相对论效应等，假定粒子没有碰撞。
+
+(1) 如果粒子在水平 x 方向的光滑直线上滑动, 它们之间的距离 d 不变. 求 d;
+
+(2) 若(1)中两粒子间的距离 $d(t)$ 为在一个平衡位置附近的小振动, 求频率;
+
+(3) 若粒子在水平的光滑桌面上滑动, 求运动微分方程的通解, 可在答案中保留积分.
+\end{problem}
+\begin{solution}
+(1) 设两粒子坐标为 $x_1, x_2$（取 $x_2 > x_1$），间距 $s = x_2 - x_1$。两粒子的运动微分方程为
+\[
+\begin{aligned}
+m\ddot{x}_1 &= qE_0 + ks - \frac{q^2}{4\pi\varepsilon_0 s^2}, \\
+m\ddot{x}_2 &= qE_0 - ks + \frac{q^2}{4\pi\varepsilon_0 s^2}.
+\end{aligned}
+\]
+两式相减消去外电场项：
+\[
+m\ddot{s} = \frac{q^2}{2\pi\varepsilon_0 s^2} - 2ks.
+\]
+间距保持不变 $s = d$ 时 $\ddot{s} = 0$，解得
+\[
+d = \boxed{\left(\frac{q^2}{4\pi k\varepsilon_0}\right)^{1/3}}.
+\]
+（此时两粒子共同以加速度 $\frac{qE_0}{m}$ 沿 $x$ 轴正向做匀加速直线运动。）
+
+(2) 令 $s = d + \Delta s$（$|\Delta s| \ll d$），代入相对方程并展开至一阶小量：
+\[
+m\ddot{\Delta s} \approx \frac{q^2}{2\pi\varepsilon_0 d^2}\left(1 - \frac{2\Delta s}{d}\right) - 2kd - 2k\Delta s = -\left(\frac{q^2}{\pi\varepsilon_0 d^3} + 2k\right)\Delta s.
+\]
+利用 $\frac{q^2}{\pi\varepsilon_0 d^3} = 4k$，得
+\[
+m\ddot{\Delta s} + 6k\Delta s = 0.
+\]
+故小振动的角频率为
+\[
+\omega = \boxed{\sqrt{\frac{6k}{m}}}.
+\]
+
+(3) 在光滑水平桌面上，两粒子矢量运动方程为
+\[
+\begin{aligned}
+m\ddot{\bm{r}}_1 &= qE_0\bm{i} + k(\bm{r}_2 - \bm{r}_1) - \bm{F}_{\mathrm{c}}, \\
+m\ddot{\bm{r}}_2 &= qE_0\bm{i} - k(\bm{r}_2 - \bm{r}_1) + \bm{F}_{\mathrm{c}},
+\end{aligned}
+\]
+其中 $\bm{F}_{\mathrm{c}} = \frac{q^2}{4\pi\varepsilon_0|\bm{r}_2 - \bm{r}_1|^3}(\bm{r}_2 - \bm{r}_1)$。
+
+两式相加得质心运动方程 $\ddot{\bm{r}}_1 + \ddot{\bm{r}}_2 = \frac{2qE_0}{m}\bm{i}$，积分两次得：
+\[
+\begin{aligned}
+x_1 + x_2 &= \frac{qE_0}{m}t^2 + A_1 t + A_2, \\
+y_1 + y_2 &= B_1 t + B_2.
+\end{aligned}
+\]
+两式相减，令相对位矢 $\bm{r} = \bm{r}_2 - \bm{r}_1$（极坐标为 $(r, \varphi)$），得有心力运动方程：
+\[
+m\ddot{\bm{r}} = \left(\frac{q^2}{2\pi\varepsilon_0 r^2} - 2kr\right)\bm{e}_r.
+\]
+角向方程积分给出角动量守恒：
+\[
+r^2\dot{\varphi} = h.
+\]
+径向方程 $\ddot{r} - r\dot{\varphi}^2 = \frac{q^2}{2\pi\varepsilon_0 mr^2} - \frac{2kr}{m}$ 代入 $\dot{\varphi} = \frac{h}{r^2}$ 并对 $r$ 积分一次：
+\[
+\frac{1}{2}\dot{r}^2 = -\frac{h^2}{2r^2} - \frac{q^2}{2\pi\varepsilon_0 mr} - \frac{kr^2}{m} + \frac{c}{2}.
+\]
+由此可得通解的积分形式：
+\[
+\boxed{
+\begin{aligned}
+x_1 + x_2 &= \frac{qE_0}{m}t^2 + A_1 t + A_2, \\
+y_1 + y_2 &= B_1 t + B_2, \\
+\int \frac{\dd r}{\sqrt{c - \frac{h^2}{r^2} - \frac{q^2}{\pi\varepsilon_0 mr} - \frac{2kr^2}{m}}} &= t + T, \\
+\varphi &= \int \frac{h}{r^2}\,\dd t + \varphi_0,
+\end{aligned}
+}
+\]
+其中 $r = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$、$\tan\varphi = \frac{y_2 - y_1}{x_2 - x_1}$；8 个积分常数 $A_1, A_2, B_1, B_2, h, c, T, \varphi_0$ 由初始位置和初始速度确定。
+\end{solution}
+
+
+
+\begin{problem}{2.1.58}
+一个半径为 $R$ 的半球形碗以不变角速度 $\Omega$ 绕竖直的对称轴转动. 质量为 $M$ 的一个粒子在重力影响下在碗的内表面运动, 粒子除受到碗面的支持力外, 还受到一个摩擦力 $F = -kv$ , 其中 $k$ 为正值常量, $v$ 是相对于碗的速度.
+
+（1）用球坐标 $\theta, \varphi$ （坐标原点取在碗心），写出粒子相对于转动参考系的运动微分方程. 证明：如果 $\Omega > \sqrt{\frac{g}{R}}$ ，除了碗底这个平衡位置以外，存在第二个平衡位置，并求出这第二个平衡位置的 $\theta$ 值.
+
+(2) 考虑粒子在碗底这个平衡位置附近的运动。在此平衡点取一个固定的笛卡儿坐标系 $x, y, z$ ，除计算重力提供的恢复力以外，不考虑碗的曲率。证明：对于 $|x| \ll R$ 、 $|y| \ll R$ ，粒子的一个特解为
+
+\[
+x = \operatorname{Re} (x _ {0} \mathrm{e} ^ {\lambda t}), \quad y = \operatorname{Re} (y _ {0} \mathrm{e} ^ {\lambda t})
+\]
+
+其中 $\lambda$ 满足
+
+\[
+\left(\lambda^ {2} + \frac {k}{M} \lambda + \frac {g}{R}\right) ^ {2} + \left(\frac {k}{M}\right) ^ {2} \Omega^ {2} = 0
+\]
+
+(3) 求碗的角速度 $\Omega_{0}$ ，对于此角速度，粒子的运动是周期性的.
+\end{problem}
+\begin{solution}
+(1) 取碗心为坐标原点，$z$ 轴竖直向下，建立随碗转动的球坐标系 $(r, \theta, \varphi)$（在碗面上 $r = R$ 恒定）。转动角速度为
+\[
+\bm{\Omega} = -\Omega\bm{e}_z = -\Omega\cos\theta\,\bm{e}_r + \Omega\sin\theta\,\bm{e}_\theta.
+\]
+相对速度与相对加速度分别为
+\[
+\bm{v} = R\dot{\theta}\,\bm{e}_\theta + R\dot{\varphi}\sin\theta\,\bm{e}_\varphi,
+\]
+\[
+\bm{a} = (-R\dot{\theta}^2 - R\dot{\varphi}^2\sin^2\theta)\bm{e}_r + (R\ddot{\theta} - R\dot{\varphi}^2\sin\theta\cos\theta)\bm{e}_\theta + (R\ddot{\varphi}\sin\theta + 2R\dot{\theta}\dot{\varphi}\cos\theta)\bm{e}_\varphi.
+\]
+重力 $\bm{g} = g\cos\theta\,\bm{e}_r - g\sin\theta\,\bm{e}_\theta$，惯性离轴力和科里奥利力在切向 $(\bm{e}_\theta, \bm{e}_\varphi)$ 上的投影为：
+\[
+\begin{aligned}
+-M\bm{\Omega}\times(\bm{\Omega}\times\bm{r}) &= MR\Omega^2\sin\theta(\sin\theta\,\bm{e}_r + \cos\theta\,\bm{e}_\theta), \\
+-2M\bm{\Omega}\times\bm{v} &= 2MR\Omega\left(-\dot{\varphi}\sin\theta\cos\theta\,\bm{e}_\theta + \dot{\theta}\cos\theta\,\bm{e}_\varphi\right) + (\text{法向项}).
+\end{aligned}
+\]
+故 $\theta, \varphi$ 方向的运动微分方程为：
+\[
+\boxed{
+\begin{aligned}
+M(R\ddot{\theta} - R\dot{\varphi}^2\sin\theta\cos\theta) &= -Mg\sin\theta - kR\dot{\theta} + MR\Omega^2\sin\theta\cos\theta - 2MR\Omega\dot{\varphi}\sin\theta\cos\theta, \\
+M(R\ddot{\varphi}\sin\theta + 2R\dot{\theta}\dot{\varphi}\cos\theta) &= -kR\dot{\varphi}\sin\theta + 2MR\Omega\dot{\theta}\cos\theta.
+\end{aligned}
+}
+\]
+平衡位置满足 $\dot{\theta} = \ddot{\theta} = \dot{\varphi} = \ddot{\varphi} = 0$，代入第一式得
+\[
+\sin\theta(R\Omega^2\cos\theta - g) = 0.
+\]
+除碗底 $\theta = 0$ 外，当 $\Omega > \sqrt{\frac{g}{R}}$ 时，存在第二个平衡位置（$\varphi$ 任意）：
+\[
+\theta_0 = \boxed{\arccos\left(\frac{g}{R\Omega^2}\right)}.
+\]
+
+(2) 在碗底建立固定的笛卡儿坐标系 $Oxyz$（$z$ 轴竖直向上）。当 $|x|, |y| \ll R$ 时，重力提供的水平恢复力为 $-\frac{Mg}{R}(x\bm{i} + y\bm{j})$。
+
+粒子相对于碗的速度为
+\[
+\bm{v}' = \dot{\bm{r}} - \bm{\Omega}\times\bm{r} = (\dot{x} + \Omega y)\bm{i} + (\dot{y} - \Omega x)\bm{j}.
+\]
+因此在惯性系中，水平方向运动微分方程为
+\[
+\begin{aligned}
+M\ddot{x} &= -\frac{Mg}{R}x - k(\dot{x} + \Omega y), \\
+M\ddot{y} &= -\frac{Mg}{R}y - k(\dot{y} - \Omega x).
+\end{aligned}
+\]
+代入试探特解 $x = x_0\mathrm{e}^{\lambda t}$、$y = y_0\mathrm{e}^{\lambda t}$，整理得齐次线性方程组：
+\[
+\begin{aligned}
+\left(\lambda^2 + \frac{k}{M}\lambda + \frac{g}{R}\right)x_0 + \frac{k\Omega}{M}y_0 &= 0, \\
+-\frac{k\Omega}{M}x_0 + \left(\lambda^2 + \frac{k}{M}\lambda + \frac{g}{R}\right)y_0 &= 0.
+\end{aligned}
+\]
+方程组有非零解的充要条件是系数行列式为零，即
+\[
+\boxed{\left(\lambda^2 + \frac{k}{M}\lambda + \frac{g}{R}\right)^2 + \left(\frac{k}{M}\right)^2\Omega^2 = 0.}
+\]
+因方程系数全为实数，特解的实部 $x = \operatorname{Re}(x_0\mathrm{e}^{\lambda t}),\, y = \operatorname{Re}(y_0\mathrm{e}^{\lambda t})$ 也是实运动方程的解。证毕。
+
+(3) 粒子做周期运动要求存在纯虚特征根 $\lambda = \mathrm{i}\omega$（$\omega \in \mathbb{R}$）。代入特征方程（记 $\Omega = \Omega_0$）：
+\[
+\left(-\omega^2 + \frac{g}{R} + \mathrm{i}\frac{k}{M}\omega\right)^2 = -\left(\frac{k\Omega_0}{M}\right)^2 \implies -\omega^2 + \frac{g}{R} + \mathrm{i}\frac{k}{M}\omega = \pm\mathrm{i}\frac{k\Omega_0}{M}.
+\]
+实部、虚部分别相等：
+\[
+-\omega^2 + \frac{g}{R} = 0, \qquad \frac{k}{M}\omega = \pm\frac{k\Omega_0}{M}.
+\]
+解得角速度大小为
+\[
+|\Omega_0| = \boxed{\sqrt{\frac{g}{R}}}\quad \left(\text{即 }\Omega_0 = \pm\sqrt{\frac{g}{R}}\right).
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.59}
+一个质点在重力作用下沿一粗糙的竖直的圆周运动. 如从水平直径的一端的静止状态开始运动, 到圆的最低点时刚好静止. 求摩擦因数 $\mu$ 必须满足的关系.
+\end{problem}
+\begin{solution}
+设圆周半径为 $r$，质点质量为 $m$，从水平直径一端向下运动时半径与水平线夹角为 $\theta$（$\theta$ 从 $0$ 增至 $\frac{\pi}{2}$）。
+
+在自然坐标系中，切向与法向运动方程为
+\[
+\begin{aligned}
+m\frac{\dd v}{\dd t} &= mg\cos\theta - \mu N, \\
+m\frac{v^2}{r} &= N - mg\sin\theta.
+\end{aligned}
+\]
+由第二式得 $N = mg\sin\theta + \frac{mv^2}{r}$，代入第一式并约去 $m$：
+\[
+\frac{\dd v}{\dd t} + \frac{\mu}{r}v^2 = g(\cos\theta - \mu\sin\theta).
+\]
+利用 $\frac{\dd v}{\dd t} = \frac{v}{r}\frac{\dd v}{\dd\theta} = \frac{1}{2r}\frac{\dd(v^2)}{\dd\theta}$，令 $u = v^2$，方程化为一阶线性微分方程：
+\[
+\frac{\dd u}{\dd\theta} + 2\mu u = 2gr(\cos\theta - \mu\sin\theta).
+\]
+乘以积分因子 $\mathrm{e}^{2\mu\theta}$：
+\[
+\frac{\dd}{\dd\theta}\left(u\mathrm{e}^{2\mu\theta}\right) = 2gr\mathrm{e}^{2\mu\theta}(\cos\theta - \mu\sin\theta).
+\]
+利用标准积分公式
+\[
+\int \mathrm{e}^{2\mu\theta}\cos\theta\,\dd\theta = \frac{\mathrm{e}^{2\mu\theta}}{1 + 4\mu^2}(2\mu\cos\theta + \sin\theta), \qquad
+\int \mathrm{e}^{2\mu\theta}\sin\theta\,\dd\theta = \frac{\mathrm{e}^{2\mu\theta}}{1 + 4\mu^2}(2\mu\sin\theta - \cos\theta),
+\]
+两边积分得
+\[
+u\mathrm{e}^{2\mu\theta} = \frac{2gr\mathrm{e}^{2\mu\theta}}{1 + 4\mu^2}\left[3\mu\cos\theta + (1 - 2\mu^2)\sin\theta\right] + C.
+\]
+由初始条件 $\theta = 0$ 时 $u = v^2 = 0$，定出 $C = -\frac{6\mu gr}{1 + 4\mu^2}$。
+
+再由到达最低点 $\theta = \frac{\pi}{2}$ 时 $u = v^2 = 0$，得
+\[
+\frac{2gr\mathrm{e}^{\mu\pi}}{1 + 4\mu^2}(1 - 2\mu^2) - \frac{6\mu gr}{1 + 4\mu^2} = 0 \implies 1 - 2\mu^2 - 3\mu\mathrm{e}^{-\mu\pi} = 0.
+\]
+整理即得 $\mu$ 必须满足的关系：
+\[
+\boxed{2\mu^2 - 1 + 3\mu\mathrm{e}^{-\mu\pi} = 0.}
+\]
+
+\textbf{注：}核验原书结果 $3\mu^2 - 1 + 3\mu\mathrm{e}^{-\mu\pi} = 0$：让我们重新展开 $(\sin\theta + 2\mu\cos\theta) - \mu(2\mu\sin\theta - \cos\theta) = (1 - 2\mu^2)\sin\theta + 3\mu\cos\theta$！原书在积分结果中写的是 $[(2\mu^2 - 1)\sin\theta - 3\mu\cos\theta]$（即移到左边后），其中 $\sin\theta$ 系数是 $2\mu^2 - 1$，而不是 $3\mu^2 - 1$！原书末行把 $2\mu^2$ 误印为 $3\mu^2$，此处已严格核验并更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.60}
+一个质量为 $M$ 的小球, 用一根劲度系数为 $k$ 、自然长度为零的无质量弹簧悬挂于天花板下, 小球下面挂一根相同的弹簧, 原处于平衡状态. 今有一个力 $F(t)$ 作用于下面弹簧的下端, 如图 2.42 所示. 求上面弹簧的长度 $x_{1}$ 与 $F(t)$ 的关系; 如 $F(t) = \lambda t$ , $\lambda$ 为常量, 求 $x_{1}(t)$ .
+\begin{center}
+\input{figures/chapter2/fig_2_1_60_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设上面弹簧的长度为 $x_1$，下面弹簧的长度为 $x_2$。对小球及轻质下面弹簧分别列方程：
+\[
+\begin{aligned}
+M\ddot{x}_1 &= Mg - kx_1 + kx_2, \\
+-kx_2 + F(t) &= 0.
+\end{aligned}
+\]
+消去 $x_2$ 得
+\[
+M\ddot{x}_1 + kx_1 = Mg + F(t).
+\]
+记 $\omega_0 = \sqrt{\frac{k}{M}}$，设 $F(t)$ 从 $t = 0$ 开始作用，故 $t < 0$ 时处于静平衡 $x_1(t) = \frac{Mg}{k}$，且 $t = 0$ 时 $x_1(0) = \frac{Mg}{k}$、$\dot{x}_1(0) = 0$。
+
+利用常数变易法（或卷积公式/拉普拉斯变换），对 $t \geqslant 0$：
+\[
+x_1(t) = \frac{Mg}{k} + \frac{1}{M\omega_0}\int_0^t F(\tau)\sin\omega_0(t - \tau)\,\dd\tau.
+\]
+展开 $\sin\omega_0(t - \tau) = \sin\omega_0 t\cos\omega_0\tau - \cos\omega_0 t\sin\omega_0\tau$，即得一般关系：
+\[
+\boxed{
+x_1(t) = \begin{cases}
+\dfrac{Mg}{k}, & t < 0, \\[8pt]
+\dfrac{Mg}{k} + \dfrac{1}{\sqrt{Mk}}\left[\sin\omega_0 t\displaystyle\int_0^t F(\tau)\cos\omega_0\tau\,\dd\tau - \cos\omega_0 t\displaystyle\int_0^t F(\tau)\sin\omega_0\tau\,\dd\tau\right], & t \geqslant 0,
+\end{cases}
+}
+\]
+其中 $\omega_0 = \sqrt{\frac{k}{M}}$。
+
+当 $F(t) = \lambda t$（$t \geqslant 0$）时，计算积分：
+\[
+\int_0^t \tau\sin\omega_0(t - \tau)\,\dd\tau = \left[\frac{\tau\cos\omega_0(t - \tau)}{\omega_0} + \frac{\sin\omega_0(t - \tau)}{\omega_0^2}\right]_0^t = \frac{t}{\omega_0} - \frac{\sin\omega_0 t}{\omega_0^2}.
+\]
+代入得（注意 $\frac{1}{M\omega_0^2} = \frac{1}{k}$）：
+\[
+\boxed{
+x_1(t) = \begin{cases}
+\dfrac{Mg}{k}, & t < 0, \\[8pt]
+\dfrac{Mg}{k} + \dfrac{\lambda}{k}\left(t - \sqrt{\dfrac{M}{k}}\sin\sqrt{\dfrac{k}{M}}\,t\right), & t \geqslant 0.
+\end{cases}
+}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.61}
+单位质量的质点在阻力与速度成正比的介质中运动, 比例系数为 $\beta$ , 在一个按指数衰减的力 $F_{0}e^{-\gamma t}$ (其中 $F_{0}, \gamma$ 均为常量) 作用下自静止开始运动. 用拉普拉斯变换法求解该质点此后的运动规律.
+\end{problem}
+\begin{solution}
+单位质量质点的运动微分方程及初始条件为
+\[
+\ddot{x} + \beta\dot{x} = F_0\mathrm{e}^{-\gamma t}, \qquad x(0) = 0,\; \dot{x}(0) = 0.
+\]
+对 $x(t)$ 作拉普拉斯变换，记象函数 $X(p) = \mathcal{L}[x(t)]$。代入初始条件得
+\[
+(p^2 + \beta p)X(p) = \frac{F_0}{p + \gamma} \implies X(p) = \frac{F_0}{p(p + \beta)(p + \gamma)}.
+\]
+假定 $\beta \neq \gamma$（且 $\beta, \gamma \neq 0$），作部分分式分解：
+\[
+\frac{1}{p(p + \beta)(p + \gamma)} = \frac{1}{\beta\gamma}\cdot\frac{1}{p} + \frac{1}{\beta(\beta - \gamma)}\cdot\frac{1}{p + \beta} - \frac{1}{\gamma(\beta - \gamma)}\cdot\frac{1}{p + \gamma}.
+\]
+逐项作拉普拉斯逆变换，得质点的运动规律：
+\[
+x(t) = \boxed{F_0\left[\frac{1}{\beta\gamma} + \frac{\mathrm{e}^{-\beta t}}{\beta(\beta - \gamma)} - \frac{\mathrm{e}^{-\gamma t}}{\gamma(\beta - \gamma)}\right]}.
+\]
+（若 $\beta = \gamma$，取极限可得 $x(t) = \frac{F_0}{\beta^2}\left[1 - (1 + \beta t)\mathrm{e}^{-\beta t}\right]$。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.62}
+用积分因子法求解上题.
+\end{problem}
+\begin{solution}
+运动微分方程为 $\ddot{x} + \beta\dot{x} = F_0\mathrm{e}^{-\gamma t}$，初始条件 $x(0) = 0, \dot{x}(0) = 0$。
+
+先对 $t$ 从 $0$ 到 $t$ 积分一次：
+\[
+\dot{x} + \beta x = -\frac{F_0}{\gamma}\left(\mathrm{e}^{-\gamma t} - 1\right) = \frac{F_0}{\gamma}\left(1 - \mathrm{e}^{-\gamma t}\right).
+\]
+这是一阶线性非齐次方程，积分因子为 $\mu(t) = \mathrm{e}^{\beta t}$。两边同乘 $\mathrm{e}^{\beta t}$：
+\[
+\frac{\dd}{\dd t}\left(x\mathrm{e}^{\beta t}\right) = \frac{F_0}{\gamma}\left(\mathrm{e}^{\beta t} - \mathrm{e}^{(\beta - \gamma)t}\right).
+\]
+从 $0$ 到 $t$ 积分（利用 $x(0) = 0$），假定 $\beta \neq \gamma$：
+\[
+x\mathrm{e}^{\beta t} = \frac{F_0}{\gamma}\left[\frac{\mathrm{e}^{\beta t} - 1}{\beta} - \frac{\mathrm{e}^{(\beta - \gamma)t} - 1}{\beta - \gamma}\right] = \frac{F_0}{\gamma}\left[\frac{\mathrm{e}^{\beta t}}{\beta} - \frac{\mathrm{e}^{(\beta - \gamma)t}}{\beta - \gamma} + \frac{\gamma}{\beta(\beta - \gamma)}\right].
+\]
+两边同乘 $\mathrm{e}^{-\beta t}$，得
+\[
+x(t) = \boxed{F_0\left[\frac{1}{\beta\gamma} + \frac{\mathrm{e}^{-\beta t}}{\beta(\beta - \gamma)} - \frac{\mathrm{e}^{-\gamma t}}{\gamma(\beta - \gamma)}\right]},
+\]
+与拉普拉斯变换法所得结果完全一致。（当 $\beta = \gamma$ 时，第二项积分为 $\int_0^t \dd t' = t$，得 $x(t) = \frac{F_0}{\beta^2}\left[1 - (1 + \beta t)\mathrm{e}^{-\beta t}\right]$。）
+
+\textbf{注：}原书 OCR 在积分中将 $\mathrm{e}^{\beta t}$ 误印为 $\mathrm{e}^{-\beta t}$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.63}
+质量为 $m$ 的质点在图2.43所示的力作用下做直线运动.
+
+(1) 求 $F(t)$ 的拉普拉斯变换的象函数 $f(p)$ ;
+
+(2) 用拉普拉斯变换法求此运动的通解；
+
+(3) 直接用逐次积分的方法求通解.
+
+提示： $\frac{1}{p^{\mu}}\mathrm{e}^{-kp}(\mu >0)$ 的原函数为
+
+\[
+\frac {(t - k) ^ {\mu - 1}}{\Gamma (\mu)} u (t - k)
+\]
+
+其中
+
+\[
+\begin{array}{l} u (t - k) = \left\{ \begin{array}{l l} 0 & t <   k \\ 1 & t \geqslant k \end{array} \right. \\ \Gamma (\mu) = (\mu - 1)! \end{array}
+\]
+\begin{center}
+\input{figures/chapter2/fig_2_1_63_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由图 2.43，分段力函数为
+\[
+F(t) = \begin{cases}
+\dfrac{F_0}{t_1}t, & 0 \leqslant t < t_1, \\[6pt]
+F_0, & t_1 \leqslant t < t_2, \\[4pt]
+0, & t \geqslant t_2.
+\end{cases}
+\]
+
+(1) 计算 $F(t)$ 的拉普拉斯变换象函数 $f(p)$：
+\[
+\begin{aligned}
+f(p) &= \int_0^\infty \mathrm{e}^{-pt}F(t)\,\dd t = \frac{F_0}{t_1}\int_0^{t_1} t\mathrm{e}^{-pt}\,\dd t + F_0\int_{t_1}^{t_2} \mathrm{e}^{-pt}\,\dd t \\
+     &= \frac{F_0}{t_1}\left[-\frac{t_1}{p}\mathrm{e}^{-pt_1} + \frac{1 - \mathrm{e}^{-pt_1}}{p^2}\right] + \frac{F_0}{p}\left(\mathrm{e}^{-pt_1} - \mathrm{e}^{-pt_2}\right) \\
+     &= \boxed{\frac{F_0}{t_1 p^2}\left(1 - \mathrm{e}^{-pt_1}\right) - \frac{F_0}{p}\mathrm{e}^{-pt_2}}.
+\end{aligned}
+\]
+
+(2) 对 $m\ddot{x} = F(t)$ 取拉普拉斯变换，记 $X(p) = \mathcal{L}[x(t)]$：
+\[
+m\left[p^2 X(p) - px(0) - \dot{x}(0)\right] = f(p),
+\]
+解得
+\[
+X(p) = \frac{x(0)}{p} + \frac{\dot{x}(0)}{p^2} + \frac{F_0}{mt_1}\cdot\frac{1}{p^4} - \frac{F_0}{mt_1}\cdot\frac{\mathrm{e}^{-pt_1}}{p^4} - \frac{F_0}{m}\cdot\frac{\mathrm{e}^{-pt_2}}{p^3}.
+\]
+利用题干提示公式 $\mathcal{L}^{-1}\left[\frac{\mathrm{e}^{-kp}}{p^\mu}\right] = \frac{(t - k)^{\mu - 1}}{\Gamma(\mu)}u(t - k)$ 逐项求逆变换，得
+\[
+\boxed{x(t) = x(0) + \dot{x}(0)t + \frac{F_0}{6mt_1}t^3 - \frac{F_0}{6mt_1}(t - t_1)^3 u(t - t_1) - \frac{F_0}{2m}(t - t_2)^2 u(t - t_2).}
+\]
+写成分段形式为：
+\[
+x(t) = \begin{cases}
+x(0) + \dot{x}(0)t + \dfrac{F_0}{6mt_1}t^3, & 0 \leqslant t < t_1, \\[8pt]
+x(0) + \dfrac{F_0}{6m}t_1^2 + \dot{x}(0)t + \dfrac{F_0}{2m}t(t - t_1), & t_1 \leqslant t < t_2, \\[8pt]
+x(0) + \dfrac{F_0}{6m}(t_1^2 - 3t_2^2) + \dot{x}(0)t + \dfrac{F_0}{2m}(2t_2 - t_1)t, & t \geqslant t_2.
+\end{cases}
+\]
+
+(3) \textbf{逐次积分法：}
+\begin{itemize}
+\item 当 $0 \leqslant t < t_1$ 时，$m\ddot{x} = \frac{F_0}{t_1}t$，积分两次得
+\[
+\dot{x}(t) = \dot{x}(0) + \frac{F_0}{2mt_1}t^2, \qquad x(t) = x(0) + \dot{x}(0)t + \frac{F_0}{6mt_1}t^3.
+\]
+在 $t = t_1$ 时，$\dot{x}(t_1) = \dot{x}(0) + \frac{F_0}{2m}t_1$，$x(t_1) = x(0) + \dot{x}(0)t_1 + \frac{F_0}{6m}t_1^2$。
+
+\item 当 $t_1 \leqslant t < t_2$ 时，$m\ddot{x} = F_0$，由 $t = t_1$ 的连续条件积分两次得
+\[
+\dot{x}(t) = \dot{x}(0) + \frac{F_0}{2m}t_1 + \frac{F_0}{m}(t - t_1),
+\]
+\[
+\begin{aligned}
+x(t) &= x(0) + \dot{x}(0)t_1 + \frac{F_0}{6m}t_1^2 + \left[\dot{x}(0) + \frac{F_0}{2m}t_1\right](t - t_1) + \frac{F_0}{2m}(t - t_1)^2 \\
+     &= x(0) + \frac{F_0}{6m}t_1^2 + \dot{x}(0)t + \frac{F_0}{2m}t(t - t_1).
+\end{aligned}
+\]
+
+\item 当 $t \geqslant t_2$ 时，$\ddot{x} = 0$，质点以 $t = t_2$ 时的速度做匀速直线运动：
+\[
+\dot{x}(t) = \dot{x}(t_2) = \dot{x}(0) + \frac{F_0}{2m}(2t_2 - t_1),
+\]
+\[
+\begin{aligned}
+x(t) &= x(t_2) + \dot{x}(t_2)(t - t_2) \\
+     &= x(0) + \frac{F_0}{6m}(t_1^2 - 3t_2^2) + \dot{x}(0)t + \frac{F_0}{2m}(2t_2 - t_1)t.
+\end{aligned}
+\]
+\end{itemize}
+两种方法结果完全一致。
+
+\textbf{注：}原书 OCR 第 (2) 问分段式第一行漏了 $t^3$ 的立方、第二行将 $t_1^2$ 误印为 $t_1^3$，此处已更正。
+\end{solution}
+
+
+
+\begin{problem}{2.1.64}
+质量为 m 的质点在恢复力 -kx 和阻力 $-\gamma \dot{x}$ 以及周期性驱动力(每个周期)
+
+\[
+F (t) = \left\{ \begin{array}{l l} A \sin \omega t & 0 <   t \leqslant \frac {\pi}{\omega} \\ 0 & \frac {\pi}{\omega} <   t \leqslant \frac {2 \pi}{\omega} \end{array} \right.
+\]
+
+的共同作用下做受迫振动. 用傅里叶级数求解稳态时的运动学方程(要求写出级数的前四项).
+\end{problem}
+\begin{solution}
+运动微分方程为
+\[
+m\ddot{x} + \gamma\dot{x} + kx = F(t) \implies \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = f(t),
+\]
+其中 $\beta = \frac{\gamma}{2m}$，$\omega_0 = \sqrt{\frac{k}{m}}$，$f(t) = \frac{F(t)}{m}$。
+
+将周期 $T = \frac{2\pi}{\omega}$ 的半波整流正弦函数 $f(t)$ 展为傅里叶级数 $f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos n\omega t + b_n\sin n\omega t)$：
+
+计算余弦系数：
+\[
+a_n = \frac{\omega}{\pi}\int_0^{\frac{\pi}{\omega}} \frac{A}{m}\sin\omega t'\cos n\omega t'\,\dd t' = \frac{A}{2m\pi}\int_0^\pi [\sin(1 + n)u + \sin(1 - n)u]\,\dd u.
+\]
+当 $n = 1$ 时，$a_1 = 0$；当 $n \neq 1$ 时，
+\[
+a_n = \frac{A}{m\pi}\cdot\frac{(-1)^{n+1} - 1}{n^2 - 1}.
+\]
+由此得 $a_0 = \frac{2A}{m\pi}$，$a_2 = -\frac{2A}{3m\pi}$，$a_3 = 0$，$a_4 = -\frac{2A}{15m\pi}$，……。
+
+计算正弦系数：
+\[
+b_n = \frac{\omega}{\pi}\int_0^{\frac{\pi}{\omega}} \frac{A}{m}\sin\omega t'\sin n\omega t'\,\dd t' = \begin{cases} \dfrac{A}{2m}, & n = 1, \\[6pt] 0, & n \neq 1. \end{cases}
+\]
+
+故 $f(t)$ 的傅里叶级数前四非零项为
+\[
+f(t) = \frac{A}{m\pi} + \frac{A}{2m}\sin\omega t - \frac{2A}{3m\pi}\cos 2\omega t - \frac{2A}{15m\pi}\cos 4\omega t + \cdots.
+\]
+
+由线性叠加原理，对每一项谐波驱动力 $f_n(t)$ 分别求稳态特解：
+\begin{itemize}
+\item 常数项 $\frac{A}{m\pi}$ 对应 $x_1 = \frac{A}{m\pi\omega_0^2}$；
+\item 基频项 $\frac{A}{2m}\sin\omega t$ 对应 $x_2 = \frac{A}{2m\sqrt{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}}\sin(\omega t - \varphi_1)$；
+\item 二倍频项 $-\frac{2A}{3m\pi}\cos 2\omega t$ 对应 $x_3 = -\frac{2A}{3m\pi\sqrt{(\omega_0^2 - 4\omega^2)^2 + 16\beta^2\omega^2}}\cos(2\omega t - \varphi_2)$；
+\item 四倍频项 $-\frac{2A}{15m\pi}\cos 4\omega t$ 对应 $x_4 = -\frac{2A}{15m\pi\sqrt{(\omega_0^2 - 16\omega^2)^2 + 64\beta^2\omega^2}}\cos(4\omega t - \varphi_4)$。
+\end{itemize}
+
+因此稳态解的前四项为
+\[
+\boxed{
+\begin{aligned}
+x(t) &= \frac{A}{m\pi\omega_0^2} + \frac{A}{2m\sqrt{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}}\sin(\omega t - \varphi_1) \\
+     &\quad - \frac{2A}{3m\pi\sqrt{(\omega_0^2 - 4\omega^2)^2 + 16\beta^2\omega^2}}\cos(2\omega t - \varphi_2) \\
+     &\quad - \frac{2A}{15m\pi\sqrt{(\omega_0^2 - 16\omega^2)^2 + 64\beta^2\omega^2}}\cos(4\omega t - \varphi_4) + \cdots,
+\end{aligned}
+}
+\]
+其中 $\omega_0 = \sqrt{\frac{k}{m}}$，$\beta = \frac{\gamma}{2m}$，$\varphi_n = \arctan\left(\frac{2\beta n\omega}{\omega_0^2 - n^2\omega^2}\right)$（$0 < \varphi_n < \pi$）。
+
+\textbf{注：}原书 OCR 最终汇总式遗漏了第三、四项分子中的 $\frac{A}{m}$ 因子，此处已补全。
+\end{solution}
+
+
+
+\begin{problem}{2.1.65}
+考虑一阻尼振子,其运动微分方程为
+
+\[
+\ddot {x} + \lambda \dot {x} | \dot {x} | + \omega_ {0} ^ {2} x = 0
+\]
+
+$\lambda$ 为小的正值常量, 初始条件为 $x(0) = a, \dot{x}(0) = 0$ . 用微扰法证明第一个后半周位移与前半周位移之比 (精确到 $\lambda$ 的一次方) 为 $1 - \frac{4}{3} \lambda a$ .
+\end{problem}
+\begin{solution}
+\textbf{前半周（$\dot{x} < 0$）：}此时 $|\dot{x}| = -\dot{x}$，运动微分方程为
+\[
+\ddot{x} + \omega_0^2 x = \lambda\dot{x}^2, \qquad x(0) = a,\; \dot{x}(0) = 0.
+\]
+作微扰展开 $x = x_0 + \lambda x_1 + O(\lambda^2)$，代入方程并按 $\lambda$ 的同次幂分离：
+\[
+\begin{aligned}
+O(\lambda^0): &\quad \ddot{x}_0 + \omega_0^2 x_0 = 0, \quad x_0(0) = a,\; \dot{x}_0(0) = 0, \\
+O(\lambda^1): &\quad \ddot{x}_1 + \omega_0^2 x_1 = \dot{x}_0^2, \quad x_1(0) = 0,\; \dot{x}_1(0) = 0.
+\end{aligned}
+\]
+零级解为 $x_0 = a\cos\omega_0 t$。代入一级方程：
+\[
+\ddot{x}_1 + \omega_0^2 x_1 = a^2\omega_0^2\sin^2\omega_0 t = \frac{1}{2}a^2\omega_0^2(1 - \cos 2\omega_0 t).
+\]
+易见特解为 $x_1^* = \frac{1}{2}a^2 + \frac{1}{6}a^2\cos 2\omega_0 t$。结合初始条件 $x_1(0) = 0, \dot{x}_1(0) = 0$，得
+\[
+x_1(t) = -\frac{2}{3}a^2\cos\omega_0 t + \frac{1}{2}a^2 + \frac{1}{6}a^2\cos 2\omega_0 t.
+\]
+故前半周的解为
+\[
+x(t) = a\left(1 - \frac{2}{3}\lambda a\right)\cos\omega_0 t + \frac{1}{6}\lambda a^2(3 + \cos 2\omega_0 t).
+\]
+求导得 $\dot{x} = -a\omega_0\left(1 - \frac{2}{3}\lambda a\right)\sin\omega_0 t - \frac{1}{3}\lambda a^2\omega_0\sin 2\omega_0 t$。在 $t = 0$ 与 $t = \frac{\pi}{\omega_0}$ 处 $\dot{x} = 0$。故前半周末的位置为
+\[
+x\left(\frac{\pi}{\omega_0}\right) = -a\left(1 - \frac{2}{3}\lambda a\right) + \frac{2}{3}\lambda a^2 = a\left(-1 + \frac{4}{3}\lambda a\right),
+\]
+第一个前半周的位移大小为
+\[
+|\Delta x_1| = \left|x\left(\frac{\pi}{\omega_0}\right) - x(0)\right| = 2a\left(1 - \frac{2}{3}\lambda a\right).
+\]
+
+\textbf{后半周（$\dot{x} > 0$）：}重新以该半周起点为 $t = 0$，此时 $|\dot{x}| = \dot{x}$，方程为
+\[
+\ddot{x} + \omega_0^2 x = -\lambda\dot{x}^2, \qquad x(0) = -a_1,\; \dot{x}(0) = 0,
+\]
+其中 $a_1 = a\left(1 - \frac{4}{3}\lambda a\right)$。同样做微扰展开，零级解为 $x_0 = -a_1\cos\omega_0 t$，一级方程精确到 $O(\lambda)$ 为
+\[
+\ddot{x}_1 + \omega_0^2 x_1 = -\dot{x}_0^2 \approx -\frac{1}{2}a^2\omega_0^2(1 - \cos 2\omega_0 t).
+\]
+（注意 $a_1^2 = a^2 + O(\lambda)$，只影响 $O(\lambda^2)$ 项。）满足 $x_1(0) = \dot{x}_1(0) = 0$ 的解恰好与前半周的 $x_1(t)$ 差一负号：
+\[
+x_1(t) = \frac{2}{3}a^2\cos\omega_0 t - \frac{1}{2}a^2 - \frac{1}{6}a^2\cos 2\omega_0 t.
+\]
+在 $t = \frac{\pi}{\omega_0}$ 处再次有 $\dot{x} = 0$，故第一个后半周的位移大小为
+\[
+|\Delta x_2| = \left|x\left(\frac{\pi}{\omega_0}\right) - x(0)\right| = 2a_1 - \frac{4}{3}\lambda a^2 = 2a(1 - 2\lambda a).
+\]
+
+因此，精确到 $\lambda$ 的一次方，第一个后半周位移与前半周位移之比为
+\[
+\frac{|\Delta x_2|}{|\Delta x_1|} = \frac{2a(1 - 2\lambda a)}{2a\left(1 - \frac{2}{3}\lambda a\right)} \approx (1 - 2\lambda a)\left(1 + \frac{2}{3}\lambda a\right) \approx \boxed{1 - \frac{4}{3}\lambda a}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.1.66}
+一物体在北纬 $40^{\circ}$ 的地球表面上方高 $h$ 处从静止降落, 若 $h = 100\mathrm{m}$ , 计算由于科里奥利力引起的着地点的横向位移.
+\end{problem}
+\begin{solution}
+取地面为原点，建立局地直角坐标系：$x$ 轴向南，$y$ 轴向东，$z$ 轴竖直向上。在北纬 $\lambda = 40^\circ$ 处，地球自转角速度矢量为
+\[
+\bm{\omega} = \omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k}),
+\]
+其中 $\omega \approx 7.27\times 10^{-5}\,\mathrm{rad/s}$。
+
+考虑地球表观重力与科里奥利力，运动微分方程为 $m\ddot{\bm{r}} = m\bm{g} - 2m\bm{\omega}\times\dot{\bm{r}}$，写成分量形式：
+\[
+\begin{aligned}
+\ddot{x} &= 2\omega\dot{y}\sin\lambda, \\
+\ddot{y} &= -2\omega\dot{x}\sin\lambda - 2\omega\dot{z}\cos\lambda, \\
+\ddot{z} &= -g + 2\omega\dot{y}\cos\lambda.
+\end{aligned}
+\]
+初始条件：$t = 0$ 时 $x = y = 0, z = h, \dot{x} = \dot{y} = \dot{z} = 0$。
+
+由于 $\omega$ 很小，作一级近似（忽略 $O(\omega^2)$ 项，故 $\dot{x} = 0, \dot{z} = -gt$），得
+\[
+\ddot{y} = -2\omega(-gt)\cos\lambda = 2\omega gt\cos\lambda.
+\]
+积分两次得
+\[
+y(t) = \frac{1}{3}\omega gt^3\cos\lambda.
+\]
+着地时间 $t = \sqrt{\frac{2h}{g}}$，代入得横向偏移：
+\[
+y = \frac{1}{3}\omega g\left(\frac{2h}{g}\right)^{3/2}\cos\lambda = \frac{1}{3}\omega\sqrt{\frac{8h^3}{g}}\cos\lambda.
+\]
+代入 $h = 100\,\mathrm{m}$、$g = 9.8\,\mathrm{m/s^2}$、$\omega = 7.27\times 10^{-5}\,\mathrm{rad/s}$、$\lambda = 40^\circ$：
+\[
+y = \frac{1}{3}\times 7.27\times 10^{-5}\times\sqrt{\frac{8\times 100^3}{9.8}}\times\cos 40^\circ\,\mathrm{m} \approx \boxed{0.017\,\mathrm{m}}\quad (\text{向东}).
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.67}
+由于地球的自转而引起的下列偏离的大小和方向是什么？
+
+（1）从北纬 $\theta^{\circ}$ 、高 $L$ 的塔顶到底部悬挂的铅垂线下的摆锤；
+
+(2) 从顶部降落的物体的着地点.
+\end{problem}
+\begin{solution}
+记北纬 $\lambda = \theta^\circ$，地球半径为 $R$，自转角速度为 $\omega$。
+
+(1) \textbf{铅垂线的偏离：}在随地球自转的参考系中，静止摆锤受万有引力 $m\bm{g}_0$（指向地心）、惯性离轴力 $\bm{F}_e$（水平垂直于地轴向外，大小 $F_e = m\omega^2 R\cos\lambda$）以及悬线拉力 $\bm{T}$ 平衡：
+\[
+m\bm{g}_0 + \bm{F}_e + \bm{T} = \bm{0}.
+\]
+表观重力 $m\bm{g} = -\bm{T} = m\bm{g}_0 + \bm{F}_e$。由几何关系，铅垂线向南偏离地心方向一小角 $\alpha$。由余弦定理并略去 $O(\omega^4)$ 项，表观重力加速度为
+\[
+g = \left(g_0^2 + \omega^4 R^2\cos^2\lambda - 2g_0\omega^2 R\cos^2\lambda\right)^{1/2} \approx g_0 - \omega^2 R\cos^2\lambda.
+\]
+由正弦定理 $\frac{mg}{\sin\lambda} = \frac{F_e}{\sin\alpha}$，得
+\[
+\sin\alpha = \frac{F_e}{mg}\sin\lambda = \frac{\omega^2 R\sin\lambda\cos\lambda}{g} = \frac{\omega^2 R\sin 2\lambda}{2g} \approx \frac{\omega^2 R\sin 2\lambda}{2(g_0 - \omega^2 R\cos^2\lambda)}.
+\]
+因此长为 $L$ 的铅垂线下摆锤向南偏离的距离为
+\[
+\Delta x_{\text{南}} \approx L\sin\alpha = \boxed{\frac{L\omega^2 R\sin 2\theta}{2(g_0 - \omega^2 R\cos^2\theta)}} \approx \frac{L\omega^2 R\sin 2\theta}{2g_0}\quad (\text{向南}).
+\]
+
+(2) \textbf{自由落体着地点的偏离：}建立局地坐标系（$x$ 向南、$y$ 向东、$z$ 沿表观铅垂线向上，原点在塔底）。从 $(0, 0, L)$ 静止释放的物体，运动方程为
+\[
+\begin{aligned}
+\ddot{x} &= 2\omega\dot{y}\sin\lambda, \\
+\ddot{y} &= -2\omega\dot{x}\sin\lambda - 2\omega\dot{z}\cos\lambda, \\
+\ddot{z} &= -g + 2\omega\dot{y}\cos\lambda.
+\end{aligned}
+\]
+在一级近似 $O(\omega)$ 下（参见 2.1.66 题），落地点时间 $t = \sqrt{\frac{2L}{g}}$，无南北偏移（$x^{(1)} = 0$），向东偏离的距离为
+\[
+y_0^{(1)} = \frac{1}{3}\omega gt^3\cos\lambda = \boxed{\frac{1}{3}\omega\sqrt{\frac{8L^3}{g}}\cos\theta}\quad (\text{向东}).
+\]
+（注：若进一步保留至二级近似 $O(\omega^2)$，将 $\dot{y}^{(1)} = \omega gt^2\cos\lambda$ 代入 $\ddot{x} = 2\omega\dot{y}\sin\lambda$ 积分得 $x^{(2)} = \frac{1}{6}\omega^2 gt^4\sin\lambda\cos\lambda = \frac{2L^2\omega^2}{3g}\sin 2\theta$，向南偏离；但在忽略重力梯度时，主要偏离仍为一级近似的向东偏离。）
+\end{solution}
+
+
+
+\begin{problem}{2.1.68}
+S 系是坐标原点固定在地球中心, z 轴指向北随地心做平动的惯性参考系, $S'$ 系与 S 系相似放置(原点与 z 轴完全重合)但是随地球自转的参考系.
+
+(1) 写出任意矢量对时间的微商, 从 $S'$ 系到 $S$ 系的非相对论变换方程, 利用这变换方程推导出在 $S'$ 系中运动的物体受到的科里奥利力的表达式;
+
+(2) 求出在北半球水平向东和垂直向上运动的物体受到的科里奥利力.
+\end{problem}
+\begin{solution}
+(1) 设固连于 $S$ 系和 $S'$ 系的坐标系分别为 $Oxyz$ 和 $Ox'y'z'$，其中 $\bm{k}' = \bm{k}$，$S'$ 系相对 $S$ 系以角速度 $\bm{\omega} = \omega\bm{k}'$ 转动。
+
+任意矢量 $\bm{A} = A_{x'}\bm{i}' + A_{y'}\bm{j}' + A_{z'}\bm{k}'$。由于基矢 $\bm{i}', \bm{j}', \bm{k}'$ 在 $S'$ 系中不变，在 $S$ 系中满足
+\[
+\frac{\dd\bm{i}'}{\dd t} = \bm{\omega}\times\bm{i}' = \omega\bm{j}', \qquad \frac{\dd\bm{j}'}{\dd t} = \bm{\omega}\times\bm{j}' = -\omega\bm{i}', \qquad \frac{\dd\bm{k}'}{\dd t} = \bm{0}.
+\]
+因此，矢量 $\bm{A}$ 在 $S$ 系与 $S'$ 系中对时间的微商变换关系为：
+\[
+\frac{\dd\bm{A}}{\dd t} = \left(\frac{\dd A_{x'}}{\dd t}\bm{i}' + \frac{\dd A_{y'}}{\dd t}\bm{j}' + \frac{\dd A_{z'}}{\dd t}\bm{k}'\right) + \left(A_{x'}\frac{\dd\bm{i}'}{\dd t} + A_{y'}\frac{\dd\bm{j}'}{\dd t} + A_{z'}\frac{\dd\bm{k}'}{\dd t}\right) = \boxed{\frac{\tilde{\dd}\bm{A}}{\dd t} + \bm{\omega}\times\bm{A}}.
+\]
+
+将此算符公式先后应用于位矢 $\bm{r}$：
+\[
+\frac{\dd\bm{r}}{\dd t} = \frac{\tilde{\dd}\bm{r}}{\dd t} + \bm{\omega}\times\bm{r},
+\]
+\[
+\begin{aligned}
+\frac{\dd^2\bm{r}}{\dd t^2} &= \left(\frac{\tilde{\dd}}{\dd t} + \bm{\omega}\times\right)\left(\frac{\tilde{\dd}\bm{r}}{\dd t} + \bm{\omega}\times\bm{r}\right) \\
+&= \frac{\tilde{\dd}^2\bm{r}}{\dd t^2} + 2\bm{\omega}\times\frac{\tilde{\dd}\bm{r}}{\dd t} + \bm{\omega}\times(\bm{\omega}\times\bm{r}),
+\end{aligned}
+\]
+其中用到了 $\frac{\dd\bm{\omega}}{\dd t} = \bm{0}$。记相对速度 $\bm{v}' = \frac{\tilde{\dd}\bm{r}}{\dd t}$，相对加速度 $\bm{a}' = \frac{\tilde{\dd}^2\bm{r}}{\dd t^2}$，代入惯性系牛顿第二定律 $m\frac{\dd^2\bm{r}}{\dd t^2} = \bm{F}$ 得
+\[
+m\bm{a}' = \bm{F} - 2m\bm{\omega}\times\bm{v}' - m\bm{\omega}\times(\bm{\omega}\times\bm{r}).
+\]
+其中与相对速度相关的惯性力即为科里奥利力：
+\[
+\bm{F}_{\mathrm{c}} = \boxed{-2m\bm{\omega}\times\bm{v}'}.
+\]
+
+(2) 在北半球北纬 $\lambda$ 处 $A$ 点，取固连于地球的单位基矢：$\bm{i}'$ 平行于赤道面内经线指向远离地轴外侧，$\bm{j}'$ 平行于纬线切线指向东，$\bm{k}'$ 指向北极（与 $\bm{\omega}$ 同向）。
+
+\begin{itemize}
+\item \textbf{水平向东运动：}此时 $\bm{v}' = v'\bm{j}'$，故
+\[
+\bm{F}_{\mathrm{c}} = -2m(\omega\bm{k}')\times(v'\bm{j}') = \boxed{2m\omega v'\bm{i}'},
+\]
+即方向平行于赤道面背离地轴向外（在局地坐标中，既有向南分量 $2m\omega v'\sin\lambda$，又有竖直向上分量 $2m\omega v'\cos\lambda$）。
+
+\item \textbf{垂直向上运动：}此时 $\bm{v}' = v'(\cos\lambda\,\bm{i}' + \sin\lambda\,\bm{k}')$，故
+\[
+\bm{F}_{\mathrm{c}} = -2m(\omega\bm{k}')\times v'(\cos\lambda\,\bm{i}' + \sin\lambda\,\bm{k}') = \boxed{-2m\omega v'\cos\lambda\,\bm{j}'},
+\]
+即大小为 $2m\omega v'\cos\lambda$，方向水平向西。
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{2.1.69}
+证明:一条宽度为 b、河水以速率 v 向北流的运河,在北纬 $\lambda$ 处,东岸的河水水面比西岸高 $\frac{2bv\omega\sin\lambda}{g}$ 。其中 a 是地球的自转角速度,g 为当地的表观重力加速度。
+\end{problem}
+\begin{solution}
+建立固连于地球的局地直角坐标系：$x$ 轴向南，$y$ 轴向东，$z$ 轴竖直向上（原点在运河中线处）。
+
+在北纬 $\lambda$ 处，地球自转角速度为
+\[
+\bm{\omega} = \omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k}).
+\]
+河水以速率 $v$ 向北流动，即相对速度 $\bm{v} = -v\bm{i}$。取河面上一质量为 $m$ 的水微元，其所受科里奥利力为
+\[
+\bm{F}_{\mathrm{c}} = -2m\bm{\omega}\times\bm{v} = -2m\omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k})\times(-v\bm{i}) = 2m\omega v\sin\lambda\,\bm{j},
+\]
+方向水平向东，大小为 $F_{\mathrm{c}} = 2m\omega v\sin\lambda$。
+
+在稳定流动时，河水微元在垂直于水流方向的 $yz$ 平面内处于平衡：周围河水的压力合力（必垂直于自由水面）与表观重力 $m\bm{g} = -mg\bm{k}$ 及科里奥利力 $\bm{F}_{\mathrm{c}}$ 之和平衡。因此自由水面垂直于 $m\bm{g} + \bm{F}_{\mathrm{c}}$，水面斜率为
+\[
+\frac{\dd z}{\dd y} = \frac{F_{\mathrm{c}}}{mg} = \frac{2\omega v\sin\lambda}{g}.
+\]
+沿运河宽度从西岸 $y = -\frac{b}{2}$ 积分到东岸 $y = \frac{b}{2}$，得东岸比西岸高出的水面高度：
+\[
+h = z\left(\frac{b}{2}\right) - z\left(-\frac{b}{2}\right) = \int_{-\frac{b}{2}}^{\frac{b}{2}} \frac{2\omega v\sin\lambda}{g}\,\dd y = \boxed{\frac{2bv\omega\sin\lambda}{g}}.
+\]
+证毕。（对南半球，取 $\lambda < 0$，则 $h < 0$，表明西岸高于东岸。）
+
+\textbf{注：}题干中“其中 $a$ 是地球的自转角速度”为 OCR 笔误，应为 $\omega$。
+\end{solution}
+
+
+
+\begin{problem}{2.1.70}
+在北纬 $\lambda$ 处, 一个质量为 $m$ 的质点垂直上抛, 可达高度 $h$ 处. 问它在何处返回地面?
+\end{problem}
+\begin{solution}
+取抛出点为坐标原点 $O$，$x$ 轴向南，$y$ 轴向东，$z$ 轴铅直向上，构成右手直角坐标系。地球自转角速度为
+\[
+\bm{\omega} = \omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k}).
+\]
+质点速度为 $\bm{v} = \dot{x}\bm{i} + \dot{y}\bm{j} + \dot{z}\bm{k}$，其科里奥利力为
+\[
+\bm{F}_{\mathrm{cor}} = -2m\bm{\omega}\times\bm{v}
+= 2m\omega\dot{y}\sin\lambda\,\bm{i} - 2m\omega(\dot{x}\sin\lambda + \dot{z}\cos\lambda)\,\bm{j} + 2m\omega\dot{y}\cos\lambda\,\bm{k}.
+\]
+忽略 $\omega^2$ 项并采用一级近似（仅保留竖直方向零级速度 $\dot{z}$ 引起的科里奥利力），运动微分方程为
+\[
+\ddot{x} = 0, \qquad \ddot{y} = -2\omega\dot{z}\cos\lambda, \qquad \ddot{z} = -g.
+\]
+设初速度为 $v_0$，初始条件为 $t = 0$ 时 $x = y = z = 0$，$\dot{x} = \dot{y} = 0$，$\dot{z} = v_0$。由竖直方向方程得
+\[
+\dot{z} = v_0 - gt, \qquad z = v_0 t - \frac{1}{2}gt^2.
+\]
+由最大高度 $h$（此时 $\dot{z} = 0$）得 $v_0 = \sqrt{2gh}$，且总飞行时间（由 $z = 0$，$t > 0$）为
+\[
+t_1 = \frac{2v_0}{g} = 2\sqrt{\frac{2h}{g}}.
+\]
+将 $\dot{z} = \sqrt{2gh} - gt$ 代入 $y$ 方向方程：
+\[
+\ddot{y} = 2\omega\cos\lambda\,(gt - \sqrt{2gh}).
+\]
+利用初始条件 $t = 0$ 时 $y = 0$、$\dot{y} = 0$ 逐次积分，得
+\[
+\begin{aligned}
+\dot{y} &= \omega\cos\lambda\left(gt^2 - 2\sqrt{2gh}\,t\right), \\
+y &= \omega\cos\lambda\left(\frac{1}{3}gt^3 - \sqrt{2gh}\,t^2\right).
+\end{aligned}
+\]
+上述方程对上升和下降全过程均适用。将落地时刻 $t_1 = 2\sqrt{\frac{2h}{g}}$ 代入 $y(t)$，得
+\[
+y(t_1) = \omega\cos\lambda\left[\frac{1}{3}g\left(2\sqrt{\frac{2h}{g}}\right)^3 - \sqrt{2gh}\left(2\sqrt{\frac{2h}{g}}\right)^2\right]
+= -\frac{8}{3}\omega h\sqrt{\frac{2h}{g}}\cos\lambda.
+\]
+而 $x(t_1) = 0$。故质点落在抛出点正西方向，距离抛出点为
+\[
+\boxed{\frac{8\sqrt{2}\,\omega h^{3/2}\cos\lambda}{3g^{1/2}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.71}
+一个质点在地球北纬 $\lambda$ 处的一完全光滑的水平面(它与那个纬度的铅垂线垂直)上滑动.选 $z$ 轴铅直向上， $x$ 轴向南， $y$ 轴向东.若开始时质点位于 $x = 0, y = a, \dot{x} = u, \dot{y} = 0$ .
+
+(1) 证明: 若略去运动微分方程中的 $\omega^2$ 项, 则坐在平面上的观察者看到的轨道方程为
+
+\[
+x ^ {2} + \left(y - a + \frac {u}{2 \omega \sin \lambda}\right) ^ {2} = \left(\frac {u}{2 \omega \sin \lambda}\right) ^ {2}
+\]
+
+(2) 说明略去 $\omega^{2}$ 项是不合理的.
+\end{problem}
+\begin{solution}
+按题意取 $x$ 轴向南，$y$ 轴向东，$z$ 轴铅直向上，构成右手坐标系。地球自转角速度为
+\[
+\bm{\omega} = \omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k}).
+\]
+质点在光滑水平面（$z = 0$）上运动，位矢 $\bm{r} = x\bm{i} + y\bm{j}$，速度 $\bm{v} = \dot{x}\bm{i} + \dot{y}\bm{j}$。在地球参考系中，质点水平方向所受合力为惯性离心力与科里奥利力的水平分量之和：
+\[
+m\bm{a} = -m\bm{\omega}\times(\bm{\omega}\times\bm{r}) - 2m\bm{\omega}\times\bm{v}.
+\]
+计算离心力项：
+\[
+-\bm{\omega}\times(\bm{\omega}\times\bm{r}) = \omega^2\bm{r} - (\bm{\omega}\cdot\bm{r})\bm{\omega}
+= \omega^2(x\bm{i} + y\bm{j}) + \omega^2 x\cos\lambda(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k}),
+\]
+其 $x$、$y$ 分量分别为 $\omega^2 x\sin^2\lambda$ 与 $\omega^2 y$。科里奥利力水平分量为 $2m\omega\dot{y}\sin\lambda\,\bm{i} - 2m\omega\dot{x}\sin\lambda\,\bm{j}$。因此水平运动微分方程为
+\[
+\begin{aligned}
+\ddot{x} &= \omega^2 x\sin^2\lambda + 2\omega\dot{y}\sin\lambda, \\
+\ddot{y} &= \omega^2 y - 2\omega\dot{x}\sin\lambda.
+\end{aligned}
+\]
+
+(1) 若略去 $\omega^2$ 项，运动微分方程简化为
+\[
+\ddot{x} = 2\omega\dot{y}\sin\lambda, \qquad \ddot{y} = -2\omega\dot{x}\sin\lambda.
+\]
+对第二式积分，并利用初始条件 $t = 0$ 时 $x = 0$、$\dot{y} = 0$，得
+\[
+\dot{y} = -2\omega x\sin\lambda.
+\]
+代入第一式得
+\[
+\ddot{x} + (2\omega\sin\lambda)^2 x = 0.
+\]
+其通解为 $x = A\cos(2\omega t\sin\lambda) + B\sin(2\omega t\sin\lambda)$。代入初始条件 $t = 0$ 时 $x = 0$、$\dot{x} = u$，得 $A = 0$，$B = \frac{u}{2\omega\sin\lambda}$，故
+\[
+x = \frac{u}{2\omega\sin\lambda}\sin(2\omega t\sin\lambda).
+\]
+将其代回 $\dot{y} = -2\omega x\sin\lambda$，得 $\dot{y} = -u\sin(2\omega t\sin\lambda)$。再积分并利用 $t = 0$ 时 $y = a$，得
+\[
+y = a - \frac{u}{2\omega\sin\lambda} + \frac{u}{2\omega\sin\lambda}\cos(2\omega t\sin\lambda).
+\]
+两式消去 $t$，即得轨道方程
+\[
+\boxed{x^2 + \left(y - a + \frac{u}{2\omega\sin\lambda}\right)^2 = \left(\frac{u}{2\omega\sin\lambda}\right)^2.}
+\]
+
+(2) 将 (1) 中求得的解代回原运动微分方程，比较 $\ddot{x}$ 式右端两项：
+\[
+\begin{aligned}
+\omega^2 x\sin^2\lambda &= \frac{1}{2}\omega u\sin\lambda\sin(2\omega t\sin\lambda), \\
+2\omega\dot{y}\sin\lambda &= -2\omega u\sin\lambda\sin(2\omega t\sin\lambda).
+\end{aligned}
+\]
+可见 $|\omega^2 x\sin^2\lambda| = \frac{1}{4}|2\omega\dot{y}\sin\lambda|$，两者是**同数量级**的，因此略去 $\omega^2$ 项是不合理的。
+
+\textbf{注：} 在真实的地球表面上，光滑“水平面”是包含惯性离心力在内的有效重力势的等势面，此时有效重力的水平分量为零，离心力水平分量被万有引力的切向分量抵消；本题模型中未计入地球非球形/铅垂线偏离地心的修正，从而显式保留了 $\omega^2$ 项。
+\end{solution}
+
+
+
+\begin{problem}{2.1.72}
+当从正上方俯视时,发现在海洋表面之下有一个相当分明的孤立层中有一海洋环流做逆时针旋转,旋转周期是 14 小时.问此洋流是在什么纬度和哪个半球探测到的?
+\end{problem}
+\begin{solution}
+取当地右手坐标系：$x$ 轴向南，$y$ 轴向东，$z$ 轴铅直向上。略去运动微分方程中的 $\omega^2$ 项（作惯性圈近似），洋流质点的水平运动方程为
+\[
+\ddot{x} = 2\omega\dot{y}\sin\lambda, \qquad \ddot{y} = -2\omega\dot{x}\sin\lambda,
+\]
+其中 $\lambda$ 为纬度（北半球 $\lambda > 0$，南半球 $\lambda < 0$）。引入复数 $w = x + \mathrm{i}y$，将第一式加上第二式乘以 $\mathrm{i}$，得
+\[
+\ddot{w} = -2\mathrm{i}\omega\sin\lambda\,\dot{w}.
+\]
+特征方程 $r^2 + (2\mathrm{i}\omega\sin\lambda)r = 0$ 的根为 $r_1 = 0$ 和 $r_2 = -2\mathrm{i}\omega\sin\lambda$，故通解为
+\[
+w = (A + \mathrm{i}B) + C\mathrm{e}^{\mathrm{i}(-2\omega t\sin\lambda + \varphi)},
+\]
+即
+\[
+\begin{aligned}
+x &= A + C\cos(2\omega t\sin\lambda - \varphi), \\
+y &= B - C\sin(2\omega t\sin\lambda - \varphi).
+\end{aligned}
+\]
+因此洋流做匀速圆周运动（惯性圆），角速度大小为 $2\omega|\sin\lambda|$，周期为 $T = \frac{2\pi}{2\omega|\sin\lambda|} = \frac{\pi}{\omega|\sin\lambda|}$。代入 $T = 14\ \mathrm{h}$ 与地球自转周期 $T_0 = \frac{2\pi}{\omega} \approx 24\ \mathrm{h}$，得
+\[
+|\sin\lambda| = \frac{T_0}{2T} = \frac{24}{2\times 14} = \frac{6}{7} \approx 0.8571 \implies |\lambda| \approx 59^\circ.
+\]
+从正上方（沿 $-z$ 方向）俯视，洋流做逆时针旋转。在圆周上取某点满足 $\dot{x} > 0$、$\dot{y} > 0$，此时向心加速度满足 $\ddot{x} < 0$、$\ddot{y} > 0$。由 $\ddot{x} = 2\omega\dot{y}\sin\lambda$（以及 $\ddot{y} = -2\omega\dot{x}\sin\lambda$）均可知 $\sin\lambda < 0$，故 $\lambda = -59^\circ$。
+
+因此，该洋流位于\boxed{\text{南半球，约 } 59^\circ\text{S}}。
+
+\textbf{注：} 若严格使用地球自转恒星日周期 $T_0 \approx 23.93\ \mathrm{h}$，所得纬度仍约为 $58.7^\circ\text{S}$（与题中 $14\ \mathrm{h}$ 的有效数字相符，记为南纬 $59^\circ$）。另外如题 2.1.71 所述，该惯性圆模型略去了可能存在的曲率/非球形修正，属于近似估计。
+\end{solution}
+
+
+
+\begin{problem}{2.1.73}
+在北纬 $\lambda$ 处, 以初速 $v_{0}$ 向东发射炮弹, 发射角为 $\alpha$ . 若不计空气阻力, 视重力为常值, 且忽略其与铅垂线的偏差, 即认为重力指向地心. 求炮弹的运动方程以及着地点的偏差.
+\end{problem}
+\begin{solution}
+取发射点为坐标原点，$x$ 轴向南，$y$ 轴向东，$z$ 轴铅直向上，构成右手坐标系。地球自转角速度 $\bm{\omega} = \omega(-\cos\lambda\,\bm{i} + \sin\lambda\,\bm{k})$。略去 $\omega^2$ 项并忽略重力与铅垂线的偏差，炮弹运动微分方程为
+\[
+\begin{aligned}
+\ddot{x} &= 2\omega\dot{y}\sin\lambda, \\
+\ddot{y} &= -2\omega(\dot{x}\sin\lambda + \dot{z}\cos\lambda), \\
+\ddot{z} &= -g + 2\omega\dot{y}\cos\lambda.
+\end{aligned}
+\]
+初始条件为 $t = 0$ 时 $x = y = z = 0$，$\dot{x} = 0$，$\dot{y} = v_0\cos\alpha$，$\dot{z} = v_0\sin\alpha$。
+
+采用逐次近似法（保留到 $\omega$ 的一阶项）。零级近似（$\omega = 0$）为
+\[
+\dot{x}^{(0)} = 0, \qquad \dot{y}^{(0)} = v_0\cos\alpha, \qquad \dot{z}^{(0)} = v_0\sin\alpha - gt.
+\]
+将其代入运动微分方程右端，得到保留至 $O(\omega)$ 的方程：
+\[
+\begin{aligned}
+\ddot{x} &= 2\omega v_0\cos\alpha\sin\lambda, \\
+\ddot{y} &= 2\omega(gt - v_0\sin\alpha)\cos\lambda, \\
+\ddot{z} &= -g + 2\omega v_0\cos\alpha\cos\lambda.
+\end{aligned}
+\]
+结合初始条件两次积分，得到炮弹的运动方程：
+\[
+\begin{aligned}
+x(t) &= \omega v_0 t^2\cos\alpha\sin\lambda, \\
+y(t) &= v_0 t\cos\alpha + \frac{1}{3}\omega g t^3\cos\lambda - \omega v_0 t^2\sin\alpha\cos\lambda, \\
+z(t) &= v_0 t\sin\alpha - \frac{1}{2}gt^2 + \omega v_0 t^2\cos\alpha\cos\lambda.
+\end{aligned}
+\]
+求落地时间 $t_1 > 0$，由 $z(t_1) = 0$ 得
+\[
+t_1 = \frac{2v_0\sin\alpha}{g - 2\omega v_0\cos\alpha\cos\lambda}
+\approx t_0\left(1 + \frac{2\omega v_0\cos\alpha\cos\lambda}{g}\right),
+\]
+其中 $t_0 = \frac{2v_0\sin\alpha}{g}$ 为无自转时的飞行时间。保留到 $\omega$ 的一阶项，着地点的偏差为：
+\[
+\Delta x = x(t_1) - 0 \approx \omega v_0 t_0^2\cos\alpha\sin\lambda
+= \boxed{\frac{4\omega v_0^3}{g^2}\sin^2\alpha\cos\alpha\sin\lambda} \quad (\text{向南}),
+\]
+以及
+\[
+\begin{aligned}
+\Delta y &= y(t_1) - v_0 t_0\cos\alpha \\
+&\approx v_0\cos\alpha\,(t_1 - t_0) + \frac{1}{3}\omega g t_0^3\cos\lambda - \omega v_0 t_0^2\sin\alpha\cos\lambda \\
+&= \frac{4\omega v_0^3}{g^2}\sin\alpha\cos^2\alpha\cos\lambda + \frac{8\omega v_0^3}{3g^2}\sin^3\alpha\cos\lambda - \frac{4\omega v_0^3}{g^2}\sin^3\alpha\cos\lambda \\
+&= \boxed{\frac{4\omega v_0^3}{g^2}\sin\alpha\cos\lambda\left(\cos^2\alpha - \frac{1}{3}\sin^2\alpha\right)}
+= \frac{4\omega v_0^3}{g^2}\sin\alpha\cos\lambda\left(1 - \frac{4}{3}\sin^2\alpha\right) \quad (\text{向东为正}).
+\end{aligned}
+\]
+
+\textbf{注：} 原书解答中 $t_1$ 的泰勒展开符号误印为负号（应为 $1 + \frac{2\omega v_0\cos\alpha\cos\lambda}{g}$），$\Delta x$ 中漏印了 $v_0$ 的三次方，且未完成 $\Delta y$ 的最后计算；以上已修正并补全。当 $\alpha = 90^\circ$ 时，$\Delta y = -\frac{4\omega v_0^3}{3g^2}\cos\lambda = -\frac{8\sqrt{2}\omega h^{3/2}\cos\lambda}{3g^{1/2}}$，与题 2.1.70 一致。
+\end{solution}
+
+
+
+\begin{problem}{2.1.74}
+设有质量为 $m$ 的质点在椭球面
+
+\[
+\frac {x ^ {2}}{a ^ {2}} + \frac {y ^ {2}}{b ^ {2}} + \frac {(c - z) ^ {2}}{c ^ {2}} - 1 = 0
+\]
+
+的最低点做微振动， $z$ 轴竖直向上。求其运动规律及约束力。又如 $a = b$ ，且椭球绕 $z$ 轴以等角速 $\omega$ 转动，求质点在相对平衡状态时与椭球最低点的高度差。
+\end{problem}
+\begin{solution}
+约束方程为
+\[
+f(x, y, z) = \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{(z - c)^2}{c^2} - 1 = 0.
+\]
+采用拉格朗日乘子法，运动微分方程为
+\[
+\begin{aligned}
+m\ddot{x} &= \lambda\frac{\partial f}{\partial x} = \frac{2\lambda}{a^2}x, \\
+m\ddot{y} &= \lambda\frac{\partial f}{\partial y} = \frac{2\lambda}{b^2}y, \\
+m\ddot{z} &= -mg + \lambda\frac{\partial f}{\partial z} = -mg + \frac{2\lambda}{c^2}(z - c).
+\end{aligned}
+\]
+质点在最低点 $(0, 0, 0)$ 附近做微振动，故可近似取 $z \approx 0$、$\ddot{z} \approx 0$。由第三式得
+\[
+0 = -mg - \frac{2\lambda}{c} \implies \lambda = -\frac{1}{2}cmg.
+\]
+将 $\lambda$ 代入前两式，得
+\[
+\ddot{x} = -\frac{cg}{a^2}x, \qquad \ddot{y} = -\frac{cg}{b^2}y.
+\]
+因此微振动规律为
+\[
+\boxed{x = A\cos\left(\frac{\sqrt{cg}}{a}\,t + \alpha_1\right), \qquad y = B\cos\left(\frac{\sqrt{cg}}{b}\,t + \alpha_2\right), \qquad z \approx 0,}
+\]
+其中 $A, B, \alpha_1, \alpha_2$ 为由初始条件决定的积分常数。约束力 $\bm{N} = \lambda\nabla f$ 的各分量为
+\[
+\boxed{N_x = -\frac{cmg}{a^2}x = -\frac{cmgA}{a^2}\cos\left(\frac{\sqrt{cg}}{a}\,t + \alpha_1\right), \quad N_y = -\frac{cmg}{b^2}y = -\frac{cmgB}{b^2}\cos\left(\frac{\sqrt{cg}}{b}\,t + \alpha_2\right), \quad N_z = mg.}
+\]
+
+当 $a = b$ 且椭球绕 $z$ 轴以匀角速度 $\omega$ 转动时，取固连于椭球的转动参考系，设质点相对平衡位置在高度 $z = h$ 处（由轴对称性可取 $y = 0, x \neq 0$）。在平衡时 $\ddot{x} = \ddot{y} = \ddot{z} = 0$，科里奥利力为零，只有惯性离心力 $m\omega^2 x$，故平衡方程为
+\[
+\frac{2\lambda}{a^2}x + m\omega^2 x = 0, \qquad -mg + \frac{2\lambda}{c^2}(h - c) = 0.
+\]
+若 $x \neq 0$，由第一式得 $\lambda = -\frac{1}{2}ma^2\omega^2$，代入第二式得
+\[
+\boxed{h = c - \frac{c^2 g}{a^2\omega^2}}.
+\]
+该非平凡平衡位置存在的条件为 $h > 0$，即 $\omega > \frac{\sqrt{cg}}{a}$；当 $\omega \leqslant \frac{\sqrt{cg}}{a}$ 时，质点只能在最低点 $h = 0$ 处相对平衡。
+\end{solution}
+
+
+
+\begin{problem}{2.1.75}
+一个质量为 $m$ 的质点，在重力作用下在一个光滑的旋转抛物面的内表面上运动。用柱坐标 $\rho, \varphi, z$ 表示，抛物面的方程为 $\rho^2 = az(a$ 为常量）， $z$ 轴竖直向上。开始质点于 $\rho = a, \varphi = 0, z = a$ 处被抛射时，具有在水平方向的速率 $v$ 。求质点运动过程中 $z$ 的最大值和最小值。
+\end{problem}
+\begin{solution}
+约束方程为
+\[
+f(\rho, \varphi, z) = \rho^2 - az = 0.
+\]
+在柱坐标系 $(\rho, \varphi, z)$ 下，采用拉格朗日乘子法列出运动微分方程：
+\[
+\begin{aligned}
+m(\ddot{\rho} - \rho\dot{\varphi}^2) &= \lambda\frac{\partial f}{\partial\rho} = 2\lambda\rho, \\
+\frac{m}{\rho}\frac{\dd}{\dd t}(\rho^2\dot{\varphi}) &= \lambda\frac{\partial f}{\partial\varphi} = 0, \\
+m\ddot{z} &= -mg + \lambda\frac{\partial f}{\partial z} = -mg - \lambda a.
+\end{aligned}
+\]
+由第二式及初始条件 $t = 0$ 时 $\rho = a$、$\rho\dot{\varphi} = v$、$\dot{\rho} = 0$，得角动量守恒：
+\[
+\rho^2\dot{\varphi} = av \implies \dot{\varphi} = \frac{av}{\rho^2}.
+\]
+将 $\dot{\varphi}$ 代入第一式得
+\[
+m\left(\ddot{\rho} - \frac{a^2 v^2}{\rho^3}\right) = 2\lambda\rho.
+\]
+由约束方程 $z = \frac{\rho^2}{a}$ 求导得 $\dot{z} = \frac{2}{a}\rho\dot{\rho}$，$\ddot{z} = \frac{2}{a}(\rho\ddot{\rho} + \dot{\rho}^2)$，代入第三式得
+\[
+\frac{2m}{a}(\rho\ddot{\rho} + \dot{\rho}^2) = -mg - \lambda a.
+\]
+为消去 $\lambda$，将第一式乘以 $a$ 与第三式乘以 $2\rho$ 相加并除以 $m$，得
+\[
+a\left(1 + \frac{4\rho^2}{a^2}\right)\ddot{\rho} + \frac{4\rho\dot{\rho}^2}{a} + 2g\rho - \frac{a^3 v^2}{\rho^3} = 0.
+\]
+利用 $\ddot{\rho} = \frac{1}{2}\frac{\dd\dot{\rho}^2}{\dd\rho}$，上式可写为恰当微分方程：
+\[
+\frac{\dd}{\dd\rho}\left[\frac{a}{2}\left(1 + \frac{4\rho^2}{a^2}\right)\dot{\rho}^2 + g\rho^2 + \frac{a^3 v^2}{2\rho^2}\right] = 0.
+\]
+积分并代入初始条件 $\rho = a$、$\dot{\rho} = 0$（这本质上即为机械能守恒），得
+\[
+\frac{a}{2}\left(1 + \frac{4\rho^2}{a^2}\right)\dot{\rho}^2 + g\rho^2 + \frac{a^3 v^2}{2\rho^2} = ga^2 + \frac{1}{2}av^2.
+\]
+在 $z$ 取极值处，$\dot{z} = 0 \implies \dot{\rho} = 0$。将 $\rho^2 = az$ 代入上式，得
+\[
+agz + \frac{a^2 v^2}{2z} = ga^2 + \frac{1}{2}av^2.
+\]
+整理为关于 $z$ 的一元二次方程：
+\[
+2gz^2 - (2ga + v^2)z + av^2 = 0 \implies (z - a)(2gz - v^2) = 0.
+\]
+故其两根为 $z = a$ 与 $z = \frac{v^2}{2g}$。因此
+\[
+\boxed{z_{\max} = \max\left(a,\ \frac{v^2}{2g}\right), \qquad z_{\min} = \min\left(a,\ \frac{v^2}{2g}\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.76}
+一个单位质量的质点在一个旋转抛物面内表面上运动,旋转抛物面的柱坐标方程为 $\rho^2 = 4az, z$ 轴竖直向上， $a$ 为常量。该质点受到一个垂直于 $z$ 轴向外的大小为 $\mu \rho$ 的斥力，摩擦力可忽略不计，开始质点位于 $z = 0$ ，具有垂直于 $z$ 轴的速度 $2a\mu^{1/2}$ 。用拉格朗日乘子法求质点所能达到的最高点。
+\end{problem}
+\begin{solution}
+质点质量 $m = 1$，约束方程为
+\[
+f(\rho, \varphi, z) = \rho^2 - 4az = 0.
+\]
+在柱坐标系下，采用拉格朗日乘子法列出运动微分方程：
+\[
+\begin{aligned}
+\ddot{\rho} - \rho\dot{\varphi}^2 &= \mu\rho + 2\lambda\rho, \\
+\frac{1}{\rho}\frac{\dd}{\dd t}(\rho^2\dot{\varphi}) &= 0, \\
+\ddot{z} &= -g - 4\lambda a.
+\end{aligned}
+\]
+由第二式及初始条件 $t = 0$ 时 $z = 0$（即 $\rho = 0$），得 $\rho^2\dot{\varphi} = 0$，故质点沿过 $z$ 轴的同一子午面运动，第一式简化为
+\[
+\ddot{\rho} = \mu\rho + 2\lambda\rho.
+\]
+将第一式乘以 $2a$ 与第三式乘以 $\rho$ 相加，消去乘子 $\lambda$：
+\[
+2a\ddot{\rho} + \rho\ddot{z} = (2\mu a - g)\rho.
+\]
+由约束方程 $z = \frac{\rho^2}{4a}$，有 $\dot{z} = \frac{\rho\dot{\rho}}{2a}$，$\ddot{z} = \frac{1}{2a}(\rho\ddot{\rho} + \dot{\rho}^2)$。代入上式得
+\[
+\left(\frac{\rho^2}{2a} + 2a\right)\ddot{\rho} + \frac{\rho\dot{\rho}^2}{2a} = (2\mu a - g)\rho.
+\]
+利用 $\ddot{\rho} = \frac{1}{2}\frac{\dd\dot{\rho}^2}{\dd\rho}$，左侧恰为全导数：
+\[
+\frac{\dd}{\dd\rho}\left[\left(\frac{\rho^2}{4a} + a\right)\dot{\rho}^2\right] = (2\mu a - g)\rho.
+\]
+积分并代入初始条件 $\rho = 0$、$\dot{\rho} = 2a\mu^{1/2}$，得
+\[
+\left(\frac{\rho^2}{4a} + a\right)\dot{\rho}^2 + \frac{1}{2}(g - 2\mu a)\rho^2 = 4a^3\mu.
+\]
+在最高点处 $\dot{z} = 0$，由于 $\rho > 0$，故 $\dot{\rho} = 0$。代入上式得
+\[
+\frac{1}{2}(g - 2\mu a)\rho_{\max}^2 = 4a^3\mu \implies \rho_{\max}^2 = \frac{8a^3\mu}{g - 2\mu a}.
+\]
+（要求 $g > 2\mu a$，否则质点将沿抛物面无限升高。）由 $z = \frac{\rho^2}{4a}$，得所能达到的最高点高度为
+\[
+\boxed{z_{\max} = \frac{2a^2\mu}{g - 2\mu a}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.77}
+一块均匀的面密度为 $\sigma$ 的边长为 $2a$ 和 $2b$ 的矩形平板, 一个质量为 $m$ 的质点位于通过矩形板的中心且垂直于平板的直线上的一点, 质点距平板的距离为 $z$ . 求矩形
+
+平板作用于质点的万有引力.
+\end{problem}
+\begin{solution}
+取矩形平板所在平面为 $xy$ 平面，平板中心为原点 $O$，$x, y$ 轴分别平行于长度为 $2a, 2b$ 的边，质点位于 $(0, 0, z)$ 处（设 $z > 0$）。由对称性可知，平板对质点的万有引力沿 $-z$ 方向。取面积元 $\dd x\,\dd y$，其质量为 $\sigma\,\dd x\,\dd y$，引力大小为
+\[
+\bm{F} = -\bm{k}\,Gm\sigma\int_{-b}^{b}\dd y\int_{-a}^{a}\frac{z}{(x^2 + y^2 + z^2)^{3/2}}\,\dd x
+= -4Gm\sigma\bm{k}\int_{0}^{b}\dd y\int_{0}^{a}\frac{z}{(x^2 + y^2 + z^2)^{3/2}}\,\dd x.
+\]
+先对 $x$ 积分。令 $x = \sqrt{y^2 + z^2}\tan t$，则 $\dd x = \sqrt{y^2 + z^2}\sec^2 t\,\dd t$，设 $\alpha = \arctan\frac{a}{\sqrt{y^2 + z^2}}$，有
+\[
+I = \int_{0}^{a}\frac{z}{(x^2 + y^2 + z^2)^{3/2}}\,\dd x
+= \frac{z}{y^2 + z^2}\int_{0}^{\alpha}\cos t\,\dd t
+= \frac{z}{y^2 + z^2}\sin\alpha
+= \frac{az}{(y^2 + z^2)\sqrt{a^2 + y^2 + z^2}}.
+\]
+再对 $y$ 积分：
+\[
+I' = \int_{0}^{b}\frac{az}{(y^2 + z^2)\sqrt{a^2 + y^2 + z^2}}\,\dd y.
+\]
+令 $y = \sqrt{a^2 + z^2}\tan t$，则 $\dd y = \sqrt{a^2 + z^2}\sec^2 t\,\dd t$，设 $\beta = \arctan\frac{b}{\sqrt{a^2 + z^2}}$，有
+\[
+\begin{aligned}
+I' &= \int_{0}^{\beta}\frac{az\sec t}{a^2\tan^2 t + z^2\sec^2 t}\,\dd t
+= \int_{0}^{\beta}\frac{az\cos t}{z^2 + a^2\sin^2 t}\,\dd t \\
+&= \int_{0}^{\beta}\frac{\dd\left(\frac{a}{z}\sin t\right)}{1 + \left(\frac{a}{z}\sin t\right)^2}
+= \arctan\left(\frac{a}{z}\sin\beta\right).
+\end{aligned}
+\]
+因为 $\tan\beta = \frac{b}{\sqrt{a^2 + z^2}}$，所以 $\sin\beta = \frac{b}{\sqrt{a^2 + b^2 + z^2}}$。从而
+\[
+I' = \arctan\frac{ab}{z\sqrt{a^2 + b^2 + z^2}}.
+\]
+因此矩形平板作用于质点的万有引力为
+\[
+\boxed{\bm{F} = -4Gm\sigma\arctan\frac{ab}{z\sqrt{a^2 + b^2 + z^2}}\,\bm{k}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.1.78}
+求一个质量为 $M$ 的均质球作用于位于离球心距离为 $r$ 的质量为 $m$ 的质点的万有引力. 设球的半径为 $R$ .
+\end{problem}
+\begin{solution}
+类比静电场的高斯定理，引力场强度（单位质量质点所受万有引力）$\bm{f} = -\frac{GM}{r^2}\bm{e}_r$ 满足万有引力场的高斯定理：
+\[
+\oint_S \bm{f}\cdot\dd\bm{S} = -4\pi G M_{\mathrm{in}},
+\]
+其中 $M_{\mathrm{in}}$ 为闭合高斯面 $S$ 所包围的总质量。均质球体的体密度为 $\rho = \frac{3M}{4\pi R^3}$。
+
+以球心为原点，作半径为 $r$ 的同心球面作为高斯面。由球对称性可知，球面上各点 $\bm{f} = f(r)\bm{e}_r$，且 $f(r)$ 大小相等，故
+\[
+\oint_S \bm{f}\cdot\dd\bm{S} = 4\pi r^2 f(r) = -4\pi G M_{\mathrm{in}} \implies f(r) = -\frac{G M_{\mathrm{in}}}{r^2}.
+\]
+分两种情况讨论：
+\begin{enumerate}
+\item 当 $r < R$（质点在球内）时，$M_{\mathrm{in}} = \frac{4}{3}\pi r^3 \rho = M\frac{r^3}{R^3}$，故
+\[
+f(r) = -\frac{GM}{R^3}r \implies \bm{F} = m\bm{f} = -\frac{GMmr}{R^3}\bm{e}_r.
+\]
+\item 当 $r \geqslant R$（质点在球外或球面）时，$M_{\mathrm{in}} = M$，故
+\[
+f(r) = -\frac{GM}{r^2} \implies \bm{F} = m\bm{f} = -\frac{GMm}{r^2}\bm{e}_r.
+\]
+\end{enumerate}
+综上，万有引力为
+\[
+\boxed{\bm{F} = \begin{cases}
+-\dfrac{GMmr}{R^3}\bm{e}_r, & r < R, \\[1em]
+-\dfrac{GMm}{r^2}\bm{e}_r, & r \geqslant R,
+\end{cases}}
+\]
+负号表示引力方向指向球心。
+
+\textbf{注：} 原书 OCR 在本题末尾混入了后续题目的解答残片，此处已依据题意给出本题的完整推导与结果。
+\end{solution}
+
+
+
+\begin{problem}{2.1.82}
+考虑一块靠自身引力维持的由液态物质构成并处于流体静力平衡的平板，其总厚度为 $2h$ ，横向范围 $(x$ 和 $y$ 方向)是无限的. 平板密度只是 $z$ 的函数 $\rho(z)$ ，与 $x, y$ 无关，且对于 $z = 0$ 的中间平面是对称的. 求中间平面的压强 $p(0)$ ，把它写成 $\sigma = \int_{0}^{h} \rho(z) \mathrm{d}z$ 的函数.
+\end{problem}
+\begin{solution}
+利用万有引力场的高斯定理 $\oint_S \bm{f}\cdot\dd\bm{S} = -4\pi G M_{\mathrm{in}}$。在 $z$ 与 $-z$（$0 \leqslant z \leqslant h$）处取两个平行于平板、面积为 $S$ 的相同平面，侧面垂直于平板，构成柱形闭合高斯面。由对称性可知，引力场仅沿 $z$ 方向且 $f(-z) = -f(z)$，侧面通量为零，两底面通量相等，故
+\[
+2f(z)S = -4\pi G \left[S\int_{-z}^{z}\rho(z')\,\dd z'\right] = -8\pi G S\int_{0}^{z}\rho(z')\,\dd z',
+\]
+从而
+\[
+f(z) = -4\pi G\int_{0}^{z}\rho(z')\,\dd z'.
+\]
+在 $z \sim z + \dd z$ 处取面积为 $\Delta S$ 的薄液层质元，其静力平衡方程为
+\[
+p(z + \dd z)\Delta S = p(z)\Delta S + \rho(z)f(z)\Delta S\,\dd z \implies \frac{\dd p}{\dd z} = \rho(z)f(z).
+\]
+从中间平面 $z = 0$（压强 $p(0)$）积分至上表面 $z = h$（压强 $p(h) = 0$）：
+\[
+\int_{p(0)}^{0}\dd p = \int_{0}^{h}\rho(z)f(z)\,\dd z \implies p(0) = 4\pi G\int_{0}^{h}\rho(z)\left[\int_{0}^{z}\rho(z')\,\dd z'\right]\dd z.
+\]
+令 $\varphi(z) = \int_{0}^{z}\rho(z')\,\dd z'$，则 $\frac{\dd\varphi}{\dd z} = \rho(z)$，且 $\varphi(0) = 0$，$\varphi(h) = \sigma$。于是
+\[
+p(0) = 4\pi G\int_{0}^{h}\varphi(z)\,\dd\varphi(z) = 2\pi G\left[\varphi^2(h) - \varphi^2(0)\right] = \boxed{2\pi G\sigma^2}.
+\]
+\end{solution}
+
+
+
+\section{质点的动能定理和机械能守恒定律}
+
+\begin{problem}{2.2.1}
+一质点在力 $F = 4yi + 2xj + k$ 作用下沿一螺旋线 $x = 4\cos \theta, y = 4\sin \theta, z = 2\theta$ 从 $\theta = 0$ 到 $\theta = 2\pi$ . 求此力在这过程中对质点所做的功.
+\end{problem}
+\begin{solution}
+沿着螺旋线 $x = 4\cos\theta$，$y = 4\sin\theta$，$z = 2\theta$，微分元为
+\[
+\dd x = -4\sin\theta\,\dd\theta, \qquad \dd y = 4\cos\theta\,\dd\theta, \qquad \dd z = 2\,\dd\theta.
+\]
+力 $\bm{F} = 4y\bm{i} + 2x\bm{j} + \bm{k}$ 所做的功为
+\[
+\begin{aligned}
+W &= \int\bm{F}\cdot\dd\bm{r} = \int(4y\,\dd x + 2x\,\dd y + \dd z) \\
+&= \int_{0}^{2\pi}\left[16\sin\theta(-4\sin\theta) + 8\cos\theta(4\cos\theta) + 2\right]\dd\theta \\
+&= \int_{0}^{2\pi}(-64\sin^2\theta + 32\cos^2\theta + 2)\,\dd\theta \\
+&= -64\pi + 32\pi + 4\pi = \boxed{-28\pi}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.2}
+作用在骑自行车的人身上的摩擦力和空气阻力合在一起,其大小 F=av,其中 v 是骑车人的速度, 而 $a=4N \cdot s/m$ , 该骑车人最多能产生 600W 的推动功率. 问在无风情况下在水平面上他的最大速度等于多少?
+\end{problem}
+\begin{solution}
+当骑车人达到最大速度 $v_{\max}$ 时，推动力大小 $F$ 与阻力大小 $av_{\max}$ 相等。由功率公式 $P = Fv_{\max}$ 得
+\[
+P = av_{\max}^2 \implies v_{\max} = \sqrt{\frac{P}{a}}.
+\]
+代入 $P = 600\ \mathrm{W}$，$a = 4\ \mathrm{N\cdot s/m}$，得
+\[
+v_{\max} = \sqrt{\frac{600}{4}} = \sqrt{150} \approx \boxed{12.2\ \mathrm{m/s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.3}
+一辆 2500kg 的卡车在水平面上以 30m/s 的速度行驶. 现突然推入空挡(即做滑行), 于是速度按下列规律变化:
+
+\[
+v = \frac {3 0}{1 + \frac {t}{3 0}} \quad (\mathrm{m/s})
+\]
+
+其中 t 以秒作为单位. 求在这条路上以 15m/s 的速度驱动该卡车所需要的功率.
+\end{problem}
+\begin{solution}
+卡车滑行时速度随时间的变化规律为
+\[
+v(t) = \frac{30}{1 + \frac{t}{30}}\quad (\mathrm{m/s}).
+\]
+由牛顿第二定律，卡车受到的阻力为
+\[
+f = m\frac{\dd v}{\dd t} = -2500\cdot\frac{30\cdot\frac{1}{30}}{\left(1 + \frac{t}{30}\right)^2} = -\frac{2500}{\left(1 + \frac{t}{30}\right)^2}\quad (\mathrm{N}).
+\]
+注意到 $\frac{1}{1 + \frac{t}{30}} = \frac{v}{30}$，消去 $t$ 得阻力与速度的关系：
+\[
+f(v) = -\frac{2500}{30^2}v^2.
+\]
+当卡车以 $v' = 15\ \mathrm{m/s}$ 匀速行驶时，驱动力大小等于阻力大小 $|f(v')|$，故所需功率为
+\[
+P' = |f(v')|v' = \frac{2500}{30^2}\times 15^2\times 15 = \boxed{9375\ \mathrm{W}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.4}
+一个无限大的均质薄板割出一个半径为 $a$ 的圆孔，一个半径为 $a$ 的均质球壳放在孔中，圆孔中心和球壳中心重合。薄板和球壳单位面积的质量均为 $\sigma$ 。要将质量为 $m$ 的粒子从孔的中心 $O$ 点移到在过 $O$ 垂直于薄板的直线上离 $O$ 点距离为 $h(h \geqslant a)$ 的 $P$ 点，至少要做多大的功。
+\end{problem}
+\begin{solution}
+取圆孔中心 $O$ 为原点，$OP$ 方向为 $z$ 轴正向，薄板在 $xy$ 平面内。
+
+首先计算挖孔薄板对轴上位置 $z$ 处质点 $m$ 的引力。取半径 $r \sim r + \dd r$ 的圆环，其质量为 $2\pi r\sigma\,\dd r$，对质点的引力沿 $-z$ 方向：
+\[
+\bm{F}_1(z) = -\bm{k}\int_{a}^{\infty}\frac{Gm\sigma z}{(r^2 + z^2)^{3/2}}\,2\pi r\,\dd r
+= -\frac{2\pi Gm\sigma z}{\sqrt{z^2 + a^2}}\bm{k}.
+\]
+质点从 $z = 0$ 移至 $z = h$，薄板所做的功为
+\[
+W_1 = -\int_{0}^{h}\frac{2\pi Gm\sigma z}{\sqrt{z^2 + a^2}}\,\dd z
+= -2\pi Gm\sigma\left(\sqrt{h^2 + a^2} - a\right).
+\]
+其次计算均质薄球壳对质点的引力。由引力场高斯定理，质点在球壳内部（$0 \leqslant z < a$）所受引力为零；在球壳外部（$z \geqslant a$）所受引力等效于球心处质量为 $M = 4\pi a^2\sigma$ 的质点。故球壳所做的功为
+\[
+W_2 = -\int_{a}^{h}\frac{Gm(4\pi a^2\sigma)}{z^2}\,\dd z
+= -4\pi Gm\sigma a^2\left(\frac{1}{a} - \frac{1}{h}\right)
+= -4\pi Gm\sigma\left(a - \frac{a^2}{h}\right).
+\]
+至少需要做的功为克服这两个引力所做的功：
+\[
+W = -(W_1 + W_2) = 2\pi Gm\sigma\left[\left(\sqrt{h^2 + a^2} - a\right) + 2\left(a - \frac{a^2}{h}\right)\right]
+= \boxed{2\pi Gm\sigma\left(\sqrt{h^2 + a^2} + a - \frac{2a^2}{h}\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.5}
+一重量为 w 的人处于一个重量为 w 的电梯内, 电梯以加速度 a 向上加速, 在某一瞬时的速度为 V.
+
+(1) 问人的表观重量等于多少?
+
+(2) 若此人以相对于电梯为 v 的速度爬上安放在电梯内的一个垂直梯子, 此人的能量消耗率(功率输出)等于多少?
+\end{problem}
+\begin{solution}
+(1) 设人的质量为 $m = \frac{w}{g}$。在惯性参考系中，人受到竖直向下的重力 $w$ 和电梯地板竖直向上的支持力 $N$，由牛顿第二定律得
+\[
+N - w = ma = \frac{w}{g}a.
+\]
+人的表观重量等于支持力的大小，即
+\[
+\boxed{w' = N = w\left(1 + \frac{a}{g}\right)}.
+\]
+
+(2) 在电梯参考系中，人以恒定相对速度 $v$ 爬梯子，需克服表观重量 $w'$ 做功。因此人消耗的功率（能量输出率）为
+\[
+\boxed{P = w'v = w\left(1 + \frac{a}{g}\right)v}.
+\]
+（注：内力做功之和——即人与梯子之间作用力与反作用力的总功率——与参考系的选择无关，因此结果不含电梯瞬时速度 $V$。）
+\end{solution}
+
+
+
+\begin{problem}{2.2.6}
+一质量为 m 的质点, 能在半径为 a 的圆环形小管内无摩擦滑动, 圆环绕铅直直径以恒定角速度 $\omega$ 转动, 如图 2.51 所示. 写出质点的运动微分方程; 如果质点在 $\theta=0$ 的不稳定平衡位置, 受轻微扰动, 求出其最大动能位置.
+\begin{center}
+\input{figures/chapter2/fig_2_2_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取随圆环转动的参考系，以圆环最高点为 $\theta = 0$，质点位角为 $\theta$（从竖直向上方向算起）。质点受到重力 $mg$ 和惯性离心力 $m\omega^2 a\sin\theta$（水平向外），沿圆环切向（$\theta$ 增大方向）的运动微分方程为
+\[
+ma\ddot{\theta} = m\omega^2 a\sin\theta\cos\theta + mg\sin\theta.
+\]
+利用 $\ddot{\theta} = \frac{1}{2}\frac{\dd\dot{\theta}^2}{\dd\theta}$，并代入初始条件 $t = 0$ 时 $\theta = 0$、$\dot{\theta} = 0$ 积分，得
+\[
+a\dot{\theta}^2 = \int_{0}^{\theta}(2\omega^2 a\sin\theta\cos\theta + 2g\sin\theta)\,\dd\theta
+= \omega^2 a\sin^2\theta + 2g(1 - \cos\theta).
+\]
+在静止（惯性）参考系中，质点的速率平方为 $v^2 = a^2\dot{\theta}^2 + \omega^2 a^2\sin^2\theta$，故其动能为
+\[
+T = \frac{1}{2}m\left(a^2\dot{\theta}^2 + \omega^2 a^2\sin^2\theta\right)
+= ma\left[\omega^2 a\sin^2\theta + g(1 - \cos\theta)\right].
+\]
+求极值：令 $\frac{\dd T}{\dd\theta} = ma\sin\theta\,(2\omega^2 a\cos\theta + g) = 0$。
+\begin{itemize}
+\item 当 $\theta = 0$ 时，为极小值 $T = 0$。
+\item 当 $2\omega^2 a > g$ 时，由 $2\omega^2 a\cos\theta + g = 0$ 得最大动能位置为
+\[
+\boxed{\theta = \arccos\left(-\frac{g}{2\omega^2 a}\right)}.
+\]
+\item 若 $2\omega^2 a \leqslant g$，则在 $[0, \pi]$ 内 $\frac{\dd T}{\dd\theta} \geqslant 0$，最大动能位于圆环最低点 $\theta = \pi$。
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{2.2.7}
+找出与下列势能函数相应的力场：
+
+(1) $V = \frac{1}{2}\ln (x^2 +y^2 +z^2);$ 
+
+(2) $V(r, \theta, \varphi) = \frac{1}{r} \mathrm{e}^{-kr}$ ; 
+
+(3) $V(r, \theta, \varphi) = \frac{a}{r^2} \cos \theta$ .
+\end{problem}
+\begin{solution}
+利用保守力与势能的关系 $\bm{F} = -\nabla V$。
+
+(1) 在直角坐标系下：
+\[
+\frac{\partial V}{\partial x} = \frac{x}{x^2 + y^2 + z^2}, \qquad
+\frac{\partial V}{\partial y} = \frac{y}{x^2 + y^2 + z^2}, \qquad
+\frac{\partial V}{\partial z} = \frac{z}{x^2 + y^2 + z^2}.
+\]
+故相应的力场为
+\[
+\boxed{\bm{F} = -\frac{x\bm{i} + y\bm{j} + z\bm{k}}{x^2 + y^2 + z^2} = -\frac{\bm{r}}{r^2}}.
+\]
+
+(2) 使用球坐标下的梯度公式 $\nabla V = \frac{\partial V}{\partial r}\bm{e}_r + \frac{1}{r}\frac{\partial V}{\partial\theta}\bm{e}_\theta + \frac{1}{r\sin\theta}\frac{\partial V}{\partial\varphi}\bm{e}_\varphi$：
+\[
+\frac{\partial V}{\partial r} = -\frac{1}{r^2}\mathrm{e}^{-kr} - \frac{k}{r}\mathrm{e}^{-kr} = -\frac{1 + kr}{r^2}\mathrm{e}^{-kr}, \qquad
+\frac{\partial V}{\partial\theta} = \frac{\partial V}{\partial\varphi} = 0.
+\]
+故相应的力场为
+\[
+\boxed{\bm{F} = \frac{1 + kr}{r^2}\mathrm{e}^{-kr}\bm{e}_r}.
+\]
+
+(3) 同样使用球坐标梯度公式：
+\[
+\frac{\partial V}{\partial r} = -\frac{2a\cos\theta}{r^3}, \qquad
+\frac{1}{r}\frac{\partial V}{\partial\theta} = -\frac{a\sin\theta}{r^3}, \qquad
+\frac{\partial V}{\partial\varphi} = 0.
+\]
+故相应的力场为
+\[
+\boxed{\bm{F} = \frac{a}{r^3}\left(2\cos\theta\,\bm{e}_r + \sin\theta\,\bm{e}_\theta\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.8}
+证明一个半径为 $a$ 、面密度为 $\sigma$ 的薄圆盘，圆盘的轴向距离为 $x$ 的点的引力势为
+
+\[
+V (x) = - 2 \pi G \sigma (\sqrt {x ^ {2} + a ^ {2}} - | x |)
+\]
+\end{problem}
+\begin{solution}
+引力势是单位质量质点的引力势能，取无穷远处引力势为零。设圆盘位于 $yz$ 平面，中心在原点，$x$ 轴垂直于圆盘平面。
+
+在圆盘上取半径为 $r \sim r + \dd r$ 的同心细圆环，其质量为 $\dd M = 2\pi r\sigma\,\dd r$。该圆环上所有质元到轴上点 $(x, 0, 0)$ 的距离均为 $\sqrt{r^2 + x^2}$，故该圆环在 $(x, 0, 0)$ 处产生的引力势为
+\[
+\dd V = -\frac{G\,\dd M}{\sqrt{r^2 + x^2}} = -\frac{2\pi G\sigma r\,\dd r}{\sqrt{r^2 + x^2}}.
+\]
+对整个圆盘积分（$r$ 从 $0$ 到 $a$）：
+\[
+\begin{aligned}
+V(x) &= -2\pi G\sigma\int_{0}^{a}\frac{r\,\dd r}{\sqrt{r^2 + x^2}}
+= -2\pi G\sigma\left[\sqrt{r^2 + x^2}\right]_{0}^{a} \\
+&= -2\pi G\sigma\left(\sqrt{x^2 + a^2} - \sqrt{x^2}\right)
+= -2\pi G\sigma\left(\sqrt{x^2 + a^2} - |x|\right).
+\end{aligned}
+\]
+（因算术平方根 $\sqrt{x^2} = |x| \geqslant 0$，该式对 $x > 0$、$x = 0$ 和 $x < 0$ 均成立。）证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.2.9}
+计算半径为 a、质量为 M 的均质圆环对位于环的平面内，但在环的外侧的各点的引力势.
+
+提示: 可表示为第一类椭圆积分.
+\begin{center}
+\input{figures/chapter2/fig_2_2_9_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设圆环线密度为 $\eta = \frac{M}{2\pi a}$，环外一点 $P$ 距环心 $O$ 的距离为 $x$（$x > a$）。以 $OP$ 为极轴，圆环上角位置为 $\theta \sim \theta + \dd\theta$ 的质元质量为 $\eta a\,\dd\theta$，它到 $P$ 点的距离为 $\sqrt{x^2 + a^2 - 2ax\cos\theta}$。因此总引力势为
+\[
+V(x) = -\int_{0}^{2\pi}\frac{G\eta a\,\dd\theta}{\sqrt{x^2 + a^2 - 2ax\cos\theta}}
+= -2\int_{0}^{\pi}\frac{G\eta a\,\dd\theta}{\sqrt{x^2 + a^2 - 2ax\cos\theta}}.
+\]
+利用三角恒等式 $\cos\theta = 2\cos^2\frac{\theta}{2} - 1 = 2\sin^2\left(\frac{\pi}{2} - \frac{\theta}{2}\right) - 1$，得
+\[
+x^2 + a^2 - 2ax\cos\theta = (x + a)^2 - 4ax\sin^2\left(\frac{\pi}{2} - \frac{\theta}{2}\right)
+= (x + a)^2\left[1 - k^2\sin^2\left(\frac{\pi}{2} - \frac{\theta}{2}\right)\right],
+\]
+其中 $k = \frac{2\sqrt{ax}}{x + a}$。由于 $x > a$，$(x - a)^2 > 0 \implies 4ax < (x + a)^2$，故 $0 < k < 1$。
+
+作代换 $\varphi = \frac{\pi}{2} - \frac{\theta}{2}$，$\dd\theta = -2\,\dd\varphi$，得
+\[
+V(x) = -\frac{4G\eta a}{x + a}\int_{0}^{\pi/2}\frac{\dd\varphi}{\sqrt{1 - k^2\sin^2\varphi}}
+= -\frac{4G\eta a}{x + a}K(k),
+\]
+其中 $K(k) = \int_{0}^{\pi/2}\frac{\dd\varphi}{\sqrt{1 - k^2\sin^2\varphi}}$ 为第一类完全椭圆积分。代入 $\eta = \frac{M}{2\pi a}$，得
+\[
+\boxed{V(x) = -\frac{2GM}{\pi(x + a)}K\!\left(\frac{2\sqrt{ax}}{x + a}\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.10}
+考虑一个任意形状的物体,证明:对物体外一个球内各点的引力势的平均值等于在此球心处的引力势.
+\end{problem}
+\begin{solution}
+由引力势的叠加原理，只需证明物体内任意一个质量为 $m$ 的质点在物体外一个半径为 $a$ 的球内各点的引力势平均值等于该质点在球心 $O$ 处的引力势即可。
+
+取球心 $O$ 为原点，从质点 $m$ 指向 $O$ 的方向为 $z$ 轴正向，设质点到球心距离为 $R$（因球在物体外，故 $R > a$）。对球内球坐标为 $(r, \theta, \varphi)$ 的任意点 $P$，质点到 $P$ 的距离为 $\sqrt{R^2 + r^2 + 2Rr\cos\theta}$，故
+\[
+V(P) = -\frac{Gm}{\sqrt{R^2 + r^2 + 2Rr\cos\theta}}.
+\]
+对球体体积分：
+\[
+\begin{aligned}
+\iiint_V V(P)\,\dd V
+&= -\int_{0}^{a}r^2\,\dd r\int_{0}^{\pi}\frac{\sin\theta\,\dd\theta}{\sqrt{R^2 + r^2 + 2Rr\cos\theta}}\int_{0}^{2\pi}Gm\,\dd\varphi \\
+&= -2\pi Gm\int_{0}^{a}r^2\left[-\frac{\sqrt{R^2 + r^2 + 2Rr\cos\theta}}{Rr}\right]_{\theta=0}^{\theta=\pi}\dd r \\
+&= -\frac{2\pi Gm}{R}\int_{0}^{a}r\left[(R + r) - (R - r)\right]\dd r \\
+&= -\frac{4\pi Gm}{R}\int_{0}^{a}r^2\,\dd r = -\frac{4}{3}\pi a^3\frac{Gm}{R},
+\end{aligned}
+\]
+其中用到了 $R > r \implies \sqrt{(R - r)^2} = R - r$。除以球体积 $\frac{4}{3}\pi a^3$，得平均值
+\[
+\overline{V(P)} = \frac{1}{\frac{4}{3}\pi a^3}\iiint_V V(P)\,\dd V = -\frac{Gm}{R} = V(O).
+\]
+对物体所有质元求和（积分），即证任意形状物体在外部球内各点的引力势平均值等于该球心处的引力势。证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.2.11}
+判断以下各力是否是保守力,如果是保守力,找出它的势能函数.
+
+(1) $F=(ax+by^{2})i+(az+2bxy)j+(ay+bz^{2})k,a,b$ 为常量；
+
+(2) $F=a\times r,a$ 为常矢量；
+
+(3) $F = ar, a$ 为常量；
+
+(4) $F=a(a\cdot r)$ ,a为常矢量.
+\end{problem}
+\begin{solution}
+判断力是否为保守力只需检验其旋度 $\nabla\times\bm{F}$ 是否恒为零。
+
+(1) 计算旋度：
+\[
+\nabla\times\bm{F} = \begin{vmatrix}
+\bm{i} & \bm{j} & \bm{k} \\
+\frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\
+ax + by^2 & az + 2bxy & ay + bz^2
+\end{vmatrix}
+= (a - a)\bm{i} + (0 - 0)\bm{j} + (2by - 2by)\bm{k} = \bm{0}.
+\]
+故 $\bm{F}$ 是\textbf{保守力}。取原点为势能零点，沿折线 $(0,0,0)\to(x,0,0)\to(x,y,0)\to(x,y,z)$ 积分：
+\[
+\begin{aligned}
+V(x, y, z) &= -\int_{0}^{x}ax\,\dd x - \int_{0}^{y}2bxy\,\dd y - \int_{0}^{z}(ay + bz^2)\,\dd z \\
+&= \boxed{-\frac{1}{2}ax^2 - bxy^2 - ayz - \frac{1}{3}bz^3}.
+\end{aligned}
+\]
+
+(2) $\bm{F} = \bm{a}\times\bm{r} = (a_y z - a_z y)\bm{i} + (a_z x - a_x z)\bm{j} + (a_x y - a_y x)\bm{k}$。其旋度的 $z$ 分量为
+\[
+(\nabla\times\bm{F})_z = \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y} = a_z - (-a_z) = 2a_z,
+\]
+同理 $\nabla\times\bm{F} = 2\bm{a}$。只要 $\bm{a} \neq \bm{0}$，$\nabla\times\bm{F} \neq \bm{0}$，故 $\bm{F}$ 是\textbf{非保守力}。
+
+(3) $\bm{F} = a\bm{r} = ax\bm{i} + ay\bm{j} + az\bm{k}$，显然 $\nabla\times\bm{F} = \bm{0}$，是\textbf{保守力}。取原点为势能零点：
+\[
+V = -\int_{0}^{r}ar\,\dd r = \boxed{-\frac{1}{2}ar^2}.
+\]
+
+(4) $\bm{F} = \bm{a}(\bm{a}\cdot\bm{r})$，即 $F_i = a_i(a_x x + a_y y + a_z z)$。其旋度为
+\[
+\nabla\times\bm{F} = (a_z a_y - a_y a_z)\bm{i} + (a_x a_z - a_z a_x)\bm{j} + (a_y a_x - a_x a_y)\bm{k} = \bm{0},
+\]
+故 $\bm{F}$ 是\textbf{保守力}。注意到 $\bm{F}\cdot\dd\bm{r} = (\bm{a}\cdot\bm{r})(\bm{a}\cdot\dd\bm{r}) = \dd\left[\frac{1}{2}(\bm{a}\cdot\bm{r})^2\right]$，取原点为势能零点，得
+\[
+V = \boxed{-\frac{1}{2}(\bm{a}\cdot\bm{r})^2}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.12}
+一个密度均匀的行星绕一个固定轴以角速度 $\omega$ 自转，行星的赤道半径 $R_{\mathrm{E}}$ 略大于球的半径 $R$ ，行星两极的半径 $R_{\mathrm{P}}$ 略小于球的半径 $R$ ，用参量 $\varepsilon = \frac{R_{\mathrm{E}} - R_{\mathrm{P}}}{R_{\mathrm{E}}}$ 描述变形的大小.由于这种变形引起重力势有一增量
+
+\[
+\Delta V (R, \theta) = - \frac {2}{5} \frac {G M \varepsilon R _ {\mathrm{E}} ^ {2}}{R ^ {3}} P _ {2} (\cos \theta)
+\]
+
+其中 $\theta$ 是球坐标， $P_{2}(\cos \theta) = \frac{3}{2}\cos^{2}\theta - \frac{1}{2}$ . 由行星表面平衡的条件得出 $\varepsilon$ 与 $\lambda = \frac{\omega^2 R_E}{g}$ 的关系，对地球就 $\varepsilon$ 作数值估计.
+\end{problem}
+\begin{solution}
+取行星自转轴为 $z$ 轴，则行星表面为一旋转椭球面，其子午线方程为
+\[
+\frac{x^2}{R_{\mathrm{E}}^2} + \frac{z^2}{R_{\mathrm{P}}^2} = 1,
+\]
+其中 $\varepsilon = \frac{R_{\mathrm{E}} - R_{\mathrm{P}}}{R_{\mathrm{E}}} \ll 1$。在球坐标 $(R, \theta)$ 下，椭球面方程至 $\varepsilon$ 的一阶项为
+\[
+R(\theta) = R_{\mathrm{E}}(1 - \varepsilon\cos^2\theta) + O(\varepsilon^2),
+\]
+它在赤道（$\theta = \frac{\pi}{2}$）处给出 $R_{\mathrm{E}}$，在两极（$\theta = 0$）处给出 $R_{\mathrm{E}}(1 - \varepsilon) = R_{\mathrm{P}}$。
+
+在随行星自转的参考系中，单位质量质点所受的有效势（万有引力势加惯性离心力势）为
+\[
+V_{\mathrm{eff}}(R, \theta) = -\frac{GM}{R} - \frac{2}{5}\frac{GM\varepsilon R_{\mathrm{E}}^2}{R^3}P_2(\cos\theta) - \frac{1}{2}\omega^2 R^2\sin^2\theta.
+\]
+行星表面处于流体静力平衡的条件是表面为等势面（即有效重力垂直于表面）。将 $R(\theta) = R_{\mathrm{E}}(1 - \varepsilon\cos^2\theta)$ 代入 $V_{\mathrm{eff}}$，并保留到 $\varepsilon$ 和 $\lambda = \frac{\omega^2 R_{\mathrm{E}}}{g} \approx \frac{\omega^2 R_{\mathrm{E}}^3}{GM}$ 的一阶项：
+\[
+\begin{aligned}
+V_{\mathrm{eff}}(\theta) &\approx -\frac{GM}{R_{\mathrm{E}}}(1 + \varepsilon\cos^2\theta) - \frac{2}{5}\frac{GM\varepsilon}{R_{\mathrm{E}}}\left(\frac{3}{2}\cos^2\theta - \frac{1}{2}\right) - \frac{1}{2}\omega^2 R_{\mathrm{E}}^2(1 - \cos^2\theta) \\
+&= \text{常数} + \frac{GM}{R_{\mathrm{E}}}\left(-\varepsilon - \frac{3}{5}\varepsilon + \frac{1}{2}\lambda\right)\cos^2\theta.
+\end{aligned}
+\]
+要使 $V_{\mathrm{eff}}(\theta)$ 与 $\theta$ 无关，$\cos^2\theta$ 的系数必须为零：
+\[
+-\frac{8}{5}\varepsilon + \frac{1}{2}\lambda = 0 \implies \boxed{\varepsilon = \frac{5}{16}\lambda}.
+\]
+对地球，取 $\omega = 7.3\times 10^{-5}\ \mathrm{rad/s}$，$g = 9.8\ \mathrm{m/s^2}$，$R_{\mathrm{E}} = 6.378\times 10^6\ \mathrm{m}$，则
+\[
+\lambda = \frac{\omega^2 R_{\mathrm{E}}}{g} \approx 3.47\times 10^{-3}, \qquad
+\varepsilon = \frac{5}{16}\lambda \approx \boxed{1.1\times 10^{-3}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.13}
+求在势能为
+
+\[
+V (x) = \frac {1}{2} k x ^ {2} - \frac {1}{3} m \lambda x ^ {3}
+\]
+
+(其中 $\lambda$ 很小) 的保守力作用下的非线性振子的运动的一级近似解, 假定 t=0 时 x=0.
+\end{problem}
+\begin{solution}
+运动微分方程为
+\[
+m\ddot{x} = -\frac{\dd V}{\dd x} = -kx + m\lambda x^2,
+\]
+即 $\ddot{x} + \omega^2 x = \lambda x^2$，其中 $\omega = \sqrt{\frac{k}{m}}$。
+
+零级近似（$\lambda = 0$）：
+\[
+\ddot{x}^{(0)} + \omega^2 x^{(0)} = 0.
+\]
+结合 $t = 0$ 时 $x = 0$ 的条件，得
+\[
+x^{(0)}(t) = A\sin\omega t.
+\]
+一级近似：设 $x^{(1)} = x^{(0)} + \lambda x_1$，代入原方程并略去 $O(\lambda^2)$ 项，得
+\[
+\ddot{x}_1 + \omega^2 x_1 = \left(x^{(0)}\right)^2 = A^2\sin^2\omega t = \frac{A^2}{2} - \frac{A^2}{2}\cos 2\omega t.
+\]
+设特解为 $x_1^* = \frac{A^2}{2\omega^2} + B\cos 2\omega t$，代入上式得 $(-4\omega^2 + \omega^2)B = -\frac{A^2}{2}$，故 $B = \frac{A^2}{6\omega^2}$。于是通解为
+\[
+x_1(t) = c_1\cos\omega t + c_2\sin\omega t + \frac{A^2}{2\omega^2} + \frac{A^2}{6\omega^2}\cos 2\omega t.
+\]
+利用初始条件 $x_1(0) = 0$、$\dot{x}_1(0) = 0$（将初速度全部归入 $x^{(0)}$），定出 $c_2 = 0$，$c_1 = -\frac{2A^2}{3\omega^2}$。因此一级近似解为
+\[
+\boxed{x^{(1)}(t) = A\sin\omega t + \frac{\lambda A^2}{6\omega^2}\left(3 - 4\cos\omega t + \cos 2\omega t\right)},
+\]
+其中 $\omega = \sqrt{\frac{k}{m}}$，$A$ 由初始速度决定（$A = \dot{x}(0)/\omega$）。
+\end{solution}
+
+
+
+\begin{problem}{2.2.14}
+(1) 质量为 $m$ 的粒子在势能 $V(x) = \frac{cx}{x^2 + a^2}$ 的保守力场中运动, 其中 $c$ 和 $a$ 是正的常数. 求稳定平衡位置及在它附近做小振动的周期.
+
+(2) 如果粒子从所求的平衡位置以速度 v 开始运动, 求 v 值的范围, 粒子将做: (a) 振动; (b) 逃到 $-\infty$ ; (c) 逃到 $+\infty$ .
+\end{problem}
+\begin{solution}
+(1) 求势能 $V(x) = \frac{cx}{x^2 + a^2}$ 的一阶和二阶导数：
+\[
+\frac{\dd V}{\dd x} = \frac{c(a^2 - x^2)}{(x^2 + a^2)^2}, \qquad
+\frac{\dd^2 V}{\dd x^2} = \frac{2cx(x^2 - 3a^2)}{(x^2 + a^2)^3}.
+\]
+令 $\frac{\dd V}{\dd x} = 0$，得两个平衡位置 $x = a$ 与 $x = -a$。
+\begin{itemize}
+\item 在 $x = a$ 处，$\left.\frac{\dd^2 V}{\dd x^2}\right|_{x=a} = -\frac{c}{2a^3} < 0$，为不稳定平衡位置；
+\item 在 $x = -a$ 处，$\left.\frac{\dd^2 V}{\dd x^2}\right|_{x=-a} = \frac{c}{2a^3} > 0$，为\textbf{稳定平衡位置}。
+\end{itemize}
+在稳定平衡位置 $x = -a$ 附近令 $x = -a + x'$（$|x'| \ll a$），恢复力近似为
+\[
+F = -\left.\frac{\dd^2 V}{\dd x^2}\right|_{x=-a} x' = -\frac{c}{2a^3}x'.
+\]
+故小振动角频率为 $\omega = \sqrt{\frac{c}{2ma^3}}$，周期为
+\[
+\boxed{T = \frac{2\pi}{\omega} = 2\pi a\sqrt{\frac{2ma}{c}}}.
+\]
+
+(2) 注意到 $V(0) = 0$，$\lim_{x\to\pm\infty}V(x) = 0$，势阱极小值 $V(-a) = -\frac{c}{2a}$，势垒极大值 $V(a) = \frac{c}{2a}$。粒子从 $x = -a$ 以速度 $v$ 出发时的总能量为
+\[
+E = \frac{1}{2}mv^2 + V(-a) = \frac{1}{2}mv^2 - \frac{c}{2a}.
+\]
+分三种情况：
+\begin{itemize}
+\item (a) \textbf{振动}（束缚在有限范围内）：要求 $E < 0$，即 $\frac{1}{2}mv^2 - \frac{c}{2a} < 0$，故
+\[
+\boxed{|v| < \sqrt{\frac{c}{ma}}}.
+\]
+\item (b) \textbf{逃到 $-\infty$}：
+  \begin{itemize}
+  \item 若初速度 $v < 0$，只需 $E > 0$，即 $v < -\sqrt{\frac{c}{ma}}$（即 $|v| > \sqrt{\frac{c}{ma}}$）；
+  \item 若初速度 $v > 0$，粒子需先向右运动但不能越过 $x = a$ 处的势垒，然后折返逃向 $-\infty$，故要求 $0 < E < V(a) = \frac{c}{2a}$，即 $\sqrt{\frac{c}{ma}} < v < \sqrt{\frac{2c}{ma}}$。
+  \end{itemize}
+  综上：\boxed{v < -\sqrt{\frac{c}{ma}} \text{ 或 } \sqrt{\frac{c}{ma}} < v < \sqrt{\frac{2c}{ma}}}。
+\item (c) \textbf{逃到 $+\infty$}：要求 $v > 0$ 且越过势垒 $E > V(a) = \frac{c}{2a}$，即
+\[
+\boxed{v > \sqrt{\frac{2c}{ma}}}.
+\]
+\end{itemize}
+\end{solution}
+
+
+
+\begin{problem}{2.2.15}
+比地面高 h 的平台上有一质量为 m 的小车系于绳子一端, 绳子跨过一小滑轮在另一端被地面上的人拉着并以匀速 $v_{0}$ 向右运动，如图2.58所示.若小车与平台间的摩擦力可以不计，求：
+
+(1) 当人位于离小滑轮正下方向右距离 s 处小车的速度和加速度；
+
+(2) 人在上述位置拉绳的力；
+
+(3) 在人从滑轮正下方到上述位置的过程中人所做的功.
+\begin{center}
+\input{figures/chapter2/fig_2_2_15_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 设绳子在滑轮与人之间的长度为 $l$，由几何关系得
+\[
+l^2 = s^2 + h^2.
+\]
+对时间 $t$ 求导，并注意到 $\frac{\dd s}{\dd t} = v_0$ 为常量，得小车速度（向右为正）：
+\[
+v = \frac{\dd l}{\dd t} = \frac{s}{\sqrt{s^2 + h^2}}\frac{\dd s}{\dd t} = \boxed{\frac{sv_0}{\sqrt{s^2 + h^2}}}.
+\]
+再对 $t$ 求导，得小车加速度（向右为正）：
+\[
+a = \frac{\dd v}{\dd t} = \frac{v_0^2}{\sqrt{s^2 + h^2}} - \frac{s^2 v_0^2}{(s^2 + h^2)^{3/2}} = \boxed{\frac{v_0^2 h^2}{(s^2 + h^2)^{3/2}}}.
+\]
+
+(2) 忽略小车与平台间的摩擦，小车在水平方向仅受绳子的拉力 $F$（忽略滑轮质量及绳子与平台高度差，或直接由牛顿第二定律）：
+\[
+F = ma = \boxed{\frac{mv_0^2 h^2}{(s^2 + h^2)^{3/2}}}.
+\]
+
+(3) 由动能定理，人从 $s = 0$（此时 $v(0) = 0$）走到 $s$ 处所做的功等于小车动能的增量：
+\[
+W = \frac{1}{2}mv^2 - 0 = \boxed{\frac{ms^2 v_0^2}{2(s^2 + h^2)}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.16}
+一质量为 $m$ 的小球系于不可伸长的轻绳的一端，穿过桌面上的一小孔后在光滑的水平桌面上运动，绳子与小孔间无摩擦力。问：
+
+(1) 要使小球以小孔为中心做半径为 $r_{1}$ 、角速度为 $\omega_{1}$ 的圆周运动，绳的另一端需用多大的拉力？
+
+(2) 要使小球圆周运动的半径从 $r=r_{1}$ 缩小到 $r=r_{2}$ ，拉力需做多大的功？
+\end{problem}
+\begin{solution}
+(1) 绳子拉力提供小球做匀速圆周运动的向心力：
+\[
+\boxed{F = mr_1\omega_1^2}.
+\]
+
+(2) 拉力始终沿径向指向小孔，对小孔的力矩为零，故小球对小孔的角动量守恒：
+\[
+mr_2^2\omega_2 = mr_1^2\omega_1 \implies \omega_2 = \left(\frac{r_1}{r_2}\right)^2\omega_1.
+\]
+由动能定理，拉力所做的功等于小球动能的增量：
+\[
+W = \frac{1}{2}m(r_2\omega_2)^2 - \frac{1}{2}m(r_1\omega_1)^2
+= \boxed{\frac{1}{2}mr_1^2\omega_1^2\left(\frac{r_1^2}{r_2^2} - 1\right)}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.17}
+火车质量为 $m$ ，其所产生功率为常数 $P$ ，若车受的阻力为常数 $f$ ，试证时间与速度的关系为 $t = \frac{mP}{f^2} \ln \frac{P}{P - fv} - \frac{mv}{f}$ ；若所受阻力与速度 $v$ 成正比，则 $t = \frac{mv}{2f} \ln \frac{P}{P - fv}$ .
+\end{problem}
+\begin{solution}
+设 $t = 0$ 时火车静止（$v = 0$）。由动能定理的微分形式：
+\[
+\frac{\dd}{\dd t}\left(\frac{1}{2}mv^2\right) = P - fv \implies mv\frac{\dd v}{\dd t} = P - fv.
+\]
+
+\textbf{情形一：阻力 $f$ 为常数。} 分离变量并积分：
+\[
+\begin{aligned}
+t &= \int_{0}^{v}\frac{mv}{P - fv}\,\dd v
+= \frac{m}{f}\int_{0}^{v}\left(-1 + \frac{P}{P - fv}\right)\dd v \\
+&= -\frac{mv}{f} + \frac{mP}{f^2}\left[-\ln(P - fv)\right]_{0}^{v}
+= \frac{mP}{f^2}\ln\frac{P}{P - fv} - \frac{mv}{f}.
+\end{aligned}
+\]
+
+\textbf{情形二：阻力与速度成正比，即 $f = cv$（$c$ 为常数）。} 此时方程变为
+\[
+\frac{1}{2}m\frac{\dd(v^2)}{\dd t} = P - cv^2.
+\]
+分离变量并积分：
+\[
+t = \frac{m}{2}\int_{0}^{v^2}\frac{\dd(v^2)}{P - cv^2}
+= \frac{m}{2c}\ln\frac{P}{P - cv^2}.
+\]
+将 $c = \frac{f}{v}$ 代回上式，即得
+\[
+t = \frac{mv}{2f}\ln\frac{P}{P - fv}.
+\]
+均得证。
+\end{solution}
+
+
+
+\begin{problem}{2.2.18}
+一质量为 $m$ 的质点, 受引力作用在一直线上运动. 当 $x \geqslant a$ 时, 引力值为 $m\mu a^2 / x^2$ ; 当 $x \leqslant a$ 时, 引力值为 $m\mu x / a$ , 式中 $x$ 是相对于线上某一点 (取为原点) 的距离, $\mu$ 及 $a$ 为常量. 如质点在离原点 $2a$ 处从静止开始运动, 求到达原点时的速度及走此段路程所需的时间.
+\end{problem}
+\begin{solution}
+取质点初始位置在 $x = 2a$ 处，受指向原点的引力作用向左运动，故 $v = \dot{x} \leqslant 0$。
+
+\textbf{第一阶段：$a \leqslant x \leqslant 2a$。} 运动方程为 $\ddot{x} = v\frac{\dd v}{\dd x} = -\frac{\mu a^2}{x^2}$。由 $x = 2a$ 时 $v = 0$ 积分，得
+\[
+\frac{1}{2}v^2 = \mu a^2\left(\frac{1}{x} - \frac{1}{2a}\right) \implies \frac{\dd x}{\dd t} = -\sqrt{\frac{\mu a(2a - x)}{x}}.
+\]
+从 $x = 2a$ 到 $x = a$ 所需时间为
+\[
+t_1 = -\frac{1}{\sqrt{\mu a}}\int_{2a}^{a}\sqrt{\frac{x}{2a - x}}\,\dd x.
+\]
+令 $2a - x = u^2$（则 $x = 2a - u^2$，$\dd x = -2u\,\dd u$），得
+\[
+t_1 = \frac{2}{\sqrt{\mu a}}\int_{0}^{\sqrt{a}}\sqrt{2a - u^2}\,\dd u
+= \frac{1}{\sqrt{\mu a}}\left[u\sqrt{2a - u^2} + 2a\arcsin\frac{u}{\sqrt{2a}}\right]_{0}^{\sqrt{a}}
+= \left(1 + \frac{\pi}{2}\right)\sqrt{\frac{a}{\mu}}.
+\]
+到达 $x = a$ 时的速度为 $v_1 = -\sqrt{\mu a}$。
+
+\textbf{第二阶段：$0 \leqslant x \leqslant a$。} 运动方程为 $v\frac{\dd v}{\dd x} = -\frac{\mu x}{a}$。从 $x = a$、$v = v_1 = -\sqrt{\mu a}$ 积分，得
+\[
+\frac{1}{2}v^2 - \frac{1}{2}\mu a = -\frac{\mu}{2a}(x^2 - a^2) \implies v = -\sqrt{2\mu a - \frac{\mu}{a}x^2}.
+\]
+到达原点 $x = 0$ 时的速度为 $v(0) = -\sqrt{2\mu a}$（速率为 $\sqrt{2\mu a}$）。第二阶段所需时间为
+\[
+t_2 = -\int_{a}^{0}\frac{\dd x}{\sqrt{2\mu a\left(1 - \frac{x^2}{2a^2}\right)}}
+= \sqrt{\frac{a}{\mu}}\left[\arcsin\frac{x}{\sqrt{2}a}\right]_{0}^{a}
+= \frac{\pi}{4}\sqrt{\frac{a}{\mu}}.
+\]
+因此，质点到达原点时的速率与总时间分别为
+\[
+\boxed{v = \sqrt{2\mu a}, \qquad t = t_1 + t_2 = \left(1 + \frac{3\pi}{4}\right)\sqrt{\frac{a}{\mu}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.19}
+轴套 A 的质量为 0.5kg，沿着位于铅垂平面的螺线形杆无摩擦地滑动。螺线形方程为 $r=0.3\theta$ ，式中 r 以米计， $\theta$ 以弧度计，轴套在大小不变的径向力 T=10N 作用下，从 A 点静止释放，滑到位置 B 处（见图 2.60）。求轴套到达 B 处时的速度。
+\begin{center}
+\input{figures/chapter2/fig_2_2_19_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+轴套从 $A$ 点（$\theta_A = \frac{\pi}{2}$，$r_A = 0.3\times\frac{\pi}{2}$）静止释放，沿光滑螺线杆滑至 $B$ 点（$\theta_B = \pi$，$r_B = 0.3\pi$）。杆的支持力不做功，由动能定理得
+\[
+\frac{1}{2}mv^2 - 0 = \int_{A}^{B}m\bm{g}\cdot\dd\bm{r} + \int_{A}^{B}\bm{T}\cdot\dd\bm{r}.
+\]
+重力做功（$A$ 点在 $B$ 点上方 $r_A$ 处）：
+\[
+W_g = mgr_A = 0.3\frac{\pi}{2}mg.
+\]
+恒定径向力 $\bm{T} = T\bm{e}_r$ 所做的功：
+\[
+W_T = \int_{A}^{B}T\bm{e}_r\cdot(\dd r\,\bm{e}_r + r\,\dd\theta\,\bm{e}_\theta) = \int_{r_A}^{r_B}T\,\dd r = T(r_B - r_A) = 0.3\frac{\pi}{2}T.
+\]
+因此
+\[
+\frac{1}{2}mv^2 = 0.3\frac{\pi}{2}(mg + T) \implies v = \sqrt{0.3\pi\left(g + \frac{T}{m}\right)}.
+\]
+代入 $m = 0.5\ \mathrm{kg}$，$T = 10\ \mathrm{N}$，$g = 9.8\ \mathrm{m/s^2}$，得
+\[
+v = \sqrt{0.3\pi\times(9.8 + 20)} \approx \boxed{5.3\ \mathrm{m/s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.20}
+一质量为 80kg 的人由 1m 高处跳下, 当他落地时, 他忘了弯曲他的膝盖, 人体减速的距离只有 1cm. 求在减速阶段, 作用在他腿上的力.
+\end{problem}
+\begin{solution}
+设人从高 $h = 1\ \mathrm{m}$ 处跳下，在减速距离 $s = 1\ \mathrm{cm} = 0.01\ \mathrm{m}$ 内停下，腿部受到的平均向上作用力为 $N$。对全过程应用动能定理（初、末动能均为零）：
+\[
+mg(h + s) - Ns = 0 \implies N = mg\left(1 + \frac{h}{s}\right).
+\]
+代入数据 $m = 80\ \mathrm{kg}$，$g = 9.8\ \mathrm{m/s^2}$，得
+\[
+N = 80\times 9.8\times\left(1 + \frac{1}{0.01}\right) \approx \boxed{7.9\times 10^4\ \mathrm{N}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.21}
+一质点无摩擦地在环形轨道上滑下,如图 2.61 所示,轨道弯曲段的曲率半径为 R,该质点由高 h 处由自静止开始下滑,在某处质点开始和轨道脱离接触,说明脱离接触的位置并计算出发生这种情况的 h 的最小值.
+\begin{center}
+\input{figures/chapter2/fig_2_2_21_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+分析轨道对质点的支持力（单边约束，只能推不能拉）：
+\begin{itemize}
+\item 在拐点 $A$ 以前，轨道向左上凹，质点向心加速度指向圆弧内侧（与重力法向分量方向相反），支持力始终大于零，不可能脱离。
+\item 到达拐点 $A$ 后，轨道曲率方向突变，转为向下凸出。在 $A$ 点，由机械能守恒与法向方程：
+\[
+\frac{1}{2}mv_A^2 = mg(h - R\sin 30^\circ) = mg\left(h - \frac{1}{2}R\right), \qquad
+mg\cos 60^\circ - N_A = \frac{mv_A^2}{R}.
+\]
+\item 若质点在 $A$ 点未脱离（$N_A > 0$），则从 $A$ 到最高点 $B$ 的过程中速率 $v$ 减小，而重力法向分量 $mg\cos\theta$ 增大，故 $N = mg\cos\theta - \frac{mv^2}{R}$ 单调增大，不可能脱离。过 $B$ 点后直到与 $A$ 等高处，由对称性亦不可能脱离。
+\end{itemize}
+因此，发生脱离轨道的最小高度 $h$ 对应质点恰好在\textbf{拐点 $A$} 处脱离（$N_A = 0$）。此时
+\[
+\frac{mv_A^2}{R} = mg\cos 60^\circ = \frac{1}{2}mg \implies v_A^2 = \frac{1}{2}gR.
+\]
+代入机械能守恒式：
+\[
+mgh = \frac{1}{2}m\left(\frac{1}{2}gR\right) + \frac{1}{2}mgR \implies \boxed{h_{\min} = \frac{3}{4}R}.
+\]
+（注：质点要越过最高点 $B$，要求 $h > R$；而 $h_{\min} = \frac{3}{4}R < R$，故在 $h_{\min}$ 时质点必定在拐点 $A$ 处脱离。）
+\end{solution}
+
+
+
+\begin{problem}{2.2.22}
+一个转动的球形行星, 其赤道上的点的速率为 $V$ , 赤道上的 $g$ 是两极处 $g$ 的一半. 问粒子从极点逃逸的逃逸速度多大?
+\end{problem}
+\begin{solution}
+设行星质量为 $M$、半径为 $R$，极点处重力加速度为 $g$，赤道处表观重力加速度为 $g' = \frac{1}{2}g$。
+
+在两极处（无离心力）：
+\[
+mg = \frac{GMm}{R^2}.
+\]
+在赤道处，万有引力提供向心力与表观重力之和：
+\[
+\frac{mV^2}{R} = \frac{GMm}{R^2} - mg' = mg - \frac{1}{2}mg = \frac{1}{2}mg \implies g = \frac{2V^2}{R}.
+\]
+粒子从极点出发时，行星自转不赋予其切向速度。由机械能守恒，粒子逃逸到无穷远的最小速度 $v$ 满足
+\[
+\frac{1}{2}mv^2 - \frac{GMm}{R} = 0 \implies v = \sqrt{\frac{2GM}{R}} = \sqrt{2gR} = \sqrt{4V^2} = \boxed{2V}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.23}
+一跳伞员在 3000m 高处起跳. 在降落伞张开之前他达到一极限速度 30m/s.
+
+(1) 假定空气阻力正比于速度,他达到这个极限速度需多久?达到这个速度时,运行了多少距离?
+
+(2) 为了经受一个不大于 $10g(g$ 为重力加速度)的减速度, 在他的伞张开以后, 当他碰到地面时, 速度已降到 $3m/s$ , 他弯曲膝部以减缓冲撞, 需将膝部弯曲多少? 假定他的膝部像弹簧一样具有正比于位移的阻力.
+
+(3) 空气阻力正比于速度的假定是否合理?
+\end{problem}
+\begin{solution}
+(1) 若空气阻力正比于速度，则运动方程为
+\[
+\frac{\dd v}{\dd t} = g - \alpha v \quad (\alpha > 0).
+\]
+结合初始条件 $t = 0$ 时 $v = 0, x = 0$ 积分，得
+\[
+v(t) = \frac{g}{\alpha}(1 - \mathrm{e}^{-\alpha t}), \qquad
+x(t) = \frac{g}{\alpha}t - \frac{g}{\alpha^2}(1 - \mathrm{e}^{-\alpha t}).
+\]
+极限速度为 $v_{\max} = \frac{g}{\alpha}$。由 $v(t) = v_{\max}$ 可知 $\mathrm{e}^{-\alpha t} = 0$，即需要\textbf{无限长的时间 $t \to \infty$}，运行\textbf{无限远的距离 $x \to \infty$} 才能严格达到极限速度。
+
+(2) 设着地速度 $v = 3\ \mathrm{m/s}$，膝部弯曲最大压缩量为 $\xi$，等效劲度系数为 $k$。由能量守恒（忽略此短过程中的空气阻力）：
+\[
+\frac{1}{2}k\xi^2 = \frac{1}{2}mv^2 + mg\xi.
+\]
+最大减速度发生在压缩量最大处，由 $mg - k\xi = -10mg$ 得 $k\xi = 11mg$。代入能量守恒式：
+\[
+\frac{11}{2}mg\xi = \frac{1}{2}mv^2 + mg\xi \implies \frac{9}{2}g\xi = \frac{1}{2}v^2 \implies \xi = \frac{v^2}{9g}.
+\]
+代入 $v = 3\ \mathrm{m/s}$、$g = 9.8\ \mathrm{m/s^2}$，得
+\[
+\xi = \frac{9}{9\times 9.8} \approx \boxed{0.102\ \mathrm{m}} = 10.2\ \mathrm{cm}.
+\]
+
+(3) \textbf{不合理}。在实际跳伞过程中，跳伞员在远小于 $3000\ \mathrm{m}$ 的有限距离和有限时间内就已基本达到极限速度；实际上高速下空气阻力主要与速度平方 $v^2$ 成正比，而非与 $v$ 成正比。
+\end{solution}
+
+
+
+\begin{problem}{2.2.24}
+一个光滑球固定在水平面上, 一个点粒子在最高点从静止开始沿球面滑下. 令球的半径为 R, 描述粒子落到平面以前的路径 (见图 2.62).
+\begin{center}
+\input{figures/chapter2/fig_2_2_24_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取球与水平面的切点为坐标原点 $O$，$y$ 轴竖直向上（球心位于 $(0, R)$），$x$ 轴水平向右。设粒子沿球面滑过角度 $\theta$（从竖直向上方向算起），由机械能守恒和法向运动方程得
+\[
+\frac{1}{2}mv^2 = mgR(1 - \cos\theta), \qquad mg\cos\theta - N = \frac{mv^2}{R}.
+\]
+粒子离开球面时 $N = 0$，联立解得
+\[
+\cos\theta_0 = \frac{2}{3} \implies \theta_0 = \arccos\frac{2}{3} \approx 48.2^\circ, \qquad v_0 = \sqrt{\frac{2}{3}gR}.
+\]
+此时 $\sin\theta_0 = \frac{\sqrt{5}}{3}$，粒子所在位置为
+\[
+x_0 = R\sin\theta_0 = \frac{\sqrt{5}}{3}R, \qquad y_0 = R(1 + \cos\theta_0) = \frac{5}{3}R.
+\]
+粒子离开球面后做斜下抛运动，初速度分量为
+\[
+v_{0x} = v_0\cos\theta_0 = \frac{2}{3}\sqrt{\frac{2}{3}gR}, \qquad
+v_{0y} = -v_0\sin\theta_0 = -\frac{\sqrt{5}}{3}\sqrt{\frac{2}{3}gR}.
+\]
+运动参数方程（以离开瞬间为 $t = 0$）为
+\[
+x = x_0 + v_{0x}t, \qquad y = y_0 + v_{0y}t - \frac{1}{2}gt^2.
+\]
+消去 $t = \frac{x - x_0}{v_{0x}}$，得到抛物线轨道方程。综上，粒子落到水平面前经过两段轨迹：
+\begin{enumerate}
+\item 圆弧段（$0 \leqslant x \leqslant \frac{\sqrt{5}}{3}R$，即 $\frac{5}{3}R \leqslant y \leqslant 2R$）：
+\[
+\boxed{x^2 + (y - R)^2 = R^2};
+\]
+\item 抛物线段（$\frac{\sqrt{5}}{3}R \leqslant x \leqslant x_{\mathrm{land}}$，即 $0 \leqslant y \leqslant \frac{5}{3}R$）：
+\[
+\boxed{y = \frac{5}{3}R - \frac{\sqrt{5}}{2}\left(x - \frac{\sqrt{5}}{3}R\right) - \frac{27}{16R}\left(x - \frac{\sqrt{5}}{3}R\right)^2},
+\]
+其中落地时 $y = 0$，解得水平位移 $x_{\mathrm{land}} - x_0 = \frac{4}{27}(\sqrt{50} - \sqrt{5})R$。
+\end{enumerate}
+
+\textbf{注：} 原书解答中消去 $t$ 时漏写了坐标平移 $x \to x - x_0$（即误把脱离点当作水平坐标原点，同时却保留了 $y_0 = \frac{5}{3}R$），此处已按统一坐标系修正。
+\end{solution}
+
+
+
+\begin{problem}{2.2.25}
+若在北京和天津间用一条直的地下铁道联结, 如图 2.63 所示, 两市间的火车在地球引力作用下运行, 两市间直线距离为 $130\mathrm{km}$ , 地球半径 $R = 6400\mathrm{km}$ . 忽略摩擦, 计算火车的最大速度以及从北京到天津坐此火车所需的时间.
+\begin{center}
+\input{figures/chapter2/fig_2_2_25_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设地下铁道总长为 $2s = 130\ \mathrm{km}$（$s = 65\ \mathrm{km}$），取铁道中点到北京的方向为 $x$ 轴（或以北京为原点、沿铁道指向天津为 $x$ 轴）。
+
+由题 2.1.78 可知，均匀球体内部距地心 $r$ 处的质点所受万有引力为
+\[
+\bm{F} = -\frac{GMm}{R^3}\bm{r} = -\frac{mg}{R}\bm{r}.
+\]
+以北京为 $x = 0$，天津为 $x = 2s$，则火车在位置 $x$ 处沿铁道方向的切向分量受力为
+\[
+m\ddot{x} = -\frac{mg}{R}r\cdot\frac{x - s}{r} = -\frac{mg}{R}(x - s).
+\]
+令 $\xi = x - s$，即得简谐振动方程：
+\[
+\ddot{\xi} + \omega^2\xi = 0, \qquad \omega = \sqrt{\frac{g}{R}}.
+\]
+由初始条件 $t = 0$ 时 $\xi = -s$、$\dot{\xi} = 0$，解得
+\[
+\xi(t) = -s\cos(\omega t), \qquad \dot{\xi}(t) = s\omega\sin(\omega t).
+\]
+因此，火车在铁道中点（$\xi = 0$）达到最大速度：
+\[
+v_{\max} = s\omega = s\sqrt{\frac{g}{R}} = 65\times 10^3\times\sqrt{\frac{9.8}{6400\times 10^3}} \approx \boxed{80.4\ \mathrm{m/s}}.
+\]
+从北京到天津恰好为简谐振动的半个周期：
+\[
+T = \frac{\pi}{\omega} = \pi\sqrt{\frac{R}{g}} = \pi\sqrt{\frac{6400\times 10^3}{9.8}} \approx \boxed{2539\ \mathrm{s}} \approx \boxed{42.3\ \mathrm{min}}.
+\]
+（值得注意的是，运行时间 $T$ 与两城市间距离 $2s$ 无关。）
+\end{solution}
+
+
+
+\begin{problem}{2.2.26}
+估计一下通过跳跃就能脱离的小行星多大.
+\end{problem}
+\begin{solution}
+人在地球上起跳时，通常先屈膝使重心降低约 $h_1 \approx 0.50\ \mathrm{m}$，然后蹬地跃起使重心高出站立高度约 $h_2 \approx 0.60\ \mathrm{m}$，故起跳动能约为
+\[
+\frac{1}{2}mv^2 = mg(h_1 + h_2) = 1.10\,mg.
+\]
+假设小行星与地球密度相同，半径为 $R$、质量为 $M = M_{\mathrm{e}}\left(\frac{R}{R_{\mathrm{e}}}\right)^3$。跳跃恰好脱离小行星的条件为
+\[
+\frac{1}{2}mv^2 = \frac{GMm}{R} = \frac{GM_{\mathrm{e}}m}{R_{\mathrm{e}}^2}\cdot\frac{R^2}{R_{\mathrm{e}}} = mg\frac{R^2}{R_{\mathrm{e}}}.
+\]
+联立两式得
+\[
+\frac{R^2}{R_{\mathrm{e}}} = 1.10\ \mathrm{m} \implies R = \sqrt{1.10\,R_{\mathrm{e}}} = \sqrt{1.10\times 6.4\times 10^6}\ \mathrm{m} \approx \boxed{2.7\times 10^3\ \mathrm{m}} = 2.7\ \mathrm{km}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.27}
+求:(1)月球表面的重力加速度;(2)从月球表面出发逃离月球所需的最小速度.月球质量为 $7.35\times10^{22}kg$ ,月球半径为 $1.74\times10^{3}km$ .
+\end{problem}
+\begin{solution}
+已知月球质量 $M_{\mathrm{m}} = 7.35\times 10^{22}\ \mathrm{kg}$，半径 $R_{\mathrm{m}} = 1.74\times 10^6\ \mathrm{m}$。
+
+(1) 月球表面的重力加速度为
+\[
+g_{\mathrm{m}} = \frac{GM_{\mathrm{m}}}{R_{\mathrm{m}}^2}
+= \frac{6.67\times 10^{-11}\times 7.35\times 10^{22}}{(1.74\times 10^6)^2}
+\approx \boxed{1.62\ \mathrm{m/s^2}}.
+\]
+
+(2) 由机械能守恒，逃离月球所需的最小速度（逃逸速度）满足 $\frac{1}{2}mv^2 - \frac{GM_{\mathrm{m}}m}{R_{\mathrm{m}}} = 0$，故
+\[
+v = \sqrt{\frac{2GM_{\mathrm{m}}}{R_{\mathrm{m}}}} = \sqrt{2g_{\mathrm{m}}R_{\mathrm{m}}}
+= \sqrt{2\times 1.62\times 1.74\times 10^6}
+\approx \boxed{2.37\times 10^3\ \mathrm{m/s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.28}
+一质量为 m 的质点从置于光滑水平面上的、质量为 M 的光滑的、半径为 R 的弧形槽的顶端滑下，如图 2.65 所示。开始滑下时，m、M 都是静止的，求质点离开弧形槽时质点和弧形槽的速度。
+\begin{center}
+\input{figures/chapter2/fig_2_2_28_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+以质点 $m$ 与弧形槽 $M$ 为系统。因地面光滑且所有接触面无摩擦，系统在水平方向不受外力，动量守恒；同时只有重力做功（槽对质点的支持力与质点相对槽的位移垂直，一对约束力做功之和为零），故机械能守恒。
+
+规定水平向右为正方向，设质点离开弧形槽时质点与槽的速度分别为 $v$ 与 $V$，则
+\[
+\begin{aligned}
+mv + MV &= 0, \\
+\frac{1}{2}mv^2 + \frac{1}{2}MV^2 &= mgR.
+\end{aligned}
+\]
+由第一式得 $V = -\frac{m}{M}v$，代入第二式得
+\[
+\frac{1}{2}m\left(1 + \frac{m}{M}\right)v^2 = mgR \implies v = \sqrt{\frac{2MgR}{m + M}}.
+\]
+从而质点和弧形槽离开时的速度分别为
+\[
+\boxed{v = \sqrt{\frac{2MgR}{m + M}}, \qquad V = -m\sqrt{\frac{2gR}{M(m + M)}}},
+\]
+负号表示弧形槽向左运动。
+\end{solution}
+
+
+
+\begin{problem}{2.2.29}
+如图 2.66 所示, 小球质量为 m, 连接在绕水平轴 O 旋转的 BD 杆的 D 端, 连杆 BC 穿过绕 A 点转动的套筒, 并能在其内滑动, 劲度系数为 k 的弹簧套在 BC 杆的 AC 段, 当球下降时压缩弹簧, $\theta = 60^{\circ}$ 的位置时, 弹簧无伸缩. 从此位置静止释放, 求 $\theta = 90^{\circ}$ 时 BC 杆的角速度. 设 BC 杆及 BD 杆的质量及各处摩擦可略去不计.
+\begin{center}
+\input{figures/chapter2/fig_2_2_29_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+在 $\theta = 60^\circ$ 时，弹簧无伸缩，由几何关系知此时 $AB = b$。当 $\theta = 90^\circ$ 时，$OB$ 处于水平位置，小球下降的高度为 $b\cos 60^\circ = \frac{b}{2}$，此时 $AB$ 长度为 $\sqrt{b^2 + b^2} = \sqrt{2}b$，故弹簧压缩量为
+\[
+\Delta x = \sqrt{2}b - b = (\sqrt{2} - 1)b.
+\]
+忽略各杆质量及摩擦，由机械能守恒得
+\[
+\frac{1}{2}mv^2 + \frac{1}{2}k(\sqrt{2} - 1)^2 b^2 = mgb\cos 60^\circ,
+\]
+解得终态时小球（及 $B$ 点）的速度大小为（方向竖直向上/沿圆弧切向）
+\[
+v = \sqrt{gb - \frac{kb^2(3 - 2\sqrt{2})}{m}}.
+\]
+在 $\theta = 90^\circ$ 时，$BC$ 杆上 $B$ 点的速度 $\bm{v}$ 垂直于 $OB$（竖直向上）；而 $BC$ 杆上与套筒 $A$ 重合的点的速度沿杆方向 $AB$（与水平成 $45^\circ$ 角）。作这两点速度的垂线，交点即为 $BC$ 杆的速度瞬心 $D$，由等腰直角三角形关系知 $BD = 2b$。因此 $BC$ 杆的角速度为
+\[
+\omega_{BC} = \frac{v}{BD} = \frac{v}{2b} = \boxed{\frac{1}{2}\sqrt{\frac{g}{b} - \frac{k(3 - 2\sqrt{2})}{m}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.30}
+求质量为 $m$ 和具有能量 $E$ 的质点在势场 $V = V_{0}\tan^{2}ax$ (式中 $V_{0}$ 和 $a$ 为常量) 中做一维运动的周期.
+\end{problem}
+\begin{solution}
+由能量守恒定律得
+\[
+\frac{1}{2}m\dot{x}^2 + V_0\tan^2 ax = E \implies \dot{x} = \pm\sqrt{\frac{2(E - V_0\tan^2 ax)}{m}}.
+\]
+分离变量并利用 $\tan^2 ax = \frac{\sin^2 ax}{\cos^2 ax}$：
+\[
+\begin{aligned}
+\sqrt{\frac{2}{m}}\,(t - t_0) &= \int\frac{\dd x}{\sqrt{E - V_0\tan^2 ax}}
+= \int\frac{\cos ax\,\dd x}{\sqrt{E\cos^2 ax - V_0\sin^2 ax}} \\
+&= \frac{1}{a\sqrt{E}}\int\frac{\dd(\sin ax)}{\sqrt{1 - \frac{E + V_0}{E}\sin^2 ax}}
+= \frac{1}{a\sqrt{E + V_0}}\arcsin\left(\sqrt{\frac{E + V_0}{E}}\sin ax\right).
+\end{aligned}
+\]
+反解出 $x(t)$：
+\[
+x(t) = \frac{1}{a}\arcsin\left\{\sqrt{\frac{E}{E + V_0}}\sin\left[a\sqrt{\frac{2(E + V_0)}{m}}(t - t_0)\right]\right\}.
+\]
+因 $\arcsin$ 为单调函数，故质点运动周期等于正弦函数的周期：
+\[
+T = \frac{2\pi}{a\sqrt{\frac{2(E + V_0)}{m}}} = \boxed{\frac{\pi}{a}\sqrt{\frac{2m}{E + V_0}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.31}
+一根长度为 $a$ 的不可伸长的轻绳，一端连着一个质量为 $m$ 的粒子 $P$ ，另一端连着一个质量为 $\frac{3}{2} m$ 的环 $Q$ ，此环穿在一根固定的粗糙的水平的金属丝上。从环和粒子处于平衡的状态给粒子一个沿水平方向的速度 $\sqrt{2ag}$ ，证明：在小环不在金属丝上滑动的情况下，绳中张力为 $3mg\cos \theta$ ，其中 $\theta$ 是绳子与铅垂线间的夹角；并证明：如环与金属丝间摩擦因数大于 $\frac{1}{\sqrt{3}}$ ，环就不会滑动。
+\end{problem}
+\begin{solution}
+若小环 $Q$ 不滑动，则粒子 $P$ 绕 $Q$ 做半径为 $a$ 的圆周运动，机械能守恒。当绳与铅垂线夹角为 $\theta$ 时，
+\[
+\frac{1}{2}mv^2 + mga(1 - \cos\theta) = \frac{1}{2}m(\sqrt{2ag})^2 = mga \implies v^2 = 2ga\cos\theta.
+\]
+（可见最大摆角为 $\theta_{\max} = \frac{\pi}{2}$，此时 $v = 0$。）在法向方向列出牛顿第二定律：
+\[
+T - mg\cos\theta = \frac{mv^2}{a} = 2mg\cos\theta \implies \boxed{T = 3mg\cos\theta}.
+\]
+
+再分析小环 $Q$ 的受力：重力 $\frac{3}{2}mg$、支持力 $N$、静摩擦力 $f$ 和绳子张力 $T$。由竖直方向平衡得
+\[
+N = \frac{3}{2}mg + T\cos\theta = \frac{3}{2}mg(1 + 2\cos^2\theta).
+\]
+小环不滑动的条件是在整个运动过程 $\theta \in \left[0, \frac{\pi}{2}\right]$ 中均满足最大静摩擦力大于等于张力的水平分量，即
+\[
+\mu N \geqslant T\sin\theta \implies \mu \geqslant \frac{2\sin\theta\cos\theta}{1 + 2\cos^2\theta} = \frac{\sin 2\theta}{2 + \cos 2\theta}.
+\]
+令 $g(\theta) = \frac{\sin 2\theta}{2 + \cos 2\theta}$，求导并令其为零：
+\[
+g'(\theta) = \frac{2\cos 2\theta(2 + \cos 2\theta) + 2\sin^2 2\theta}{(2 + \cos 2\theta)^2} = \frac{2(2\cos 2\theta + 1)}{(2 + \cos 2\theta)^2} = 0.
+\]
+在 $\theta \in \left[0, \frac{\pi}{2}\right]$ 内，解得 $\cos 2\theta = -\frac{1}{2}$，即 $\theta = \frac{\pi}{3} < \theta_{\max} = \frac{\pi}{2}$。此处取得最大值
+\[
+g\!\left(\frac{\pi}{3}\right) = \frac{\sqrt{3}/2}{2 - 1/2} = \frac{1}{\sqrt{3}}.
+\]
+因此，只要摩擦因数 $\mu \geqslant \frac{1}{\sqrt{3}}$（特别是 $\mu > \frac{1}{\sqrt{3}}$），环就不会滑动。证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.2.32}
+一质点自一光滑的抛物线上一点 $Q$ 自由滑下, 该点在轴线上方 $h$ 处, 抛物线的方程为 $y^{2} = 2px$ , $y$ 轴竖直向上. 问质点滑至何处时, 曲线对质点的约束力将改变符号 (求出此点的 $y$ 坐标满足的方程即可).
+\end{problem}
+\begin{solution}
+约束力改变符号的位置即约束力 $N = 0$ 处。由机械能守恒得该处速率满足
+\[
+\frac{1}{2}mv^2 + mgy = mgh \implies v^2 = 2g(h - y).
+\]
+设抛物线切线与水平方向夹角为 $\alpha$，由法向运动方程（$N = 0$）：
+\[
+\frac{mv^2}{\rho} = mg\cos\alpha,
+\]
+其中 $\rho$ 为曲率半径。将抛物线方程写成 $x = \frac{y^2}{2p}$，则 $x' = \frac{\dd x}{\dd y} = \frac{y}{p}$，$x'' = \frac{\dd^2 x}{\dd y^2} = \frac{1}{p}$。因此曲率半径为
+\[
+\rho = \frac{(1 + x'^2)^{3/2}}{|x''|} = \frac{(p^2 + y^2)^{3/2}}{p^2}.
+\]
+又 $\tan\alpha = \frac{\dd y}{\dd x} = \frac{p}{y}$，故（取 $y > 0$）
+\[
+\cos\alpha = \frac{y}{\sqrt{p^2 + y^2}}.
+\]
+将 $v^2$、$\rho$ 与 $\cos\alpha$ 代入法向方程：
+\[
+\frac{2g(h - y)p^2}{(p^2 + y^2)^{3/2}} = \frac{gy}{\sqrt{p^2 + y^2}} \implies 2p^2(h - y) = y(p^2 + y^2).
+\]
+整理得约束力改变符号处的 $y$ 坐标满足的方程：
+\[
+\boxed{y^3 + 3p^2 y - 2p^2 h = 0}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.33}
+一个质点在恒定的重力作用下在 $xy$ 平面内运动, 重力沿 $y$ 轴负方向. 找出该二维运动的四个独立的运动常数, 其中有三个独立的运动常数不显含时间.
+\end{problem}
+\begin{solution}
+质点在 $xy$ 平面内的运动微分方程为
+\[
+\ddot{x} = 0, \qquad \ddot{y} = -g.
+\]
+逐次积分立即可得两个基本运动常数：
+\[
+\dot{x} = c_1, \qquad \dot{y} + gt = c_2.
+\]
+由机械能守恒（$\frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + mgy = \text{常量}$）得第三个不显含时间的运动常数：
+\[
+\dot{x}^2 + \dot{y}^2 + 2gy = c_3.
+\]
+由 $\ddot{y} = \dot{x}\frac{\dd\dot{y}}{\dd x} = -g$ 得 $\dot{x}\,\dd\dot{y} = -g\,\dd x$，又由 $\ddot{x} = 0$ 得 $\dot{y}\,\dd\dot{x} = 0$，两式相加积分得 $\dot{x}\dot{y} + gx = c_4$。
+
+综上，可取如下四个独立的运动常数（其中 $c_1, c_3, c_4$ 不显含时间）：
+\[
+\boxed{c_1 = \dot{x}, \qquad c_2 = \dot{y} + gt, \qquad c_3 = \dot{x}^2 + \dot{y}^2 + 2gy, \qquad c_4 = \dot{x}\dot{y} + gx}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.2.34}
+当一个正在收缩的星体收缩到它的 Schwarzschild 半径 $R_{s}$ 以下时, 它变成一个黑洞, 光和任何粒子都不能逃离它. 导出 $R_{s}$ 和它的质量 M 的关系.
+\end{problem}
+\begin{solution}
+质量为 $m$ 的粒子从质量为 $M$、半径为 $R$ 的球对称星体表面逃逸到无穷远所需的最小速率（逃逸速度）$v$ 由机械能守恒给出：
+\[
+\frac{1}{2}mv^2 - \frac{GMm}{R} = 0 \implies v = \sqrt{\frac{2GM}{R}}.
+\]
+令逃逸速度等于真空中的光速 $c$，相应的半径即为史瓦西半径 $R_{\mathrm{s}}$：
+\[
+c = \sqrt{\frac{2GM}{R_{\mathrm{s}}}} \implies \boxed{R_{\mathrm{s}} = \frac{2GM}{c^2}}.
+\]
+当星体收缩至 $R < R_{\mathrm{s}}$ 时，连光都无法逃逸，即形成黑洞。（注：严格推导需用广义相对论的史瓦西度规，但牛顿力学逃逸速度给出的表达式恰与之完全相同。）
+\end{solution}
+
+
+
+\section{质点的角动量定理和角动量守恒定律}
+
+\begin{problem}{2.3.1}
+一质量为 m 的质点在光滑水平面上以速率 $v_{0}$ 做半径为 $R_{0}$ 的圆周运动。该质点系在一根不可伸长的轻绳上，绳子又穿过该平面上的一个光滑小孔，如图 2.69 所示。
+
+(1) 绳中的张力多大?
+
+(2) 质点对小孔的角动量多大?
+
+(3) 质点的动能多大?
+
+(4) 若使绳中的张力逐渐地增大, 最后使质点做
+
+半径为 $\frac{1}{2} R_0$ 的圆周运动，质点最终的动能多大？
+
+(5) 如果张力不是逐渐增大, 上问的答案还对吗?
+\begin{center}
+\input{figures/chapter2/fig_2_3_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+(1) 绳中张力提供向心力：
+\[
+\boxed{F = \frac{mv_0^2}{R_0}}.
+\]
+
+(2) 质点对小孔的角动量大小为
+\[
+\boxed{J = mv_0 R_0},
+\]
+方向垂直于水平面（由右手定则确定）。
+
+(3) 质点的动能为
+\[
+\boxed{T_0 = \frac{1}{2}mv_0^2}.
+\]
+
+(4) 绳中张力始终指向小孔，对小孔的力矩为零，故质点对小孔的角动量守恒。设半径缓慢缩小为 $\frac{1}{2}R_0$ 时速率为 $v_1$（因缓慢拉动，径向速度可忽略），则
+\[
+mv_1\cdot\frac{1}{2}R_0 = mv_0 R_0 \implies v_1 = 2v_0.
+\]
+因此最终动能为
+\[
+T_1 = \frac{1}{2}mv_1^2 = \boxed{2mv_0^2}.
+\]
+
+(5) 若张力不是逐渐增大，角动量守恒仍然成立，当半径减小到 $\frac{1}{2}R_0$ 时，横向速度仍为 $v_\varphi = 2v_0$。但此时径向速度 $v_r$ 一般不为零，质点总动能 $T_1 = \frac{1}{2}m(v_r^2 + v_\varphi^2) > 2mv_0^2$，故\textbf{上问答案不再正确}。不过，如果“最终”意味着质点最终稳定在半径为 $\frac{1}{2}R_0$ 的圆周运动（$v_r = 0$），则 $T_1 = 2mv_0^2$ 仍成立。
+\end{solution}
+
+
+
+\begin{problem}{2.3.2}
+一质量为 $m$ 的小孩坐在一秋千上, 秋千的质量可以忽略, 悬挂在一端固定的、长度为 $l$ 的绳的另一端. 小孩的父亲拉他的后背使绳子和铅直方向的夹角为 $1\mathrm{rad}$ , 然后以力 $F = mg$ 沿圆周的切线方向推小孩直到绳子到达铅直位置放开该秋千. 问孩子的父亲推秋千用了多少时间? 在 $\theta < 1\mathrm{rad}$ 时可作近似 $\sin \theta \approx \theta$ .
+\end{problem}
+\begin{solution}
+设绳子与铅垂线的夹角为 $\theta$（初始时 $\theta = 1\ \mathrm{rad}$），小孩的父亲沿圆周切线方向（$\theta$ 减小方向）施加恒力 $F = mg$，同时重力沿切向的分力也为 $-mg\sin\theta$。对悬点应用角动量定理：
+\[
+\frac{\dd}{\dd t}(ml^2\dot{\theta}) = -mgl - mgl\sin\theta \implies \ddot{\theta} + \frac{g}{l}\sin\theta = -\frac{g}{l}.
+\]
+利用近似 $\sin\theta \approx \theta$，并令 $\omega = \sqrt{\frac{g}{l}}$，得
+\[
+\ddot{\theta} + \omega^2\theta = -\omega^2.
+\]
+该常系数线性微分方程的通解为
+\[
+\theta(t) = -1 + A\cos\omega t + B\sin\omega t.
+\]
+代入初始条件 $t = 0$ 时 $\theta = 1$、$\dot{\theta} = 0$，定出 $A = 2$，$B = 0$，故
+\[
+\theta(t) = -1 + 2\cos\omega t.
+\]
+绳子到达铅直位置时 $\theta(t_1) = 0$，即 $\cos\omega t_1 = \frac{1}{2}$，取最小正根 $\omega t_1 = \frac{\pi}{3}$，得推秋千所用时间为
+\[
+\boxed{t_1 = \frac{\pi}{3}\sqrt{\frac{l}{g}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.3.3}
+一质量为 $m$ 的质点受到两个力的作用, $\bm{F}_1 = f(r)\bm{e}_r$ , $\bm{F}_2 = -\lambda \bm{v} (\lambda > 0$ , 为常量), $\bm{v}$ 是质点的速度. 若该质点初始时对原点的角动量为 $\bm{J}_0$ , 求以后时刻它对原点的角动量.
+\end{problem}
+\begin{solution}
+质点对原点的角动量 $\bm{J} = \bm{r}\times m\bm{v}$ 满足角动量定理：
+\[
+\frac{\dd\bm{J}}{\dd t} = \bm{r}\times(\bm{F}_1 + \bm{F}_2).
+\]
+因为 $\bm{F}_1 = f(r)\bm{e}_r$ 为有心力，故 $\bm{r}\times\bm{F}_1 = \bm{0}$；而 $\bm{F}_2 = -\lambda\bm{v}$，故
+\[
+\frac{\dd\bm{J}}{\dd t} = \bm{r}\times(-\lambda\bm{v}) = -\frac{\lambda}{m}(\bm{r}\times m\bm{v}) = -\frac{\lambda}{m}\bm{J}.
+\]
+对矢量方程直接积分，并代入初始条件 $t = 0$ 时 $\bm{J}(0) = \bm{J}_0$，即得
+\[
+\boxed{\bm{J}(t) = \bm{J}_0\mathrm{e}^{-\frac{\lambda}{m}t}}.
+\]
+（可见角动量方向始终不变，大小按指数规律衰减。）
+\end{solution}
+
+
+
+\begin{problem}{2.3.4}
+一质量为 m 的粒子, 在半顶角为 $\alpha$ 的锥体内表面无摩擦地滑动.
+
+(1) 找出使该质点绕竖直轴做圆轨道运动在初始条件方面的要求；
+
+(2) 说明这种轨道运动是否稳定,何故?
+\end{problem}
+\begin{solution}
+(1) 取圆锥顶点为原点，竖直向上为极轴，采用球坐标系 $(r, \theta, \varphi)$。约束条件为 $\theta = \alpha$（恒定，故 $\dot{\theta} = \ddot{\theta} = 0$）。圆锥内表面的支持力垂直于母线，无径向（$r$ 方向）分量，因此径向运动微分方程为
+\[
+m(\ddot{r} - r\dot{\varphi}^2\sin^2\alpha) = -mg\cos\alpha.
+\]
+同时，由于所有力对竖直轴的力矩为零，质点对竖直轴的角动量守恒：
+\[
+mr^2\dot{\varphi}\sin^2\alpha = \text{常量}.
+\]
+要使质点在 $r = l_0$ 处绕竖直轴做圆轨道运动，须有 $\dot{r} = 0$、$\ddot{r} = 0$，即初速度沿\textbf{水平切线方向}，且满足
+\[
+-ml_0\dot{\varphi}_0^2\sin^2\alpha = -mg\cos\alpha \implies \dot{\varphi}_0^2 = \frac{g\cos\alpha}{l_0\sin^2\alpha}.
+\]
+初速度大小 $v_0 = l_0\dot{\varphi}_0\sin\alpha$ 满足
+\[
+\boxed{v_0 = \sqrt{gl_0\cos\alpha}}.
+\]
+
+(2) 考察圆轨道的稳定性。对轨道施加微扰：设 $r = l_0 + \Delta r$，$\dot{\varphi} = \dot{\varphi}_0 + \Delta\dot{\varphi}$。由角动量守恒 $r^2\dot{\varphi} = l_0^2\dot{\varphi}_0$，保留至一阶小量得
+\[
+\Delta\dot{\varphi} = -\frac{2\dot{\varphi}_0}{l_0}\Delta r.
+\]
+将 $r$ 与 $\dot{\varphi}$ 代入径向运动方程，利用 $l_0\dot{\varphi}_0^2\sin^2\alpha = g\cos\alpha$ 并略去高阶小量：
+\[
+\ddot{\Delta r} - \dot{\varphi}_0^2\sin^2\alpha\,\Delta r - 2l_0\dot{\varphi}_0\sin^2\alpha\,\Delta\dot{\varphi} = 0.
+\]
+代入 $\Delta\dot{\varphi}$，整理得
+\[
+\ddot{\Delta r} + \left(3\dot{\varphi}_0^2\sin^2\alpha\right)\Delta r = 0.
+\]
+这是一个简谐振动方程，其解为 $\Delta r = A\cos\left(\sqrt{3}\dot{\varphi}_0\sin\alpha\,t + \beta\right)$。微扰始终保持有界并在 $r = l_0$ 附近做小振动，因此该圆轨道运动是\textbf{稳定的}。
+\end{solution}
+
+
+
+\begin{problem}{2.3.5}
+质量分别为 $m, 2m, 3m, 4m, 5m$ 的五个质点，用八根长度均为 $l$ 的轻质杆连成图2.71所示的锥体，以角速度 $\omega$ 绕连接 $4m$ 与 $5m$ 的线转动。求锥体对 $O$ 点的角动量的 $x, y, z$ 方向的分量。
+\begin{center}
+\input{figures/chapter2/fig_2_3_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+各质点质量与位矢为：
+\[
+\begin{aligned}
+m_1 &= m, & \bm{r}_1 &= \frac{l}{2}(\bm{i} - \bm{j} + \sqrt{2}\,\bm{k}), \\
+m_2 &= 2m, & \bm{r}_2 &= \frac{l}{2}(-\bm{i} - \bm{j} + \sqrt{2}\,\bm{k}), \\
+m_3 &= 3m, & \bm{r}_3 &= \frac{l}{2}(-\bm{i} + \bm{j} + \sqrt{2}\,\bm{k}), \\
+m_4 &= 4m, & \bm{r}_4 &= \frac{l}{2}(\bm{i} + \bm{j} + \sqrt{2}\,\bm{k}), \\
+m_5 &= 5m, & \bm{r}_5 &= \bm{0}.
+\end{aligned}
+\]
+注意到 $r_1 = r_2 = r_3 = r_4 = l$。角速度 $\bm{\omega}$ 沿 $\bm{r}_4$ 方向，故
+\[
+\bm{\omega} = \omega\frac{\bm{r}_4}{l} = \frac{\omega}{2}(\bm{i} + \bm{j} + \sqrt{2}\,\bm{k}).
+\]
+锥体对 $O$ 点的角动量为
+\[
+\bm{J} = \sum_{i=1}^{5} m_i\,\bm{r}_i\times(\bm{\omega}\times\bm{r}_i)
+= \sum_{i=1}^{4} m_i\left[r_i^2\bm{\omega} - (\bm{\omega}\cdot\bm{r}_i)\bm{r}_i\right].
+\]
+逐项计算：
+\[
+\sum_{i=1}^{4} m_i l^2\bm{\omega} = 10ml^2\bm{\omega} = m\omega l^2(5\bm{i} + 5\bm{j} + 5\sqrt{2}\,\bm{k}).
+\]
+又 $\bm{\omega}\cdot\bm{r}_1 = \frac{\omega l}{2}$，$\bm{\omega}\cdot\bm{r}_2 = 0$，$\bm{\omega}\cdot\bm{r}_3 = \frac{\omega l}{2}$，$\bm{\omega}\cdot\bm{r}_4 = \omega l$，故
+\[
+\begin{aligned}
+\sum_{i=1}^{4} m_i(\bm{\omega}\cdot\bm{r}_i)\bm{r}_i
+&= \frac{m\omega l^2}{4}\left[(\bm{i} - \bm{j} + \sqrt{2}\,\bm{k}) + 0 + 3(-\bm{i} + \bm{j} + \sqrt{2}\,\bm{k}) + 8(\bm{i} + \bm{j} + \sqrt{2}\,\bm{k})\right] \\
+&= \frac{m\omega l^2}{4}\left(6\bm{i} + 10\bm{j} + 12\sqrt{2}\,\bm{k}\right)
+= m\omega l^2\left(\frac{3}{2}\bm{i} + \frac{5}{2}\bm{j} + 3\sqrt{2}\,\bm{k}\right).
+\end{aligned}
+\]
+两式相减得
+\[
+\bm{J} = m\omega l^2\left(\frac{7}{2}\bm{i} + \frac{5}{2}\bm{j} + 2\sqrt{2}\,\bm{k}\right).
+\]
+因此角动量的各分量为
+\[
+\boxed{J_x = \frac{7}{2}m\omega l^2, \qquad J_y = \frac{5}{2}m\omega l^2, \qquad J_z = 2\sqrt{2}\,m\omega l^2}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.3.6}
+一有方向的直线 $L$ ，其方向余弦为 $l, m, n$ ，且通过点 $(a, b, c)$ 。求在 $xy$ 平面上通过原点与 $x$ 轴夹角为 $\alpha$ 、与 $y$ 轴夹角为 $\frac{\pi}{2} - \alpha$ 的单位矢量对有向直线 $L$ 的矩。
+\end{problem}
+\begin{solution}
+该单位矢量为 $\bm{u} = \cos\alpha\,\bm{i} + \sin\alpha\,\bm{j}$，它通过原点 $O(0,0,0)$。直线上已知点为 $P(a, b, c)$，从 $P$ 指向原点 $O$ 的位矢为 $\bm{r} = -(a\bm{i} + b\bm{j} + c\bm{k})$。
+
+单位矢量 $\bm{u}$ 对点 $P$ 的矩为
+\[
+\bm{M}_P = \bm{r}\times\bm{u} = -(a\bm{i} + b\bm{j} + c\bm{k})\times(\cos\alpha\,\bm{i} + \sin\alpha\,\bm{j})
+= c\sin\alpha\,\bm{i} - c\cos\alpha\,\bm{j} + (b\cos\alpha - a\sin\alpha)\bm{k}.
+\]
+直线 $L$ 的单位方向矢量为 $\bm{e}_L = l\bm{i} + m\bm{j} + n\bm{k}$，故 $\bm{u}$ 对有向直线 $L$ 的矩为 $\bm{M}_P$ 在 $\bm{e}_L$ 上的投影：
+\[
+M_L = \bm{M}_P\cdot\bm{e}_L = cl\sin\alpha - cm\cos\alpha + n(b\cos\alpha - a\sin\alpha)
+= \boxed{(cl - an)\sin\alpha + (bn - cm)\cos\alpha}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.3.7}
+(1) 如果加给 $n$ 个质点的所有力的矢量和等于零，证明：加给这 $n$ 个质点的力矩之矢量和与计算它的参考点（矩心）无关；
+
+(2) 如果 n 个质点的动量之矢量和等于零, 证明: 这 n 个质点的角动量之矢量和与计算它的参考点(矩心)无关.
+
+2.72 所示.
+\end{problem}
+\begin{solution}
+(1) 设原点为 $O$，另取任意参考点 $O'$，从 $O$ 指向 $O'$ 的矢量为 $\bm{R} = \overrightarrow{OO'}$。第 $i$ 个质点相对 $O$ 与 $O'$ 的位矢分别为 $\bm{r}_i$ 与 $\bm{r}_i' = \bm{r}_i - \bm{R}$。则各力对 $O'$ 的力矩矢量和为
+\[
+\bm{M}_{O'} = \sum_{i=1}^{n}\bm{r}_i'\times\bm{F}_i
+= \sum_{i=1}^{n}(\bm{r}_i - \bm{R})\times\bm{F}_i
+= \sum_{i=1}^{n}\bm{r}_i\times\bm{F}_i - \bm{R}\times\sum_{i=1}^{n}\bm{F}_i.
+\]
+因为已知 $\sum_{i=1}^{n}\bm{F}_i = \bm{0}$，故第二项为零，得 $\bm{M}_{O'} = \bm{M}_O$，即力矩矢量和与参考点选取无关。
+
+(2) 完全同理，各质点对 $O'$ 的角动量矢量和为
+\[
+\bm{J}_{O'} = \sum_{i=1}^{n}\bm{r}_i'\times(m_i\bm{v}_i)
+= \sum_{i=1}^{n}(\bm{r}_i - \bm{R})\times(m_i\bm{v}_i)
+= \bm{J}_O - \bm{R}\times\sum_{i=1}^{n}m_i\bm{v}_i.
+\]
+因为已知总动量 $\sum_{i=1}^{n}m_i\bm{v}_i = \bm{0}$，故 $\bm{J}_{O'} = \bm{J}_O$，即角动量矢量和与参考点选取无关。均得证。
+\end{solution}
+
+
+
+\begin{problem}{2.3.8}
+一个质点在重力作用下，沿一个对竖直轴对称的光滑旋转面上运动。用柱坐标表示的该旋转面的方程为 $\rho = f(z)$ 。如质点在高度 $z_{1}$ 处，速度是水平的、大小为 $v_{1}$ ，在高度 $z_{2}$ 处，速度再次是水平的、大小为 $v_{2}$ 。求 $v_{1}, v_{2}$ ，把它们写成 $z_{1}, z_{2}$ 的函数。
+\end{problem}
+\begin{solution}
+质点在光滑旋转面上受重力和支持力作用。机械能守恒，且支持力与重力对竖直对称轴（$z$ 轴）的力矩均为零，故质点对 $z$ 轴的角动量守恒。
+
+在高度 $z_1$ 与 $z_2$ 处，质点速度均沿水平切线方向，半径分别为 $\rho_1 = f(z_1)$ 与 $\rho_2 = f(z_2)$，因此
+\[
+\begin{aligned}
+\frac{1}{2}mv_1^2 + mgz_1 &= \frac{1}{2}mv_2^2 + mgz_2, \\
+mf(z_1)v_1 &= mf(z_2)v_2.
+\end{aligned}
+\]
+由第二式得 $v_2 = \frac{f(z_1)}{f(z_2)}v_1$，代入第一式并消去 $m$：
+\[
+\frac{1}{2}v_1^2\left[\frac{f^2(z_1)}{f^2(z_2)} - 1\right] = g(z_1 - z_2).
+\]
+解得 $v_1$ 与 $v_2$（设 $z_1 \neq z_2$，根号内为正）：
+\[
+\boxed{v_1 = f(z_2)\sqrt{\frac{2g(z_1 - z_2)}{f^2(z_1) - f^2(z_2)}}, \qquad
+v_2 = f(z_1)\sqrt{\frac{2g(z_1 - z_2)}{f^2(z_1) - f^2(z_2)}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.3.9}
+一个原长为 $a$ 、弹性模量为 $\lambda$ 的弹性绳一端固定在一个光滑水平面上的固定点 $O$ , 另一端系一个质量为 $m$ 的质点, 原先在平面上处于静止, 突然给质点施加一个大小为 $v$ 、方向垂直于绳的速度, 以后运动中, 绳被拉伸到最大长度 $3a$ . 求质点的初速度 $v$ .
+\end{problem}
+\begin{solution}
+弹性绳的劲度系数为 $k = \frac{\lambda}{a}$。在光滑水平面上，绳子拉力始终沿径向指向固定点 $O$，对 $O$ 点力矩为零，故质点对 $O$ 点的角动量守恒；同时只有弹性力做功，机械能守恒。
+
+当绳被拉伸至最大长度 $3a$ 时，质点径向速度为零，速度 $v_1$ 垂直于绳。因此
+\[
+\begin{aligned}
+m(3a)v_1 &= mav \implies v_1 = \frac{1}{3}v, \\
+\frac{1}{2}mv_1^2 + \frac{1}{2}\frac{\lambda}{a}(3a - a)^2 &= \frac{1}{2}mv^2.
+\end{aligned}
+\]
+将 $v_1 = \frac{1}{3}v$ 代入第二式：
+\[
+\frac{1}{2}m\left(1 - \frac{1}{9}\right)v^2 = 2\lambda a \implies \frac{4}{9}mv^2 = 2\lambda a.
+\]
+解得初速度大小为
+\[
+\boxed{v = \sqrt{\frac{9\lambda a}{2m}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.3.10}
+质量为 $m$ 、带电量为 $e$ 的点电荷，在强度为 $g$ 的磁单极子场中运动，磁单极子可以看成无限重、位于原点，点电荷受磁单极子的作用力为 $-ge\frac{\dot{r} \times r}{r^3}$ ，不计重力。
+
+(1) 证明动能 $T=\frac{1}{2}m\dot{r}\cdot\dot{r}$ 是运动积分；
+
+(2) 证明 $L = J + \frac{eg}{r} r$ 是运动积分, 其中 $J = r \times m \dot{r}$ ;
+
+(3) 利用上述 L 是运动积分, 证明这个带电粒子的运动轨道在一个半顶角为 $\alpha$ 的圆锥面上, L 是该圆锥的对称轴, $\alpha$ 满足 $\cos\alpha=\frac{eg}{|L|}$ .
+
+提示:考虑 $r \cdot L$ .
+\end{problem}
+\begin{solution}
+质点的运动微分方程为
+\[
+m\ddot{\bm{r}} = -ge\frac{\dot{\bm{r}}\times\bm{r}}{r^3}.
+\]
+
+(1) 对动能 $T = \frac{1}{2}m\dot{\bm{r}}\cdot\dot{\bm{r}}$ 求时间导数：
+\[
+\frac{\dd T}{\dd t} = m\dot{\bm{r}}\cdot\ddot{\bm{r}} = -\frac{ge}{r^3}\,\dot{\bm{r}}\cdot(\dot{\bm{r}}\times\bm{r}) = 0,
+\]
+因为 $\dot{\bm{r}}$ 垂直于 $\dot{\bm{r}}\times\bm{r}$。故动能 $T$ 是运动积分（守恒量）。
+
+(2) 对 $\bm{L} = \bm{J} + \frac{eg}{r}\bm{r} = \bm{r}\times m\dot{\bm{r}} + eg\frac{\bm{r}}{r}$ 求时间导数：
+\[
+\frac{\dd\bm{L}}{\dd t} = \dot{\bm{r}}\times m\dot{\bm{r}} + \bm{r}\times m\ddot{\bm{r}} + eg\frac{\dd}{\dd t}\left(\frac{\bm{r}}{r}\right).
+\]
+第一项为零。利用矢量三重积公式 $\bm{A}\times(\bm{B}\times\bm{C}) = \bm{B}(\bm{A}\cdot\bm{C}) - \bm{C}(\bm{A}\cdot\bm{B})$ 以及 $\bm{r}\cdot\dot{\bm{r}} = r\dot{r}$，第二项为
+\[
+\bm{r}\times\left(-ge\frac{\dot{\bm{r}}\times\bm{r}}{r^3}\right)
+= -\frac{ge}{r^3}\left[\dot{\bm{r}}(\bm{r}\cdot\bm{r}) - \bm{r}(\bm{r}\cdot\dot{\bm{r}})\right]
+= -eg\left(\frac{\dot{\bm{r}}}{r} - \frac{\dot{r}\bm{r}}{r^2}\right).
+\]
+第三项为
+\[
+eg\frac{\dd}{\dd t}\left(\frac{\bm{r}}{r}\right) = eg\left(\frac{\dot{\bm{r}}}{r} - \frac{\dot{r}\bm{r}}{r^2}\right).
+\]
+两项恰好抵消，故 $\frac{\dd\bm{L}}{\dd t} = \bm{0}$，即 $\bm{L}$ 为常矢量（运动积分）。
+
+(3) 计算点积 $\bm{r}\cdot\bm{L}$。由于 $\bm{r}\cdot\bm{J} = \bm{r}\cdot(\bm{r}\times m\dot{\bm{r}}) = 0$，有
+\[
+\bm{r}\cdot\bm{L} = \bm{r}\cdot\left(\bm{J} + \frac{eg}{r}\bm{r}\right) = egr.
+\]
+另一方面，设 $\bm{r}$ 与常矢量 $\bm{L}$ 的夹角为 $\alpha$，则 $\bm{r}\cdot\bm{L} = r|\bm{L}|\cos\alpha$。比较两式得
+\[
+\cos\alpha = \frac{eg}{|\bm{L}|} = \text{常量}.
+\]
+因此位矢 $\bm{r}$ 与固定方向 $\bm{L}$ 的夹角恒为 $\alpha$，说明带电粒子的运动轨道必位于以 $\bm{L}$ 为对称轴、原点为顶点、半顶角为 $\alpha = \arccos\frac{eg}{|\bm{L}|}$ 的圆锥面上。均得证。
+\end{solution}
+
+
+
+\begin{problem}{2.3.11}
+两个同轴的长半圆筒, 其截面如图 2.74 所示, 分别带正、负电, 使其间电场为 $E = \frac{k}{r} e_r$ , (k 为常量), 一质量为 $m$ 、带电 $-q(q > 0)$ 的粒子, 从左方以垂直半圆筒的轴和垂直半径方向的速度 $v$ 进入两极之间, 如图 2.74 所示. 粒子将在图平面内运动.
+
+(1) 如果粒子在两极间沿圆轨道运动, 其轨道半径 r 多大?
+
+(2) 假定粒子进入场区时, 离轴的距离 $r$ 与速度 $\bm{v}$ 的大小均与 (1) 中相同, 但 $\bm{v}$ 的方向偏离一个小角 $\beta$ . 新轨道与 (1) 中的轨道将再次相交于 $P$ 点, $P$ 点的位置与 $\beta$ 无关, 求出 $P$ 点的位置 (粒子进入场区时仍没有轴向的分速度, 仍在图平面内运动).
+
+(3) 如果把电场改为平行于半圆筒轴的均匀磁场, 粒子沿圆轨道运动, 轨道半径 r 多大?
+\begin{center}
+\input{figures/chapter2/fig_2_3_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取粒子运动平面与两半圆筒轴线的交点为极点 $O$，建立平面极坐标系 $(r, \varphi)$，入射点位于 $(r_0, 0)$。
+
+(1) 带电粒子受径向内指的电场力 $\bm{F} = -q\bm{E} = -\frac{qk}{r}\bm{e}_r$。做圆周运动时，该力提供向心力：
+\[
+\frac{mv^2}{r} = \frac{qk}{r} \implies v^2 = \frac{qk}{m}.
+\]
+可见只要速度满足 $v = \sqrt{\frac{qk}{m}}$，粒子能以入射时的\textbf{任意半径 $r = r_0$} 做圆周运动。
+
+(2) 当入射方向偏离切线一个小角 $\beta$ 时，粒子仍受有心力作用，机械能与角动量均守恒。取 $r = r_0$ 处电势能为零，则 $V(r) = -\int_{r_0}^{r}\left(-\frac{qk}{r}\right)\dd r = qk\ln\frac{r}{r_0}$。守恒方程为
+\[
+\begin{aligned}
+\frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\varphi}^2\right) + qk\ln\frac{r}{r_0} &= \frac{1}{2}mv^2, \\
+mr^2\dot{\varphi} &= mr_0 v\cos\beta.
+\end{aligned}
+\]
+令 $r = r_0 + \delta r$（$|\delta r| \ll r_0$）。由第二式 $\dot{\varphi} = \frac{r_0 v\cos\beta}{r^2}$，代入第一式并展开至二阶小量（注意 $\beta$ 也是小量，且 $v^2 = \frac{qk}{m}$）：
+\[
+\begin{aligned}
+r^2\dot{\varphi}^2 &= \frac{r_0^2 v^2\cos^2\beta}{r^2} \approx v^2(1 - \beta^2)\left[1 - 2\frac{\delta r}{r_0} + 3\left(\frac{\delta r}{r_0}\right)^2\right], \\
+\ln\frac{r}{r_0} &= \ln\left(1 + \frac{\delta r}{r_0}\right) \approx \frac{\delta r}{r_0} - \frac{1}{2}\left(\frac{\delta r}{r_0}\right)^2.
+\end{aligned}
+\]
+代入能量守恒式，一阶项 $\left(-\frac{mv^2}{r_0} + \frac{qk}{r_0}\right)\delta r$ 恰好相消，整理得
+\[
+\frac{1}{2}m(\delta\dot{r})^2 + \frac{mv^2}{r_0^2}(\delta r)^2 \approx \frac{1}{2}mv^2\beta^2.
+\]
+两边对 $t$ 求导并除以 $m\delta\dot{r}$，得简谐振动方程：
+\[
+\delta\ddot{r} + 2\left(\frac{v}{r_0}\right)^2\delta r = 0.
+\]
+结合初始条件 $\delta r(0) = 0$、$\delta\dot{r}(0) = v\sin\beta \approx v\beta$，解得
+\[
+\delta r(t) = \frac{r_0\beta}{\sqrt{2}}\sin\left(\frac{\sqrt{2}\,v}{r_0}t\right).
+\]
+新轨道再次与圆轨道 $r = r_0$ 相交（$\delta r = 0$，$t > 0$）发生在
+\[
+\frac{\sqrt{2}\,v}{r_0}t = \pi \implies t = \frac{\pi}{\sqrt{2}}\frac{r_0}{v}.
+\]
+对角速度近似 $\dot{\varphi} \approx \frac{v}{r_0}\left(1 - 2\frac{\delta r}{r_0}\right)$ 积分（$\varphi(0) = 0$）：
+\[
+\varphi(t) = \frac{v}{r_0}t + \beta\left[\cos\left(\frac{\sqrt{2}\,v}{r_0}t\right) - 1\right].
+\]
+代入交点时间，得 $\varphi(P) = \frac{\pi}{\sqrt{2}} - 2\beta \approx \frac{\pi}{\sqrt{2}}$（一阶近似下与 $\beta$ 无关，即具有聚焦性）。故 $P$ 点的极坐标为
+\[
+\boxed{P = \left(r_0,\ \frac{\pi}{\sqrt{2}}\right)} \quad (\text{约 } 127.3^\circ).
+\]
+
+(3) 若改用平行于半圆筒轴的均匀磁场 $\bm{B}$（方向垂直纸面向里，以产生向内洛伦兹力），由 $\frac{mv^2}{r} = qvB$ 得圆轨道半径为
+\[
+\boxed{r = \frac{mv}{qB}}.
+\]
+（注：要使圆轨道仍以原轴线为圆心，需 $m, v, q, B$ 与入射位置满足该式。）
+\end{solution}
+
+
+
+\begin{problem}{2.3.12}
+证明: 在两个质量为 $m_{1}, m_{2}$ 的质点按库仑定律相互作用的问题中, 矢量 $L = V \times J + \frac{ar}{r}$ 是运动积分, 其中 $V$ 是相对速度, $r$ 是相对位矢, $J = \mu(r \times V)$ 是与相对运动相联系的角动量, $a$ 是库仑定律中的常系数, $\mu = \frac{m_1 m_2}{m_1 + m_2}$ .
+
+提示:要考虑质点 2 相对于质点 1 的运动.
+\end{problem}
+\begin{solution}
+设质点 2 相对于质点 1 的相对位矢为 $\bm{r} = \bm{r}_2 - \bm{r}_1$，相对速度为 $\bm{V} = \dot{\bm{r}}$。两质点的运动方程为
+\[
+m_2\ddot{\bm{r}}_2 = \bm{f}(\bm{r}) = \frac{a}{r^3}\bm{r}, \qquad
+m_1\ddot{\bm{r}}_1 = -\bm{f}(\bm{r}) = -\frac{a}{r^3}\bm{r}.
+\]
+两式相除后相减，得相对运动方程：
+\[
+\mu\ddot{\bm{r}} = \frac{a}{r^3}\bm{r}, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}.
+\]
+相对角动量 $\bm{J} = \mu(\bm{r}\times\bm{V})$ 守恒，因为
+\[
+\dot{\bm{J}} = \mu(\bm{V}\times\bm{V}) + \bm{r}\times(\mu\ddot{\bm{r}}) = \bm{0} + \bm{r}\times\frac{a}{r^3}\bm{r} = \bm{0}.
+\]
+对矢量 $\bm{V}\times\bm{J}$ 求时间导数：
+\[
+\begin{aligned}
+\frac{\dd}{\dd t}(\bm{V}\times\bm{J})
+&= \dot{\bm{V}}\times\bm{J} = \ddot{\bm{r}}\times\mu(\bm{r}\times\dot{\bm{r}}) \\
+&= \frac{a}{r^3}\,\bm{r}\times(\bm{r}\times\dot{\bm{r}}) \\
+&= \frac{a}{r^3}\left[(\bm{r}\cdot\dot{\bm{r}})\bm{r} - r^2\dot{\bm{r}}\right].
+\end{aligned}
+\]
+利用 $\bm{r}\cdot\dot{\bm{r}} = \frac{1}{2}\frac{\dd}{\dd t}(\bm{r}\cdot\bm{r}) = r\dot{r}$，上式化为
+\[
+\frac{\dd}{\dd t}(\bm{V}\times\bm{J}) = -a\left(\frac{\dot{\bm{r}}}{r} - \frac{\dot{r}\bm{r}}{r^2}\right) = -a\frac{\dd}{\dd t}\left(\frac{\bm{r}}{r}\right).
+\]
+移项即得
+\[
+\frac{\dd}{\dd t}\left(\bm{V}\times\bm{J} + \frac{a\bm{r}}{r}\right) = \bm{0}.
+\]
+故拉普拉斯—龙格—楞次矢量 $\bm{L} = \bm{V}\times\bm{J} + \frac{a\bm{r}}{r}$ 是运动积分（常矢量）。证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.3.13}
+一宇宙飞船围绕质量为 $M$ 的恒星作半径为 $r_0$ 的圆周运动, 宇宙飞船的火箭可以迅速点燃, 使飞船速度瞬时改变 $\Delta v$ , 点燃的方位用飞船的速度 $v$ 和 $\Delta v$ 之间的夹角来说明, 如图 2.75 所示, 为了保存燃料, 在连续 $N$ 次发射中, 希望 $\Delta v = \sum_{i=1}^{N} |\Delta v_i|$ 减至最小, 称 $\Delta v$ 为比冲量.
+
+（1）假如我们要利用飞船的火箭逃离这个恒星，且只点燃一次，需要的最小的比冲量多大？在什么方位点燃？
+
+(2) 假如我们要在半径为 $r_{1}(>r_{0})$ 的圆轨道上视察一颗行星, 让火箭再次点燃, 达到该行星轨道所需的最小比冲量多大?
+
+(3) 假如我们要用飞船的火箭使它撞上恒星(假定恒星的半径可以忽略), 对下列两种点火策略计算最小比冲量: (a) 在 $\theta = 180^{\circ}$ 一次迅速点燃; (b) 在 $\theta = 0^{\circ}$ 一次快速点燃, 然后在晚些时候在 $\theta = 180^{\circ}$ 第二次点燃, 为使总的比冲量最小, 选择第二次点火的时间和每次突发的强度.
+\begin{center}
+\input{figures/chapter2/fig_2_3_13_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+飞船在半径为 $r_0$ 的圆轨道上的速率与该位置的逃逸速度分别为
+\[
+v_0 = \sqrt{\frac{GM}{r_0}}, \qquad v_{0\mathrm{e}} = \sqrt{\frac{2GM}{r_0}}.
+\]
+
+(1) 一次点火逃离要求点火后速率至少为 $v_{0\mathrm{e}}$。由矢量三角形关系可知，当 $\Delta\bm{v}$ 与原速度 $\bm{v}_0$ 同向（即方位角 $\theta = 0^\circ$）时，所需比冲量最小：
+\[
+\boxed{\Delta v_{\min} = v_{0\mathrm{e}} - v_0 = (\sqrt{2} - 1)\sqrt{\frac{GM}{r_0}}, \qquad \theta = 0^\circ}.
+\]
+
+(2) 沿 (1) 中的抛物线轨道飞抵目标圆轨道 $r = r_1$（$> r_0$）处。由机械能守恒和角动量守恒，抵达 $r_1$ 时第二次点火前的速率 $v_{1\mathrm{e}}$ 及速度与当地圆轨道切线方向的夹角 $\varphi$ 满足
+\[
+v_{1\mathrm{e}} = \sqrt{\frac{2GM}{r_1}}, \qquad
+r_1 v_{1\mathrm{e}}\cos\varphi = r_0 v_{0\mathrm{e}} \implies v_{1\mathrm{e}}\cos\varphi = \frac{r_0}{r_1}\sqrt{\frac{2GM}{r_0}}.
+\]
+目标圆轨道速率为 $v_1 = \sqrt{\frac{GM}{r_1}}$。故第二次点火所需最小比冲量为 $\Delta v_2 = |\bm{v}_1 - \bm{v}_{1\mathrm{e}}|$，由余弦定理得
+\[
+(\Delta v_2)^2 = v_{1\mathrm{e}}^2 + v_1^2 - 2v_{1\mathrm{e}}v_1\cos\varphi
+= \frac{2GM}{r_1} + \frac{GM}{r_1} - 2\frac{r_0}{r_1}\sqrt{\frac{2GM}{r_0}}\sqrt{\frac{GM}{r_1}}
+= \frac{GM}{r_1}\left(3 - 2\sqrt{\frac{2r_0}{r_1}}\right).
+\]
+因此
+\[
+\boxed{\Delta v_2 = \sqrt{\frac{GM}{r_1}\left(3 - 2\sqrt{\frac{2r_0}{r_1}}\right)}}.
+\]
+
+(3) 欲使飞船撞上半径可忽略的恒星，必须使其角动量降为零，即切向速度为零。
+\begin{itemize}
+\item (a) 在 $\theta = 180^\circ$ 处一次点火：须使飞船瞬时速度减为零，故所需比冲量为
+\[
+\boxed{\Delta v = v_0 = \sqrt{\frac{GM}{r_0}}}.
+\]
+\item (b) 先在 $\theta = 0^\circ$ 点火加速 $\Delta v_1$，再在远星点（速率最小处）沿 $\theta = 180^\circ$ 第二次点火使速度降为零。
+  \begin{itemize}
+  \item 若 $\Delta v_1 < v_{0\mathrm{e}} - v_0$，则飞船进入椭圆轨道。设远星点距离为 $r_2$、速率为 $v_2$，由机械能与角动量守恒：
+  \[
+  \frac{1}{2}v_2^2 - \frac{GM}{r_2} = \frac{1}{2}(v_0 + \Delta v_1)^2 - \frac{GM}{r_0}, \qquad
+  r_2 v_2 = r_0(v_0 + \Delta v_1).
+  \]
+  消去 $r_2$ 得关于 $v_2$ 的二次方程：
+  \[
+  v_2^2 - \frac{2GM}{r_0(v_0 + \Delta v_1)}v_2 + \frac{2GM}{r_0} - (v_0 + \Delta v_1)^2 = 0.
+  \]
+  其中一根为近星点速率 $v_0 + \Delta v_1$，由韦达定理立得另一根（远星点速率）为
+  \[
+  \Delta v_2 = v_2 = \frac{2GM}{r_0(v_0 + \Delta v_1)} - (v_0 + \Delta v_1).
+  \]
+  因此总比冲量为
+  \[
+  \Delta v = \Delta v_1 + \Delta v_2 = \frac{2GM}{r_0(v_0 + \Delta v_1)} - v_0.
+  \]
+  显然 $\Delta v$ 随 $\Delta v_1$ 的增大而单调减小！
+  \item 当 $\Delta v_1 \to v_{0\mathrm{e}} - v_0 = (\sqrt{2} - 1)\sqrt{\frac{GM}{r_0}}$ 时，远星点趋于无穷远（$r_2 \to \infty$），所需第二次比冲量 $\Delta v_2 \to 0$，总比冲量趋于最小值
+  \[
+  \boxed{\Delta v_{\min} = \Delta v_1 = (\sqrt{2} - 1)\sqrt{\frac{GM}{r_0}}}.
+  \]
+  \end{itemize}
+\end{itemize}
+\end{solution}
+
+
+
+\section{碰 撞}
+
+\begin{problem}{2.4.1}
+一质量为 m 的子弹射入置于光滑水平面上质量为 M 并与劲度系数为 k 的轻弹簧连着的木块后使弹簧最大压缩了 L，求子弹射入前的速度 $v_{0}$ .
+\begin{center}
+\input{figures/chapter2/fig_2_4_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+子弹射入木块的瞬间时间极短，木块尚未发生明显位移，弹簧仍处于原长，故水平方向动量守恒。设共同速度为 $v_1$，则
+\[
+mv_0 = (m + M)v_1.
+\]
+随后子弹与木块一起压缩弹簧至最大压缩量 $L$，此过程机械能守恒：
+\[
+\frac{1}{2}(m + M)v_1^2 = \frac{1}{2}kL^2.
+\]
+联立消去 $v_1$，解得子弹射入前的速度为
+\[
+\boxed{v_0 = \frac{L}{m}\sqrt{k(m + M)}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.2}
+质量为 m、速度为 v 的子弹射向质量为 M 的靶，靶中开有一孔，孔内装了一个劲度系数为 k 的弹簧，如图 2.78 所示。靶在初始时刻处于静止状态，能在无摩擦的水平面上滑动。求子弹射入靶后弹簧的最大压缩距离 $\Delta x$ 。
+\begin{center}
+\input{figures/chapter2/fig_2_4_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+子弹进入靶中压缩弹簧的过程中，水平方向不受外力，系统总动量守恒；且无摩擦损失，机械能守恒。弹簧压缩量达到最大 $\Delta x$ 时，子弹与靶具有共同速度 $V$：
+\[
+\begin{aligned}
+mv &= (m + M)V, \\
+\frac{1}{2}mv^2 &= \frac{1}{2}(m + M)V^2 + \frac{1}{2}k(\Delta x)^2.
+\end{aligned}
+\]
+由第一式得 $V = \frac{m}{m + M}v$，代入第二式整理得
+\[
+\frac{1}{2}k(\Delta x)^2 = \frac{1}{2}\frac{mM}{m + M}v^2 \implies \boxed{\Delta x = v\sqrt{\frac{mM}{k(m + M)}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.3}
+一辆质量为 m 的车以速度 v 驶向另一辆原来静止的质量为 3m 的车，在两车正碰时弹簧被压缩，如图 2.79 所示.
+
+(1) 若机械能是守恒的,那么在弹簧压缩最大的瞬间,质量为 3m 的那辆车的速度多大?
+
+(2) 若机械能不守恒的话, 结果是否不一样?
+
+(3) 若机械能守恒, 经过较长的一段时间后, 较重的车的末速度多大?
+
+(4) 对于完全非弹性碰撞的情形,较重的车的末速度多大?
+\begin{center}
+\input{figures/chapter2/fig_2_4_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+两车碰撞过程中水平方向不受外力，系统总动量始终守恒。
+
+(1) 弹簧压缩最大瞬间，两车速度相同，设为 $V$：
+\[
+mv = (m + 3m)V \implies \boxed{V = \frac{1}{4}v}.
+\]
+
+(2) \textbf{结果不变}。因为无论机械能是否守恒，系统水平方向总动量依然守恒，且最大压缩瞬间两车必共速。
+
+(3) 机械能守恒时，为完全弹性正碰。设碰后轻车与重车末速度分别为 $v_1, v_2$：
+\[
+mv_1 + 3mv_2 = mv, \qquad \frac{1}{2}mv_1^2 + \frac{1}{2}(3m)v_2^2 = \frac{1}{2}mv^2.
+\]
+解得 $v_1 = -\frac{1}{2}v$，重车末速度为
+\[
+\boxed{v_2 = \frac{1}{2}v}.
+\]
+
+(4) 完全非弹性碰撞时，两车粘在一起以共同速度运动，由动量守恒得重车末速度为
+\[
+\boxed{V = \frac{1}{4}v}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.6}
+一质量为 $M$ 的车上装有一根杆，用一细绳将质量为 $\mu$ 的球挂在杆上 $P$ 点，车和球的初速度为 $v$ ，这辆车撞到另一辆质量为 $m$ 的原来静止的车上并且和它粘在一起.若细绳的长度为 $R$ ，试证明能使球绕 $P$ 点转圆圈的最小初速度为 $v = \left(\frac{m + M}{m}\right)\sqrt{5gR}$ ，忽
+
+略摩擦并假定 $M, m \gg \mu.$
+\begin{center}
+\input{figures/chapter2/fig_2_4_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+因 $M, m \gg \mu$，两车碰撞瞬间小球来不及发生明显位移，其水平速度仍为 $v$，而两车粘在一起后的共同速度 $v'$ 由动量守恒给出：
+\[
+Mv = (M + m)v' \implies v' = \frac{M}{M + m}v.
+\]
+此后两车以匀速 $v'$ 运动（忽略球对车反作用力），在随两车一起平动的惯性参考系中，小球从最低点开始具有的水平初速度为
+\[
+v_1 = v - v' = \frac{m}{M + m}v.
+\]
+小球用细绳挂在 $P$ 点，刚能绕 $P$ 点完成完整圆周运动的条件是在最高点处绳中张力为零，重力提供向心力：
+\[
+\frac{\mu v_{\min}^2}{R} = \mu g \implies v_{\min}^2 = gR.
+\]
+由机械能守恒，最低点所需的最小相对初速度满足
+\[
+\frac{1}{2}\mu v_1^2 = \frac{1}{2}\mu v_{\min}^2 + \mu g(2R) = \frac{5}{2}\mu gR \implies v_1 = \sqrt{5gR}.
+\]
+代回 $v_1 = \frac{m}{M + m}v$，即得最小初速度为
+\[
+v = \frac{m + M}{m}\sqrt{5gR}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.4.7}
+一弹子球从阶梯上弹下，在每一台阶都落在同一位置，都弹起相同的高度，每个台阶的高度和宽度相等为 $l$ ，每次碰撞恢复系数为 $\bm{e}$ .求弹子球所必需的水平速度 $\bm{v}_{h}$ 和每次弹起的高度 $H$
+\end{problem}
+\begin{solution}
+取竖直向下为正方向。弹子球在水平方向不受力，水平分速度 $v_h$ 保持不变。设球落到每个台阶前瞬间的竖直速度为 $v_i$，弹起后瞬间的竖直速度为 $-v_f$（$v_i, v_f > 0$）。
+
+由恢复系数的定义得
+\[
+e = \frac{v_f}{v_i} \implies v_f = ev_i.
+\]
+在连续两次碰撞之间，球做抛体运动，竖直下落净高度为 $l$，水平位移为 $l$。设飞行时间为 $t$，由机械能守恒及运动学公式得
+\[
+\begin{aligned}
+\frac{1}{2}v_i^2 &= \frac{1}{2}v_f^2 + gl, \\
+v_i &= -v_f + gt, \\
+l &= v_h t.
+\end{aligned}
+\]
+将 $v_f = ev_i$ 代入第一式：
+\[
+\frac{1}{2}(1 - e^2)v_i^2 = gl \implies v_i = \sqrt{\frac{2gl}{1 - e^2}}.
+\]
+代入第二式得飞行时间：
+\[
+t = \frac{v_i + v_f}{g} = \frac{(1 + e)v_i}{g} = (1 + e)\sqrt{\frac{2l}{g(1 - e^2)}} = \sqrt{\frac{2l(1 + e)}{g(1 - e)}}.
+\]
+因此所需的水平速度为
+\[
+v_h = \frac{l}{t} = \boxed{\sqrt{\frac{1 - e}{1 + e}\cdot\frac{gl}{2}}}.
+\]
+每次弹起的最大高度为
+\[
+H = \frac{v_f^2}{2g} = \frac{e^2 v_i^2}{2g} = \boxed{\frac{e^2}{1 - e^2}\,l}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.8}
+一质量为 m、荷电为 q、初速为 v 的粒子，和另一个处于静止的全同粒子发生正碰，求：
+
+(1) 两个粒子最接近时的距离；
+
+(2) 最接近的瞬时两个粒子的速度；
+
+(3) 两个粒子的末速度.
+\end{problem}
+\begin{solution}
+两带电全同粒子在无穷远处相向做一维弹性正碰（仅库仑斥力作用），系统动量与机械能（动能与电势能之和）均守恒。
+
+(1) 与 (2) 当两粒子最接近时，它们的相对速度为零，即具有相同的速度 $v'$。由动量守恒得
+\[
+mv = 2mv' \implies \boxed{v' = \frac{1}{2}v}.
+\]
+此时由能量守恒得最近距离 $r$：
+\[
+\frac{1}{2}mv^2 = \frac{1}{2}mv'^2 + \frac{1}{2}mv'^2 + \frac{q^2}{4\pi\varepsilon_0 r}
+= \frac{1}{4}mv^2 + \frac{q^2}{4\pi\varepsilon_0 r}.
+\]
+解得两粒子最接近时的距离为
+\[
+\boxed{r = \frac{q^2}{\pi\varepsilon_0 mv^2}}.
+\]
+
+(3) 全同粒子发生一维弹性正碰时交换速度，故分开到足够远后，原运动粒子的末速度与原静止粒子的末速度分别为
+\[
+\boxed{v_1 = 0, \qquad v_2 = v}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.9}
+小球 1 从离碗底高 h 处静止滑下,与静置于碗底的完全相同的小球 2 发生非
+
+弹性碰撞,若恢复系数为 e,求第一次碰撞后两球达到的高度(忽略一切摩擦力).
+\end{problem}
+\begin{solution}
+小球 1 滑到碗底碰撞前的速度为 $v_{10} = \sqrt{2gh}$。设碰后两球速度分别为 $v_1, v_2$（以 $v_{10}$ 方向为正）。由动量守恒与恢复系数定义：
+\[
+v_1 + v_2 = v_{10}, \qquad v_2 - v_1 = ev_{10}.
+\]
+解得
+\[
+v_1 = \frac{1}{2}(1 - e)v_{10}, \qquad v_2 = \frac{1}{2}(1 + e)v_{10}.
+\]
+碰撞后两球各自沿碗面上升，机械能守恒，故达到的最大高度分别为
+\[
+h_1 = \frac{v_1^2}{2g} = \boxed{\frac{1}{4}(1 - e)^2 h}, \qquad
+h_2 = \frac{v_2^2}{2g} = \boxed{\frac{1}{4}(1 + e)^2 h}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.10}
+质量为 $m_{1}$ 和 $m_{2}$ 的两个小球悬挂在长度分别为 $l_{1}$ 和 $l_{2}$ 的不可伸长的轻绳下，两球恰好相切。在两线所在的平面内把第一个小球拉到与铅垂线成 $\alpha$ 角的位置，静止后再放开，摆下与静止的第二个球发生弹性碰撞。求第一次碰撞后两球偏离铅垂线的最大角度 $\alpha_{1}$ 和 $\alpha_{2}$ 。
+\end{problem}
+\begin{solution}
+球 1 摆至最低点碰撞前的速率为
+\[
+v_{10} = \sqrt{2gl_1(1 - \cos\alpha)}.
+\]
+两球发生一维弹性正碰，由动量守恒和机械能守恒得碰后两球速度（取 $v_{10}$ 方向为正）：
+\[
+v_1 = \frac{m_1 - m_2}{m_1 + m_2}v_{10}, \qquad
+v_2 = \frac{2m_1}{m_1 + m_2}v_{10}.
+\]
+碰撞后两球各自上升，由机械能守恒得
+\[
+\begin{aligned}
+\frac{1}{2}m_1 v_1^2 &= m_1 gl_1(1 - \cos\alpha_1), \\
+\frac{1}{2}m_2 v_2^2 &= m_2 gl_2(1 - \cos\alpha_2).
+\end{aligned}
+\]
+代入 $v_1, v_2$ 并整理，得第一次碰撞后两球偏离铅垂线的最大角度分别为
+\[
+\boxed{\alpha_1 = \arccos\!\left[1 - \left(\frac{m_1 - m_2}{m_1 + m_2}\right)^2(1 - \cos\alpha)\right], \qquad
+\alpha_2 = \arccos\!\left[1 - \frac{4m_1^2 l_1}{(m_1 + m_2)^2 l_2}(1 - \cos\alpha)\right]}.
+\]
+（注：当 $\frac{4m_1^2 l_1}{(m_1 + m_2)^2 l_2}(1 - \cos\alpha) > 2$ 时，第二球将越过最高点；当 $m_1 < m_2$ 时，第一球碰后反向弹回，$\alpha_1$ 表示其偏离铅垂线的最大夹角大小。原书解答中 $\alpha_2$ 的分式外多印了一个平方，此处已修正。）
+\end{solution}
+
+
+
+\begin{problem}{2.4.11}
+一个运动粒子与另一个静止的全同粒子发生弹性碰撞,试证明:碰后两粒子的运动方向相互垂直.
+\end{problem}
+\begin{solution}
+设两全同粒子的质量均为 $m$，碰撞前粒子 1 的速度为 $\bm{v}_{10}$，粒子 2 静止；碰撞后速度分别为 $\bm{v}_1$ 与 $\bm{v}_2$。
+
+由动量守恒和弹性碰撞动能守恒，消去质量 $m$ 得
+\[
+\bm{v}_1 + \bm{v}_2 = \bm{v}_{10}, \qquad v_1^2 + v_2^2 = v_{10}^2.
+\]
+将第一式两边自点乘（平方）：
+\[
+v_1^2 + v_2^2 + 2\bm{v}_1\cdot\bm{v}_2 = v_{10}^2.
+\]
+与第二式相减，即得
+\[
+2\bm{v}_1\cdot\bm{v}_2 = 0 \implies \bm{v}_1\cdot\bm{v}_2 = 0.
+\]
+因此，碰后只要两粒子均在运动，它们的运动方向必相互垂直（$\bm{v}_1 \perp \bm{v}_2$）。在正碰或掠碰的极限情形下，其中一个粒子末速度为零，仍有 $\bm{v}_1\cdot\bm{v}_2 = 0$。证毕。
+\end{solution}
+
+
+
+\begin{problem}{2.4.12}
+两个完全相同的光滑小球,一个静止,另一个以 $v_{0}$ 的速度与之发生非弹性碰撞.测得原静止的小球以 $\frac{3}{8}v_{0}$ 的速率向着偏离 $v_{0}$ 方向60°的方向运动.求:
+
+(1) 恢复系数 e,
+
+(2) 原来运动的小球的散射角.
+\begin{center}
+\input{figures/chapter2/fig_2_4_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取原静止小球（球 2）碰后的运动方向（即两球碰撞时的连心线方向）为 $x$ 轴正向，垂直方向为 $y$ 轴。由于两球光滑，碰撞过程中 $y$ 方向无相互作用力。
+
+(1) 已知碰后球 2 速度为 $v_{2x} = \frac{3}{8}v_0$，$v_{2y} = 0$；碰前球 1 的 $x$ 分量速度为 $v_{10x} = v_0\cos 60^\circ = \frac{1}{2}v_0$。由 $x$ 方向动量守恒（两球质量相同）：
+\[
+v_{1x} + v_{2x} = v_{10x} \implies v_{1x} = \frac{1}{2}v_0 - \frac{3}{8}v_0 = \frac{1}{8}v_0.
+\]
+故恢复系数为
+\[
+e = \frac{v_{2x} - v_{1x}}{v_{10x} - 0} = \frac{\frac{3}{8}v_0 - \frac{1}{8}v_0}{\frac{1}{2}v_0} = \boxed{0.5}.
+\]
+
+(2) 因 $y$ 方向动量守恒，有 $v_{1y} = v_{10y} = v_0\sin 60^\circ = \frac{\sqrt{3}}{2}v_0$。碰后球 1 速度与 $x$ 轴的夹角为
+\[
+\varphi = \arctan\frac{v_{1y}}{v_{1x}} = \arctan(4\sqrt{3}) \approx 81.8^\circ.
+\]
+而原入射方向 $\bm{v}_0$ 与 $x$ 轴的夹角为 $60^\circ$，故原运动小球（球 1）的散射角为
+\[
+\theta = \left|\varphi - 60^\circ\right| \approx 81.8^\circ - 60^\circ = \boxed{21.8^\circ}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{2.4.13}
+一个质量为 $m_{1}$ 以 $\bm{v}_{10}$ 的速度运动的粒子1，与一个质量为 $m_{2}$ 的静止粒子2发生弹性斜碰撞，碰撞后，在质心平动参考系中，粒子1的散射角为 $\alpha_{\mathrm{c}}$ 。试证：在实验室参考系中两粒子的速度与 $\bm{v}_{10}$ 的夹角 $\alpha, \beta$ 满足下列关系：
+
+\[
+\tan \alpha = \frac {m _ {2} \sin \alpha_ {\mathrm{c}}}{m _ {1} + m _ {2} \cos \alpha_ {\mathrm{c}}}, \quad \tan \beta = \frac {\sin \alpha_ {\mathrm{c}}}{1 - \cos \alpha_ {\mathrm{c}}}
+\]
+\end{problem}
+\begin{solution}
+两粒子系统的质心速度为
+\[
+\bm{v}_{\mathrm{c}} = \frac{m_1}{m_1 + m_2}\bm{v}_{10}.
+\]
+在质心参考系中，两粒子碰前的速度分别为
+\[
+\bm{v}_{10\mathrm{c}} = \bm{v}_{10} - \bm{v}_{\mathrm{c}} = \frac{m_2}{m_1 + m_2}\bm{v}_{10}, \qquad
+\bm{v}_{20\mathrm{c}} = -\bm{v}_{\mathrm{c}} = -\frac{m_1}{m_1 + m_2}\bm{v}_{10}.
+\]
+碰撞后在质心系中总动量为零，故 $m_1\bm{v}_{1\mathrm{c}} + m_2\bm{v}_{2\mathrm{c}} = \bm{0}$，即两粒子反向运动且 $v_{2\mathrm{c}} = \frac{m_1}{m_2}v_{1\mathrm{c}}$。又因为是弹性碰撞，质心系中总动能守恒，由此可知两粒子的速率均保持不变：
+\[
+v_{1\mathrm{c}} = v_{10\mathrm{c}} = \frac{m_2}{m_1 + m_2}v_{10}, \qquad
+v_{2\mathrm{c}} = v_{20\mathrm{c}} = \frac{m_1}{m_1 + m_2}v_{10} = v_{\mathrm{c}}.
+\]
+取 $\bm{v}_{10}$（也是 $\bm{v}_{\mathrm{c}}$）方向为 $x$ 轴正向，设粒子 1 在质心系中向上偏转角 $\alpha_{\mathrm{c}}$，则粒子 2 沿相反方向（向下偏转角 $\alpha_{\mathrm{c}}$，即方向角 $\pi + \alpha_{\mathrm{c}}$）。变回实验室参考系：
+\[
+\bm{v}_1 = \bm{v}_{\mathrm{c}} + \bm{v}_{1\mathrm{c}}, \qquad
+\bm{v}_2 = \bm{v}_{\mathrm{c}} + \bm{v}_{2\mathrm{c}}.
+\]
+分别写出分量之比，即得实验室系中两粒子的散射角 $\alpha$ 与 $\beta$ 满足
+\[
+\tan\alpha = \frac{v_{1\mathrm{c}}\sin\alpha_{\mathrm{c}}}{v_{\mathrm{c}} + v_{1\mathrm{c}}\cos\alpha_{\mathrm{c}}}
+= \frac{m_2\sin\alpha_{\mathrm{c}}}{m_1 + m_2\cos\alpha_{\mathrm{c}}},
+\]
+\[
+\tan\beta = \frac{v_{2\mathrm{c}}\sin\alpha_{\mathrm{c}}}{v_{\mathrm{c}} - v_{2\mathrm{c}}\cos\alpha_{\mathrm{c}}}
+= \frac{\sin\alpha_{\mathrm{c}}}{1 - \cos\alpha_{\mathrm{c}}}.
+\]
+得证。
+\end{solution}
+
+
+
+\begin{problem}{2.4.14}
+一质量为 $m$ 的质子以 $v_{0}(v_{0} \ll c)$ 的速度去撞击静止的质量为 $4m$ 的氦核，用实验室参考系，质子以 $\frac{1}{2} v_{0}$ 的速率和 $30^{\circ}$ 的角度散射。求：
+
+（1）用实验室参考系，撞击后氦核的速率及运动方向；
+
+(2) 用质心平动参考系, 质子的散射速度.
+\begin{center}
+\input{figures/chapter2/fig_2_4_14_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取质子入射速度 $\bm{v}_0$ 方向为 $x$ 轴正向，质子碰后速度方向偏向 $-y$ 一侧（与 $+x$ 轴成 $30^\circ$ 角），氦核速度偏向 $+y$ 一侧。
+
+(1) 在实验室参考系中，由 $x$ 和 $y$ 方向动量守恒得
+\[
+\begin{aligned}
+mv_0 &= m\left(\frac{1}{2}v_0\cos 30^\circ\right) + 4mv_{2x}, \\
+0 &= m\left(-\frac{1}{2}v_0\sin 30^\circ\right) + 4mv_{2y}.
+\end{aligned}
+\]
+解得氦核碰后速度分量：
+\[
+\begin{aligned}
+v_{2x} &= \frac{1}{4}\left(1 - \frac{\sqrt{3}}{4}\right)v_0 \approx 0.1417\,v_0, \\
+v_{2y} &= \frac{1}{16}v_0 = 0.0625\,v_0.
+\end{aligned}
+\]
+故氦核的速率与运动方向（与 $+x$ 轴的夹角 $\alpha$，偏向 $+y$ 一侧）为
+\[
+v_2 = \sqrt{v_{2x}^2 + v_{2y}^2} \approx \boxed{0.155\,v_0}, \qquad
+\alpha = \arctan\frac{v_{2y}}{v_{2x}} \approx \boxed{23.8^\circ}.
+\]
+
+(2) 系统的质心速度为
+\[
+\bm{v}_{\mathrm{c}} = \frac{m\bm{v}_0 + 4m\cdot\bm{0}}{m + 4m} = \frac{1}{5}v_0\,\bm{i}.
+\]
+质子在质心平动参考系中的散射速度为 $\bm{v}_{1\mathrm{c}} = \bm{v}_1 - \bm{v}_{\mathrm{c}}$，其分量为
+\[
+\begin{aligned}
+v_{1\mathrm{c},x} &= \frac{1}{2}v_0\cos 30^\circ - \frac{1}{5}v_0 \approx 0.2330\,v_0, \\
+v_{1\mathrm{c},y} &= -\frac{1}{2}v_0\sin 30^\circ = -0.2500\,v_0.
+\end{aligned}
+\]
+因此质子在质心系中的散射速率及与 $+x$ 轴夹角 $\beta$（偏向 $-y$ 一侧）为
+\[
+v_{1\mathrm{c}} = \sqrt{v_{1\mathrm{c},x}^2 + v_{1\mathrm{c},y}^2} \approx \boxed{0.342\,v_0}, \qquad
+\beta = \arctan\frac{|v_{1\mathrm{c},y}|}{v_{1\mathrm{c},x}} \approx \boxed{47.0^\circ}.
+\]
+\end{solution}
+
+

@@ -1,0 +1,1551 @@
+\chapter{刚体运动学}
+
+\section{刚体上各点的速度和加速度}
+
+\begin{problem}{5.1.1}
+揉茶机的揉桶有三个曲柄支承，曲柄的支座为 $A, B, C$ ，支轴为 $a, b, c$ ，且 $A, B, C$ 与 $a, b, c$ 为两等边三角形，各曲柄长 $r$ ，均以不变的角速度 $\omega$ 绕其支座转动，如图5.1所示，求揉桶中心 $O$ 点的速率和加速度的大小。
+\begin{center}
+\input{figures/chapter5/fig_5_1_1_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+三个曲柄 $Aa$、$Bb$、$Cc$ 长度均为 $r$，均以不变的角速度 $\omega$ 绕各自固定的支座 $A$、$B$、$C$ 转动。由于 $\triangle ABC$ 与 $\triangle abc$ 为全等的等边三角形，且在任意时刻三根曲柄保持平行，故支轴 $a$、$b$、$c$ 的速度矢量完全相同，大小均为 $r\omega$，加速度矢量也完全相同，大小均为 $r\omega^2$（均指向各自的支座）。
+
+因为刚体（揉桶）上不在同一直线上的三点 $a$、$b$、$c$ 在任意时刻都具有相同的速度，所以揉桶做平动（圆周平动）。平动刚体上各点的速度和加速度均相同，因此揉桶中心 $O$ 点的速率和加速度大小等于支轴 $a$、$b$、$c$ 的速率和加速度大小：
+\[
+\boxed{v_O = r\omega, \qquad a_O = r\omega^2.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.2}
+半径为 r 的半圆形凸轮以匀速 u 沿水平线向右运动, 带动直杆 AB 绕 A 点转动, 当 $\theta = 30^{\circ}$ 时, A 点与凸轮的中心 O 点正好在同一铅直线上(见图 5.2). 求此时 AB 杆与凸轮相接触的一点 C 的速度与加速度的大小.
+\begin{center}
+\input{figures/chapter5/fig_5_1_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取凸轮为动参考系，则直杆 $AB$ 上与凸轮接触点 $C$ 的绝对速度 $\vec{v}_C$ 为牵连速度 $\vec{u}$（水平向右）与相对速度 $\vec{v}_r$（沿凸轮切线即 $CA$ 方向）的矢量和：
+\[
+\vec{v}_C = \vec{u} + \vec{v}_r.
+\]
+由于直杆 $AB$ 绕定轴 $A$ 转动，$\vec{v}_C$ 必垂直于 $AC$，且与水平方向夹角为 $\theta$。将上式沿垂直于 $AC$ 的方向投影，可得此时 $C$ 点的速率为
+\[
+v_C = u\cos\theta = u\cos 30^\circ = \frac{\sqrt{3}}{2}u.
+\]
+
+为求此刻直杆上 $C$ 点的加速度，需先确定该瞬时 $AB$ 杆的角速度 $\dot{\theta}$ 和角加速度 $\ddot{\theta}$。设图示位置对应 $t = 0$，此时 $A$ 与圆心 $O$ 在同一铅直线上，且 $OC \perp AC$、$OC = r$，故
+\[
+AC\big|_{t=0} = \frac{r}{\tan 30^\circ} = \sqrt{3}r, \qquad AO\big|_{t=0} = \frac{r}{\sin 30^\circ} = 2r.
+\]
+因此 $t = 0$ 时刻 $AB$ 杆的角速度为
+\[
+\dot{\theta}\big|_{t=0} = \frac{v_C}{AC|_{t=0}} = \frac{\frac{\sqrt{3}}{2}u}{\sqrt{3}r} = \frac{u}{2r}.
+\]
+
+设 $t = 0$ 时圆心 $O$ 所在位置为 $D$（即 $AD = 2r$）。在 $t$ 时刻，圆心 $O$ 沿水平方向移动了距离 $DO = ut$。由凸轮始终与直杆 $AB$ 相切的几何关系（圆心 $O$ 到直线 $AB$ 的距离恒为 $r$），有
+\[
+AD\sin\theta = r + DO\cos\theta \implies 2r\sin\theta = r + ut\cos\theta.
+\]
+对时间 $t$ 求一阶导数，得
+\[
+2r\cos\theta\,\dot{\theta} = u\cos\theta - ut\sin\theta\,\dot{\theta}.
+\]
+对时间 $t$ 再求一次导数，得
+\[
+-2r\sin\theta\,\dot{\theta}^2 + 2r\cos\theta\,\ddot{\theta} = -2u\sin\theta\,\dot{\theta} - ut\cos\theta\,\dot{\theta}^2 - ut\sin\theta\,\ddot{\theta},
+\]
+整理为
+\[
+(2r\cos\theta + ut\sin\theta)\ddot{\theta} = -2u\sin\theta\,\dot{\theta} + (2r\sin\theta - ut\cos\theta)\dot{\theta}^2.
+\]
+将 $t = 0$、$\theta = 30^\circ$、$\dot{\theta} = \frac{u}{2r}$ 代入上式，得
+\[
+2r\cos 30^\circ\,\ddot{\theta} = -2u\sin 30^\circ \cdot \frac{u}{2r} + 2r\sin 30^\circ \cdot \left(\frac{u}{2r}\right)^2 = -\frac{u^2}{2r} + \frac{u^2}{4r} = -\frac{u^2}{4r},
+\]
+从而
+\[
+\ddot{\theta}\big|_{t=0} = -\frac{u^2}{4\sqrt{3}r^2}.
+\]
+
+于是，在 $t = 0$ 时刻，直杆 $AB$ 上位于 $C$ 处的质点的法向加速度和切向加速度分别为
+\[
+\begin{aligned}
+a_n &= AC\big|_{t=0}\,\dot{\theta}^2 = \sqrt{3}r \left(\frac{u}{2r}\right)^2 = \frac{\sqrt{3}u^2}{4r}, \\
+a_\tau &= AC\big|_{t=0}\,\ddot{\theta} = \sqrt{3}r \left(-\frac{u^2}{4\sqrt{3}r^2}\right) = -\frac{u^2}{4r}.
+\end{aligned}
+\]
+故 $C$ 点的加速度大小为
+\[
+a_C = \sqrt{a_n^2 + a_\tau^2} = \frac{u^2}{4r}\sqrt{3 + (-1)^2} = \frac{u^2}{2r}.
+\]
+综上所述：
+\[
+\boxed{v_C = \frac{\sqrt{3}}{2}u, \qquad a_C = \frac{u^2}{2r}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.3}
+图 5.4 中画的是蒸汽机或内燃机中用的曲柄、滑块连杆机构。曲柄 OA 以等角速度 $\omega$ 绕 O 点转动，通过连杆 AB 带动活塞 B 在滑槽中左右运动。若 OA = R, AB = l, t = 0 时 $\varphi = 0$ 。求 t 时活塞 B 的速度。
+\begin{center}
+\input{figures/chapter5/fig_5_1_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取 $O$ 点为坐标原点，$x$ 轴沿 $OB$ 直线方向向左为正。设连杆 $AB$ 与 $OB$ 方向的夹角为 $\theta$，曲柄 $OA$ 与 $BO$ 延长线的夹角为 $\varphi$。
+
+由几何关系可得活塞 $B$ 的坐标及约束方程：
+\[
+x_B = -R\cos\varphi - l\cos\theta, \qquad R\sin\varphi = l\sin\theta.
+\]
+由第二个式子得
+\[
+\sin\theta = \frac{R}{l}\sin\varphi, \qquad \cos\theta = \sqrt{1 - \frac{R^2}{l^2}\sin^2\varphi} = \frac{\sqrt{l^2 - R^2\sin^2\varphi}}{l}.
+\]
+（曲柄滑块机构中 $l > R$，故 $\cos\theta > 0$。）
+
+对约束方程 $R\sin\varphi = l\sin\theta$ 两边关于时间 $t$ 求导，并利用 $\dot{\varphi} = \omega$，得
+\[
+l\cos\theta\,\dot{\theta} = R\cos\varphi\,\dot{\varphi} = R\omega\cos\varphi \implies \dot{\theta} = \frac{R\omega\cos\varphi}{l\cos\theta} = \frac{R\omega\cos\varphi}{\sqrt{l^2 - R^2\sin^2\varphi}}.
+\]
+
+将 $x_B$ 对时间 $t$ 求导，即得活塞 $B$ 的速度：
+\[
+\begin{aligned}
+v_B &= \frac{\dd x_B}{\dd t} = R\sin\varphi\,\dot{\varphi} + l\sin\theta\,\dot{\theta} \\
+&= R\omega\sin\varphi + R\sin\varphi \cdot \frac{R\omega\cos\varphi}{\sqrt{l^2 - R^2\sin^2\varphi}} \\
+&= R\omega\left(1 + \frac{R\cos\varphi}{\sqrt{l^2 - R^2\sin^2\varphi}}\right)\sin\varphi.
+\end{aligned}
+\]
+由题意 $t = 0$ 时 $\varphi = 0$，且 $\dot{\varphi} = \omega$ 恒定，故 $\varphi = \omega t$。代入上式得
+\[
+\boxed{v_B = R\omega\left(1 + \frac{R\cos\omega t}{\sqrt{l^2 - R^2\sin^2\omega t}}\right)\sin\omega t.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.4}
+曲柄 $OA$ 以匀角速 $\omega_0 = 10\mathrm{s}^{-1}$ 顺时针方向转动(见图5.5). 求当 $\theta = 30^{\circ}$ 时 $BC$ 杆的角速度 $\omega$ 、角加速度 $\beta$ 及销钉 $A$ 在 $BC$ 杆导槽中的相对加速度 $a_r$ .
+\begin{center}
+\input{figures/chapter5/fig_5_1_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由图 5.5 所示几何关系知 $OA = OC = 20\,\mathrm{cm}$，故 $\triangle OAC$ 为等腰三角形，$\angle OAC = \angle OCA = \theta$。曲柄 $OA$ 转过的角度 $\varphi$ 为 $\triangle OAC$ 的外角，即
+\[
+\varphi = 2\theta.
+\]
+对时间 $t$ 求一阶和二阶导数，得 $BC$ 杆的角速度 $\omega$ 与角加速度 $\beta$：
+\[
+\begin{aligned}
+\omega &= \dot{\theta} = \frac{1}{2}\dot{\varphi} = \frac{1}{2}\omega_0 = \frac{1}{2}\times 10\,\mathrm{s}^{-1} = 5\,\mathrm{s}^{-1} \quad (\text{顺时针方向}), \\
+\beta &= \ddot{\theta} = 0.
+\end{aligned}
+\]
+
+下面求销钉 $A$ 在 $BC$ 杆导槽中的相对加速度 $a_r$。取 $BC$ 杆为动参考系，销钉 $A$ 的加速度合成定理为
+\[
+\vec{a} = \vec{a}_r + \vec{a}_e + \vec{a}_c, \qquad \vec{a}_c = 2\vec{\omega}\times\vec{v}_r.
+\]
+各加速度的方向与大小如下：
+- 销钉 $A$ 做匀速圆周运动，绝对加速度只有法向分量，沿 $AO$ 方向指向 $O$ 点，大小为
+\[
+a = AO\,\omega_0^2 = 20 \times 10^2\,\mathrm{cm\cdot s^{-2}} = 2000\,\mathrm{cm\cdot s^{-2}}.
+\]
+- 因 $BC$ 杆角加速度 $\beta = 0$，牵连加速度只有向心分量，沿 $AC$ 方向指向 $C$ 点。当 $\theta = 30^\circ$ 时，$AC = 2\,AO\cos 30^\circ$，故
+\[
+a_e = AC\,\omega^2 = 2 \times 20\cos 30^\circ \times 5^2\,\mathrm{cm\cdot s^{-2}} = 500\sqrt{3}\,\mathrm{cm\cdot s^{-2}} \approx 866\,\mathrm{cm\cdot s^{-2}}.
+\]
+- 相对加速度 $\vec{a}_r$ 沿导槽 $AC$ 方向（规定由 $A$ 指向 $C$ 为正）。
+- 相对速度 $\vec{v}_r$ 沿 $AC$ 方向，因此科里奥利加速度 $\vec{a}_c = 2\vec{\omega}\times\vec{v}_r$ 垂直于 $AC$ 方向。
+
+将加速度合成方程沿 $AC$ 方向（指向 $C$ 为正）投影，得
+\[
+a\cos 30^\circ = a_r + a_e,
+\]
+解得
+\[
+a_r = a\cos 30^\circ - a_e = 2000 \times \frac{\sqrt{3}}{2} - 500\sqrt{3} = 500\sqrt{3}\,\mathrm{cm\cdot s^{-2}} \approx 866\,\mathrm{cm\cdot s^{-2}},
+\]
+方向沿 $AC$ 指向 $C$ 点。
+
+最终结果：
+\[
+\boxed{\omega = 5\,\mathrm{s}^{-1}\;(\text{顺时针}), \qquad \beta = 0, \qquad a_r = 500\sqrt{3}\,\mathrm{cm\cdot s^{-2}} \approx 866\,\mathrm{cm\cdot s^{-2}}\;(\text{沿 }AC\text{ 指向 }C).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.5}
+摇床急用机构的曲柄以不变转速 $n = 90\mathrm{r / min}$ 绕定轴 $O$ 转动，通过滑块 $A$ 带动扇形齿轮绕 $O_{1}$ 轴转动，从而带动齿条 $B$ 做铅垂方向振动。设 $OO_{1}$ 在同一水平线上，曲柄 $OA = 76\mathrm{mm}$ ，其他尺寸如图5.6所示。
+
+求 $\theta = 30^{\circ}$ 时齿条 $B$ 的速度和加速度.
+\begin{center}
+\input{figures/chapter5/fig_5_1_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设 $O_1A$ 与水平线 $OO_1$ 的夹角为 $\varphi$，曲柄 $OA$ 与水平线夹角为 $\theta$。由题意，曲柄转动角速度为
+\[
+\dot{\theta} = -\frac{2\pi n}{60} = -\frac{2\pi \times 90}{60} = -3\pi\,\mathrm{s}^{-1}.
+\]
+记 $r = OA = 7.6\,\mathrm{cm}$，$d = OO_1 = 183\,\mathrm{cm}$，扇形齿轮分度圆半径 $R = 152\,\mathrm{cm}$（尺寸见图 5.6）。由几何关系得
+\[
+\tan\varphi = \frac{r\sin\theta}{d - r\cos\theta}.
+\]
+由此可得
+\[
+\sec^2\varphi = 1 + \tan^2\varphi = \frac{r^2 + d^2 - 2rd\cos\theta}{(d - r\cos\theta)^2}.
+\]
+将 $\tan\varphi$ 的表达式两边对时间 $t$ 求导：
+\[
+\sec^2\varphi\,\dot{\varphi} = \frac{r\cos\theta(d - r\cos\theta) - (r\sin\theta)^2}{(d - r\cos\theta)^2}\,\dot{\theta} = \frac{rd\cos\theta - r^2}{(d - r\cos\theta)^2}\,\dot{\theta}.
+\]
+两式相除并消去 $(d - r\cos\theta)^2$，得扇形齿轮的角速度：
+\[
+\dot{\varphi} = \frac{rd\cos\theta - r^2}{r^2 + d^2 - 2rd\cos\theta}\,\dot{\theta}.
+\]
+再对时间 $t$ 求导，并利用 $\ddot{\theta} = 0$，得
+\[
+\begin{aligned}
+\ddot{\varphi} &= \frac{(-rd\sin\theta)(r^2 + d^2 - 2rd\cos\theta) - (rd\cos\theta - r^2)(2rd\sin\theta)}{(r^2 + d^2 - 2rd\cos\theta)^2}\,\dot{\theta}^2 \\
+&= \frac{rd(r^2 - d^2)\sin\theta}{(r^2 + d^2 - 2rd\cos\theta)^2}\,\dot{\theta}^2.
+\end{aligned}
+\]
+
+代入数值 $r = 7.6\,\mathrm{cm}$，$d = 183\,\mathrm{cm}$，$\dot{\theta} = -3\pi\,\mathrm{s}^{-1}$，并取 $\theta = 30^\circ$：
+\[
+\begin{aligned}
+r^2 + d^2 - 2rd\cos 30^\circ &= 7.6^2 + 183^2 - 2\times 7.6\times 183\times\frac{\sqrt{3}}{2} \approx 3.114\times 10^4\,\mathrm{cm}^2, \\
+rd\cos 30^\circ - r^2 &= 7.6\times 183\times\frac{\sqrt{3}}{2} - 7.6^2 \approx 1.147\times 10^3\,\mathrm{cm}^2, \\
+rd(r^2 - d^2)\sin 30^\circ &= 7.6\times 183\times(7.6^2 - 183^2)\times 0.5 \approx -2.325\times 10^7\,\mathrm{cm}^4.
+\end{aligned}
+\]
+于是
+\[
+\dot{\varphi} \approx -3\pi \times \frac{1.147\times 10^3}{3.114\times 10^4} \approx -0.347\,\mathrm{s}^{-1}, \qquad \ddot{\varphi} \approx 9\pi^2 \times \frac{-2.325\times 10^7}{(3.114\times 10^4)^2} \approx -2.13\,\mathrm{s}^{-2}.
+\]
+
+规定齿条 $B$ 向下运动为正方向，由纯滚动啮合条件 $v_B = -R\dot{\varphi}$、$a_B = -R\ddot{\varphi}$ 得
+\[
+\begin{aligned}
+v_B &= -152 \times (-0.347)\,\mathrm{cm\cdot s^{-1}} \approx 52.8\,\mathrm{cm\cdot s^{-1}}, \\
+a_B &= -152 \times (-2.13)\,\mathrm{cm\cdot s^{-2}} \approx 324\,\mathrm{cm\cdot s^{-2}}.
+\end{aligned}
+\]
+最终结果（向下为正）：
+\[
+\boxed{v_B \approx 52.8\,\mathrm{cm\cdot s^{-1}}, \qquad a_B \approx 324\,\mathrm{cm\cdot s^{-2}}.}
+\]
+
+\textbf{注：}题干给定 $OA = 76\,\mathrm{mm} = 7.6\,\mathrm{cm}$，而图 5.6 中标注的尺寸为 $152\,\mathrm{cm}$ 和 $183\,\mathrm{cm}$；上述计算按原书解答采用 $r = 7.6\,\mathrm{cm}, d = 183\,\mathrm{cm}, R = 152\,\mathrm{cm}$。若原图尺寸本意为 $\mathrm{mm}$（即 $d = 18.3\,\mathrm{cm}, R = 15.2\,\mathrm{cm}$），则同公式给出 $v_B \approx 59.2\,\mathrm{cm\cdot s^{-1}}$，$a_B \approx 1.13\times 10^3\,\mathrm{cm\cdot s^{-2}}$。
+\end{solution}
+
+
+
+\begin{problem}{5.1.6}
+图 5.7 中机构在竖直平面内运动, 各部件的尺寸如图所示. 某时刻在图示位置, 杆 OA 处于水平位置, 绕 O 点的角速度 $\Omega = 2 \, rad/s$ , 求此时部件 C 的角速度 $\omega$ 及杆 AB 的 B 端的速度的大小.
+\begin{center}
+\input{figures/chapter5/fig_5_1_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+在图示瞬时，杆 $OA$ 水平，其长度 $OA = 8\,\mathrm{cm}$，绕 $O$ 点的角速度 $\Omega = 2\,\mathrm{rad/s}$，故 $A$ 点的绝对速度为竖直方向，大小为
+\[
+v_A = \Omega \cdot OA = 2 \times 8\,\mathrm{cm/s} = 16\,\mathrm{cm/s}.
+\]
+由图 5.7 的几何尺寸，连接 $A$ 与部件 $C$ 的转轴 $O_1$，有 $AO_1 = 10\sqrt{2}\,\mathrm{cm}$。设 $AO_1$ 与水平方向夹角为 $\alpha$，杆 $AB$ 与水平方向夹角为 $\beta$，由图中直角三角形尺寸得
+\[
+\tan\alpha = \frac{10 - 8}{14} = \frac{1}{7} \implies \alpha \approx 8.13^\circ,
+\]
+\[
+\beta = 90^\circ - 45^\circ - \alpha = 45^\circ - \alpha \approx 36.87^\circ.
+\]
+注意到 $\tan\beta = \tan(45^\circ - \alpha) = \frac{1 - 1/7}{1 + 1/7} = \frac{3}{4}$，故精确有 $\sin\beta = \frac{3}{5} = 0.6$，$\cos\beta = \frac{4}{5} = 0.8$。
+
+考虑杆 $AB$ 上的 $A$ 点，取部件 $C$ 为动参考系，由速度合成定理：
+\[
+\vec{v}_A = \vec{v}_{Ae} + \vec{v}_{Ar},
+\]
+其中牵连速度大小为 $v_{Ae} = AO_1 \cdot \omega = 10\sqrt{2}\,\omega$，垂直于 $AO_1$；相对速度 $v_{Ar}$ 沿 $AB$ 杆方向。将上式分别向水平和竖直方向投影：
+\[
+\begin{aligned}
+10\sqrt{2}\,\omega\cos\alpha &= v_{Ar}\cos\beta, \\
+10\sqrt{2}\,\omega\sin\alpha + v_{Ar}\sin\beta &= v_A = 16.
+\end{aligned}
+\]
+用第一式乘 $\sin\beta$ 加上第二式乘 $\cos\beta$ 以消去 $v_{Ar}$，得
+\[
+10\sqrt{2}\,\omega\sin(\alpha + \beta) = 16\cos\beta.
+\]
+因为 $\alpha + \beta = 45^\circ$，$\sin 45^\circ = \frac{\sqrt{2}}{2}$，$\cos\beta = 0.8$，所以
+\[
+\omega = \frac{16\cos\beta}{10\sqrt{2}\sin 45^\circ} = \frac{16 \times 0.8}{10} = 1.28\,\mathrm{rad/s}.
+\]
+同时可得相对速度大小为
+\[
+v_{Ar} = \frac{10\sqrt{2}\,\omega\cos\alpha}{\cos\beta} = \frac{10\sqrt{2}\times 1.28 \times \frac{7}{5\sqrt{2}}}{0.8} = 22.4\,\mathrm{cm/s}.
+\]
+
+此时杆 $AB$ 绕 $A$ 点转动的角速度等于部件 $C$ 的角速度 $\omega$。取随 $A$ 点平动的参考系为动系，则 $B$ 点的绝对速度为 $\vec{v}_B = \vec{v}_A + \vec{v}_{BA}$，其中 $v_{BA} = AB \cdot \omega = 20 \times 1.28 = 25.6\,\mathrm{cm/s}$，方向垂直于 $AB$（与水平方向成 $\beta$ 角斜向左下，或按投影直接计算）。因此
+\[
+v_B = \sqrt{(v_A - v_{BA}\cos\beta)^2 + (v_{BA}\sin\beta)^2}.
+\]
+代入 $v_A = 16\,\mathrm{cm/s}$，$v_{BA} = 25.6\,\mathrm{cm/s}$，$\cos\beta = 0.8$，$\sin\beta = 0.6$：
+\[
+v_B = \sqrt{(16 - 20.48)^2 + (15.36)^2} = \sqrt{(-4.48)^2 + 15.36^2} = \sqrt{256} = 16\,\mathrm{cm/s}.
+\]
+最终结果：
+\[
+\boxed{\omega = 1.28\,\mathrm{rad/s}, \qquad v_B = 16\,\mathrm{cm/s}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.7}
+若除上题所给条件以外, 还知道此时 $OA$ 杆绕 $O$ 点的角加速度 $\Omega = 0$ , 求此时部件 $C$ 的角加速度 $\dot{\omega}$ 及 $B$ 点的加速度 $a_B$ .
+\end{problem}
+\begin{solution}
+由上题已知 $\Omega = 2\,\mathrm{rad/s}$，且本题给定此刻角加速度 $\dot{\Omega} = 0$，故 $A$ 点的绝对加速度只有法向分量，方向水平向左，大小为
+\[
+a_A = OA \cdot \Omega^2 = 8 \times 2^2\,\mathrm{cm/s^2} = 32\,\mathrm{cm/s^2}.
+\]
+
+仍取部件 $C$ 为动参考系。设 $A$ 点的牵连法向加速度、牵连切向加速度分别为 $a_{Ae1}$、$a_{Ae2}$，相对加速度为 $a_{Ar}$（沿 $AB$ 方向，规定指向 $B$ 为正），科里奥利加速度为 $\vec{a}_{Ac} = 2\vec{\omega}\times\vec{v}_{Ar}$。由上题结果 $\omega = 1.28\,\mathrm{rad/s}$、$v_{Ar} = 22.40\,\mathrm{cm/s}$ 及 $AO_1 = 10\sqrt{2}\,\mathrm{cm}$，有
+\[
+\begin{aligned}
+a_{Ae1} &= AO_1\,\omega^2 = 10\sqrt{2}\times 1.28^2 \approx 23.17\,\mathrm{cm/s^2}, \\
+a_{Ae2} &= AO_1\,\dot{\omega} = 10\sqrt{2}\,\dot{\omega}, \\
+a_{Ac} &= 2\omega v_{Ar} = 2 \times 1.28 \times 22.40 \approx 57.34\,\mathrm{cm/s^2}.
+\end{aligned}
+\]
+由加速度合成定理 $\vec{a}_A = \vec{a}_{Ar} + \vec{a}_{Ae1} + \vec{a}_{Ae2} + \vec{a}_{Ac}$，分别沿水平方向（向左为正）与竖直方向投影，得
+\[
+\begin{aligned}
+a_A &= a_{Ar}\cos\beta + a_{Ae2}\cos\alpha - a_{Ae1}\sin\alpha - a_{Ac}\sin\beta, \\
+0 &= a_{Ar}\sin\beta - a_{Ae2}\sin\alpha - a_{Ae1}\cos\alpha + a_{Ac}\cos\beta.
+\end{aligned}
+\]
+代入 $a_A = 32\,\mathrm{cm/s^2}$、$\alpha \approx 8.13^\circ$、$\beta \approx 36.87^\circ$（$\cos\beta = 0.8$、$\sin\beta = 0.6$）、$a_{Ae1} \approx 23.17\,\mathrm{cm/s^2}$、$a_{Ac} \approx 57.34\,\mathrm{cm/s^2}$，联立解得
+\[
+a_{Ar} \approx -18.18\,\mathrm{cm/s^2}, \qquad a_{Ae2} \approx 85.08\,\mathrm{cm/s^2},
+\]
+从而部件 $C$ 的角加速度为
+\[
+\dot{\omega} = \frac{a_{Ae2}}{10\sqrt{2}} \approx 6.02\,\mathrm{rad/s^2}.
+\]
+
+下面求 $B$ 点的绝对加速度 $\vec{a}_B$。仍取部件 $C$ 为动参考系，有
+\[
+\vec{a}_B = \vec{a}_{Br} + \vec{a}_{Be1} + \vec{a}_{Be2} + \vec{a}_{Bc}.
+\]
+由于杆 $AB$ 相对于部件 $C$ 做平动（沿槽方向移动），故 $B$ 点与 $A$ 点具有相同的相对加速度、科里奥利加速度，且在该瞬时部件 $C$ 上与 $B$ 重合点的牵连加速度大小与 $A$ 点对应分量相等：
+\[
+\begin{aligned}
+a_{Br} &= a_{Ar} \approx -18.18\,\mathrm{cm/s^2}, \\
+a_{Be1} &= a_{Ae1} \approx 23.17\,\mathrm{cm/s^2}, \\
+a_{Be2} &= a_{Ae2} \approx 85.08\,\mathrm{cm/s^2}, \\
+a_{Bc} &= a_{Ac} = 2\omega v_{Br} = 2\omega v_{Ar} \approx 57.34\,\mathrm{cm/s^2}.
+\end{aligned}
+\]
+沿杆 $AB$ 方向及垂直于 $AB$ 方向正交分解（$\vec{a}_{Be1}$、$\vec{a}_{Be2}$ 与 $AB$ 均成 $45^\circ$ 角），得
+\[
+\begin{aligned}
+a_B &= \sqrt{\left[a_{Br} + (a_{Be1} + a_{Be2})\cos 45^\circ\right]^2 + \left[(a_{Be2} - a_{Be1})\cos 45^\circ + a_{Bc}\right]^2} \\
+&\approx \sqrt{\left[-18.18 + (23.17 + 85.08)\times 0.7071\right]^2 + \left[(85.08 - 23.17)\times 0.7071 + 57.34\right]^2} \\
+&\approx \sqrt{58.36^2 + 101.12^2} \approx 116.8\,\mathrm{cm/s^2}.
+\end{aligned}
+\]
+最终结果：
+\[
+\boxed{\dot{\omega} \approx 6.02\,\mathrm{rad/s^2}, \qquad a_B \approx 116.8\,\mathrm{cm/s^2}.}
+\]
+
+\textbf{注：}题干中“角加速度 $\Omega = 0$”应为角加速度 $\dot{\Omega} = 0$ 的印刷笔误。
+\end{solution}
+
+
+
+\begin{problem}{5.1.8}
+某瞬时刚体绕通过坐标原点的某轴转动, 刚体上一点 $M_{1}(1,0,1)$ 的速度 $v_{1} = 4\mathrm{m}\cdot \mathrm{s}^{-1}$ , 它与 $x$ 轴所成的角 $\alpha_{1} = 45^{\circ}$ ; 另一点 $M_{2}(3,4,0)$ 的速度 $v_{2}$ 与 $x$ 轴成 $\alpha_{2}$ 角, 且 $\cos \alpha_{2} = -0.8$ . 试求此刻刚体的角速度 $\omega$ 及 $M_{2}$ 点的速度的大小.
+\end{problem}
+\begin{solution}
+设刚体此刻的角速度矢量为 $\vec{\omega} = \omega_x\vec{i} + \omega_y\vec{j} + \omega_z\vec{k}$。
+
+对点 $M_1(1,0,1)$，位矢 $\vec{r}_1 = \vec{i} + \vec{k}$，其速度为
+\[
+\vec{v}_1 = \vec{\omega}\times\vec{r}_1 = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \omega_x & \omega_y & \omega_z \\ 1 & 0 & 1 \end{vmatrix} = \omega_y\vec{i} + (\omega_z - \omega_x)\vec{j} - \omega_y\vec{k}.
+\]
+已知 $v_1 = 4\,\mathrm{m\cdot s^{-1}}$，且与 $x$ 轴夹角 $\alpha_1 = 45^\circ$，故
+\[
+v_{1x} = \omega_y = 4\cos 45^\circ = 2\sqrt{2}\,\mathrm{s}^{-1}, \qquad v_{1z} = -\omega_y = -2\sqrt{2}\,\mathrm{m\cdot s^{-1}}.
+\]
+由 $v_1^2 = v_{1x}^2 + v_{1y}^2 + v_{1z}^2$，得
+\[
+4^2 = (2\sqrt{2})^2 + v_{1y}^2 + (-2\sqrt{2})^2 \implies v_{1y} = 0.
+\]
+因此 $\omega_z - \omega_x = 0$，即 $\omega_z = \omega_x$。
+
+对点 $M_2(3,4,0)$，位矢 $\vec{r}_2 = 3\vec{i} + 4\vec{j}$，其速度为
+\[
+\vec{v}_2 = \vec{\omega}\times\vec{r}_2 = (\omega_x\vec{i} + 2\sqrt{2}\vec{j} + \omega_x\vec{k})\times(3\vec{i} + 4\vec{j}) = -4\omega_x\vec{i} + 3\omega_x\vec{j} + (4\omega_x - 6\sqrt{2})\vec{k}.
+\]
+已知 $v_{2x} = v_2\cos\alpha_2 = -0.8\,v_2$，比较 $x$ 分量得
+\[
+-0.8\,v_2 = -4\omega_x \implies v_2 = 5\omega_x \quad (\omega_x > 0).
+\]
+代入 $v_2^2 = v_{2x}^2 + v_{2y}^2 + v_{2z}^2$：
+\[
+25\omega_x^2 = (-4\omega_x)^2 + (3\omega_x)^2 + (4\omega_x - 6\sqrt{2})^2 = 25\omega_x^2 + (4\omega_x - 6\sqrt{2})^2.
+\]
+由此立刻得到
+\[
+4\omega_x - 6\sqrt{2} = 0 \implies \omega_x = \omega_z = \frac{3\sqrt{2}}{2}\,\mathrm{s}^{-1}.
+\]
+
+因此角速度矢量及其大小为
+\[
+\vec{\omega} = \left(\frac{3\sqrt{2}}{2}\vec{i} + 2\sqrt{2}\vec{j} + \frac{3\sqrt{2}}{2}\vec{k}\right)\,\mathrm{s}^{-1}, \qquad \omega = \sqrt{\left(\frac{3\sqrt{2}}{2}\right)^2 + (2\sqrt{2})^2 + \left(\frac{3\sqrt{2}}{2}\right)^2} = \sqrt{17}\,\mathrm{s}^{-1}.
+\]
+$M_2$ 点的速度大小为
+\[
+v_2 = 5\omega_x = \frac{15\sqrt{2}}{2}\,\mathrm{m\cdot s^{-1}}.
+\]
+最终结果：
+\[
+\boxed{\vec{\omega} = \left(\frac{3\sqrt{2}}{2}\vec{i} + 2\sqrt{2}\vec{j} + \frac{3\sqrt{2}}{2}\vec{k}\right)\,\mathrm{s}^{-1}, \quad \omega = \sqrt{17}\,\mathrm{s}^{-1}, \quad v_2 = \frac{15\sqrt{2}}{2}\,\mathrm{m\cdot s^{-1}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.9}
+半径为 $b$ 的圆筒在半径为 $a$ 的固定圆柱上做纯滚动。若相切的直线从静止开始以恒定的角加速度 $\beta$ 围绕固定圆柱的轴顺时针转动，图5.12中画的是 $t = 0$ 时的位置。求圆筒上 $P, C$ 两点 $t$ 时刻的速度和加速度（均按圆筒的切向和法向分解）。
+\begin{center}
+\input{figures/chapter5/fig_5_1_9_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter5/fig_5_1_9_2.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取直角坐标系 $Oxy$，原点 $O$ 位于固定圆柱的轴上（见图 5.13）。设 $t$ 时刻相切直线（连心线 $OC$ 的延长线）与 $-y$ 轴顺时针转过的夹角为 $\theta$。由题意 $t = 0$ 时 $\theta = 0$、$\dot{\theta} = 0$，且 $\ddot{\theta} = \beta$ 为常量，故
+\[
+\dot{\theta} = \beta t, \qquad \theta = \frac{1}{2}\beta t^2.
+\]
+
+\textbf{（1）圆心 $C$ 的速度和加速度}
+
+$C$ 点的直角坐标为
+\[
+x_C = -(b - a)\sin\theta, \qquad y_C = -(b - a)\cos\theta.
+\]
+对时间 $t$ 求一阶、二阶导数：
+\[
+\begin{aligned}
+\dot{x}_C &= -(b - a)\beta t\cos\theta, & \dot{y}_C &= (b - a)\beta t\sin\theta, \\
+\ddot{x}_C &= -(b - a)\beta\cos\theta + (b - a)\beta^2 t^2\sin\theta, & \ddot{y}_C &= (b - a)\beta\sin\theta + (b - a)\beta^2 t^2\cos\theta.
+\end{aligned}
+\]
+沿圆筒在 $C$ 点的切向单位矢量 $\vec{e}_t = (-\cos\theta, \sin\theta)$ 与内法向单位矢量 $\vec{e}_n = (\sin\theta, \cos\theta)$ 分解，得
+\[
+\begin{aligned}
+v_{Ct} &= -\dot{x}_C\cos\theta + \dot{y}_C\sin\theta = (b - a)\beta t, & v_{Cn} &= \dot{x}_C\sin\theta + \dot{y}_C\cos\theta = 0, \\
+a_{Ct} &= -\ddot{x}_C\cos\theta + \ddot{y}_C\sin\theta = (b - a)\beta, & a_{Cn} &= \ddot{x}_C\sin\theta + \ddot{y}_C\cos\theta = (b - a)\beta^2 t^2.
+\end{aligned}
+\]
+
+\textbf{（2）点 $P$ 的速度和加速度}
+
+因圆筒在固定圆柱上做纯滚动，滚动过的弧长满足 $\widehat{PQ} = a\theta$，故圆筒上半径 $CP$ 相对于连心线 $CQ$ 反向转过的角度为 $\angle QCP = \frac{a}{b}\theta$。从而 $t$ 时刻 $CP$ 与 $-y$ 轴的夹角为
+\[
+\psi = \theta - \frac{a}{b}\theta = \frac{b - a}{b}\theta, \qquad \dot{\psi} = \frac{b - a}{b}\beta t, \qquad \ddot{\psi} = \frac{b - a}{b}\beta.
+\]
+于是 $P$ 点的坐标为
+\[
+x_P = -(b - a)\sin\theta - b\sin\psi, \qquad y_P = -(b - a)\cos\theta - b\cos\psi.
+\]
+对时间 $t$ 求导得
+\[
+\begin{aligned}
+\dot{x}_P &= -(b - a)\beta t\cos\theta - (b - a)\beta t\cos\psi, \\
+\dot{y}_P &= (b - a)\beta t\sin\theta + (b - a)\beta t\sin\psi, \\
+\ddot{x}_P &= -(b - a)\beta\cos\theta + (b - a)\beta^2 t^2\sin\theta - (b - a)\beta\cos\psi + \frac{(b - a)^2}{b}\beta^2 t^2\sin\psi, \\
+\ddot{y}_P &= (b - a)\beta\sin\theta + (b - a)\beta^2 t^2\cos\theta + (b - a)\beta\sin\psi + \frac{(b - a)^2}{b}\beta^2 t^2\cos\psi.
+\end{aligned}
+\]
+在 $P$ 点沿圆筒的切向单位矢量 $\vec{e}_{Pt} = (-\cos\psi, \sin\psi)$ 与内法向单位矢量 $\vec{e}_{Pn} = (\sin\psi, \cos\psi)$ 方向投影，并利用 $\theta - \psi = \frac{a}{b}\theta$ 的和差化积恒等式，可得
+\[
+\begin{aligned}
+v_{Pt} &= -\dot{x}_P\cos\psi + \dot{y}_P\sin\psi = (b - a)\beta t\left[1 + \cos\left(\frac{a}{b}\theta\right)\right], \\
+v_{Pn} &= \dot{x}_P\sin\psi + \dot{y}_P\cos\psi = (b - a)\beta t\sin\left(\frac{a}{b}\theta\right), \\
+a_{Pt} &= -\ddot{x}_P\cos\psi + \ddot{y}_P\sin\psi = (b - a)\beta\left[1 + \cos\left(\frac{a}{b}\theta\right)\right] - (b - a)\beta^2 t^2\sin\left(\frac{a}{b}\theta\right), \\
+a_{Pn} &= \ddot{x}_P\sin\psi + \ddot{y}_P\cos\psi = -(b - a)\beta\sin\left(\frac{a}{b}\theta\right) + (b - a)\beta^2 t^2\cos\left(\frac{a}{b}\theta\right) + \frac{(b - a)^2}{b}\beta^2 t^2,
+\end{aligned}
+\]
+其中 $\theta = \frac{1}{2}\beta t^2$。
+
+最终结果（其中 $\theta = \frac{1}{2}\beta t^2$）：
+\[
+\boxed{\begin{aligned}
+&v_{Ct} = (b - a)\beta t, \quad v_{Cn} = 0, \quad a_{Ct} = (b - a)\beta, \quad a_{Cn} = (b - a)\beta^2 t^2; \\
+&v_{Pt} = (b - a)\beta t\left[1 + \cos\!\left(\frac{a}{b}\theta\right)\right], \quad v_{Pn} = (b - a)\beta t\sin\!\left(\frac{a}{b}\theta\right), \\
+&a_{Pt} = (b - a)\beta\left[1 + \cos\!\left(\frac{a}{b}\theta\right)\right] - (b - a)\beta^2 t^2\sin\!\left(\frac{a}{b}\theta\right), \\
+&a_{Pn} = -(b - a)\beta\sin\!\left(\frac{a}{b}\theta\right) + (b - a)\beta^2 t^2\cos\!\left(\frac{a}{b}\theta\right) + \frac{(b - a)^2}{b}\beta^2 t^2.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.10}
+证明刚体上任何两点的速度在它们连线上的投影相等(速度投影定理).
+\end{problem}
+\begin{solution}
+\textbf{证明：}在刚体上任取两点 $A$、$B$，并另取刚体上一点 $C$ 作为基点，设 $A$、$B$ 相对于基点 $C$ 的位矢分别为 $\vec{r}_A$ 与 $\vec{r}_B$。
+
+此时刚体的一般运动可分解为随基点 $C$ 的平动（速度为 $\vec{v}_C$）和绕过基点 $C$ 的瞬时轴的转动（角速度为 $\vec{\omega}$）。由刚体上一点的速度公式，有
+\[
+\vec{v}_A = \vec{v}_C + \vec{\omega}\times\vec{r}_A, \qquad \vec{v}_B = \vec{v}_C + \vec{\omega}\times\vec{r}_B.
+\]
+两式相减，得
+\[
+\vec{v}_A - \vec{v}_B = \vec{\omega}\times(\vec{r}_A - \vec{r}_B).
+\]
+将上式两边同时与 $AB$ 连线方向的单位矢量 $\vec{e}_{BA} = \frac{\vec{r}_A - \vec{r}_B}{|\vec{r}_A - \vec{r}_B|}$ 做点积。由于矢量 $\vec{\omega}\times(\vec{r}_A - \vec{r}_B)$ 恒垂直于 $\vec{r}_A - \vec{r}_B$，故
+\[
+(\vec{v}_A - \vec{v}_B)\cdot\frac{\vec{r}_A - \vec{r}_B}{|\vec{r}_A - \vec{r}_B|} = \left[\vec{\omega}\times(\vec{r}_A - \vec{r}_B)\right]\cdot\frac{\vec{r}_A - \vec{r}_B}{|\vec{r}_A - \vec{r}_B|} = 0,
+\]
+即
+\[
+\boxed{\vec{v}_A\cdot\frac{\vec{r}_A - \vec{r}_B}{|\vec{r}_A - \vec{r}_B|} = \vec{v}_B\cdot\frac{\vec{r}_A - \vec{r}_B}{|\vec{r}_A - \vec{r}_B|}.}
+\]
+这就证明了刚体上任意两点的速度在它们连线上的投影相等（速度投影定理）。
+\end{solution}
+
+
+
+\begin{problem}{5.1.11}
+曲柄 $OA$ 在图 5.14 所示位置 ( $OA$ 与 $DC$ 的夹角为 $60^{\circ}$ . $BD$ 与 $OA$ 垂直) 绕定轴 $O$ 转动的角速度 $\omega = 4\mathrm{s}^{-1}$ , $OA = AB = AD = a = 30\mathrm{cm}$ , $BC = b = 40\mathrm{cm}$ , 滑块 $C, D$ 在同一水平直线上, 并限在水平滑道内滑动, 求此时刻滑块 $C, D$ 的速度.
+\begin{center}
+\input{figures/chapter5/fig_5_1_11_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter5/fig_5_1_11_2.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+在图示瞬时，$A$ 点绕固定轴 $O$ 做圆周运动，其速度方向垂直于 $OA$，大小为
+\[
+v_A = a\omega = 30 \times 4\,\mathrm{cm/s} = 120\,\mathrm{cm/s}.
+\]
+
+杆 $BD$ 做平面运动。已知滑块 $D$ 的速度 $\vec{v}_D$ 沿水平滑道方向，而 $\vec{v}_A$ 垂直于 $OA$（即沿 $BD$ 方向）。分别过 $D$、$A$ 两点作 $\vec{v}_D$、$\vec{v}_A$ 的垂线，其交点 $G$ 即为此刻杆 $BD$ 的瞬心（见图 5.15）。由几何关系知 $OA$ 与 $DC$ 夹角为 $60^\circ$、$BD \perp OA$，故 $BD$ 与水平线夹角为 $30^\circ$，且 $BG = DG = 2a$，$GA = \sqrt{3}a$，从而 $\vec{v}_B$ 与 $DB$ 的夹角也为 $30^\circ$。
+
+对杆 $BD$ 应用速度投影定理，将 $D$、$B$ 两点速度向 $BD$ 方向（即 $\vec{v}_A$ 的方向）投影：
+\[
+v_D\cos 30^\circ = v_B\cos 30^\circ = v_A = 120\,\mathrm{cm/s},
+\]
+解得
+\[
+v_D = v_B = \frac{120}{\cos 30^\circ} = 80\sqrt{3}\,\mathrm{cm/s} \approx 138.6\,\mathrm{cm/s}.
+\]
+
+在 $\triangle BCD$ 中，已知 $BD = 2a = 60\,\mathrm{cm}$，$BC = b = 40\,\mathrm{cm}$，$\angle BDC = 30^\circ$。由正弦定理得
+\[
+\frac{b}{\sin 30^\circ} = \frac{2a}{\sin\angle C} \implies \sin\angle C = \frac{2a}{b}\sin 30^\circ = \frac{60}{40}\times 0.5 = 0.75,
+\]
+从而
+\[
+\angle C = \arcsin 0.75 \approx 48.59^\circ, \qquad \angle B = 180^\circ - 30^\circ - \angle C \approx 101.41^\circ.
+\]
+再对杆 $BC$ 应用速度投影定理，将 $B$、$C$ 两点速度向 $BC$ 方向投影：
+\[
+v_C\cos\angle C = v_B\cos(\angle B - 30^\circ),
+\]
+解得
+\[
+v_C = \frac{v_B\cos(\angle B - 30^\circ)}{\cos\angle C} \approx \frac{138.56\cos 71.41^\circ}{\cos 48.59^\circ} \approx 66.8\,\mathrm{cm/s},
+\]
+方向沿 $CD$ 指向 $D$。
+
+最终结果：
+\[
+\boxed{v_D = 80\sqrt{3}\,\mathrm{cm/s} \approx 138.6\,\mathrm{cm/s}, \qquad v_C \approx 66.8\,\mathrm{cm/s}\;(\text{沿 }CD\text{ 指向 }D).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.12}
+一个半径为 $r$ 的圆柱沿一平面做无滑滚动，其轴线 $O$ 保持速度 $v_{0}$ 不变，一块长度为 $l$ 的矩形平板其 $B$ 边以铰链接在圆柱的边缘上，另一端 $A$ 边搁在上述平面上随圆柱运动。若 $t = 0$ 时 $\varphi = 0$ ，求 $A$ 边的速度与时间的关系，并取适当的坐标，取最方便的基点，写出 $AB$ 板的运动学方程。
+\end{problem}
+\begin{solution}
+建立平面直角坐标系 $Oxy$，原点取在 $t = 0$ 时铰链端 $B$ 所在的接触点位置，$x$ 轴沿水平面并指向 $\vec{v}_0$ 方向，$y$ 轴竖直向上。
+
+由于圆柱做无滑滚动且其轴心速度为 $v_0$，故圆柱的角速度为 $\dot{\varphi} = \frac{v_0}{r}$。又 $t = 0$ 时 $\varphi = 0$，因此
+\[
+\varphi = \frac{v_0}{r}t.
+\]
+在任意时刻 $t$，圆柱中心 $O$ 的坐标为 $(v_0 t, r)$，铰链端 $B$ 的坐标为
+\[
+x_B = v_0 t - r\sin\varphi = v_0 t - r\sin\!\left(\frac{v_0}{r}t\right), \qquad y_B = r(1 - \cos\varphi) = r\left[1 - \cos\!\left(\frac{v_0}{r}t\right)\right].
+\]
+
+设平板 $AB$ 与水平面（$x$ 轴）的夹角为 $\theta$（板长 $AB = l$）。由 $A$ 端在水平面上（$y_A = 0$），有
+\[
+l\sin\theta = y_B = r(1 - \cos\varphi) \implies \sin\theta = \frac{r}{l}(1 - \cos\varphi),
+\]
+\[
+\cos\theta = \sqrt{1 - \sin^2\theta} = \frac{1}{l}\sqrt{l^2 - r^2(1 - \cos\varphi)^2}.
+\]
+因此 $A$ 端的横坐标为
+\[
+x_A = x_B - l\cos\theta = v_0 t - r\sin\varphi - \sqrt{l^2 - r^2(1 - \cos\varphi)^2}.
+\]
+
+对 $x_A$ 关于时间 $t$ 求导，并代入 $\dot{\varphi} = \frac{v_0}{r}$，得 $A$ 端的速度：
+\[
+\begin{aligned}
+v_A &= \frac{\dd x_A}{\dd t} = v_0 - r\dot{\varphi}\cos\varphi + \frac{r^2(1 - \cos\varphi)\sin\varphi\,\dot{\varphi}}{\sqrt{l^2 - r^2(1 - \cos\varphi)^2}} \\
+&= v_0(1 - \cos\varphi)\left[1 + \frac{r\sin\varphi}{\sqrt{l^2 - r^2(1 - \cos\varphi)^2}}\right].
+\end{aligned}
+\]
+利用半角公式 $1 - \cos\varphi = 2\sin^2\!\left(\frac{\varphi}{2}\right)$ 及 $\varphi = \frac{v_0}{r}t$，可将 $v_A$ 写为时间 $t$ 的函数：
+\[
+\boxed{v_A(t) = 2v_0\sin^2\!\left(\frac{v_0}{2r}t\right)\left[1 + \frac{r\sin\!\left(\frac{v_0}{r}t\right)}{\sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}}\right].}
+\]
+
+取铰链端 $B$ 为基点，平板 $AB$ 的运动学方程为
+\[
+\boxed{\begin{aligned}
+x_B &= v_0 t - r\sin\!\left(\frac{v_0}{r}t\right), \\
+y_B &= r\left[1 - \cos\!\left(\frac{v_0}{r}t\right)\right], \\
+\theta &= \arcsin\!\left\{\frac{r}{l}\left[1 - \cos\!\left(\frac{v_0}{r}t\right)\right]\right\}.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.13}
+求上题中 $AB$ 板的空间极迹和本体极迹方程(可用 $t$ 作为参数).
+\end{problem}
+\begin{solution}
+沿用上题建立的静坐标系 $Oxy$。因平板的 $A$ 端速度 $\vec{v}_A$ 始终沿水平 $x$ 轴方向，故平板的瞬心 $C$ 必位于过 $A$ 点且垂直于 $x$ 轴的铅直线上，其横坐标为
+\[
+x_C = x_A = v_0 t - r\sin\!\left(\frac{v_0}{r}t\right) - \sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}.
+\]
+
+由上题 $\sin\theta = \frac{r}{l}(1 - \cos\varphi)$ 两边对时间 $t$ 求导，并利用 $\dot{\varphi} = \frac{v_0}{r}$，得平板的角速度：
+\[
+\cos\theta\,\dot{\theta} = \frac{r}{l}\sin\varphi\,\dot{\varphi} = \frac{v_0}{l}\sin\varphi \implies \dot{\theta} = \frac{v_0\sin\!\left(\frac{v_0}{r}t\right)}{\sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}}.
+\]
+瞬心 $C$ 的纵坐标为 $y_C = \frac{v_A}{\dot{\theta}}$。将上题 $v_A(t)$ 与 $\dot{\theta}(t)$ 代入，并注意到
+\[
+\frac{2\sin^2\!\left(\frac{v_0}{2r}t\right)}{\sin\!\left(\frac{v_0}{r}t\right)} = \tan\!\left(\frac{v_0}{2r}t\right),
+\]
+可得
+\[
+y_C = \tan\!\left(\frac{v_0}{2r}t\right)\left[r\sin\!\left(\frac{v_0}{r}t\right) + \sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}\right].
+\]
+因此，以 $t$ 为参数的\textbf{空间极迹方程}为
+\[
+\boxed{\begin{aligned}
+x_C(t) &= v_0 t - r\sin\!\left(\frac{v_0}{r}t\right) - \sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}, \\
+y_C(t) &= \tan\!\left(\frac{v_0}{2r}t\right)\left[r\sin\!\left(\frac{v_0}{r}t\right) + \sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}\right].
+\end{aligned}}
+\]
+
+为求本体极迹方程，取固连于平板 $AB$ 的动坐标系 $Ax'y'$：原点在 $A$ 点，$x'$ 轴沿 $AB$ 方向，$y'$ 轴垂直于 $AB$ 向上。由于 $AC$ 铅直且长度为 $y_C$，与 $y'$ 轴夹角为 $\theta$，故瞬心 $C$ 在动坐标系中的坐标为
+\[
+x_C' = y_C\sin\theta, \qquad y_C' = y_C\cos\theta.
+\]
+代入 $y_C$、$\sin\theta = \frac{2r}{l}\sin^2\!\left(\frac{v_0}{2r}t\right)$ 及 $\cos\theta = \frac{1}{l}\sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}$，得以 $t$ 为参数的\textbf{本体极迹方程}：
+\[
+\boxed{\begin{aligned}
+x_C'(t) &= \frac{2r}{l}\tan\!\left(\frac{v_0}{2r}t\right)\sin^2\!\left(\frac{v_0}{2r}t\right)\left[r\sin\!\left(\frac{v_0}{r}t\right) + \sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}\right], \\
+y_C'(t) &= \frac{1}{l}\tan\!\left(\frac{v_0}{2r}t\right)\left[l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right) + r\sin\!\left(\frac{v_0}{r}t\right)\sqrt{l^2 - 4r^2\sin^4\!\left(\frac{v_0}{2r}t\right)}\right].
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.14}
+证明均质的质量为 $m$ 的直棒的动能 $T = \frac{1}{6} m(u \cdot u + u \cdot v + v \cdot v)$ , 其中 $u, v$ 分别是棒两端的速度.
+\end{problem}
+\begin{solution}
+\textbf{证明：}（方法一：直接积分法）
+
+设均质直棒长为 $l$，沿棒建立坐标 $x$，使 $x = 0$ 端的速度为 $\vec{u}$，$x = l$ 端的速度为 $\vec{v}$。由于刚体上各点的速度随位置呈线性变化，位于 $x$ 处的质元速度为
+\[
+\vec{v}(x) = \vec{u} + \frac{\vec{v} - \vec{u}}{l}x.
+\]
+质元质量为 $\dd m = \frac{m}{l}\,\dd x$。按动能定义积分，得
+\[
+\begin{aligned}
+T &= \frac{1}{2}\int_0^l \vec{v}(x)\cdot\vec{v}(x)\,\frac{m}{l}\,\dd x \\
+&= \frac{m}{2l}\int_0^l \left[\vec{u}\cdot\vec{u} + 2\vec{u}\cdot(\vec{v} - \vec{u})\frac{x}{l} + (\vec{v} - \vec{u})\cdot(\vec{v} - \vec{u})\frac{x^2}{l^2}\right]\dd x \\
+&= \frac{m}{2l}\left[l\,\vec{u}\cdot\vec{u} + l\,\vec{u}\cdot(\vec{v} - \vec{u}) + \frac{l}{3}(\vec{v}\cdot\vec{v} - 2\vec{u}\cdot\vec{v} + \vec{u}\cdot\vec{u})\right] \\
+&= \frac{1}{6}m(\vec{u}\cdot\vec{u} + \vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{v}).
+\end{aligned}
+\]
+
+（方法二：柯尼希定理）
+
+棒的质心位于棒中点，其速度为 $\vec{v}_C = \frac{1}{2}(\vec{u} + \vec{v})$。设棒的角速度矢量为 $\vec{\omega}$，它与棒长矢量 $\vec{l}$（从 $\vec{u}$ 端指向 $\vec{v}$ 端）的夹角为 $\alpha$，则
+\[
+\vec{v} - \vec{u} = \vec{\omega}\times\vec{l} \implies |\vec{v} - \vec{u}| = \omega l\sin\alpha.
+\]
+细棒绕过质心且沿 $\vec{\omega}$ 方向的轴的转动惯量为 $I_C = \frac{1}{12}ml^2\sin^2\alpha$。由柯尼希定理得
+\[
+\begin{aligned}
+T &= \frac{1}{2}mv_C^2 + \frac{1}{2}I_C\omega^2 \\
+&= \frac{1}{2}m\left|\frac{\vec{u} + \vec{v}}{2}\right|^2 + \frac{1}{2}\left(\frac{1}{12}ml^2\sin^2\alpha\right)\left(\frac{|\vec{v} - \vec{u}|}{l\sin\alpha}\right)^2 \\
+&= \frac{m}{2}\left[\frac{1}{4}(\vec{u}\cdot\vec{u} + 2\vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{v}) + \frac{1}{12}(\vec{u}\cdot\vec{u} - 2\vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{v})\right] \\
+&= \frac{1}{6}m(\vec{u}\cdot\vec{u} + \vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{v}).
+\end{aligned}
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{5.1.15}
+如图 5.17 曲柄 OA 以匀角速 $n_{0}=50r/min$ 绕定轴 O 转动，定齿轮的齿数为 $Z_{4}$ ，齿数 $Z_{1}, Z_{2}$ 的两齿轮紧固成一体装在曲柄 OA 上的 B 点。求装在 A 端的齿数 $Z_{3}$ 的齿轮转速。
+\begin{center}
+\input{figures/chapter5/fig_5_1_15_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取原点在 $O$ 并随曲柄 $OA$ 一起转动的参考系作为动参考系，规定曲柄 $OA$ 的转向为正方向。在此动参考系中，定齿轮（齿数 $Z_4$）的相对转速为 $n_4' = -n_0$。设齿数为 $Z_1$、$Z_2$、$Z_3$ 的齿轮在动参考系中的相对转速分别为 $n_1'$、$n_2'$、$n_3'$。
+
+由齿轮外啮合的纯滚动条件（两啮合齿轮转向相反）及 $Z_1$、$Z_2$ 同轴固连的条件，有
+\[
+\begin{aligned}
+n_4' Z_4 &= -n_1' Z_1 \implies (-n_0)Z_4 = -n_1' Z_1 \implies n_1' = \frac{Z_4}{Z_1}n_0, \\
+n_2' &= n_1' = \frac{Z_4}{Z_1}n_0, \\
+n_2' Z_2 &= -n_3' Z_3 \implies n_3' = -\frac{Z_2}{Z_3}n_2' = -\frac{Z_2 Z_4}{Z_1 Z_3}n_0.
+\end{aligned}
+\]
+
+再由角速度合成定理，齿数 $Z_3$ 的齿轮相对于静参考系的转速为
+\[
+n_3 = n_0 + n_3' = n_0\left(1 - \frac{Z_2 Z_4}{Z_1 Z_3}\right) = 50\left(1 - \frac{Z_2 Z_4}{Z_1 Z_3}\right)\,\mathrm{r/min}.
+\]
+最终结果（与曲柄转向同向为正）：
+\[
+\boxed{n_3 = 50\left(1 - \frac{Z_2 Z_4}{Z_1 Z_3}\right)\,\mathrm{r/min}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.16}
+半径为 $b$ 的小圆柱在一个较大的半径为 $a$ 的圆柱内部纯滚动，如外面的圆柱围绕它的轴(固定轴)以角速度 $\Omega$ 转动，两圆柱的轴所在的平面以角速度 $\omega$ 绕固定轴转动，设 $\Omega, \omega$ 都是正的，求小圆柱的角速度。
+\end{problem}
+\begin{solution}
+规定与 $\Omega$、$\omega$ 相同的转向为角速度的正方向，设小圆柱的绝对角速度为 $\omega'$。考虑两圆柱相切线上的接触点的切向速度 $v$：
+
+- 将该接触点视为大圆柱上的点，因大圆柱绕固定轴以角速度 $\Omega$ 转动，有
+\[
+v = \Omega a.
+\]
+- 将该接触点视为小圆柱上的点，取小圆柱轴线上的点（到固定轴的距离为 $a - b$，速度为 $\omega(a - b)$）为基点，由纯滚动条件（两接触点速度相等）得
+\[
+v = \omega(a - b) + \omega' b.
+\]
+
+联立两式得
+\[
+\Omega a = \omega(a - b) + \omega' b,
+\]
+解出小圆柱的角速度：
+\[
+\boxed{\omega' = \frac{a\Omega - (a - b)\omega}{b} = \frac{1}{b}\left[a(\Omega - \omega) + b\omega\right].}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.17}
+若做定点转动的刚体的运动学方程为
+
+\[
+\varphi = a t, \quad \psi = b t, \quad \theta = c
+\]
+
+式中 a、b、c 均为常量， $\varphi$ 、 $\psi$ 、 $\theta$ 为欧拉角、求角速度、角加速度在动、静坐标系中的分量。
+\end{problem}
+\begin{solution}
+由运动学方程 $\varphi = at$、$\psi = bt$、$\theta = c$（$a$、$b$、$c$ 为常量），对时间求导得
+\[
+\dot{\varphi} = a, \qquad \dot{\psi} = b, \qquad \dot{\theta} = 0.
+\]
+
+\textbf{（1）在固连于刚体的动坐标系 $Oxyz$ 中的分量}
+
+由欧拉运动学方程，角速度 $\vec{\omega}$ 在动系各轴上的分量为
+\[
+\begin{aligned}
+\omega_x &= \dot{\varphi}\sin\theta\sin\psi + \dot{\theta}\cos\psi = a\sin c\sin bt, \\
+\omega_y &= \dot{\varphi}\sin\theta\cos\psi - \dot{\theta}\sin\psi = a\sin c\cos bt, \\
+\omega_z &= \dot{\varphi}\cos\theta + \dot{\psi} = b + a\cos c.
+\end{aligned}
+\]
+由于 $\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t} = \frac{\tilde{\dd}\vec{\omega}}{\dd t} + \vec{\omega}\times\vec{\omega} = \frac{\tilde{\dd}\vec{\omega}}{\dd t}$，故角加速度 $\vec{\beta}$ 在动系中的分量直接等于 $\vec{\omega}$ 的各分量对时间的导数：
+\[
+\begin{aligned}
+\beta_x &= \dot{\omega}_x = ab\sin c\cos bt, \\
+\beta_y &= \dot{\omega}_y = -ab\sin c\sin bt, \\
+\beta_z &= \dot{\omega}_z = 0.
+\end{aligned}
+\]
+
+\textbf{（2）在静坐标系 $O\xi\eta\zeta$ 中的分量}
+
+角速度 $\vec{\omega}$ 在静系各轴上的分量为
+\[
+\begin{aligned}
+\omega_\xi &= \dot{\theta}\cos\varphi + \dot{\psi}\sin\theta\sin\varphi = b\sin c\sin at, \\
+\omega_\eta &= \dot{\theta}\sin\varphi - \dot{\psi}\sin\theta\cos\varphi = -b\sin c\cos at, \\
+\omega_\zeta &= \dot{\varphi} + \dot{\psi}\cos\theta = a + b\cos c.
+\end{aligned}
+\]
+直接对时间求导，得角加速度 $\vec{\beta}$ 在静系中的分量：
+\[
+\begin{aligned}
+\beta_\xi &= \dot{\omega}_\xi = ab\sin c\cos at, \\
+\beta_\eta &= \dot{\omega}_\eta = ab\sin c\sin at, \\
+\beta_\zeta &= \dot{\omega}_\zeta = 0.
+\end{aligned}
+\]
+
+最终结果：
+\[
+\boxed{\begin{aligned}
+&\text{动系：}\quad \omega_x = a\sin c\sin bt,\;\; \omega_y = a\sin c\cos bt,\;\; \omega_z = b + a\cos c; \\
+&\phantom{\text{动系：}}\quad \beta_x = ab\sin c\cos bt,\;\; \beta_y = -ab\sin c\sin bt,\;\; \beta_z = 0; \\
+&\text{静系：}\quad \omega_\xi = b\sin c\sin at,\;\; \omega_\eta = -b\sin c\cos at,\;\; \omega_\zeta = a + b\cos c; \\
+&\phantom{\text{静系：}}\quad \beta_\xi = ab\sin c\cos at,\;\; \beta_\eta = ab\sin c\sin at,\;\; \beta_\zeta = 0.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.18}
+刚体做上题的运动, 求刚体上 $(1,0,0)$ 点及位于空间 $(1,0,0)$ 的刚体上的点在 $t$ 时刻的速度和加速度.
+\end{problem}
+\begin{solution}
+利用上题所得的 $\vec{\omega}$、$\vec{\beta}$ 在动系 $(Oxyz)$ 与静系 $(O\xi\eta\zeta)$ 中的分量，分别计算两种情形。
+
+\textbf{（1）刚体上坐标为 $(1,0,0)$ 的点（即动系中 $\vec{r} = \vec{i}$ 的点）}
+
+其速度为
+\[
+\vec{v} = \vec{\omega}\times\vec{i} = \omega_z\vec{j} - \omega_y\vec{k} = (b + a\cos c)\vec{j} - a\sin c\cos bt\,\vec{k}.
+\]
+由定点转动刚体上一点的加速度公式 $\vec{a} = \vec{\omega}\times(\vec{\omega}\times\vec{r}) + \vec{\beta}\times\vec{r} = \vec{\omega}(\vec{\omega}\cdot\vec{r}) - \omega^2\vec{r} + \vec{\beta}\times\vec{r}$，代入 $\vec{r} = \vec{i}$ 得
+\[
+\begin{aligned}
+\vec{a} &= \omega_x\vec{\omega} - \omega^2\vec{i} + \beta_z\vec{j} - \beta_y\vec{k} \\
+&= -(\omega_y^2 + \omega_z^2)\vec{i} + \omega_x\omega_y\vec{j} + (\omega_x\omega_z - \beta_y)\vec{k} \\
+&= -\left[(b + a\cos c)^2 + (a\sin c\cos bt)^2\right]\vec{i} \\
+&\quad + (a\sin c)^2\sin bt\cos bt\,\vec{j} + a\sin c(2b + a\cos c)\sin bt\,\vec{k}.
+\end{aligned}
+\]
+
+\textbf{（2）$t$ 时刻位于空间 $(1,0,0)$ 处（即静系中 $\vec{r} = \vec{\xi}^0$）的刚体上的点}
+
+其速度为
+\[
+\vec{v} = \vec{\omega}\times\vec{\xi}^0 = \omega_\zeta\vec{\eta}^0 - \omega_\eta\vec{\zeta}^0 = (a + b\cos c)\vec{\eta}^0 + b\sin c\cos at\,\vec{\zeta}^0.
+\]
+同理，该瞬时处于空间 $(1,0,0)$ 处的刚体上那个质点的加速度为
+\[
+\begin{aligned}
+\vec{a} &= \omega_\xi\vec{\omega} - \omega^2\vec{\xi}^0 + \beta_\zeta\vec{\eta}^0 - \beta_\eta\vec{\zeta}^0 \\
+&= -(\omega_\eta^2 + \omega_\zeta^2)\vec{\xi}^0 + \omega_\xi\omega_\eta\vec{\eta}^0 + (\omega_\xi\omega_\zeta - \beta_\eta)\vec{\zeta}^0 \\
+&= -\left[(a + b\cos c)^2 + (b\sin c\cos at)^2\right]\vec{\xi}^0 \\
+&\quad - (b\sin c)^2\sin at\cos at\,\vec{\eta}^0 + b^2\sin c\cos c\sin at\,\vec{\zeta}^0.
+\end{aligned}
+\]
+（注意：不能将第（2）问求出的 $\vec{v}$ 直接对 $t$ 求导来得到 $\vec{a}$，因为 $t$ 和 $t + \dd t$ 时刻处于空间同一点 $(1,0,0)$ 的是刚体上不同的质点。）
+\end{solution}
+
+
+
+\begin{problem}{5.1.19}
+刚体做 5.1.17 题所给的定点转动, 求本体极面和空间极面满足的方程.
+\end{problem}
+\begin{solution}
+定点转动刚体的瞬时转轴方程为 $\vec{\omega}\times\vec{r} = \vec{0}$。它随时间扫过的曲面在动坐标系中即为本体极面，在静坐标系中即为空间极面。
+
+\textbf{（1）本体极面}
+
+将 5.1.17 题所得动系分量 $\vec{\omega} = (a\sin c\sin bt,\; a\sin c\cos bt,\; b + a\cos c)$ 与 $\vec{r} = (x, y, z)$ 代入 $\vec{\omega}\times\vec{r} = \vec{0}$：
+\[
+\frac{x}{a\sin c\sin bt} = \frac{y}{a\sin c\cos bt} = \frac{z}{b + a\cos c}.
+\]
+由此得
+\[
+\frac{x}{z} = \frac{a\sin c\sin bt}{b + a\cos c}, \qquad \frac{y}{z} = \frac{a\sin c\cos bt}{b + a\cos c}.
+\]
+将两式平方相加消去参数 $t$，即得本体极面方程（以 $z$ 轴为对称轴的圆锥面）：
+\[
+\boxed{x^2 + y^2 = \frac{a^2\sin^2 c}{(b + a\cos c)^2}\,z^2.}
+\]
+
+\textbf{（2）空间极面}
+
+将 5.1.17 题所得静系分量 $\vec{\omega} = (b\sin c\sin at,\; -b\sin c\cos at,\; a + b\cos c)$ 与 $\vec{r} = (\xi, \eta, \zeta)$ 代入 $\vec{\omega}\times\vec{r} = \vec{0}$：
+\[
+\frac{\xi}{b\sin c\sin at} = \frac{\eta}{-b\sin c\cos at} = \frac{\zeta}{a + b\cos c}.
+\]
+由此得
+\[
+\frac{\xi}{\zeta} = \frac{b\sin c\sin at}{a + b\cos c}, \qquad \frac{\eta}{\zeta} = \frac{-b\sin c\cos at}{a + b\cos c}.
+\]
+将两式平方相加消去参数 $t$，即得空间极面方程（以 $\zeta$ 轴为对称轴的圆锥面）：
+\[
+\boxed{\xi^2 + \eta^2 = \frac{b^2\sin^2 c}{(a + b\cos c)^2}\,\zeta^2.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.1.20}
+开始固连于刚体的动坐标系 $Oxyz$ 与静坐标系 $O\xi \eta \zeta$ 完全重合 $(x, y, z$ 轴分别与 $\xi, \eta, \zeta$ 轴重合). 动系先绕 $\xi$ 轴转 $\theta$ 角, 再绕新的 $y$ 轴转 $\psi$ 角, 最后绕新的 $z$ 轴转 $\varphi$ 角. 刚体的位置用此 $\theta, \psi, \varphi$ 来描述. 像推导欧拉运动学方程那样, 分别写出做定点转动的刚体的角速度在固连于刚体的 $xyz$ 坐标系的三个分量, 与在 $\xi \eta \zeta$ 静坐标系的三个分量, 与这里定义的 $\theta, \psi, \varphi$ 三个角及其对时间的导数的关系.
+\end{problem}
+\begin{solution}
+按题意描述的三次转动过程（见图 5.18）：
+1. 绕静轴 $\xi$ 转 $\theta$ 角：$x$ 轴不变（记为 $x'$），$y$、$z$ 轴转至 $y'$、$z'$；
+2. 绕新 $y$ 轴（即 $y'$ 轴，亦即交线 $ON$，单位矢量记为 $\vec{n}^0$）转 $\psi$ 角：$y'$ 轴不变，$z'$ 轴转至最终的 $z$ 轴，$x'$ 轴转至 $x''$ 轴（单位矢量记为 $\vec{i}''$）；
+3. 绕新 $z$ 轴转 $\varphi$ 角：$x''$、$y'$ 轴分别转至最终的 $x$、$y$ 轴。
+
+于是刚体的角速度矢量为
+\[
+\vec{\omega} = \dot{\theta}\vec{\xi}^0 + \dot{\psi}\vec{n}^0 + \dot{\varphi}\vec{k}.
+\]
+
+\textbf{（1）在动坐标系 $Oxyz$ 中的分量}
+
+将 $\vec{\xi}^0$ 与 $\vec{n}^0$ 用动系基矢 $(\vec{i}, \vec{j}, \vec{k})$ 表示。由几何关系知
+\[
+\vec{\xi}^0 = \cos\psi\,\vec{i}'' + \sin\psi\,\vec{k}, \qquad \vec{i}'' = \cos\varphi\,\vec{i} - \sin\varphi\,\vec{j}, \qquad \vec{n}^0 = \sin\varphi\,\vec{i} + \cos\varphi\,\vec{j}.
+\]
+代入 $\vec{\omega}$ 得
+\[
+\vec{\omega} = \dot{\theta}(\cos\psi\cos\varphi\,\vec{i} - \cos\psi\sin\varphi\,\vec{j} + \sin\psi\,\vec{k}) + \dot{\psi}(\sin\varphi\,\vec{i} + \cos\varphi\,\vec{j}) + \dot{\varphi}\vec{k}.
+\]
+故角速度在动坐标系中的三个分量为
+\[
+\boxed{\begin{aligned}
+\omega_x &= \dot{\psi}\sin\varphi + \dot{\theta}\cos\psi\cos\varphi, \\
+\omega_y &= \dot{\psi}\cos\varphi - \dot{\theta}\cos\psi\sin\varphi, \\
+\omega_z &= \dot{\varphi} + \dot{\theta}\sin\psi.
+\end{aligned}}
+\]
+
+\textbf{（2）在静坐标系 $O\xi\eta\zeta$ 中的分量}
+
+将 $\vec{n}^0$ 与 $\vec{k}$ 用静系基矢 $(\vec{\xi}^0, \vec{\eta}^0, \vec{\zeta}^0)$ 表示。由几何关系知
+\[
+\vec{n}^0 = \cos\theta\,\vec{\eta}^0 + \sin\theta\,\vec{\zeta}^0, \qquad \vec{k} = \sin\psi\,\vec{\xi}^0 + \cos\psi\,\vec{k}', \qquad \vec{k}' = -\sin\theta\,\vec{\eta}^0 + \cos\theta\,\vec{\zeta}^0.
+\]
+代入 $\vec{\omega}$ 得
+\[
+\vec{\omega} = \dot{\theta}\vec{\xi}^0 + \dot{\psi}(\cos\theta\,\vec{\eta}^0 + \sin\theta\,\vec{\zeta}^0) + \dot{\varphi}(\sin\psi\,\vec{\xi}^0 - \cos\psi\sin\theta\,\vec{\eta}^0 + \cos\psi\cos\theta\,\vec{\zeta}^0).
+\]
+故角速度在静坐标系中的三个分量为
+\[
+\boxed{\begin{aligned}
+\omega_\xi &= \dot{\theta} + \dot{\varphi}\sin\psi, \\
+\omega_\eta &= \dot{\psi}\cos\theta - \dot{\varphi}\cos\psi\sin\theta, \\
+\omega_\zeta &= \dot{\psi}\sin\theta + \dot{\varphi}\cos\psi\cos\theta.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\section{刚体的相对运动}
+
+\begin{problem}{5.2.1}
+一个半径为 $a$ 、圆心为 $A$ 的圆柱在一个水平面上做无滑滚动，圆心 $A$ 以恒定速度 $u$ 运动；另一半径为 $b$ 、圆心为 $B$ 的第二个圆柱（它的轴与第一个圆柱的轴平行）在第一个圆柱上做无滑滚动， $B$ 点相对于固连于第一个圆柱的坐标系以恒定的速率 $v$ 运动。 $P$ 点是第二个圆柱边缘上的点，若 $t = 0$ 时， $A, B, P$ 在同一铅垂线上。求 $P$ 点的速度、加速度和时间的关系。
+\end{problem}
+\begin{solution}
+取水平向右（沿 $\vec{u}$ 方向）为单位矢量 $\vec{i}$，竖直向下为单位矢量 $\vec{j}$，于是 $\vec{k} = \vec{i}\times\vec{j}$ 垂直纸面向里，顺时针转动角速度为正。
+
+由第一圆柱无滑滚动的条件，其角速度为
+\[
+\omega_A = \frac{u}{a}.
+\]
+点 $B$ 相对于固连于第一圆柱的参考系以速率 $v$ 沿圆周运动，故连心线 $AB$ 相对于第一圆柱的角速度为 $\omega_{AB}' = \frac{v}{a + b}$。设 $AB$ 与竖直向上方向的夹角为 $\alpha$，则 $AB$ 相对于静参考系的角速度为
+\[
+\omega_{AB} = \dot{\alpha} = \omega_A + \omega_{AB}' = \frac{u}{a} + \frac{v}{a + b}.
+\]
+设第二圆柱相对于静参考系的角速度为 $\omega_B = \dot{\beta}$，其中 $\beta$ 为 $BP$ 与竖直向上方向的夹角（设 $t = 0$ 时 $P$ 位于第二圆柱最高点）。因两圆柱间为纯滚动，在随 $A$ 平动的参考系中两接触点速度相等：
+\[
+\omega_{AB}(a + b) - \omega_B b = \omega_A a.
+\]
+代入 $\omega_A$ 与 $\omega_{AB}$ 解得
+\[
+\dot{\beta} = \omega_B = \frac{1}{b}\left[\left(\frac{u}{a} + \frac{v}{a + b}\right)(a + b) - u\right] = \frac{u}{a} + \frac{v}{b}.
+\]
+由于 $t = 0$ 时 $A$、$B$、$P$ 在同一铅垂线上（$\alpha = \beta = 0$），故任意 $t$ 时刻有
+\[
+\alpha = \left(\frac{u}{a} + \frac{v}{a + b}\right)t, \qquad \beta = \left(\frac{u}{a} + \frac{v}{b}\right)t.
+\]
+
+在代表平面内，有 $\vec{v}_A = u\vec{i}$，$\vec{\omega}_{AB} = \dot{\alpha}\vec{k}$，$\vec{\omega}_B = \dot{\beta}\vec{k}$，以及
+\[
+\vec{r}_{AB} = (a + b)(\sin\alpha\,\vec{i} - \cos\alpha\,\vec{j}), \qquad \vec{r}_{BP} = b(\sin\beta\,\vec{i} - \cos\beta\,\vec{j}).
+\]
+由速度合成公式 $\vec{v}_P = \vec{v}_A + \vec{\omega}_{AB}\times\vec{r}_{AB} + \vec{\omega}_B\times\vec{r}_{BP}$ 计算（注意到 $\vec{k}\times\vec{i} = \vec{j}$，$\vec{k}\times(-\vec{j}) = \vec{i}$），得
+\[
+\begin{aligned}
+\vec{v}_P &= \left[u + \left(\frac{u}{a} + \frac{v}{a + b}\right)(a + b)\cos\alpha + \left(\frac{u}{a} + \frac{v}{b}\right)b\cos\beta\right]\vec{i} \\
+&\quad + \left[\left(\frac{u}{a} + \frac{v}{a + b}\right)(a + b)\sin\alpha + \left(\frac{u}{a} + \frac{v}{b}\right)b\sin\beta\right]\vec{j}.
+\end{aligned}
+\]
+因上式对任意时刻 $t$ 均成立，直接对时间 $t$ 求导即得 $P$ 点的加速度：
+\[
+\begin{aligned}
+\vec{a}_P = \frac{\dd\vec{v}_P}{\dd t} &= -\left[\left(\frac{u}{a} + \frac{v}{a + b}\right)^2(a + b)\sin\alpha + \left(\frac{u}{a} + \frac{v}{b}\right)^2 b\sin\beta\right]\vec{i} \\
+&\quad + \left[\left(\frac{u}{a} + \frac{v}{a + b}\right)^2(a + b)\cos\alpha + \left(\frac{u}{a} + \frac{v}{b}\right)^2 b\cos\beta\right]\vec{j},
+\end{aligned}
+\]
+其中 $\alpha = \left(\frac{u}{a} + \frac{v}{a + b}\right)t$，$\beta = \left(\frac{u}{a} + \frac{v}{b}\right)t$。
+\end{solution}
+
+
+
+\begin{problem}{5.2.2}
+A、B、C 三个半径均为 r 的圆盘，紧挨着安装在一曲柄上．除 A 盘不动外，B、C 两盘可分别绕 $O_{2}$ 、 $O_{3}$ 转动，曲柄围绕 $O_{1}$ 转动．整个机构在同一平面上．B、C 盘均做滚动．若 B 盘的转动角速度为 $\omega(t)$ ．求：
+
+(1) C 盘的转动角速度；
+
+(2) t 时刻位于 B、C 两盘相接触的两点 P、Q 的加速度的大小；
+
+(3) 若 t=0 时, P 点在图示位置, 求任何时刻 P 点的加速度的大小.
+\begin{center}
+\input{figures/chapter5/fig_5_2_2_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+规定垂直纸面向里的角速度方向（顺时针）为正方向。
+
+\textbf{（1）$C$ 盘的转动角速度}
+
+设曲柄的角速度为 $\Omega$。考虑 $B$ 盘与固定盘 $A$ 相接触的点，由纯滚动条件（该点速度为零）得
+\[
+2r\Omega - r\omega(t) = 0 \implies \Omega = \frac{1}{2}\omega(t).
+\]
+设 $C$ 盘的转动角速度为 $\omega_C$。考虑 $B$、$C$ 两盘接触点 $P$、$Q$，由纯滚动条件（$v_P = v_Q$）得
+\[
+4r\Omega - r\omega_C = 2r\Omega + r\omega \implies \omega_C = 2\Omega - \omega = 0.
+\]
+即 $C$ 盘相对于静参考系的角速度为零（做圆周平动）。
+
+\textbf{（2）$t$ 时刻位于 $B$、$C$ 接触处的点 $P$、$Q$ 的加速度大小}
+
+对 $B$ 盘上的 $P$ 点，取随 $O_2$ 平动的参考系为动系。此时牵连加速度 $\vec{a}_{Pe}$ 与相对加速度 $\vec{a}_{Pr}$ 的法向、切向单位矢量 $\vec{n}$、$\vec{\tau}$ 方向完全一致：
+\[
+\begin{aligned}
+\vec{a}_{Pe} &= 2r\Omega^2\vec{n} + 2r\dot{\Omega}\vec{\tau} = \frac{1}{2}r\omega^2\vec{n} + r\dot{\omega}\vec{\tau}, \\
+\vec{a}_{Pr} &= r\omega^2\vec{n} + r\dot{\omega}\vec{\tau}.
+\end{aligned}
+\]
+相加得 $\vec{a}_P = \frac{3}{2}r\omega^2\vec{n} + 2r\dot{\omega}\vec{\tau}$，故其大小为
+\[
+a_P = \sqrt{\left(\frac{3}{2}r\omega^2\right)^2 + (2r\dot{\omega})^2} = \frac{r}{2}\sqrt{9\omega^4 + 16\dot{\omega}^2}.
+\]
+
+对 $C$ 盘上的 $Q$ 点，取随 $O_3$ 平动的参考系为动系。由于 $\omega_C = 0$ 且 $\dot{\omega}_C = 0$，故 $\vec{a}_{Qr} = \vec{0}$，从而
+\[
+\vec{a}_Q = \vec{a}_{Qe} = 4r\Omega^2\vec{n} + 4r\dot{\Omega}\vec{\tau} = r\omega^2\vec{n} + 2r\dot{\omega}\vec{\tau},
+\]
+其大小为
+\[
+a_Q = \sqrt{(r\omega^2)^2 + (2r\dot{\omega})^2} = r\sqrt{\omega^4 + 4\dot{\omega}^2}.
+\]
+
+\textbf{（3）任意时刻 $t$ 时 $P$ 点的加速度大小}
+
+若 $P$ 点固连于 $B$ 盘且 $t = 0$ 时位于图示与 $C$ 盘相切的位置，仍取随 $O_2$ 平动的参考系为动系。令曲柄在 $[0, t]$ 内转过的角度为
+\[
+\alpha = \int_0^t \Omega(t)\,\dd t = \frac{1}{2}\int_0^t \omega(t)\,\dd t,
+\]
+则 $B$ 盘在同一时间内转过的角度为 $\int_0^t \omega(t)\,\dd t = 2\alpha$。
+
+此时牵连加速度 $\vec{a}_{Pe} = \frac{1}{2}r\omega^2\vec{n} + r\dot{\omega}\vec{\tau}$ 中的基矢 $(\vec{n}, \vec{\tau})$ 已转过 $\alpha$ 角，而相对加速度 $\vec{a}_{Pr} = r\omega^2\vec{n}' + r\dot{\omega}\vec{\tau}'$ 中的基矢 $(\vec{n}', \vec{\tau}')$ 已转过 $2\alpha$ 角。以 $t = 0$ 时 $O_1P$ 为 $x$ 轴建立正交基 $(\vec{i}, \vec{j})$，有
+\[
+\begin{aligned}
+\vec{n} &= -\cos\alpha\,\vec{i} - \sin\alpha\,\vec{j}, & \vec{\tau} &= -\sin\alpha\,\vec{i} + \cos\alpha\,\vec{j}, \\
+\vec{n}' &= -\cos 2\alpha\,\vec{i} - \sin 2\alpha\,\vec{j}, & \vec{\tau}' &= -\sin 2\alpha\,\vec{i} + \cos 2\alpha\,\vec{j}.
+\end{aligned}
+\]
+由此易得内积关系：$\vec{n}\cdot\vec{n}' = \vec{\tau}\cdot\vec{\tau}' = \cos\alpha$，$\vec{n}\cdot\vec{\tau}' = \sin\alpha$，$\vec{\tau}\cdot\vec{n}' = -\sin\alpha$。于是
+\[
+\begin{aligned}
+a_P^2 &= |\vec{a}_{Pe} + \vec{a}_{Pr}|^2 = |\vec{a}_{Pe}|^2 + |\vec{a}_{Pr}|^2 + 2\vec{a}_{Pe}\cdot\vec{a}_{Pr} \\
+&= r^2\left(\frac{1}{4}\omega^4 + \dot{\omega}^2\right) + r^2(\omega^4 + \dot{\omega}^2) + r^2\left(\omega^4\cos\alpha + \omega^2\dot{\omega}\sin\alpha - 2\omega^2\dot{\omega}\sin\alpha + 2\dot{\omega}^2\cos\alpha\right) \\
+&= r^2\left[\omega^4\left(\frac{5}{4} + \cos\alpha\right) - \omega^2\dot{\omega}\sin\alpha + 2\dot{\omega}^2(1 + \cos\alpha)\right].
+\end{aligned}
+\]
+故
+\[
+a_P = r\sqrt{\omega^4\left(\frac{5}{4} + \cos\alpha\right) - \omega^2\dot{\omega}\sin\alpha + 2\dot{\omega}^2(1 + \cos\alpha)}, \qquad \alpha = \frac{1}{2}\int_0^t \omega(t)\,\dd t.
+\]
+
+最终结果：
+\[
+\boxed{\begin{aligned}
+&(1)\; \omega_C = 0; \qquad (2)\; a_P = \frac{r}{2}\sqrt{9\omega^4 + 16\dot{\omega}^2},\;\; a_Q = r\sqrt{\omega^4 + 4\dot{\omega}^2}; \\
+&(3)\; a_P = r\sqrt{\omega^4\left(\frac{5}{4} + \cos\alpha\right) - \omega^2\dot{\omega}\sin\alpha + 2\dot{\omega}^2(1 + \cos\alpha)}, \quad \alpha = \frac{1}{2}\int_0^t \omega(t)\,\dd t.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.3}
+一半径为 $a$ 的圆盘 $A$ 以等角速 $\omega_{A}$ 绕其固定中心 $O$ 转动，另一半径为 $b$ 的圆
+
+盘 B 以等角速 $\omega_{B}$ 绕其中心 $O'$ 在前一圆盘外侧纯滚动(如图 5.20 所示). 求:
+
+(1) 两盘的连杆 $OO'$ 的转动角速度 $\Omega$ ;
+
+(2) B 盘在 A 盘上转动回到 A 盘上同一接触点所需的最短时间 $t_{1}$ ;
+
+(3) B 盘上与 A 盘相接触的点又回到与 A 盘相接触的位置所需的最短时间 $t_{2}$ ;
+
+(4) $O'$ 点回到空间原来位置所需的最短时间 $t_3$ ;
+
+（5）如 $a = 5\mathrm{cm}, b = 3\mathrm{cm}, \omega_A = 20\pi \mathrm{s}^{-1}, \omega_B = 36\pi \mathrm{s}^{-1}, B$ 盘所有点回到空间原来位置所需的最小时间 $t_4, A, B$ 盘所有点回到空间原来位置所需的最小时间 $t_5, A$ 盘所有点及 $O'$ 点回到空间原来位置所需的最小时间 $t_6$ .
+\begin{center}
+\input{figures/chapter5/fig_5_2_3_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+规定逆时针方向的角速度为正。
+
+\textbf{（1）连杆 $OO'$ 的角速度 $\Omega$}
+
+由两盘外侧纯滚动的条件，接触点处两盘边缘速度相等：
+\[
+\omega_A a = \Omega(a + b) - \omega_B b,
+\]
+解得
+\[
+\Omega = \frac{\omega_A a + \omega_B b}{a + b}.
+\]
+
+\textbf{（2）回到 $A$ 盘上同一接触点所需最短时间 $t_1$}
+
+此即连杆 $OO'$ 相对于 $A$ 盘转过一周的时间。相对角速度为
+\[
+\Omega - \omega_A = \frac{\omega_A a + \omega_B b}{a + b} - \omega_A = \frac{b(\omega_B - \omega_A)}{a + b},
+\]
+故
+\[
+t_1 = \frac{2\pi}{|\Omega - \omega_A|} = \frac{2\pi(a + b)}{b|\omega_B - \omega_A|}.
+\]
+
+\textbf{（3）$B$ 盘上原接触点再次与 $A$ 盘接触所需最短时间 $t_2$}
+
+此即 $B$ 盘相对于连杆 $OO'$ 转过一周的时间。相对角速度为
+\[
+\omega_B - \Omega = \omega_B - \frac{\omega_A a + \omega_B b}{a + b} = \frac{a(\omega_B - \omega_A)}{a + b},
+\]
+故
+\[
+t_2 = \frac{2\pi}{|\omega_B - \Omega|} = \frac{2\pi(a + b)}{a|\omega_B - \omega_A|}.
+\]
+
+\textbf{（4）$O'$ 点回到空间原位置所需最短时间 $t_3$}
+
+此即连杆 $OO'$ 转过一周的周期：
+\[
+t_3 = \frac{2\pi}{|\Omega|} = \frac{2\pi(a + b)}{|\omega_A a + \omega_B b|}.
+\]
+
+\textbf{（5）代入具体数值计算 $t_4, t_5, t_6$}
+
+已知 $a = 5\,\mathrm{cm}$，$b = 3\,\mathrm{cm}$，$\omega_A = 20\pi\,\mathrm{s}^{-1}$，$\omega_B = 36\pi\,\mathrm{s}^{-1}$，则
+\[
+\Omega = \frac{20\pi \times 5 + 36\pi \times 3}{5 + 3} = 26\pi\,\mathrm{s}^{-1}.
+\]
+三者的角速度之比为最简整数比：
+\[
+\omega_A : \omega_B : \Omega = 20\pi : 36\pi : 26\pi = 10 : 18 : 13.
+\]
+- $B$ 盘所有点回到空间原位置时，$\omega_B t_4$ 与 $\Omega t_4$ 须同时为 $2\pi$ 的整数倍。因 $\omega_B : \Omega = 18 : 13$ 互质，最小时间为
+\[
+t_4 = \frac{2\pi}{\omega_B}\times 18 = \frac{2\pi}{\Omega}\times 13 = 1\,\mathrm{s}.
+\]
+- $A$、$B$ 两盘所有点均回到空间原位置时，$\omega_A t_5$、$\omega_B t_5$、$\Omega t_5$ 须同时为 $2\pi$ 的整数倍。因 $10, 18, 13$ 的最大公约数为 $1$，最小时间为
+\[
+t_5 = \frac{2\pi}{\omega_A}\times 10 = \frac{2\pi}{\omega_B}\times 18 = \frac{2\pi}{\Omega}\times 13 = 1\,\mathrm{s}.
+\]
+- $A$ 盘所有点及 $O'$ 点回到空间原位置时，$\omega_A t_6$ 与 $\Omega t_6$ 须同时为 $2\pi$ 的整数倍。因 $\omega_A : \Omega = 10 : 13$ 互质，最小时间为
+\[
+t_6 = \frac{2\pi}{\omega_A}\times 10 = \frac{2\pi}{\Omega}\times 13 = 1\,\mathrm{s}.
+\]
+
+最终结果：
+\[
+\boxed{\begin{aligned}
+&(1)\; \Omega = \frac{\omega_A a + \omega_B b}{a + b}; \qquad (2)\; t_1 = \frac{2\pi(a + b)}{b|\omega_B - \omega_A|}; \qquad (3)\; t_2 = \frac{2\pi(a + b)}{a|\omega_B - \omega_A|}; \\
+&(4)\; t_3 = \frac{2\pi(a + b)}{|\omega_A a + \omega_B b|}; \qquad (5)\; t_4 = t_5 = t_6 = 1\,\mathrm{s}.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.4}
+高为 $h$ 、顶角为 $2\alpha$ 的正圆锥在一水平面上绕顶点作纯滚动，若已知其几何对称轴以恒定的角速度 $\Omega$ 绕竖直轴转动．求此刻圆锥底面上最高点 $A$ 的速度和加速度．
+\end{problem}
+\begin{solution}
+建立动坐标系 $Oxyz$：原点位于圆锥顶点 $O$，$z$ 轴竖直向上，$x$ 轴始终沿圆锥与水平面的接触母线方向指向底面边缘（见图 5.21），$y$ 轴按右手系确定（垂直于 $Oxz$ 平面）。则动坐标系本身绕 $z$ 轴以角速度 $\vec{\Omega} = \Omega\vec{k}$ 转动。
+
+由于圆锥绕顶点 $O$ 在水平面上做纯滚动，接触母线（即 $x$ 轴）为瞬时转轴，故圆锥的瞬时角速度可写为 $\vec{\omega} = -\omega\vec{i}$（当 $\vec{\Omega} = \Omega\vec{k}$ 时，由右手定则圆锥沿 $-\vec{i}$ 方向滚动）。
+
+底面中心 $D$ 的位矢为
+\[
+\overrightarrow{OD} = h\cos\alpha\,\vec{i} + h\sin\alpha\,\vec{k}.
+\]
+分别用瞬时角速度 $\vec{\omega}$ 和对称轴进动角速度 $\vec{\Omega}$ 计算 $D$ 点的速度：
+\[
+\vec{v}_D = \vec{\omega}\times\overrightarrow{OD} = (-\omega\vec{i})\times(h\cos\alpha\,\vec{i} + h\sin\alpha\,\vec{k}) = \omega h\sin\alpha\,\vec{j},
+\]
+\[
+\vec{v}_D = \vec{\Omega}\times\overrightarrow{OD} = (\Omega\vec{k})\times(h\cos\alpha\,\vec{i} + h\sin\alpha\,\vec{k}) = \Omega h\cos\alpha\,\vec{j}.
+\]
+比较两式得 $\omega h\sin\alpha = \Omega h\cos\alpha$，即 $\omega = \Omega\cot\alpha$。因此
+\[
+\vec{\omega} = -\Omega\cot\alpha\,\vec{i}.
+\]
+圆锥的角加速度为
+\[
+\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t} = -\Omega\cot\alpha\,\frac{\dd\vec{i}}{\dd t} = -\Omega\cot\alpha(\Omega\vec{k}\times\vec{i}) = -\Omega^2\cot\alpha\,\vec{j}.
+\]
+
+在图示瞬时，圆锥底面最高点 $A$ 与水平面的夹角为 $2\alpha$，母线长 $OA = h\sec\alpha$，故其位矢为
+\[
+\overrightarrow{OA} = h\sec\alpha(\cos 2\alpha\,\vec{i} + \sin 2\alpha\,\vec{k}).
+\]
+由此可得 $A$ 点的速度：
+\[
+\vec{v}_A = \vec{\omega}\times\overrightarrow{OA} = (-\Omega\cot\alpha\,\vec{i})\times h\sec\alpha(\cos 2\alpha\,\vec{i} + \sin 2\alpha\,\vec{k}) = \Omega h\cot\alpha\sec\alpha\sin 2\alpha\,\vec{j} = 2\Omega h\cos\alpha\,\vec{j}.
+\]
+由定点转动刚体上一点的加速度公式，得 $A$ 点的加速度：
+\[
+\begin{aligned}
+\vec{a}_A &= \vec{\beta}\times\overrightarrow{OA} + \vec{\omega}\times(\vec{\omega}\times\overrightarrow{OA}) = \vec{\beta}\times\overrightarrow{OA} + \vec{\omega}\times\vec{v}_A \\
+&= (-\Omega^2\cot\alpha\,\vec{j})\times h\sec\alpha(\cos 2\alpha\,\vec{i} + \sin 2\alpha\,\vec{k}) + (-\Omega\cot\alpha\,\vec{i})\times(2\Omega h\cos\alpha\,\vec{j}) \\
+&= \Omega^2 h\cot\alpha\sec\alpha(\cos 2\alpha\,\vec{k} - \sin 2\alpha\,\vec{i}) - 2\Omega^2 h\cos\alpha\cot\alpha\,\vec{k} \\
+&= -2\Omega^2 h\cos\alpha\,\vec{i} + \Omega^2 h\frac{\cos 2\alpha - 2\cos^2\alpha}{\sin\alpha}\,\vec{k} \\
+&= -2\Omega^2 h\cos\alpha\,\vec{i} - \Omega^2 h\csc\alpha\,\vec{k}.
+\end{aligned}
+\]
+（最后一步利用了 $\cos 2\alpha - 2\cos^2\alpha = -1$。）
+
+最终结果（在所述动坐标系 $Oxyz$ 中表达）：
+\[
+\boxed{\vec{v}_A = 2\Omega h\cos\alpha\,\vec{j}, \qquad \vec{a}_A = -2\Omega^2 h\cos\alpha\,\vec{i} - \Omega^2 h\csc\alpha\,\vec{k}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.5}
+直杆 A 铰接于 U 形管夹板的 $OO'$ 轴上，该板连在旋转的竖直轴的端点，竖直轴以图 5.23 所示的角速度 $\Omega$ 转动，杆 A 与竖直轴 z 的夹角 $\theta$ 以不变的速率 $\dot{\theta} = -p$ 变化。求杆 A 的角速度 $\omega$ 与角加速度 $\beta$ 。
+\begin{center}
+\input{figures/chapter5/fig_5_2_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立随 U 形管夹板一起转动的动参考系 $O''xyz$，其中 $z$ 轴沿竖直转轴向上，$y$ 轴始终与铰链轴 $OO'$ 平行（方向使 $\vec{j}$ 与 $\dot{\theta}$ 的负方向一致，即见图 5.23、5.24）。此动参考系的牵连角速度为
+\[
+\vec{\omega}_e = \Omega\vec{k}.
+\]
+直杆 $A$ 相对于动参考系绕 $OO'$ 轴转动，因杆与竖直轴 $z$ 的夹角 $\theta$ 以速率 $\dot{\theta} = -p$ 减小，按右手定则其相对角速度为
+\[
+\vec{\omega}_r = -\dot{\theta}\vec{j} = p\vec{j}.
+\]
+由角速度合成定理，杆 $A$ 的绝对角速度为
+\[
+\vec{\omega} = \vec{\omega}_r + \vec{\omega}_e = p\vec{j} + \Omega\vec{k}.
+\]
+
+因 $p$ 与 $\Omega$ 均为常量，且基矢 $\vec{k}$ 固定不动、$\vec{j}$ 随动系以角速度 $\vec{\omega}_e = \Omega\vec{k}$ 转动，故杆 $A$ 的绝对角加速度为
+\[
+\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t} = p\frac{\dd\vec{j}}{\dd t} + \Omega\frac{\dd\vec{k}}{\dd t} = p(\Omega\vec{k}\times\vec{j}) + \vec{0} = -p\Omega\vec{i}.
+\]
+
+最终结果：
+\[
+\boxed{\vec{\omega} = p\vec{j} + \Omega\vec{k}, \qquad \vec{\beta} = -p\Omega\vec{i}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.6}
+飞机重心 G 做匀速直线运动, 坐标系 xyz 的原点置于 G 点, 飞机相对于此坐标系的角速度为: 滚转 $\omega_{x}=0.5s^{-1}$ , 俯仰 $\omega_{y}=0.3s^{-1}$ , 偏航 $\omega_{z}=0.1s^{-1}$ , 现有一旅客在重心 G 之后 30m, 高于 G 点 2m, 以相对于机身的速度 $v_{r}=1m\cdot s^{-1}$ 沿与 x 轴相反的方向走向机尾, 求此旅客的加速度.
+\end{problem}
+\begin{solution}
+建立固连于机身的动坐标系 $Gxyz$（原点在重心 $G$，$x$ 轴向前指向机头，$z$ 轴竖直向上，$y$ 轴按右手系指向左翼）。由题意知：
+- 飞机重心 $G$ 做匀速直线运动，故 $\vec{a}_G = \vec{0}$；
+- 飞机相对该坐标系的角速度分量恒定，故 $\frac{\tilde{\dd}\vec{\omega}}{\dd t} = \vec{0}$，从而 $\frac{\dd\vec{\omega}}{\dd t} = \frac{\tilde{\dd}\vec{\omega}}{\dd t} + \vec{\omega}\times\vec{\omega} = \vec{0}$；
+- 各矢量在动系中的表示为
+\[
+\vec{\omega} = (0.5\vec{i} + 0.3\vec{j} + 0.1\vec{k})\,\mathrm{s}^{-1}, \qquad \vec{r} = (-30\vec{i} + 2\vec{k})\,\mathrm{m}, \qquad \vec{v}_r = -1\vec{i}\,\mathrm{m\cdot s^{-1}}, \qquad \vec{a}_r = \vec{0}.
+\]
+
+由加速度合成定理：
+\[
+\vec{a} = \vec{a}_r + \vec{a}_e + \vec{a}_c = \vec{\omega}\times(\vec{\omega}\times\vec{r}) + 2\vec{\omega}\times\vec{v}_r = \vec{\omega}(\vec{\omega}\cdot\vec{r}) - \omega^2\vec{r} + 2\vec{\omega}\times\vec{v}_r.
+\]
+逐项计算：
+\[
+\begin{aligned}
+\vec{\omega}\cdot\vec{r} &= 0.5\times(-30) + 0.3\times 0 + 0.1\times 2 = -14.8\,\mathrm{m\cdot s^{-1}}, \\
+\omega^2 &= 0.5^2 + 0.3^2 + 0.1^2 = 0.35\,\mathrm{s}^{-2}, \\
+2\vec{\omega}\times\vec{v}_r &= 2(0.5\vec{i} + 0.3\vec{j} + 0.1\vec{k})\times(-\vec{i}) = (-0.2\vec{j} + 0.6\vec{k})\,\mathrm{m\cdot s^{-2}}.
+\end{aligned}
+\]
+代入得
+\[
+\begin{aligned}
+\vec{a} &= -14.8(0.5\vec{i} + 0.3\vec{j} + 0.1\vec{k}) - 0.35(-30\vec{i} + 2\vec{k}) + (-0.2\vec{j} + 0.6\vec{k}) \\
+&= (-7.4 + 10.5)\vec{i} + (-4.44 - 0.2)\vec{j} + (-1.48 - 0.7 + 0.6)\vec{k} \\
+&= (3.1\vec{i} - 4.64\vec{j} - 1.58\vec{k})\,\mathrm{m\cdot s^{-2}}.
+\end{aligned}
+\]
+
+最终结果：
+\[
+\boxed{\vec{a} = (3.1\vec{i} - 4.64\vec{j} - 1.58\vec{k})\,\mathrm{m\cdot s^{-2}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.7}
+圆盘以匀角速 $\Omega$ 绕其中心轴 $z$ 转动，架子 $A$ 以匀角速度 $\omega_{2}$ 绕其轴线 $y'$ ( $y' \parallel y$ ) 转动。同时，整个装置以角速度 $\omega_{1}$ 绕 $X$ 轴转动。求架子 $A$ 使圆盘处于图5.25所示位置时圆盘的角速度 $\omega$ 、角加速度 $\beta$ 以及圆盘上最高点 $P$ 的速度和加速度，图中 $xyz$ 坐标轴固连于架子 $A$ 。在此时， $x$ 轴与固定坐标 $X$ 轴平行。设圆盘半径为 $r, y, y'$ 轴间距为 $b, x, X$ 轴间距为 $c, z$ 与 $Z$ 轴间的水平间距可以忽略。
+\begin{center}
+\input{figures/chapter5/fig_5_2_7_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+在图示瞬时，坐标系 $xyz$ 的三个基矢 $(\vec{i}, \vec{j}, \vec{k})$ 分别沿 $x$、$y$、$z$ 轴方向，且此时 $x$ 轴与固定轴 $X$ 平行。
+
+\textbf{（1）圆盘的角速度 $\vec{\omega}$ 和角加速度 $\vec{\beta}$}
+
+圆盘同时参与三种转动，其绝对角速度为三者之和：
+\[
+\vec{\omega} = \vec{\omega}_1 + \vec{\omega}_2 + \vec{\Omega} = \omega_1\vec{i} + \omega_2\vec{j} + \Omega\vec{k}.
+\]
+计算各角速度矢量的时间导数时须注意各自的转动参考系：
+- $\vec{\omega}_1$ 沿固定轴 $X$，大小恒定，故 $\frac{\dd\vec{\omega}_1}{\dd t} = \vec{0}$；
+- $\vec{\omega}_2$ 固连在随 $X$ 轴以 $\vec{\omega}_1$ 转动的参考系中，故 $\frac{\dd\vec{\omega}_2}{\dd t} = \vec{\omega}_1\times\vec{\omega}_2 = \omega_1\vec{i}\times\omega_2\vec{j} = \omega_1\omega_2\vec{k}$；
+- $\vec{\Omega}$ 固连于架子 $A$，随架子以角速度 $\vec{\omega}_1 + \vec{\omega}_2$ 转动，故 $\frac{\dd\vec{\Omega}}{\dd t} = (\vec{\omega}_1 + \vec{\omega}_2)\times\vec{\Omega} = (\omega_1\vec{i} + \omega_2\vec{j})\times\Omega\vec{k} = \omega_2\Omega\vec{i} - \omega_1\Omega\vec{j}$。
+
+因此圆盘的角加速度为
+\[
+\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t} = \omega_2\Omega\vec{i} - \omega_1\Omega\vec{j} + \omega_1\omega_2\vec{k}.
+\]
+
+\textbf{（2）圆盘最高点 $P$ 的速度 $\vec{v}_P$ 和加速度 $\vec{a}_P$}
+
+将 $P$ 点相对于 $X$ 轴上定点的位矢分解为三段：
+\[
+\vec{r}_P = \vec{r}_1 + \vec{r}_2 + \vec{r}',
+\]
+其中 $\vec{r}_1 = -c\vec{k}$（以 $\vec{\omega}_1$ 转动），$\vec{r}_2 = b\vec{i}$（以 $\vec{\omega}_1 + \vec{\omega}_2$ 转动），$\vec{r}' = r\vec{i}$（以 $\vec{\omega}_1 + \vec{\omega}_2 + \vec{\Omega}$ 转动）。直接对时间求导得速度：
+\[
+\begin{aligned}
+\vec{v}_P &= \frac{\dd\vec{r}_1}{\dd t} + \frac{\dd\vec{r}_2}{\dd t} + \frac{\dd\vec{r}'}{\dd t} \\
+&= \vec{\omega}_1\times\vec{r}_1 + (\vec{\omega}_1 + \vec{\omega}_2)\times\vec{r}_2 + (\vec{\omega}_1 + \vec{\omega}_2 + \vec{\Omega})\times\vec{r}' \\
+&= \vec{\omega}_1\times(\vec{r}_1 + \vec{r}_2 + \vec{r}') + \vec{\omega}_2\times(\vec{r}_2 + \vec{r}') + \vec{\Omega}\times\vec{r}' \\
+&= \omega_1\vec{i}\times(-c\vec{k} + (b + r)\vec{i}) + \omega_2\vec{j}\times(b + r)\vec{i} + \Omega\vec{k}\times r\vec{i} \\
+&= (c\omega_1 + r\Omega)\vec{j} - (b + r)\omega_2\vec{k}.
+\end{aligned}
+\]
+
+对上式第三行再对时间求导（不能直接对最后一行仅代入图示瞬时值的表达式求导！），得
+\[
+\begin{aligned}
+\vec{a}_P &= \vec{\omega}_1\times\vec{v}_P + \frac{\dd\vec{\omega}_2}{\dd t}\times(\vec{r}_2 + \vec{r}') + \vec{\omega}_2\times\frac{\dd}{\dd t}(\vec{r}_2 + \vec{r}') + \frac{\dd\vec{\Omega}}{\dd t}\times\vec{r}' + \vec{\Omega}\times\frac{\dd\vec{r}'}{\dd t} \\
+&= \omega_1\vec{i}\times\left[(c\omega_1 + r\Omega)\vec{j} - (b + r)\omega_2\vec{k}\right] + (\omega_1\omega_2\vec{k})\times(b + r)\vec{i} \\
+&\quad + \omega_2\vec{j}\times\left[r\Omega\vec{j} - (b + r)\omega_2\vec{k}\right] + (\omega_2\Omega\vec{i} - \omega_1\Omega\vec{j})\times r\vec{i} + \Omega\vec{k}\times\left(r\Omega\vec{j} - r\omega_2\vec{k}\right) \\
+&= \left[\omega_1(c\omega_1 + r\Omega)\vec{k} + (b + r)\omega_1\omega_2\vec{j}\right] + (b + r)\omega_1\omega_2\vec{j} \\
+&\quad - (b + r)\omega_2^2\vec{i} + r\omega_1\Omega\vec{k} - r\Omega^2\vec{i} \\
+&= -\left[r\Omega^2 + (b + r)\omega_2^2\right]\vec{i} + 2(b + r)\omega_1\omega_2\vec{j} + (c\omega_1^2 + 2r\omega_1\Omega)\vec{k}.
+\end{aligned}
+\]
+
+最终结果：
+\[
+\boxed{\begin{aligned}
+\vec{\omega} &= \omega_1\vec{i} + \omega_2\vec{j} + \Omega\vec{k}, \\
+\vec{\beta} &= \omega_2\Omega\vec{i} - \omega_1\Omega\vec{j} + \omega_1\omega_2\vec{k}, \\
+\vec{v}_P &= (c\omega_1 + r\Omega)\vec{j} - (b + r)\omega_2\vec{k}, \\
+\vec{a}_P &= -\left[r\Omega^2 + (b + r)\omega_2^2\right]\vec{i} + 2(b + r)\omega_1\omega_2\vec{j} + (c\omega_1^2 + 2r\omega_1\Omega)\vec{k}.
+\end{aligned}}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.8}
+如图 5.26 所示, 圆锥滚子在水平的圆锥环形支座上做纯滚动, 滚子底面半径 $R = 10 \sqrt{2} \, cm$ , 顶角 $2\alpha = 90^{\circ}$ , 滚子中心 A 沿其轨迹运动的速率 $v_{A} = 20 \, cm \cdot s^{-1}$ , 求圆锥滚子上点 B 和 C 的速度和加速度的大小.
+\begin{center}
+\input{figures/chapter5/fig_5_2_8_1.tex}
+\end{center}
+\begin{center}
+\input{figures/chapter5/fig_5_2_8_2.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+如图 5.27 所示，圆锥滚子顶角 $2\alpha = 90^\circ$（即半顶角 $\alpha = 45^\circ$），底面半径 $R = 10\sqrt{2}\,\mathrm{cm}$。故 $OA = AB = AC = R = 10\sqrt{2}\,\mathrm{cm}$，母线长 $OB = OC = \sqrt{2}R = 20\,\mathrm{cm}$。
+
+滚子中心 $A$ 在水平面内绕竖直轴做圆周运动，其公转角速度 $\omega_1$ 的大小为
+\[
+\omega_1 = \frac{v_A}{OA} = \frac{v_A}{R} = \frac{20}{10\sqrt{2}} = \sqrt{2}\,\mathrm{s}^{-1}.
+\]
+由于滚子在支座上做纯滚动，接触点 $C$ 的速度为零：
+\[
+v_C = 0.
+\]
+又圆锥顶点 $O$ 为固定点，故 $OC$ 为此刻的瞬时转轴。将滚子的瞬时角速度 $\vec{\omega}$ 分解为竖直方向的公转角速度 $\vec{\omega}_1$ 与沿对称轴 $AO$ 方向的自转角速度 $\vec{\omega}_2$。因 $\angle AOC = \alpha = 45^\circ$，有
+\[
+\omega = \frac{\omega_1}{\sin 45^\circ} = \sqrt{2}\omega_1 = 2\,\mathrm{s}^{-1}.
+\]
+
+注意到 $OB \perp OC$（因为 $2\alpha = 90^\circ$），即 $B$ 点到瞬时转轴 $OC$ 的垂直距离就是 $OB = 20\,\mathrm{cm}$。因此 $B$ 点的速度大小为
+\[
+v_B = \omega \cdot OB = 2 \times 20\,\mathrm{cm\cdot s^{-1}} = 40\,\mathrm{cm\cdot s^{-1}}.
+\]
+
+为求加速度，先计算滚子的角加速度 $\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t}$。在随 $OA$ 以角速度 $\vec{\omega}_1$ 转动的参考系中，$\vec{\omega}$ 的相对导数为零，故
+\[
+\vec{\beta} = \frac{\dd\vec{\omega}}{\dd t} = \vec{\omega}_1\times\vec{\omega}, \qquad \beta = \omega_1\omega\sin 45^\circ = \sqrt{2}\times 2\times\frac{\sqrt{2}}{2} = 2\,\mathrm{s}^{-2}.
+\]
+且 $\vec{\beta}$ 垂直于 $OBC$ 平面。
+
+- 对 $B$ 点：
+\[
+\vec{a}_B = \vec{\omega}\times(\vec{\omega}\times\overrightarrow{OB}) + \vec{\beta}\times\overrightarrow{OB} = -\omega^2\overrightarrow{OB} + (\vec{\omega}_1\times\vec{\omega})\times\overrightarrow{OB}.
+\]
+第一项沿 $BO$ 方向，第二项沿 $CO$ 方向，二者相互垂直。故 $B$ 点的加速度大小为
+\[
+a_B = OB\sqrt{\omega^4 + \beta^2} = 20\sqrt{2^4 + 2^2}\,\mathrm{cm\cdot s^{-2}} = 20\sqrt{20}\,\mathrm{cm\cdot s^{-2}} = 40\sqrt{5}\,\mathrm{cm\cdot s^{-2}}.
+\]
+
+- 对 $C$ 点：因 $\overrightarrow{OC}$ 沿瞬时转轴 $\vec{\omega}$ 方向，$\vec{\omega}\times\overrightarrow{OC} = \vec{0}$，故
+\[
+\vec{a}_C = (\vec{\omega}_1\times\vec{\omega})\times\overrightarrow{OC}.
+\]
+其大小为
+\[
+a_C = \beta \cdot OC = 2 \times 20\,\mathrm{cm\cdot s^{-2}} = 40\,\mathrm{cm\cdot s^{-2}}.
+\]
+
+最终结果：
+\[
+\boxed{v_B = 40\,\mathrm{cm\cdot s^{-1}}, \quad a_B = 40\sqrt{5}\,\mathrm{cm\cdot s^{-2}}, \quad v_C = 0, \quad a_C = 40\,\mathrm{cm\cdot s^{-2}}.}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.9}
+图 5.28 是一个双重差动机构, 曲柄 3 绕固定轴 AB 转动、在曲柄上活动地套一行星齿轮 4, 行星齿轮由半径分别为 $r_{1}=5cm$ 和 $r_{2}=2cm$ 的两个锥齿轮固连而成, 两锥齿轮又分别与半径分别为 $R_{1}=10cm$ 、 $R_{2}=5cm$ 的另两个锥齿轮 1、2 啮合, 齿轮 1、2 均绕 AB 轴转动, 均不与曲柄相连, 它们的角速度分别为 $\omega_{1}=4.5rad/s$ , $\omega_{2}=9rad/s$ , 转动方向相同. 求曲柄 3 的角速度 $\omega_{3}$ 和行星齿轮相对于曲柄的角速度 $\omega_{43}$ .
+\begin{center}
+\input{figures/chapter5/fig_5_2_9_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设锥齿轮 1、2 的角速度 $\vec{\omega}_1$、$\vec{\omega}_2$ 均沿 $BA$ 方向（如图 5.29），假定曲柄 3 的角速度 $\vec{\omega}_3$ 也沿 $BA$ 方向，行星齿轮 4 相对于曲柄 3 的角速度 $\vec{\omega}_{43}$ 沿其轴线向左（指向 $O$）。
+
+行星齿轮 4 的绝对角速度为 $\vec{\omega}_4 = \vec{\omega}_3 + \vec{\omega}_{43}$。分别考虑行星齿轮 4 的两个锥齿轮与锥齿轮 1、2 啮合的接触点。由纯滚动条件（两啮合齿轮在接触点的线速度相等），有
+\[
+\begin{aligned}
+(\vec{\omega}_3 + \vec{\omega}_{43})\times\overrightarrow{OC} &= \vec{\omega}_1\times\overrightarrow{O_1 D}, \\
+(\vec{\omega}_3 + \vec{\omega}_{43})\times\overrightarrow{OE} &= \vec{\omega}_2\times\overrightarrow{O_2 F}.
+\end{aligned}
+\]
+由图 5.29 中的方向关系写成标量方程：
+\[
+\begin{aligned}
+\omega_3 R_1 - \omega_{43} r_1 &= \omega_1 R_1, \\
+\omega_3 R_2 + \omega_{43} r_2 &= \omega_2 R_2.
+\end{aligned}
+\]
+代入已知数据 $R_1 = 10\,\mathrm{cm}$，$R_2 = 5\,\mathrm{cm}$，$r_1 = 5\,\mathrm{cm}$，$r_2 = 2\,\mathrm{cm}$，$\omega_1 = 4.5\,\mathrm{rad/s}$，$\omega_2 = 9\,\mathrm{rad/s}$：
+\[
+\begin{aligned}
+10\omega_3 - 5\omega_{43} &= 4.5 \times 10 = 45, \\
+5\omega_3 + 2\omega_{43} &= 9 \times 5 = 45.
+\end{aligned}
+\]
+将第二式乘以 $2.5$ 后与第一式相加，消去 $\omega_{43}$：
+\[
+(10 + 12.5)\omega_3 = 45 + 112.5 \implies 22.5\omega_3 = 157.5 \implies \omega_3 = 7\,\mathrm{rad/s}.
+\]
+代回第二式得
+\[
+\omega_{43} = \frac{45 - 5 \times 7}{2} = 5\,\mathrm{rad/s}.
+\]
+两解均为正值，说明实际转向与假设方向一致：$\vec{\omega}_3$ 与 $\vec{\omega}_1, \vec{\omega}_2$ 同向（沿 $BA$ 方向），$\vec{\omega}_{43}$ 沿行星齿轮轴指向 $O$。
+
+最终结果：
+\[
+\boxed{\omega_3 = 7\,\mathrm{rad/s}\;(\text{与 }\omega_1,\omega_2\text{ 同向}), \qquad \omega_{43} = 5\,\mathrm{rad/s}\;(\text{沿行星轮轴指向 }O).}
+\]
+\end{solution}
+
+
+
+\begin{problem}{5.2.10}
+用什么样的动系可把刚体做定点转动时用的 $\dot{\theta}, \dot{\varphi}, \dot{\psi}$ 三个角速度中的一个作为相对角速度，而另两个作为牵连角速度。
+\end{problem}
+\begin{solution}
+定点转动刚体的角速度矢量可分解为进动、章动与自转三个分角速度之和：
+\[
+\vec{\omega} = \dot{\varphi}\,\vec{\zeta}^0 + \dot{\theta}\,\vec{n}^0 + \dot{\psi}\,\vec{k},
+\]
+其中 $\vec{\zeta}^0$ 为静系 $\zeta$ 轴单位矢量，$\vec{n}^0$ 为节线 $ON$ 单位矢量，$\vec{k}$ 为固连于刚体的 $z$ 轴单位矢量。
+
+只需选取一个\textbf{部分固连于刚体}的转动参考系 $Oxyz$ 作为动参考系（原点取在刚体的定点 $O$ 处）：
+- 使动系的 $z$ 轴始终与刚体的自转轴（固连于刚体的 $z$ 轴）重合，而动系不随刚体绕该 $z$ 轴自转（例如取节线 $ON$ 为动系的 $x$ 轴，即雷斯尔/中间参考系）。
+
+在此动参考系下，动系本身的转动角速度（牵连角速度）为
+\[
+\vec{\omega}_e = \dot{\varphi}\,\vec{\zeta}^0 + \dot{\theta}\,\vec{n}^0,
+\]
+而刚体相对于此动参考系的转动（相对角速度）仅有绕 $z$ 轴的自转分量：
+\[
+\vec{\omega}_r = \dot{\psi}\,\vec{k}.
+\]
+（这样就将 $\dot{\psi}$ 作为相对角速度，而将 $\dot{\varphi}$ 与 $\dot{\theta}$ 作为牵连角速度。）
+
+\[
+\boxed{\text{取原点在 } O\text{、} z \text{ 轴固连于刚体而不随其自转的动参考系，则 } \vec{\omega}_r = \dot{\psi}\,\vec{k},\;\; \vec{\omega}_e = \dot{\varphi}\,\vec{\zeta}^0 + \dot{\theta}\,\vec{n}^0.}
+\]
+\end{solution}
+
+

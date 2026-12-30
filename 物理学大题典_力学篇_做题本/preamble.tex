@@ -1,0 +1,57 @@
+\usepackage{amsmath,amssymb,mathtools,bm,esint}
+\usepackage[a4paper,left=2cm,right=2cm,top=1.9cm,bottom=1.9cm,headheight=15pt]{geometry}
+\usepackage{graphicx,booktabs,array,tabularx,siunitx,enumitem}
+\usepackage{tikz,pgfplots,circuitikz}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,angles,quotes,calc,patterns,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,positioning,intersections,3d,shapes.geometric}
+\usepackage{tcolorbox,fancyhdr}
+\tcbuselibrary{skins,breakable}
+\usepackage[unicode=true,hidelinks,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\everymath{\displaystyle}
+\setlength{\lineskiplimit}{5pt}
+\setlength{\lineskip}{5pt}
+\linespread{1.10}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 物理学大题典·力学篇 做题本详细解答}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.2em,itemsep=.2em,topsep=.25em,parsep=0pt}
+\setlist[itemize]{nosep,leftmargin=2em}
+\emergencystretch=3em\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\ctexset{
+  chapter={beforeskip=0pt,afterskip=10pt,format=\Large\bfseries},
+  section={beforeskip=6pt,afterskip=6pt,format=\large\bfseries}
+}
+\newif\ifprobnewpage
+\probnewpagetrue
+\let\stdchapter\chapter
+\renewcommand{\chapter}[1]{\stdchapter{#1}\global\probnewpagefalse}
+\let\stdsection\section
+\makeatletter
+\renewcommand{\section}{\@ifstar{\@mysecstar}{\@mysec}}
+\newcommand{\@mysecstar}[1]{\ifprobnewpage\clearpage\fi\stdsection*{#1}\global\probnewpagefalse}
+\newcommand{\@mysec}[1]{\ifprobnewpage\clearpage\fi\stdsection{#1}\global\probnewpagefalse}
+\makeatother
+\newcounter{problemindex}
+\newenvironment{problem}[1]{%
+ \ifprobnewpage\clearpage\else\global\probnewpagetrue\par\vspace{4pt}\fi
+ \stepcounter{problemindex}%
+ \pdfbookmark[2]{题 #1}{problem:\theproblemindex}%
+ \begin{tcolorbox}[enhanced,colback=gray!6,colframe=gray!65,boxrule=.5pt,leftrule=2.5pt,arc=1pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=0pt,after skip=8pt,nobeforeafter=false]
+ \textbf{\large 题 #1}
+ \end{tcolorbox}\noindent
+}{\par\vspace{0.3em}}
+\newenvironment{solution}{%
+ \begin{tcolorbox}[enhanced,breakable,colback=blue!2!white,colframe=blue!45!black,boxrule=0pt,leftrule=2pt,arc=0pt,left=8pt,right=5pt,top=5pt,bottom=5pt,before skip=5pt,after skip=10pt]
+ \noindent\textbf{\color{blue!55!black}【解】}\enspace
+}{\end{tcolorbox}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\tikzset{>=Latex,axis/.style={->,thin},vec/.style={->,thick},wall/.style={pattern=north east lines,pattern color=gray!60},spring/.style={decorate,decoration={coil,aspect=.4,segment length=2.5mm,amplitude=1.5mm}}}

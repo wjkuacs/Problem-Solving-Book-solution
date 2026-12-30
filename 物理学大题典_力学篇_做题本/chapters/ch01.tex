@@ -1,0 +1,2108 @@
+\chapter{质点运动学}
+
+\section{速度、加速度、运动学方程和轨道}
+
+\begin{problem}{1.1.1}
+一物体做直线运动,它的运动学方程为
+
+\[
+x = a t + b t ^ {2} + c t ^ {3}
+\]
+
+其中 $a, b, c$ 均为常量. 求：
+
+(1) $t=1\sim2$ 期间的位移,平均速度和平均加速度;
+
+(2) t=2 时的速度和加速度.
+\end{problem}
+\begin{solution}
+由运动学方程 $x(t) = at + bt^2 + ct^3$，对时间 $t$ 逐次求导得速度和加速度：
+\[
+v(t) = \frac{\dd x}{\dd t} = a + 2bt + 3ct^2, \qquad a(t) = \frac{\dd v}{\dd t} = 2b + 6ct.
+\]
+
+(1) 在 $t = 1$ 至 $t = 2$ 期间，时间间隔 $\Delta t = 2 - 1 = 1$。位移为
+\[
+\Delta x = x(2) - x(1) = (2a + 4b + 8c) - (a + b + c) = \boxed{a + 3b + 7c}.
+\]
+平均速度为
+\[
+\bar{v} = \frac{\Delta x}{\Delta t} = \frac{a + 3b + 7c}{1} = \boxed{a + 3b + 7c}.
+\]
+平均加速度为
+\[
+\bar{a} = \frac{v(2) - v(1)}{\Delta t} = \frac{(a + 4b + 12c) - (a + 2b + 3c)}{1} = \boxed{2b + 9c}.
+\]
+
+(2) 当 $t = 2$ 时，瞬时速度和瞬时加速度分别为
+\[
+v(2) = \left.(a + 2bt + 3ct^2)\right|_{t=2} = \boxed{a + 4b + 12c},
+\]
+\[
+a(2) = \left.(2b + 6ct)\right|_{t=2} = \boxed{2b + 12c}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.2}
+一质点沿 $x$ 方向做直线运动, $t$ 时刻的坐标为 $x = 5t^2 - t^3$ , 式中 $x$ 以米计, $t$ 以秒计. 求:
+
+(1) 第 4 秒内的位移和平均速度；
+
+(2) 第 4 秒内质点所走过的路程.
+\end{problem}
+\begin{solution}
+由运动学方程 $x(t) = 5t^2 - t^3$（单位：$\mathrm{m}$），求导得速度：
+\[
+v(t) = \frac{\dd x}{\dd t} = 10t - 3t^2.
+\]
+
+(1) 第 $4\,\mathrm{s}$ 内是指从 $t = 3\,\mathrm{s}$ 到 $t = 4\,\mathrm{s}$。对应的位置为
+\[
+x(3) = 5 \times 3^2 - 3^3 = 18\,\mathrm{m}, \qquad x(4) = 5 \times 4^2 - 4^3 = 16\,\mathrm{m}.
+\]
+故第 $4\,\mathrm{s}$ 内的位移为
+\[
+\Delta x = x(4) - x(3) = 16 - 18 = \boxed{-2\,\mathrm{m}}.
+\]
+平均速度为
+\[
+\bar{v} = \frac{\Delta x}{4 - 3} = \boxed{-2\,\mathrm{m\cdot s^{-1}}}.
+\]
+
+(2) 令 $v(t) = 0$，得 $t(10 - 3t) = 0$，所以在 $t \in [3, 4]\,\mathrm{s}$ 内速度在
+\[
+t_0 = \frac{10}{3}\,\mathrm{s}
+\]
+处变号（$3 \leqslant t < \frac{10}{3}$ 时 $v > 0$，$\frac{10}{3} < t \leqslant 4$ 时 $v < 0$）。此时质点位置为
+\[
+x\!\left(\frac{10}{3}\right) = 5\left(\frac{10}{3}\right)^2 - \left(\frac{10}{3}\right)^3 = \frac{500}{9} - \frac{1000}{27} = \frac{500}{27}\,\mathrm{m} \approx 18.52\,\mathrm{m}.
+\]
+因此，第 $4\,\mathrm{s}$ 内质点走过的路程为
+\[
+s = \left|x\!\left(\frac{10}{3}\right) - x(3)\right| + \left|x(4) - x\!\left(\frac{10}{3}\right)\right| = \left(\frac{500}{27} - 18\right) + \left(\frac{500}{27} - 16\right) = \frac{82}{27}\,\mathrm{m} = \boxed{3.04\,\mathrm{m}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.3}
+一质点 $t = 0$ 时从原点出发，以恒定速率向 $x$ 正方向沿轨道 $x^{2} + (y - r)^{2} = r^{2}$ 运动，其中 $r$ 为常量. $T$ 时又回到原点. 求：
+
+(1) $t=\frac{1}{3}T$ 时的位矢、速度和加速度；
+
+(2) 在 t=0 至 $t=\frac{1}{3}T$ 期间，质点的位移、平均速度和平均加速度.
+\end{problem}
+\begin{solution}
+轨道方程 $x^2 + (y - r)^2 = r^2$ 表示圆心在 $(0, r)$、半径为 $r$ 的圆。质点 $t = 0$ 时位于原点 $(0, 0)$，以恒定速率 $v$ 沿 $x$ 正方向（即逆时针方向）做匀速圆周运动，周期为 $T$，故角速度 $\omega = \frac{2\pi}{T}$。
+
+由圆的参数方程并结合初始条件 $x(0) = 0$、$y(0) = 0$ 及 $\dot{x}(0) > 0$，可得运动学方程：
+\[
+\begin{cases}
+x(t) = r\sin\!\left(\dfrac{2\pi}{T}t\right), \\[6pt]
+y(t) = r\left[1 - \cos\!\left(\dfrac{2\pi}{T}t\right)\right].
+\end{cases}
+\]
+（也可通过轨道方程对 $t$ 求导并利用 $\dot{x}^2 + \dot{y}^2 = v^2$ 分离变量积分，再由 $t = T$ 时回到原点定出 $\frac{v}{r} = \frac{2\pi}{T}$。）
+
+写成矢量形式为
+\[
+\bm{r}(t) = r\sin\!\left(\frac{2\pi}{T}t\right)\bm{i} + r\left[1 - \cos\!\left(\frac{2\pi}{T}t\right)\right]\bm{j}.
+\]
+逐次求导得速度和加速度：
+\[
+\begin{aligned}
+\bm{v}(t) &= \frac{2\pi r}{T}\cos\!\left(\frac{2\pi}{T}t\right)\bm{i} + \frac{2\pi r}{T}\sin\!\left(\frac{2\pi}{T}t\right)\bm{j}, \\
+\bm{a}(t) &= -\frac{4\pi^2 r}{T^2}\sin\!\left(\frac{2\pi}{T}t\right)\bm{i} + \frac{4\pi^2 r}{T^2}\cos\!\left(\frac{2\pi}{T}t\right)\bm{j}.
+\end{aligned}
+\]
+
+(1) 当 $t = \frac{1}{3}T$ 时，$\frac{2\pi}{T}t = \frac{2\pi}{3}$，有 $\sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$，$\cos\frac{2\pi}{3} = -\frac{1}{2}$。代入上述各式得
+\[
+\begin{aligned}
+\bm{r}\!\left(\frac{T}{3}\right) &= \boxed{\frac{\sqrt{3}}{2}r\bm{i} + \frac{3}{2}r\bm{j}}, \\
+\bm{v}\!\left(\frac{T}{3}\right) &= \boxed{-\frac{\pi r}{T}\bm{i} + \frac{\sqrt{3}\pi r}{T}\bm{j}}, \\
+\bm{a}\!\left(\frac{T}{3}\right) &= \boxed{-\frac{2\sqrt{3}\pi^2 r}{T^2}\bm{i} - \frac{2\pi^2 r}{T^2}\bm{j}}.
+\end{aligned}
+\]
+
+(2) 在 $t = 0$ 时，$\bm{r}(0) = \bm{0}$，$\bm{v}(0) = \frac{2\pi r}{T}\bm{i}$。因此在 $t = 0$ 至 $t = \frac{1}{3}T$ 期间：
+
+位移为
+\[
+\Delta\bm{r} = \bm{r}\!\left(\frac{T}{3}\right) - \bm{r}(0) = \boxed{\frac{\sqrt{3}}{2}r\bm{i} + \frac{3}{2}r\bm{j}}.
+\]
+平均速度为
+\[
+\bar{\bm{v}} = \frac{\Delta\bm{r}}{T/3} = \boxed{\frac{3\sqrt{3}r}{2T}\bm{i} + \frac{9r}{2T}\bm{j}}.
+\]
+平均加速度为
+\[
+\bar{\bm{a}} = \frac{\bm{v}(T/3) - \bm{v}(0)}{T/3} = \frac{3}{T}\left(-\frac{3\pi r}{T}\bm{i} + \frac{\sqrt{3}\pi r}{T}\bm{j}\right) = \boxed{-\frac{9\pi r}{T^2}\bm{i} + \frac{3\sqrt{3}\pi r}{T^2}\bm{j}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.4}
+一质点从位矢为 $r(0) = 4j$ 的位置以初速度 $\bm{v}(0) = 4i$ 开始运动，其加速度与时间的关系为 $a = 3ti - 2j$ . 所有的长度以米计，时间以秒计. 求：
+
+(1) 经过多长时间质点到达 x 轴；
+
+(2) 到达 x 轴时的位置.
+\end{problem}
+\begin{solution}
+由加速度 $\bm{a}(t) = 3t\bm{i} - 2\bm{j}$ 及初始条件 $\bm{v}(0) = 4\bm{i}$、$\bm{r}(0) = 4\bm{j}$，逐次积分得速度和位矢：
+\[
+\begin{aligned}
+\bm{v}(t) &= \bm{v}(0) + \int_0^t \bm{a}(t')\dd t' = \left(4 + \frac{3}{2}t^2\right)\bm{i} - 2t\bm{j}, \\
+\bm{r}(t) &= \bm{r}(0) + \int_0^t \bm{v}(t')\dd t' = \left(4t + \frac{1}{2}t^3\right)\bm{i} + (4 - t^2)\bm{j}.
+\end{aligned}
+\]
+
+(1) 质点到达 $x$ 轴时，纵坐标 $y(t) = 0$，即
+\[
+4 - t^2 = 0 \implies t = \boxed{2\,\mathrm{s}} \quad (\text{舍去负根 } t = -2\,\mathrm{s}).
+\]
+
+(2) 将 $t = 2\,\mathrm{s}$ 代入位矢表达式，得
+\[
+\bm{r}(2) = \left(4 \times 2 + \frac{1}{2}\times 2^3\right)\bm{i} + (4 - 2^2)\bm{j} = 12\bm{i}.
+\]
+故到达 $x$ 轴时的位置为 $\boxed{(12\,\mathrm{m},\,0)}$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.5}
+质点沿直线从静止开始运动,其加速度与时间的关系如图 1.1 所示,作出速度与时间的关系及位置与时间关系图.
+\begin{center}
+\input{figures/chapter1/fig_1_1_5_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由图 1.1 可知，加速度 $a(t)$（单位：$\mathrm{m\cdot s^{-2}}$）为分段线性周期锯齿函数：
+\[
+a(t) = \begin{cases}
+t, & 0 \leqslant t < 1, \\
+t - 2, & 1 < t < 3, \\
+t - 4, & 3 < t < 5, \\
+t - 6, & 5 < t < 7, \\
+\cdots
+\end{cases}
+\]
+一般地，对 $k = 1, 2, 3, \cdots$，在区间 $(2k-1,\,2k+1)$ 内有 $a(t) = t - 2k$。
+
+尽管 $a(t)$ 在 $t = 1, 3, 5, \cdots$ 处不连续，但速度 $v(t)$ 和位置 $x(t)$ 必定连续。设初始条件为 $v(0) = 0$、$x(0) = 0$，逐段积分并利用分段点处的连续性确定积分常数：
+
+1. $0 \leqslant t \leqslant 1$：
+\[
+v(t) = \frac{1}{2}t^2, \qquad x(t) = \frac{1}{6}t^3.
+\]
+在 $t = 1$ 处，$v(1) = \frac{1}{2}$，$x(1) = \frac{1}{6}$。
+
+2. $1 \leqslant t \leqslant 3$：
+\[
+v(t) = \frac{1}{2} + \int_1^t (t'-2)\dd t' = \frac{1}{2}t^2 - 2t + 2,
+\]
+\[
+x(t) = \frac{1}{6} + \int_1^t \left(\frac{1}{2}t'^2 - 2t' + 2\right)\dd t' = \frac{1}{6}t^3 - t^2 + 2t - 1.
+\]
+在 $t = 3$ 处，$v(3) = \frac{1}{2}$，$x(3) = \frac{5}{2}$。
+
+3. $3 \leqslant t \leqslant 5$：
+\[
+v(t) = \frac{1}{2} + \int_3^t (t'-4)\dd t' = \frac{1}{2}t^2 - 4t + 8,
+\]
+\[
+x(t) = \frac{5}{2} + \int_3^t \left(\frac{1}{2}t'^2 - 4t' + 8\right)\dd t' = \frac{1}{6}t^3 - 2t^2 + 8t - 10.
+\]
+在 $t = 5$ 处，$v(5) = \frac{1}{2}$，$x(5) = \frac{41}{6}$。
+
+4. $5 \leqslant t \leqslant 7$：
+\[
+v(t) = \frac{1}{2} + \int_5^t (t'-6)\dd t' = \frac{1}{2}t^2 - 6t + 18,
+\]
+\[
+x(t) = \frac{41}{6} + \int_5^t \left(\frac{1}{2}t'^2 - 6t' + 18\right)\dd t' = \frac{1}{6}t^3 - 3t^2 + 18t - 35.
+\]
+
+综上，可得：
+\[
+v(t) = \begin{cases}
+\frac{1}{2}t^2, & 0 \leqslant t \leqslant 1, \\
+\frac{1}{2}(t-2)^2, & 1 \leqslant t \leqslant 3, \\
+\frac{1}{2}(t-4)^2, & 3 \leqslant t \leqslant 5, \\
+\frac{1}{2}(t-6)^2, & 5 \leqslant t \leqslant 7, \\
+\cdots
+\end{cases}
+\qquad
+x(t) = \begin{cases}
+\frac{1}{6}t^3, & 0 \leqslant t \leqslant 1, \\
+\frac{1}{6}(t-2)^3 + \frac{1}{3}, & 1 \leqslant t \leqslant 3, \\
+\frac{1}{6}(t-4)^3 + \frac{2}{3}, & 3 \leqslant t \leqslant 5, \\
+\frac{1}{6}(t-6)^3 + 1, & 5 \leqslant t \leqslant 7, \\
+\cdots
+\end{cases}
+\]
+注意：展开 $x(t)$ 的各段即为 $\frac{1}{6}t^3 - t^2 + 2t - 1$、$\frac{1}{6}t^3 - 2t^2 + 8t - 10$、$\frac{1}{6}t^3 - 3t^2 + 18t - 35$。由此可看出：
+- $v(t)$ 是周期为 $2\,\mathrm{s}$ 的非负函数，在 $t = 2, 4, 6, \cdots$ 处与 $t$ 轴相切（$v=0$），在 $t = 1, 3, 5, \cdots$ 处取极大值 $\frac{1}{2}\,\mathrm{m\cdot s^{-1}}$（尖点）；
+- $x(t)$ 单调递增，在 $t = 2k$ 处为水平拐点（$v=0$，$a=0$），且满足 $x(2k) = \frac{k}{3}\,\mathrm{m}$。
+
+其 $v\text{-}t$ 图和 $x\text{-}t$ 图分别如下所示：
+\begin{center}
+\begin{tikzpicture}[>=Stealth, x=0.75cm, y=2.0cm]
+  \draw[->, thick] (0,0) -- (7.4,0) node[right=2pt] {$t/\mathrm{s}$};
+  \draw[->, thick] (0,0) -- (0,0.8) node[above=2pt] {$v/(\mathrm{m\cdot s^{-1}})$};
+  \node[below left=1pt] at (0,0) {$0$};
+  \draw (0,0.5) -- (-0.08,0.5) node[left=1pt] {$0.5$};
+  \draw[dashed] (0,0.5) -- (7.0,0.5);
+  \foreach \x in {1,2,3,4,5,6,7} {
+    \draw (\x,0.03) -- (\x,-0.03) node[below=2pt] {$\x$};
+  }
+  \draw[thick, domain=0:1, samples=30] plot (\x, {0.5*\x*\x});
+  \draw[thick, domain=1:3, samples=50] plot (\x, {0.5*(\x-2)*(\x-2)});
+  \draw[thick, domain=3:5, samples=50] plot (\x, {0.5*(\x-4)*(\x-4)});
+  \draw[thick, domain=5:7, samples=50] plot (\x, {0.5*(\x-6)*(\x-6)});
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Stealth, x=0.75cm, y=1.35cm]
+  \draw[->, thick] (0,0) -- (7.4,0) node[right=2pt] {$t/\mathrm{s}$};
+  \draw[->, thick] (0,0) -- (0,1.45) node[above=2pt] {$x/\mathrm{m}$};
+  \node[below left=1pt] at (0,0) {$0$};
+  \draw (0,0.333) -- (-0.08,0.333) node[left=1pt] {$\frac{1}{3}$};
+  \draw (0,0.667) -- (-0.08,0.667) node[left=1pt] {$\frac{2}{3}$};
+  \draw (0,1.0) -- (-0.08,1.0) node[left=1pt] {$1$};
+  \foreach \x in {1,2,3,4,5,6,7} {
+    \draw (\x,0.04) -- (\x,-0.04) node[below=2pt] {$\x$};
+  }
+  \draw[thick, domain=0:1, samples=30] plot (\x, {(\x^3)/6});
+  \draw[thick, domain=1:3, samples=50] plot (\x, {((\x-2)^3)/6 + 1/3});
+  \draw[thick, domain=3:5, samples=50] plot (\x, {((\x-4)^3)/6 + 2/3});
+  \draw[thick, domain=5:7, samples=50] plot (\x, {((\x-6)^3)/6 + 1});
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+
+
+\begin{problem}{1.1.6}
+一质点以恒定的径向速度分量 $\dot{r} = 4\mathrm{m}\cdot \mathrm{s}^{-1}$ 、横向速度分量与矢径成正比，比例系数为 $3\mathrm{rad / s}$ ，在一平面内运动。当质点离出发点 $4\mathrm{m}$ 时，它的速度及加速度的大小为何值？
+\end{problem}
+\begin{solution}
+取平面极坐标系 $(r, \varphi)$，以出发点为极点，设 $t = 0$ 时 $r = 0$、$\varphi = 0$。由题意知
+\[
+\dot{r} = 4\,\mathrm{m\cdot s^{-1}}, \qquad r\dot{\varphi} = 3r \implies \dot{\varphi} = 3\,\mathrm{rad\cdot s^{-1}}.
+\]
+对时间积分得
+\[
+r = 4t, \qquad \varphi = 3t,
+\]
+以及
+\[
+\ddot{r} = 0, \qquad \ddot{\varphi} = 0.
+\]
+（此轨道为阿基米德螺线 $r = \frac{4}{3}\varphi$。）
+
+在极坐标中，速度和加速度分别为
+\[
+\begin{aligned}
+\bm{v} &= \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi = 4\bm{e}_r + 12t\bm{e}_\varphi, \\
+\bm{a} &= (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi = -36t\bm{e}_r + 24\bm{e}_\varphi.
+\end{aligned}
+\]
+当质点离出发点的直线距离为 $r = 4\,\mathrm{m}$ 时，有 $4t = 4$，即 $t = 1\,\mathrm{s}$。此时速度和加速度的大小分别为
+\[
+v = \sqrt{\dot{r}^2 + (r\dot{\varphi})^2}\Big|_{t=1} = \sqrt{4^2 + 12^2} = \boxed{4\sqrt{10}\,\mathrm{m\cdot s^{-1}}},
+\]
+\[
+a = \sqrt{a_r^2 + a_\varphi^2}\Big|_{t=1} = \sqrt{(-36)^2 + 24^2} = \boxed{12\sqrt{13}\,\mathrm{m\cdot s^{-2}}}.
+\]
+
+\textbf{注：}若题中“离出发点 $4\,\mathrm{m}$”是指沿轨道走过的路程 $s = 4\,\mathrm{m}$，则需由 $s(t_1) = \int_0^{t_1}\sqrt{16 + 144t^2}\dd t = 4$ 数值解出 $t_1$，再代入上式求 $v(t_1)$ 与 $a(t_1)$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.7}
+质点的运动学方程为：(1) $r = (4t + 5t^2)i - 5j$ ；(2) $r = (2 + 3t)i - (2t - 3t^2)j$ . 求两运动的轨迹.
+\end{problem}
+\begin{solution}
+(1) 运动学方程的分量形式为
+\[
+x = 4t + 5t^2, \qquad y = -5.
+\]
+纵坐标恒为 $-5$，故运动轨迹为平行于 $x$ 轴的直线（若限 $t \geqslant 0$，则为 $x \geqslant 0$ 的射线）：
+\[
+\boxed{y = -5}.
+\]
+
+(2) 运动学方程的分量形式为
+\[
+x = 2 + 3t, \qquad y = -(2t - 3t^2) = 3t^2 - 2t.
+\]
+由第一式解出 $t = \frac{x - 2}{3}$，代入第二式消去 $t$：
+\[
+y = 3\left(\frac{x - 2}{3}\right)^2 - 2\left(\frac{x - 2}{3}\right) = \frac{(x - 2)^2 - 2(x - 2)}{3}.
+\]
+整理得轨迹方程为抛物线：
+\[
+\boxed{(x - 2)^2 - 2(x - 2) - 3y = 0} \quad \left(\text{即 } y = \frac{1}{3}x^2 - 2x + \frac{8}{3}\right).
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.8}
+一质点沿直线运动, 其速度为 $v = A t - B x$ , 其中 $A, B$ 均为常数. 当 $t = 0$ 时, $x = 0$ . 试求位置坐标与 $t$ 的函数关系式及 $t = 0$ 时的加速度 $a_0$ .
+\end{problem}
+\begin{solution}
+由题意得一阶线性非齐次微分方程
+\[
+\frac{\dd x}{\dd t} + Bx = At,
+\]
+初始条件为 $x(0) = 0$。
+
+乘以积分因子 $\mathrm{e}^{Bt}$，方程化为
+\[
+\frac{\dd}{\dd t}\!\left(x\mathrm{e}^{Bt}\right) = At\mathrm{e}^{Bt}.
+\]
+对时间从 $0$ 到 $t$ 积分，利用分部积分法得
+\[
+x\mathrm{e}^{Bt} - x(0) = \int_0^t At'\mathrm{e}^{Bt'}\dd t' = \left.\frac{A}{B}\left(t' - \frac{1}{B}\right)\mathrm{e}^{Bt'}\right|_0^t = \frac{A}{B}\left(t - \frac{1}{B}\right)\mathrm{e}^{Bt} + \frac{A}{B^2}.
+\]
+由 $x(0) = 0$，两边同乘 $\mathrm{e}^{-Bt}$ 得位置坐标与时间 $t$ 的函数关系式：
+\[
+x(t) = \boxed{\frac{A}{B^2}\left(\mathrm{e}^{-Bt} - 1\right) + \frac{A}{B}t}.
+\]
+对 $t$ 逐次求导，得速度和加速度：
+\[
+v(t) = \frac{\dd x}{\dd t} = \frac{A}{B}\left(1 - \mathrm{e}^{-Bt}\right), \qquad a(t) = \frac{\dd v}{\dd t} = A\mathrm{e}^{-Bt}.
+\]
+故 $t = 0$ 时的加速度为
+\[
+a_0 = a(0) = \boxed{A}.
+\]
+（也可直接对 $v = At - Bx$ 求导得 $a = A - Bv$，代入 $t = 0$、$x = 0$ 时的 $v(0) = 0$，即得 $a_0 = A$。）
+\end{solution}
+
+
+
+\begin{problem}{1.1.9}
+某固体燃料火箭的垂直加速度为
+
+\[
+a = k \mathrm{e} ^ {- b t} - c v - g
+\]
+
+式中 b、c、k 均为常数，v 是获得的垂直速度，g 是重力加速度。在大气中运行时，g 被视为常量。试求火箭发射后 t 秒时的垂直速度。
+\end{problem}
+\begin{solution}
+由题意知垂直速度 $v(t)$ 满足一阶线性非齐次常微分方程：
+\[
+\frac{\dd v}{\dd t} + cv = k\mathrm{e}^{-bt} - g,
+\]
+初始条件为 $t = 0$ 时 $v = 0$。
+
+方程两边同乘积分因子 $\mathrm{e}^{ct}$，得
+\[
+\frac{\dd}{\dd t}\!\left(v\mathrm{e}^{ct}\right) = k\mathrm{e}^{(c-b)t} - g\mathrm{e}^{ct}.
+\]
+设 $c \neq b$ 且 $c \neq 0$，对时间从 $0$ 到 $t$ 积分：
+\[
+v\mathrm{e}^{ct} - 0 = \left.\frac{k}{c - b}\mathrm{e}^{(c-b)t'}\right|_0^t - \left.\frac{g}{c}\mathrm{e}^{ct'}\right|_0^t = \frac{k}{c - b}\left[\mathrm{e}^{(c-b)t} - 1\right] - \frac{g}{c}\left(\mathrm{e}^{ct} - 1\right).
+\]
+两边同乘 $\mathrm{e}^{-ct}$，即得火箭发射后 $t$ 秒时的垂直速度：
+\[
+v(t) = \boxed{\frac{k}{c - b}\left(\mathrm{e}^{-bt} - \mathrm{e}^{-ct}\right) + \frac{g}{c}\left(\mathrm{e}^{-ct} - 1\right)}.
+\]
+
+\textbf{注：}若恰有 $b = c$，对上式取极限 $b \to c$（或直接积分 $\int_0^t k\dd t' = kt$），可得 $v(t) = kt\mathrm{e}^{-ct} + \frac{g}{c}(\mathrm{e}^{-ct} - 1)$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.10}
+图 1.2 中机构包括一根固定的弯成曲线的杆和一根用轴钉可绕 O 点转动的动杆 OC。弯杆曲线的方程为 $r=20\sin2\varphi$ 。木块 A 和 B 钉在一起，A、B 分别沿弯杆和直杆 OC 滑动。若 OC 以恒定角速度 5rad/s 做逆时针转动。求木块 A、B 在 r=10cm 处时的速度和加速度。
+\begin{center}
+\input{figures/chapter1/fig_1_1_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取平面极坐标系 $(r, \varphi)$，极点在 $O$ 点。木块 $A$、$B$ 的位置同时满足弯杆曲线方程和直杆 $OC$ 的转角方程：
+\[
+r = 20\sin 2\varphi \quad (\text{单位：cm}), \qquad \dot{\varphi} = 5\,\mathrm{rad/s}, \qquad \ddot{\varphi} = 0.
+\]
+对 $r$ 求一阶、二阶时间导数：
+\[
+\dot{r} = 40\cos 2\varphi \cdot \dot{\varphi}, \qquad \ddot{r} = -80\sin 2\varphi \cdot \dot{\varphi}^2 + 40\cos 2\varphi \cdot \ddot{\varphi} = -80\sin 2\varphi \cdot \dot{\varphi}^2.
+\]
+当 $r = 10\,\mathrm{cm}$ 时，$\sin 2\varphi = \frac{10}{20} = \frac{1}{2}$，在第一象限内（$0 < \varphi < \frac{\pi}{2}$）有两个对应位置：
+\[
+2\varphi = \frac{\pi}{6} \quad \left(\cos 2\varphi = \frac{\sqrt{3}}{2}\right) \qquad \text{及} \qquad 2\varphi = \frac{5\pi}{6} \quad \left(\cos 2\varphi = -\frac{\sqrt{3}}{2}\right).
+\]
+
+(1) 在 $r = 10\,\mathrm{cm}$、$2\varphi = \frac{\pi}{6}$（即 $\varphi = \frac{\pi}{12}$）处：
+\[
+\begin{aligned}
+\bm{v} &= \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi = \left(40 \times \frac{\sqrt{3}}{2} \times 5\right)\bm{e}_r + (10 \times 5)\bm{e}_\varphi \\
+&= \boxed{\left(100\sqrt{3}\bm{e}_r + 50\bm{e}_\varphi\right)\,\mathrm{cm\cdot s^{-1}}}, \\
+\bm{a} &= (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi \\
+&= \left(-80 \times \frac{1}{2} \times 5^2 - 10 \times 5^2\right)\bm{e}_r + \left(0 + 2 \times 40 \times \frac{\sqrt{3}}{2} \times 5^2\right)\bm{e}_\varphi \\
+&= \boxed{\left(-1250\bm{e}_r + 1000\sqrt{3}\bm{e}_\varphi\right)\,\mathrm{cm\cdot s^{-2}}}.
+\end{aligned}
+\]
+
+(2) 在 $r = 10\,\mathrm{cm}$、$2\varphi = \frac{5\pi}{6}$（即 $\varphi = \frac{5\pi}{12}$）处：
+\[
+\begin{aligned}
+\bm{v} &= \left[40 \times \left(-\frac{\sqrt{3}}{2}\right) \times 5\right]\bm{e}_r + (10 \times 5)\bm{e}_\varphi \\
+&= \boxed{\left(-100\sqrt{3}\bm{e}_r + 50\bm{e}_\varphi\right)\,\mathrm{cm\cdot s^{-1}}}, \\
+\bm{a} &= \left(-80 \times \frac{1}{2} \times 5^2 - 10 \times 5^2\right)\bm{e}_r + \left[0 + 2 \times 40 \times \left(-\frac{\sqrt{3}}{2}\right) \times 5^2\right]\bm{e}_\varphi \\
+&= \boxed{\left(-1250\bm{e}_r - 1000\sqrt{3}\bm{e}_\varphi\right)\,\mathrm{cm\cdot s^{-2}}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.11}
+质点以恒定速率 v 沿图示的半径为 R 的圆形轨道运动, 用图 1.3 示的极坐标写出质点在 $0 \leqslant \varphi \leqslant 2\pi$ 的各个位置时的速度和加速度.
+\begin{center}
+\input{figures/chapter1/fig_1_1_11_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+由图 1.3 可知，极点位于圆周上，圆心在极轴上 $(R, 0)$ 处。该圆的极坐标方程为
+\[
+r = 2R\cos\varphi \quad \left(-\frac{\pi}{2} \leqslant \varphi \leqslant \frac{\pi}{2}\right).
+\]
+在 $0 \leqslant \varphi \leqslant 2\pi$ 的范围内，若约定径向坐标 $r \geqslant 0$，则轨道方程写作
+\[
+r = 2R|\cos\varphi| = \begin{cases}
+2R\cos\varphi, & 0 \leqslant \varphi \leqslant \dfrac{\pi}{2} \text{ 或 } \dfrac{3\pi}{2} \leqslant \varphi \leqslant 2\pi, \\[6pt]
+-2R\cos\varphi, & \dfrac{\pi}{2} \leqslant \varphi \leqslant \dfrac{3\pi}{2}.
+\end{cases}
+\]
+由圆周角与圆心角的关系，质点绕圆心逆时针运动的角速度为 $\frac{v}{R} = 2\dot{\varphi}$，故
+\[
+\dot{\varphi} = \frac{v}{2R}, \qquad \ddot{\varphi} = 0.
+\]
+（当质点通过极点 $r = 0$，即 $\varphi = \frac{\pi}{2}$ 与 $\varphi = \frac{3\pi}{2}$ 时，极角发生 $\pi$ 的跳变，$\dot{r}$ 与 $\ddot{r}$ 在极坐标下无定义；但借助于极坐标基矢的转动，仍可用自然坐标连续地表示。）
+
+对 $r$ 在各开区间内求一、二阶导数：
+- 当 $0 \leqslant \varphi < \frac{\pi}{2}$ 或 $\frac{3\pi}{2} < \varphi \leqslant 2\pi$ 时：
+\[
+\dot{r} = -2R\sin\varphi\,\dot{\varphi} = -v\sin\varphi, \qquad \ddot{r} = -2R\cos\varphi\,\dot{\varphi}^2 = -\frac{v^2}{2R}\cos\varphi.
+\]
+代入极坐标速度、加速度公式：
+\[
+\begin{aligned}
+\bm{v} &= \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi = -v\sin\varphi\,\bm{e}_r + v\cos\varphi\,\bm{e}_\varphi, \\
+\bm{a} &= (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi \\
+&= \left(-\frac{v^2}{2R}\cos\varphi - \frac{v^2}{2R}\cos\varphi\right)\bm{e}_r + \left(0 - 2v\sin\varphi\cdot\frac{v}{2R}\right)\bm{e}_\varphi \\
+&= -\frac{v^2}{R}\cos\varphi\,\bm{e}_r - \frac{v^2}{R}\sin\varphi\,\bm{e}_\varphi.
+\end{aligned}
+\]
+
+- 当 $\frac{\pi}{2} < \varphi < \frac{3\pi}{2}$ 时：
+\[
+\dot{r} = 2R\sin\varphi\,\dot{\varphi} = v\sin\varphi, \qquad \ddot{r} = 2R\cos\varphi\,\dot{\varphi}^2 = \frac{v^2}{2R}\cos\varphi.
+\]
+代入极坐标速度、加速度公式：
+\[
+\begin{aligned}
+\bm{v} &= v\sin\varphi\,\bm{e}_r - v\cos\varphi\,\bm{e}_\varphi, \\
+\bm{a} &= \frac{v^2}{R}\cos\varphi\,\bm{e}_r + \frac{v^2}{R}\sin\varphi\,\bm{e}_\varphi.
+\end{aligned}
+\]
+
+综合以上结果（在 $\varphi \neq \frac{\pi}{2}, \frac{3\pi}{2}$ 处）：
+\[
+\bm{v} = \boxed{\begin{cases}
+v(-\sin\varphi\,\bm{e}_r + \cos\varphi\,\bm{e}_\varphi), & 0 \leqslant \varphi < \dfrac{\pi}{2} \text{ 或 } \dfrac{3\pi}{2} < \varphi \leqslant 2\pi, \\[6pt]
+v(\sin\varphi\,\bm{e}_r - \cos\varphi\,\bm{e}_\varphi), & \dfrac{\pi}{2} < \varphi < \dfrac{3\pi}{2},
+\end{cases}}
+\]
+\[
+\bm{a} = \boxed{\begin{cases}
+-\dfrac{v^2}{R}(\cos\varphi\,\bm{e}_r + \sin\varphi\,\bm{e}_\varphi), & 0 \leqslant \varphi < \dfrac{\pi}{2} \text{ 或 } \dfrac{3\pi}{2} < \varphi \leqslant 2\pi, \\[6pt]
+\dfrac{v^2}{R}(\cos\varphi\,\bm{e}_r + \sin\varphi\,\bm{e}_\varphi), & \dfrac{\pi}{2} < \varphi < \dfrac{3\pi}{2}.
+\end{cases}}
+\]
+可检验 $|\bm{v}| = v$，$|\bm{a}| = \frac{v^2}{R}$ 恒成立。
+
+\textbf{注：}若在 $\varphi = \frac{\pi}{2}$ 和 $\varphi = \frac{3\pi}{2}$ 处取原书图 1.3 所示的极点位置，此处 $\bm{e}_r$、$\bm{e}_\varphi$ 随质点穿过原点发生反向（$\varphi$ 从 $\frac{\pi}{2}^-$ 跳变到 $\frac{3\pi}{2}^+$ 才对应物理上的连续运动）。若改用有向极角 $\theta \in [0, 2\pi)$ 表示绕圆心的真实运动，且始终以 $r = 2R\cos\varphi$ 表达，则 $\varphi \in (-\frac{\pi}{2}, \frac{\pi}{2})$ 与 $\varphi \in (\frac{\pi}{2}, \frac{3\pi}{2})$ 只是同一圆周的两种极坐标覆盖，其中 $\varphi = \frac{\pi}{2}, \frac{3\pi}{2}$ 对应圆心正左方的极点（此处 $a_\tau = 0$，向心加速度大小为 $\frac{v^2}{R}$ 指向圆心）。
+\end{solution}
+
+
+
+\begin{problem}{1.1.12}
+一质点沿心脏线 $r = 2(1 + \cos \varphi)$ 运动，在 $0 < \varphi < 180^{\circ}$ 期间， $\dot{r} = -2$ 。求在此期间质点的速度和加速度。
+\end{problem}
+\begin{solution}
+由心脏线方程 $r = 2(1 + \cos\varphi)$ 及已知 $\dot{r} = -2$，知 $\ddot{r} = 0$。对 $r(\varphi)$ 求一阶时间导数：
+\[
+\dot{r} = -2\sin\varphi\,\dot{\varphi} = -2 \implies \dot{\varphi} = \frac{1}{\sin\varphi} \quad (0 < \varphi < 180^\circ).
+\]
+再对时间求导得角加速度：
+\[
+\ddot{\varphi} = -\frac{\cos\varphi}{\sin^2\varphi}\dot{\varphi} = -\frac{\cos\varphi}{\sin^3\varphi}.
+\]
+
+因此，质点的速度为
+\[
+\bm{v} = \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi = \boxed{-2\bm{e}_r + \frac{2(1 + \cos\varphi)}{\sin\varphi}\bm{e}_\varphi}.
+\]
+质点的加速度为
+\[
+\bm{a} = (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi.
+\]
+分别计算径向与横向分量，利用 $\sin^2\varphi = 1 - \cos^2\varphi = (1 - \cos\varphi)(1 + \cos\varphi)$ 化简：
+\[
+\begin{aligned}
+a_r &= 0 - \frac{2(1 + \cos\varphi)}{\sin^2\varphi} = -\frac{2}{1 - \cos\varphi}, \\
+a_\varphi &= 2(1 + \cos\varphi)\left(-\frac{\cos\varphi}{\sin^3\varphi}\right) + 2(-2)\frac{1}{\sin\varphi} \\
+&= -\frac{2\cos\varphi}{(1 - \cos\varphi)\sin\varphi} - \frac{4}{\sin\varphi} \\
+&= -\frac{2\cos\varphi + 4(1 - \cos\varphi)}{(1 - \cos\varphi)\sin\varphi} = -\frac{2(2 - \cos\varphi)}{(1 - \cos\varphi)\sin\varphi}.
+\end{aligned}
+\]
+故加速度为
+\[
+\bm{a} = \boxed{-\frac{2}{1 - \cos\varphi}\bm{e}_r - \frac{2(2 - \cos\varphi)}{(1 - \cos\varphi)\sin\varphi}\bm{e}_\varphi}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.13}
+对于上题所述的质点运动,求速度平行于 x 轴时的 $\varphi$ 值及在此位置时的速度、加速度的大小.
+\end{problem}
+\begin{solution}
+速度平行于 $x$ 轴的条件是纵坐标分速度 $\dot{y} = 0$。由
+\[
+y = r\sin\varphi = 2(1 + \cos\varphi)\sin\varphi,
+\]
+对时间求导得
+\[
+\dot{y} = 2\left[-\sin^2\varphi + (1 + \cos\varphi)\cos\varphi\right]\dot{\varphi} = 2\left(2\cos^2\varphi + \cos\varphi - 1\right)\dot{\varphi}.
+\]
+因为在 $0 < \varphi < 180^\circ$ 内 $\dot{\varphi} = \frac{1}{\sin\varphi} \neq 0$，故 $\dot{y} = 0$ 等价于
+\[
+2\cos^2\varphi + \cos\varphi - 1 = (2\cos\varphi - 1)(\cos\varphi + 1) = 0,
+\]
+解得 $\cos\varphi = \frac{1}{2}$ 或 $\cos\varphi = -1$。由于 $0 < \varphi < 180^\circ$，舍去 $\varphi = 180^\circ$，得
+\[
+\varphi = \boxed{60^\circ}.
+\]
+
+将 $\varphi = 60^\circ$（$\cos 60^\circ = \frac{1}{2}$，$\sin 60^\circ = \frac{\sqrt{3}}{2}$）代入第 1.1.12 题的结果：
+\[
+\bm{v} = -2\bm{e}_r + \frac{2(1 + 1/2)}{\sqrt{3}/2}\bm{e}_\varphi = -2\bm{e}_r + 2\sqrt{3}\bm{e}_\varphi,
+\]
+\[
+\bm{a} = -\frac{2}{1 - 1/2}\bm{e}_r - \frac{2(2 - 1/2)}{(1 - 1/2)(\sqrt{3}/2)}\bm{e}_\varphi = -4\bm{e}_r - 4\sqrt{3}\bm{e}_\varphi.
+\]
+因此，在此位置时速度和加速度的大小分别为
+\[
+v = \sqrt{(-2)^2 + (2\sqrt{3})^2} = \boxed{4}, \qquad a = \sqrt{(-4)^2 + (-4\sqrt{3})^2} = \boxed{8}.
+\]
+
+\textbf{注：}原书解答中“$\dot{\varphi} = -2 \neq 0$”系笔误，应为 $\dot{r} = -2 \neq 0$，从而 $\dot{\varphi} = \frac{1}{\sin\varphi} \neq 0$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.14}
+离水面高度为 h 的岸上用绳索拉船靠岸, 人以恒定的速率 $v_{0}$ 拉绳, 将船的速度、加速度表示成船离岸的水平距离 L 的函数.
+\end{problem}
+\begin{solution}
+设任一时刻水面上的绳长为 $r$，船离岸的水平距离为 $L$，岸高为 $h$（常量）。由几何关系有
+\[
+r^2 = h^2 + L^2.
+\]
+两边对时间 $t$ 求导：
+\[
+2r\frac{\dd r}{\dd t} = 2L\frac{\dd L}{\dd t} \implies \frac{\dd L}{\dd t} = \frac{r}{L}\frac{\dd r}{\dd t}.
+\]
+人以恒定速率 $v_0$ 收绳，故 $\frac{\dd r}{\dd t} = -v_0$。取船靠岸的方向为正方向，船的速度为
+\[
+v = -\frac{\dd L}{\dd t} = \frac{r}{L}v_0 = \boxed{\frac{\sqrt{h^2 + L^2}}{L}v_0}.
+\]
+
+再对时间 $t$ 求导得船的加速度：
+\[
+\begin{aligned}
+a &= \frac{\dd v}{\dd t} = \frac{\dd}{\dd L}\!\left(\frac{\sqrt{h^2 + L^2}}{L}v_0\right)\frac{\dd L}{\dd t} \\
+&= v_0\left[\frac{L \cdot \frac{L}{\sqrt{h^2 + L^2}} - \sqrt{h^2 + L^2}}{L^2}\right]\frac{\dd L}{\dd t} \\
+&= -\frac{h^2 v_0}{L^2\sqrt{h^2 + L^2}}\left(-\frac{\sqrt{h^2 + L^2}}{L}v_0\right) = \boxed{\frac{h^2 v_0^2}{L^3}}.
+\end{aligned}
+\]
+速度与加速度的方向均沿水平方向指向岸边。
+\end{solution}
+
+
+
+\begin{problem}{1.1.15}
+杆以匀角速 $\omega_{0}$ 绕过其固定端 O 且垂直于杆的轴转动，在 t=0 时，位于 O 点的小珠从相对于杆静止开始沿杆做相对于杆的加速度为 $a_{0}$ 的匀加速运动。求小珠相对于静系的速度、加速度与时间的关系。
+\end{problem}
+\begin{solution}
+取平面极坐标系 $(r, \varphi)$，极点在固定端 $O$ 点，并使极轴与 $t = 0$ 时的杆重合。
+
+由于杆绕 $O$ 点以匀角速 $\omega_0$ 转动，小珠从 $O$ 点相对杆由静止开始以恒定加速度 $a_0$ 沿杆运动，故其极坐标运动学方程为
+\[
+r = \frac{1}{2}a_0 t^2, \qquad \varphi = \omega_0 t.
+\]
+对时间求一阶、二阶导数：
+\[
+\dot{r} = a_0 t, \quad \ddot{r} = a_0; \qquad \dot{\varphi} = \omega_0, \quad \ddot{\varphi} = 0.
+\]
+
+代入极坐标中的速度和加速度表达式，得小珠相对于静系的速度和加速度：
+\[
+\begin{aligned}
+\bm{v} &= \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi = \boxed{a_0 t\,\bm{e}_r + \frac{1}{2}a_0\omega_0 t^2\,\bm{e}_\varphi}, \\
+\bm{a} &= (\ddot{r} - r\dot{\varphi}^2)\bm{e}_r + (r\ddot{\varphi} + 2\dot{r}\dot{\varphi})\bm{e}_\varphi \\
+&= \boxed{\left(a_0 - \frac{1}{2}a_0\omega_0^2 t^2\right)\bm{e}_r + 2a_0\omega_0 t\,\bm{e}_\varphi}.
+\end{aligned}
+\]
+其中 $\bm{e}_r$ 为沿杆向外指向小珠的单位矢量，$\bm{e}_\varphi$ 为垂直于杆并沿杆转动方向的单位矢量。
+\end{solution}
+
+
+
+\begin{problem}{1.1.16}
+在同一竖直面内的同一水平线上的 A、B 两点分别以 $30^{\circ}$ 、 $60^{\circ}$ 为发射角同时抛出两小球，欲使两小球相遇时都在自己轨道的最高点，已知在 A 点发射的小球发射速率 $v_{AO}=9.8m/s$ ，求 A、B 两点之间的距离 L.
+\end{problem}
+\begin{solution}
+设两球同时抛出后经过时间 $t$ 在各自轨迹的最高点相遇，则此时两球的竖直分速度均恰为零：
+\[
+v_{A0}\sin 30^\circ - gt = 0, \qquad v_{B0}\sin 60^\circ - gt = 0.
+\]
+由题意 $v_{A0} = 9.8\,\mathrm{m/s}$，取 $g = 9.8\,\mathrm{m/s^2}$，解得相遇时间和 $B$ 球初速率：
+\[
+t = \frac{v_{A0}\sin 30^\circ}{g} = \frac{9.8 \times 0.5}{9.8} = 0.5\,\mathrm{s},
+\]
+\[
+v_{B0} = \frac{v_{A0}\sin 30^\circ}{\sin 60^\circ} = \frac{9.8}{\sqrt{3}}\,\mathrm{m/s} \approx 5.66\,\mathrm{m/s}.
+\]
+两球均从同一水平线上的 $A$、$B$ 两点相向抛出并相遇，故 $A$、$B$ 间的距离为两球水平位移之和（或者同向抛出，为水平位移之差——但两球都在各自最高点相遇且 $v_{A0}\cos 30^\circ > v_{B0}\cos 60^\circ$，从题意“在同一水平线上的 $A$、$B$ 两点分别以 $30^\circ$、$60^\circ$ 发射”）：
+
+- \textbf{情形一（按原书，两球均向同一水平方向抛出，如均向右）}：
+\[
+L = \left(v_{A0}\cos 30^\circ - v_{B0}\cos 60^\circ\right)t = \left(9.8 \times \frac{\sqrt{3}}{2} - \frac{9.8}{\sqrt{3}} \times \frac{1}{2}\right)\times 0.5 = \frac{9.8}{\sqrt{3}}\times 0.5 = \frac{4.9}{\sqrt{3}}\,\mathrm{m} \approx \boxed{2.83\,\mathrm{m}}.
+\]
+
+- \textbf{情形二（两球相向抛出）}：
+\[
+L = \left(v_{A0}\cos 30^\circ + v_{B0}\cos 60^\circ\right)t = \left(9.8 \times \frac{\sqrt{3}}{2} + \frac{9.8}{\sqrt{3}} \times \frac{1}{2}\right)\times 0.5 = \frac{9.8 \times 2}{\sqrt{3}}\times 0.5 = \frac{9.8}{\sqrt{3}}\,\mathrm{m} \approx 5.66\,\mathrm{m}.
+\]
+
+\textbf{注：}题干未明确两球是同向还是相向抛出；原书按同向抛出计算，取 $L = (v_{A0}\cos 30^\circ - v_{B0}\cos 60^\circ)t \approx 2.8\,\mathrm{m}$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.17}
+在小丘上置一靶子，在炮位所在处看靶子的仰角为 $\alpha$ ，炮与靶子间的水平距离为 $L$ ，向目标射击时炮身的仰角为 $\beta$ ，炮弹以什么初速度发射才能击中目标？
+\end{problem}
+\begin{solution}
+以炮位为坐标原点 $O$，$x$ 轴水平指向靶子方向，$y$ 轴竖直向上。设靶子离炮位的竖直高度为 $h$，则
+\[
+h = L\tan\alpha.
+\]
+设炮弹以初速率 $v_0$、仰角 $\beta$ 发射后经时间 $t$ 击中靶子（显然需满足 $\alpha < \beta < \frac{\pi}{2}$），其运动学方程为
+\[
+\begin{cases}
+L = (v_0\cos\beta)t, \\[4pt]
+h = (v_0\sin\beta)t - \dfrac{1}{2}gt^2.
+\end{cases}
+\]
+由第一式得 $t = \frac{L}{v_0\cos\beta}$，代入第二式并结合 $h = L\tan\alpha$：
+\[
+L\tan\alpha = L\tan\beta - \frac{gL^2}{2v_0^2\cos^2\beta}.
+\]
+整理得
+\[
+\frac{gL}{2v_0^2\cos^2\beta} = \tan\beta - \tan\alpha = \frac{\sin\beta\cos\alpha - \cos\beta\sin\alpha}{\cos\beta\cos\alpha} = \frac{\sin(\beta - \alpha)}{\cos\beta\cos\alpha}.
+\]
+解出初速率 $v_0$：
+\[
+v_0^2 = \frac{gL\cos\alpha}{2\cos\beta\sin(\beta - \alpha)} \implies v_0 = \boxed{\sqrt{\frac{gL\cos\alpha}{2\cos\beta\sin(\beta - \alpha)}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.18}
+一质点以恒定速率 v=c 沿悬链线
+
+\[
+y = \frac {a}{2} \left(\mathrm{e} ^ {\frac {x}{a}} + \mathrm{e} ^ {- \frac {x}{a}}\right)
+\]
+
+(其中 a 为正值常数)运动, t=0 时 x=0, 且沿 x 轴负向运动. 求位矢、速度、加速度随时间变化的关系.
+\end{problem}
+\begin{solution}
+悬链线方程可写作双曲余弦形式：
+\[
+y = a\cosh\!\left(\frac{x}{a}\right).
+\]
+对时间 $t$ 求导得 $\dot{y} = \dot{x}\sinh\!\left(\frac{x}{a}\right)$。由恒定速率条件 $\dot{x}^2 + \dot{y}^2 = c^2$，有
+\[
+c^2 = \dot{x}^2\left[1 + \sinh^2\!\left(\frac{x}{a}\right)\right] = \dot{x}^2\cosh^2\!\left(\frac{x}{a}\right).
+\]
+因 $t = 0$ 时质点沿 $x$ 轴负方向运动（$\dot{x} < 0$），且 $\cosh\!\left(\frac{x}{a}\right) > 0$，开方取负号：
+\[
+\cosh\!\left(\frac{x}{a}\right)\frac{\dd x}{\dd t} = -c.
+\]
+结合初始条件 $t = 0$ 时 $x = 0$，分离变量积分得
+\[
+a\sinh\!\left(\frac{x}{a}\right) = -ct \implies \sinh\!\left(\frac{x}{a}\right) = -\frac{ct}{a}.
+\]
+于是可得坐标 $x(t)$ 和 $y(t)$：
+\[
+x(t) = -a\operatorname{arsinh}\!\left(\frac{ct}{a}\right) = -a\ln\!\left(\frac{ct}{a} + \sqrt{1 + \frac{c^2t^2}{a^2}}\right),
+\]
+\[
+y(t) = a\cosh\!\left(\frac{x}{a}\right) = a\sqrt{1 + \sinh^2\!\left(\frac{x}{a}\right)} = \sqrt{a^2 + c^2t^2}.
+\]
+因此位矢为
+\[
+\bm{r}(t) = \boxed{-a\operatorname{arsinh}\!\left(\frac{ct}{a}\right)\bm{i} + \sqrt{a^2 + c^2t^2}\,\bm{j}}.
+\]
+
+对 $t$ 逐次求导得速度（注意 $\frac{\dd}{\dd t}\operatorname{arsinh}\!\left(\frac{ct}{a}\right) = \frac{c}{\sqrt{a^2 + c^2t^2}}$）：
+\[
+\bm{v}(t) = \boxed{\frac{-ac\,\bm{i} + c^2t\,\bm{j}}{\sqrt{a^2 + c^2t^2}}}.
+\]
+（可检验 $|\bm{v}(t)|^2 = \frac{a^2c^2 + c^4t^2}{a^2 + c^2t^2} = c^2$。）
+
+再对 $t$ 求导得加速度：
+\[
+\begin{aligned}
+a_x(t) &= \frac{\dd}{\dd t}\!\left(\frac{-ac}{\sqrt{a^2 + c^2t^2}}\right) = \frac{ac^3t}{(a^2 + c^2t^2)^{3/2}}, \\
+a_y(t) &= \frac{\dd}{\dd t}\!\left(\frac{c^2t}{\sqrt{a^2 + c^2t^2}}\right) = \frac{c^2\sqrt{a^2 + c^2t^2} - c^2t\cdot\frac{c^2t}{\sqrt{a^2 + c^2t^2}}}{a^2 + c^2t^2} = \frac{a^2c^2}{(a^2 + c^2t^2)^{3/2}}.
+\end{aligned}
+\]
+故加速度为
+\[
+\bm{a}(t) = \boxed{\frac{ac^2}{(a^2 + c^2t^2)^{3/2}}\left(ct\,\bm{i} + a\,\bm{j}\right)}.
+\]
+（可检验 $\bm{v}\cdot\bm{a} = 0$，与恒定速率运动相符。）
+
+\textbf{注：}原书用双曲函数写作 $\bm{a}(t)$ 时，OCR 误将 $\operatorname{arsh}$ 识别为 $\operatorname{arcsch}$；化简 $\cosh\!\left[\operatorname{arsh}\!\left(\frac{ct}{a}\right)\right] = \sqrt{1 + \frac{c^2t^2}{a^2}}$ 后即得上述简洁的代数形式。
+\end{solution}
+
+
+
+\begin{problem}{1.1.19}
+某质点做平面运动, 其径向速度分量 $\dot{r} = c_{1}$ , 横向速度分量 $r\dot{\varphi} = c_{2}, c_{1}, c_{2}$ 均为正值常量. $t = 0$ 时加速度的横向分量 $a_{\varphi} = \frac{c_{1}c_{2}}{b}$ , $b$ 为正值常量, $\varphi = 0$ . 求运动学方程和 $t = 0$ 时加速度的径向分量.
+\end{problem}
+\begin{solution}
+由径向速度 $\dot{r} = c_1$ 积分得
+\[
+r(t) = c_1 t + C,
+\]
+其中 $C$ 为积分常数（$C = r(0)$）。
+
+由横向速度 $r\dot{\varphi} = c_2$，得
+\[
+\dot{\varphi} = \frac{c_2}{r} = \frac{c_2}{c_1 t + C}.
+\]
+对 $t$ 积分并利用初始条件 $t = 0$ 时 $\varphi = 0$：
+\[
+\varphi(t) = \int_0^t \frac{c_2}{c_1 t' + C}\dd t' = \frac{c_2}{c_1}\ln\!\left(\frac{c_1 t + C}{C}\right).
+\]
+
+为了确定常数 $C$，将 $r\dot{\varphi} = c_2$ 两边对时间 $t$ 求导，得
+\[
+r\ddot{\varphi} + \dot{r}\dot{\varphi} = 0.
+\]
+于是横向加速度为
+\[
+a_\varphi = r\ddot{\varphi} + 2\dot{r}\dot{\varphi} = \dot{r}\dot{\varphi} = \frac{c_1 c_2}{c_1 t + C}.
+\]
+由 $t = 0$ 时 $a_\varphi = \frac{c_1 c_2}{b}$ 可得 $C = b$。
+
+因此，质点的运动学方程为
+\[
+\boxed{r = c_1 t + b, \qquad \varphi = \frac{c_2}{c_1}\ln\!\left(\frac{c_1 t + b}{b}\right)}.
+\]
+
+又 $\ddot{r} = 0$，故加速度的径向分量为
+\[
+a_r = \ddot{r} - r\dot{\varphi}^2 = -r\left(\frac{c_2}{r}\right)^2 = -\frac{c_2^2}{c_1 t + b}.
+\]
+在 $t = 0$ 时，径向加速度为
+\[
+a_r(0) = \boxed{-\frac{c_2^2}{b}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.20}
+在 t=0 时,从一点同时以同样大的速率 $v_{0}$ 向各个方向抛出小球.证明:在任一时刻 t,这些小球都位于一个球面上,球的中心以自由落体的加速度下落,球的半径等于 $v_{0}t$ .
+\end{problem}
+\begin{solution}
+建立三维直角坐标系 $Oxyz$，以抛出点为原点 $O$，$z$ 轴竖直向上。
+
+对于任意一个抛出方向的小球，设其初速度 $\bm{v}_0$ 与 $z$ 轴正方向的夹角为 $\alpha$，在 $xy$ 平面上的投影与 $x$ 轴正方向的夹角为 $\beta$。因为所有小球只受重力作用，加速度均为 $\bm{a} = -g\bm{k}$，故各小球的运动学方程为
+\[
+\begin{cases}
+x = (v_0\sin\alpha\cos\beta)t, \\
+y = (v_0\sin\alpha\sin\beta)t, \\
+z = (v_0\cos\alpha)t - \dfrac{1}{2}gt^2.
+\end{cases}
+\]
+移项后三式平方相加：
+\[
+\begin{aligned}
+x^2 + y^2 + \left(z + \frac{1}{2}gt^2\right)^2 &= v_0^2 t^2\left(\sin^2\alpha\cos^2\beta + \sin^2\alpha\sin^2\beta + \cos^2\alpha\right) \\
+&= (v_0 t)^2.
+\end{aligned}
+\]
+上式不含方向角 $\alpha$、$\beta$，它表示在任意时刻 $t$，所有小球均位于同一个球面上：
+- 球心坐标为 $\left(0,\,0,\,-\frac{1}{2}gt^2\right)$，即球心从原点出发以加速度 $g$ 做自由落体运动；
+- 球面半径为 $R(t) = v_0 t$。
+
+（也可直接由矢量式 $\bm{r}(t) = \bm{v}_0 t + \frac{1}{2}\bm{g}t^2$ 得到 $\left|\bm{r}(t) - \frac{1}{2}\bm{g}t^2\right| = v_0 t$，命题同样立得。）证毕。
+\end{solution}
+
+
+
+\begin{problem}{1.1.21}
+已知一质点做平面运动, 其速率为常量 $c$ , 矢径的角速度的大小为常数 $\omega$ . 求该质点的运动学方程及其轨道. 设 $t=0$ 时, $r=0, \varphi=0$ .
+\end{problem}
+\begin{solution}
+在平面极坐标系 $(r, \varphi)$ 中，由题意有 $\dot{\varphi} = \omega$（不妨设 $\omega > 0$，由 $t = 0$ 时 $\varphi = 0$ 得 $\varphi = \omega t$），以及恒定速率条件：
+\[
+\dot{r}^2 + r^2\dot{\varphi}^2 = c^2 \implies \dot{r}^2 + \omega^2 r^2 = c^2.
+\]
+因为 $t = 0$ 时 $r = 0$，且 $r \geqslant 0$，在初始阶段（$0 < \omega t < \frac{\pi}{2}$）有 $\dot{r} > 0$，故
+\[
+\frac{\dd r}{\dd t} = \sqrt{c^2 - \omega^2 r^2}.
+\]
+分离变量积分：
+\[
+\int_0^r \frac{\dd r'}{\sqrt{c^2 - \omega^2 r'^2}} = \int_0^t \dd t' \implies \frac{1}{\omega}\arcsin\!\left(\frac{\omega r}{c}\right) = t,
+\]
+即 $r = \frac{c}{\omega}\sin\omega t$。考虑到 $r \geqslant 0$ 的规定，在任意时刻 $t \geqslant 0$ 质点的运动学方程为
+\[
+\boxed{r = \frac{c}{\omega}|\sin\omega t|, \qquad \varphi = \omega t}.
+\]
+消去参数 $t$，得轨道方程为
+\[
+\boxed{r = \frac{c}{\omega}|\sin\varphi|}.
+\]
+（该轨道为两个相切于原点、直径均为 $\frac{c}{\omega}$、圆心分别位于 $\left(0, \pm\frac{c}{2\omega}\right)$ 的圆；质点在两圆上连续作匀速圆周运动。）
+
+\textbf{注：}若按通常允许负径向或分段极角处理，质点实际上以恒定速率 $c$ 沿直径为 $\frac{c}{\omega}$ 的圆运动时，角速度的大小恒为 $\omega$；若质点每次经过原点后进入另一个对称的圆，则轨道为上述“8”字形双圆 $r = \frac{c}{\omega}|\sin\varphi|$，也同样满足速率恒为 $c$、矢径角速度大小恒为 $\omega$。
+\end{solution}
+
+
+
+\begin{problem}{1.1.22}
+如图 1.5, 一个动靶以恒定速率 v 在 xy 平面内沿 y=h 的直线飞行, t=0 时在 x=0、y=h 点. 导弹在 t=0 时自原点出发, 以恒定的速率 2v 运动, 速度方向始终指向动靶. 求导弹的运动轨道及导弹击中飞靶的时间.
+\begin{center}
+\input{figures/chapter1/fig_1_1_22_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+设 $t$ 时刻导弹位于 $(x, y)$，此时动靶位于 $(vt, h)$。因导弹速度方向始终指向动靶，轨道切线满足
+\[
+\frac{\dd x}{\dd y} = \frac{vt - x}{h - y}.
+\]
+令 $q = \frac{\dd x}{\dd y}$，则
+\[
+vt - x = q(h - y).
+\]
+又导弹速率恒为 $2v$，即 $\dot{x}^2 + \dot{y}^2 = 4v^2$。由 $\dot{x} = q\dot{y}$ 及 $y$ 单调递增（$\dot{y} > 0$），可得
+\[
+(1 + q^2)\dot{y}^2 = 4v^2 \implies \frac{\dd t}{\dd y} = \frac{1}{\dot{y}} = \frac{\sqrt{1 + q^2}}{2v}.
+\]
+将 上式两边对 $y$ 求导：
+\[
+v\frac{\dd t}{\dd y} - q = \frac{\dd q}{\dd y}(h - y) - q \implies (h - y)\frac{\dd q}{\dd y} = v\frac{\dd t}{\dd y} = \frac{1}{2}\sqrt{1 + q^2}.
+\]
+分离变量，并利用初始条件 $t = 0$ 时 $y = 0$、$\dot{x} = 0$、$\dot{y} = 2v$（即 $q = 0$）：
+\[
+\int_0^q \frac{2\dd q'}{\sqrt{1 + q'^2}} = \int_0^y \frac{\dd y'}{h - y'} \implies 2\ln\!\left(q + \sqrt{1 + q^2}\right) = -\ln\!\left(\frac{h - y}{h}\right).
+\]
+去掉对数得
+\[
+q + \sqrt{1 + q^2} = \sqrt{\frac{h}{h - y}}.
+\]
+移项平方后解出 $q = \frac{\dd x}{\dd y}$：
+\[
+1 + q^2 = \frac{h}{h - y} - 2q\sqrt{\frac{h}{h - y}} + q^2 \implies q = \frac{1}{2\sqrt{h}}\cdot\frac{y}{\sqrt{h - y}}.
+\]
+对 $y$ 积分，结合 $y = 0$ 时 $x = 0$：
+\[
+\begin{aligned}
+x &= \frac{1}{2\sqrt{h}}\int_0^y \frac{h - (h - y')}{\sqrt{h - y'}}\dd y' \\
+&= \frac{1}{2\sqrt{h}}\left[-2h\sqrt{h - y'} + \frac{2}{3}(h - y')^{3/2}\right]_0^y \\
+&= \frac{1}{3\sqrt{h}}\left[(h - y)^{3/2} - h^{3/2}\right] + \sqrt{h}\left(\sqrt{h} - \sqrt{h - y}\right).
+\end{aligned}
+\]
+整理得导弹的运动轨道方程：
+\[
+\boxed{x = \frac{2}{3}h - \sqrt{h(h - y)} + \frac{(h - y)^{3/2}}{3\sqrt{h}}}.
+\]
+
+导弹击中飞靶时，$y = h$、$x = vt$。代入轨道方程得 $x = \frac{2}{3}h$，故击中时间为
+\[
+t = \frac{x}{v} = \boxed{\frac{2h}{3v}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.23}
+火车能达到的最大加速度为 $\alpha$ ，最大减速度为 $\beta$ 。求从静止出发到最后静止通过的距离 $a$ 和所需的最短时间。
+\end{problem}
+\begin{solution}
+要使火车通过给定距离 $a$ 的时间最短，火车在任一时刻的速率应尽可能大。因初、末速度均为零，最大加速度为 $\alpha$，最大减速度为 $\beta$，故其 $v\text{-}t$ 图像应为三角形：
+- 在 $0 \leqslant t \leqslant t_1$ 期间，火车以最大加速度 $\alpha$ 匀加速至最高速度 $v_{\max}$；
+- 在 $t_1 \leqslant t \leqslant t_1 + t_2$ 期间，火车以最大减速度 $\beta$ 匀减速至静止。
+
+由运动学关系与 $v\text{-}t$ 图像面积等于位移 $a$，有
+\[
+v_{\max} = \alpha t_1 = \beta t_2, \qquad \frac{1}{2}v_{\max}(t_1 + t_2) = a.
+\]
+设总时间 $t_{\min} = t_1 + t_2$。由第一式得
+\[
+t_1 = \frac{v_{\max}}{\alpha}, \qquad t_2 = \frac{v_{\max}}{\beta} \implies t_{\min} = v_{\max}\left(\frac{1}{\alpha} + \frac{1}{\beta}\right) = \frac{\alpha + \beta}{\alpha\beta}v_{\max}.
+\]
+故 $v_{\max} = \frac{\alpha\beta}{\alpha + \beta}t_{\min}$，代入面积方程得
+\[
+\frac{1}{2}\cdot\frac{\alpha\beta}{\alpha + \beta}t_{\min}^2 = a.
+\]
+解得所需的最短时间为
+\[
+t_{\min} = \boxed{\sqrt{\frac{2a(\alpha + \beta)}{\alpha\beta}}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.24}
+直线 LM 在一给定的半径为 R 的圆平面内以等角速 $\omega$ 绕圆周上一点 A 转动. 求此直线与圆的另一交点 B 的速度和加速度的大小见图 1.7.
+\begin{center}
+\input{figures/chapter1/fig_1_1_24_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+以圆心 $O$ 为极点建立平面极坐标系 $(r, \varphi)$，取 $t = 0$ 时直线 $LM$ 过 $O$ 点（即与直径重合）的方向为极轴。
+
+在任意时刻 $t$，直线 $LM$ 绕 $A$ 点转过的角度为 $\psi = \omega t$。由圆周角等于同弧所对圆心角的一半，点 $B$ 的极角为
+\[
+\varphi = 2\psi = 2\omega t,
+\]
+而极径 $r = R$ 恒定。因此
+\[
+\dot{r} = 0, \quad \ddot{r} = 0; \qquad \dot{\varphi} = 2\omega, \quad \ddot{\varphi} = 0.
+\]
+
+故 $B$ 点速度的径向与横向分量为
+\[
+v_r = \dot{r} = 0, \qquad v_\varphi = r\dot{\varphi} = 2R\omega,
+\]
+其大小为
+\[
+v = \sqrt{v_r^2 + v_\varphi^2} = \boxed{2R\omega}.
+\]
+
+$B$ 点加速度的径向与横向分量为
+\[
+a_r = \ddot{r} - r\dot{\varphi}^2 = -4R\omega^2, \qquad a_\varphi = r\ddot{\varphi} + 2\dot{r}\dot{\varphi} = 0,
+\]
+其大小为
+\[
+a = \sqrt{a_r^2 + a_\varphi^2} = \boxed{4R\omega^2}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.1.25}
+质点沿一平面做曲线运动, 其加速度矢量的作用线在任何时刻都通过一固定点 O. 试证明: 质点加速度的大小为 $a = \pm v \frac{dv}{dr}$ , 其中 v 为质点的速率, r 为质点到 O 点的距离, $\frac{dv}{dr} > 0$ 时取正号, $\frac{dv}{dr} < 0$ 时取负号.
+\end{problem}
+\begin{solution}
+取固定点 $O$ 为极点建立平面极坐标系 $(r, \varphi)$。由于质点加速度的作用线始终通过 $O$ 点，加速度的横向分量恒为零：
+\[
+a_\varphi = r\ddot{\varphi} + 2\dot{r}\dot{\varphi} = \frac{1}{r}\frac{\dd}{\dd t}\!\left(r^2\dot{\varphi}\right) = 0.
+\]
+积分得角动量（面积速度）守恒关系：
+\[
+r^2\dot{\varphi} = C \quad (C \text{ 为常量}).
+\]
+
+在极坐标中，质点速率的平方为
+\[
+v^2 = \dot{r}^2 + r^2\dot{\varphi}^2 = \dot{r}^2 + \frac{(r^2\dot{\varphi})^2}{r^2} = \dot{r}^2 + \frac{C^2}{r^2}.
+\]
+将上式两边对 $r$ 求导：
+\[
+2v\frac{\dd v}{\dd r} = 2\dot{r}\frac{\dd\dot{r}}{\dd r} - \frac{2C^2}{r^3}.
+\]
+注意到 $\dot{r}\frac{\dd\dot{r}}{\dd r} = \frac{\dd r}{\dd t}\frac{\dd\dot{r}}{\dd r} = \frac{\dd\dot{r}}{\dd t} = \ddot{r}$，且 $\frac{C^2}{r^3} = \frac{(r^2\dot{\varphi})^2}{r^3} = r\dot{\varphi}^2$，故
+\[
+v\frac{\dd v}{\dd r} = \ddot{r} - r\dot{\varphi}^2 = a_r.
+\]
+由于 $a_\varphi = 0$，质点加速度的大小为
+\[
+a = \sqrt{a_r^2 + a_\varphi^2} = |a_r| = \left|v\frac{\dd v}{\dd r}\right| = \pm v\frac{\dd v}{\dd r},
+\]
+其中因速率 $v \geqslant 0$，当 $\frac{\dd v}{\dd r} > 0$ 时取正号，当 $\frac{\dd v}{\dd r} < 0$ 时取负号。证毕。
+\end{solution}
+
+
+
+\section{自然坐标、切向加速度和法向加速度}
+
+\begin{problem}{1.2.1}
+一质点静止在半径为 $R$ 的半球面上的最高点. 要使质点脱离半球, 一开始就不沿半球滑下, 必须给予质点的最小水平速度多大?
+\end{problem}
+\begin{solution}
+质点在半球面最高点获得水平初速度 $v$ 的瞬间，若恰好脱离球面而一开始就不沿球面滑下，则球面对质点的支持力必须为零（$N = 0$）。此时质点仅受竖直向下的重力作用，加速度为重力加速度 $\bm{g}$。
+
+因初速度方向水平，重力加速度与速度垂直，故该瞬间的切向加速度为零，法向加速度等于 $g$：
+\[
+a_n = \frac{v^2}{\rho} = g,
+\]
+其中 $\rho$ 为质点自由抛体轨迹在最高点处的曲率半径。要使质点脱离半球面，其抛体轨迹在最高点处的曲率半径必须不小于半球半径 $R$，即
+\[
+\rho = \frac{v^2}{g} \geqslant R.
+\]
+解得所需给予质点的最小水平速度为
+\[
+v_{\min} = \boxed{\sqrt{Rg}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.2.2}
+一质点的运动学方程为
+
+\[
+\begin{array}{l} x = R \sin \omega t + \omega R t, \\ y = R \cos \omega t + R, \end{array}
+\]
+
+式中 $\omega, R$ 均为常量. 求质点在 y 的最大值、最小值时的切向加速度、法向加速度和轨道的曲率半径.
+\end{problem}
+\begin{solution}
+由运动学方程
+\[
+x = R\sin\omega t + R\omega t, \qquad y = R\cos\omega t + R
+\]
+（不妨设 $R > 0$、$\omega > 0$），逐次对时间求导得速度与加速度分量：
+\[
+\begin{aligned}
+\dot{x} &= R\omega(1 + \cos\omega t), & \dot{y} &= -R\omega\sin\omega t, \\
+\ddot{x} &= -R\omega^2\sin\omega t, & \ddot{y} &= -R\omega^2\cos\omega t.
+\end{aligned}
+\]
+故速率和总加速度大小为
+\[
+v = \sqrt{\dot{x}^2 + \dot{y}^2} = R\omega\sqrt{2(1 + \cos\omega t)} = 2R\omega\left|\cos\frac{\omega t}{2}\right|,
+\]
+\[
+a = \sqrt{\ddot{x}^2 + \ddot{y}^2} = R\omega^2.
+\]
+
+切向加速度为
+\[
+a_\tau = \frac{\dd v}{\dd t} = -\frac{R\omega^2\sin\omega t}{\sqrt{2(1 + \cos\omega t)}} = -R\omega^2\frac{\sin\frac{\omega t}{2}\cos\frac{\omega t}{2}}{\left|\cos\frac{\omega t}{2}\right|}.
+\]
+法向加速度和曲率半径为
+\[
+a_n = \sqrt{a^2 - a_\tau^2} = R\omega^2\sqrt{1 - \sin^2\frac{\omega t}{2}} = R\omega^2\left|\cos\frac{\omega t}{2}\right|,
+\]
+\[
+\rho = \frac{v^2}{a_n} = \frac{4R^2\omega^2\cos^2\frac{\omega t}{2}}{R\omega^2\left|\cos\frac{\omega t}{2}\right|} = 4R\left|\cos\frac{\omega t}{2}\right|.
+\]
+
+(1) 在 $y$ 取最大值 $y_{\max} = 2R$ 时，$\omega t = 2n\pi$（$n \in \mathbb{Z}$），此时 $\sin\frac{\omega t}{2} = 0$、$\left|\cos\frac{\omega t}{2}\right| = 1$：
+\[
+\boxed{a_\tau = 0, \qquad a_n = R\omega^2, \qquad \rho = 4R}.
+\]
+
+(2) 在 $y$ 取最小值 $y_{\min} = 0$ 时（摆线尖点），$\omega t = (2n + 1)\pi$（$n \in \mathbb{Z}$），此时 $\left|\cos\frac{\omega t}{2}\right| = 0$、$v = 0$，故
+\[
+\boxed{a_n = 0, \qquad \rho = 0}.
+\]
+对于切向加速度 $a_\tau$，由于在 $t_n = \frac{(2n+1)\pi}{\omega}$ 两侧 $v$ 先减小至 $0$ 后增大，切向加速度在尖点处发生符号跳变，取左、右极限分别为
+\[
+\boxed{a_\tau(t_n^-) = -R\omega^2, \qquad a_\tau(t_n^+) = +R\omega^2}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.2.3}
+一质点沿抛物线 $y = \frac{1}{2} Ax^2$ 运动，设路程从抛物线顶点开始计算，质点运动的路程与时间的关系为 $s = bt^2 + ct, A, b, c$ 均是正值常量，试求在顶点时质点的切向加速度和法向加速度.
+\end{problem}
+\begin{solution}
+由路程与时间的关系 $s = bt^2 + ct$（顶点对应 $s = 0$，即 $t = 0$），逐次对时间求导得速率和切向加速度：
+\[
+v = \frac{\dd s}{\dd t} = 2bt + c, \qquad a_\tau = \frac{\dd v}{\dd t} = 2b.
+\]
+故在抛物线顶点（$t = 0$）处，切向加速度为
+\[
+a_\tau = \boxed{2b},
+\]
+速率为 $v(0) = c$。
+
+对于轨道 $y = \frac{1}{2}Ax^2$，求导得
+\[
+y' = \frac{\dd y}{\dd x} = Ax, \qquad y'' = \frac{\dd^2 y}{\dd x^2} = A.
+\]
+在顶点 $x = 0$ 处，$y' = 0$、$y'' = A$，由曲率半径公式得
+\[
+\rho = \frac{(1 + y'^2)^{3/2}}{|y''|}\Bigg|_{x=0} = \frac{1}{A}.
+\]
+（也可直接由 $\dot{x}|_{t=0} = c$、$\dot{y}|_{t=0} = 0$、$\ddot{y} = A\dot{x}^2 + Ay\ddot{x} = Ac^2$ 直接得到 $a_n = Ac^2$。）
+
+因此，在顶点处质点的法向加速度为
+\[
+a_n = \frac{v^2(0)}{\rho} = \frac{c^2}{1/A} = \boxed{Ac^2}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.2.4}
+曲柄 $OA = r$ ，绕定轴 $O$ 以匀角速 $\omega$ 转动，连杆 $AB$ 用铰链与曲柄端点 $A$ 连接，并可在具有铰链的滑套 $N$ 内滑动。当 $\varphi = 0$ 时， $A$ 端位于滑套 $N$ 处。已知 $AB = l > 2r$ ，求当 $\varphi = 0$ 时，连杆上 $B$ 点的速度、加速度的大小，切向加速度、法向加速度和轨道的曲率半径（见图1.8）。
+\begin{center}
+\input{figures/chapter1/fig_1_2_4_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取直角坐标系 $Oxy$，$O$ 为原点，$x$ 轴沿 $ON$ 方向，$y$ 轴竖直向上。
+
+由于 $OA = ON = r$，$\triangle OAN$ 为等腰三角形，顶角为 $\varphi$，故底角 $\angle ONA = \frac{\pi}{2} - \frac{\varphi}{2}$。当 $A$ 在上半平面（$\varphi \to 0^+$ 的一侧）时，连杆 $AB$ 从 $A$ 经 $N$ 伸向 $B$ 的方向与 $x$ 轴正方向夹角为 $-\left(\frac{\pi}{2} - \frac{\varphi}{2}\right)$，因此 $B$ 点的坐标为
+\[
+\begin{cases}
+x = r\cos\varphi + l\cos\!\left(\dfrac{\pi}{2} - \dfrac{\varphi}{2}\right) = r\cos\varphi + l\sin\dfrac{\varphi}{2}, \\[6pt]
+y = r\sin\varphi - l\sin\!\left(\dfrac{\pi}{2} - \dfrac{\varphi}{2}\right) = r\sin\varphi - l\cos\dfrac{\varphi}{2}.
+\end{cases}
+\]
+利用 $\dot{\varphi} = \omega$（常量）、$\ddot{\varphi} = 0$，对时间 $t$ 求一阶、二阶导数：
+\[
+\begin{aligned}
+\dot{x} &= -r\omega\sin\varphi + \frac{1}{2}l\omega\cos\frac{\varphi}{2}, &
+\dot{y} &= r\omega\cos\varphi + \frac{1}{2}l\omega\sin\frac{\varphi}{2}, \\
+\ddot{x} &= -r\omega^2\cos\varphi - \frac{1}{4}l\omega^2\sin\frac{\varphi}{2}, &
+\ddot{y} &= -r\omega^2\sin\varphi + \frac{1}{4}l\omega^2\cos\frac{\varphi}{2}.
+\end{aligned}
+\]
+
+由此计算速率和加速度大小：
+\[
+v^2 = \dot{x}^2 + \dot{y}^2 = \omega^2\left(r^2 + \frac{1}{4}l^2 - rl\sin\frac{\varphi}{2}\right),
+\]
+\[
+a^2 = \ddot{x}^2 + \ddot{y}^2 = \omega^4\left(r^2 + \frac{1}{16}l^2 - \frac{1}{2}rl\sin\frac{\varphi}{2}\right).
+\]
+切向加速度为
+\[
+a_\tau = \frac{\dd v}{\dd t} = \frac{1}{2v}\frac{\dd(v^2)}{\dd t} = -\frac{rl\omega^3\cos\frac{\varphi}{2}}{4v}.
+\]
+
+当 $\varphi = 0$（从图示 $\varphi \to 0^+$ 一侧趋近）时，代入上列各式：
+\[
+v = \omega\sqrt{r^2 + \frac{1}{4}l^2} = \boxed{\frac{\omega}{2}\sqrt{4r^2 + l^2}},
+\]
+\[
+a = \omega^2\sqrt{r^2 + \frac{1}{16}l^2} = \boxed{\frac{\omega^2}{4}\sqrt{16r^2 + l^2}},
+\]
+\[
+a_\tau = -\frac{rl\omega^3}{4 \cdot \frac{\omega}{2}\sqrt{4r^2 + l^2}} = \boxed{-\frac{rl\omega^2}{2\sqrt{4r^2 + l^2}}}.
+\]
+法向加速度为
+\[
+a_n = \sqrt{a^2 - a_\tau^2} = \omega^2\sqrt{\frac{16r^2 + l^2}{16} - \frac{r^2l^2}{4(4r^2 + l^2)}} = \omega^2\sqrt{\frac{(8r^2 + l^2)^2}{16(4r^2 + l^2)}} = \boxed{\frac{8r^2 + l^2}{4\sqrt{4r^2 + l^2}}\omega^2}.
+\]
+轨道的曲率半径为
+\[
+\rho = \frac{v^2}{a_n} = \frac{\frac{\omega^2}{4}(4r^2 + l^2)}{\frac{\omega^2(8r^2 + l^2)}{4\sqrt{4r^2 + l^2}}} = \boxed{\frac{(4r^2 + l^2)^{3/2}}{8r^2 + l^2}}.
+\]
+
+\textbf{注：}原书 OCR 在 $\varphi = 0$ 处将 $a$ 中 $\frac{1}{16}l^2$ 误印为 $\frac{1}{15}l^2$，并将 $a_n = (a^2 - a_\tau^2)^{1/2}$ 误印为 $(c^2 - a_n^2)^{1/2}$，此处已修正。另：题干图 1.8 中连杆长度标为 $L$，题干文字记为 $l$，本文统一采用 $l$。
+\end{solution}
+
+
+
+\begin{problem}{1.2.5}
+质点 $P$ 沿一平面曲线运动, 其加速度矢量的作用线与曲率圆交于 $A$ 点, $PA$ 间距离为 $l$ . 试证: 质点的加速度大小为 $a = \frac{2v^2}{l}$ , 其中 $v$ 是质点的速率.
+\end{problem}
+\begin{solution}
+设质点轨道在 $P$ 点处的曲率半径为 $R$，曲率圆圆心为 $C$，过 $P$ 点作曲率圆的直径 $PB$，则 $PB = 2R$，且 $PB$ 沿法向方向（即法向加速度 $\bm{a}_n$ 的方向）。
+
+因为 $A$ 点在曲率圆周上，由直径所对的圆周角为直角可知 $\angle PAB = 90^\circ$。设加速度 $\bm{a}$ 与法向加速度 $\bm{a}_n$ 的夹角为 $\alpha$，则
+\[
+\cos\alpha = \frac{PA}{PB} = \frac{l}{2R}.
+\]
+因此法向加速度的大小为
+\[
+a_n = a\cos\alpha = a\cdot\frac{l}{2R}.
+\]
+另一方面，法向加速度又满足
+\[
+a_n = \frac{v^2}{R}.
+\]
+联立两式消去 $R$：
+\[
+\frac{al}{2R} = \frac{v^2}{R} \implies a = \frac{2v^2}{l}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{1.2.6}
+某个在平面上运动的质点, 其速度的 $y$ 分量 $\dot{y} = c$ 为常量. 试证其加速度值 $a = \frac{v^3}{c\rho}$ , 式中 $v$ 为速率, $\rho$ 为曲率半径.
+\end{problem}
+\begin{solution}
+在平面直角坐标系中，质点速度满足 $v^2 = \dot{x}^2 + \dot{y}^2$。两边对时间求导得切向加速度：
+\[
+a_\tau = \frac{\dd v}{\dd t} = \frac{\dot{x}\ddot{x} + \dot{y}\ddot{y}}{\sqrt{\dot{x}^2 + \dot{y}^2}}.
+\]
+总加速度的平方为 $a^2 = \ddot{x}^2 + \ddot{y}^2$，故法向加速度的大小为
+\[
+a_n = \sqrt{a^2 - a_\tau^2} = \sqrt{\frac{(\ddot{x}^2 + \ddot{y}^2)(\dot{x}^2 + \dot{y}^2) - (\dot{x}\ddot{x} + \dot{y}\ddot{y})^2}{\dot{x}^2 + \dot{y}^2}} = \frac{|\dot{x}\ddot{y} - \dot{y}\ddot{x}|}{\sqrt{\dot{x}^2 + \dot{y}^2}}.
+\]
+由此得曲率半径的一般表达式：
+\[
+\rho = \frac{v^2}{a_n} = \frac{(\dot{x}^2 + \dot{y}^2)^{3/2}}{|\dot{x}\ddot{y} - \dot{y}\ddot{x}|} = \frac{v^3}{|\dot{x}\ddot{y} - \dot{y}\ddot{x}|}.
+\]
+
+由题意 $\dot{y} = c$（常量，不妨设 $c > 0$），则 $\ddot{y} = 0$，加速度大小为 $a = \sqrt{\ddot{x}^2 + 0} = |\ddot{x}|$。代入上式得
+\[
+\rho = \frac{v^3}{|-c\ddot{x}|} = \frac{v^3}{ca} \implies a = \frac{v^3}{c\rho}.
+\]
+（若 $c$ 可正可负，则应为 $a = \frac{v^3}{|c|\rho}$。）证毕。
+\end{solution}
+
+
+
+\begin{problem}{1.2.7}
+一质点的运动轨道为对数螺旋线 $r = b\mathrm{e}^{k\varphi}$ , 其中 $b, k$ 均为正值常量, $\dot{r} = c$ ( $c$ 为正值常量), $t = 0$ 时, 位于 $r = b, \varphi = 0$ 处. 求质点的速度和加速度的大小以及曲率半径随时间的变化规律.
+\end{problem}
+\begin{solution}
+由对数螺旋线方程 $r = b\mathrm{e}^{k\varphi}$ 及 $\dot{r} = c$（常量），$\ddot{r} = 0$，结合初始条件 $t = 0$ 时 $r = b$、$\varphi = 0$，可得
+\[
+r(t) = b + ct.
+\]
+对 $r = b\mathrm{e}^{k\varphi}$ 求导得
+\[
+\dot{r} = k b\mathrm{e}^{k\varphi}\dot{\varphi} = kr\dot{\varphi} = c \implies \dot{\varphi} = \frac{c}{kr} = \frac{c}{k(b + ct)}.
+\]
+再对时间求导得角加速度：
+\[
+\ddot{\varphi} = -\frac{c\dot{r}}{kr^2} = -\frac{c^2}{k(b + ct)^2}.
+\]
+
+(1) 速度的大小：
+\[
+v = \sqrt{\dot{r}^2 + (r\dot{\varphi})^2} = \sqrt{c^2 + \left(\frac{c}{k}\right)^2} = \boxed{\frac{c}{k}\sqrt{1 + k^2}},
+\]
+可见质点做匀速率运动，故切向加速度 $a_\tau = \frac{\dd v}{\dd t} = 0$。
+
+(2) 加速度的大小：
+\[
+a_r = \ddot{r} - r\dot{\varphi}^2 = -r\left(\frac{c}{kr}\right)^2 = -\frac{c^2}{k^2(b + ct)},
+\]
+\[
+a_\varphi = r\ddot{\varphi} + 2\dot{r}\dot{\varphi} = r\left(-\frac{c^2}{kr^2}\right) + 2c\cdot\frac{c}{kr} = \frac{c^2}{k(b + ct)}.
+\]
+故总加速度（亦即法向加速度）大小为
+\[
+a = a_n = \sqrt{a_r^2 + a_\varphi^2} = \frac{c^2}{k(b + ct)}\sqrt{\frac{1}{k^2} + 1} = \boxed{\frac{c^2\sqrt{1 + k^2}}{k^2(b + ct)}}.
+\]
+
+(3) 曲率半径随时间的变化规律：
+\[
+\rho = \frac{v^2}{a_n} = \frac{\frac{c^2}{k^2}(1 + k^2)}{\frac{c^2\sqrt{1 + k^2}}{k^2(b + ct)}} = \boxed{\sqrt{1 + k^2}\,(b + ct)}.
+\]
+
+\textbf{注：}原书 OCR 在计算 $a_\varphi$ 时误将 $2\dot{r}\dot{\varphi}$ 印为 $2r\dot{\varphi}$，在计算 $\rho$ 时分母误将 $\sqrt{1+k^2}$ 印为 $\sqrt{1+k^4}$，但最终结果均正确。
+\end{solution}
+
+
+
+\begin{problem}{1.2.8}
+质点做平面运动,轨道方程为 $y=y(x)$ ,试证:
+
+\[
+\rho = \frac {(1 + y ^ {\prime 2}) ^ {3 / 2}}{| y ^ {\prime \prime} |}
+\]
+
+式中 $\rho$ 为曲率半径， $y' = \frac{\mathrm{d}y}{\mathrm{d}x}, y'' = \frac{\mathrm{d}^2y}{\mathrm{d}x^2}$ .
+\end{problem}
+\begin{solution}
+由轨道方程 $y = y(x)$ 对时间 $t$ 逐次求导（记 $y' = \frac{\dd y}{\dd x}$，$y'' = \frac{\dd^2 y}{\dd x^2}$）：
+\[
+\dot{y} = y'\dot{x}, \qquad \ddot{y} = y''\dot{x}^2 + y'\ddot{x}.
+\]
+因此质点速率的平方为
+\[
+v^2 = \dot{x}^2 + \dot{y}^2 = \dot{x}^2(1 + y'^2).
+\]
+在自然坐标下，法向加速度大小满足（由 $\bm{v}\times\bm{a}$ 的大小等于 $va_n$，或直接由 $a_n^2 = a^2 - a_\tau^2$）
+\[
+a_n = \frac{|\dot{x}\ddot{y} - \dot{y}\ddot{x}|}{v}.
+\]
+将 $\dot{y}$ 与 $\ddot{y}$ 代入分子：
+\[
+\dot{x}\ddot{y} - \dot{y}\ddot{x} = \dot{x}\left(y''\dot{x}^2 + y'\ddot{x}\right) - \left(y'\dot{x}\right)\ddot{x} = \dot{x}^3 y''.
+\]
+故（当 $\dot{x} \neq 0$ 时）
+\[
+a_n = \frac{|\dot{x}|^3 |y''|}{|\dot{x}|\sqrt{1 + y'^2}} = \frac{\dot{x}^2 |y''|}{\sqrt{1 + y'^2}}.
+\]
+因此，轨道上该点处的曲率半径为
+\[
+\rho = \frac{v^2}{a_n} = \frac{\dot{x}^2(1 + y'^2)}{\dfrac{\dot{x}^2 |y''|}{\sqrt{1 + y'^2}}} = \frac{(1 + y'^2)^{3/2}}{|y''|}.
+\]
+证毕。
+\end{solution}
+
+
+
+\begin{problem}{1.2.9}
+已知质点的运动轨道为 $r = r(\varphi), (r, \varphi$ 为极坐标)，求轨道上各点的曲率半径.
+\end{problem}
+\begin{solution}
+记 $r' = \frac{\dd r}{\dd\varphi}$，$r'' = \frac{\dd^2 r}{\dd\varphi^2}$。对极坐标轨道方程 $r = r(\varphi)$ 逐次对时间 $t$ 求导：
+\[
+\dot{r} = r'\dot{\varphi}, \qquad \ddot{r} = r''\dot{\varphi}^2 + r'\ddot{\varphi}.
+\]
+在极坐标基矢 $\{\bm{e}_r, \bm{e}_\varphi\}$ 中，速度和加速度分量为
+\[
+v_r = r'\dot{\varphi}, \qquad v_\varphi = r\dot{\varphi},
+\]
+\[
+a_r = \ddot{r} - r\dot{\varphi}^2 = (r'' - r)\dot{\varphi}^2 + r'\ddot{\varphi}, \qquad a_\varphi = r\ddot{\varphi} + 2\dot{r}\dot{\varphi} = 2r'\dot{\varphi}^2 + r\ddot{\varphi}.
+\]
+故速率大小为
+\[
+v = \sqrt{v_r^2 + v_\varphi^2} = |\dot{\varphi}|\sqrt{r^2 + r'^2}.
+\]
+
+法向加速度的大小可由 $a_n = \frac{|\bm{v}\times\bm{a}|}{v} = \frac{|v_r a_\varphi - v_\varphi a_r|}{v}$ 简便求得。计算分子：
+\[
+\begin{aligned}
+v_r a_\varphi - v_\varphi a_r &= r'\dot{\varphi}\left(2r'\dot{\varphi}^2 + r\ddot{\varphi}\right) - r\dot{\varphi}\left[(r'' - r)\dot{\varphi}^2 + r'\ddot{\varphi}\right] \\
+&= \left(2r'^2 + r^2 - rr''\right)\dot{\varphi}^3.
+\end{aligned}
+\]
+注意含 $\ddot{\varphi}$ 的项精确抵消！于是
+\[
+a_n = \frac{|\dot{\varphi}|^3 |r^2 + 2r'^2 - rr''|}{|\dot{\varphi}|\sqrt{r^2 + r'^2}} = \frac{\dot{\varphi}^2 |r^2 + 2r'^2 - rr''|}{\sqrt{r^2 + r'^2}}.
+\]
+因此，轨道上各点的曲率半径为
+\[
+\rho = \frac{v^2}{a_n} = \frac{\dot{\varphi}^2(r^2 + r'^2)}{\dfrac{\dot{\varphi}^2 |r^2 + 2r'^2 - rr''|}{\sqrt{r^2 + r'^2}}} = \boxed{\frac{(r^2 + r'^2)^{3/2}}{|r^2 + 2r'^2 - rr''|}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.2.10}
+求 1.1.10 题所述轨道在 r=10cm 处的曲率半径.
+\end{problem}
+\begin{solution}
+由第 1.1.10 题，轨道方程为 $r = 20\sin 2\varphi$（单位：$\mathrm{cm}$）。对 $\varphi$ 求一阶、二阶导数：
+\[
+r' = 40\cos 2\varphi, \qquad r'' = -80\sin 2\varphi.
+\]
+在 $r = 10\,\mathrm{cm}$ 处，有 $\sin 2\varphi = \frac{1}{2}$，$\cos 2\varphi = \pm\frac{\sqrt{3}}{2}$（分别对应 $2\varphi = \frac{\pi}{6}$ 和 $2\varphi = \frac{5\pi}{6}$）。因此
+\[
+r^2 = 100\,\mathrm{cm^2}, \qquad r'^2 = 1600 \times \frac{3}{4} = 1200\,\mathrm{cm^2}, \qquad rr'' = 10 \times (-40) = -400\,\mathrm{cm^2}.
+\]
+代入第 1.2.9 题得到的极坐标曲率半径公式：
+\[
+\rho = \frac{(r^2 + r'^2)^{3/2}}{|r^2 + 2r'^2 - rr''|} = \frac{(100 + 1200)^{3/2}}{|100 + 2400 - (-400)|} = \frac{1300^{3/2}}{2900} = \frac{13\sqrt{13}}{29}\times 10\,\mathrm{cm} \approx \boxed{16.16\,\mathrm{cm}}.
+\]
+两处（$2\varphi = \frac{\pi}{6}$ 与 $2\varphi = \frac{5\pi}{6}$）由于对称性，曲率半径相同，均为 $16.16\,\mathrm{cm}$。
+\end{solution}
+
+
+
+\section{质点的相对运动}
+
+\begin{problem}{1.3.1}
+一直升飞机在离地面 $4.9\mathrm{m}$ 的高度以 $4.9\mathrm{m / s}$ 的恒定水平速度飞行，一包裹从直升飞机上沿水平方向丢出时相对于直升飞机的初速度为 $12\mathrm{m / s}$ ，方向与飞行方向相反。求：
+
+(1) 当包裹落到地面时, 它与直升飞机的水平距离;
+
+(2) 包裹刚要着地时其速度矢量与地面的夹角.
+\end{problem}
+\begin{solution}
+由于直升飞机相对地面做匀速水平飞行，竖直方向初速度为零，无论在飞机参考系还是地面参考系中，包裹在竖直方向均做自由落体运动。设飞行高度 $h = 4.9\,\mathrm{m}$，取 $g = 9.8\,\mathrm{m/s^2}$，则落地时间为
+\[
+t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \times 4.9}{9.8}} = 1\,\mathrm{s}.
+\]
+
+(1) 以直升飞机为参考系，包裹在水平方向以 $v_{\mathrm{rel}} = 12\,\mathrm{m/s}$ 做匀速直线运动。故落地时包裹与直升飞机的水平距离为
+\[
+l = v_{\mathrm{rel}} t = 12 \times 1 = \boxed{12\,\mathrm{m}}.
+\]
+
+(2) 以地面为参考系，取与飞机飞行方向相反的方向为水平正方向，竖直向下为竖直正方向。包裹刚要着地时的水平分速度和竖直分速度分别为
+\[
+v_{\parallel} = 12 - 4.9 = 7.1\,\mathrm{m/s}, \qquad v_{\perp} = gt = 9.8 \times 1 = 9.8\,\mathrm{m/s}.
+\]
+故速度矢量与地面的夹角 $\varphi$ 满足
+\[
+\tan\varphi = \frac{v_{\perp}}{v_{\parallel}} = \frac{9.8}{7.1} \approx 1.380 \implies \varphi = \boxed{\arctan\frac{9.8}{7.1} \approx 54.1^\circ}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.2}
+一列火车在刮着北风的雨中以 $30\mathrm{m / s}$ 的速率(相对于地面)向正南方行驶。一在地面上静止的观察者测得雨滴的路径与竖直线成 $25^{\circ}$ 角，火车中的观察者看到雨水在车窗玻璃上的径迹是竖直向下的。求雨滴相对于地面的速率。
+\end{problem}
+\begin{solution}
+设雨滴相对于地面的速度为 $\bm{v}$，火车相对于地面的速度为 $\bm{v}_{\mathrm{t}}$（大小 $v_{\mathrm{t}} = 30\,\mathrm{m/s}$，方向向南），则雨滴相对于火车的速度为
+\[
+\bm{v}_{\mathrm{rel}} = \bm{v} - \bm{v}_{\mathrm{t}}.
+\]
+由于火车中的观察者看到雨水在车窗玻璃上的径迹是竖直向下的，说明 $\bm{v}_{\mathrm{rel}}$ 的水平分量为零，即雨滴相对于地面的水平分速度与火车速度完全相同：
+\[
+v_{\parallel} = v_{\mathrm{t}} = 30\,\mathrm{m/s}.
+\]
+又地面观察者测得雨滴路径与竖直线成 $25^\circ$ 角，故有
+\[
+v\sin 25^\circ = v_{\parallel}.
+\]
+解得雨滴相对于地面的速率为
+\[
+v = \frac{v_{\parallel}}{\sin 25^\circ} = \frac{30}{\sin 25^\circ} \approx \boxed{71.0\,\mathrm{m/s}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.3}
+一架飞机在静止空气中的速率为 60m/s，风的速率为 30m/s，飞机仍能向北以 60m/s 的速率飞行。求：(1) 风向；(2) 机头的指向。
+\end{problem}
+\begin{solution}
+以地面为静系，风（空气）为动系。飞机相对空气的速度（机头指向）为 $\bm{v}_r$（大小 $v_r = 60\,\mathrm{m/s}$），风相对地面的速度为 $\bm{v}_e$（大小 $v_e = 30\,\mathrm{m/s}$），飞机相对地面的绝对速度为 $\bm{v}$（大小 $v = 60\,\mathrm{m/s}$，方向正北）。由速度合成定理：
+\[
+\bm{v} = \bm{v}_r + \bm{v}_e.
+\]
+由于 $|\bm{v}| = |\bm{v}_r| = 60\,\mathrm{m/s}$、$|\bm{v}_e| = 30\,\mathrm{m/s}$，三个速度矢量构成一个等腰三角形。
+
+设机头指向偏离正北的角度为 $\alpha$（向东为正），风吹来的方向偏离正南的角度为 $\beta$（向东为正，即风吹向北偏西 $\beta$ 方向）。注意由于 $|\bm{v}_r| = |\bm{v}|$，风速 $\bm{v}_e$ 必须具有向北的正分量才能与 $\bm{v}_r$ 合成正北方向的 $\bm{v}$。将 $\bm{v} = \bm{v}_r + \bm{v}_e$ 投影到正北与正东方向：
+\[
+\begin{cases}
+60\cos\alpha + 30\cos\beta = 60, \\
+60\sin\alpha - 30\sin\beta = 0.
+\end{cases}
+\]
+
+由第二式得 $\sin\beta = 2\sin\alpha$，代入 $\cos^2\beta + \sin^2\beta = 1$ 及第一式：
+\[
+1 - 4\sin^2\alpha = (2 - 2\cos\alpha)^2 = 4 - 8\cos\alpha + 4\cos^2\alpha.
+\]
+利用 $\sin^2\alpha = 1 - \cos^2\alpha$，左边为 $4\cos^2\alpha - 3$，消去 $4\cos^2\alpha$ 得
+\[
+-3 = 4 - 8\cos\alpha \implies \cos\alpha = \frac{7}{8} \implies \alpha = \pm\arccos\frac{7}{8} \approx \pm 29.0^\circ.
+\]
+相应地，
+\[
+\sin\beta = 2\sin\alpha = \pm 2\sqrt{1 - \frac{49}{64}} = \pm\frac{\sqrt{15}}{4} \implies \beta = \pm\arcsin\!\left(\frac{\sqrt{15}}{4}\right) \approx \pm 75.5^\circ.
+\]
+
+因此有两种对称解：
+1. 机头指向\textbf{北偏东 $29.0^\circ$}，风吹向\textbf{北偏西 $75.5^\circ$}（即来自南偏东 $75.5^\circ$ 的东南偏东风）；
+2. 机头指向\textbf{北偏西 $29.0^\circ$}，风吹向\textbf{北偏东 $75.5^\circ$}（即来自南偏西 $75.5^\circ$ 的西南偏西风）。
+
+\[
+\boxed{\alpha = \pm 29.0^\circ, \qquad \beta = \pm 75.5^\circ}.
+\]
+
+\textbf{注：}用等腰三角形几何关系可直接验证：$\sin\frac{\gamma}{2} = \frac{v_e/2}{v} = \frac{15}{60} = \frac{1}{4}$，故 $\cos\gamma = 1 - 2\sin^2\frac{\gamma}{2} = \frac{7}{8}$，得 $\alpha = \gamma \approx 29.0^\circ$；底角为 $90^\circ - \frac{29.0^\circ}{2} = 75.5^\circ$，即风向偏离正北（或正南）$75.5^\circ$。
+\end{solution}
+
+
+
+\begin{problem}{1.3.4}
+一飞机带的燃料, 在无风的情况下, 以 $v$ 的速率飞行, 可飞行来回的总路程为 $R$ . 今在有风的情况下, 要向北偏东 $\varphi^{\circ}$ 角的方向去执行任务, 并飞回基地. 若风向为北偏东 $\alpha^{\circ}$ , 风速为 $\bm{u}$ . 问该机能飞离基地多大距离?
+\end{problem}
+\begin{solution}
+建立平面直角坐标系，以 $x$ 轴正方向向东、$y$ 轴正方向向北。设飞机去程和回程对地的绝对速率分别为 $v_1$、$v_2$，相对空气（风）的速率均为 $v$，风速矢量为 $\bm{u}$（大小 $u < v$）。
+
+按风向为北偏东 $\alpha$ 角（设风吹向北偏东 $\alpha$，若指吹自北偏东 $\alpha$ 则 $\bm{u}$ 反向，下面可见往返距离结果相同），则
+\[
+\bm{u} = u\sin\alpha\,\bm{i} + u\cos\alpha\,\bm{j},
+\]
+\[
+\bm{v}_1 = v_1\sin\varphi\,\bm{i} + v_1\cos\varphi\,\bm{j}, \qquad \bm{v}_2 = -v_2\sin\varphi\,\bm{i} - v_2\cos\varphi\,\bm{j}.
+\]
+由相对速度 $\bm{v}_i' = \bm{v}_i - \bm{u}$ 的大小均为 $v$，得
+\[
+|\bm{v}_1 - \bm{u}|^2 = v^2 \implies v_1^2 - 2uv_1\cos(\varphi - \alpha) + u^2 = v^2,
+\]
+\[
+|\bm{v}_2 - \bm{u}|^2 = v^2 \implies v_2^2 + 2uv_2\cos(\varphi - \alpha) + u^2 = v^2.
+\]
+解出正根：
+\[
+v_1 = u\cos(\varphi - \alpha) + \sqrt{v^2 - u^2\sin^2(\varphi - \alpha)},
+\]
+\[
+v_2 = -u\cos(\varphi - \alpha) + \sqrt{v^2 - u^2\sin^2(\varphi - \alpha)}.
+\]
+因此
+\[
+v_1 + v_2 = 2\sqrt{v^2 - u^2\sin^2(\varphi - \alpha)}, \qquad v_1 v_2 = v^2 - u^2.
+\]
+
+设飞机飞离基地的最远距离为 $s$，去程和回程所需时间分别为 $t_1 = \frac{s}{v_1}$ 和 $t_2 = \frac{s}{v_2}$。因燃料最多可供在无风时以速率 $v$ 飞行总路程 $R$，总飞行时间上限为 $t_1 + t_2 = \frac{R}{v}$，故
+\[
+s\left(\frac{1}{v_1} + \frac{1}{v_2}\right) = \frac{R}{v} \implies s = \frac{R}{v}\cdot\frac{v_1 v_2}{v_1 + v_2}.
+\]
+代入 $v_1 v_2$ 和 $v_1 + v_2$，得该机能飞离基地的最大距离为
+\[
+s = \boxed{\frac{R(v^2 - u^2)}{2v\sqrt{v^2 - u^2\sin^2(\varphi - \alpha)}}}.
+\]
+
+\textbf{注：}无论“风向为北偏东 $\alpha$”是指风吹来的方向还是风吹去的方向（即 $\bm{u} \to -\bm{u}$），仅是 $v_1$ 与 $v_2$ 互换，最终最大航程 $s$ 的表达式完全相同。
+\end{solution}
+
+
+
+\begin{problem}{1.3.5}
+蒸汽轮船以 $v_{1}$ 的速度向南航行, 船上的人看到烟囱中冒出的烟向东方向, 若船速增至 $v_{2}$ , 船上的人看到烟向东北, 若烟从烟囱冒出后立即按风速运动, 求风速.
+\end{problem}
+\begin{solution}
+建立平面直角坐标系，$x$ 轴正方向向东，$y$ 轴正方向向北。设风相对于地面的速度为 $\bm{v} = v_x\bm{i} + v_y\bm{j}$。
+
+烟从烟囱冒出后即以风速 $\bm{v}$ 运动，船上的人看到的烟的方向即为烟相对船的速度 $\bm{v}_{\mathrm{rel}} = \bm{v} - \bm{v}_{\mathrm{s}}$ 的方向。
+
+1. 船以速度 $\bm{v}_1 = -v_1\bm{j}$ 向南航行时：
+\[
+\bm{v}_{\mathrm{rel},1} = v_x\bm{i} + (v_y + v_1)\bm{j}.
+\]
+烟向正东方向飘去，故 $y$ 分量为零且 $x$ 分量为正：
+\[
+v_y + v_1 = 0 \implies v_y = -v_1, \qquad v_x > 0.
+\]
+
+2. 船速增至 $\bm{v}_2 = -v_2\bm{j}$（$v_2 > v_1$）时：
+\[
+\bm{v}_{\mathrm{rel},2} = v_x\bm{i} + (v_y + v_2)\bm{j} = v_x\bm{i} + (v_2 - v_1)\bm{j}.
+\]
+烟向东北方向（与东、北均成 $45^\circ$ 角）飘去，故
+\[
+v_x = (v_2 - v_1)\tan 45^\circ = v_2 - v_1.
+\]
+
+因此，风速矢量为 $\bm{v} = (v_2 - v_1)\bm{i} - v_1\bm{j}$，其大小为
+\[
+v = \boxed{\sqrt{v_1^2 + (v_2 - v_1)^2}}.
+\]
+风吹向南偏东 $\alpha$ 方向（即来自北偏西 $\alpha$ 方向的西北风），其中
+\[
+\alpha = \boxed{\arccos\frac{v_1}{\sqrt{v_1^2 + (v_2 - v_1)^2}} = \arctan\frac{v_2 - v_1}{v_1}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.6}
+一个小环 $M$ 同时套在两根细棒上，棒 $AB$ 以速度 $\bm{v}_{1}$ 沿垂直于 $AB$ 的方向移动，棒 $CD$ 以速度 $\bm{v}_{2}$ 沿垂直于 $CD$ 的方向移动，两棒始终处在同一平面上，两棒夹角为 $\alpha$ ，如图1.13所示.求小环 $M$ 的速度.
+\begin{center}
+\input{figures/chapter1/fig_1_3_6_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立平面直角坐标系，单位矢量 $\bm{i}$ 沿棒 $AB$ 方向（从 $A$ 指向 $B$），$\bm{j}$ 沿 $\bm{v}_1$ 方向（垂直 $AB$ 向上）。如图 1.13 所示，棒 $CD$ 与棒 $AB$ 夹角为 $\alpha$，故沿 $CD$ 方向的单位矢量 $\bm{e}_{CD}$ 与垂直于 $CD$ 的 $\bm{v}_2$ 方向单位矢量 $\bm{e}_{2}$ 分别为
+\[
+\bm{e}_{CD} = \cos\alpha\,\bm{i} + \sin\alpha\,\bm{j}, \qquad \bm{e}_{2} = \sin\alpha\,\bm{i} - \cos\alpha\,\bm{j}.
+\]
+
+设小环 $M$ 相对于棒 $AB$ 和棒 $CD$ 的滑动速度大小分别为 $v_{r,AB}$ 和 $v_{r,CD}$。分别以两棒为动参考系，由速度合成定理：
+\[
+\bm{v}_M = v_{r,AB}\,\bm{i} + v_1\,\bm{j} = v_2\bm{e}_2 + v_{r,CD}\bm{e}_{CD}.
+\]
+将右式展开并按 $\bm{i}$、$\bm{j}$ 分量对齐，得
+\[
+\begin{cases}
+v_{r,AB} = v_2\sin\alpha + v_{r,CD}\cos\alpha, \\
+v_1 = -v_2\cos\alpha + v_{r,CD}\sin\alpha.
+\end{cases}
+\]
+由第二式解出 $v_{r,CD} = \frac{v_1 + v_2\cos\alpha}{\sin\alpha}$，代入第一式：
+\[
+v_{r,AB} = v_2\sin\alpha + \frac{v_1\cos\alpha + v_2\cos^2\alpha}{\sin\alpha} = \frac{v_1\cos\alpha + v_2}{\sin\alpha} = v_1\cot\alpha + v_2\csc\alpha.
+\]
+因此，小环 $M$ 的速度为
+\[
+\bm{v}_M = \boxed{(v_1\cot\alpha + v_2\csc\alpha)\bm{i} + v_1\bm{j}},
+\]
+其大小为
+\[
+v_M = \sqrt{(v_1\cot\alpha + v_2\csc\alpha)^2 + v_1^2} = \boxed{\frac{\sqrt{v_1^2 + v_2^2 + 2v_1 v_2\cos\alpha}}{\sin\alpha}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.7}
+圆心为 A、B，半径均为 R=5cm 的两个大圆环处在同一平面上。B 环固定，A
+
+环沿着 $AB$ 连线向 $B$ 环运动. 另有一小环 $M$ 同时套在两个大圆环上. 当 $A$ 环运动到 $\alpha = 30^{\circ}$ 时, $A$ 点的速度 $v_{A} = 5\mathrm{cm}\cdot \mathrm{s}^{-1}$ , 加速度 $a_{A} = 0$ . 求此时小环 $M$ 的速度和加速度的大小.
+\end{problem}
+\begin{solution}
+以固定环圆心 $B$ 为原点建立平面直角坐标系，$x$ 轴沿 $AB$ 指向 $B$ 点，$y$ 轴竖直向上。
+
+设任一时刻 $A$ 环位于 $(-2R\cos\alpha,\,0)$，其中 $\alpha = \angle MAB = \angle MBA$（由等腰三角形 $\triangle MAB$ 知 $AM = BM = R$）。于是小环 $M$ 的坐标为
+\[
+x_M = -R\cos\alpha, \qquad y_M = R\sin\alpha.
+\]
+而 $A$ 点的坐标、速度和加速度分别为
+\[
+x_A = -2R\cos\alpha,
+\]
+\[
+v_A = \dot{x}_A = 2R\sin\alpha\,\dot{\alpha},
+\]
+\[
+a_A = \ddot{x}_A = 2R\cos\alpha\,\dot{\alpha}^2 + 2R\sin\alpha\,\ddot{\alpha}.
+\]
+
+当 $\alpha = 30^\circ$ 时，已知 $R = 5\,\mathrm{cm}$，$v_A = 5\,\mathrm{cm\cdot s^{-1}}$，$a_A = 0$。代入上列两式：
+\[
+5 = 2 \times 5 \times \sin 30^\circ\,\dot{\alpha} = 5\dot{\alpha} \implies \dot{\alpha} = 1\,\mathrm{rad\cdot s^{-1}},
+\]
+\[
+0 = 2 \times 5 \times \cos 30^\circ \times 1^2 + 2 \times 5 \times \sin 30^\circ\,\ddot{\alpha} \implies \ddot{\alpha} = -\cot 30^\circ = -\sqrt{3}\,\mathrm{rad\cdot s^{-2}}.
+\]
+
+由于 $M$ 始终在固定圆环 $B$ 上以角位置 $\pi - \alpha$ 运动，其速度和加速度大小直接为
+\[
+v_M = R|\dot{\alpha}| = 5 \times 1 = \boxed{5\,\mathrm{cm\cdot s^{-1}}},
+\]
+\[
+a_M = \sqrt{(R\dot{\alpha}^2)^2 + (R\ddot{\alpha})^2} = R\sqrt{\dot{\alpha}^4 + \ddot{\alpha}^2} = 5\sqrt{1^2 + (-\sqrt{3})^2} = \boxed{10\,\mathrm{cm\cdot s^{-2}}}.
+\]
+（也可取随 $A$ 环平动的参考系：此时刻 $v_e = v_A = 5\,\mathrm{cm\cdot s^{-1}}$，$a_e = a_A = 0$，科氏加速度为零，$M$ 相对 $A$ 做半径为 $R$ 的圆周运动，故 $a_M = a_r = R\sqrt{\dot{\alpha}^4 + \ddot{\alpha}^2} = 10\,\mathrm{cm\cdot s^{-2}}$，与上完全一致。）
+\end{solution}
+
+
+
+\begin{problem}{1.3.8}
+有一与 $x$ 轴夹角为 $45^{\circ}$ 的直线，以速率 $u$ 垂直于直线的方向向 $x$ 轴负向、 $y$ 轴正向运动。设在 $t = 0$ 时，它与悬链线
+
+\[
+y = \frac {a}{2} \left(\mathrm{e} ^ {\frac {x}{a}} + \mathrm{e} ^ {- \frac {x}{a}}\right)
+\]
+
+(其中 a 为正值常数)交于 x=0 处, 求此交点的速度作为时间的函数. 另一个交点移动的速度又如何随时间变化?
+\end{problem}
+\begin{solution}
+与 $x$ 轴夹角为 $45^\circ$ 且在 $t = 0$ 时过悬链线顶点 $(0, a)$ 的直线方程为 $y = x + a$。它以速率 $u$ 沿垂直于直线的方向 $\bm{e}_n = -\frac{\sqrt{2}}{2}\bm{i} + \frac{\sqrt{2}}{2}\bm{j}$ 平移，故 $t$ 时刻该直线的方程为
+\[
+y - x = a + \sqrt{2}ut.
+\]
+另一方面，悬链线方程为 $y = a\cosh\!\left(\frac{x}{a}\right)$。因此，任一交点的横坐标 $x(t)$ 均满足
+\[
+a\cosh\!\left(\frac{x}{a}\right) - x = a + \sqrt{2}ut.
+\]
+将上式两边对时间 $t$ 求导：
+\[
+\left[\sinh\!\left(\frac{x}{a}\right) - 1\right]\dot{x} = \sqrt{2}u \implies \dot{x} = \frac{\sqrt{2}u}{\sinh\!\left(\frac{x}{a}\right) - 1}.
+\]
+再对 $y = a\cosh\!\left(\frac{x}{a}\right)$ 求导得
+\[
+\dot{y} = \sinh\!\left(\frac{x}{a}\right)\dot{x} = \frac{\sqrt{2}u\sinh\!\left(\frac{x}{a}\right)}{\sinh\!\left(\frac{x}{a}\right) - 1}.
+\]
+
+因此，两个交点在任意时刻的速度矢量均具有同一表达式：
+\[
+\bm{v}(t) = \dot{x}\bm{i} + \dot{y}\bm{j} = \boxed{\frac{\sqrt{2}u}{\sinh\!\left(\frac{x}{a}\right) - 1}\left[\bm{i} + \sinh\!\left(\frac{x}{a}\right)\bm{j}\right]},
+\]
+速度大小为
+\[
+v(t) = \boxed{\frac{\sqrt{2}u\,\cosh\!\left(\frac{x}{a}\right)}{\left|\sinh\!\left(\frac{x}{a}\right) - 1\right|}},
+\]
+其中 $x = x(t)$ 由隐式方程
+\[
+\boxed{a\cosh\!\left(\frac{x}{a}\right) - x = a + \sqrt{2}ut}
+\]
+决定：
+- \textbf{第一个交点}：$t = 0$ 时位于 $x = 0$，此后沿曲线向左上方移动（$x < 0$，故 $\sinh\frac{x}{a} - 1 < 0$，$\dot{x} < 0$）；
+- \textbf{第二个交点}：$t = 0$ 时位于方程 $a\cosh\!\left(\frac{x}{a}\right) - x = a$ 的正根 $x_0 > 0$ 处，此后沿曲线向右上方移动（$\sinh\frac{x}{a} > 1$，$\dot{x} > 0$，且 $\dot{y} > 0$）。
+
+\textbf{注：}原书 OCR 在积分常数中漏掉了 $a$（$t = 0$ 时 $x = 0$ 代入 $a\cosh\frac{x}{a} - x$ 得 $a$ 而非 $0$），正确隐式关系为 $a\cosh\!\left(\frac{x}{a}\right) - x = a + \sqrt{2}ut$。两个交点的速度表达式完全相同，只是对应于该超越方程的两个不同分支（$x < 0$ 和 $x > x_0 > 0$）。
+\end{solution}
+
+
+
+\begin{problem}{1.3.9}
+用相对运动理论求 1.1.24 题中 B 点相对于直线 LM 的速度和加速度.
+\end{problem}
+\begin{solution}
+取直线 $LM$ 为转动动参考系，其绕圆周上定点 $A$ 以匀角速 $\bm{\omega} = \omega\bm{k}$ 转动。设 $t$ 时刻直线 $LM$ 与圆周另一交点为 $B$，以 $A$ 为原点建立直角坐标系（沿直径为 $x$ 轴正方向），设 $\alpha$ 为 $AB$ 与直径的夹角（即 $\alpha = \omega t$）。
+
+此时 $B$ 点在绝对参考系中的速度和加速度（见第 1.1.24 题）为：
+- 绝对速度大小 $v = 2R\omega$，方向沿圆周切线；
+- 绝对加速度大小 $a = 4R\omega^2$，方向沿 $BO$ 指向圆心 $O$。
+
+在动系中，$B$ 点相对直线 $LM$ 的运动是沿 $BA$ 直线的直线运动，记其方向单位矢量 $\bm{e}_{BA} = -(\cos\alpha\,\bm{i} + \sin\alpha\,\bm{j})$（指向 $A$ 点）。
+
+(1) \textbf{相对速度 $\bm{v}_r$}：
+将绝对速度 $\bm{v}$ 投影到 $BA$ 方向。由于牵连速度 $\bm{v}_e$ 垂直于 $LM$，它在 $BA$ 方向的分量为零，而 $\bm{v}$ 与 $\bm{e}_{BA}$ 的夹角为 $\frac{\pi}{2} - \alpha$，故
+\[
+v_r = v\cos\!\left(\frac{\pi}{2} - \alpha\right) = v\sin\alpha = 2R\omega\sin\alpha.
+\]
+（也可直接由几何关系 $AB = 2R\cos\alpha$ 求导得到 $\frac{\dd(AB)}{\dd t} = -2R\omega\sin\alpha$，即沿指向 $A$ 的方向速度大小为 $2R\omega\sin\alpha$。）故
+\[
+\bm{v}_r = \boxed{-2R\omega\sin\alpha\,(\cos\alpha\,\bm{i} + \sin\alpha\,\bm{j})} \quad (\text{沿 } BA \text{ 指向 } A).
+\]
+
+(2) \textbf{相对加速度 $\bm{a}_r$}：
+由加速度合成定理
+\[
+\bm{a} = \bm{a}_r + \bm{a}_e + 2\bm{\omega}\times\bm{v}_r.
+\]
+将上式向 $BA$ 方向（$\bm{e}_{BA}$）投影：
+- 绝对加速度 $\bm{a}$ 与 $\bm{e}_{BA}$ 夹角为 $\alpha$，投影为 $a\cos\alpha = 4R\omega^2\cos\alpha$；
+- 牵连加速度 $\bm{a}_e$ 的切向分量垂直于 $LM$（投影为零），法向（向心）分量沿 $BA$ 指向 $A$，大小为 $a_{ne} = AB\cdot\omega^2 = 2R\omega^2\cos\alpha$；
+- 科氏加速度 $2\bm{\omega}\times\bm{v}_r$ 垂直于 $\bm{v}_r$（即垂直于 $LM$），投影为零。
+
+因此
+\[
+a_r = 4R\omega^2\cos\alpha - 2R\omega^2\cos\alpha = 2R\omega^2\cos\alpha.
+\]
+写成矢量形式为
+\[
+\bm{a}_r = \boxed{-2R\omega^2\cos\alpha\,(\cos\alpha\,\bm{i} + \sin\alpha\,\bm{j})} \quad (\text{沿 } BA \text{ 指向 } A).
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.10}
+一个半径为 $R$ 的转盘绕通过盘心的垂直盘面的轴以恒定角速度 $\omega$ 转动。两个小孩 $A$ 和 $B$ 相对于圆盘静止于盘的边缘， $\angle AOB = 90^{\circ}$ ，用图画出在图1.18所示位置， $A$ 看到的 $B$ 的速度和加速度，标明大小和方向，分别选用以 $A$ 为原点的平动参考系和转动参考系。
+\begin{center}
+\input{figures/chapter1/fig_1_3_10_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立平面直角坐标系，$O$ 为盘心原点，$x$ 轴向右，$y$ 轴向上。由图 1.18 可知，图示瞬时 $A$ 位于 $(0, R)$，$B$ 位于 $(-R, 0)$，圆盘逆时针转动，$\bm{\omega} = \omega\bm{k}$。
+
+在静参考系中，$A$、$B$ 两点的绝对速度和绝对加速度分别为
+\[
+\begin{aligned}
+\bm{v}_A &= -\omega R\,\bm{i}, & \bm{a}_A &= -\omega^2 R\,\bm{j}, \\
+\bm{v}_B &= -\omega R\,\bm{j}, & \bm{a}_B &= \omega^2 R\,\bm{i}.
+\end{aligned}
+\]
+
+(1) \textbf{以 $A$ 为原点的平动参考系}：
+动系只随 $A$ 平动而不转动，故 $B$ 相对 $A$ 的速度和加速度分别为
+\[
+\bm{v}_{B/A} = \bm{v}_B - \bm{v}_A = \omega R\,\bm{i} - \omega R\,\bm{j},
+\]
+\[
+\bm{a}_{B/A} = \bm{a}_B - \bm{a}_A = \omega^2 R\,\bm{i} + \omega^2 R\,\bm{j}.
+\]
+因此：
+- 相对速度大小：$\boxed{v_{B/A} = \sqrt{2}\,\omega R}$，方向与 $AB$ 垂直、\textbf{向右下方}（与 $x$ 轴正向成 $-45^\circ$）；
+- 相对加速度大小：$\boxed{a_{B/A} = \sqrt{2}\,\omega^2 R}$，方向沿 $BA$ \textbf{向右上方}（与 $x$ 轴正向成 $45^\circ$）。
+
+(2) \textbf{以 $A$ 为原点并随圆盘转动的参考系}：
+因为小孩 $A$ 和 $B$ 都相对于圆盘静止，所以在随圆盘一同转动的参考系中，$A$ 看到的 $B$ 始终静止不动，即
+\[
+\boxed{\bm{v}_r = \bm{0}, \qquad \bm{a}_r = \bm{0}}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1]
+  \def\R{1.65}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (B) at (-\R,0);
+  \draw[thick] (O) circle (\R);
+  \draw[thick] (O) -- (A) node[above=2pt] {$A$};
+  \draw[thick] (O) -- (B) node[left=2pt] {$B$};
+  \draw[dashed] (A) -- (B);
+  \node[below right=1pt] at (O) {$O$};
+  % Relative velocity at B (lower-right, perp to AB)
+  \draw[->, thick] (B) -- ++(0.95,-0.95) node[below right=-1pt] {$\bm{v}_{B/A}$};
+  % Relative acceleration at B (upper-right, along BA)
+  \draw[->, thick] (B) -- ++(0.95,0.95) node[above left=-1pt] {$\bm{a}_{B/A}$};
+  \node[below=10pt] at (0,-\R) {平动参考系（$v_{B/A}=\sqrt{2}\omega R$, $a_{B/A}=\sqrt{2}\omega^2 R$）};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+
+
+\begin{problem}{1.3.12}
+平面 I 可绕通过固定点 $O_{1}$ (在平面 I 上) 的垂直轴转动, 平面 II 可绕通过 $O_{2}$ (固连于平面 I) 的垂直于两平面的轴转动. 若 $\omega_{1} = \omega_{2}$ , 如图 1.23 所示. 证明在静参考系中平面 II 作平动.
+
+提示: 只要证明平面 II 上任一点 A 的绝对速度与 A 的位置无关即可.
+\begin{center}
+\input{figures/chapter1/fig_1_3_12_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取平面 $\mathrm{I}$ 为动参考系。在图 1.23 所示瞬时，设平面 $\mathrm{II}$ 上任一点 $A$ 到 $O_1$、$O_2$ 的距离分别为 $r_1$、$r_2$，线段 $O_1 A$、$O_2 A$ 与连线 $O_1 O_2$ 的夹角分别为 $\alpha$、$\beta$。
+
+因为两平面绕相反方向以相同角速率转动，令 $\omega_1 = \omega_2 = \omega$（可以是时间的函数），则 $A$ 点的牵连速度 $\bm{v}_e$ 和相对速度 $\bm{v}_r$ 的大小分别为
+\[
+v_e = \omega r_1, \qquad v_r = \omega r_2,
+\]
+方向分别垂直于 $O_1 A$ 和 $O_2 A$。
+
+建立以 $O_1 O_2$ 方向为 $x$ 轴、垂直 $O_1 O_2$（沿 $O_2$ 的牵连速度方向）为 $y$ 轴的瞬时直角坐标系，由矢量表达式（设 $\bm{\omega}_1 = \omega\bm{k}$，$\bm{\omega}_2 = -\omega\bm{k}$）更为简明：
+\[
+\begin{aligned}
+\bm{v}_A &= \bm{v}_e + \bm{v}_r = \bm{\omega}_1\times\overrightarrow{O_1 A} + \bm{\omega}_2\times\overrightarrow{O_2 A} \\
+&= \omega\bm{k}\times\left(\overrightarrow{O_1 A} - \overrightarrow{O_2 A}\right) \\
+&= \omega\bm{k}\times\overrightarrow{O_1 O_2}.
+\end{aligned}
+\]
+（用投影表达同样有：沿 $O_1 O_2$ 方向分量为 $\omega r_2\sin\beta - \omega r_1\sin\alpha = 0$，垂直 $O_1 O_2$ 方向分量为 $\omega r_1\cos\alpha + \omega r_2\cos\beta = \omega\cdot O_1 O_2$。）
+
+可见，平面 $\mathrm{II}$ 上任一点 $A$ 的绝对速度 $\bm{v}_A = \omega\bm{k}\times\overrightarrow{O_1 O_2}$ \textbf{与点 $A$ 的位置无关}，恒等于点 $O_2$ 的速度。故在静参考系中，平面 $\mathrm{II}$ 随 $O_2$ 点作平动（$O_2$ 点绕 $O_1$ 点以角速度 $\omega$ 转动）。证毕。
+\end{solution}
+
+
+
+\begin{problem}{1.3.13}
+一个质点在 $xy$ 平面内的运动学方程为 $x = f(t), y = g(t)$ ，此平面以等角速 $\omega$ 绕过原点在 $xz$ 平面上与 $x, z$ 轴的夹角均为 $45^{\circ}$ 的固定轴转动。求质点对静参考系的速度和加速度（用动坐标系表达）。
+\end{problem}
+\begin{solution}
+建立随 $xy$ 平面一起转动的动坐标系 $Oxyz$，其单位基矢为 $\bm{i}, \bm{j}, \bm{k}$。转动角速度矢量位于 $xz$ 平面内且与 $x$、$z$ 轴夹角均为 $45^\circ$，故
+\[
+\bm{\omega} = \frac{\sqrt{2}}{2}\omega(\bm{i} + \bm{k}).
+\]
+由此计算基矢对时间的导数：
+\[
+\begin{aligned}
+\bm{\omega}\times\bm{i} &= \frac{\sqrt{2}}{2}\omega(\bm{k}\times\bm{i}) = \frac{\sqrt{2}}{2}\omega\bm{j}, \\
+\bm{\omega}\times\bm{j} &= \frac{\sqrt{2}}{2}\omega(\bm{i}\times\bm{j} + \bm{k}\times\bm{j}) = \frac{\sqrt{2}}{2}\omega(-\bm{i} + \bm{k}), \\
+\bm{\omega}\times\bm{k} &= \frac{\sqrt{2}}{2}\omega(\bm{i}\times\bm{k}) = -\frac{\sqrt{2}}{2}\omega\bm{j}.
+\end{aligned}
+\]
+
+质点位矢为 $\bm{r} = f(t)\bm{i} + g(t)\bm{j}$。对其求绝对时间导数得速度：
+\[
+\begin{aligned}
+\bm{v} &= \frac{\widetilde{\dd}\bm{r}}{\dd t} + \bm{\omega}\times\bm{r} \\
+&= \dot{f}\bm{i} + \dot{g}\bm{j} + f\left(\frac{\sqrt{2}}{2}\omega\bm{j}\right) + g\left[\frac{\sqrt{2}}{2}\omega(-\bm{i} + \bm{k})\right] \\
+&= \boxed{\left(\dot{f} - \frac{\sqrt{2}}{2}\omega g\right)\bm{i} + \left(\dot{g} + \frac{\sqrt{2}}{2}\omega f\right)\bm{j} + \frac{\sqrt{2}}{2}\omega g\,\bm{k}}.
+\end{aligned}
+\]
+
+再对 $\bm{v}$ 求绝对时间导数（$\bm{\omega}$ 为常角速度）得加速度：
+\[
+\begin{aligned}
+\bm{a} &= \frac{\widetilde{\dd}\bm{v}}{\dd t} + \bm{\omega}\times\bm{v} \\
+&= \left(\ddot{f} - \frac{\sqrt{2}}{2}\omega\dot{g}\right)\bm{i} + \left(\ddot{g} + \frac{\sqrt{2}}{2}\omega\dot{f}\right)\bm{j} + \frac{\sqrt{2}}{2}\omega\dot{g}\,\bm{k} \\
+&\quad + \left(\dot{f} - \frac{\sqrt{2}}{2}\omega g\right)\left(\frac{\sqrt{2}}{2}\omega\bm{j}\right) + \left(\dot{g} + \frac{\sqrt{2}}{2}\omega f\right)\left[\frac{\sqrt{2}}{2}\omega(-\bm{i} + \bm{k})\right] + \frac{\sqrt{2}}{2}\omega g\left(-\frac{\sqrt{2}}{2}\omega\bm{j}\right).
+\end{aligned}
+\]
+合并 $\bm{i}, \bm{j}, \bm{k}$ 各分量得
+\[
+\bm{a} = \boxed{\left(\ddot{f} - \sqrt{2}\omega\dot{g} - \frac{1}{2}\omega^2 f\right)\bm{i} + \left(\ddot{g} + \sqrt{2}\omega\dot{f} - \omega^2 g\right)\bm{j} + \left(\sqrt{2}\omega\dot{g} + \frac{1}{2}\omega^2 f\right)\bm{k}}.
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.14}
+一个质点在 $xy$ 平面内的运动学方程为 $r = \mathrm{e}^{ct}, \varphi = bt(c, b$ 为常量), $r, \varphi$ 为极坐标. 此平面以等角速 $\omega$ 绕固定的 $x$ 轴转动. 求质点的绝对速度和绝对加速度 (见图1.25).
+\begin{center}
+\input{figures/chapter1/fig_1_3_14_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+取随 $xy$ 平面以恒定角速度 $\bm{\omega} = \omega\bm{i}$ 绕 $x$ 轴转动的动参考系，并在该平面内取极坐标单位矢量 $\{\bm{e}_r, \bm{e}_\varphi, \bm{k}\}$。其中
+\[
+\bm{e}_r = \cos\varphi\,\bm{i} + \sin\varphi\,\bm{j}, \qquad \bm{e}_\varphi = -\sin\varphi\,\bm{i} + \cos\varphi\,\bm{j},
+\]
+以及 $\bm{j} = \sin\varphi\,\bm{e}_r + \cos\varphi\,\bm{e}_\varphi$。
+
+利用 $\dot{\varphi} = b$ 及 $\bm{\omega} = \omega\bm{i}$，求各基矢的绝对时间导数：
+\[
+\begin{aligned}
+\frac{\dd\bm{e}_r}{\dd t} &= \dot{\varphi}\bm{e}_\varphi + \omega\bm{i}\times\bm{e}_r = b\bm{e}_\varphi + \omega\sin\varphi\,\bm{k}, \\
+\frac{\dd\bm{e}_\varphi}{\dd t} &= -\dot{\varphi}\bm{e}_r + \omega\bm{i}\times\bm{e}_\varphi = -b\bm{e}_r + \omega\cos\varphi\,\bm{k}, \\
+\frac{\dd\bm{k}}{\dd t} &= \omega\bm{i}\times\bm{k} = -\omega\bm{j} = -\omega\sin\varphi\,\bm{e}_r - \omega\cos\varphi\,\bm{e}_\varphi.
+\end{aligned}
+\]
+
+质点位矢为 $\bm{r} = \mathrm{e}^{ct}\bm{e}_r$。求导得绝对速度：
+\[
+\bm{v} = \frac{\dd\bm{r}}{\dd t} = c\mathrm{e}^{ct}\bm{e}_r + \mathrm{e}^{ct}\frac{\dd\bm{e}_r}{\dd t} = \boxed{\mathrm{e}^{ct}\left(c\,\bm{e}_r + b\,\bm{e}_\varphi + \omega\sin\varphi\,\bm{k}\right)}.
+\]
+
+再对时间求导得绝对加速度：
+\[
+\begin{aligned}
+\bm{a} &= \frac{\dd\bm{v}}{\dd t} = c\mathrm{e}^{ct}\left(c\,\bm{e}_r + b\,\bm{e}_\varphi + \omega\sin\varphi\,\bm{k}\right) \\
+&\quad + \mathrm{e}^{ct}\left[c(b\bm{e}_\varphi + \omega\sin\varphi\,\bm{k}) + b(-b\bm{e}_r + \omega\cos\varphi\,\bm{k})\right. \\
+&\qquad\quad \left. + b\omega\cos\varphi\,\bm{k} + \omega\sin\varphi(-\omega\sin\varphi\,\bm{e}_r - \omega\cos\varphi\,\bm{e}_\varphi)\right].
+\end{aligned}
+\]
+整理合并各分量得
+\[
+\bm{a} = \boxed{\mathrm{e}^{ct}\left[\left(c^2 - b^2 - \omega^2\sin^2\varphi\right)\bm{e}_r + \left(2bc - \omega^2\sin\varphi\cos\varphi\right)\bm{e}_\varphi + 2\omega\left(b\cos\varphi + c\sin\varphi\right)\bm{k}\right]},
+\]
+其中 $\varphi = bt$。
+\end{solution}
+
+
+
+\begin{problem}{1.3.15}
+图 1.26 中机构在图示位置时, 杆 OA 绕 O 点的角速度为 2rad/s, 求此时 C 的角速度 $\omega$ 及 B 点的速度 $v_{B}$ .
+\begin{center}
+\input{figures/chapter1/fig_1_3_15_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+建立平面直角坐标系，以 $x$ 轴水平向右、$y$ 轴竖直向上，设原点在 $O$ 点下方 $14\,\mathrm{cm}$ 处（即 $D$ 点正左方 $10\,\mathrm{cm}$ 处）。由图 1.26 可知图示瞬时各点坐标（单位：$\mathrm{cm}$）为
+\[
+O(0,\,14), \qquad A(8,\,14), \qquad D(10,\,0), \qquad B(24,\,2).
+\]
+由此得各段几何关系：
+\[
+\overrightarrow{AD} = (2,\,-14), \quad AD = 10\sqrt{2}\,\mathrm{cm}, \qquad \overrightarrow{DB} = (14,\,2), \quad DB = 10\sqrt{2}\,\mathrm{cm},
+\]
+且 $\overrightarrow{AD}\cdot\overrightarrow{DB} = 0$，即 $AD \perp DB$。又
+\[
+\overrightarrow{AB} = (16,\,-12), \quad AB = 20\,\mathrm{cm},
+\]
+故图中角 $\alpha$、$\beta$ 满足
+\[
+\tan\alpha = \frac{2}{14} = \frac{1}{7} \implies \alpha \approx 8.13^\circ, \qquad \beta = 45^\circ - \alpha \approx 36.87^\circ,
+\]
+且 $\cos\beta = \frac{4}{5} = 0.8$，$\sin\beta = \frac{3}{5} = 0.6$。
+
+杆 $OA$ 绕 $O$ 点顺时针以 $\omega_{OA} = 2\,\mathrm{rad/s}$ 转动，故 $A$ 点的绝对速度为
+\[
+v_A = OA\cdot\omega_{OA} = 8 \times 2 = 16\,\mathrm{cm/s}, \qquad \bm{v}_A = -16\,\bm{j}\,\mathrm{cm/s}.
+\]
+
+(1) \textbf{求 $C$ 的角速度 $\omega$}：
+取随滑套 $C$ 绕 $D$ 点逆时针转动的参考系为动系。在动系中，$A$ 点的牵连速度垂直于 $AD$ 指向左下方，大小 $v_{Ae} = AD\cdot\omega = 10\sqrt{2}\,\omega$；相对速度 $\bm{v}_{Ar}$ 沿 $AB$ 方向指向 $B$ 点。由 $\bm{v}_A = \bm{v}_{Ae} + \bm{v}_{Ar}$ 投影到水平和竖直方向：
+\[
+\begin{cases}
+10\sqrt{2}\,\omega\cos\alpha = v_{Ar}\cos\beta, \\
+10\sqrt{2}\,\omega\sin\alpha + v_{Ar}\sin\beta = v_A = 16.
+\end{cases}
+\]
+由第一式 $\times\sin\beta$ 加第二式 $\times\cos\beta$ 消去 $v_{Ar}$，注意 $\alpha + \beta = 45^\circ$：
+\[
+10\sqrt{2}\,\omega\sin 45^\circ = 16\cos\beta \implies 10\omega = 16 \times 0.8 = 12.8 \implies \omega = \boxed{1.28\,\mathrm{rad/s}} \quad (\text{逆时针}).
+\]
+同时可解得相对速度大小（供第 1.3.16 题使用）：
+\[
+v_{Ar} = \frac{10\sqrt{2}\,\omega\cos\alpha}{\cos\beta} = \frac{14 \times 1.28}{0.8} = 22.4\,\mathrm{cm/s}.
+\]
+
+(2) \textbf{求 $B$ 点的速度 $v_B$}：
+杆 $AB$ 随滑套 $C$ 一同以角速度 $\omega = 1.28\,\mathrm{rad/s}$ 逆时针转动。取随 $A$ 点平动的参考系，$B$ 点相对 $A$ 点的速度大小为 $v_{BA} = AB\cdot\omega = 20 \times 1.28 = 25.6\,\mathrm{cm/s}$，方向垂直于 $AB$ 指向右上方。故
+\[
+\begin{aligned}
+v_B &= \sqrt{v_A^2 + v_{BA}^2 - 2v_A v_{BA}\cos\beta} \\
+&= \sqrt{16^2 + 25.6^2 - 2 \times 16 \times 25.6 \times 0.8} \\
+&= \sqrt{256 + 655.36 - 655.36} = \boxed{16\,\mathrm{cm/s}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\begin{problem}{1.3.16}
+若上题除所给条件以外再加上在图示位置 $OA$ 杆绕 $O$ 点的角加速度为零，求此时 $C$ 的角加速度 $\dot{\omega}$ 及 $B$ 点的加速度 $a_{B}$ .
+\begin{center}
+\input{figures/chapter1/fig_1_3_16_1.tex}
+\end{center}
+\end{problem}
+\begin{solution}
+沿用第 1.3.15 题的坐标、几何参数及已求得的结果：
+\[
+AD = DB = 10\sqrt{2}\,\mathrm{cm}, \quad AB = 20\,\mathrm{cm}, \quad \omega = 1.28\,\mathrm{rad/s}, \quad v_{Ar} = 22.4\,\mathrm{cm/s},
+\]
+以及 $\bm{e}_{AB} = (0.8,\,-0.6)$，$\overrightarrow{DA} = (-2,\,14)$，$\overrightarrow{DB} = (14,\,2)$。
+
+因图示位置杆 $OA$ 的角加速度为零，故 $A$ 点的绝对加速度仅有向心分量，沿 $AO$ 方向（向左）：
+\[
+a_A = OA\cdot\omega_{OA}^2 = 8 \times 2^2 = 32\,\mathrm{cm/s^2}, \qquad \bm{a}_A = (-32,\,0)\,\mathrm{cm/s^2}.
+\]
+
+(1) \textbf{求 $C$ 的角加速度 $\dot{\omega}$}：
+仍取随 $C$ 绕 $D$ 点转动的参考系为动系（$\bm{\omega} = \omega\bm{k}$，$\dot{\bm{\omega}} = \dot{\omega}\bm{k}$），由加速度合成定理
+\[
+\bm{a}_A = \bm{a}_{Ar} + \bm{a}_{Ae\tau} + \bm{a}_{Aen} + \bm{a}_{Ac},
+\]
+各矢量表达式为（设 $\bm{a}_{Ar}$ 正向沿 $BA$，即 $\bm{a}_{Ar} = a_{Ar}(-0.8,\,0.6)$）：
+\[
+\begin{aligned}
+\bm{a}_{Ae\tau} &= \dot{\omega}\bm{k}\times\overrightarrow{DA} = (-14\dot{\omega},\,-2\dot{\omega}), \\
+\bm{a}_{Aen} &= -\omega^2\overrightarrow{DA} = \omega^2(2,\,-14) = (3.2768,\,-22.9376), \\
+\bm{a}_{Ac} &= 2\omega\bm{k}\times\bm{v}_{Ar} = 2\omega v_{Ar}(0.6,\,0.8) = (34.4064,\,45.8752),
+\end{aligned}
+\]
+（其中 $a_{Aen} = AD\cdot\omega^2 \approx 23.17\,\mathrm{cm/s^2}$，$a_{Ac} = 2\omega v_{Ar} = 57.344\,\mathrm{cm/s^2}$）。
+
+按 $x$、$y$ 分量写方程：
+\[
+\begin{cases}
+-0.8\,a_{Ar} - 14\dot{\omega} + 2\omega^2 + 1.2\,\omega v_{Ar} = -32, \\
+\phantom{-}0.6\,a_{Ar} - 2\dot{\omega} - 14\omega^2 + 1.6\,\omega v_{Ar} = 0.
+\end{cases}
+\]
+即
+\[
+\begin{cases}
+0.8\,a_{Ar} + 14\dot{\omega} = 69.6832, \\
+-0.6\,a_{Ar} + 2\dot{\omega} = 22.9376.
+\end{cases}
+\]
+消元解得
+\[
+a_{Ar} = -18.176\,\mathrm{cm/s^2} \approx -18.2\,\mathrm{cm/s^2} \quad (\text{即实际沿 } AB \text{ 指向 } B),
+\]
+\[
+\dot{\omega} = 6.016\,\mathrm{rad/s^2} \approx \boxed{6.02\,\mathrm{rad/s^2}} \quad (\text{逆时针}).
+\]
+
+(2) \textbf{求 $B$ 点的加速度 $a_B$}：
+仍取上述动参考系。由于杆 $AB$ 为刚体，相对运动为平移，故 $\bm{a}_{Br} = \bm{a}_{Ar}$，$\bm{v}_{Br} = \bm{v}_{Ar}$，从而 $\bm{a}_{Bc} = \bm{a}_{Ac}$。而 $B$ 点的牵连加速度为
+\[
+\begin{aligned}
+\bm{a}_{Be\tau} &= \dot{\omega}\bm{k}\times\overrightarrow{DB} = (-2\dot{\omega},\,14\dot{\omega}) = (-12.032,\,84.224), \\
+\bm{a}_{Ben} &= -\omega^2\overrightarrow{DB} = \omega^2(-14,\,-2) = (-22.9376,\,-3.2768).
+\end{aligned}
+\]
+将四项相加得 $\bm{a}_B = \bm{a}_{Ar} + \bm{a}_{Be\tau} + \bm{a}_{Ben} + \bm{a}_{Ac}$：
+\[
+\begin{aligned}
+a_{Bx} &= 14.5408 - 12.032 - 22.9376 + 34.4064 = 13.9776\,\mathrm{cm/s^2}, \\
+a_{By} &= -10.9056 + 84.224 - 3.2768 + 45.8752 = 115.9168\,\mathrm{cm/s^2}.
+\end{aligned}
+\]
+故 $B$ 点的加速度大小为
+\[
+a_B = \sqrt{a_{Bx}^2 + a_{By}^2} = \sqrt{13.9776^2 + 115.9168^2} \approx \boxed{116.8\,\mathrm{cm/s^2}}.
+\]
+
+\textbf{注：}原书求解时写 $a_{Ar}$ 正向沿 $BA$，列出正确的方程组后误将解出的 $a_{Ar} = -18.2\,\mathrm{cm/s^2}$ 的负号遗漏（写成 $18.2$），但在后续计算 $a_B$ 时又正确地代入了 $a_{Ar} = -18.2\,\mathrm{cm/s^2}$，故最终 $a_B$ 的数值（$116.7\sim 116.8\,\mathrm{cm/s^2}$）正确。
+\end{solution}
+
+
