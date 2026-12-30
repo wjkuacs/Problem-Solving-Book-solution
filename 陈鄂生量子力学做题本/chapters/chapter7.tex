@@ -1,0 +1,1355 @@
+\bookchapter{7}{全同粒子与二次量子化}
+
+\begin{problem}{题 7-1}{第 7 章\quad 全同粒子与二次量子化}
+一体系由三个全同玻色子组成, 不考虑粒子间的相互作用. 已知可能的单粒子态为 $\displaystyle \varphi_{1}$ 与 $\displaystyle \varphi_{2}$ , 相应的能量为 $\displaystyle \varepsilon_{1}$ 与 $\displaystyle \varepsilon_{2}$ , 写出体系所有可能态的波函数和能量.
+\end{problem}
+
+\begin{solution}
+玻色子体系的总波函数在任意两个粒子的交换下必须\textbf{对称}，且同一单粒子态可容纳任意多个玻色子。三个粒子在两个单粒子态 $\{\varphi_1, \varphi_2\}$ 上的占有数 $(n_1, n_2)$ 共有 4 种可能分布：$(3, 0), (2, 1), (1, 2), (0, 3)$。相应的归一化对称波函数及能量如下：
+
+1. \textbf{$(n_1, n_2) = (3, 0)$}：
+\[
+\Psi_1(1, 2, 3) = \varphi_1(1)\varphi_1(2)\varphi_1(3), \qquad E_1 = 3\varepsilon_1.
+\]
+
+2. \textbf{$(n_1, n_2) = (2, 1)$}：
+\[
+\Psi_2(1, 2, 3) = \frac{1}{\sqrt{3}}\bigl[\varphi_1(1)\varphi_1(2)\varphi_2(3) + \varphi_1(1)\varphi_2(2)\varphi_1(3) + \varphi_2(1)\varphi_1(2)\varphi_1(3)\bigr], \qquad E_2 = 2\varepsilon_1 + \varepsilon_2.
+\]
+
+3. \textbf{$(n_1, n_2) = (1, 2)$}：
+\[
+\Psi_3(1, 2, 3) = \frac{1}{\sqrt{3}}\bigl[\varphi_1(1)\varphi_2(2)\varphi_2(3) + \varphi_2(1)\varphi_1(2)\varphi_2(3) + \varphi_2(1)\varphi_2(2)\varphi_1(3)\bigr], \qquad E_3 = \varepsilon_1 + 2\varepsilon_2.
+\]
+
+4. \textbf{$(n_1, n_2) = (0, 3)$}：
+\[
+\Psi_4(1, 2, 3) = \varphi_2(1)\varphi_2(2)\varphi_2(3), \qquad E_4 = 3\varepsilon_2.
+\]
+\end{solution}
+
+\begin{problem}{题 7-2}{第 7 章\quad 全同粒子与二次量子化}
+两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的全同粒子在同一谐振子势场中运动， $\displaystyle V(r) = \dfrac{1}{2}\mu \omega^2 r^2$ ，不考虑两粒子之间的相互作用，求一粒子处于单粒子基态，另一粒子处于在 $\displaystyle z$ 方向运动的单粒子第一激发态的体系波函数和能量，并求体系总角动量量子数 $\displaystyle (j, m_j)$ 的可能值。
+\end{problem}
+
+\begin{solution}
+三维各向同性谐振子单粒子态用直角坐标量子数 $(n_x, n_y, n_z)$ 标记，能量为 $\varepsilon_{n_x n_y n_z} = \left(n_x + n_y + n_z + \dfrac{3}{2}\right)\hbar\omega$。令 $\alpha = \sqrt{\dfrac{\mu\omega}{\hbar}}$，题中涉及的两个单粒子态为：
+\begin{align*}
+\varphi_{000}(\boldsymbol{r}) &= \left(\frac{\alpha^2}{\pi}\right)^{3/4}\exp\!\left(-\frac{1}{2}\alpha^2 r^2\right), & \varepsilon_{000} &= \frac{3}{2}\hbar\omega, \\
+\varphi_{001}(\boldsymbol{r}) &= \left(\frac{\alpha^2}{\pi}\right)^{3/4}\sqrt{2}\,\alpha z\exp\!\left(-\frac{1}{2}\alpha^2 r^2\right), & \varepsilon_{001} &= \frac{5}{2}\hbar\omega.
+\end{align*}
+
+\textbf{1. 体系能量与波函数}
+
+忽略相互作用，体系能量为
+\[
+\boxed{E = \varepsilon_{000} + \varepsilon_{001} = \frac{3}{2}\hbar\omega + \frac{5}{2}\hbar\omega = 4\hbar\omega.}
+\]
+两个 $s = \dfrac{1}{2}$ 的全同粒子为费米子，总波函数在交换粒子 $1 \leftrightarrow 2$ 时必须\textbf{反对称}。构造空间对称/反对称波函数：
+\begin{align*}
+\psi_s(\boldsymbol{r}_1, \boldsymbol{r}_2) &= \frac{1}{\sqrt{2}}\bigl[\varphi_{000}(\boldsymbol{r}_1)\varphi_{001}(\boldsymbol{r}_2) + \varphi_{001}(\boldsymbol{r}_1)\varphi_{000}(\boldsymbol{r}_2)\bigr], \\
+\psi_a(\boldsymbol{r}_1, \boldsymbol{r}_2) &= \frac{1}{\sqrt{2}}\bigl[\varphi_{000}(\boldsymbol{r}_1)\varphi_{001}(\boldsymbol{r}_2) - \varphi_{001}(\boldsymbol{r}_1)\varphi_{000}(\boldsymbol{r}_2)\bigr].
+\end{align*}
+以及两粒子的自旋反对称单态 $\chi_{0,0}$ 和自旋对称三重态 $\chi_{1, m_s}$：
+\begin{align*}
+\chi_{0,0} &= \frac{1}{\sqrt{2}}\bigl(\alpha(1)\beta(2) - \beta(1)\alpha(2)\bigr), \\
+\chi_{1,1} &= \alpha(1)\alpha(2), \qquad
+\chi_{1,0} = \frac{1}{\sqrt{2}}\bigl(\alpha(1)\beta(2) + \beta(1)\alpha(2)\bigr), \qquad
+\chi_{1,-1} = \beta(1)\beta(2).
+\end{align*}
+因此，体系可能的 4 个归一化反对称总波函数为：
+\[
+\boxed{
+\Psi_{0,0} = \psi_s(\boldsymbol{r}_1, \boldsymbol{r}_2)\chi_{0,0}, \qquad
+\Psi_{1, m_s} = \psi_a(\boldsymbol{r}_1, \boldsymbol{r}_2)\chi_{1, m_s} \quad (m_s = 1, 0, -1).
+}
+\]
+
+\textbf{2. 总角动量量子数 $(j, m_j)$ 的可能值}
+
+因 $\varphi_{000} \propto Y_{00}$ 对应轨道角动量 $l_1 = 0, m_1 = 0$，而 $\varphi_{001} \propto z\mathrm{e}^{-\alpha^2 r^2/2} \propto Y_{10}$ 对应 $l_2 = 1, m_2 = 0$，故两粒子总轨道角动量具有确定值
+\[
+L = 1, \qquad m_L = 0.
+\]
+总角动量 $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ 耦合规则如下：
+- \textbf{自旋单态（$S = 0, m_S = 0$）}：与 $L = 1, m_L = 0$ 耦合，唯一可能值为 $(j, m_j) = (1, 0)$。
+- \textbf{自旋三重态（$S = 1, m_S = 1, 0, -1$）}：与 $L = 1, m_L = 0$ 耦合，$j$ 可取 $2, 1, 0$，$m_j = m_L + m_S = m_S$。利用 C-G 系数展开：
+\begin{align*}
+\ket{1, 0; 1, 1} &= \frac{1}{\sqrt{2}}\ket{2, 1} + \frac{1}{\sqrt{2}}\ket{1, 1}, \\
+\ket{1, 0; 1, 0} &= \sqrt{\frac{2}{3}}\ket{2, 0} - \frac{1}{\sqrt{3}}\ket{0, 0}, \\
+\ket{1, 0; 1, -1} &= \frac{1}{\sqrt{2}}\ket{2, -1} - \frac{1}{\sqrt{2}}\ket{1, -1}.
+\end{align*}
+（注意 $\langle 1, 0; 1, 0 \vert 1, 0\rangle = 0$，故三重态中不含 $(1, 0)$。）
+
+综合单态与三重态，体系总角动量量子数 $(j, m_j)$ 的可能值为：
+\[
+\boxed{
+\begin{aligned}
+S = 0: &\quad (j, m_j) = (1, 0); \\
+S = 1: &\quad (j, m_j) = (2, 1),\; (2, 0),\; (2, -1),\; (1, 1),\; (1, -1),\; (0, 0).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-3}{第 7 章\quad 全同粒子与二次量子化}
+(1) 在一维无限深方势阱 $\displaystyle V(x) = \begin{cases} 0, & 0 < x < a \\ \infty, & x < 0, x > a \end{cases}$ 中有两个自旋 $\displaystyle s = 0$ 的全同粒子, 粒子之间不存在相互作用, 写出体系最低两个能级, 指出简并度, 并给出相应的波函数;
+
+(2) 同(1), 粒子具有自旋 $\displaystyle s = \dfrac{1}{2}$ ;
+
+(3) 同(2), 但粒子之间存在同自旋有关的相互作用力势 $\displaystyle V = A\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 (A > 0)$ .
+\end{problem}
+
+\begin{solution}
+设单粒子质量为 $\mu$，一维无限深方势阱的单粒子能级和归一化波函数为
+\[
+\varepsilon_n = n^2 E_1 \quad \left(E_1 = \frac{\pi^2\hbar^2}{2\mu a^2}\right), \qquad
+\varphi_n(x) = \sqrt{\frac{2}{a}}\sin\!\left(\frac{n\pi x}{a}\right), \qquad n = 1, 2, 3, \dots
+\]
+
+\textbf{(1) 两个自旋 $s = 0$ 的全同粒子（玻色子）}
+
+总波函数必须交换对称：
+- \textbf{基态}：$(n_1, n_2) = (1, 1)$，能量 $E_0 = 2E_1$，简并度 $g = 1$，波函数为
+\[
+\Psi_0(x_1, x_2) = \varphi_1(x_1)\varphi_1(x_2) = \frac{2}{a}\sin\!\left(\frac{\pi x_1}{a}\right)\sin\!\left(\frac{\pi x_2}{a}\right).
+\]
+- \textbf{第一激发态}：$(n_1, n_2) = (1, 2)$，能量 $E_1' = 5E_1$，简并度 $g = 1$，波函数为
+\[
+\Psi_1(x_1, x_2) = \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) + \varphi_2(x_1)\varphi_1(x_2)\bigr].
+\]
+
+\textbf{(2) 两个自旋 $s = \dfrac{1}{2}$ 的全同粒子（费米子）}
+
+总波函数必须交换反对称。记
+\[
+\psi_s = \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) + \varphi_2(x_1)\varphi_1(x_2)\bigr], \qquad
+\psi_a = \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) - \varphi_2(x_1)\varphi_1(x_2)\bigr].
+\]
+- \textbf{基态}：$(n_1, n_2) = (1, 1)$，空间部分对称，故只能搭配反对称自旋单态 $\chi_{0,0}$。能量 $E_0 = 2E_1$，简并度 $g = 1$：
+\[
+\Psi_0 = \varphi_1(x_1)\varphi_1(x_2)\chi_{0,0}.
+\]
+- \textbf{第一激发态}：$(n_1, n_2) = (1, 2)$，能量 $E_1' = 5E_1$，简并度 $g = 4$：
+\[
+\Psi_{1, s} = \psi_s\chi_{0,0}, \qquad \Psi_{1, m_s} = \psi_a\chi_{1, m_s} \quad (m_s = 1, 0, -1).
+\]
+
+\textbf{(3) 计入自旋相互作用 $V = A\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2$（$A > 0$）}
+
+利用总自旋算符 $\hat{\vec{S}} = \hat{\vec{S}}_1 + \hat{\vec{S}}_2$，有
+\[
+\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 = \frac{1}{2}\bigl(\hat{S}^2 - \hat{S}_1^2 - \hat{S}_2^2\bigr)
+= \frac{\hbar^2}{2}\left[S(S+1) - \frac{3}{2}\right]
+= \begin{cases}
+-\dfrac{3}{4}\hbar^2, & S = 0\text{（单态）}, \\[6pt]
++\dfrac{1}{4}\hbar^2, & S = 1\text{（三重态）}.
+\end{cases}
+\]
+由于 $V$ 与无相互作用哈密顿量 $\hat{H}_0$ 对易，(2) 中给出的波函数仍是精确本征态，能量只需加上 $V$ 的本征值：
+- 对 $(1, 1)$ 态（$S = 0$）：
+\[
+E_{0} = 2E_1 - \frac{3}{4}A\hbar^2, \qquad g = 1, \qquad \Psi_0 = \varphi_1(x_1)\varphi_1(x_2)\chi_{0,0}.
+\]
+- 对 $(1, 2)$ 态，原来的 4 重简并能级 $5E_1$ 劈裂为两个能级：
+\begin{align*}
+E_{1, S=0} &= 5E_1 - \frac{3}{4}A\hbar^2, & g &= 1, & \Psi_{1,s} &= \psi_s\chi_{0,0}, \\
+E_{1, S=1} &= 5E_1 + \frac{1}{4}A\hbar^2, & g &= 3, & \Psi_{1,m_s} &= \psi_a\chi_{1,m_s}\;(m_s = 1, 0, -1).
+\end{align*}
+\textbf{注}：上述排序假设相互作用较弱（$A\hbar^2 < 3E_1$）；若 $A$ 非常大，则更高激发态中的 $S = 0$ 态（如 $(2, 2)$ 态 $8E_1 - \frac{3}{4}A\hbar^2$）可能低于 $(1, 2)$ 的三重态 $5E_1 + \frac{1}{4}A\hbar^2$。
+\end{solution}
+
+\begin{problem}{题 7-4}{第 7 章\quad 全同粒子与二次量子化}
+设绝对零度时, 在三维各向同性谐振子势 $\displaystyle V(r) = \dfrac{1}{2}\mu \omega^2 r^2$ 中有 20 个自旋 $\displaystyle s = \dfrac{1}{2}$ 质量为 $\displaystyle \mu$ 的全同粒子组成的体系. 忽略粒子之间的相互作用. 已知这 20 个粒子的平均能量为 $\displaystyle 3\mathrm{eV}$ .
+
+(1) 如果同样的温度下该势场中有 12 个这样的粒子组成的体系, 其平均能量是什么?
+
+(2) 如果同样的温度下该势场中有 17 个自旋 $\displaystyle s = 0$ 质量仍为 $\displaystyle \mu$ 的全同粒子组成的体系, 其平均能量是什么?
+\end{problem}
+
+\begin{solution}
+三维各向同性谐振子单粒子能级为 $\varepsilon_N = \left(N + \dfrac{3}{2}\right)\hbar\omega$（$N = 0, 1, 2, \dots$），轨道简并度为
+\[
+g_N^{\mathrm{orb}} = \frac{(N+1)(N+2)}{2}.
+\]
+对于自旋 $s = \dfrac{1}{2}$ 的全同费米子，计入自旋简并度 $2s + 1 = 2$ 后，各壳层最多容纳粒子数为 $g_N = (N+1)(N+2)$：
+- $N = 0$：$\varepsilon_0 = \dfrac{3}{2}\hbar\omega$，$g_0 = 2$（累计 2）；
+- $N = 1$：$\varepsilon_1 = \dfrac{5}{2}\hbar\omega$，$g_1 = 6$（累计 8）；
+- $N = 2$：$\varepsilon_2 = \dfrac{7}{2}\hbar\omega$，$g_2 = 12$（累计 20）。
+
+在绝对零度下，20 个费米子恰好填满 $N = 0, 1, 2$ 三个壳层，总能量为
+\[
+E_{\mathrm{tot}}(20) = \left(2\times\frac{3}{2} + 6\times\frac{5}{2} + 12\times\frac{7}{2}\right)\hbar\omega = (3 + 15 + 42)\hbar\omega = 60\hbar\omega.
+\]
+由题意知平均能量为 $3\,\mathrm{eV}$：
+\[
+\overline{E}(20) = \frac{60\hbar\omega}{20} = 3\hbar\omega = 3\,\mathrm{eV} \implies \hbar\omega = 1\,\mathrm{eV}.
+\]
+
+\textbf{(1)} 12 个自旋 $s = \dfrac{1}{2}$ 的全同费米子在绝对零度下依次占据：$N = 0$ 壳层 2 个，$N = 1$ 壳层 6 个，$N = 2$ 壳层 4 个。总能量为
+\[
+E_{\mathrm{tot}}(12) = \left(2\times\frac{3}{2} + 6\times\frac{5}{2} + 4\times\frac{7}{2}\right)\hbar\omega = (3 + 15 + 14)\hbar\omega = 32\hbar\omega = 32\,\mathrm{eV}.
+\]
+因此平均能量为
+\[
+\boxed{\overline{E}(12) = \frac{32}{12}\,\mathrm{eV} = \frac{8}{3}\,\mathrm{eV} \approx 2.67\,\mathrm{eV}.}
+\]
+
+\textbf{(2)} 17 个自旋 $s = 0$ 的全同粒子是玻色子。在绝对零度下，它们不受泡利不相容原理限制，全部凝聚在最低单粒子态 $N = 0$ 上，因此每个粒子的能量均为 $\varepsilon_0 = \dfrac{3}{2}\hbar\omega$。平均能量为
+\[
+\boxed{\overline{E}(17) = \frac{3}{2}\hbar\omega = 1.5\,\mathrm{eV}.}
+\]
+\end{solution}
+
+\begin{problem}{题 7-5}{第 7 章\quad 全同粒子与二次量子化}
+设有两个质量为 $\displaystyle \mu$ 自旋 $\displaystyle s = \dfrac{1}{2}$ 的全同粒子, 在同一势场 $\displaystyle V = \dfrac{1}{2} kx^{2}$ 中作一维谐振子运动, 即 $\displaystyle V_{i} = \dfrac{1}{2} kx_{i}^{2}(i = 1,2)$ . 两个粒子之间的相互作用力势为 $\displaystyle \dfrac{1}{2}\alpha k(x_{1} - x_{2})^{2}, \alpha > -\dfrac{1}{2}$ . 试求体系的能级, 并指出哪些能级属于自旋单态? 哪些能级属于自旋三重态?
+\end{problem}
+
+\begin{solution}
+体系的哈密顿算符为
+\[
+\hat{H} = -\frac{\hbar^2}{2\mu}\left(\frac{\partial^2}{\partial x_1^2} + \frac{\partial^2}{\partial x_2^2}\right) + \frac{1}{2}k(x_1^2 + x_2^2) + \frac{1}{2}\alpha k(x_1 - x_2)^2.
+\]
+引入质心坐标 $X = \dfrac{x_1 + x_2}{2}$ 和相对坐标 $x = x_1 - x_2$，则有
+\[
+x_1^2 + x_2^2 = 2X^2 + \frac{1}{2}x^2, \qquad
+\frac{\partial^2}{\partial x_1^2} + \frac{\partial^2}{\partial x_2^2} = \frac{1}{2}\frac{\partial^2}{\partial X^2} + 2\frac{\partial^2}{\partial x^2}.
+\]
+于是哈密顿量分离为两个独立的一维谐振子之和 $\hat{H} = \hat{H}_X + \hat{H}_x$：
+\begin{align*}
+\hat{H}_X &= -\frac{\hbar^2}{2(2\mu)}\frac{\partial^2}{\partial X^2} + \frac{1}{2}(2k)X^2, \\
+\hat{H}_x &= -\frac{\hbar^2}{2(\mu/2)}\frac{\partial^2}{\partial x^2} + \frac{1}{2}\left[\frac{k(1 + 2\alpha)}{2}\right]x^2.
+\end{align*}
+设 $\omega = \sqrt{\dfrac{k}{\mu}}$，则质心与相对运动的圆频率分别为
+\[
+\omega_X = \sqrt{\frac{2k}{2\mu}} = \omega, \qquad
+\omega_x = \sqrt{\frac{k(1 + 2\alpha)/2}{\mu/2}} = \omega\sqrt{1 + 2\alpha}
+\]
+（因 $\alpha > -\dfrac{1}{2}$，故 $\omega_x$ 为实数，相对运动存在束缚态）。由此得体系能级为
+\[
+\boxed{E_{N, n} = \left(N + \frac{1}{2}\right)\hbar\omega + \left(n + \frac{1}{2}\right)\hbar\omega\sqrt{1 + 2\alpha}, \qquad N, n = 0, 1, 2, \dots}
+\]
+\textbf{交换对称性分析}：当两粒子交换（$x_1 \leftrightarrow x_2$）时，质心坐标 $X \to X$ 不变，相对坐标 $x \to -x$ 反号。因此空间波函数 $\psi_{N, n}(X, x) = \Phi_N(X)\phi_n(x)$ 在粒子交换下的宇称由相对运动谐振子波函数 $\phi_n(x)$ 决定，为 $(-1)^n$。
+
+由于两粒子是自旋 $s = \dfrac{1}{2}$ 的全同费米子，总波函数必须交换反对称，因此：
+- \textbf{$n$ 为偶数}（$n = 0, 2, 4, \dots$）：空间部分对称，必须配反对称的自旋\textbf{单态}（$S = 0$）；
+- \textbf{$n$ 为奇数}（$n = 1, 3, 5, \dots$）：空间部分反对称，必须配对称的自旋\textbf{三重态}（$S = 1$）。
+\end{solution}
+
+\begin{problem}{题 7-6}{第 7 章\quad 全同粒子与二次量子化}
+假设氦原子中两个电子被没有自旋的玻色子取代(质量和电荷不变), 试讨论能级的变化.
+\end{problem}
+
+\begin{solution}
+在真实氦原子中，哈密顿量不显含自旋（忽略微弱的自旋-轨道等相对论修正），总波函数是空间波函数与自旋波函数的乘积：$\Psi = \psi(\boldsymbol{r}_1, \boldsymbol{r}_2)\chi(1, 2)$。由于电子是自旋 $s = \dfrac{1}{2}$ 的全同费米子，$\Psi$ 必须交换反对称，因此存在两套能级：
+1. \textbf{仲氦（自旋单态 $S = 0$）}：自旋反对称，空间波函数\textbf{对称}（$\psi_s$），能量相对较高；
+2. \textbf{正氦（自旋三重态 $S = 1$）}：自旋对称，空间波函数\textbf{反对称}（$\psi_a$），由于两粒子在 $\boldsymbol{r}_1 = \boldsymbol{r}_2$ 处概率为零，平均库仑排斥能较小，故对同一组态 $(1s, nl)$，正氦能级低于仲氦。
+
+若将两个电子替换为\textbf{无自旋的全同玻色子}（质量与电荷不变），哈密顿量 $\hat{H}$ 在空间上完全不变，但全同性原理要求体系的空间波函数在交换粒子 $1 \leftrightarrow 2$ 时必须\textbf{对称}（不再有自旋部分可供搭配）。因此能级发生如下变化：
+1. \textbf{所有正氦能级（原空间反对称的态）全部消失}；
+2. \textbf{所有仲氦能级（原空间对称的态）全部保留}，并且能量数值与原氦原子仲氦能级完全相同；
+3. \textbf{基态 $(1s)^2$ 不变}，因为原基态空间波函数本来就是对称的；
+4. \textbf{第一激发态变高}：原氦原子最低激发态是正氦的 $(1s2s)$ 三重态，消失后，“玻色氦”的第一激发态变为原来较高的仲氦 $(1s2s)$ 单态；
+5. \textbf{简并度方面}：保留下来的原仲氦态自旋简并度原本即为 1，故能级简并度保持与原仲氦空间简并度相同。
+\end{solution}
+
+\begin{problem}{题 7-7}{第 7 章\quad 全同粒子与二次量子化}
+两个质量为 $\displaystyle \mu$ 的粒子处于边长为 $\displaystyle a > b > c$ 的立方体盒中, 粒子间相互作用势 $\displaystyle V = A\delta(r_1 - r_2)$ 可视为微扰. 在下列条件下, 用一级微扰方法计算体系的最低能量: (1) 粒子非全同; (2) 零自旋的全同粒子; (3) 自旋为 $\displaystyle 1/2$ 的全同粒子, 并处于总自旋 $\displaystyle s = 1$ 的态上.
+\end{problem}
+
+\begin{solution}
+三维长方体无限深势阱（$0 < x < a, 0 < y < b, 0 < z < c$）的单粒子本征函数和能级为
+\[
+\varphi_{n_x n_y n_z}(x, y, z) = \sqrt{\frac{8}{abc}}\sin\!\left(\frac{n_x\pi x}{a}\right)\sin\!\left(\frac{n_y\pi y}{b}\right)\sin\!\left(\frac{n_z\pi z}{c}\right),
+\]
+\[
+\varepsilon_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2\mu}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2}\right), \qquad n_x, n_y, n_z = 1, 2, 3, \dots
+\]
+由于 $a > b > c$，最低单粒子能级为 $(1, 1, 1)$，次低单粒子能级为 $(2, 1, 1)$。
+
+\textbf{(1) 粒子非全同}
+
+体系最低能量的零级近似态为 $\Psi^{(0)} = \varphi_{111}(\boldsymbol{r}_1)\varphi_{111}(\boldsymbol{r}_2)$，零级能量为
+\[
+E_0^{(0)} = 2\varepsilon_{111} = \frac{\pi^2\hbar^2}{\mu}\left(\frac{1}{a^2} + \frac{1}{b^2} + \frac{1}{c^2}\right).
+\]
+一级微扰能量修正为
+\begin{align*}
+E_0^{(1)} &= \iint \bigl|\varphi_{111}(\boldsymbol{r}_1)\varphi_{111}(\boldsymbol{r}_2)\bigr|^2 A\delta(\boldsymbol{r}_1 - \boldsymbol{r}_2)\,\dd^3 r_1\,\dd^3 r_2 \\
+&= A\int \bigl|\varphi_{111}(\boldsymbol{r})\bigr|^4\,\dd^3 r \\
+&= A\left(\frac{8}{abc}\right)^2\left(\int_0^a \sin^4\frac{\pi x}{a}\,\dd x\right)\left(\int_0^b \sin^4\frac{\pi y}{b}\,\dd y\right)\left(\int_0^c \sin^4\frac{\pi z}{c}\,\dd z\right).
+\end{align*}
+利用积分 $\int_0^L \sin^4\!\left(\dfrac{\pi x}{L}\right)\dd x = \dfrac{3}{8}L$，得
+\[
+E_0^{(1)} = A\cdot\frac{64}{a^2 b^2 c^2}\cdot\frac{27}{512}abc = \frac{27A}{8abc}.
+\]
+因此一级近似最低能量为
+\[
+\boxed{E_0 = \frac{\pi^2\hbar^2}{\mu}\left(\frac{1}{a^2} + \frac{1}{b^2} + \frac{1}{c^2}\right) + \frac{27A}{8abc}.}
+\]
+
+\textbf{(2) 零自旋的全同粒子（玻色子）}
+
+空间波函数必须对称。最低能量的零级近似态仍为对称态 $\Psi^{(0)} = \varphi_{111}(\boldsymbol{r}_1)\varphi_{111}(\boldsymbol{r}_2)$，因此一级近似最低能量与 (1) 完全相同：
+\[
+\boxed{E_0 = \frac{\pi^2\hbar^2}{\mu}\left(\frac{1}{a^2} + \frac{1}{b^2} + \frac{1}{c^2}\right) + \frac{27A}{8abc}.}
+\]
+
+\textbf{(3) 自旋为 $1/2$ 的全同粒子，且总自旋 $s = 1$}
+
+总自旋 $s = 1$ 的自旋态是交换对称的，因此空间波函数必须交换\textbf{反对称}。由泡利不相容原理，两粒子不能同处 $(1, 1, 1)$ 态；因 $a > b > c$，最低的反对称空间态由 $(1, 1, 1)$ 与 $(2, 1, 1)$ 构成：
+\[
+\psi_a(\boldsymbol{r}_1, \boldsymbol{r}_2) = \frac{1}{\sqrt{2}}\bigl[\varphi_{111}(\boldsymbol{r}_1)\varphi_{211}(\boldsymbol{r}_2) - \varphi_{211}(\boldsymbol{r}_1)\varphi_{111}(\boldsymbol{r}_2)\bigr].
+\]
+零级能量为
+\[
+E_0^{(0)} = \varepsilon_{111} + \varepsilon_{211} = \frac{\pi^2\hbar^2}{2\mu}\left(\frac{5}{a^2} + \frac{2}{b^2} + \frac{2}{c^2}\right).
+\]
+由于反对称空间波函数满足 $\psi_a(\boldsymbol{r}, \boldsymbol{r}) = 0$，接触势的一级修正恒为零：
+\[
+E_0^{(1)} = A\int |\psi_a(\boldsymbol{r}, \boldsymbol{r})|^2\,\dd^3 r = 0.
+\]
+因此一级近似最低能量为
+\[
+\boxed{E_0 = \frac{\pi^2\hbar^2}{2\mu}\left(\frac{5}{a^2} + \frac{2}{b^2} + \frac{2}{c^2}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 7-8}{第 7 章\quad 全同粒子与二次量子化}
+假设两个质量为 $\displaystyle m_{\mathrm{q}} = 70 \, \mathrm{MeV} / c^2$ 的夸克可以通过相互作用位势 $\displaystyle V(r) = -a(\vec{\sigma}_1 \cdot \vec{\sigma}_2 - b)r^2$ 束缚在一起, 其中 $\displaystyle r$ 是两个夸克之间的距离, $\displaystyle b$ 是一个待定的参数, $\displaystyle a = 68.99 \, \mathrm{MeV} / \mathrm{fm}^2$ .
+
+(1) $\displaystyle b$ 取什么值才能使两个夸克束缚在一起?
+
+(2) 设两个夸克是不同类型的, 并取 $\displaystyle b = \dfrac{3}{2}$ . 试求基态能量和简并度;
+
+(3) 设两个夸克是同一类型的, 并取 $\displaystyle b = \dfrac{3}{2}$ . 试求基态能量和简并度;
+
+(4) 令 $\displaystyle b = 0$ , 求两个全同夸克在基态的方均根距离. 已知 $\displaystyle \hbar c = 197.3 \, \mathrm{MeV} \cdot \mathrm{fm}$ .
+\end{problem}
+
+\begin{solution}
+两个自旋 $1/2$ 的夸克总自旋为 $S = 0$ 或 $S = 1$，相应地
+\[
+\vec{\sigma}_1 \cdot \vec{\sigma}_2 = 2S(S+1) - 3 = \begin{cases}
+-3, & S = 0\text{（自旋单态）}, \\
++1, & S = 1\text{（自旋三重态）}.
+\end{cases}
+\]
+相互作用势化为谐振子形式 $V(r) = \dfrac{1}{2}k_S r^2$，其中
+\[
+k_S = 2a(b - \vec{\sigma}_1 \cdot \vec{\sigma}_2) = \begin{cases}
+2a(b + 3), & S = 0, \\
+2a(b - 1), & S = 1.
+\end{cases}
+\]
+相对运动的约化质量为 $\mu = \dfrac{m_{\mathrm{q}}}{2} = 35\,\mathrm{MeV}/c^2$，圆频率 $\omega_S = \sqrt{\dfrac{k_S}{\mu}}$，三维各向同性谐振子能级为
+\[
+E_{N, S} = \left(N + \frac{3}{2}\right)\hbar\omega_S, \qquad N = 0, 1, 2, \dots
+\]
+
+\textbf{(1) 束缚条件}
+
+要使两个夸克束缚在一起，至少需有一个自旋态满足 $k_S > 0$（已知 $a > 0$）：
+- 若 $b > 1$：$S = 0$ 与 $S = 1$ 两个自旋通道均可束缚；
+- 若 $-3 < b \le 1$：仅 $S = 0$ 通道可束缚（$S = 1$ 为排斥势）；
+- 若 $b \le -3$：无束缚态。
+
+因此使两夸克能形成束缚态的条件为：
+\[
+\boxed{b > -3.}
+\]
+
+\textbf{(2) 不同类型夸克，$b = \dfrac{3}{2}$}
+
+分别计算两自旋通道的振子量子 $\hbar\omega_S = \hbar c\sqrt{\dfrac{k_S}{\mu c^2}}$：
+\begin{align*}
+S = 0:\quad k_0 &= 2a\left(\frac{3}{2} + 3\right) = 9a, &
+\hbar\omega_0 &= 197.3\sqrt{\frac{9\times 68.99}{35}} \approx 831.0\,\mathrm{MeV}, \\
+S = 1:\quad k_1 &= 2a\left(\frac{3}{2} - 1\right) = a, &
+\hbar\omega_1 &= 197.3\sqrt{\frac{68.99}{35}} = \frac{\hbar\omega_0}{3} \approx 277.0\,\mathrm{MeV}.
+\end{align*}
+不同类型夸克无全同性限制，$N = 0$ 均可取到：
+\[
+E_{0, S=0} = \frac{3}{2}\hbar\omega_0 \approx 1246.5\,\mathrm{MeV}, \qquad
+E_{0, S=1} = \frac{3}{2}\hbar\omega_1 \approx 415.5\,\mathrm{MeV}.
+\]
+显然 $S = 1, N = 0$（$L = 0$）能量最低，其自旋简并度为 $2S + 1 = 3$：
+\[
+\boxed{E_{\mathrm{gs}} \approx 415.5\,\mathrm{MeV}, \qquad g = 3.}
+\]
+
+\textbf{(3) 同一类型夸克（全同费米子），$b = \dfrac{3}{2}$}
+
+总波函数必须交换反对称。在相对运动中，交换两粒子相当于空间反演 $\boldsymbol{r} \to -\boldsymbol{r}$，空间宇称为 $(-1)^L$：
+- $S = 0$（自旋反对称）需配偶 $L$，最低取 $N = 0, L = 0$：
+\[
+E_{0, S=0} = \frac{3}{2}\hbar\omega_0 \approx 1246.5\,\mathrm{MeV}, \qquad g = 1.
+\]
+- $S = 1$（自旋对称）需配奇 $L$，最低取 $N = 1, L = 1$：
+\[
+E_{1, S=1} = \frac{5}{2}\hbar\omega_1 = \frac{5}{6}\hbar\omega_0 \approx 692.5\,\mathrm{MeV}, \qquad g = (2L+1)(2S+1) = 3\times 3 = 9.
+\]
+比较两者，基态为 $N = 1, L = 1, S = 1$：
+\[
+\boxed{E_{\mathrm{gs}} \approx 692.5\,\mathrm{MeV}, \qquad g = 9.}
+\]
+
+\textbf{(4) $b = 0$ 时两个全同夸克基态的方均根距离}
+
+当 $b = 0$ 时，仅 $S = 0$ 通道束缚，此时 $k_0 = 6a$，基态为 $S = 0, N = 0, L = 0$。振子量子为
+\[
+\hbar\omega_0 = \hbar c\sqrt{\frac{6a}{\mu c^2}} = 197.3\sqrt{\frac{6\times 68.99}{35}} \approx 678.5\,\mathrm{MeV}.
+\]
+对三维谐振子基态，由维里定理有 $\langle V\rangle = \dfrac{1}{2}\mu\omega_0^2\langle r^2\rangle = \dfrac{1}{2}E_0 = \dfrac{3}{4}\hbar\omega_0$，故
+\[
+\langle r^2\rangle = \frac{3\hbar^2}{2\mu(\hbar\omega_0)} = \frac{3(\hbar c)^2}{2(\mu c^2)(\hbar\omega_0)}
+= \frac{3\times 197.3^2}{2\times 35\times 678.5}\,\mathrm{fm}^2 \approx 2.459\,\mathrm{fm}^2.
+\]
+因此方均根距离为
+\[
+\boxed{r_{\mathrm{rms}} = \sqrt{\langle r^2\rangle} \approx 1.57\,\mathrm{fm}.}
+\]
+\end{solution}
+
+\begin{problem}{题 7-9}{第 7 章\quad 全同粒子与二次量子化}
+一体系由两个质量为 $\displaystyle m$ 的一维全同粒子组成, 两粒子之间的相互作用为 $\displaystyle a(x_{1} - x_{2})^{2} / 2 (a > 0)$ .
+
+(1) 若粒子自旋为 0, 写出它们的相对运动态的能量和波函数;
+
+(2) 若粒子自旋 $\displaystyle s = \dfrac{1}{2}$ , 写出它们的相对运动基态及第一激发态的能量和波函数.
+\end{problem}
+
+\begin{solution}
+引入相对坐标 $x = x_1 - x_2$，约化质量为 $\mu = \dfrac{m}{2}$。相对运动哈密顿量为一维谐振子：
+\[
+\hat{H}_{\mathrm{rel}} = -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x^2} + \frac{1}{2}ax^2,
+\]
+其圆频率为 $\omega = \sqrt{\dfrac{a}{\mu}} = \sqrt{\dfrac{2a}{m}}$。记 $\alpha = \sqrt{\dfrac{\mu\omega}{\hbar}} = \left(\dfrac{ma}{2\hbar^2}\right)^{1/4}$，则相对运动的单谐振子本征函数与能量为
+\[
+\phi_n(x) = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n(\alpha x)\mathrm{e}^{-\alpha^2 x^2/2}, \qquad
+E_n = \left(n + \frac{1}{2}\right)\hbar\omega, \qquad n = 0, 1, 2, \dots
+\]
+两粒子交换时 $x \to -x$，而质心坐标不变，故 $\phi_n(x)$ 的交换宇称为 $(-1)^n$。
+
+\textbf{(1) 粒子自旋为 $0$（玻色子）}
+
+相对运动波函数必须交换对称，故只允许\textbf{偶数} $n$：
+\[
+\boxed{
+E_n = \left(n + \frac{1}{2}\right)\hbar\sqrt{\frac{2a}{m}}, \qquad
+\phi_n(x) = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n(\alpha x)\mathrm{e}^{-\alpha^2 x^2/2}, \qquad n = 0, 2, 4, \dots
+}
+\]
+
+\textbf{(2) 粒子自旋为 $s = \dfrac{1}{2}$（费米子）}
+
+总波函数必须交换反对称，偶数 $n$ 配自旋单态 $\chi_{0,0}$，奇数 $n$ 配自旋三重态 $\chi_{1, m_s}$：
+- \textbf{基态（$n = 0$，非简并，自旋单态）}：
+\[
+\boxed{
+E_0 = \frac{1}{2}\hbar\sqrt{\frac{2a}{m}}, \qquad
+\Psi_0 = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\mathrm{e}^{-\alpha^2 x^2/2}\,\chi_{0,0}.
+}
+\]
+- \textbf{第一激发态（$n = 1$，3 重简并，自旋三重态）}：
+\[
+\boxed{
+E_1 = \frac{3}{2}\hbar\sqrt{\frac{2a}{m}}, \qquad
+\Psi_{1, m_s} = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\sqrt{2}\,\alpha x\,\mathrm{e}^{-\alpha^2 x^2/2}\,\chi_{1, m_s} \quad (m_s = 1, 0, -1).
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-10}{第 7 章\quad 全同粒子与二次量子化}
+氯化钠晶体中有些负离子空穴. 每个空穴束缚一个电子, 可以认为, 这些电子被束缚在一个尺度为晶格常数的三维无限深势阱中, 晶体处于室温. 试粗略估计被这些电子强烈吸收的电磁波的最长波长. 已知 $\displaystyle \hbar c = 197\mathrm{MeV}\cdot \mathrm{fm}$ , 晶格常数 $\displaystyle a = 0.1\mathrm{nm} = 10^{5}\mathrm{fm}$ , 电子质量 $\displaystyle \mu c^2 = 0.511\mathrm{MeV}$ .
+\end{problem}
+
+\begin{solution}
+边长为 $a$ 的三维立方体无限深势阱中，电子的能级为
+\[
+E_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2\mu a^2}(n_x^2 + n_y^2 + n_z^2), \qquad n_x, n_y, n_z = 1, 2, 3, \dots
+\]
+基态为 $(1, 1, 1)$，能量 $E_0 = \dfrac{3\pi^2\hbar^2}{2\mu a^2}$；第一激发态为 $(2, 1, 1)$、$(1, 2, 1)$、$(1, 1, 2)$（三重简并），能量 $E_1 = \dfrac{6\pi^2\hbar^2}{2\mu a^2}$。
+
+两能级之差为
+\[
+\Delta E = E_1 - E_0 = \frac{3\pi^2\hbar^2}{2\mu a^2} = \frac{3\pi^2(\hbar c)^2}{2(\mu c^2)a^2}.
+\]
+代入数据：
+\[
+\Delta E = \frac{3\pi^2\times 197^2}{2\times 0.511\times 10^{10}}\,\mathrm{MeV} \approx 1.124\times 10^{-4}\,\mathrm{MeV} \approx 112.4\,\mathrm{eV}.
+\]
+在室温下，$k_{\mathrm{B}} T \approx 0.025\,\mathrm{eV} \ll \Delta E$，因此电子几乎全部处于基态 $(1, 1, 1)$。根据电偶极跃迁选择定则，基态到第一激发态的跃迁是允许的，且对应最小能量差，故强烈吸收的电磁波最长波长为
+\[
+\lambda_{\max} = \frac{hc}{\Delta E} = \frac{2\pi\hbar c}{\Delta E} = \frac{4\mu c^2 a^2}{3\pi\hbar c}
+= \frac{4\times 0.511\times 10^{10}}{3\pi\times 197}\,\mathrm{fm}
+\approx 1.10\times 10^7\,\mathrm{fm} = 11.0\,\mathrm{nm}.
+\]
+因此：
+\[
+\boxed{\lambda_{\max} \approx 11.0\,\mathrm{nm}.}
+\]
+\textbf{注}：该结果是按题给晶格常数 $a = 0.1\,\mathrm{nm}$ 估算的数值（位于极紫外波段）；实际 NaCl 晶体的晶格常数约为 $0.56\,\mathrm{nm}$，对应 F 心吸收峰在可见光波段（约 $460\,\mathrm{nm}$）。
+\end{solution}
+
+\begin{problem}{题 7-11}{第 7 章\quad 全同粒子与二次量子化}
+设 $\displaystyle a^+$ 与 $\displaystyle a$ 是玻色子在某单粒子态上的产生算符与湮没算符, 满足对易关系 $\displaystyle [a, a^+] = 1$ . $\displaystyle \hat{N} = a^+ a$ 是该单粒子态上的粒子占有数算符, $\displaystyle \left|n\right\rangle$ 是 $\displaystyle \hat{N}$ 的本征值为 $\displaystyle n$ 的本征态.
+
+(1) 计算对易关系 $\displaystyle [a, \hat{N}], [a^+, \hat{N}]$ ;
+
+(2) 证明
+\begin{equation}\tag{1}
+    a | n \rangle = \sqrt {n} | n - 1 \rangle
+\end{equation}
+\begin{equation}\tag{2}
+    a ^ {+} | n \rangle = \sqrt {n + 1} | n + 1 \rangle
+\end{equation}
+
+(3) 求 $\displaystyle \hat{N}$ 的本征值 $\displaystyle n$ .
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 利用对易子恒等式 $[A, BC] = [A, B]C + B[A, C]$ 以及 $[a, a^+] = 1$：
+\begin{align*}
+[a, \hat{N}] &= [a, a^+ a] = [a, a^+]a + a^+[a, a] = a, \\
+[a^+, \hat{N}] &= [a^+, a^+ a] = [a^+, a^+]a + a^+[a^+, a] = -a^+.
+\end{align*}
+因此：
+\[
+\boxed{[a, \hat{N}] = a, \qquad [a^+, \hat{N}] = -a^+.}
+\]
+
+\textbf{(2)} 设 $\ket{n}$ 为归一化本征态（$\braket{n}{n} = 1$）。由 (1) 有 $\hat{N} a = a(\hat{N} - 1)$ 与 $\hat{N} a^+ = a^+(\hat{N} + 1)$，于是
+\begin{align*}
+\hat{N}(a\ket{n}) &= a(\hat{N} - 1)\ket{n} = (n - 1)(a\ket{n}), \\
+\hat{N}(a^+\ket{n}) &= a^+(\hat{N} + 1)\ket{n} = (n + 1)(a^+\ket{n}).
+\end{align*}
+这表明 $a\ket{n}$ 是 $\hat{N}$ 属于本征值 $n - 1$ 的本征态，$a^+\ket{n}$ 是 $\hat{N}$ 属于本征值 $n + 1$ 的本征态，故可写为
+\[
+a\ket{n} = c_n\ket{n - 1}, \qquad a^+\ket{n} = d_n\ket{n + 1}.
+\]
+计算它们的范数平方：
+\begin{align*}
+|c_n|^2 &= \bra{n}a^+ a\ket{n} = \bra{n}\hat{N}\ket{n} = n, \\
+|d_n|^2 &= \bra{n}aa^+\ket{n} = \bra{n}(a^+ a + 1)\ket{n} = n + 1.
+\end{align*}
+选取实正相位约定，得 $c_n = \sqrt{n}$ 与 $d_n = \sqrt{n + 1}$，从而证得
+\[
+\boxed{a\ket{n} = \sqrt{n}\ket{n - 1}, \qquad a^+\ket{n} = \sqrt{n + 1}\ket{n + 1}.}
+\]
+
+\textbf{(3)} 由 $|c_n|^2 = \bra{n}a^+ a\ket{n} = n \ge 0$ 可知，本征值 $n$ 必须为非负实数。重复作用湮没算符 $a$，得到本征值序列 $n, n - 1, n - 2, \dots$。若 $n$ 不是非负整数，该序列最终会出现负本征值，与 $n \ge 0$ 矛盾。因此序列必须在 $a\ket{0} = 0$ 处终止，即 $n$ 必为非负整数：
+\[
+\boxed{n = 0, 1, 2, \dots}
+\]
+\end{solution}
+
+\begin{problem}{题 7-12}{第 7 章\quad 全同粒子与二次量子化}
+算符 $\displaystyle a_{i}$ 与 $\displaystyle a_{j}^{+}(i,j = 1,2)$ 满足对易关系 $\displaystyle [a_i,a_j^+] = \delta_{ij}$ ， $\displaystyle [a_i,a_j] = 0$ ， $\displaystyle [a_i^+, a_j^+] = 0$ 。体系的哈密顿量为 $\displaystyle \hat{H} = \hbar \omega_0(a_1^+ a_1 + a_2^+ a_2) + i\hbar \omega_1(a_1^+ a_2 - a_2^+ a_1)$ ，其中 $\displaystyle \omega_0$ 与 $\displaystyle \omega_1$ 均为正实数，且 $\displaystyle \omega_1 \ll \omega_0$ 。试用微扰方法计算体系的第一激发态的一级近似能量，并同精确能量比较。
+\end{problem}
+
+\begin{solution}
+将哈密顿量分解为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = \hbar\omega_0(a_1^+ a_1 + a_2^+ a_2), \qquad
+\hat{H}' = \mathrm{i}\hbar\omega_1(a_1^+ a_2 - a_2^+ a_1).
+\]
+
+\textbf{1. 微扰方法}
+
+在粒子数表象 $\{\ket{n_1, n_2}\}$ 中，$\hat{H}_0$ 的基态为 $\ket{0, 0}$（$E_0^{(0)} = 0$）。第一激发态是二重简并能级 $E_1^{(0)} = \hbar\omega_0$，对应的两个正交归一基矢为 $\ket{1, 0}$ 和 $\ket{0, 1}$。计算 $\hat{H}'$ 在该简并子空间中的矩阵元：
+\begin{align*}
+\bra{1, 0}\hat{H}'\ket{1, 0} &= 0, & \bra{1, 0}\hat{H}'\ket{0, 1} &= \mathrm{i}\hbar\omega_1, \\
+\bra{0, 1}\hat{H}'\ket{1, 0} &= -\mathrm{i}\hbar\omega_1, & \bra{0, 1}\hat{H}'\ket{0, 1} &= 0.
+\end{align*}
+由久期方程
+\[
+\det\begin{pmatrix} -E_1^{(1)} & \mathrm{i}\hbar\omega_1 \\ -\mathrm{i}\hbar\omega_1 & -E_1^{(1)} \end{pmatrix}
+= \bigl(E_1^{(1)}\bigr)^2 - \hbar^2\omega_1^2 = 0,
+\]
+解得 $E_1^{(1)} = \pm\hbar\omega_1$。因此第一激发态的一级近似能量为（二重简并完全解除）：
+\[
+\boxed{E_{1,\pm} = \hbar(\omega_0 \pm \omega_1).}
+\]
+
+\textbf{2. 精确解与比较}
+
+引入新的玻色子算符变换：
+\[
+b_1 = \frac{1}{\sqrt{2}}(a_1 + \mathrm{i}a_2), \qquad b_2 = \frac{1}{\sqrt{2}}(a_1 - \mathrm{i}a_2).
+\]
+易于验证它们保持玻色子对易关系：$[b_i, b_j^+] = \delta_{ij}$，$[b_i, b_j] = [b_i^+, b_j^+] = 0$。同时有
+\begin{align*}
+b_1^+ b_1 + b_2^+ b_2 &= a_1^+ a_1 + a_2^+ a_2, \\
+b_1^+ b_1 - b_2^+ b_2 &= \mathrm{i}(a_1^+ a_2 - a_2^+ a_1).
+\end{align*}
+因此哈密顿量精确对角化为
+\[
+\hat{H} = \hbar(\omega_0 + \omega_1)b_1^+ b_1 + \hbar(\omega_0 - \omega_1)b_2^+ b_2.
+\]
+精确能谱为 $E_{m_1, m_2} = m_1\hbar(\omega_0 + \omega_1) + m_2\hbar(\omega_0 - \omega_1)$（$m_1, m_2 = 0, 1, 2, \dots$）。对第一激发态（$m_1 + m_2 = 1$），精确能量即为 $\hbar(\omega_0 + \omega_1)$ 和 $\hbar(\omega_0 - \omega_1)$。
+
+\textbf{结论}：由于 $\hat{H}'$ 不耦合不同总粒子数 $N = n_1 + n_2$ 的子空间，\textbf{一级简并微扰给出的能量修正与精确解完全一致}，所有高阶修正均严格为零。
+\end{solution}
+
+\begin{problem}{题 7-13}{第 7 章\quad 全同粒子与二次量子化}
+$\displaystyle a$ 与 $\displaystyle a^{+}$ 是费米子体系的某个单粒子态的湮没与产生算符, 满足反对易关系 $\displaystyle \{a, a^{+}\} \equiv aa^{+} + a^{+}a = 1$ , $\displaystyle a^{2} = (a^{+})^{2} = 0$ . 以 $\displaystyle \hat{N} = a^{+}a$ 表示该单粒子态的粒子占有数算符, $\displaystyle \left|n\right\rangle$ 为 $\displaystyle \hat{N}$ 的本征值为 $\displaystyle n$ 的本征态矢.
+
+(1) 求 $\displaystyle \hat{N}$ 的本征值 $\displaystyle n$ ;
+
+(2) 计算对易关系式 $\displaystyle [\hat{N}, a], [\hat{N}, a^{+}]$ ;
+
+(3) 证明 $\displaystyle a\left|n\right\rangle = \sqrt{n}\left|n - 1\right\rangle$ , $\displaystyle a^{+}\left|n\right\rangle = \sqrt{1 - n}\left|n + 1\right\rangle$ ;
+
+(4) 在 $\displaystyle \hat{N}$ 表象求 $\displaystyle a$ 与 $\displaystyle a^{+}$ 的矩阵表示.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 计算 $\hat{N}^2$：
+\[
+\hat{N}^2 = a^+ a a^+ a = a^+(1 - a^+ a)a = a^+ a - (a^+)^2 a^2 = a^+ a = \hat{N}.
+\]
+将上式作用于本征态 $\ket{n}$ 得 $n^2 = n$，故 $\hat{N}$ 的本征值为
+\[
+\boxed{n = 0, \quad 1.}
+\]
+
+\textbf{(2)} 利用反对易关系 $aa^+ = 1 - a^+ a$ 与 $a^2 = (a^+)^2 = 0$：
+\begin{align*}
+[\hat{N}, a] &= a^+ a^2 - a a^+ a = 0 - (1 - a^+ a)a = -a, \\
+[\hat{N}, a^+] &= a^+ a a^+ - (a^+)^2 a = a^+(1 - a^+ a) - 0 = a^+.
+\end{align*}
+因此：
+\[
+\boxed{[\hat{N}, a] = -a, \qquad [\hat{N}, a^+] = a^+.}
+\]
+
+\textbf{(3)} 由 (2) 得 $\hat{N}(a\ket{n}) = (n - 1)(a\ket{n})$ 和 $\hat{N}(a^+\ket{n}) = (n + 1)(a^+\ket{n})$，故可令 $a\ket{n} = c_n\ket{n - 1}$，$a^+\ket{n} = d_n\ket{n + 1}$。计算模方：
+\begin{align*}
+|c_n|^2 &= \bra{n}a^+ a\ket{n} = \bra{n}\hat{N}\ket{n} = n, \\
+|d_n|^2 &= \bra{n}aa^+\ket{n} = \bra{n}(1 - a^+ a)\ket{n} = 1 - n.
+\end{align*}
+取正实相位约定，即证得
+\[
+\boxed{a\ket{n} = \sqrt{n}\ket{n - 1}, \qquad a^+\ket{n} = \sqrt{1 - n}\ket{n + 1}.}
+\]
+
+\textbf{(4)} 在 $\hat{N}$ 表象中，按基矢顺序 $\{\ket{0}, \ket{1}\}$ 排列，有：
+\begin{align*}
+a\ket{0} &= 0, & a\ket{1} &= \ket{0}, \\
+a^+\ket{0} &= \ket{1}, & a^+\ket{1} &= 0.
+\end{align*}
+因此矩阵表示为：
+\[
+\boxed{a = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad a^+ = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}.}
+\]
+\end{solution}
+
+\begin{problem}{题 7-14}{第 7 章\quad 全同粒子与二次量子化}
+算符 $\displaystyle a_{i}$ 与 $\displaystyle a_{j}^{+}$ $\displaystyle (i,j = 1,2)$ 满足反对易关系 $\displaystyle \{a_i,a_j\} = \{a_i^+,a_j^+\} = 0$ ， $\displaystyle \{a_i,a_j^+\} \equiv a_i a_j^+ + a_j^+ a_i = \delta_{ij}$ ，
+
+(1)试求哈密顿量 $\displaystyle \hat{H}_0 = \hbar \omega_1 a_1^+ a_1 + \hbar \omega_2 a_2^+ a_2$ ( $\displaystyle \omega_2 > \omega_1 > 0$ ) 的能谱和本征态矢；
+
+(2)在 $\displaystyle \hat{H}_0$ 表象给出算符 $\displaystyle \hat{Q} = a_1 a_2$ 和 $\displaystyle \hat{W} = a_1^+ a_2^+$ 的矩阵表示；
+
+(3)设 $\displaystyle \hat{H}' = \varepsilon (a_1^+ a_2^+ - a_1 a_2)$ 为微扰，求 $\displaystyle \hat{H}_0$ 的基态在计入微扰后的二级近似能量和一级近似态矢.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 两个费米子模式各自的占有数算符 $\hat{N}_i = a_i^+ a_i$ 对易，本征值为 $n_i = 0, 1$。体系共有 4 个正交归一共同本征态矢（按能量由低到高排列）：
+\[
+\boxed{
+\begin{aligned}
+\ket{0, 0}, & & E_{00} &= 0, \\
+\ket{1, 0} &= a_1^+\ket{0, 0}, & E_{10} &= \hbar\omega_1, \\
+\ket{0, 1} &= a_2^+\ket{0, 0}, & E_{01} &= \hbar\omega_2, \\
+\ket{1, 1} &= a_1^+ a_2^+\ket{0, 0}, & E_{11} &= \hbar(\omega_1 + \omega_2).
+\end{aligned}
+}
+\]
+
+\textbf{(2)} 按上述基矢顺序 $\{\ket{0,0}, \ket{1,0}, \ket{0,1}, \ket{1,1}\}$ 计算 $\hat{W} = a_1^+ a_2^+$ 与 $\hat{Q} = a_1 a_2$ 的作用：
+- $\hat{W}\ket{0, 0} = a_1^+ a_2^+\ket{0, 0} = \ket{1, 1}$，其余基矢上作用均为 $0$；
+- $\hat{Q}\ket{1, 1} = a_1 a_2 a_1^+ a_2^+\ket{0, 0} = -a_1 a_1^+ a_2 a_2^+\ket{0, 0} = -\ket{0, 0}$，其余基矢上作用均为 $0$。
+
+因此矩阵表示为：
+\[
+\boxed{
+Q = \begin{pmatrix} 0 & 0 & 0 & -1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad
+W = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix}.
+}
+\]
+（检验：$\hat{W}^\dagger = (a_1^+ a_2^+)^\dagger = a_2 a_1 = -a_1 a_2 = -\hat{Q}$，与 $W^\dagger = -Q$ 一致，故 $\hat{H}' = \varepsilon(\hat{W} - \hat{Q})$ 为厄米算符，其中 $\varepsilon$ 为实数。）
+
+\textbf{(3)} 在基矢顺序 $\{\ket{0,0}, \ket{1,0}, \ket{0,1}, \ket{1,1}\}$ 下，微扰算符矩阵为
+\[
+H' = \varepsilon(W - Q) = \begin{pmatrix} 0 & 0 & 0 & \varepsilon \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ \varepsilon & 0 & 0 & 0 \end{pmatrix}.
+\]
+对基态 $\ket{0, 0}$（非简并，$E_{00} = 0$）：
+- 一级能量修正：$E_{00}^{(1)} = \bra{0, 0}\hat{H}'\ket{0, 0} = 0$；
+- 二级能量修正：唯一非零跃迁矩阵元为 $\bra{1, 1}\hat{H}'\ket{0, 0} = \varepsilon$，故
+\[
+E_{00}^{(2)} = \frac{|\bra{1, 1}\hat{H}'\ket{0, 0}|^2}{E_{00} - E_{11}} = -\frac{\varepsilon^2}{\hbar(\omega_1 + \omega_2)};
+\]
+- 一级态矢修正：
+\[
+\ket{\psi_{00}^{(1)}} = \frac{\bra{1, 1}\hat{H}'\ket{0, 0}}{E_{00} - E_{11}}\ket{1, 1} = -\frac{\varepsilon}{\hbar(\omega_1 + \omega_2)}\ket{1, 1}.
+\]
+因此，基态的二级近似能量和一级近似态矢分别为：
+\[
+\boxed{
+E_0 \approx -\frac{\varepsilon^2}{\hbar(\omega_1 + \omega_2)}, \qquad
+\ket{\psi_0} \approx \ket{0, 0} - \frac{\varepsilon}{\hbar(\omega_1 + \omega_2)}\ket{1, 1}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-15}{第 7 章\quad 全同粒子与二次量子化}
+设 $\displaystyle a$ 和 $\displaystyle a^{+}$ 是湮没算符和产生算符, 满足对易关系 $\displaystyle [a, a^{+}] = 1$ . 体系的哈密顿量为
+\begin{equation}\tag{1}
+    \hat {H} = A a ^ {2} + B (a ^ {+}) ^ {2} + C a ^ {+} a + D
+\end{equation}
+请问 A, B, C, D 要满足什么条件, $\displaystyle \hat{H}$ 才是厄米算符? 求出体系的能量.
+\end{problem}
+
+\begin{solution}
+\textbf{1. 厄米性条件}
+
+求 $\hat{H}$ 的厄米共轭：
+\[
+\hat{H}^\dagger = A^*(a^+)^2 + B^* a^2 + C^* a^+ a + D^*.
+\]
+要求 $\hat{H}^\dagger = \hat{H}$，则系数必须满足：
+\[
+\boxed{B = A^*, \qquad C = C^* \in \mathbb{R}, \qquad D = D^* \in \mathbb{R}.}
+\]
+
+\textbf{2. 体系的能量}
+
+设 $A = |A|\mathrm{e}^{\mathrm{i}\theta}$（$B = |A|\mathrm{e}^{-\mathrm{i}\theta}$）。作相位正则变换 $\tilde{a} = \mathrm{e}^{\mathrm{i}\theta/2}a$、$\tilde{a}^+ = \mathrm{e}^{-\mathrm{i}\theta/2}a^+$，仍满足 $[\tilde{a}, \tilde{a}^+] = 1$ 且 $\tilde{a}^+\tilde{a} = a^+ a$，此时哈密顿量化为
+\[
+\hat{H} = |A|\bigl[\tilde{a}^2 + (\tilde{a}^+)^2\bigr] + C\tilde{a}^+\tilde{a} + D.
+\]
+引入满足 $[Q, \hat{P}] = \mathrm{i}$ 的无量纲厄米坐标、动量算符：
+\[
+\tilde{a} = \frac{1}{\sqrt{2}}(Q + \mathrm{i}\hat{P}), \qquad
+\tilde{a}^+ = \frac{1}{\sqrt{2}}(Q - \mathrm{i}\hat{P}).
+\]
+则有
+\[
+\tilde{a}^+\tilde{a} = \frac{1}{2}(Q^2 + \hat{P}^2 - 1), \qquad
+\tilde{a}^2 + (\tilde{a}^+)^2 = Q^2 - \hat{P}^2.
+\]
+代入 $\hat{H}$ 得
+\[
+\hat{H} = \frac{C - 2|A|}{2}\hat{P}^2 + \frac{C + 2|A|}{2}Q^2 + D - \frac{C}{2}.
+\]
+当 $C > 2|A|$（即 $C > 2\sqrt{AB}$）时，上式对应于有效质量 $m_{\mathrm{eff}} = \dfrac{1}{C - 2|A|}$、有效弹性系数 $k_{\mathrm{eff}} = C + 2|A|$ 的标准一维谐振子（$\hbar = 1$），其有效频率为
+\[
+\omega_{\mathrm{eff}} = \sqrt{\frac{k_{\mathrm{eff}}}{m_{\mathrm{eff}}}} = \sqrt{C^2 - 4|A|^2} = \sqrt{C^2 - 4AB}.
+\]
+因此，体系的束缚态能量本征值为：
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\sqrt{C^2 - 4|A|^2} + D - \frac{C}{2}, \qquad n = 0, 1, 2, \dots \quad (C > 2|A|).}
+\]
+（检验：当 $A = B = 0$ 且 $C > 0$ 时，$E_n = nC + D$，与直接读取一致。）
+
+\textbf{注}：若 $C < -2|A|$，则 $-\hat{H}$ 为标准谐振子，能谱无下界：$E_n = -\left(n + \dfrac{1}{2}\right)\sqrt{C^2 - 4|A|^2} + D - \dfrac{C}{2}$；若 $|C| \le 2|A|$，则对应自由粒子或倒谐振子势，能谱为连续谱。
+\end{solution}
+
+\begin{problem}{题 7-16}{第 7 章\quad 全同粒子与二次量子化}
+某体系哈密顿量 $\displaystyle \hat{H} = \dfrac{5}{3} a^{+}a + \dfrac{2}{3} [a^{2} + (a^{+})^{2}]$ ，其中 $\displaystyle a = \dfrac{1}{\sqrt{2}} (Q + \mathrm{i}\hat{P})$ ， $\displaystyle a^{+} = \dfrac{1}{\sqrt{2}} (Q - \mathrm{i}\hat{P})$ ， $\displaystyle \hat{P}$ 与 $\displaystyle Q$ 满足基本对易关系 $\displaystyle [Q, \hat{P}] = \mathrm{i}$ ， $\displaystyle \hat{P} = -\mathrm{i}\dfrac{\mathrm{d}}{\mathrm{d}Q}$ . 试求 $\displaystyle \hat{H}$ 的本征值与基态波函数 $\displaystyle \psi_{0}(Q)$ .
+\end{problem}
+
+\begin{solution}
+将 $a = \dfrac{1}{\sqrt{2}}(Q + \mathrm{i}\hat{P})$ 和 $a^+ = \dfrac{1}{\sqrt{2}}(Q - \mathrm{i}\hat{P})$ 代入哈密顿量，利用 $[Q, \hat{P}] = \mathrm{i}$：
+\begin{align*}
+a^+ a &= \frac{1}{2}(Q^2 + \hat{P}^2 + \mathrm{i}[Q, \hat{P}]) = \frac{1}{2}(Q^2 + \hat{P}^2 - 1), \\
+a^2 + (a^+)^2 &= \frac{1}{2}\bigl[(Q^2 - \hat{P}^2 + \mathrm{i}\{Q, \hat{P}\}) + (Q^2 - \hat{P}^2 - \mathrm{i}\{Q, \hat{P}\})\bigr] = Q^2 - \hat{P}^2.
+\end{align*}
+于是
+\begin{align*}
+\hat{H} &= \frac{5}{6}(Q^2 + \hat{P}^2 - 1) + \frac{2}{3}(Q^2 - \hat{P}^2) \\
+&= \frac{1}{6}\hat{P}^2 + \frac{3}{2}Q^2 - \frac{5}{6} \\
+&= \frac{\hat{P}^2}{2\mu} + \frac{1}{2}\mu\omega^2 Q^2 - \frac{5}{6},
+\end{align*}
+其中等效质量 $\mu = 3$，等效圆频率 $\omega = 1$（且这里 $\hbar = 1$）。
+
+因此，$\hat{H}$ 的本征值为：
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\omega - \frac{5}{6} = n - \frac{1}{3}, \qquad n = 0, 1, 2, \dots}
+\]
+对于等效谐振子（$\hbar = 1, \mu = 3, \omega = 1$），其归一化基态波函数为
+\[
+\psi_0(Q) = \left(\frac{\mu\omega}{\pi}\right)^{1/4}\exp\!\left(-\frac{\mu\omega}{2}Q^2\right),
+\]
+即
+\[
+\boxed{\psi_0(Q) = \left(\frac{3}{\pi}\right)^{1/4}\exp\!\left(-\frac{3}{2}Q^2\right).}
+\]
+（验证：$\left(-\dfrac{1}{6}\dfrac{\dd^2}{\dd Q^2} + \dfrac{3}{2}Q^2 - \dfrac{5}{6}\right)\mathrm{e}^{-3Q^2/2} = \left[-\dfrac{1}{6}(9Q^2 - 3) + \dfrac{3}{2}Q^2 - \dfrac{5}{6}\right]\mathrm{e}^{-3Q^2/2} = -\dfrac{1}{3}\mathrm{e}^{-3Q^2/2}$，与 $E_0 = -\dfrac{1}{3}$ 一致。）
+\end{solution}
+
+\begin{problem}{题 7-17}{第 7 章\quad 全同粒子与二次量子化}
+设哈密顿算符 $\displaystyle \hat{H} = \lambda a^{+}a + \varepsilon (a^{+} + a)$ , 其中 $\displaystyle \lambda$ 是正实数, $\displaystyle \varepsilon$ 是小参数, $\displaystyle a^{+}$ 与 $\displaystyle a$ 是玻色子产生算符与湮没算符. 求 $\displaystyle \hat{H}$ 的基态能量本征值(准至 $\displaystyle \varepsilon^2$ 级), 并同严格值比较.
+\end{problem}
+
+\begin{solution}
+\textbf{1. 微扰法（准至 $\varepsilon^2$ 级）}
+
+将哈密顿量写为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中 $\hat{H}_0 = \lambda a^+ a$，$\hat{H}' = \varepsilon(a^+ + a)$。$\hat{H}_0$ 的本征态为粒子数态 $\ket{n}$，本征能量为 $E_n^{(0)} = n\lambda$（$n = 0, 1, 2, \dots$），基态为 $\ket{0}$（$E_0^{(0)} = 0$，非简并）。
+
+- 一级修正：
+\[
+E_0^{(1)} = \bra{0}\varepsilon(a^+ + a)\ket{0} = 0.
+\]
+- 二级修正：$\hat{H}'\ket{0} = \varepsilon\ket{1}$，故仅 $n = 1$ 项有贡献：
+\[
+E_0^{(2)} = \frac{|\bra{1}\hat{H}'\ket{0}|^2}{E_0^{(0)} - E_1^{(0)}} = \frac{\varepsilon^2}{0 - \lambda} = -\frac{\varepsilon^2}{\lambda}.
+\]
+（此处假设 $\varepsilon$ 为实数以保证 $\hat{H}$ 厄米。）因此准至 $\varepsilon^2$ 级的基态能量为
+\[
+\boxed{E_0 \approx -\frac{\varepsilon^2}{\lambda}.}
+\]
+
+\textbf{2. 严格解与比较}
+
+通过配方将 $\hat{H}$ 改写为
+\[
+\hat{H} = \lambda\left(a^+ + \frac{\varepsilon}{\lambda}\right)\left(a + \frac{\varepsilon}{\lambda}\right) - \frac{\varepsilon^2}{\lambda}.
+\]
+引入平移后的新算符
+\[
+b = a + \frac{\varepsilon}{\lambda}, \qquad b^+ = a^+ + \frac{\varepsilon}{\lambda}.
+\]
+易见 $[b, b^+] = [a, a^+] = 1$，故 $b^+$、$b$ 仍是玻色子的产生与湮没算符，$\hat{N}_b = b^+ b$ 的本征值为 $n = 0, 1, 2, \dots$。由此得严格能谱：
+\[
+E_n = n\lambda - \frac{\varepsilon^2}{\lambda}, \qquad n = 0, 1, 2, \dots
+\]
+严格基态能量为
+\[
+\boxed{E_0^{\text{严格}} = -\frac{\varepsilon^2}{\lambda}.}
+\]
+\textbf{比较}：二级微扰结果与严格解\textbf{完全相同}，说明三阶及所有更高阶能量修正均严格为零。
+\end{solution}
+
+\begin{problem}{题 7-18}{第 7 章\quad 全同粒子与二次量子化}
+在粒子数表象中, 一维谐振子基态态矢 $\displaystyle |0\rangle$ 满足性质 $\displaystyle a|0\rangle = 0$ , 其中 $\displaystyle a$ 为湮没算符, $\displaystyle a = \sqrt{\dfrac{\mu\omega}{2\hbar}}\left(x + \dfrac{\mathrm{i}}{\mu\omega}\hat{p}\right)$ . 试利用此性质求出基态在动量表象中的波函数显示式 $\displaystyle \langle p|0\rangle = \psi_0(p)$ .
+\end{problem}
+
+\begin{solution}
+在条件 $a\ket{0} = 0$ 两边左乘动量本征态矢 $\bra{p}$：
+\[
+\bra{p}\left(\hat{x} + \frac{\mathrm{i}}{\mu\omega}\hat{p}\right)\ket{0} = 0.
+\]
+在动量表象中，$\hat{x} = \mathrm{i}\hbar\dfrac{\dd}{\dd p}$，$\hat{p} = p$，于是得一阶微分方程：
+\[
+\left(\mathrm{i}\hbar\frac{\dd}{\dd p} + \frac{\mathrm{i}}{\mu\omega}p\right)\psi_0(p) = 0
+\implies \frac{\dd\psi_0}{\psi_0} = -\frac{p}{\mu\omega\hbar}\,\dd p.
+\]
+积分得
+\[
+\psi_0(p) = C\exp\!\left(-\frac{p^2}{2\mu\omega\hbar}\right).
+\]
+由归一化条件 $\int_{-\infty}^{\infty}|\psi_0(p)|^2\,\dd p = 1$：
+\[
+|C|^2\int_{-\infty}^{\infty}\exp\!\left(-\frac{p^2}{\mu\omega\hbar}\right)\dd p = |C|^2\sqrt{\pi\mu\omega\hbar} = 1
+\implies C = (\pi\mu\omega\hbar)^{-1/4}
+\]
+（取正实相位）。因此，基态在动量表象中的归一化波函数为：
+\[
+\boxed{\psi_0(p) = \langle p\vert 0\rangle = \left(\frac{1}{\pi\mu\omega\hbar}\right)^{1/4}\exp\!\left(-\frac{p^2}{2\mu\omega\hbar}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 7-19}{第 7 章\quad 全同粒子与二次量子化}
+一维谐振子哈密顿量 $\displaystyle \hat{H} = \hbar \omega\left(a^{+}a + \dfrac{1}{2}\right)$ ，且 $\displaystyle [a, a^{+}] = 1$ 。
+
+(1) 若 $\displaystyle |0\rangle$ 是归一化的基态态矢 ( $\displaystyle a|0\rangle = 0$ )，则第 $\displaystyle n$ 个激发态态矢为 $\displaystyle |n\rangle = N_{n}(a^{+})^{n}|0\rangle$ 。求归一化因子 $\displaystyle N_{n}$ 。
+
+(2) 若外加一微扰 $\displaystyle \hat{H}' = ga^{+}a^{+}aa$ ，求第 $\displaystyle n$ 个激发态的能量本征值 (准至 $\displaystyle g$ 一级).
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 利用 $[a, a^+] = 1$，由数学归纳法易证 $[a, (a^+)^n] = n(a^+)^{n-1}$。利用 $a\ket{0} = 0$ 和 $\braket{0}{0} = 1$ 计算 $(a^+)^n\ket{0}$ 的范数平方：
+\begin{align*}
+I_n &\equiv \bra{0}a^n(a^+)^n\ket{0} = \bra{0}a^{n-1}\bigl[(a^+)^n a + n(a^+)^{n-1}\bigr]\ket{0} \\
+&= n\bra{0}a^{n-1}(a^+)^{n-1}\ket{0} = n I_{n-1}.
+\end{align*}
+递推至 $I_0 = \braket{0}{0} = 1$，得 $I_n = n!$。由归一化条件 $\braket{n}{n} = |N_n|^2 I_n = 1$，取正实相位得
+\[
+\boxed{N_n = \frac{1}{\sqrt{n!}}.}
+\]
+
+\textbf{(2)} 利用 $[a, a^+] = 1$ 将微扰算符 $\hat{H}' = ga^+ a^+ aa$ 用粒子数算符 $\hat{N} = a^+ a$ 表示：
+\[
+\hat{H}' = ga^+(aa^+ - 1)a = g(a^+ a)(a^+ a - 1) = g\hat{N}(\hat{N} - 1).
+\]
+可见 $\hat{H}'$ 在 $\hat{H}$ 的本征态 $\ket{n}$ 上已经是对角的，因此第 $n$ 个激发态的一级能量修正为
+\[
+E_n^{(1)} = \bra{n}\hat{H}'\ket{n} = gn(n - 1).
+\]
+（事实上，$[\hat{H}, \hat{H}'] = 0$，该结果甚至已是精确本征值。）因此准至 $g$ 一级的能量本征值为：
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega + gn(n - 1), \qquad n = 0, 1, 2, \dots}
+\]
+\end{solution}
+
+\begin{problem}{题 7-20}{第 7 章\quad 全同粒子与二次量子化}
+一维谐振子受到微扰 $\displaystyle \hat{H}' = cx^2$ 的作用, 其中 $\displaystyle c$ 是常数. 在粒子数表象中 $\displaystyle x = \sqrt{\dfrac{\hbar}{2\mu\omega}} (a + a^{+})$ , $\displaystyle a$ 与 $\displaystyle a^{+}$ 分别是湮没算符和产生算符, 满足如下公式: $\displaystyle a|n\rangle = \sqrt{n}|n - 1\rangle$ , $\displaystyle a^{+}|n\rangle = \sqrt{n + 1}|n + 1\rangle$ , 其中 $\displaystyle |n\rangle$ 是一维谐振子哈密顿量 $\displaystyle \hat{H} = \hbar\omega\left(a^{+}a + \dfrac{1}{2}\right)$ 的本征态.
+
+(1)用微扰论, 准确到二级近似, 求能量修正值;
+
+(2)求能量的准确值, 并与微扰论给出的结果比较.
+\end{problem}
+
+\begin{solution}
+\textbf{(1) 微扰论计算（准确到二级近似）}
+
+将 $x = \sqrt{\dfrac{\hbar}{2\mu\omega}}(a + a^+)$ 代入微扰算符，利用 $aa^+ = a^+ a + 1$：
+\[
+\hat{H}' = \frac{c\hbar}{2\mu\omega}(a + a^+)^2
+= \frac{c\hbar}{2\mu\omega}\bigl[a^2 + (a^+)^2 + 2a^+ a + 1\bigr].
+\]
+无微扰能级为 $E_n^{(0)} = \left(n + \dfrac{1}{2}\right)\hbar\omega$，各非零矩阵元为：
+\begin{align*}
+\bra{n}\hat{H}'\ket{n} &= \frac{c\hbar}{2\mu\omega}(2n + 1) = \frac{c\hbar}{\mu\omega}\left(n + \frac{1}{2}\right), \\
+\bra{n+2}\hat{H}'\ket{n} &= \frac{c\hbar}{2\mu\omega}\sqrt{(n+1)(n+2)}, \\
+\bra{n-2}\hat{H}'\ket{n} &= \frac{c\hbar}{2\mu\omega}\sqrt{n(n-1)}.
+\end{align*}
+因此一级能量修正为：
+\[
+E_n^{(1)} = \frac{c\hbar}{\mu\omega}\left(n + \frac{1}{2}\right).
+\]
+二级能量修正中仅 $m = n \pm 2$ 两项非零（当 $n = 0, 1$ 时 $n - 2$ 项系数 $n(n-1) = 0$，公式统一适用）：
+\begin{align*}
+E_n^{(2)} &= \frac{|\bra{n+2}\hat{H}'\ket{n}|^2}{E_n^{(0)} - E_{n+2}^{(0)}} + \frac{|\bra{n-2}\hat{H}'\ket{n}|^2}{E_n^{(0)} - E_{n-2}^{(0)}} \\
+&= \left(\frac{c\hbar}{2\mu\omega}\right)^2\left[\frac{(n+1)(n+2)}{-2\hbar\omega} + \frac{n(n-1)}{2\hbar\omega}\right] \\
+&= \frac{c^2\hbar}{8\mu^2\omega^3}\bigl[(n^2 - n) - (n^2 + 3n + 2)\bigr] \\
+&= -\frac{c^2\hbar}{2\mu^2\omega^3}\left(n + \frac{1}{2}\right).
+\end{align*}
+因此，准确到二级近似的能量修正值为：
+\[
+\boxed{\Delta E_n = E_n^{(1)} + E_n^{(2)} = \left(\frac{c\hbar}{\mu\omega} - \frac{c^2\hbar}{2\mu^2\omega^3}\right)\left(n + \frac{1}{2}\right).}
+\]
+
+\textbf{(2) 精确解与比较}
+
+总哈密顿量为
+\[
+\hat{H}_{\mathrm{tot}} = \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu\omega^2 x^2 + cx^2
+= \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu\left(\omega^2 + \frac{2c}{\mu}\right)x^2.
+\]
+当 $1 + \dfrac{2c}{\mu\omega^2} > 0$ 时，这是一个频率为 $\omega' = \omega\sqrt{1 + \dfrac{2c}{\mu\omega^2}}$ 的一维谐振子，其准确能量为
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega\sqrt{1 + \frac{2c}{\mu\omega^2}}, \qquad n = 0, 1, 2, \dots}
+\]
+当 $|2c| \ll \mu\omega^2$ 时，将平方根作泰勒展开：
+\[
+\sqrt{1 + \frac{2c}{\mu\omega^2}} = 1 + \frac{c}{\mu\omega^2} - \frac{c^2}{2\mu^2\omega^4} + O(c^3),
+\]
+代入得
+\[
+E_n = \left(n + \frac{1}{2}\right)\hbar\omega + \left(\frac{c\hbar}{\mu\omega} - \frac{c^2\hbar}{2\mu^2\omega^3}\right)\left(n + \frac{1}{2}\right) + O(c^3).
+\]
+这与 (1) 中微扰论给出的二级近似结果完全一致。
+\end{solution}
+
+\begin{problem}{题 7-21}{第 7 章\quad 全同粒子与二次量子化}
+考虑两个自旋 $\displaystyle s = \dfrac{1}{2}$ ，质量为 $\displaystyle \mu$ 的全同粒子在三维空间内运动。假定两粒子的总动量为 0，两粒子间的相互作用势为 $\displaystyle V(\vec{r}_1, \vec{r}_2) = \dfrac{g}{|\vec{r}_1 - \vec{r}_2|} \vec{\sigma}_1 \cdot \vec{\sigma}_2$ ，其中 $\displaystyle g$ 是一个正实数， $\displaystyle \vec{\sigma}_1$ 与 $\displaystyle \vec{\sigma}_2$ 为两个粒子的泡利矩阵。求出两个粒子能形成的所有束缚态能级和相应的简并度。
+\end{problem}
+
+\begin{solution}
+在质心系中（总动量为 $0$），设相对坐标 $\boldsymbol{r} = \boldsymbol{r}_1 - \boldsymbol{r}_2$，$r = |\boldsymbol{r}|$，两粒子的约化质量为 $\mu_r = \dfrac{\mu}{2}$。
+
+总自旋 $S$ 取 $0$ 或 $1$，相应地 $\vec{\sigma}_1 \cdot \vec{\sigma}_2 = 2S(S+1) - 3$：
+- \textbf{自旋三重态（$S = 1$）}：$\vec{\sigma}_1 \cdot \vec{\sigma}_2 = +1$，相互作用势为 $V(r) = +\dfrac{g}{r} > 0$，是\textbf{排斥}库仑势，不能形成束缚态。
+- \textbf{自旋单态（$S = 0$）}：$\vec{\sigma}_1 \cdot \vec{\sigma}_2 = -3$，相互作用势为 $V(r) = -\dfrac{3g}{r} < 0$，是\textbf{吸引}库仑势，能够形成类似氢原子的束缚态。
+
+因此，所有束缚态均处于自旋单态 $S = 0$。与氢原子势 $V_{\mathrm{H}}(r) = -\dfrac{e^2}{4\pi\varepsilon_0 r}$ 对比，只需作替换：
+\[
+\frac{e^2}{4\pi\varepsilon_0} \longrightarrow 3g, \qquad m_e \longrightarrow \mu_r = \frac{\mu}{2},
+\]
+即得束缚态能级：
+\[
+E_n = -\frac{\mu_r (3g)^2}{2\hbar^2 n^2} = -\frac{9\mu g^2}{4\hbar^2 n^2}, \qquad n = 1, 2, 3, \dots
+\]
+\textbf{简并度分析}：由于两个粒子是自旋 $s = \dfrac{1}{2}$ 的全同费米子，且处于交换\textbf{反对称}的自旋单态（自旋简并度为 $1$），其相对运动空间波函数必须在粒子交换（$\boldsymbol{r} \to -\boldsymbol{r}$）下\textbf{对称}。球谐函数 $Y_{lm}(\theta, \varphi)$ 在空间反演下的宇称为 $(-1)^l$，因此只允许\textbf{偶数}轨道角动量量子数：
+\[
+l = 0, 2, 4, \dots \le n - 1.
+\]
+对每个主量子数 $n$，能级简并度 $g_n = \sum_{l\text{ 偶},\, 0\le l\le n-1} (2l + 1)$：
+- \textbf{当 $n = 2k + 1$ 为奇数时}（$l = 0, 2, \dots, 2k$）：
+\[
+g_n = \sum_{j=0}^{k}(4j + 1) = 4\frac{k(k+1)}{2} + (k + 1) = (k + 1)(2k + 1) = \frac{n(n + 1)}{2}.
+\]
+- \textbf{当 $n = 2k$ 为偶数时}（$l = 0, 2, \dots, 2k - 2$）：
+\[
+g_n = \sum_{j=0}^{k-1}(4j + 1) = 4\frac{(k-1)k}{2} + k = k(2k - 1) = \frac{n(n - 1)}{2}.
+\]
+
+综上所述，束缚态能级及简并度为：
+\[
+\boxed{
+E_n = -\frac{9\mu g^2}{4\hbar^2 n^2} \quad (n = 1, 2, 3, \dots), \qquad
+g_n = \begin{cases}
+\dfrac{n(n+1)}{2}, & n\text{ 为奇数}, \\[8pt]
+\dfrac{n(n-1)}{2}, & n\text{ 为偶数}.
+\end{cases}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-22}{第 7 章\quad 全同粒子与二次量子化}
+两个无相互作用的粒子置于一维无限深方势阱 $\displaystyle (0 < x < a)$ 中. 对于以下两种情况，写出两粒子体系可具有的两个最低能量值，相应的简并度，以及上述能级对应的所有二粒子波函数：
+
+(1)两个自旋为 $\displaystyle 1/2$ 的可区分粒子；
+
+(2)两个自旋为 $\displaystyle 1/2$ 的全同粒子.
+\end{problem}
+
+\begin{solution}
+设单粒子质量为 $m$，一维无限深方势阱的单粒子能级和归一化波函数为
+\[
+\varepsilon_n = n^2 E_1 \quad \left(E_1 = \frac{\pi^2\hbar^2}{2ma^2}\right), \qquad
+\varphi_n(x) = \sqrt{\frac{2}{a}}\sin\!\left(\frac{n\pi x}{a}\right), \qquad n = 1, 2, 3, \dots
+\]
+记单粒子自旋本征态为 $\alpha$（$\uparrow$）与 $\beta$（$\downarrow$），两粒子耦合自旋态为 $\chi_{0,0} = \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 - \beta_1\alpha_2)$ 与 $\chi_{1,1} = \alpha_1\alpha_2$、$\chi_{1,0} = \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 + \beta_1\alpha_2)$、$\chi_{1,-1} = \beta_1\beta_2$。
+
+\textbf{(1) 两个自旋为 $1/2$ 的可区分粒子}
+
+无全同性交换对称性限制：
+- \textbf{最低能级 $E_0 = 2E_1$（简并度 $g = 4$）}：两粒子均在 $n = 1$ 轨道态，4 个波函数为
+\[
+\varphi_1(x_1)\varphi_1(x_2)\chi_{s_1}(1)\chi_{s_2}(2), \qquad \chi_{s_1}, \chi_{s_2} \in \{\alpha, \beta\}.
+\]
+- \textbf{次低能级 $E_1' = 5E_1$（简并度 $g = 8$）}：一粒子在 $n = 1$、另一粒子在 $n = 2$，8 个波函数为
+\[
+\varphi_1(x_1)\varphi_2(x_2)\chi_{s_1}(1)\chi_{s_2}(2), \qquad
+\varphi_2(x_1)\varphi_1(x_2)\chi_{s_1}(1)\chi_{s_2}(2), \qquad
+\chi_{s_1}, \chi_{s_2} \in \{\alpha, \beta\}.
+\]
+
+\textbf{(2) 两个自旋为 $1/2$ 的全同粒子（费米子）}
+
+总波函数必须在交换粒子 $1 \leftrightarrow 2$ 时反对称：
+- \textbf{最低能级 $E_0 = 2E_1$（简并度 $g = 1$）}：空间部分对称，故只能配自旋单态 $\chi_{0,0}$：
+\[
+\Psi_0 = \varphi_1(x_1)\varphi_1(x_2)\chi_{0,0}.
+\]
+- \textbf{次低能级 $E_1' = 5E_1$（简并度 $g = 4$）}：1 个空间对称配自旋单态，3 个空间反对称配自旋三重态：
+\begin{align*}
+\Psi_{1, 0} &= \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) + \varphi_2(x_1)\varphi_1(x_2)\bigr]\chi_{0,0}, \\
+\Psi_{1, m_s} &= \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) - \varphi_2(x_1)\varphi_1(x_2)\bigr]\chi_{1, m_s}, \qquad m_s = 1, 0, -1.
+\end{align*}
+\end{solution}
+
+\begin{problem}{题 7-23}{第 7 章\quad 全同粒子与二次量子化}
+两个无相对作用粒子具有相同质量 $\displaystyle m$ ，在宽为 $\displaystyle a$ 的一维无限深方势阱中运动。
+
+(1)写出体系4个最低能级的能量。
+
+(2)对下述情况，分别求出体系4个最低能级的简并度：
+
+(a)自旋为 $\displaystyle 1/2$ 的全同粒子；
+
+(b)自旋为 $\displaystyle 1/2$ 的非全同粒子；
+
+(c)自旋为1的全同粒子。
+\end{problem}
+
+\begin{solution}
+一维无限深方势阱的单粒子能级为 $\varepsilon_n = n^2 E_1$，其中 $E_1 = \dfrac{\pi^2\hbar^2}{2ma^2}$（$n = 1, 2, 3, \dots$）。双粒子无相互作用能量为 $E = (n_1^2 + n_2^2)E_1$。
+
+\textbf{(1) 4 个最低能级的能量}
+
+按 $n_1^2 + n_2^2$ 由小到大排列：
+1. $(1, 1)$：$E_1^{(2)} = 2E_1 = \dfrac{\pi^2\hbar^2}{ma^2}$；
+2. $(1, 2), (2, 1)$：$E_2^{(2)} = 5E_1 = \dfrac{5\pi^2\hbar^2}{2ma^2}$；
+3. $(2, 2)$：$E_3^{(2)} = 8E_1 = \dfrac{4\pi^2\hbar^2}{ma^2}$；
+4. $(1, 3), (3, 1)$：$E_4^{(2)} = 10E_1 = \dfrac{5\pi^2\hbar^2}{ma^2}$。
+
+（注：下一个能级为 $(2, 3)$，对应 $13E_1$。）
+
+\textbf{(2) 各种情况下的简并度}
+
+对于总自旋态，单粒子自旋为 $s$ 时，两粒子共有 $(2s+1)^2$ 个自旋态，其中：
+- 自旋\textbf{对称}态个数：$\dfrac{(2s+1)(2s+2)}{2}$；
+- 自旋\textbf{反对称}态个数：$\dfrac{2s(2s+1)}{2}$。
+
+分别统计三种情形：
+
+- \textbf{(a) 自旋为 $1/2$ 的全同粒子（费米子，总波函数反对称）}：
+  自旋对称态 3 个，自旋反对称态 1 个。
+  - $n_1 = n_2$（空间必对称，配反对称自旋）：$g = 1$；
+  - $n_1 \neq n_2$（空间对称配反对称自旋 + 空间反对称配对称自旋）：$g = 1 + 3 = 4$。
+  故 4 个能级的简并度依次为：\textbf{$1,\; 4,\; 1,\; 4$}。
+
+- \textbf{(b) 自旋为 $1/2$ 的非全同粒子（可区分）}：
+  无交换对称性限制。
+  - $n_1 = n_2$：$1 \times 2 \times 2 = 4$；
+  - $n_1 \neq n_2$：$2 \times 2 \times 2 = 8$。
+  故 4 个能级的简并度依次为：\textbf{$4,\; 8,\; 4,\; 8$}。
+
+- \textbf{(c) 自旋为 $1$ 的全同粒子（玻色子，总波函数对称）}：
+  自旋对称态 $\dfrac{3\times 4}{2} = 6$ 个（$S = 2, 0$），自旋反对称态 $\dfrac{2\times 3}{2} = 3$ 个（$S = 1$）。
+  - $n_1 = n_2$（空间必对称，配对称自旋）：$g = 6$；
+  - $n_1 \neq n_2$（空间对称配对称自旋 + 空间反对称配反对称自旋）：$g = 6 + 3 = 9$。
+  故 4 个能级的简并度依次为：\textbf{$6,\; 9,\; 6,\; 9$}。
+
+汇总如下表：
+\[
+\boxed{
+\begin{array}{c|c|ccc}
+\text{能级序号} & \text{能量} & \text{(a) } s=1/2\text{ 全同} & \text{(b) } s=1/2\text{ 非全同} & \text{(c) } s=1\text{ 全同} \\ \hline
+1 & 2E_1 & 1 & 4 & 6 \\
+2 & 5E_1 & 4 & 8 & 9 \\
+3 & 8E_1 & 1 & 4 & 6 \\
+4 & 10E_1 & 4 & 8 & 9
+\end{array}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-24}{第 7 章\quad 全同粒子与二次量子化}
+求两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的关在一维无限深势阱 $\displaystyle V(x) = \left\{ \begin{array}{ll}0, & 0 < x < a\\ \infty , & x < 0,x > a \end{array} \right.$ 中，并以接触势 $\displaystyle U(x_{1},x_{2}) = c\delta (x_{1} - x_{2})(c\ll 1)$ 为相互作用的全同粒子系统的零级近似归一化波函数(考虑自旋态)，以接触势为微扰，求准确到 $\displaystyle c$ 的一次方的基态能量.
+\end{problem}
+
+\begin{solution}
+设每个粒子的质量为 $\mu$，一维无限深方势阱的单粒子基态能量和归一化波函数为
+\[
+\varepsilon_1 = \frac{\pi^2\hbar^2}{2\mu a^2}, \qquad
+\varphi_1(x) = \sqrt{\frac{2}{a}}\sin\!\left(\frac{\pi x}{a}\right) \quad (0 < x < a).
+\]
+忽略接触势时，两个自旋 $s = \dfrac{1}{2}$ 全同费米子均处于单粒子基态 $\varphi_1$，空间波函数是对称的，因此必须搭配反对称的自旋单态 $\chi_{0,0} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) - \beta(1)\alpha(2)\bigr]$。于是零级近似归一化基态波函数为（非简并）：
+\[
+\boxed{\Psi_0^{(0)}(x_1, x_2; s_1, s_2) = \frac{2}{a}\sin\!\left(\frac{\pi x_1}{a}\right)\sin\!\left(\frac{\pi x_2}{a}\right)\cdot\frac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) - \beta(1)\alpha(2)\bigr].}
+\]
+零级基态能量为
+\[
+E_0^{(0)} = 2\varepsilon_1 = \frac{\pi^2\hbar^2}{\mu a^2}.
+\]
+接触势 $U(x_1, x_2) = c\delta(x_1 - x_2)$ 不含自旋算符，一级微扰能量修正为
+\begin{align*}
+E_0^{(1)} &= \int_0^a\!\!\int_0^a \bigl|\varphi_1(x_1)\varphi_1(x_2)\bigr|^2 c\delta(x_1 - x_2)\,\dd x_1\,\dd x_2 \\
+&= c\int_0^a |\varphi_1(x)|^4\,\dd x
+= \frac{4c}{a^2}\int_0^a \sin^4\!\left(\frac{\pi x}{a}\right)\dd x.
+\end{align*}
+利用积分 $\int_0^a \sin^4\!\left(\dfrac{\pi x}{a}\right)\dd x = \dfrac{3}{8}a$，得
+\[
+E_0^{(1)} = \frac{4c}{a^2}\cdot\frac{3a}{8} = \frac{3c}{2a}.
+\]
+因此，准确到 $c$ 的一次方的基态能量为：
+\[
+\boxed{E_0 = \frac{\pi^2\hbar^2}{\mu a^2} + \frac{3c}{2a}.}
+\]
+\end{solution}
+
+\begin{problem}{题 7-25}{第 7 章\quad 全同粒子与二次量子化}
+考虑两个具有相同角频率 $\displaystyle \omega_0$ 的振子，哈密顿量为 $\displaystyle \hat{H}_1 = \hbar \omega_0 a_1^+ a_1$ ， $\displaystyle \hat{H}_2 = \hbar \omega_0 a_2^+ a_2$ 。记 $\displaystyle \hat{H}_1, \hat{H}_2$ 相应于本征值 $\displaystyle n_1 \hbar \omega_0$ 和 $\displaystyle n_2 \hbar \omega_0$ 的本征态为 $\displaystyle \left| n_1 n_2 \right\rangle$ ，零点能已略去。在两个振子具有相互作用后，其哈密顿量为
+$$
+\begin{array}{r l} & {\hat {H} = \hbar \omega_ {0} a _ {1} ^ {+} a _ {1} + \hbar \omega_ {0} a _ {2} ^ {+} a _ {2} + g a _ {1} ^ {+} a _ {2} + g a _ {2} ^ {+} a _ {1}} \\ & {\qquad = \left(a _ {1} ^ {+}, a _ {2} ^ {+}\right) \left( \begin{array}{c c} {\hbar \omega_ {0}} & {g} \\ {g} & {\hbar \omega_ {0}} \end{array} \right) \binom {a _ {1}} {a _ {2}}} \end{array}
+$$
+其中 g 为正实数. 因为有相互作用, $\displaystyle \left|n_{1}n_{2}\right\rangle$ 不是 $\displaystyle \hat{H}$ 的本征态. 求 $\displaystyle \hat{H}$ 的本征值. [提示: 使矩阵 $\displaystyle \begin{pmatrix}\hbar\omega_{0}&g\\g&\hbar\omega_{0}\end{pmatrix}$ 对角化]
+\end{problem}
+
+\begin{solution}
+对耦合矩阵
+\[
+M = \begin{pmatrix} \hbar\omega_0 & g \\ g & \hbar\omega_0 \end{pmatrix}
+\]
+求本征值：$\det(M - \lambda I) = (\hbar\omega_0 - \lambda)^2 - g^2 = 0$，解得
+\[
+\lambda_1 = \hbar\omega_0 + g, \qquad \lambda_2 = \hbar\omega_0 - g,
+\]
+对应的正交归一化本征向量分别为 $\dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ 和 $\dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$。
+
+引入正交变换矩阵
+\[
+U = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \qquad (U^T = U^\dagger = U,\; U^2 = I),
+\]
+并定义新的产生、湮没算符：
+\[
+\begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = U\begin{pmatrix} a_1 \\ a_2 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} a_1 + a_2 \\ a_1 - a_2 \end{pmatrix}, \qquad
+\begin{pmatrix} b_1^+ \\ b_2^+ \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} a_1^+ + a_2^+ \\ a_1^+ - a_2^+ \end{pmatrix}.
+\]
+由于 $U$ 是幺正矩阵，新算符仍满足玻色子对易关系：$[b_i, b_j^+] = \delta_{ij}$，$[b_i, b_j] = [b_i^+, b_j^+] = 0$。同时有
+\[
+UMU^\dagger = \begin{pmatrix} \hbar\omega_0 + g & 0 \\ 0 & \hbar\omega_0 - g \end{pmatrix}.
+\]
+因此哈密顿量对角化为两个独立的振子之和：
+\[
+\hat{H} = (\hbar\omega_0 + g)b_1^+ b_1 + (\hbar\omega_0 - g)b_2^+ b_2.
+\]
+粒子数算符 $b_1^+ b_1$ 与 $b_2^+ b_2$ 对易，各自本征值为非负整数 $m_1, m_2 = 0, 1, 2, \dots$。故 $\hat{H}$ 的本征值为（零点能已按题意略去）：
+\[
+\boxed{E_{m_1, m_2} = m_1(\hbar\omega_0 + g) + m_2(\hbar\omega_0 - g), \qquad m_1, m_2 = 0, 1, 2, \dots}
+\]
+（当 $g < \hbar\omega_0$ 时体系能量有下界 $0$。）
+\end{solution}
+
+\begin{problem}{题 7-26}{第 7 章\quad 全同粒子与二次量子化}
+质量为 $\displaystyle \mu$ 的粒子处于三维各向同性谐振子势 $\displaystyle V(r) = \dfrac{1}{2}\mu \omega^2 r^2$ 中.
+
+(1)求粒子的本征能量和相应的简并度；
+
+(2)如再加上微扰 $\displaystyle \hat{H}' = bxz$ 的作用（ $\displaystyle b$ 为小的正实数），求粒子的基态和第一激发态能量的一级修正；
+
+(3)如在以上势阱(含微扰)中，放入5个全同无相互作用的自旋 $\displaystyle s = 0$ 的粒子，求体系基态能量；
+
+(4)如在以上势阱(含微扰)中，放入5个全同无相互作用的自旋 $\displaystyle s = \dfrac{1}{2}$ 的粒子，求体系基态能量.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 三维各向同性谐振子可分解为 $x, y, z$ 三个独立的一维谐振子，本征态用 $\ket{n_x, n_y, n_z}$ 标记（$n_x, n_y, n_z = 0, 1, 2, \dots$）。令总量子数 $N = n_x + n_y + n_z$，本征能量和相应的轨道简并度为：
+\[
+\boxed{E_N = \left(N + \frac{3}{2}\right)\hbar\omega, \qquad g_N = \frac{(N + 1)(N + 2)}{2}, \qquad N = 0, 1, 2, \dots}
+\]
+
+\textbf{(2)} 利用产生、湮没算符表示位置算符：
+\[
+x = \sqrt{\frac{\hbar}{2\mu\omega}}(a_x + a_x^+), \qquad
+z = \sqrt{\frac{\hbar}{2\mu\omega}}(a_z + a_z^+),
+\]
+则微扰算符为
+\[
+\hat{H}' = bxz = \frac{b\hbar}{2\mu\omega}(a_x + a_x^+)(a_z + a_z^+).
+\]
+
+- \textbf{基态（$N = 0$，非简并，态 $\ket{0, 0, 0}$）}：
+\[
+E_0^{(1)} = \bra{0, 0, 0}\hat{H}'\ket{0, 0, 0} = 0.
+\]
+
+- \textbf{第一激发态（$N = 1$，三重简并，基矢 $\{\ket{1, 0, 0}, \ket{0, 1, 0}, \ket{0, 0, 1}\}$）}：
+  在该子空间中唯一非零的矩阵元为
+\[
+\bra{1, 0, 0}\hat{H}'\ket{0, 0, 1} = \bra{0, 0, 1}\hat{H}'\ket{1, 0, 0} = \frac{b\hbar}{2\mu\omega}.
+\]
+  故微扰矩阵为
+\[
+H' = \frac{b\hbar}{2\mu\omega}\begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix}.
+\]
+  由特征方程 $-\lambda\left[\lambda^2 - \left(\dfrac{b\hbar}{2\mu\omega}\right)^2\right] = 0$，解得三个一级修正值：
+\[
+\boxed{E_{1, -}^{(1)} = -\frac{b\hbar}{2\mu\omega}, \qquad E_{1, 0}^{(1)} = 0, \qquad E_{1, +}^{(1)} = +\frac{b\hbar}{2\mu\omega}.}
+\]
+  即第一激发态能级 $\dfrac{5}{2}\hbar\omega$ 完全劈裂为三个非简并单粒子能级：
+\[
+\frac{5}{2}\hbar\omega - \frac{b\hbar}{2\mu\omega}, \qquad
+\frac{5}{2}\hbar\omega, \qquad
+\frac{5}{2}\hbar\omega + \frac{b\hbar}{2\mu\omega}.
+\]
+
+\textbf{(3)} 5 个自旋 $s = 0$ 的全同粒子是玻色子，基态时全部占据最低单粒子能级 $E_0 = \dfrac{3}{2}\hbar\omega$：
+\[
+\boxed{E_{\mathrm{gs}}(5\text{ 玻色子}) = 5 \times \frac{3}{2}\hbar\omega = \frac{15}{2}\hbar\omega.}
+\]
+
+\textbf{(4)} 5 个自旋 $s = \dfrac{1}{2}$ 的全同粒子是费米子，每个非简并轨道态最多容纳 2 个粒子（自旋向上、向下各 1 个）。因 $b > 0$ 且很小，基态填充顺序为：
+- 2 个粒子填在基态能级 $\dfrac{3}{2}\hbar\omega$；
+- 2 个粒子填在劈裂后的最低第一激发能级 $\dfrac{5}{2}\hbar\omega - \dfrac{b\hbar}{2\mu\omega}$；
+- 1 个粒子填在中间第一激发能级 $\dfrac{5}{2}\hbar\omega$。
+
+因此体系基态能量为：
+\[
+\boxed{
+E_{\mathrm{gs}}(5\text{ 费米子})
+= 2\left(\frac{3}{2}\hbar\omega\right) + 2\left(\frac{5}{2}\hbar\omega - \frac{b\hbar}{2\mu\omega}\right) + \frac{5}{2}\hbar\omega
+= \frac{21}{2}\hbar\omega - \frac{b\hbar}{\mu\omega}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 7-27}{第 7 章\quad 全同粒子与二次量子化}
+$\displaystyle a_{i}^{+}, a_{i}$ 是玻色子在单粒子态 $\displaystyle \phi_{i}(i = 1,2)$ 上的产生算符与湮没算符，满足对易关系 $\displaystyle [a_{i}, a_{j}] = [a_{i}^{+}, a_{j}^{+}] = 0, [a_{i}, a_{j}^{+}] = \delta_{ij}$ . 令
+
+$$
+\hat {J} _ {x} = \dfrac {\hbar}{2} \left(a _ {1} ^ {+} a _ {2} + a _ {2} ^ {+} a _ {1}\right), \hat {J} _ {y} = \dfrac {\mathrm{i} \hbar}{2} \left(a _ {1} ^ {+} a _ {2} - a _ {2} ^ {+} a _ {1}\right), \hat {J} _ {z} = \dfrac {\hbar}{2} \left(a _ {2} ^ {+} a _ {2} - a _ {1} ^ {+} a _ {1}\right)
+$$
+
+(1) 证明
+
+$$
+\left[ \hat {J} _ {x}, \hat {J} _ {y} \right] = \mathrm{i} \hbar \hat {J} _ {z}, \left[ \hat {J} _ {y}, \hat {J} _ {z} \right] = \mathrm{i} \hbar \hat {J} _ {x}, \left[ \hat {J} _ {z}, \hat {J} _ {x} \right] = \mathrm{i} \hbar \hat {J} _ {y}
+$$
+
+(2) 证明
+
+$$
+\hat {J} ^ {2} = \hat {J} _ {x} ^ {2} + \hat {J} _ {y} ^ {2} + \hat {J} _ {z} ^ {2} = \hbar^ {2} \dfrac {\hat {N} _ {1} + \hat {N} _ {2}}{2} \left(\dfrac {\hat {N} _ {1} + \hat {N} _ {2}}{2} + 1\right)
+$$
+$$
+\left[ \hat {J} ^ {2}, \hat {J} _ {\alpha} \right] = 0, \alpha = x, y, z
+$$
+其中 $\displaystyle \hat{N}_1 = a_1^+ a_1$ 与 $\displaystyle \hat{N}_2 = a_2^+ a_2$ 分别是 $\displaystyle \phi_1$ 与 $\displaystyle \phi_2$ 态上粒子占有数算符；
+
+(3) 求 $\displaystyle \hat{J}^2$ 与 $\displaystyle \hat{J}_z$ 的共同本征态，以及它们的本征值.
+\end{problem}
+
+\begin{solution}
+\textbf{(1) 证明角动量对易关系}
+
+利用基本对易关系 $[a_i, a_j^+] = \delta_{ij}$ 和 $[a_i, a_j] = [a_i^+, a_j^+] = 0$，先计算基本对易子：
+\begin{align*}
+[a_1^+ a_2, a_2^+ a_1] &= a_1^+[a_2, a_2^+]a_1 + [a_1^+, a_1]a_2^+ a_2 = a_1^+ a_1 - a_2^+ a_2 = \hat{N}_1 - \hat{N}_2, \\
+[\hat{N}_1, a_1^+ a_2] &= a_1^+ a_2, \qquad [\hat{N}_1, a_2^+ a_1] = -a_2^+ a_1, \\
+[\hat{N}_2, a_1^+ a_2] &= -a_1^+ a_2, \qquad [\hat{N}_2, a_2^+ a_1] = a_2^+ a_1.
+\end{align*}
+由此直接计算三个对易关系：
+\begin{align*}
+[\hat{J}_x, \hat{J}_y] &= \frac{\mathrm{i}\hbar^2}{4}[a_1^+ a_2 + a_2^+ a_1,\; a_1^+ a_2 - a_2^+ a_1]
+= \frac{\mathrm{i}\hbar^2}{4}\bigl(-2[a_1^+ a_2, a_2^+ a_1]\bigr) \\
+&= \frac{\mathrm{i}\hbar^2}{2}(\hat{N}_2 - \hat{N}_1) = \mathrm{i}\hbar\hat{J}_z, \\
+[\hat{J}_y, \hat{J}_z] &= \frac{\mathrm{i}\hbar^2}{4}[a_1^+ a_2 - a_2^+ a_1,\; \hat{N}_2 - \hat{N}_1]
+= \frac{\mathrm{i}\hbar^2}{4}(2a_1^+ a_2 + 2a_2^+ a_1) \\
+&= \mathrm{i}\hbar\cdot\frac{\hbar}{2}(a_1^+ a_2 + a_2^+ a_1) = \mathrm{i}\hbar\hat{J}_x, \\
+[\hat{J}_z, \hat{J}_x] &= \frac{\hbar^2}{4}[\hat{N}_2 - \hat{N}_1,\; a_1^+ a_2 + a_2^+ a_1]
+= \frac{\hbar^2}{4}(-2a_1^+ a_2 + 2a_2^+ a_1) \\
+&= \mathrm{i}\hbar\cdot\frac{\mathrm{i}\hbar}{2}(a_1^+ a_2 - a_2^+ a_1) = \mathrm{i}\hbar\hat{J}_y.
+\end{align*}
+证毕。
+
+\textbf{(2) 证明 $\hat{J}^2$ 表达式及其与 $\hat{J}_\alpha$ 对易}
+
+先计算 $\hat{J}_x^2 + \hat{J}_y^2$（交叉项 $(a_1^+ a_2)^2$ 与 $(a_2^+ a_1)^2$ 相互抵消）：
+\begin{align*}
+\hat{J}_x^2 + \hat{J}_y^2
+&= \frac{\hbar^2}{4}\bigl[(a_1^+ a_2 + a_2^+ a_1)^2 - (a_1^+ a_2 - a_2^+ a_1)^2\bigr] \\
+&= \frac{\hbar^2}{2}\bigl(a_1^+ a_2 a_2^+ a_1 + a_2^+ a_1 a_1^+ a_2\bigr) \\
+&= \frac{\hbar^2}{2}\bigl[a_1^+ a_1(a_2^+ a_2 + 1) + a_2^+ a_2(a_1^+ a_1 + 1)\bigr] \\
+&= \hbar^2\hat{N}_1\hat{N}_2 + \frac{\hbar^2}{2}(\hat{N}_1 + \hat{N}_2).
+\end{align*}
+再加上 $\hat{J}_z^2 = \dfrac{\hbar^2}{4}(\hat{N}_2 - \hat{N}_1)^2$：
+\begin{align*}
+\hat{J}^2 &= \frac{\hbar^2}{4}(\hat{N}_2 - \hat{N}_1)^2 + \hbar^2\hat{N}_1\hat{N}_2 + \frac{\hbar^2}{2}(\hat{N}_1 + \hat{N}_2) \\
+&= \frac{\hbar^2}{4}(\hat{N}_1 + \hat{N}_2)^2 + \frac{\hbar^2}{2}(\hat{N}_1 + \hat{N}_2) \\
+&= \hbar^2\,\frac{\hat{N}_1 + \hat{N}_2}{2}\left(\frac{\hat{N}_1 + \hat{N}_2}{2} + 1\right).
+\end{align*}
+对易关系 $[\hat{J}^2, \hat{J}_\alpha] = 0$（$\alpha = x, y, z$）可由 (1) 中的角动量对易关系直接推得（亦可注意到总粒子数算符 $\hat{N} = \hat{N}_1 + \hat{N}_2$ 与 $a_1^+ a_2$、$a_2^+ a_1$、$\hat{N}_1$、$\hat{N}_2$ 均对易，故 $[\hat{N}, \hat{J}_\alpha] = 0$，从而 $[\hat{J}^2, \hat{J}_\alpha] = 0$）。证毕。
+
+\textbf{(3) 共同本征态与本征值}
+
+因为 $\hat{J}^2$ 与 $\hat{J}_z$ 均仅依赖于彼此对易的占有数算符 $\hat{N}_1$ 和 $\hat{N}_2$，它们的共同本征态即为双模玻色子的粒子数态（Fock 态）：
+\[
+\ket{n_1, n_2} = \frac{(a_1^+)^{n_1}(a_2^+)^{n_2}}{\sqrt{n_1!\,n_2!}}\ket{0, 0}, \qquad n_1, n_2 = 0, 1, 2, \dots
+\]
+对应的本征值为：
+\begin{align*}
+\hat{J}^2\ket{n_1, n_2} &= \hbar^2\,\frac{n_1 + n_2}{2}\left(\frac{n_1 + n_2}{2} + 1\right)\ket{n_1, n_2}, \\
+\hat{J}_z\ket{n_1, n_2} &= \hbar\,\frac{n_2 - n_1}{2}\ket{n_1, n_2}.
+\end{align*}
+若引入角动量量子数
+\[
+j = \frac{n_1 + n_2}{2} \in \left\{0, \frac{1}{2}, 1, \frac{3}{2}, \dots\right\}, \qquad
+m = \frac{n_2 - n_1}{2} \in \{-j, -j + 1, \dots, j\},
+\]
+则 $n_1 = j - m$、$n_2 = j + m$，共同本征态与本征值可标准地写为：
+\[
+\boxed{
+\ket{j, m} = \frac{(a_1^+)^{j - m}(a_2^+)^{j + m}}{\sqrt{(j - m)!\,(j + m)!}}\ket{0, 0}, \qquad
+J^2 = j(j + 1)\hbar^2, \qquad J_z = m\hbar.
+}
+\]
+（这就是著名的\textbf{施温格玻色子表示}。）
+\end{solution}

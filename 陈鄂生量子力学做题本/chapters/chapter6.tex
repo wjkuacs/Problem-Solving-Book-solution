@@ -1,0 +1,2586 @@
+\bookchapter{6}{自旋与角动量}
+
+\begin{problem}{题 6-1}{第 6 章\quad 自旋与角动量}
+电子偶素 $\displaystyle (e^{+}e^{-}$ 束缚态)类似于氢原子, 只是用一个正电子代替质子作为核. 在非相对论近似下, 其能量和波函数同氢原子相似. 今设在电子偶素的基态 (s态)里, 存在一种接触型自旋交换作用 $\displaystyle \hat{H}' = -\dfrac{8\pi}{3}\hat{\vec{M}}_{\mathrm{p}} \cdot \hat{\vec{M}}_{\mathrm{e}}\delta^{3}(\boldsymbol{r})$ , 其中 $\displaystyle \hat{\vec{M}}_{\mathrm{p}} = \dfrac{e}{mc}\hat{\vec{S}}_{\mathrm{p}}$ 与 $\displaystyle \hat{\vec{M}}_{\mathrm{e}} = -\dfrac{e}{mc}\hat{\vec{S}}_{\mathrm{e}}$ 分别是正负电子的自旋磁矩. 利用一级微扰论计算此基态中自旋单态与三重态之间的能量差, 决定哪一能量更低. 已知氢原子基态波函数
+
+$$
+\psi_ {1 0 0} (\boldsymbol {r}) = \sqrt {\dfrac {1}{\pi a ^ {3}}} \mathrm{e} ^ {- r / a}, a = \dfrac {\hbar^ {2}}{\mu e ^ {2}}, \dfrac {e ^ {2}}{\hbar c} = \dfrac {1}{1 3 7}
+$$
+\end{problem}
+
+\begin{solution}
+由于正电子与电子质量均为 $m$，正负电子体系的折合质量为
+\[
+\mu = \dfrac{m \cdot m}{m + m} = \dfrac{m}{2},
+\]
+因此电子偶素的玻尔半径为
+\[
+a = \dfrac{\hbar^2}{\mu e^2} = \dfrac{2\hbar^2}{m e^2} = 2a_0,
+\]
+其中 $a_0 = \hbar^2/(me^2)$ 为氢原子玻尔半径。将 $\hat{\vec{M}}_{\mathrm{p}}$ 与 $\hat{\vec{M}}_{\mathrm{e}}$ 代入微扰哈密顿量，得到
+\[
+\hat{H}' = -\dfrac{8\pi}{3}\left(\dfrac{e}{mc}\hat{\vec{S}}_{\mathrm{p}}\right)\cdot\left(-\dfrac{e}{mc}\hat{\vec{S}}_{\mathrm{e}}\right)\delta^{3}(\vec{r})
+= \dfrac{8\pi e^2}{3m^2c^2}(\hat{\vec{S}}_{\mathrm{p}}\cdot\hat{\vec{S}}_{\mathrm{e}})\delta^{3}(\vec{r}).
+\]
+引入总自旋算符 $\hat{\vec{S}} = \hat{\vec{S}}_{\mathrm{p}} + \hat{\vec{S}}_{\mathrm{e}}$，有
+\[
+\hat{\vec{S}}_{\mathrm{p}}\cdot\hat{\vec{S}}_{\mathrm{e}} = \dfrac{1}{2}\left(\hat{S}^2 - \hat{S}_{\mathrm{p}}^2 - \hat{S}_{\mathrm{e}}^2\right).
+\]
+因 $\hat{H}'$ 只依赖 $\hat{\vec{S}}_{\mathrm{p}}\cdot\hat{\vec{S}}_{\mathrm{e}}$ 和 $r$，它在总自旋耦合表象 $\ket{1,0,0}\ket{S, m_S}$ 中是对角的，其中 $S = 0$（自旋单态，1重简并）和 $S = 1$（自旋三重态，3重简并）。由于 $\hat{S}_{\mathrm{p}}^2 = \hat{S}_{\mathrm{e}}^2 = \dfrac{3}{4}\hbar^2$，故
+\[
+\hat{\vec{S}}_{\mathrm{p}}\cdot\hat{\vec{S}}_{\mathrm{e}}\ket{S, m_S} = \dfrac{\hbar^2}{2}\left[S(S+1) - \dfrac{3}{2}\right]\ket{S, m_S} =
+\begin{cases}
+-\dfrac{3}{4}\hbar^2\ket{0,0}, & S = 0, \\[6pt]
++\dfrac{1}{4}\hbar^2\ket{1,m_S}, & S = 1.
+\end{cases}
+\]
+由一级简并微扰论（在耦合表象中已对角化），基态能量一级修正为
+\begin{align*}
+E_S^{(1)} &= \int \dd^3 r\, |\psi_{100}(\vec{r})|^2 \dfrac{8\pi e^2}{3m^2c^2}\delta^3(\vec{r}) \bra{S,m_S}\hat{\vec{S}}_{\mathrm{p}}\cdot\hat{\vec{S}}_{\mathrm{e}}\ket{S,m_S} \\
+&= \dfrac{8\pi e^2}{3m^2c^2} |\psi_{100}(0)|^2 \cdot \dfrac{\hbar^2}{2}\left[S(S+1) - \dfrac{3}{2}\right].
+\end{align*}
+代入 $|\psi_{100}(0)|^2 = \dfrac{1}{\pi a^3}$ 及 $a = \dfrac{2\hbar^2}{me^2}$，得
+\[
+\dfrac{8\pi e^2}{3m^2c^2}|\psi_{100}(0)|^2\hbar^2
+= \dfrac{8 e^2 \hbar^2}{3m^2c^2 a^3}
+= \dfrac{8 e^2 \hbar^2}{3m^2c^2}\left(\dfrac{me^2}{2\hbar^2}\right)^3
+= \dfrac{1}{3}\dfrac{me^8}{\hbar^4 c^2}
+= \dfrac{1}{3}\alpha^4 mc^2,
+\]
+其中 $\alpha = \dfrac{e^2}{\hbar c} = \dfrac{1}{137}$ 为精细结构常数。由此可得单态与三重态的一级能量修正分别为
+\[
+E_{S=0}^{(1)} = -\dfrac{1}{4}\alpha^4 mc^2, \qquad E_{S=1}^{(1)} = +\dfrac{1}{12}\alpha^4 mc^2.
+\]
+因此，三重态与单态之间的能量差为
+\[
+\boxed{\Delta E = E_{S=1}^{(1)} - E_{S=0}^{(1)} = \dfrac{1}{3}\alpha^4 mc^2 = \dfrac{1}{3}\left(\dfrac{e^2}{\hbar c}\right)^4 mc^2 \approx 4.84 \times 10^{-4}\text{ eV}}
+\]
+由于 $\Delta E > 0$，\textbf{自旋单态 ($S=0$) 的能量更低}。
+
+\textbf{注}：实际电子偶素中除接触型磁相互作用外，还存在虚光子湮没相互作用，使三重态与单态的总超精细劈裂为 $\dfrac{7}{12}\alpha^4 mc^2$。本题仅要求计算所给接触项 $\hat{H}'$ 的贡献。
+\end{solution}
+
+\begin{problem}{题 6-2}{第 6 章\quad 自旋与角动量}
+电子偶素是由正负电子构成的类氢原子体系. 考虑处于基态的电子偶素 $\displaystyle (l = 0)$ , 系统的哈密顿量可写成 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}_s$ , 其中 $\displaystyle \hat{H}_0$ 是通常的与自旋无关的库仑力部分, $\displaystyle \hat{H}_s = A\hat{\vec{S}}_p \cdot \hat{\vec{S}}_e$ 是正电子与负电子的自旋作用部分. 请问在无外磁场作用时, 选择怎样的自旋和角动量本征态最方便? 对这些态, 计算由于 $\displaystyle \hat{H}_s$ 引起的能量的改变.
+\end{problem}
+
+\begin{solution}
+在无外磁场时，系统的哈密顿量为 $\hat{H} = \hat{H}_0 + A\hat{\vec{S}}_p \cdot \hat{\vec{S}}_e$。引入总自旋算符 $\hat{\vec{S}} = \hat{\vec{S}}_p + \hat{\vec{S}}_e$，则
+\[
+\hat{\vec{S}}_p \cdot \hat{\vec{S}}_e = \dfrac{1}{2}\left(\hat{S}^2 - \hat{S}_p^2 - \hat{S}_e^2\right).
+\]
+由于 $\hat{H}_0$ 只与空间坐标有关（在基态 $l = 0$，轨道角动量本征值为 $0$），而 $\hat{H}_s$ 只依赖 $\hat{S}^2$（以及常数 $\hat{S}_p^2, \hat{S}_e^2$），故算符组 $\{\hat{H}_0, \hat{L}^2, \hat{L}_z, \hat{S}^2, \hat{S}_z\}$（以及 $\hat{S}_p^2, \hat{S}_e^2$）构成一套互相对易的力学量完全集（CSCO）。
+
+因此，最方便的是选择\textbf{总自旋耦合表象的本征态} $\ket{n, l=0, m_l=0; s, m_s} = \psi_{100}(\vec{r})\chi_{s, m_s}$，即：
+\begin{itemize}
+\item 自旋单态（$s = 0, m_s = 0$）：
+\[
+\chi_{0,0} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(p)\beta(e) - \beta(p)\alpha(e)\bigr];
+\]
+\item 自旋三重态（$s = 1, m_s = 1, 0, -1$）：
+\[
+\chi_{1,1} = \alpha(p)\alpha(e), \quad
+\chi_{1,0} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(p)\beta(e) + \beta(p)\alpha(e)\bigr], \quad
+\chi_{1,-1} = \beta(p)\beta(e).
+\]
+\end{itemize}
+在这些本征态上，$\hat{H}_s = \dfrac{A}{2}(\hat{S}^2 - \hat{S}_p^2 - \hat{S}_e^2)$ 是对角的，且 $\hat{S}_p^2 = \hat{S}_e^2 = \dfrac{3}{4}\hbar^2$，故能量改变为
+\[
+\Delta E_s = \dfrac{A\hbar^2}{2}\left[s(s+1) - \dfrac{3}{2}\right] =
+\begin{cases}
+-\dfrac{3}{4}A\hbar^2, & s = 0\text{（单态，非简并）}, \\[6pt]
++\dfrac{1}{4}A\hbar^2, & s = 1\text{（三重态，3重简并）}.
+\end{cases}
+\]
+最终结果为
+\[
+\boxed{\Delta E_{s=0} = -\dfrac{3}{4}A\hbar^2, \qquad \Delta E_{s=1} = \dfrac{1}{4}A\hbar^2.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-3}{第 6 章\quad 自旋与角动量}
+均匀磁场中电子偶素(电子-正电子束缚态)的哈密顿量(不考虑空间运动)为 $\displaystyle \hat{H} = J\vec{\sigma}_{1} \cdot \vec{\sigma}_{2} + FB(\sigma_{1z} - \sigma_{2z})$ ，其中 $\displaystyle J$ 与 $\displaystyle F$ 是常实数， $\displaystyle B$ 是磁场强度，下标1与2分别代表电子与正电子， $\displaystyle \vec{\sigma}$ 是泡利矩阵构成的矢量。(1) 当 $\displaystyle B = 0$ 时， $\displaystyle \hat{H}$ 的本征函数与本征值是什么？(2) 当 $\displaystyle B \neq 0$ 时， $\displaystyle \hat{H}$ 的本征函数与本征值是什么？
+\end{problem}
+
+\begin{solution}
+以 $\alpha_i, \beta_i$ ($i=1,2$) 表示 $\sigma_{iz}$ 的本征值为 $+1, -1$ 的本征态。定义总自旋耦合基矢：
+\begin{align*}
+\chi_{1,1} &= \alpha_1\alpha_2, &
+\chi_{1,0} &= \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 + \beta_1\alpha_2), \\
+\chi_{1,-1} &= \beta_1\beta_2, &
+\chi_{0,0} &= \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 - \beta_1\alpha_2).
+\end{align*}
+由于 $\vec{\sigma} = \vec{\sigma}_1 + \vec{\sigma}_2$，有
+\[
+\vec{\sigma}_1 \cdot \vec{\sigma}_2 = \dfrac{1}{2}\left(\vec{\sigma}^2 - \vec{\sigma}_1^2 - \vec{\sigma}_2^2\right) = \dfrac{1}{2}\left[4S(S+1) - 6\right] = 2S(S+1) - 3.
+\]
+因此 $\vec{\sigma}_1 \cdot \vec{\sigma}_2$ 在三重态 $\chi_{1,m}$ 上本征值为 $+1$，在单态 $\chi_{0,0}$ 上本征值为 $-3$。
+
+(1) 当 $B = 0$ 时，$\hat{H} = J\vec{\sigma}_1\cdot\vec{\sigma}_2$。上述四个耦合基矢即为 $\hat{H}$ 的本征态：
+\[
+\boxed{
+\begin{aligned}
+E_1 &= J \text{（3重简并）}, &\quad &\chi_{1,1},\ \chi_{1,0},\ \chi_{1,-1}; \\
+E_0 &= -3J \text{（非简并）}, &\quad &\chi_{0,0}.
+\end{aligned}
+}
+\]
+
+(2) 当 $B \neq 0$ 时，考察算符 $\sigma_{1z} - \sigma_{2z}$ 在上述四个基矢上的作用：
+\begin{align*}
+(\sigma_{1z} - \sigma_{2z})\chi_{1,1} &= (1 - 1)\alpha_1\alpha_2 = 0, \\
+(\sigma_{1z} - \sigma_{2z})\chi_{1,-1} &= (-1 + 1)\beta_1\beta_2 = 0, \\
+(\sigma_{1z} - \sigma_{2z})\chi_{1,0} &= \dfrac{1}{\sqrt{2}}\bigl[2\alpha_1\beta_2 - 2\beta_1\alpha_2\bigr] = 2\chi_{0,0}, \\
+(\sigma_{1z} - \sigma_{2z})\chi_{0,0} &= \dfrac{1}{\sqrt{2}}\bigl[2\alpha_1\beta_2 + 2\beta_1\alpha_2\bigr] = 2\chi_{1,0}.
+\end{align*}
+可见 $\chi_{1,1}$ 与 $\chi_{1,-1}$ 仍是 $\hat{H}$ 的本征态，本征值仍为 $J$。在子空间 $\{\chi_{1,0}, \chi_{0,0}\}$ 中，$\hat{H}$ 的矩阵表示为
+\[
+H_{\text{sub}} = \begin{pmatrix} J & 2FB \\ 2FB & -3J \end{pmatrix}.
+\]
+由久期方程 $(J - E)(-3J - E) - 4F^2B^2 = 0$，即
+\[
+E^2 + 2JE - 3J^2 - 4F^2B^2 = 0,
+\]
+解得另外两个本征值为
+\[
+E_{\pm} = -J \pm 2\sqrt{J^2 + F^2B^2}.
+\]
+设 $\Delta = \sqrt{J^2 + F^2B^2}$，由 $(H_{\text{sub}} - E_\pm I)\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = 0$ 得
+\[
+(J - E_+)c_1 + 2FBc_2 = 0 \implies \dfrac{c_2}{c_1} = \dfrac{\Delta - J}{FB},
+\]
+以及对 $E_-$ 有 $\dfrac{c_1}{c_2} = -\dfrac{\Delta - J}{FB}$。归一化后，四个本征值与本征态为
+\[
+\boxed{
+\begin{aligned}
+E_1 &= E_2 = J, \quad \chi_1 = \chi_{1,1} = \alpha_1\alpha_2, \quad \chi_2 = \chi_{1,-1} = \beta_1\beta_2, \\
+E_+ &= -J + 2\sqrt{J^2 + F^2B^2}, \quad \chi_+ = \dfrac{FB\,\chi_{1,0} + (\Delta - J)\chi_{0,0}}{\sqrt{F^2B^2 + (\Delta - J)^2}}, \\
+E_- &= -J - 2\sqrt{J^2 + F^2B^2}, \quad \chi_- = \dfrac{-(\Delta - J)\chi_{1,0} + FB\,\chi_{0,0}}{\sqrt{F^2B^2 + (\Delta - J)^2}},
+\end{aligned}
+}
+\]
+其中 $\Delta = \sqrt{J^2 + F^2B^2}$。
+\end{solution}
+
+\begin{problem}{题 6-4}{第 6 章\quad 自旋与角动量}
+一束极化的 s 波 (l=0) 中子通过一个不均匀的磁场后分裂成强度不同的两束, 其中自旋反平行于磁场的一束与自旋平行于磁场的一束的强度之比为 3:1. 求入射中子自旋方向与磁场方向夹角的大小.
+\end{problem}
+
+\begin{solution}
+取磁场方向为 $z$ 轴正向，设入射极化中子束的自旋方向 $\vec{n}$ 与 $z$ 轴夹角为 $\theta$（方位角为 $\varphi$），则自旋态 $\chi_+(\vec{n})$ 为 $\hat{S}_n = \vec{S}\cdot\vec{n}$ 本征值为 $+\hbar/2$ 的本征态。在 $\hat{S}_z$ 表象中，可写为
+\[
+\chi_+(\vec{n}) = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \mathrm{e}^{\mathrm{i}\varphi}\sin\dfrac{\theta}{2} \end{pmatrix}.
+\]
+中子通过不均匀磁场（Stern-Gerlach 装置）后，分裂为自旋平行于磁场（$s_z = +\hbar/2$）与反平行于磁场（$s_z = -\hbar/2$）的两束，其相对强度分别为
+\[
+I_{\uparrow} \propto P_{\uparrow} = \left|\cos\dfrac{\theta}{2}\right|^2 = \cos^2\dfrac{\theta}{2}, \qquad
+I_{\downarrow} \propto P_{\downarrow} = \left|\mathrm{e}^{\mathrm{i}\varphi}\sin\dfrac{\theta}{2}\right|^2 = \sin^2\dfrac{\theta}{2}.
+\]
+由题意知 $I_{\downarrow} : I_{\uparrow} = 3 : 1$，因此
+\[
+\tan^2\dfrac{\theta}{2} = \dfrac{\sin^2(\theta/2)}{\cos^2(\theta/2)} = 3.
+\]
+因 $0 \le \theta \le \pi$，有 $0 \le \theta/2 \le \pi/2$，故
+\[
+\tan\dfrac{\theta}{2} = \sqrt{3} \implies \dfrac{\theta}{2} = \dfrac{\pi}{3} \implies \theta = \dfrac{2\pi}{3}.
+\]
+最终结果为
+\[
+\boxed{\theta = \dfrac{2\pi}{3} = 120^\circ.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-5}{第 6 章\quad 自旋与角动量}
+$\displaystyle \sigma_{1},\sigma_{2}$ 为泡利矩阵, 证明 $\displaystyle \mathbf{e}^{\mathrm{i}\alpha \sigma_j} = \cos \alpha +\mathrm{i}\sigma_j\sin \alpha ,j = 1,2,\alpha$ 为实数并推广到矩阵 $\displaystyle \pmb {\sigma} = \lambda \pmb{\sigma}_{1} + \mu \pmb{\sigma}_{2}(\lambda^{2} + \mu^{2} = 1)$ 的情形.
+\end{problem}
+
+\begin{solution}
+泡利矩阵 $\sigma_1, \sigma_2$ 满足 $\sigma_j^2 = I$（$I$ 为 $2\times 2$ 单位矩阵），因此对任意非负整数 $k$，有
+\[
+\sigma_j^{2k} = I, \qquad \sigma_j^{2k+1} = \sigma_j.
+\]
+将矩阵指数 $\mathrm{e}^{\mathrm{i}\alpha\sigma_j}$ 按泰勒级数展开并分离奇偶次幂项：
+\begin{align*}
+\mathrm{e}^{\mathrm{i}\alpha\sigma_j}
+&= \sum_{n=0}^{\infty} \dfrac{(\mathrm{i}\alpha)^n}{n!}\sigma_j^n \\
+&= \sum_{k=0}^{\infty} \dfrac{(\mathrm{i}\alpha)^{2k}}{(2k)!}\sigma_j^{2k} + \sum_{k=0}^{\infty} \dfrac{(\mathrm{i}\alpha)^{2k+1}}{(2k+1)!}\sigma_j^{2k+1} \\
+&= \left[\sum_{k=0}^{\infty} \dfrac{(-1)^k \alpha^{2k}}{(2k)!}\right] I + \mathrm{i}\sigma_j \left[\sum_{k=0}^{\infty} \dfrac{(-1)^k \alpha^{2k+1}}{(2k+1)!}\right] \\
+&= \cos\alpha + \mathrm{i}\sigma_j\sin\alpha, \qquad j = 1, 2.
+\end{align*}
+（其中单位矩阵 $I$ 按惯例省略。）
+
+现推广至 $\boldsymbol{\sigma} = \lambda\boldsymbol{\sigma}_1 + \mu\boldsymbol{\sigma}_2$（其中 $\lambda, \mu$ 为实数且 $\lambda^2 + \mu^2 = 1$）。利用泡利矩阵的反对易关系 $\{\sigma_1, \sigma_2\} = \sigma_1\sigma_2 + \sigma_2\sigma_1 = 0$ 及 $\sigma_1^2 = \sigma_2^2 = I$，计算 $\boldsymbol{\sigma}^2$：
+\[
+\boldsymbol{\sigma}^2 = (\lambda\sigma_1 + \mu\sigma_2)^2 = \lambda^2\sigma_1^2 + \mu^2\sigma_2^2 + \lambda\mu(\sigma_1\sigma_2 + \sigma_2\sigma_1) = (\lambda^2 + \mu^2)I = I.
+\]
+因此 $\boldsymbol{\sigma}$ 同样满足 $\boldsymbol{\sigma}^{2k} = I$ 与 $\boldsymbol{\sigma}^{2k+1} = \boldsymbol{\sigma}$。重复上述级数展开，即得
+\[
+\boxed{\mathrm{e}^{\mathrm{i}\alpha\boldsymbol{\sigma}} = \cos\alpha + \mathrm{i}\boldsymbol{\sigma}\sin\alpha = \cos\alpha + \mathrm{i}(\lambda\sigma_1 + \mu\sigma_2)\sin\alpha.}
+\]
+（事实上，该结论对任意单位实矢量 $\vec{n}$ 构成的 $\vec{\sigma}\cdot\vec{n}$ 均成立。）
+\end{solution}
+
+\begin{problem}{题 6-6}{第 6 章\quad 自旋与角动量}
+有一定域电子(作为近似模型, 可以不考虑轨道运动)受到均匀磁场 B 作用, 磁场指向 x 轴正方向, 相互作用势 $\displaystyle \hat{H} = \dfrac{eB}{\mu c} \hat{S}_{x}$ . 设 t = 0 时电子自旋方向朝上, 即 $\displaystyle s_{z} = \dfrac{\hbar}{2}$ , 求 t > 0 时自旋 $\displaystyle \hat{\vec{S}}$ 的平均值.
+\end{problem}
+
+\begin{solution}
+记拉莫尔（Larmor）进动角频率为 $\omega_0 = \dfrac{eB}{\mu c}$，则哈密顿量为 $\hat{H} = \omega_0 \hat{S}_x$。
+
+利用海森堡运动方程（或埃伦费斯特定理）$\dfrac{\dd\langle\hat{\vec{S}}\rangle}{\dd t} = \dfrac{1}{\mathrm{i}\hbar}\langle[\hat{\vec{S}}, \hat{H}]\rangle$ 以及自旋角动量的对易关系 $[\hat{S}_x, \hat{S}_y] = \mathrm{i}\hbar\hat{S}_z$（及其轮换），可得：
+\begin{align*}
+\dfrac{\dd\langle\hat{S}_x\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_x, \hat{S}_x]\rangle = 0, \\
+\dfrac{\dd\langle\hat{S}_y\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_y, \hat{S}_x]\rangle = \dfrac{\omega_0}{\mathrm{i}\hbar}(-\mathrm{i}\hbar\langle\hat{S}_z\rangle) = -\omega_0\langle\hat{S}_z\rangle, \\
+\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_z, \hat{S}_x]\rangle = \dfrac{\omega_0}{\mathrm{i}\hbar}(\mathrm{i}\hbar\langle\hat{S}_y\rangle) = \omega_0\langle\hat{S}_y\rangle.
+\end{align*}
+由初始条件 $t = 0$ 时 $s_z = \hbar/2$，可知
+\[
+\langle\hat{S}_x\rangle_0 = 0, \qquad \langle\hat{S}_y\rangle_0 = 0, \qquad \langle\hat{S}_z\rangle_0 = \dfrac{\hbar}{2}.
+\]
+由第一个方程立得 $\langle\hat{S}_x\rangle(t) = 0$。联立第二、三个方程，消去 $\langle\hat{S}_y\rangle$ 得
+\[
+\dfrac{\dd^2\langle\hat{S}_z\rangle}{\dd t^2} + \omega_0^2\langle\hat{S}_z\rangle = 0.
+\]
+结合初始条件 $\langle\hat{S}_z\rangle(0) = \dfrac{\hbar}{2}$ 及 $\left.\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t}\right|_{t=0} = \omega_0\langle\hat{S}_y\rangle_0 = 0$，解得
+\[
+\langle\hat{S}_z\rangle(t) = \dfrac{\hbar}{2}\cos(\omega_0 t), \qquad
+\langle\hat{S}_y\rangle(t) = \dfrac{1}{\omega_0}\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t} = -\dfrac{\hbar}{2}\sin(\omega_0 t).
+\]
+因此，任意时刻 $t > 0$ 自旋的平均值（其中 $\omega_0 = \dfrac{eB}{\mu c}$）为
+\[
+\boxed{\langle\hat{S}_x\rangle = 0, \qquad \langle\hat{S}_y\rangle = -\dfrac{\hbar}{2}\sin\left(\dfrac{eB}{\mu c}t\right), \qquad \langle\hat{S}_z\rangle = \dfrac{\hbar}{2}\cos\left(\dfrac{eB}{\mu c}t\right).}
+\]
+这表示自旋平均值在 $yz$ 平面内绕 $x$ 轴以角频率 $\omega_0$ 作均匀进动。
+\end{solution}
+
+\begin{problem}{题 6-7}{第 6 章\quad 自旋与角动量}
+自旋 $\displaystyle s = \dfrac{1}{2}$ 的电子在恒定磁场 $\displaystyle \pmb{B} = B\pmb{k}$ 中运动. 考虑电子自旋, 求哈密顿算符 $\displaystyle \hat{H}$ 的表达式, 求解 $\displaystyle \hat{H}$ 的本征值问题. 如有简并, 说明简并情况.
+\end{problem}
+
+\begin{solution}
+电子电荷为 $-e$（$e>0$），质量为 $\mu$，自旋磁矩为 $\hat{\vec{M}}_s = -\dfrac{e}{\mu c}\hat{\vec{S}}$。对于恒定均匀磁场 $\vec{B} = B\vec{k}$，可选取朗道（Landau）规范下的磁矢势
+\[
+\vec{A} = (-By, 0, 0),
+\]
+它满足 $\nabla\times\vec{A} = B\vec{k} = \vec{B}$。计入自旋后，电子的哈密顿算符为
+\[
+\hat{H} = \dfrac{1}{2\mu}\left(\hat{\vec{p}} + \dfrac{e}{c}\vec{A}\right)^2 - \hat{\vec{M}}_s \cdot \vec{B}
+= \dfrac{1}{2\mu}\left(\hat{p}_x - \dfrac{eB}{c}y\right)^2 + \dfrac{\hat{p}_y^2}{2\mu} + \dfrac{\hat{p}_z^2}{2\mu} + \dfrac{eB}{\mu c}\hat{S}_z.
+\]
+由于 $\hat{H}$ 不含 $x, z$，且与 $\hat{S}_z$ 对易，故算符 $\hat{p}_x, \hat{p}_z, \hat{S}_z$ 均与 $\hat{H}$ 对易。设共同本征函数为
+\[
+\psi(x, y, z, s_z) = \mathrm{e}^{\mathrm{i}(k_x x + k_z z)}\varphi(y)\chi_{m_s}(s_z),
+\]
+其中 $k_x, k_z \in (-\infty, \infty)$，$m_s = \pm\dfrac{1}{2}$，$\chi_{m_s}$ 为 $\hat{S}_z$ 的归一化本征旋量（本征值 $m_s\hbar$）。代入定态薛定谔方程 $\hat{H}\psi = E\psi$，得关于 $y$ 的方程：
+\[
+\left[-\dfrac{\hbar^2}{2\mu}\dfrac{\dd^2}{\dd y^2} + \dfrac{1}{2}\mu\omega_c^2(y - y_0)^2\right]\varphi(y) = E_\perp \varphi(y),
+\]
+其中回旋角频率 $\omega_c = \dfrac{eB}{\mu c}$（设 $B > 0$；一般情形取 $|B|$），谐振子平衡位置为 $y_0 = \dfrac{c\hbar k_x}{eB}$，且
+\[
+E_\perp = E - \dfrac{\hbar^2 k_z^2}{2\mu} - m_s\hbar\omega_c.
+\]
+这是一维线性谐振子的定态方程，其本征值与本征函数分别为
+\[
+E_\perp = \left(n + \dfrac{1}{2}\right)\hbar\omega_c, \qquad \varphi_n(y) = u_n(y - y_0), \qquad n = 0, 1, 2, \dots,
+\]
+其中 $u_n(\xi) = \left(\dfrac{\alpha}{\sqrt{\pi}2^n n!}\right)^{1/2} H_n(\alpha\xi)\mathrm{e}^{-\alpha^2\xi^2/2}$，$\alpha = \sqrt{\dfrac{\mu\omega_c}{\hbar}} = \sqrt{\dfrac{eB}{\hbar c}}$。
+
+因此，$\hat{H}$ 的能量本征值与本征函数为
+\[
+\boxed{
+\begin{aligned}
+E_{n, k_z, m_s} &= \left(n + \dfrac{1}{2} + m_s\right)\hbar\omega_c + \dfrac{\hbar^2 k_z^2}{2\mu}, \qquad n = 0,1,2,\dots,\quad m_s = \pm\dfrac{1}{2}, \\
+\psi_{n, k_x, k_z, m_s} &= \mathrm{e}^{\mathrm{i}(k_x x + k_z z)} u_n\!\left(y - \dfrac{c\hbar k_x}{eB}\right)\chi_{m_s}(s_z).
+\end{aligned}
+}
+\]
+其中 $\omega_c = \dfrac{eB}{\mu c}$。
+
+\textbf{简并情况}：
+\begin{enumerate}
+\item 能量不依赖 $k_x$（轨道中心 $y_0$），故每个朗道能级均具有关于 $k_x$ 的\textbf{无穷重连续简并}（若在有限长宽 $L_x \times L_y$ 的样品中，简并度为 $g = \dfrac{eB L_x L_y}{2\pi\hbar c}$）。
+\item 能量仅通过 $n' = n + \dfrac{1}{2} + m_s$ 依赖 $n$ 和 $m_s$，因而存在自旋-朗道能级简并：
+\begin{itemize}
+\item 基态 $n' = 0$ 仅对应 $(n=0, m_s = -\frac{1}{2})$，无自旋简并；
+\item 其余每个激发态 $n' = 1, 2, \dots$ 均由 $(n = n', m_s = -\frac{1}{2})$ 和 $(n = n'-1, m_s = +\frac{1}{2})$ 两个态简并而成（2重离散简并，再加 $k_x$ 的连续简并）。
+\end{itemize}
+\item 此外，能量对 $k_z$ 和 $-k_z$ 也有2重简并（$k_z \neq 0$ 时）。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{题 6-8}{第 6 章\quad 自旋与角动量}
+自旋 $\displaystyle s = \dfrac{1}{2}$ ，并具有自旋磁矩 $\displaystyle \hat{\vec{M}} = \mu_0\hat{\vec{S}}$ 的粒子处于沿 $\displaystyle x$ 方向的均匀磁场 $\displaystyle \pmb{B}$ 中。已知 $\displaystyle t = 0$ 时，粒子的 $\displaystyle s_z = \dfrac{\hbar}{2}$ ，求在以后任意 $\displaystyle t$ 时刻发现粒子具有 $\displaystyle s_y = \pm \hbar / 2$ 的概率。
+\end{problem}
+
+\begin{solution}
+粒子处于沿 $x$ 方向的均匀磁场 $\vec{B} = B\vec{e}_x$ 中，哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}\cdot\vec{B} = -\mu_0 B \hat{S}_x = -\dfrac{1}{2}\mu_0 B \hbar \sigma_x.
+\]
+记 $\omega = \mu_0 B$。已知 $t = 0$ 时粒子处于 $\hat{S}_z$ 的本征态 $\ket{+}_z = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$。由含时薛定谔方程得任意 $t$ 时刻的状态为
+\[
+\ket{\psi(t)} = \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar}\ket{+}_z = \mathrm{e}^{\mathrm{i}\frac{\omega t}{2}\sigma_x}\ket{+}_z.
+\]
+利用泡利矩阵恒等式 $\mathrm{e}^{\mathrm{i}\alpha\sigma_x} = \cos\alpha + \mathrm{i}\sigma_x\sin\alpha$（其中 $\alpha = \dfrac{\omega t}{2}$），可得
+\[
+\ket{\psi(t)} = \left(\cos\dfrac{\omega t}{2} + \mathrm{i}\sigma_x\sin\dfrac{\omega t}{2}\right)\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+= \begin{pmatrix} \cos\dfrac{\omega t}{2} \\[6pt] \mathrm{i}\sin\dfrac{\omega t}{2} \end{pmatrix}.
+\]
+$\hat{S}_y = \dfrac{\hbar}{2}\sigma_y$ 的归一化本征态分别为
+\[
+\ket{+}_y = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} \quad \left(s_y = +\dfrac{\hbar}{2}\right), \qquad
+\ket{-}_y = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -\mathrm{i} \end{pmatrix} \quad \left(s_y = -\dfrac{\hbar}{2}\right).
+\]
+计算相应概率幅：
+\begin{align*}
+\braket{+_{y}}{\psi(t)} &= \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & -\mathrm{i} \end{pmatrix}\begin{pmatrix} \cos\frac{\omega t}{2} \\ \mathrm{i}\sin\frac{\omega t}{2} \end{pmatrix} = \dfrac{1}{\sqrt{2}}\left(\cos\dfrac{\omega t}{2} + \sin\dfrac{\omega t}{2}\right), \\
+\braket{-_{y}}{\psi(t)} &= \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & \mathrm{i} \end{pmatrix}\begin{pmatrix} \cos\frac{\omega t}{2} \\ \mathrm{i}\sin\frac{\omega t}{2} \end{pmatrix} = \dfrac{1}{\sqrt{2}}\left(\cos\dfrac{\omega t}{2} - \sin\dfrac{\omega t}{2}\right).
+\end{align*}
+取模平方并代入 $\omega = \mu_0 B$，得 $t$ 时刻测得 $s_y = \pm\hbar/2$ 的概率分别为
+\[
+\boxed{P\!\left(s_y = \pm\dfrac{\hbar}{2}\right) = \dfrac{1}{2}\left[1 \pm \sin(\mu_0 B t)\right].}
+\]
+检验：$t=0$ 时 $P(s_y = \pm\hbar/2) = 1/2$，且 $P_+ + P_- = 1$。
+\end{solution}
+
+\begin{problem}{题 6-9}{第 6 章\quad 自旋与角动量}
+给定 $\displaystyle (\theta, \varphi)$ 方向单位矢量 $\displaystyle \vec{n} = (\sin \theta \cos \varphi, \sin \theta \sin \varphi, \cos \theta)$ . 在 $\displaystyle \sigma_z$ 表象, 求 $\displaystyle \sigma_n = \vec{\sigma} \cdot \vec{n}$ 的本征值和归一化本征态, 其中 $\displaystyle \vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ 为 3 个 $\displaystyle 2 \times 2$ 的泡利矩阵.
+\end{problem}
+
+\begin{solution}
+在 $\sigma_z$ 表象中，三个泡利矩阵为
+\[
+\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+\sigma_y = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}, \qquad
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+因此 $\sigma_n = \vec{\sigma}\cdot\vec{n}$ 的矩阵表示为
+\[
+\sigma_n = \sigma_x\sin\theta\cos\varphi + \sigma_y\sin\theta\sin\varphi + \sigma_z\cos\theta
+= \begin{pmatrix} \cos\theta & \sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi} \\ \sin\theta\,\mathrm{e}^{\mathrm{i}\varphi} & -\cos\theta \end{pmatrix}.
+\]
+由本征方程 $\det(\sigma_n - \lambda I) = 0$，得
+\[
+(\cos\theta - \lambda)(-\cos\theta - \lambda) - \sin^2\theta = \lambda^2 - (\cos^2\theta + \sin^2\theta) = \lambda^2 - 1 = 0,
+\]
+故本征值为 $\lambda = \pm 1$。
+
+(1) 对 $\lambda = +1$，设本征态为 $\chi_+ = \begin{pmatrix} a \\ b \end{pmatrix}$，代入 $(\sigma_n - I)\chi_+ = 0$ 的第一行：
+\[
+(\cos\theta - 1)a + \sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi}b = 0
+\implies -2\sin^2\dfrac{\theta}{2}\,a + 2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}\,\mathrm{e}^{-\mathrm{i}\varphi}b = 0.
+\]
+由此得 $\dfrac{b}{a} = \tan\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}$。利用归一化条件 $|a|^2 + |b|^2 = 1$（忽略整体相因子），取
+\[
+\chi_+(\vec{n}) = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[8pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.
+\]
+
+(2) 对 $\lambda = -1$，代入 $(\sigma_n + I)\chi_- = 0$ 的第一行：
+\[
+(\cos\theta + 1)a + \sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi}b = 0
+\implies 2\cos^2\dfrac{\theta}{2}\,a + 2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}\,\mathrm{e}^{-\mathrm{i}\varphi}b = 0.
+\]
+得 $\dfrac{a}{b} = -\tan\dfrac{\theta}{2}\,\mathrm{e}^{-\mathrm{i}\varphi}$。归一化后可取
+\[
+\chi_-(\vec{n}) = \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[8pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}
+\]
+（与 $\chi_+(\vec{n})$ 满足正交关系 $\chi_+^\dagger \chi_- = 0$）。
+
+综上，
+\[
+\boxed{
+\begin{aligned}
+\lambda &= +1: &\quad \chi_+(\vec{n}) &= \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}, \\
+\lambda &= -1: &\quad \chi_-(\vec{n}) &= \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-10}{第 6 章\quad 自旋与角动量}
+自旋投影算符 $\displaystyle \hat{S}_n = \dfrac{\hbar}{2}\vec{\sigma} \cdot \vec{n}, \vec{\sigma}$ 为泡利矩阵， $\displaystyle \vec{n}$ 为单位方向矢量， $\displaystyle \vec{n}^{2} = 1$ .
+
+(1)对电子自旋朝上态 $\displaystyle \chi_{+}(s_{z} = \dfrac{\hbar}{2})$ , 求 $\displaystyle \hat{S}_n$ 的可能值及相应概率.
+
+(2)对 $\displaystyle \sigma_{n}$ 的本征值为 1 的本征态, 求 $\displaystyle \sigma_{y}$ 的可能值及相应的概率.
+\end{problem}
+
+\begin{solution}
+设单位矢量 $\vec{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta) = (n_x, n_y, n_z)$。由上一题结果，$\sigma_n = \vec{\sigma}\cdot\vec{n}$ 的本征值为 $\pm 1$，相应归一化本征态为
+\[
+\chi_+(\vec{n}) = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}, \qquad
+\chi_-(\vec{n}) = \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.
+\]
+
+(1) $\hat{S}_n = \dfrac{\hbar}{2}\sigma_n$ 的可能测量值为 $+\dfrac{\hbar}{2}$ 和 $-\dfrac{\hbar}{2}$。电子处于 $\chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 时，测得各值的概率分别为
+\begin{align*}
+P\!\left(+\dfrac{\hbar}{2}\right) &= \left|\chi_+^\dagger(\vec{n})\chi_+\right|^2 = \cos^2\dfrac{\theta}{2} = \dfrac{1 + \cos\theta}{2} = \dfrac{1 + n_z}{2}, \\
+P\!\left(-\dfrac{\hbar}{2}\right) &= \left|\chi_-^\dagger(\vec{n})\chi_+\right|^2 = \sin^2\dfrac{\theta}{2} = \dfrac{1 - \cos\theta}{2} = \dfrac{1 - n_z}{2}.
+\end{align*}
+故
+\[
+\boxed{s_n = \pm\dfrac{\hbar}{2}, \qquad P\!\left(\pm\dfrac{\hbar}{2}\right) = \dfrac{1 \pm n_z}{2} = \dfrac{1 \pm \cos\theta}{2}.}
+\]
+
+(2) $\sigma_y$ 的可能测量值为 $+1$ 和 $-1$，在 $\sigma_z$ 表象中的归一化本征态为 $\chi_{\pm}^{(y)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm\mathrm{i} \end{pmatrix}$。系统处于 $\chi_+(\vec{n})$ 态时，测得 $\sigma_y = \pm 1$ 的概率为
+\begin{align*}
+P(\sigma_y = \pm 1) &= \left|\bigl(\chi_{\pm}^{(y)}\bigr)^\dagger \chi_+(\vec{n})\right|^2
+= \dfrac{1}{2}\left|\cos\dfrac{\theta}{2} \mp \mathrm{i}\sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}\right|^2 \\
+&= \dfrac{1}{2}\left[\cos^2\dfrac{\theta}{2} + \sin^2\dfrac{\theta}{2} \pm 2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}\sin\varphi\right] \\
+&= \dfrac{1 \pm \sin\theta\sin\varphi}{2} = \dfrac{1 \pm n_y}{2}.
+\end{align*}
+故
+\[
+\boxed{\sigma_y = \pm 1, \qquad P(\sigma_y = \pm 1) = \dfrac{1 \pm n_y}{2} = \dfrac{1 \pm \sin\theta\sin\varphi}{2}.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-11}{第 6 章\quad 自旋与角动量}
+测量一个电子(处于自由空间)自旋 $\displaystyle z$ 分量, 结果为 $\displaystyle s_z = \dfrac{\hbar}{2}$ .
+
+(1)紧接着测量自旋 $\displaystyle x$ 分量, 得到的可能值与相应的概率是什么?
+
+(2)如果测量的自旋方向同 $\displaystyle z$ 轴成 $\displaystyle \theta$ 角, 得到的可能值与相应的概率是什么? 期望值是什么?
+\end{problem}
+
+\begin{solution}
+第一次测量后，电子的自旋态塌缩为 $\hat{S}_z$ 的本征态 $\chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$。
+
+(1) 测量自旋 $x$ 分量 $\hat{S}_x = \dfrac{\hbar}{2}\sigma_x$，其可能值为 $\pm\dfrac{\hbar}{2}$，对应的归一化本征态为
+\[
+\chi_+^{(x)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad
+\chi_-^{(x)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+\]
+将 $\chi_+$ 展开为 $\chi_+ = \dfrac{1}{\sqrt{2}}\chi_+^{(x)} + \dfrac{1}{\sqrt{2}}\chi_-^{(x)}$，可得测得各值的概率为
+\[
+\boxed{s_x = \pm\dfrac{\hbar}{2}, \qquad P\!\left(+\dfrac{\hbar}{2}\right) = P\!\left(-\dfrac{\hbar}{2}\right) = \dfrac{1}{2}.}
+\]
+
+(2) 测量方向 $\vec{n}$ 与 $z$ 轴夹角为 $\theta$（任意方位角 $\varphi$），$\hat{S}_n$ 的可能值为 $\pm\dfrac{\hbar}{2}$。其归一化本征态为
+\[
+\chi_+(\vec{n}) = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}, \qquad
+\chi_-(\vec{n}) = \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.
+\]
+相应概率为
+\[
+P\!\left(+\dfrac{\hbar}{2}\right) = \left|\chi_+^\dagger(\vec{n})\chi_+\right|^2 = \cos^2\dfrac{\theta}{2}, \qquad
+P\!\left(-\dfrac{\hbar}{2}\right) = \left|\chi_-^\dagger(\vec{n})\chi_+\right|^2 = \sin^2\dfrac{\theta}{2}.
+\]
+期望值为
+\[
+\langle \hat{S}_n \rangle = \dfrac{\hbar}{2}\cos^2\dfrac{\theta}{2} - \dfrac{\hbar}{2}\sin^2\dfrac{\theta}{2} = \dfrac{\hbar}{2}\cos\theta.
+\]
+最终结果为
+\[
+\boxed{s_n = \pm\dfrac{\hbar}{2}, \qquad P\!\left(+\dfrac{\hbar}{2}\right) = \cos^2\dfrac{\theta}{2}, \qquad P\!\left(-\dfrac{\hbar}{2}\right) = \sin^2\dfrac{\theta}{2}, \qquad \langle \hat{S}_n \rangle = \dfrac{\hbar}{2}\cos\theta.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-12}{第 6 章\quad 自旋与角动量}
+$\displaystyle \sigma_{x},\sigma_{y},\sigma_{z}$ 为泡利矩阵，计算 $\displaystyle \mathrm{e}^{\mathrm{i}\lambda \sigma_z}\sigma_x\mathrm{e}^{-\mathrm{i}\lambda \sigma_z} = ?$
+\end{problem}
+
+\begin{solution}
+由于泡利矩阵满足反对易关系 $\sigma_z\sigma_x = -\sigma_x\sigma_z$，对任意整数 $n \ge 0$ 有 $\sigma_z^n \sigma_x = \sigma_x (-\sigma_z)^n$，因此
+\[
+\sigma_x \mathrm{e}^{-\mathrm{i}\lambda\sigma_z} = \mathrm{e}^{\mathrm{i}\lambda\sigma_z}\sigma_x.
+\]
+于是
+\[
+\mathrm{e}^{\mathrm{i}\lambda\sigma_z}\sigma_x\mathrm{e}^{-\mathrm{i}\lambda\sigma_z}
+= \mathrm{e}^{2\mathrm{i}\lambda\sigma_z}\sigma_x.
+\]
+利用 $\mathrm{e}^{\mathrm{i}\alpha\sigma_z} = \cos\alpha + \mathrm{i}\sigma_z\sin\alpha$（取 $\alpha = 2\lambda$）及 $\sigma_z\sigma_x = \mathrm{i}\sigma_y$，得
+\[
+\mathrm{e}^{2\mathrm{i}\lambda\sigma_z}\sigma_x
+= \bigl(\cos(2\lambda) + \mathrm{i}\sigma_z\sin(2\lambda)\bigr)\sigma_x
+= \sigma_x\cos(2\lambda) + \mathrm{i}(\mathrm{i}\sigma_y)\sin(2\lambda)
+= \sigma_x\cos(2\lambda) - \sigma_y\sin(2\lambda).
+\]
+故
+\[
+\boxed{\mathrm{e}^{\mathrm{i}\lambda\sigma_z}\sigma_x\mathrm{e}^{-\mathrm{i}\lambda\sigma_z} = \sigma_x\cos(2\lambda) - \sigma_y\sin(2\lambda).}
+\]
+（注：若 $\lambda$ 为复数，上述推导同样成立。）
+\end{solution}
+
+\begin{problem}{题 6-13}{第 6 章\quad 自旋与角动量}
+$\displaystyle \sigma_{x},\sigma_{y},\sigma_{z}$ 为泡利矩阵，定义 $\displaystyle \sigma_{\pm} = \sigma_{x}\pm \mathrm{i}\sigma_{y}$ .
+
+(1) 计算 $\displaystyle [\sigma_+, \sigma_-]$, $\displaystyle [\sigma_z, \sigma_+]$ $\displaystyle \left[\sigma_z,\sigma_-\right]$, $\displaystyle (\sigma_+) ^2$, $\displaystyle (\sigma_-)^2$ ;
+
+(2) 证明（ $\displaystyle \xi$ 为常数）： $\displaystyle \mathbf{e}^{\xi \sigma_z}\sigma_{\pm} = \sigma_{\pm}\mathbf{e}^{\xi \sigma_z}\mathbf{e}^{\pm 2\xi}$ ；
+
+(3) 化简下面两式： $\displaystyle \mathbf{e}^{\xi \sigma_z}\sigma_x\mathbf{e}^{-\xi \sigma_z}$ , $\displaystyle \mathbf{e}^{\xi \sigma_z}\sigma_y\mathbf{e}^{-\xi \sigma_z}$ .
+\end{problem}
+
+\begin{solution}
+利用泡利矩阵基本关系 $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I$、$[\sigma_x, \sigma_y] = 2\mathrm{i}\sigma_z$（及轮换）、$\{\sigma_x, \sigma_y\} = 0$。
+
+(1) 逐一计算：
+\begin{align*}
+[\sigma_+, \sigma_-] &= [\sigma_x + \mathrm{i}\sigma_y, \sigma_x - \mathrm{i}\sigma_y] = -2\mathrm{i}[\sigma_x, \sigma_y] = -2\mathrm{i}(2\mathrm{i}\sigma_z) = 4\sigma_z, \\
+[\sigma_z, \sigma_+] &= [\sigma_z, \sigma_x] + \mathrm{i}[\sigma_z, \sigma_y] = 2\mathrm{i}\sigma_y + \mathrm{i}(-2\mathrm{i}\sigma_x) = 2(\sigma_x + \mathrm{i}\sigma_y) = 2\sigma_+, \\
+[\sigma_z, \sigma_-] &= [\sigma_z, \sigma_x] - \mathrm{i}[\sigma_z, \sigma_y] = 2\mathrm{i}\sigma_y - \mathrm{i}(-2\mathrm{i}\sigma_x) = -2(\sigma_x - \mathrm{i}\sigma_y) = -2\sigma_-, \\
+(\sigma_+)^2 &= (\sigma_x + \mathrm{i}\sigma_y)^2 = \sigma_x^2 - \sigma_y^2 + \mathrm{i}\{\sigma_x, \sigma_y\} = I - I + 0 = 0, \\
+(\sigma_-)^2 &= (\sigma_x - \mathrm{i}\sigma_y)^2 = \sigma_x^2 - \sigma_y^2 - \mathrm{i}\{\sigma_x, \sigma_y\} = I - I - 0 = 0.
+\end{align*}
+即
+\[
+\boxed{[\sigma_+, \sigma_-] = 4\sigma_z, \quad [\sigma_z, \sigma_\pm] = \pm 2\sigma_\pm, \quad (\sigma_\pm)^2 = 0.}
+\]
+
+(2) 由 $[\sigma_z, \sigma_\pm] = \pm 2\sigma_\pm$，得 $\sigma_z\sigma_\pm = \sigma_\pm(\sigma_z \pm 2I)$。递推可得对任意非负整数 $n$：
+\[
+\sigma_z^n \sigma_\pm = \sigma_\pm (\sigma_z \pm 2I)^n.
+\]
+（亦可直接在 $\sigma_z$ 表象用显式矩阵 $\sigma_+ = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$、$\sigma_- = \begin{pmatrix} 0 & 0 \\ 2 & 0 \end{pmatrix}$ 和 $\mathrm{e}^{\xi\sigma_z} = \begin{pmatrix} \mathrm{e}^\xi & 0 \\ 0 & \mathrm{e}^{-\xi} \end{pmatrix}$ 验证。）于是
+\[
+\mathrm{e}^{\xi\sigma_z}\sigma_\pm
+= \sum_{n=0}^{\infty}\dfrac{\xi^n}{n!}\sigma_z^n\sigma_\pm
+= \sigma_\pm \sum_{n=0}^{\infty}\dfrac{\xi^n}{n!}(\sigma_z \pm 2I)^n
+= \sigma_\pm \mathrm{e}^{\xi(\sigma_z \pm 2I)}
+= \sigma_\pm \mathrm{e}^{\xi\sigma_z}\mathrm{e}^{\pm 2\xi}.
+\]
+得证。
+
+(3) 由 $\sigma_x = \dfrac{1}{2}(\sigma_+ + \sigma_-)$、$\sigma_y = \dfrac{1}{2\mathrm{i}}(\sigma_+ - \sigma_-)$ 及第(2)问的结论 $\mathrm{e}^{\xi\sigma_z}\sigma_\pm\mathrm{e}^{-\xi\sigma_z} = \sigma_\pm\mathrm{e}^{\pm 2\xi}$，得
+\begin{align*}
+\mathrm{e}^{\xi\sigma_z}\sigma_x\mathrm{e}^{-\xi\sigma_z}
+&= \dfrac{1}{2}\left(\sigma_+\mathrm{e}^{2\xi} + \sigma_-\mathrm{e}^{-2\xi}\right) \\
+&= \dfrac{1}{2}\sigma_x\left(\mathrm{e}^{2\xi} + \mathrm{e}^{-2\xi}\right) + \dfrac{\mathrm{i}}{2}\sigma_y\left(\mathrm{e}^{2\xi} - \mathrm{e}^{-2\xi}\right) \\
+&= \sigma_x\cosh(2\xi) + \mathrm{i}\sigma_y\sinh(2\xi), \\[6pt]
+\mathrm{e}^{\xi\sigma_z}\sigma_y\mathrm{e}^{-\xi\sigma_z}
+&= \dfrac{1}{2\mathrm{i}}\left(\sigma_+\mathrm{e}^{2\xi} - \sigma_-\mathrm{e}^{-2\xi}\right) \\
+&= \dfrac{1}{2}\sigma_y\left(\mathrm{e}^{2\xi} + \mathrm{e}^{-2\xi}\right) - \dfrac{\mathrm{i}}{2}\sigma_x\left(\mathrm{e}^{2\xi} - \mathrm{e}^{-2\xi}\right) \\
+&= \sigma_y\cosh(2\xi) - \mathrm{i}\sigma_x\sinh(2\xi).
+\end{align*}
+最终结果为
+\[
+\boxed{
+\begin{aligned}
+\mathrm{e}^{\xi\sigma_z}\sigma_x\mathrm{e}^{-\xi\sigma_z} &= \sigma_x\cosh(2\xi) + \mathrm{i}\sigma_y\sinh(2\xi), \\
+\mathrm{e}^{\xi\sigma_z}\sigma_y\mathrm{e}^{-\xi\sigma_z} &= \sigma_y\cosh(2\xi) - \mathrm{i}\sigma_x\sinh(2\xi).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-14}{第 6 章\quad 自旋与角动量}
+一束速度为 $\displaystyle v$ 自旋 $\displaystyle s = \dfrac{1}{2}$ 在 $\displaystyle z$ 轴方向极化 $\displaystyle (s_z = \dfrac{\hbar}{2})$ 的中性粒子, 沿 $\displaystyle x$ 轴方向通过宽为 $\displaystyle L$ 的均匀磁场区, 磁场 $\displaystyle \pmb{B}$ 的方向为正 $\displaystyle x$ 轴方向. 已知粒子具有自旋磁矩 $\displaystyle \hat{\pmb{M}} = g\hat{\pmb{S}}$ , $\displaystyle g$ 为常数.
+
+(1)求出粒子通过磁场区后其中 $\displaystyle s_z = -\dfrac{\hbar}{2}$ 与 $\displaystyle s_z = \dfrac{\hbar}{2}$ 的粒子数目之比;
+
+(2)如果希望通过磁场后的粒子全部都是 $\displaystyle s_z = -\dfrac{\hbar}{2}$ 的, 磁场强度 $\displaystyle B$ 应取什么值?
+\end{problem}
+
+\begin{solution}
+粒子进入磁场区后，只考虑自旋运动（中性粒子无洛伦兹力，沿 $x$ 方向以速度 $v$ 匀速直线通过），穿越磁场的时间为 $T = \dfrac{L}{v}$。在磁场区内的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}\cdot\vec{B} = -gB\hat{S}_x = -\dfrac{gB\hbar}{2}\sigma_x.
+\]
+(1) 初始时刻 $t = 0$，粒子处于 $\ket{\psi(0)} = \ket{+}_z = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$。离开磁场区时（$t = T$），自旋态演化为
+\[
+\ket{\psi(T)} = \mathrm{e}^{-\mathrm{i}\hat{H}T/\hbar}\ket{+}_z = \mathrm{e}^{\mathrm{i}\frac{gBT}{2}\sigma_x}\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+= \left(\cos\dfrac{gBT}{2} + \mathrm{i}\sigma_x\sin\dfrac{gBT}{2}\right)\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+= \begin{pmatrix} \cos\dfrac{gBL}{2v} \\[6pt] \mathrm{i}\sin\dfrac{gBL}{2v} \end{pmatrix}.
+\]
+因此，测得 $s_z = +\dfrac{\hbar}{2}$ 和 $s_z = -\dfrac{\hbar}{2}$ 的概率分别为
+\[
+P\!\left(+\dfrac{\hbar}{2}\right) = \cos^2\left(\dfrac{gBL}{2v}\right), \qquad
+P\!\left(-\dfrac{\hbar}{2}\right) = \sin^2\left(\dfrac{gBL}{2v}\right).
+\]
+故两类粒子数目之比为
+\[
+\boxed{\dfrac{N(s_z = -\hbar/2)}{N(s_z = +\hbar/2)} = \tan^2\left(\dfrac{gBL}{2v}\right).}
+\]
+
+(2) 希望通过磁场后的粒子全部处于 $s_z = -\dfrac{\hbar}{2}$ 态，要求 $P(+\hbar/2) = 0$（即 $P(-\hbar/2) = 1$），因此
+\[
+\cos\left(\dfrac{gBL}{2v}\right) = 0 \implies \dfrac{|g|BL}{2v} = \left(n + \dfrac{1}{2}\right)\pi, \qquad n = 0, 1, 2, \dots.
+\]
+解得磁场强度 $B$ 应取（设 $B > 0$）：
+\[
+\boxed{B = \dfrac{(2n + 1)\pi v}{|g| L}, \qquad n = 0, 1, 2, \dots.}
+\]
+（最小磁场强度为 $B_{\min} = \dfrac{\pi v}{|g| L}$。）
+\end{solution}
+
+\begin{problem}{题 6-15}{第 6 章\quad 自旋与角动量}
+把一个自旋 $\displaystyle s = \dfrac{1}{2}$ 的粒子置于磁场 $\displaystyle \pmb{B} = B_0(\sin \theta \mathbf{i} + \cos \theta \mathbf{k})$ 中, 其中 $\displaystyle \pmb{i}$ 与 $\displaystyle \pmb{k}$ 为 $\displaystyle x$ 轴与 $\displaystyle z$ 轴方向的单位矢量. 体系的哈密顿量为 $\displaystyle \hat{H} = -\hat{\pmb{M}}_s \cdot \pmb{B}$ , $\displaystyle \hat{\pmb{M}}_s = 2\mu_{\mathrm{B}}\hat{\pmb{S}}$ 是粒子的自旋磁矩. $\displaystyle \mu_{\mathrm{B}}$ 是玻尔磁子. 试求 $\displaystyle \hat{H}$ 的本征值与本征态矢.
+\end{problem}
+
+\begin{solution}
+将 $\hat{\vec{S}} = \dfrac{\hbar}{2}\vec{\sigma}$ 代入哈密顿量，得
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B} = -2\mu_{\mathrm{B}} B_0\left(\sin\theta\,\hat{S}_x + \cos\theta\,\hat{S}_z\right) = -\mu_{\mathrm{B}} B_0 \hbar\left(\sin\theta\,\sigma_x + \cos\theta\,\sigma_z\right).
+\]
+在 $\hat{S}_z$ 表象中，$\hat{H}$ 的矩阵表示为
+\[
+H = -\mu_{\mathrm{B}} B_0 \hbar \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}.
+\]
+记 $\sigma_\theta = \sin\theta\,\sigma_x + \cos\theta\,\sigma_z$，它是沿 $xz$ 平面内单位矢量 $\vec{n} = (\sin\theta, 0, \cos\theta)$ 的泡利矩阵，满足 $\sigma_\theta^2 = I$，故本征值为 $\pm 1$。因此 $\hat{H}$ 的两个能量本征值为
+\[
+E_- = -\mu_{\mathrm{B}} B_0 \hbar \quad (\sigma_\theta = +1), \qquad
+E_+ = +\mu_{\mathrm{B}} B_0 \hbar \quad (\sigma_\theta = -1).
+\]
+对应于 $\sigma_\theta = +1$ 与 $-1$ 的归一化本征态矢（取 $\varphi = 0$）分别为：
+\begin{align*}
+\chi(E_-) &= \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2} \end{pmatrix}, \\
+\chi(E_+) &= \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2} \end{pmatrix}.
+\end{align*}
+最终结果为
+\[
+\boxed{
+\begin{aligned}
+E_- &= -\mu_{\mathrm{B}} B_0 \hbar, &\quad \ket{E_-} &= \cos\dfrac{\theta}{2}\ket{+} + \sin\dfrac{\theta}{2}\ket{-}, \\
+E_+ &= +\mu_{\mathrm{B}} B_0 \hbar, &\quad \ket{E_+} &= -\sin\dfrac{\theta}{2}\ket{+} + \cos\dfrac{\theta}{2}\ket{-}.
+\end{aligned}
+}
+\]
+
+\textbf{注}：通常定义玻尔磁子 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2mc}$，此时电子自旋磁矩写成 $\hat{\vec{M}}_s = -\dfrac{2\mu_{\mathrm{B}}}{\hbar}\hat{\vec{S}} = -\mu_{\mathrm{B}}\vec{\sigma}$，结果中不会出现额外的 $\hbar$ 因子（且能量符号相反）。本题按题干给出的 $\hat{\vec{M}}_s = 2\mu_{\mathrm{B}}\hat{\vec{S}}$ 严格求解。
+\end{solution}
+
+\begin{problem}{题 6-16}{第 6 章\quad 自旋与角动量}
+已知氢原子哈密顿算符 $\displaystyle \hat{H} = \dfrac{\hat{\vec{p}}^{2}}{2\mu} - \dfrac{e^2}{r} + \xi(r)\hat{\vec{L}} \cdot \hat{\vec{S}}$ , 在 $\displaystyle \vec{r} - s_z$ 表象写出氢原子的定态方程. 设此方程的某一定态解已经求出, 它的归一化波函数为 $\displaystyle \psi(\vec{r}, s_z, t) = \begin{pmatrix} \varphi(\vec{r}) \\ F(\vec{r}) \end{pmatrix} e^{-iEt/\hbar}$ , 其中 $\displaystyle \varphi$ 与 $\displaystyle F$ 是 $\displaystyle \vec{r}$ 的已知函数, 写出任意 $\displaystyle t$ 时刻力学量 $\displaystyle x$ 与 $\displaystyle s_x$ 的平均值计算公式.
+\end{problem}
+
+\begin{solution}
+在 $\vec{r}-s_z$ 表象中，电子自旋算符 $\hat{\vec{S}} = \dfrac{\hbar}{2}\vec{\sigma}$ 为 $2\times 2$ 矩阵，自旋-轨道耦合项可展开为
+\[
+\hat{\vec{L}} \cdot \hat{\vec{S}}
+= \hat{L}_x \hat{S}_x + \hat{L}_y \hat{S}_y + \hat{L}_z \hat{S}_z
+= \dfrac{\hbar}{2}\begin{pmatrix} \hat{L}_z & \hat{L}_x - \mathrm{i}\hat{L}_y \\ \hat{L}_x + \mathrm{i}\hat{L}_y & -\hat{L}_z \end{pmatrix}
+= \dfrac{\hbar}{2}\begin{pmatrix} \hat{L}_z & \hat{L}_- \\ \hat{L}_+ & -\hat{L}_z \end{pmatrix},
+\]
+其中 $\hat{L}_\pm = \hat{L}_x \pm \mathrm{i}\hat{L}_y$。设氢原子定态波函数为二分量旋量 $\psi(\vec{r}, s_z) = \begin{pmatrix} \varphi(\vec{r}) \\ F(\vec{r}) \end{pmatrix}$，代入定态薛定谔方程 $\hat{H}\psi = E\psi$，得到 $\vec{r}-s_z$ 表象中的定态方程：
+\[
+\boxed{
+\begin{pmatrix}
+-\dfrac{\hbar^2}{2\mu}\nabla^2 - \dfrac{e^2}{r} + \dfrac{\hbar}{2}\xi(r)\hat{L}_z & \dfrac{\hbar}{2}\xi(r)\hat{L}_- \\[8pt]
+\dfrac{\hbar}{2}\xi(r)\hat{L}_+ & -\dfrac{\hbar^2}{2\mu}\nabla^2 - \dfrac{e^2}{r} - \dfrac{\hbar}{2}\xi(r)\hat{L}_z
+\end{pmatrix}
+\begin{pmatrix} \varphi(\vec{r}) \\[8pt] F(\vec{r}) \end{pmatrix}
+= E \begin{pmatrix} \varphi(\vec{r}) \\[8pt] F(\vec{r}) \end{pmatrix},
+}
+\]
+即耦合微分方程组
+\begin{align*}
+\left(-\dfrac{\hbar^2}{2\mu}\nabla^2 - \dfrac{e^2}{r} + \dfrac{\hbar}{2}\xi(r)\hat{L}_z\right)\varphi(\vec{r}) + \dfrac{\hbar}{2}\xi(r)\hat{L}_- F(\vec{r}) &= E\varphi(\vec{r}), \\
+\dfrac{\hbar}{2}\xi(r)\hat{L}_+ \varphi(\vec{r}) + \left(-\dfrac{\hbar^2}{2\mu}\nabla^2 - \dfrac{e^2}{r} - \dfrac{\hbar}{2}\xi(r)\hat{L}_z\right)F(\vec{r}) &= E F(\vec{r}).
+\end{align*}
+
+对于归一化定态波函数 $\psi(\vec{r}, s_z, t) = \begin{pmatrix} \varphi(\vec{r}) \\ F(\vec{r}) \end{pmatrix}\mathrm{e}^{-\mathrm{i}Et/\hbar}$（满足 $\int \dd^3 r\,[|\varphi(\vec{r})|^2 + |F(\vec{r})|^2] = 1$），含时相因子 $\mathrm{e}^{-\mathrm{i}Et/\hbar}$ 在求平均值时相互抵消，因此 $x$ 与 $s_x$ 的平均值均不随时间变化：
+\begin{align*}
+\langle x \rangle &= \int \dd^3 r\, \psi^\dagger(\vec{r}, s_z, t)\, x\, \psi(\vec{r}, s_z, t) = \int \dd^3 r\, x\left[|\varphi(\vec{r})|^2 + |F(\vec{r})|^2\right], \\[6pt]
+\langle s_x \rangle &= \int \dd^3 r\, \psi^\dagger(\vec{r}, s_z, t)\, \dfrac{\hbar}{2}\sigma_x\, \psi(\vec{r}, s_z, t) \\
+&= \dfrac{\hbar}{2}\int \dd^3 r\, \begin{pmatrix} \varphi^*(\vec{r}) & F^*(\vec{r}) \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \varphi(\vec{r}) \\ F(\vec{r}) \end{pmatrix} \\
+&= \dfrac{\hbar}{2}\int \dd^3 r\, \left[\varphi^*(\vec{r})F(\vec{r}) + F^*(\vec{r})\varphi(\vec{r})\right] = \hbar\,\mathrm{Re}\int \dd^3 r\, \varphi^*(\vec{r})F(\vec{r}).
+\end{align*}
+最终计算公式为
+\[
+\boxed{
+\begin{aligned}
+\langle x \rangle &= \int \dd^3 r\, x\left(|\varphi(\vec{r})|^2 + |F(\vec{r})|^2\right), \\
+\langle s_x \rangle &= \dfrac{\hbar}{2}\int \dd^3 r\, \left(\varphi^*(\vec{r})F(\vec{r}) + F^*(\vec{r})\varphi(\vec{r})\right).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-17}{第 6 章\quad 自旋与角动量}
+氢原子基态能量 $\displaystyle E_{1} = -e^{2} / 2a$ ，其中 $\displaystyle a = \hbar^{2} / \mu e^{2}$ 为玻尔半径， $\displaystyle \mu$ 为折合质量，近似等于电子质量 $\displaystyle m_{\mathrm{e}}$ 。
+
+(1) 写出电子偶素（氢原子中质子由正电子代替）的基态能量和玻尔半径。
+
+(2) 由于电子有自旋，电子偶素基态的简并度是多少？
+
+(3) 电子偶素的基态会发生衰变，湮没为光子。这个过程中释放的能量和角动量是多少？证明终态至少有2个光子。
+\end{problem}
+
+\begin{solution}
+(1) 电子偶素由质量均为 $m_{\mathrm{e}}$ 的电子和正电子构成，其折合质量为
+\[
+\mu' = \dfrac{m_{\mathrm{e}} \cdot m_{\mathrm{e}}}{m_{\mathrm{e}} + m_{\mathrm{e}}} = \dfrac{m_{\mathrm{e}}}{2} = \dfrac{1}{2}\mu.
+\]
+由于玻尔半径 $a \propto 1/\mu$，基态能量 $E_1 \propto \mu$，故电子偶素的玻尔半径和基态能量分别为
+\[
+\boxed{a' = 2a = \dfrac{2\hbar^2}{m_{\mathrm{e}}e^2} \approx 1.06\text{ \AA}, \qquad E_1' = \dfrac{1}{2}E_1 = -\dfrac{e^2}{4a} = -\dfrac{m_{\mathrm{e}}e^4}{4\hbar^2} \approx -6.8\text{ eV}.}
+\]
+
+(2) 电子偶素基态为 $n = 1, l = 0$（空间波函数非简并）。由于电子和正电子的自旋均为 $1/2$，各自有 $2$ 个自旋取向态，因此不计自旋相互作用时基态总简并度为
+\[
+\boxed{g = (2s_{\mathrm{e}} + 1)(2s_{\mathrm{p}} + 1) = 2 \times 2 = 4.}
+\]
+（若计入自旋-自旋相互作用，该 4 重简并能级劈裂为 1 重简并的自旋单态 $S = 0$ 和 3 重简并的自旋三重态 $S = 1$。）
+
+(3) 电子偶素基态发生湮没时，其总静能与束缚能之和全部转化为光子能量。因 $|E_1'| \approx 6.8\text{ eV} \ll 2m_{\mathrm{e}}c^2 \approx 1.022\text{ MeV}$，释放的能量为
+\[
+\boxed{E_{\text{释}} = 2m_{\mathrm{e}}c^2 + E_1' = 2m_{\mathrm{e}}c^2 - |E_1'| \approx 2m_{\mathrm{e}}c^2 \approx 1.022\text{ MeV}.}
+\]
+由于基态轨道角动量 $l = 0$，总角动量等于总自旋 $\vec{J} = \vec{S} = \vec{S}_{\mathrm{e}} + \vec{S}_{\mathrm{p}}$，故释放的角动量为 $J = 0$（仲电子偶素，自旋单态 $S = 0$）或 $J = 1$（正电子偶素，自旋三重态 $S = 1$），对应角动量大小
+\[
+\boxed{J = 0\text{（单态）} \quad \text{或} \quad J = \sqrt{2}\hbar\text{（三重态）}.}
+\]
+
+\textbf{证明终态至少有 2 个光子}：采用质心系（湮没前电子偶素静止，总动量 $\vec{P} = 0$）。假设终态只有 $1$ 个光子，由动量守恒定律，该光子的动量必为 $\vec{p}_\gamma = \vec{P} = 0$。但光子的能量与动量关系为 $E_\gamma = |\vec{p}_\gamma|c$，从而 $E_\gamma = 0$。这与能量守恒定律 $E_\gamma = 2m_{\mathrm{e}}c^2 - |E_1'| > 0$ 相矛盾！因此，电子偶素基态湮没的终态\textbf{至少有 2 个光子}。
+\end{solution}
+
+\begin{problem}{题 6-18}{第 6 章\quad 自旋与角动量}
+考虑电子自旋谐振(自旋共振). 略去原子场, 强磁场下 $\displaystyle \vec{B} = B_{0}\vec{e}_z$ . $\displaystyle t = 0$ 时, 电子自旋向上, 并附加弱磁场 $\displaystyle \vec{B}_{1} = B_{1}\sin \omega t\,\vec{e}_x$ . $\displaystyle \vec{e}_z$ 与 $\displaystyle \vec{e}_x$ 分别是 $\displaystyle z$ 轴与 $\displaystyle x$ 轴方向的单位矢量. 试用一级含时微扰论, 证明电子向自旋向下态的共振跃迁发生在 $\displaystyle \omega = \omega_{0} = eB_{0} / \mu c$ 处. 略去非共振项, 计算小 $\displaystyle t$ 时在 $\displaystyle \omega = \omega_{0}$ 处电子到自旋向下态跃迁的概率.
+\end{problem}
+
+\begin{solution}
+电子自旋磁矩为 $\hat{\vec{M}}_s = -\dfrac{e}{\mu c}\hat{\vec{S}}$，体系哈密顿量可写为 $\hat{H} = \hat{H}_0 + \hat{H}'(t)$，其中
+\[
+\hat{H}_0 = \dfrac{eB_0}{\mu c}\hat{S}_z = \omega_0 \hat{S}_z, \qquad
+\hat{H}'(t) = \dfrac{eB_1}{\mu c}\sin\omega t\,\hat{S}_x = \omega_1 \sin\omega t\,\hat{S}_x,
+\]
+这里定义了 $\omega_0 = \dfrac{eB_0}{\mu c}$ 与 $\omega_1 = \dfrac{eB_1}{\mu c}$。
+
+无微扰哈密顿量 $\hat{H}_0$ 的两个本征态与本征值分别为
+\[
+\ket{+} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad E_+ = +\dfrac{\hbar\omega_0}{2}; \qquad
+\ket{-} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad E_- = -\dfrac{\hbar\omega_0}{2}.
+\]
+两者之间的玻尔跃迁角频率为
+\[
+\omega_{-+} = \dfrac{E_- - E_+}{\hbar} = -\omega_0.
+\]
+微扰矩阵元为
+\[
+H'_{-+}(t) = \bra{-}\hat{H}'(t)\ket{+} = \dfrac{\hbar\omega_1}{2}\sin\omega t = \dfrac{\hbar\omega_1}{4\mathrm{i}}\left(\mathrm{e}^{\mathrm{i}\omega t} - \mathrm{e}^{-\mathrm{i}\omega t}\right).
+\]
+按一级含时微扰论，初态为 $\ket{+}$ 时，时刻 $t$ 电子处于末态 $\ket{-}$ 的概率幅一级近似为
+\begin{align*}
+c_-^{(1)}(t) &= \dfrac{1}{\mathrm{i}\hbar}\int_0^t H'_{-+}(t')\,\mathrm{e}^{\mathrm{i}\omega_{-+}t'}\dd t' \\
+&= \dfrac{1}{\mathrm{i}\hbar}\cdot\dfrac{\hbar\omega_1}{4\mathrm{i}}\int_0^t \left[\mathrm{e}^{\mathrm{i}(\omega - \omega_0)t'} - \mathrm{e}^{-\mathrm{i}(\omega + \omega_0)t'}\right]\dd t' \\
+&= -\dfrac{\omega_1}{4}\left[\dfrac{\mathrm{e}^{\mathrm{i}(\omega - \omega_0)t} - 1}{\mathrm{i}(\omega - \omega_0)} - \dfrac{\mathrm{e}^{-\mathrm{i}(\omega + \omega_0)t} - 1}{-\mathrm{i}(\omega + \omega_0)}\right].
+\end{align*}
+当 $\omega \to \omega_0$ 时，第一项的分母趋于零，概率幅发生剧烈增大，而第二项（分母为 $\omega + \omega_0 \approx 2\omega_0$）保持很小的振荡幅度。因此共振跃迁发生在
+\[
+\boxed{\omega = \omega_0 = \dfrac{eB_0}{\mu c}.}
+\]
+略去非共振项，在共振点 $\omega = \omega_0$ 处，由第一项直接积分得（小 $t$ 条件下满足一级微扰适用条件 $\omega_1 t \ll 1$）：
+\[
+c_-^{(1)}(t) \approx -\dfrac{\omega_1}{4}\int_0^t 1\,\dd t' = -\dfrac{\omega_1 t}{4}.
+\]
+因此，小 $t$ 时在 $\omega = \omega_0$ 处电子跃迁到自旋向下态的概率为
+\[
+\boxed{P_{+\to -}(t) = \left|c_-^{(1)}(t)\right|^2 = \dfrac{\omega_1^2 t^2}{16} = \left(\dfrac{eB_1 t}{4\mu c}\right)^2.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-19}{第 6 章\quad 自旋与角动量}
+自旋为 1 的带电粒子(电荷为 -q, 质量为 $\displaystyle \mu$ ) 受到磁场 $\displaystyle \vec{B} = B\vec{e}_y$ 的作用, 其哈密顿量为 $\displaystyle \hat{H} = \dfrac{qB}{\mu c} \hat{S}_{y}$ . 如果 t = 0 时, 粒子的自旋指向正 x 轴方向, 求粒子自旋平均值的时间演化.
+\end{problem}
+
+\begin{solution}
+记角频率 $\omega_0 = \dfrac{qB}{\mu c}$，则哈密顿量为 $\hat{H} = \omega_0 \hat{S}_y$。
+
+无论粒子自旋 $s$ 为何值，自旋算符均满足标准的角动量对易关系 $[\hat{S}_x, \hat{S}_y] = \mathrm{i}\hbar\hat{S}_z$、$[\hat{S}_y, \hat{S}_z] = \mathrm{i}\hbar\hat{S}_x$、$[\hat{S}_z, \hat{S}_x] = \mathrm{i}\hbar\hat{S}_y$。由海森堡运动方程（或埃伦费斯特定理）$\dfrac{\dd\langle\hat{\vec{S}}\rangle}{\dd t} = \dfrac{1}{\mathrm{i}\hbar}\langle[\hat{\vec{S}}, \hat{H}]\rangle$，得
+\begin{align*}
+\dfrac{\dd\langle\hat{S}_x\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_x, \hat{S}_y]\rangle = \omega_0\langle\hat{S}_z\rangle, \\
+\dfrac{\dd\langle\hat{S}_y\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_y, \hat{S}_y]\rangle = 0, \\
+\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t} &= \dfrac{\omega_0}{\mathrm{i}\hbar}\langle[\hat{S}_z, \hat{S}_y]\rangle = -\omega_0\langle\hat{S}_x\rangle.
+\end{align*}
+（等价于矢量方程 $\dfrac{\dd\langle\hat{\vec{S}}\rangle}{\dd t} = \omega_0 \vec{e}_y \times \langle\hat{\vec{S}}\rangle$。）
+
+由于自旋 $s = 1$ 的粒子在 $t = 0$ 时自旋指向正 $x$ 轴方向（即 $\hat{S}_x$ 的本征值为 $+\hbar$ 的本征态），初始平均值为
+\[
+\langle\hat{S}_x\rangle(0) = \hbar, \qquad \langle\hat{S}_y\rangle(0) = 0, \qquad \langle\hat{S}_z\rangle(0) = 0.
+\]
+由第二个方程立得 $\langle\hat{S}_y\rangle(t) = 0$。联立第一、三个方程消去 $\langle\hat{S}_z\rangle$ 得
+\[
+\dfrac{\dd^2\langle\hat{S}_x\rangle}{\dd t^2} + \omega_0^2\langle\hat{S}_x\rangle = 0.
+\]
+结合初始条件 $\langle\hat{S}_x\rangle(0) = \hbar$ 和 $\left.\dfrac{\dd\langle\hat{S}_x\rangle}{\dd t}\right|_{t=0} = \omega_0\langle\hat{S}_z\rangle(0) = 0$，解得
+\[
+\langle\hat{S}_x\rangle(t) = \hbar\cos(\omega_0 t), \qquad
+\langle\hat{S}_z\rangle(t) = \dfrac{1}{\omega_0}\dfrac{\dd\langle\hat{S}_x\rangle}{\dd t} = -\hbar\sin(\omega_0 t).
+\]
+因此，粒子自旋平均值的时间演化为（$\omega_0 = \dfrac{qB}{\mu c}$）：
+\[
+\boxed{\langle\hat{S}_x\rangle(t) = \hbar\cos\!\left(\dfrac{qB}{\mu c}t\right), \qquad \langle\hat{S}_y\rangle(t) = 0, \qquad \langle\hat{S}_z\rangle(t) = -\hbar\sin\!\left(\dfrac{qB}{\mu c}t\right).}
+\]
+可见自旋平均值在 $zx$ 平面内绕 $y$ 轴以拉莫尔角频率 $\omega_0 = \dfrac{qB}{\mu c}$ 作匀速进动。
+\end{solution}
+
+\begin{problem}{题 6-20}{第 6 章\quad 自旋与角动量}
+体系由两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的非全同粒子组成. 已知粒子 1 处于 $\displaystyle s_{1z} = \dfrac{1}{2}$ 的态上, 粒子 2 处于 $\displaystyle s_{2x} = \dfrac{1}{2}$ 的态上, 求体系总自旋 $\displaystyle \hat{S}^2$ 与 $\displaystyle \hat{S}_z$ 的可测值及相应概率.
+\end{problem}
+
+\begin{solution}
+用 $\alpha_i, \beta_i$ ($i=1,2$) 表示粒子 $i$ 的 $\hat{S}_{iz}$ 本征态（本征值分别为 $+\hbar/2, -\hbar/2$）。
+
+由题意，粒子 1 处于 $\ket{+}_{1z} = \alpha_1$，粒子 2 处于 $\hat{S}_{2x}$ 的本征值为 $+\hbar/2$ 的态：
+\[
+\ket{+}_{2x} = \dfrac{1}{\sqrt{2}}(\alpha_2 + \beta_2).
+\]
+因此体系的直积自旋态为
+\[
+\ket{\psi} = \alpha_1 \otimes \dfrac{1}{\sqrt{2}}(\alpha_2 + \beta_2) = \dfrac{1}{\sqrt{2}}\alpha_1\alpha_2 + \dfrac{1}{\sqrt{2}}\alpha_1\beta_2.
+\]
+利用总自旋耦合基矢 $\ket{S, m_S}$ 与非耦合基矢的关系：
+\[
+\alpha_1\alpha_2 = \ket{1, 1}, \qquad
+\alpha_1\beta_2 = \dfrac{1}{\sqrt{2}}\bigl(\ket{1, 0} + \ket{0, 0}\bigr),
+\]
+将 $\ket{\psi}$ 在总自旋耦合表象 $\{\hat{S}^2, \hat{S}_z\}$ 中展开：
+\[
+\ket{\psi} = \dfrac{1}{\sqrt{2}}\ket{1, 1} + \dfrac{1}{2}\ket{1, 0} + \dfrac{1}{2}\ket{0, 0}.
+\]
+（检查归一化：$\left(\dfrac{1}{\sqrt{2}}\right)^2 + \left(\dfrac{1}{2}\right)^2 + \left(\dfrac{1}{2}\right)^2 = \dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{4} = 1$。）
+
+由此直接读出总自旋 $\hat{S}^2$ 与 $\hat{S}_z$ 的共同可测值及相应概率：
+\[
+\boxed{
+\begin{aligned}
+(\hat{S}^2 = 2\hbar^2,\ \hat{S}_z = +\hbar) \quad [S=1, m_S=1]: &\quad P = \left|\dfrac{1}{\sqrt{2}}\right|^2 = \dfrac{1}{2}, \\
+(\hat{S}^2 = 2\hbar^2,\ \hat{S}_z = 0) \quad [S=1, m_S=0]: &\quad P = \left|\dfrac{1}{2}\right|^2 = \dfrac{1}{4}, \\
+(\hat{S}^2 = 0,\ \hat{S}_z = 0) \quad [S=0, m_S=0]: &\quad P = \left|\dfrac{1}{2}\right|^2 = \dfrac{1}{4}.
+\end{aligned}
+}
+\]
+（单独测量 $\hat{S}^2$ 时，得 $2\hbar^2$ 的概率为 $3/4$，得 $0$ 的概率为 $1/4$；单独测量 $\hat{S}_z$ 时，得 $+\hbar$ 的概率为 $1/2$，得 $0$ 的概率为 $1/2$，得 $-\hbar$ 的概率为 $0$。）
+\end{solution}
+
+\begin{problem}{题 6-21}{第 6 章\quad 自旋与角动量}
+体系由两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的非全同粒子组成, 粒子之间的相互作用为 $\displaystyle A\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2$ , 其中 $\displaystyle A$ 为常数. 设 $\displaystyle t = 0$ 时, 粒子 1 的自旋指向 $\displaystyle z$ 轴正方向, 粒子 2 的自旋指向 $\displaystyle z$ 轴负方向.
+
+(1) 在任意 $\displaystyle t$ 时刻测量粒子 1 的自旋处于 $\displaystyle z$ 轴正方向的概率是多少?
+
+(2) 在任意 $\displaystyle t$ 时刻测量粒子 1 与 2 的自旋处于 $\displaystyle z$ 轴正方向的概率是多少?
+\end{problem}
+
+\begin{solution}
+体系哈密顿量为
+\[
+\hat{H} = A\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 = \dfrac{A}{2}\left(\hat{S}^2 - \hat{S}_1^2 - \hat{S}_2^2\right),
+\]
+它在总自旋耦合基矢 $\ket{S, m_S}$ 上是对角的，能量本征值为
+\[
+E_1 = \dfrac{A\hbar^2}{4}\quad (S = 1,\ \text{三重态}), \qquad
+E_0 = -\dfrac{3A\hbar^2}{4}\quad (S = 0,\ \text{单态}).
+\]
+两能级之间的角频率差为 $\omega = \dfrac{E_1 - E_0}{\hbar} = A\hbar$。
+
+初始时刻 $t = 0$，体系处于 $\alpha_1\beta_2$ 态。用耦合基矢表示为
+\[
+\ket{\psi(0)} = \alpha_1\beta_2 = \dfrac{1}{\sqrt{2}}\bigl(\ket{1, 0} + \ket{0, 0}\bigr).
+\]
+经时间 $t$ 演化后，体系状态为
+\begin{align*}
+\ket{\psi(t)} &= \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar}\ket{\psi(0)}
+= \dfrac{1}{\sqrt{2}}\left(\mathrm{e}^{-\mathrm{i}E_1 t/\hbar}\ket{1, 0} + \mathrm{e}^{-\mathrm{i}E_0 t/\hbar}\ket{0, 0}\right) \\
+&= \dfrac{1}{2}\mathrm{e}^{-\mathrm{i}(E_1 + E_0)t/(2\hbar)}\left[\left(\mathrm{e}^{-\mathrm{i}\omega t/2} + \mathrm{e}^{\mathrm{i}\omega t/2}\right)\alpha_1\beta_2 + \left(\mathrm{e}^{-\mathrm{i}\omega t/2} - \mathrm{e}^{\mathrm{i}\omega t/2}\right)\beta_1\alpha_2\right] \\
+&= \mathrm{e}^{\mathrm{i}A\hbar t/4}\left[\cos\!\left(\dfrac{A\hbar t}{2}\right)\alpha_1\beta_2 - \mathrm{i}\sin\!\left(\dfrac{A\hbar t}{2}\right)\beta_1\alpha_2\right].
+\end{align*}
+
+(1) 测量粒子 1 的自旋处于 $z$ 轴正方向（$\alpha_1$）的概率为
+\[
+\boxed{P\!\left(s_{1z} = +\dfrac{\hbar}{2}\right) = \left|\cos\!\left(\dfrac{A\hbar t}{2}\right)\right|^2 = \cos^2\!\left(\dfrac{A\hbar t}{2}\right) = \dfrac{1 + \cos(A\hbar t)}{2}.}
+\]
+
+(2) 由于 $\ket{\psi(t)}$ 中不含 $\alpha_1\alpha_2$ 分量（亦因 $[\hat{S}_z, \hat{H}] = 0$，总自旋 $z$ 分量守恒，恒为 $m_S = 0$），故测量粒子 1 与粒子 2 的自旋同时处于 $z$ 轴正方向的概率为
+\[
+\boxed{P\!\left(s_{1z} = +\dfrac{\hbar}{2},\ s_{2z} = +\dfrac{\hbar}{2}\right) = 0.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-22}{第 6 章\quad 自旋与角动量}
+一个体系由两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的非全同粒子组成, $\displaystyle \hat{\vec{S}}_1$ 与 $\displaystyle \hat{\vec{S}}_2$ 是粒子 1 与 2 的自旋算符.
+
+(1) 用非耦合态 $\displaystyle \alpha(1)\alpha(2),\alpha(1)\beta(2),\alpha(2)\beta(1),\beta(1)\beta(2)$ , 构成总自旋 $\displaystyle \hat{\vec{S}} = \hat{\vec{S}}_1 + \hat{\vec{S}}_2$ 的 $\displaystyle \hat{S}^2$ 及 $\displaystyle \hat{S}_z$ 的共同本征态矢 $\displaystyle \left|sm_s\right\rangle$ ;
+
+(2) 求 $\displaystyle (\hat{S}_{1z} - \hat{S}_{2z})\left|sm_s\right\rangle = ?$
+
+(3) 如体系的哈密顿量 $\displaystyle \hat{H} = A\hat{\vec{S}}_1\cdot \hat{\vec{S}}_2 + B(\hat{S}_{1z} - \hat{S}_{2z})$ , 其中 $\displaystyle A$ 与 $\displaystyle B$ 为常数, 求体系的能量;
+
+(4) 给出 $\displaystyle A = 0, B \neq 0$ 时 $\displaystyle \hat{H}$ 的归一化本征态.
+\end{problem}
+
+\begin{solution}
+(1) 两个自旋 $1/2$ 粒子的总自旋可能为 $s = 1$（三重态）和 $s = 0$（单态）。由 $\hat{S}_z$ 本征值为 $m_s\hbar$，最高权重态为 $\ket{1, 1} = \alpha(1)\alpha(2)$。用降算符 $\hat{S}_- = \hat{S}_{1-} + \hat{S}_{2-}$ 连续作用，可得三重态；由正交归一性确定单态：
+\[
+\boxed{
+\begin{aligned}
+\ket{1, 1} &= \alpha(1)\alpha(2), \\
+\ket{1, 0} &= \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) + \alpha(2)\beta(1)\bigr], \\
+\ket{1, -1} &= \beta(1)\beta(2), \\
+\ket{0, 0} &= \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) - \alpha(2)\beta(1)\bigr].
+\end{aligned}
+}
+\]
+
+(2) 利用 $\hat{S}_{iz}\alpha(i) = +\dfrac{\hbar}{2}\alpha(i)$ 与 $\hat{S}_{iz}\beta(i) = -\dfrac{\hbar}{2}\beta(i)$，分别计算算符 $(\hat{S}_{1z} - \hat{S}_{2z})$ 对四个耦合态的作用：
+\begin{align*}
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{1, 1} &= \left(\dfrac{\hbar}{2} - \dfrac{\hbar}{2}\right)\alpha(1)\alpha(2) = 0, \\
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{1, -1} &= \left(-\dfrac{\hbar}{2} + \dfrac{\hbar}{2}\right)\beta(1)\beta(2) = 0, \\
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{1, 0} &= \dfrac{1}{\sqrt{2}}\bigl[\hbar\alpha(1)\beta(2) - \hbar\alpha(2)\beta(1)\bigr] = \hbar\ket{0, 0}, \\
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{0, 0} &= \dfrac{1}{\sqrt{2}}\bigl[\hbar\alpha(1)\beta(2) + \hbar\alpha(2)\beta(1)\bigr] = \hbar\ket{1, 0}.
+\end{align*}
+即
+\[
+\boxed{
+\begin{aligned}
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{1, \pm 1} &= 0, \\
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{1, 0} &= \hbar\ket{0, 0}, \\
+(\hat{S}_{1z} - \hat{S}_{2z})\ket{0, 0} &= \hbar\ket{1, 0}.
+\end{aligned}
+}
+\]
+
+(3) 由于 $\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 = \dfrac{1}{2}(\hat{S}^2 - \hat{S}_1^2 - \hat{S}_2^2)$ 在三重态上取本征值 $\dfrac{\hbar^2}{4}$，在单态上取本征值 $-\dfrac{3\hbar^2}{4}$，结合第(2)问结果可知：
+\begin{itemize}
+\item $\ket{1, 1}$ 与 $\ket{1, -1}$ 已是 $\hat{H}$ 的本征态，能量均为 $E_1 = E_2 = \dfrac{A\hbar^2}{4}$；
+\item 在子空间 $\{\ket{1, 0}, \ket{0, 0}\}$ 中，$\hat{H}$ 的矩阵表示为
+\end{itemize}
+\[
+H_{\text{sub}} = \begin{pmatrix} \dfrac{A\hbar^2}{4} & B\hbar \\[8pt] B\hbar & -\dfrac{3A\hbar^2}{4} \end{pmatrix}.
+\]
+解久期方程 $\left(\dfrac{A\hbar^2}{4} - E\right)\left(-\dfrac{3A\hbar^2}{4} - E\right) - B^2\hbar^2 = 0$，即
+\[
+E^2 + \dfrac{A\hbar^2}{2}E - \dfrac{3A^2\hbar^4}{16} - B^2\hbar^2 = 0,
+\]
+得另外两个能量本征值为
+\[
+E_\pm = -\dfrac{A\hbar^2}{4} \pm \hbar\sqrt{\dfrac{A^2\hbar^2}{4} + B^2}.
+\]
+综上，体系的能量为
+\[
+\boxed{E_{1,2} = \dfrac{A\hbar^2}{4}, \qquad E_\pm = -\dfrac{A\hbar^2}{4} \pm \hbar\sqrt{\dfrac{A^2\hbar^2}{4} + B^2}.}
+\]
+
+(4) 当 $A = 0, B \neq 0$ 时，$\hat{H} = B(\hat{S}_{1z} - \hat{S}_{2z})$，它与 $\hat{S}_{1z}, \hat{S}_{2z}$ 对易，因此在非耦合表象中已对角化。四个归一化本征态及相应能量为
+\[
+\boxed{
+\begin{aligned}
+\alpha(1)\alpha(2) &\quad (E = 0), &
+\beta(1)\beta(2) &\quad (E = 0), \\
+\alpha(1)\beta(2) &\quad (E = B\hbar), &
+\alpha(2)\beta(1) &\quad (E = -B\hbar).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-23}{第 6 章\quad 自旋与角动量}
+两个自旋 $\displaystyle s = \dfrac{1}{2}$ 的非全同粒子体系哈氏量 $\displaystyle \hat{H} = V_0(\sigma_{1x}\sigma_{2y} - \sigma_{1y}\sigma_{2x})$ ，其中 $\displaystyle V_0$ 是常数。
+
+(1)求 $\displaystyle \hat{H}$ 的本征值与本征态；
+
+(2)设 $\displaystyle t = 0$ 时，体系处于 $\displaystyle \alpha(1)\beta(2)$ 态，求任意 $\displaystyle t$ 时刻体系处于 $\displaystyle \beta(1)\alpha(2)$ 态的概率。
+\end{problem}
+
+\begin{solution}
+利用泡利升降算符 $\sigma_\pm = \sigma_x \pm \mathrm{i}\sigma_y$，有
+\[
+\sigma_{1+}\sigma_{2-} - \sigma_{1-}\sigma_{2+}
+= (\sigma_{1x} + \mathrm{i}\sigma_{1y})(\sigma_{2x} - \mathrm{i}\sigma_{2y}) - (\sigma_{1x} - \mathrm{i}\sigma_{1y})(\sigma_{2x} + \mathrm{i}\sigma_{2y})
+= -2\mathrm{i}(\sigma_{1x}\sigma_{2y} - \sigma_{1y}\sigma_{2x}),
+\]
+因此哈密顿量可写为
+\[
+\hat{H} = \dfrac{\mathrm{i}V_0}{2}\left(\sigma_{1+}\sigma_{2-} - \sigma_{1-}\sigma_{2+}\right).
+\]
+(1) 注意 $\sigma_+\alpha = 0,\ \sigma_+\beta = 2\alpha,\ \sigma_-\alpha = 2\beta,\ \sigma_-\beta = 0$。将 $\hat{H}$ 作用于四个非耦合基矢：
+\begin{align*}
+\hat{H}\bigl[\alpha(1)\alpha(2)\bigr] &= 0, \\
+\hat{H}\bigl[\beta(1)\beta(2)\bigr] &= 0, \\
+\hat{H}\bigl[\alpha(1)\beta(2)\bigr] &= -\dfrac{\mathrm{i}V_0}{2}\bigl[2\beta(1)\bigr]\bigl[2\alpha(2)\bigr] = -2\mathrm{i}V_0\,\beta(1)\alpha(2), \\
+\hat{H}\bigl[\beta(1)\alpha(2)\bigr] &= \dfrac{\mathrm{i}V_0}{2}\bigl[2\alpha(1)\bigr]\bigl[2\beta(2)\bigr] = 2\mathrm{i}V_0\,\alpha(1)\beta(2).
+\end{align*}
+可见 $\alpha(1)\alpha(2)$ 与 $\beta(1)\beta(2)$ 为本征值为 $0$ 的简并本征态。在子空间 $\{\alpha(1)\beta(2), \beta(1)\alpha(2)\}$ 中，$\hat{H}$ 的矩阵表示为
+\[
+H_{\text{sub}} = \begin{pmatrix} 0 & 2\mathrm{i}V_0 \\ -2\mathrm{i}V_0 & 0 \end{pmatrix}.
+\]
+由 $\det(H_{\text{sub}} - EI) = E^2 - 4V_0^2 = 0$，得本征值 $E_\pm = \pm 2V_0$。对应归一化本征态分别为：
+\begin{itemize}
+\item $E_+ = +2V_0$：$(-2V_0)c_1 + 2\mathrm{i}V_0 c_2 = 0 \implies c_2 = -\mathrm{i}c_1$，即 $\ket{E_+} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) - \mathrm{i}\beta(1)\alpha(2)\bigr]$；
+\item $E_- = -2V_0$：$2V_0 c_1 + 2\mathrm{i}V_0 c_2 = 0 \implies c_2 = +\mathrm{i}c_1$，即 $\ket{E_-} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) + \mathrm{i}\beta(1)\alpha(2)\bigr]$。
+\end{itemize}
+
+综上，
+\[
+\boxed{
+\begin{aligned}
+E_1 &= E_2 = 0: &\quad &\alpha(1)\alpha(2),\ \beta(1)\beta(2), \\
+E_+ &= +2V_0: &\quad &\ket{E_+} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) - \mathrm{i}\beta(1)\alpha(2)\bigr], \\
+E_- &= -2V_0: &\quad &\ket{E_-} = \dfrac{1}{\sqrt{2}}\bigl[\alpha(1)\beta(2) + \mathrm{i}\beta(1)\alpha(2)\bigr].
+\end{aligned}
+}
+\]
+
+(2) 初始时刻 $t = 0$，体系处于
+\[
+\ket{\psi(0)} = \alpha(1)\beta(2) = \dfrac{1}{\sqrt{2}}\bigl(\ket{E_+} + \ket{E_-}\bigr).
+\]
+在任意时刻 $t$，体系波函数演化为
+\begin{align*}
+\ket{\psi(t)} &= \dfrac{1}{\sqrt{2}}\left(\mathrm{e}^{-2\mathrm{i}V_0 t/\hbar}\ket{E_+} + \mathrm{e}^{2\mathrm{i}V_0 t/\hbar}\ket{E_-}\right) \\
+&= \dfrac{1}{2}\left(\mathrm{e}^{-2\mathrm{i}V_0 t/\hbar} + \mathrm{e}^{2\mathrm{i}V_0 t/\hbar}\right)\alpha(1)\beta(2) + \dfrac{\mathrm{i}}{2}\left(\mathrm{e}^{2\mathrm{i}V_0 t/\hbar} - \mathrm{e}^{-2\mathrm{i}V_0 t/\hbar}\right)\beta(1)\alpha(2) \\
+&= \cos\!\left(\dfrac{2V_0 t}{\hbar}\right)\alpha(1)\beta(2) - \sin\!\left(\dfrac{2V_0 t}{\hbar}\right)\beta(1)\alpha(2).
+\end{align*}
+因此，任意 $t$ 时刻体系处于 $\beta(1)\alpha(2)$ 态的概率为
+\[
+\boxed{P(t) = \sin^2\!\left(\dfrac{2V_0 t}{\hbar}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 6-24}{第 6 章\quad 自旋与角动量}
+3个自旋s=1/2的粒子组成的体系哈密顿量为
+$$
+\hat {H} = C \left(\hat {\boldsymbol {S}} _ {1} \cdot \hat {\boldsymbol {S}} _ {2} + \hat {\boldsymbol {S}} _ {2} \cdot \hat {\boldsymbol {S}} _ {3} + \hat {\boldsymbol {S}} _ {3} \cdot \hat {\boldsymbol {S}} _ {1}\right)
+$$
+
+其中 C 为常数. 求 $\displaystyle \hat{H}$ 的本征值与简并度.
+\end{problem}
+
+\begin{solution}
+引入三个粒子的总自旋算符 $\hat{\vec{S}} = \hat{\vec{S}}_1 + \hat{\vec{S}}_2 + \hat{\vec{S}}_3$。对其平方得
+\[
+\hat{S}^2 = \hat{S}_1^2 + \hat{S}_2^2 + \hat{S}_3^2 + 2\left(\hat{\vec{S}}_1\cdot\hat{\vec{S}}_2 + \hat{\vec{S}}_2\cdot\hat{\vec{S}}_3 + \hat{\vec{S}}_3\cdot\hat{\vec{S}}_1\right).
+\]
+因此哈密顿量可改写为
+\[
+\hat{H} = \dfrac{C}{2}\left(\hat{S}^2 - \hat{S}_1^2 - \hat{S}_2^2 - \hat{S}_3^2\right).
+\]
+因三个粒子自旋均为 $s_1 = s_2 = s_3 = \dfrac{1}{2}$，有 $\hat{S}_1^2 = \hat{S}_2^2 = \hat{S}_3^2 = \dfrac{3}{4}\hbar^2$，故
+\[
+E_S = \dfrac{C\hbar^2}{2}\left[S(S+1) - \dfrac{9}{4}\right].
+\]
+按角动量耦合规则，先耦合前两个粒子：$\dfrac{1}{2} \otimes \dfrac{1}{2} = 1 \oplus 0$，再耦合第三个粒子：
+\[
+(1 \oplus 0) \otimes \dfrac{1}{2} = \left(\dfrac{3}{2} \oplus \dfrac{1}{2}\right) \oplus \dfrac{1}{2}.
+\]
+体系总自旋空间共 $2^3 = 8$ 维，可分解为一个 $S = \dfrac{3}{2}$ 的四重态与两个 $S = \dfrac{1}{2}$ 的二重态：
+\begin{enumerate}
+\item 对 $S = \dfrac{3}{2}$：
+\[
+E_{3/2} = \dfrac{C\hbar^2}{2}\left(\dfrac{15}{4} - \dfrac{9}{4}\right) = \dfrac{3}{4}C\hbar^2,
+\]
+简并度为 $g_{3/2} = 2\left(\dfrac{3}{2}\right) + 1 = 4$。
+\item 对 $S = \dfrac{1}{2}$：
+\[
+E_{1/2} = \dfrac{C\hbar^2}{2}\left(\dfrac{3}{4} - \dfrac{9}{4}\right) = -\dfrac{3}{4}C\hbar^2,
+\]
+由于有两个独立的 $S = \dfrac{1}{2}$ 多重态（对应 $S_{12} = 0$ 与 $S_{12} = 1$），总简并度为 $g_{1/2} = 2 \times \left[2\left(\dfrac{1}{2}\right) + 1\right] = 4$。
+\end{enumerate}
+（验证：总简并度 $4 + 4 = 8 = 2^3$。）
+
+综上，
+\[
+\boxed{
+\begin{aligned}
+E_{3/2} &= \dfrac{3}{4}C\hbar^2 &\quad &\text{（简并度为 } 4\text{）}, \\
+E_{1/2} &= -\dfrac{3}{4}C\hbar^2 &\quad &\text{（简并度为 } 4\text{）}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-25}{第 6 章\quad 自旋与角动量}
+一个两能级系统, 哈密顿量为 $\displaystyle \hat{H}_0$ , 能级间隔大小为 $\displaystyle A$ . 现在此系统受到一微扰 $\displaystyle \hat{H}'$ 的作用, 在 $\displaystyle \hat{H}_0$ 表象中 $\displaystyle \hat{H}'$ 的表示为 $\displaystyle \hat{H}' = \lambda (\sigma_1 + \sigma_2)$ , 其中 $\displaystyle \sigma_1$ 与 $\displaystyle \sigma_2$ 是泡利矩阵, $\displaystyle \lambda$ 为实数. 请算出系统受微扰后能级的间隔.
+\end{problem}
+
+\begin{solution}
+在 $\hat{H}_0$ 的本征表象中，设未微扰两能级为 $E_0 + \dfrac{A}{2}$ 与 $E_0 - \dfrac{A}{2}$（其能级间隔为 $A$），则
+\[
+\hat{H}_0 = E_0 I + \dfrac{A}{2}\sigma_3.
+\]
+加上微扰 $\hat{H}' = \lambda(\sigma_1 + \sigma_2)$ 后，总哈密顿量在 $\hat{H}_0$ 表象中的矩阵表示为
+\[
+H = E_0 I + \dfrac{A}{2}\sigma_3 + \lambda(\sigma_1 + \sigma_2)
+= E_0 I + \begin{pmatrix} \dfrac{A}{2} & \lambda(1 - \mathrm{i}) \\[6pt] \lambda(1 + \mathrm{i}) & -\dfrac{A}{2} \end{pmatrix}.
+\]
+令 $\Delta E' = E - E_0$，由久期方程 $\det\begin{pmatrix} A/2 - \Delta E' & \lambda(1-\mathrm{i}) \\ \lambda(1+\mathrm{i}) & -A/2 - \Delta E' \end{pmatrix} = 0$，得
+\[
+(\Delta E')^2 - \dfrac{A^2}{4} - \lambda^2 |1 - \mathrm{i}|^2 = 0
+\implies (\Delta E')^2 = \dfrac{A^2}{4} + 2\lambda^2.
+\]
+因此微扰后的两个严格能级为
+\[
+E_\pm = E_0 \pm \sqrt{\dfrac{A^2}{4} + 2\lambda^2}.
+\]
+系统受微扰后的能级间隔为
+\[
+\boxed{\Delta E = E_+ - E_- = \sqrt{A^2 + 8\lambda^2}.}
+\]
+（检验：当 $\lambda = 0$ 时，$\Delta E = |A|$；当 $\lambda \ll A$ 时，$\Delta E \approx A + \dfrac{4\lambda^2}{A}$，与二级微扰论一致。）
+\end{solution}
+
+\begin{problem}{题 6-26}{第 6 章\quad 自旋与角动量}
+试求在磁场强度为 $\displaystyle \pmb{B}$ 的外磁场中, 电子的由自旋引起的能量本征值和本征函数, $\displaystyle \pmb{B} = B_{z}\pmb{k} + B_{x}\pmb{i}$ , 其中 $\displaystyle B_{x}, B_{z}$ 是常数, $\displaystyle \pmb{i}$ 与 $\displaystyle \pmb{k}$ 分别是 $\displaystyle x$ 与 $\displaystyle z$ 方向的单位矢量.
+\end{problem}
+
+\begin{solution}
+电子自旋磁矩为 $\hat{\vec{M}}_s = -\dfrac{e}{\mu c}\hat{\vec{S}}$，由自旋引起的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B} = \dfrac{e}{\mu c}\left(B_x \hat{S}_x + B_z \hat{S}_z\right) = \dfrac{e\hbar}{2\mu c}\left(B_x\sigma_x + B_z\sigma_z\right).
+\]
+记磁场大小 $B = \sqrt{B_x^2 + B_z^2}$，并引入磁场方向与 $z$ 轴的夹角 $\theta$，满足
+\[
+\cos\theta = \dfrac{B_z}{B}, \qquad \sin\theta = \dfrac{B_x}{B}.
+\]
+（这里假定 $B > 0$；若 $B = 0$ 则能量均为 $0$，任意归一化旋量均为本征函数。）在 $\sigma_z$ 表象中，
+\[
+H = \dfrac{e\hbar B}{2\mu c}\begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}.
+\]
+由于矩阵 $\begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix} = \vec{\sigma}\cdot\vec{n}$ 的本征值为 $\pm 1$，因此能量本征值为
+\[
+E_+ = +\dfrac{e\hbar B}{2\mu c} = +\mu_{\mathrm{B}}\sqrt{B_x^2 + B_z^2}, \qquad
+E_- = -\dfrac{e\hbar B}{2\mu c} = -\mu_{\mathrm{B}}\sqrt{B_x^2 + B_z^2},
+\]
+其中 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$ 为玻尔磁子。
+
+对应的归一化本征旋量分别为（利用 $\cos\dfrac{\theta}{2} = \sqrt{\dfrac{B + B_z}{2B}}$、$\sin\dfrac{\theta}{2} = \mathrm{sgn}(B_x)\sqrt{\dfrac{B - B_z}{2B}}$）：
+\[
+\boxed{
+\begin{aligned}
+E_+ &= +\mu_{\mathrm{B}}\sqrt{B_x^2 + B_z^2}, &\quad \chi_+ &= \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2} \end{pmatrix}, \\[8pt]
+E_- &= -\mu_{\mathrm{B}}\sqrt{B_x^2 + B_z^2}, &\quad \chi_- &= \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2} \end{pmatrix},
+\end{aligned}
+}
+\]
+其中 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$，$B = \sqrt{B_x^2 + B_z^2}$，$\cos\theta = \dfrac{B_z}{B}$，$\sin\theta = \dfrac{B_x}{B}$。
+\end{solution}
+
+\begin{problem}{题 6-27}{第 6 章\quad 自旋与角动量}
+电子在周期性变化的磁场中运动, $\displaystyle B_{x} = B_{0}\cos \omega t, B_{y} = B_{0}\sin \omega t, B_{z} = 0$ . 不考虑空间运动. 已知 $\displaystyle t = 0$ 时, 电子处于 $\displaystyle s_{z} = \dfrac{\hbar}{2}$ 的态上, 求任意 $\displaystyle t$ 时电子的波函数 $\displaystyle \psi(s_{z}, t)$ , 及电子处于 $\displaystyle s_{z} = -\dfrac{\hbar}{2}$ 态的概率.
+\end{problem}
+
+\begin{solution}
+不考虑空间运动，电子在磁场 $\vec{B}(t) = (B_0\cos\omega t, B_0\sin\omega t, 0)$ 中的哈密顿量为
+\[
+\hat{H}(t) = \dfrac{e}{\mu c}\hat{\vec{S}}\cdot\vec{B}(t) = \dfrac{\hbar\omega_1}{2}\bigl(\sigma_x\cos\omega t + \sigma_y\sin\omega t\bigr) = \dfrac{\hbar\omega_1}{2}\begin{pmatrix} 0 & \mathrm{e}^{-\mathrm{i}\omega t} \\ \mathrm{e}^{\mathrm{i}\omega t} & 0 \end{pmatrix},
+\]
+其中 $\omega_1 = \dfrac{eB_0}{\mu c}$。
+
+设波函数为 $\psi(s_z, t) = \begin{pmatrix} a(t) \\ b(t) \end{pmatrix}$。为消去含时指数因子，作旋转坐标系变换：
+\[
+\tilde{\psi}(t) = \mathrm{e}^{\mathrm{i}\frac{\omega t}{2}\sigma_z}\psi(t) = \begin{pmatrix} a(t)\mathrm{e}^{\mathrm{i}\omega t/2} \\ b(t)\mathrm{e}^{-\mathrm{i}\omega t/2} \end{pmatrix}.
+\]
+将其代入含时薛定谔方程 $\mathrm{i}\hbar\dfrac{\partial\psi}{\partial t} = \hat{H}(t)\psi$，得 $\tilde{\psi}$ 满足不含时方程：
+\[
+\mathrm{i}\hbar\dfrac{\partial\tilde{\psi}}{\partial t} = \left[-\dfrac{\hbar\omega}{2}\sigma_z + \mathrm{e}^{\mathrm{i}\frac{\omega t}{2}\sigma_z}\hat{H}(t)\mathrm{e}^{-\mathrm{i}\frac{\omega t}{2}\sigma_z}\right]\tilde{\psi}
+= \dfrac{\hbar}{2}\bigl(-\omega\sigma_z + \omega_1\sigma_x\bigr)\tilde{\psi} \equiv \tilde{H}\tilde{\psi}.
+\]
+记 $\Omega = \sqrt{\omega^2 + \omega_1^2}$ 及单位矢量 $\vec{n} = \left(\dfrac{\omega_1}{\Omega}, 0, -\dfrac{\omega}{\Omega}\right)$，则 $\tilde{H} = \dfrac{\hbar\Omega}{2}\vec{\sigma}\cdot\vec{n}$。
+
+初始条件为 $\tilde{\psi}(0) = \psi(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$，因此
+\begin{align*}
+\tilde{\psi}(t) &= \mathrm{e}^{-\mathrm{i}\frac{\Omega t}{2}\vec{\sigma}\cdot\vec{n}}\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+= \left[\cos\dfrac{\Omega t}{2} - \mathrm{i}\left(\dfrac{\omega_1}{\Omega}\sigma_x - \dfrac{\omega}{\Omega}\sigma_z\right)\sin\dfrac{\Omega t}{2}\right]\begin{pmatrix} 1 \\ 0 \end{pmatrix} \\
+&= \begin{pmatrix} \cos\dfrac{\Omega t}{2} + \mathrm{i}\dfrac{\omega}{\Omega}\sin\dfrac{\Omega t}{2} \\[8pt] -\mathrm{i}\dfrac{\omega_1}{\Omega}\sin\dfrac{\Omega t}{2} \end{pmatrix}.
+\end{align*}
+变回原表象 $\psi(t) = \mathrm{e}^{-\mathrm{i}\frac{\omega t}{2}\sigma_z}\tilde{\psi}(t)$，得任意时刻波函数为
+\[
+\boxed{
+\psi(s_z, t) = \begin{pmatrix}
+\mathrm{e}^{-\mathrm{i}\omega t/2}\left(\cos\dfrac{\Omega t}{2} + \mathrm{i}\dfrac{\omega}{\Omega}\sin\dfrac{\Omega t}{2}\right) \\[10pt]
+-\mathrm{i}\mathrm{e}^{\mathrm{i}\omega t/2}\dfrac{\omega_1}{\Omega}\sin\dfrac{\Omega t}{2}
+\end{pmatrix},
+}
+\]
+其中 $\omega_1 = \dfrac{eB_0}{\mu c}$，$\Omega = \sqrt{\omega^2 + \omega_1^2}$。
+
+电子处于 $s_z = -\dfrac{\hbar}{2}$ 态的概率为下分量的模平方：
+\[
+\boxed{P\!\left(s_z = -\dfrac{\hbar}{2}, t\right) = \dfrac{\omega_1^2}{\omega^2 + \omega_1^2}\sin^2\!\left(\dfrac{\sqrt{\omega^2 + \omega_1^2}}{2}t\right).}
+\]
+（检验：$\omega = 0$ 时 $\Omega = \omega_1$，$P_-(t) = \sin^2(\omega_1 t/2)$，与题 6-6 一致。）
+\end{solution}
+
+\begin{problem}{题 6-28}{第 6 章\quad 自旋与角动量}
+电子在周期性变化的磁场中运动, $\displaystyle B_{x} = B_{0}\cos \omega t, B_{y} = B_{0}\sin \omega t, B_{z} = B$ . 不考虑空间运动. 已知 $\displaystyle t = 0$ 时, 电子处于 $\displaystyle s_{z} = \dfrac{\hbar}{2}$ 的态上, 求任意 $\displaystyle t$ 时电子的波函数 $\displaystyle \psi(s_{z}, t)$ , 及电子处于 $\displaystyle s_{z} = -\dfrac{\hbar}{2}$ 态的概率.
+\end{problem}
+
+\begin{solution}
+沿用上题的记号，令 $\omega_0 = \dfrac{eB}{\mu c}$、$\omega_1 = \dfrac{eB_0}{\mu c}$。此时哈密顿量为
+\[
+\hat{H}(t) = \dfrac{e}{\mu c}\hat{\vec{S}}\cdot\vec{B}(t) = \dfrac{\hbar\omega_0}{2}\sigma_z + \dfrac{\hbar\omega_1}{2}\begin{pmatrix} 0 & \mathrm{e}^{-\mathrm{i}\omega t} \\ \mathrm{e}^{\mathrm{i}\omega t} & 0 \end{pmatrix}.
+\]
+作旋转坐标系变换 $\tilde{\psi}(t) = \mathrm{e}^{\mathrm{i}\frac{\omega t}{2}\sigma_z}\psi(t)$，得不含时薛定谔方程：
+\[
+\mathrm{i}\hbar\dfrac{\partial\tilde{\psi}}{\partial t} = \dfrac{\hbar}{2}\bigl[(\omega_0 - \omega)\sigma_z + \omega_1\sigma_x\bigr]\tilde{\psi} \equiv \tilde{H}\tilde{\psi}.
+\]
+记拉比（Rabi）有效角频率
+\[
+\Omega = \sqrt{(\omega_0 - \omega)^2 + \omega_1^2},
+\]
+以及单位矢量 $\vec{n} = \left(\dfrac{\omega_1}{\Omega}, 0, \dfrac{\omega_0 - \omega}{\Omega}\right)$，则 $\tilde{H} = \dfrac{\hbar\Omega}{2}\vec{\sigma}\cdot\vec{n}$。
+
+由初态 $\tilde{\psi}(0) = \psi(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$，演化得
+\begin{align*}
+\tilde{\psi}(t) &= \left[\cos\dfrac{\Omega t}{2} - \mathrm{i}\left(\dfrac{\omega_1}{\Omega}\sigma_x + \dfrac{\omega_0 - \omega}{\Omega}\sigma_z\right)\sin\dfrac{\Omega t}{2}\right]\begin{pmatrix} 1 \\ 0 \end{pmatrix} \\
+&= \begin{pmatrix} \cos\dfrac{\Omega t}{2} - \mathrm{i}\dfrac{\omega_0 - \omega}{\Omega}\sin\dfrac{\Omega t}{2} \\[8pt] -\mathrm{i}\dfrac{\omega_1}{\Omega}\sin\dfrac{\Omega t}{2} \end{pmatrix}.
+\end{align*}
+变回原表象 $\psi(t) = \mathrm{e}^{-\mathrm{i}\frac{\omega t}{2}\sigma_z}\tilde{\psi}(t)$，得
+\[
+\boxed{
+\psi(s_z, t) = \begin{pmatrix}
+\mathrm{e}^{-\mathrm{i}\omega t/2}\left(\cos\dfrac{\Omega t}{2} - \mathrm{i}\dfrac{\omega_0 - \omega}{\Omega}\sin\dfrac{\Omega t}{2}\right) \\[10pt]
+-\mathrm{i}\mathrm{e}^{\mathrm{i}\omega t/2}\dfrac{\omega_1}{\Omega}\sin\dfrac{\Omega t}{2}
+\end{pmatrix},
+}
+\]
+其中 $\omega_0 = \dfrac{eB}{\mu c}$，$\omega_1 = \dfrac{eB_0}{\mu c}$，$\Omega = \sqrt{(\omega_0 - \omega)^2 + \omega_1^2}$。
+
+电子处于 $s_z = -\dfrac{\hbar}{2}$ 态的概率（即著名的拉比公式）为
+\[
+\boxed{P\!\left(s_z = -\dfrac{\hbar}{2}, t\right) = \dfrac{\omega_1^2}{(\omega_0 - \omega)^2 + \omega_1^2}\sin^2\!\left(\dfrac{\Omega t}{2}\right).}
+\]
+（当共振条件 $\omega = \omega_0$ 满足时，概率振幅达到最大 $1$，即电子可以完全反转至自旋向下态。）
+\end{solution}
+
+\begin{problem}{题 6-29}{第 6 章\quad 自旋与角动量}
+一束处于基态的氢原子通过 Stern-Gerlach 实验的不均匀磁场后分裂为两束. 这两束氢原子中电子的自旋在磁场方向上的分量分别为 $\displaystyle \hbar / 2$ 与 $\displaystyle -\dfrac{\hbar}{2}$ , 即氢原子中的电子被完全极化了. 如果改用电子束重复上述实验, 则电子束不能分裂为两束, 为什么?
+\end{problem}
+
+\begin{solution}
+这是玻尔（Bohr）与泡利（Pauli）关于自由电子不能通过 Stern-Gerlach 实验分离自旋态的著名论证。核心原因是\textbf{电子带电}，在运动通过不均匀磁场时会受到洛伦兹力，由不确定度关系导致的洛伦兹力展宽会完全掩盖自旋磁矩造成的分裂。
+
+具体定量分析如下：设电子束沿 $y$ 方向以速度 $v$ 射入不均匀磁场，主磁场及其梯度沿 $z$ 方向（$B_z, \dfrac{\partial B_z}{\partial z} \neq 0$），设磁场与 $x$ 无关或近似有 $B_y = 0$。由麦克斯韦方程 $\nabla \cdot \vec{B} = 0$，必有横向磁场梯度：
+\[
+\dfrac{\partial B_x}{\partial x} = -\dfrac{\partial B_z}{\partial z}.
+\]
+\begin{enumerate}
+\item \textbf{自旋分离力}：电子自旋磁矩 $\mu_s = \mu_{\mathrm{B}} = \dfrac{e\hbar}{2mc}$ 受到的沿 $z$ 方向分离力大小为
+\[
+F_z^{\text{spin}} = \mu_{\mathrm{B}}\left|\dfrac{\partial B_z}{\partial z}\right| = \dfrac{e\hbar}{2mc}\left|\dfrac{\partial B_z}{\partial z}\right|.
+\]
+\item \textbf{洛伦兹力展宽}：电子在横向位置有宽度 $\Delta x$，因此经历的横向磁场 $B_x$ 存在不确定度 $\Delta B_x \approx \left|\dfrac{\partial B_x}{\partial x}\right|\Delta x = \left|\dfrac{\partial B_z}{\partial z}\right|\Delta x$。由此产生的沿 $z$ 方向的洛伦兹力展宽为
+\[
+\Delta F_z^{\text{Lorentz}} = \dfrac{ev}{c}\Delta B_x \approx \dfrac{ev}{c}\left|\dfrac{\partial B_z}{\partial z}\right|\Delta x = \dfrac{e p_y}{mc}\left|\dfrac{\partial B_z}{\partial z}\right|\Delta x.
+\]
+\item \textbf{比较两者大小}：利用两者之比可得
+\[
+\dfrac{\Delta F_z^{\text{Lorentz}}}{F_z^{\text{spin}}} \approx \dfrac{2 p_y \Delta x}{\hbar} = \dfrac{4\pi\,\Delta x}{\lambda_{\mathrm{dB}}},
+\]
+其中 $\lambda_{\mathrm{dB}} = \dfrac{h}{p_y}$ 为电子的德布罗意波长。要使电子束能够形成沿 $y$ 方向准直的细束（不因衍射立刻散开），束宽必须远大于波长，即 $\Delta x \gg \lambda_{\mathrm{dB}}$。因此必有
+\[
+\Delta F_z^{\text{Lorentz}} \gg F_z^{\text{spin}}.
+\]
+\end{enumerate}
+此外，由不确定度关系 $\Delta x\,\Delta p_x \ge \hbar/2$ 可知，即便设法减小束宽 $\Delta x$ 以压低洛伦兹力展宽，也会同时增大横向动量散布 $\Delta p_x$ 而导致严重的衍射模糊。所以，\textbf{自由电子束在 Stern-Gerlach 不均匀磁场中不能分裂为两束清晰的极化束}（而基态氢原子为电中性，不受洛伦兹力作用，故可以清楚地分裂为两束）。
+\end{solution}
+
+\begin{problem}{题 6-30}{第 6 章\quad 自旋与角动量}
+两个自旋为 $\displaystyle 1/2$ 的粒子处于态 $\displaystyle \left|\psi\right\rangle = a\alpha(2)\beta(1) + b\alpha(1)\beta(2)$ (纠缠态). 求
+
+(1)两个粒子自旋平行的概率；
+
+(2)两个粒子自旋反平行的概率；
+
+(3)体系处于总自旋为0的概率；
+
+(4)粒子1自旋向上的概率.当发现粒子1自旋向上时，粒子2处于什么态？
+\end{problem}
+
+\begin{solution}
+题中归一化的纠缠态为 $\ket{\psi} = a\beta(1)\alpha(2) + b\alpha(1)\beta(2)$，其中 $|a|^2 + |b|^2 = 1$。
+
+将其在总自旋耦合基矢 $\{\ket{S, m_S}\}$ 中展开。利用 $\alpha(1)\beta(2) = \dfrac{1}{\sqrt{2}}(\ket{1,0} + \ket{0,0})$ 与 $\beta(1)\alpha(2) = \dfrac{1}{\sqrt{2}}(\ket{1,0} - \ket{0,0})$，得
+\[
+\ket{\psi} = \dfrac{a + b}{\sqrt{2}}\ket{1, 0} + \dfrac{b - a}{\sqrt{2}}\ket{0, 0}.
+\]
+
+(1) 沿 $z$ 轴两个粒子自旋平行对应 $\alpha(1)\alpha(2)$ 与 $\beta(1)\beta(2)$ 态，它们在 $\ket{\psi}$ 中的系数均为 $0$，故概率为
+\[
+\boxed{P_{\parallel} = 0.}
+\]
+（注：若“自旋平行”指总自旋处于三重态 $S=1$，则其概率为 $P(S=1) = \dfrac{1}{2}|a + b|^2$。）
+
+(2) 沿 $z$ 轴两个粒子自旋反平行对应 $\alpha(1)\beta(2)$ 与 $\beta(1)\alpha(2)$ 态，故概率为
+\[
+\boxed{P_{\text{反平行}} = |a|^2 + |b|^2 = 1.}
+\]
+（注：若指总自旋单态 $S=0$，见第(3)问。）
+
+(3) 体系处于总自旋 $S = 0$（即 $\ket{0, 0}$ 态）的概率为
+\[
+\boxed{P(S = 0) = \left|\dfrac{b - a}{\sqrt{2}}\right|^2 = \dfrac{1}{2}|b - a|^2 = \dfrac{1}{2}|a - b|^2.}
+\]
+
+(4) 粒子 1 自旋向上（$\alpha(1)$）仅出现在项 $b\alpha(1)\beta(2)$ 中，因此测得粒子 1 自旋向上的概率为
+\[
+\boxed{P(s_{1z} = +\hbar/2) = |b|^2.}
+\]
+根据测量塌缩假设，当发现粒子 1 自旋向上时，体系状态塌缩为 $\alpha(1)\beta(2)$，故粒子 2 必然处于\textbf{自旋向下态 $\beta(2)$}（即 $s_{2z} = -\dfrac{\hbar}{2}$）。
+\end{solution}
+
+\begin{problem}{题 6-31}{第 6 章\quad 自旋与角动量}
+电子处于自旋 $\displaystyle \hat{\vec{S}}$ 在方向 $\displaystyle \vec{n} = (\sin \theta \cos \varphi, \sin \theta \sin \varphi, \cos \theta)$ 上投影 $\displaystyle \hat{\vec{S}} \cdot \vec{n}$ 的本征态, 本征值为 $\displaystyle \hbar / 2$ .
+
+(1) 求出相应的本征函数;
+
+(2) 若在上面的态中, 自旋的 $\displaystyle x$ 分量和 $\displaystyle y$ 分量有相等的均方差, 请求出方向角 $\displaystyle \theta, \varphi$ .
+\end{problem}
+
+\begin{solution}
+(1) 算符 $\hat{\vec{S}}\cdot\vec{n} = \dfrac{\hbar}{2}\vec{\sigma}\cdot\vec{n}$ 在 $\hat{S}_z$ 表象中的矩阵表示为
+\[
+\hat{\vec{S}}\cdot\vec{n} = \dfrac{\hbar}{2}\begin{pmatrix} \cos\theta & \sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi} \\ \sin\theta\,\mathrm{e}^{\mathrm{i}\varphi} & -\cos\theta \end{pmatrix}.
+\]
+由本征方程 $(\hat{\vec{S}}\cdot\vec{n})\chi_+ = \dfrac{\hbar}{2}\chi_+$ 及归一化条件（见题 6-9），本征值为 $\dfrac{\hbar}{2}$ 的归一化本征函数为
+\[
+\boxed{\chi_+(\vec{n}) = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[8pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.}
+\]
+
+(2) 在自旋 $1/2$ 态中，有 $\hat{S}_x^2 = \hat{S}_y^2 = \dfrac{\hbar^2}{4}I$。计算 $\hat{S}_x$ 与 $\hat{S}_y$ 在态 $\chi_+(\vec{n})$ 中的平均值：
+\begin{align*}
+\langle \hat{S}_x \rangle &= \dfrac{\hbar}{2}\chi_+^\dagger(\vec{n})\sigma_x\chi_+(\vec{n}) = \dfrac{\hbar}{2}\sin\theta\cos\varphi, \\
+\langle \hat{S}_y \rangle &= \dfrac{\hbar}{2}\chi_+^\dagger(\vec{n})\sigma_y\chi_+(\vec{n}) = \dfrac{\hbar}{2}\sin\theta\sin\varphi.
+\end{align*}
+因此，自旋 $x$ 分量和 $y$ 分量的方差分别为
+\begin{align*}
+(\Delta S_x)^2 &= \langle \hat{S}_x^2 \rangle - \langle \hat{S}_x \rangle^2 = \dfrac{\hbar^2}{4}\left(1 - \sin^2\theta\cos^2\varphi\right), \\
+(\Delta S_y)^2 &= \langle \hat{S}_y^2 \rangle - \langle \hat{S}_y \rangle^2 = \dfrac{\hbar^2}{4}\left(1 - \sin^2\theta\sin^2\varphi\right).
+\end{align*}
+要求两者均方差相等，即 $(\Delta S_x)^2 = (\Delta S_y)^2$，等价于
+\[
+\sin^2\theta\cos^2\varphi = \sin^2\theta\sin^2\varphi
+\implies \sin^2\theta\cos(2\varphi) = 0.
+\]
+由此得到两组解：
+\begin{itemize}
+\item $\sin\theta = 0$，即 $\theta = 0$ 或 $\theta = \pi$（此时 $\varphi$ 任意）；
+\item $\cos(2\varphi) = 0$，即 $\varphi = \dfrac{\pi}{4}, \dfrac{3\pi}{4}, \dfrac{5\pi}{4}, \dfrac{7\pi}{4}$（即 $\varphi = \dfrac{\pi}{4} + \dfrac{k\pi}{2},\ k=0,1,2,3$，此时 $\theta \in [0, \pi]$ 任意）。
+\end{itemize}
+最终结果为
+\[
+\boxed{
+\theta = 0,\ \pi\text{（}\varphi\text{ 任意）}, \qquad \text{或} \qquad \varphi = \dfrac{\pi}{4} + \dfrac{k\pi}{2}\ (k = 0,1,2,3)\text{（}\theta\text{ 任意）}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-32}{第 6 章\quad 自旋与角动量}
+自旋 $\displaystyle s = \dfrac{1}{2}$ 的粒子具有自旋磁矩 $\displaystyle \hat{\vec{M}}_s = \gamma \hat{\vec{S}}$ , 该粒子处于磁场 $\displaystyle \vec{B} = B\vec{n}(\theta, \varphi)$ 中, $\displaystyle \vec{n}(\theta, \varphi)$ 是 $\displaystyle (\theta, \varphi)$ 方向的单位矢量. 设 $\displaystyle t = 0$ 时粒子处于自旋朝下态 $\displaystyle \left|\psi(0)\right\rangle = \left| -\right\rangle$ , 求 $\displaystyle t$ 时刻粒子仍处于该态的概率.
+\end{problem}
+
+\begin{solution}
+粒子的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B} = -\gamma B \hat{\vec{S}}\cdot\vec{n} = -\dfrac{\hbar\omega}{2}\vec{\sigma}\cdot\vec{n},
+\]
+其中 $\omega = \gamma B$，$\vec{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$。
+
+由含时薛定谔方程，任意 $t$ 时刻的态矢为
+\[
+\ket{\psi(t)} = \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar}\ket{-} = \mathrm{e}^{\mathrm{i}\frac{\omega t}{2}\vec{\sigma}\cdot\vec{n}}\ket{-}.
+\]
+因为 $(\vec{\sigma}\cdot\vec{n})^2 = I$，利用指数展开恒等式 $\mathrm{e}^{\mathrm{i}\alpha\vec{\sigma}\cdot\vec{n}} = \cos\alpha + \mathrm{i}(\vec{\sigma}\cdot\vec{n})\sin\alpha$（取 $\alpha = \dfrac{\omega t}{2}$），得
+\[
+\ket{\psi(t)} = \left[\cos\dfrac{\omega t}{2} + \mathrm{i}(\vec{\sigma}\cdot\vec{n})\sin\dfrac{\omega t}{2}\right]\ket{-}.
+\]
+在 $\sigma_z$ 表象中，$\bra{-}\vec{\sigma}\cdot\vec{n}\ket{-} = n_z = -\cos\theta$（注意 $\sigma_z\ket{-} = -\ket{-}$，$\bra{-}\sigma_x\ket{-} = \bra{-}\sigma_y\ket{-} = 0$），故 $t$ 时刻粒子仍处于 $\ket{-}$ 态的概率幅为
+\[
+\braket{-}{\psi(t)} = \cos\dfrac{\omega t}{2} - \mathrm{i}\cos\theta\sin\dfrac{\omega t}{2}.
+\]
+取模平方，得所求概率为
+\begin{align*}
+P_-(t) &= \left|\braket{-}{\psi(t)}\right|^2
+= \cos^2\dfrac{\omega t}{2} + \cos^2\theta\sin^2\dfrac{\omega t}{2} \\
+&= \cos^2\dfrac{\omega t}{2} + (1 - \sin^2\theta)\sin^2\dfrac{\omega t}{2} \\
+&= 1 - \sin^2\theta\sin^2\!\left(\dfrac{\gamma B t}{2}\right).
+\end{align*}
+最终结果为
+\[
+\boxed{P_-(t) = 1 - \sin^2\theta\sin^2\!\left(\dfrac{\gamma B t}{2}\right).}
+\]
+（检验：当 $\theta = 0$ 或 $\pi$ 时，磁场沿 $z$ 轴，初态为定态，$P_-(t) = 1$；当 $\theta = \pi/2$ 时，$P_-(t) = \cos^2(\gamma Bt/2)$。）
+\end{solution}
+
+\begin{problem}{题 6-33}{第 6 章\quad 自旋与角动量}
+求哈密顿量 $\displaystyle \hat{H} = \sigma_{1x}\sigma_{2x} + \sigma_{1y}\sigma_{2y} + a\sigma_{1z}\sigma_{2z}$ 的本征值与本征态, 其中 $\displaystyle \sigma_{1x}, \sigma_{2y}, \cdots$ 是粒子 1 与 2 的泡利矩阵的 $\displaystyle x, y$ 分量等, $\displaystyle a$ 为实数, 并讨论 $\displaystyle a = 1$ 时的特点.
+\end{problem}
+
+\begin{solution}
+将哈密顿量改写为
+\[
+\hat{H} = \sigma_{1x}\sigma_{2x} + \sigma_{1y}\sigma_{2y} + \sigma_{1z}\sigma_{2z} + (a - 1)\sigma_{1z}\sigma_{2z}
+= \vec{\sigma}_1 \cdot \vec{\sigma}_2 + (a - 1)\sigma_{1z}\sigma_{2z}.
+\]
+引入两个粒子总自旋耦合基矢：
+\begin{align*}
+\chi_{1,1} &= \alpha_1\alpha_2, &
+\chi_{1,0} &= \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 + \beta_1\alpha_2), \\
+\chi_{1,-1} &= \beta_1\beta_2, &
+\chi_{0,0} &= \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 - \beta_1\alpha_2).
+\end{align*}
+注意到：
+\begin{itemize}
+\item $\vec{\sigma}_1 \cdot \vec{\sigma}_2 = \dfrac{1}{2}(\vec{\sigma}^2 - \vec{\sigma}_1^2 - \vec{\sigma}_2^2) = 2S(S+1) - 3$，在三重态 $\chi_{1,m}$ 上本征值为 $+1$，在单态 $\chi_{0,0}$ 上本征值为 $-3$；
+\item $\sigma_{1z}\sigma_{2z}$ 在 $\chi_{1,1}, \chi_{1,-1}$ 上本征值为 $+1$，在 $\chi_{1,0}, \chi_{0,0}$ 上本征值为 $-1$。
+\end{itemize}
+因此，四个耦合基矢均为 $\hat{H}$ 的共同本征态，对应的本征值为：
+\begin{align*}
+\hat{H}\chi_{1,\pm 1} &= \bigl[1 + (a - 1)(1)\bigr]\chi_{1,\pm 1} = a\,\chi_{1,\pm 1}, \\
+\hat{H}\chi_{1,0} &= \bigl[1 + (a - 1)(-1)\bigr]\chi_{1,0} = (2 - a)\,\chi_{1,0}, \\
+\hat{H}\chi_{0,0} &= \bigl[-3 + (a - 1)(-1)\bigr]\chi_{0,0} = (-2 - a)\,\chi_{0,0}.
+\end{align*}
+综上，
+\[
+\boxed{
+\begin{aligned}
+E_{1,\pm 1} &= a \text{（2重简并）}: &\quad &\chi_{1,1} = \alpha_1\alpha_2,\ \chi_{1,-1} = \beta_1\beta_2, \\
+E_{1,0} &= 2 - a: &\quad &\chi_{1,0} = \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 + \beta_1\alpha_2), \\
+E_{0,0} &= -2 - a: &\quad &\chi_{0,0} = \dfrac{1}{\sqrt{2}}(\alpha_1\beta_2 - \beta_1\alpha_2).
+\end{aligned}
+}
+\]
+
+\textbf{当 $a = 1$ 时的特点}：此时 $\hat{H} = \vec{\sigma}_1 \cdot \vec{\sigma}_2$ 具有完全的\textbf{空间转动不变性}（各向同性海森堡交换相互作用），三重态中原本劈裂的 $m_S = 0$ 与 $m_S = \pm 1$ 能级合并简并：
+\begin{itemize}
+\item 自旋三重态（$\chi_{1,1}, \chi_{1,0}, \chi_{1,-1}$）：$E = 1$，为 \textbf{3 重简并}；
+\item 自旋单态（$\chi_{0,0}$）：$E = -3$，为\textbf{非简并}。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{题 6-34}{第 6 章\quad 自旋与角动量}
+讨论一个由电子和正电子通过库仑吸引力结合而成的类氢原子体系. 该体系在磁场 $\displaystyle \vec{B} = B\vec{e}_{z}$ 中的哈密顿量为 $\displaystyle \hat{H} = \hat{H}_{0} + A\hat{\vec{S}}_{\mathrm{e}} \cdot \hat{\vec{S}}_{\mathrm{p}} + \dfrac{eB}{mc}\left(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}}\right)$ , 式中 $\displaystyle \hat{H}_{0}$ 是电子与正电子的动能, 以及电子与正电子之间的库仑能之和, $\displaystyle \hat{\vec{S}}_{\mathrm{e}}, \hat{\vec{S}}_{\mathrm{p}}$ 分别为电子和正电子的自旋, 取 $\displaystyle A\hat{\vec{S}}_{\mathrm{e}} \cdot \hat{\vec{S}}_{\mathrm{p}} + \dfrac{eB}{mc}\left(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}}\right)$ 为微扰, 用微扰论求 $\displaystyle \hat{H}_{0}$ 由于自旋而导致的四度简并的基态 $\displaystyle (l = 0)$ 能量变化至一级修正.
+\end{problem}
+
+\begin{solution}
+取微扰算符
+\[
+\hat{H}' = A\hat{\vec{S}}_{\mathrm{e}} \cdot \hat{\vec{S}}_{\mathrm{p}} + \dfrac{eB}{mc}\left(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}}\right).
+\]
+无微扰基态（$n=1, l=0$）的空间波函数为 $\psi_{100}(\vec{r})$（归一化且与自旋无关），由于 $\hat{H}'$ 不含空间坐标，空间积分因子为 $\int |\psi_{100}(\vec{r})|^2 \dd^3 r = 1$。因此只需在 4 维自旋简并子空间中将 $\hat{H}'$ 对角化。
+
+选取总自旋耦合基矢 $\{\chi_{1,1}, \chi_{1,-1}, \chi_{1,0}, \chi_{0,0}\}$：
+\begin{align*}
+\chi_{1,1} &= \alpha_{\mathrm{e}}\alpha_{\mathrm{p}}, &
+\chi_{1,-1} &= \beta_{\mathrm{e}}\beta_{\mathrm{p}}, \\
+\chi_{1,0} &= \dfrac{1}{\sqrt{2}}(\alpha_{\mathrm{e}}\beta_{\mathrm{p}} + \beta_{\mathrm{e}}\alpha_{\mathrm{p}}), &
+\chi_{0,0} &= \dfrac{1}{\sqrt{2}}(\alpha_{\mathrm{e}}\beta_{\mathrm{p}} - \beta_{\mathrm{e}}\alpha_{\mathrm{p}}).
+\end{align*}
+记 $\omega_B = \dfrac{eB}{mc}$。由题 6-22 的结果：
+\begin{itemize}
+\item $\hat{\vec{S}}_{\mathrm{e}}\cdot\hat{\vec{S}}_{\mathrm{p}}$ 在三重态上的本征值为 $\dfrac{\hbar^2}{4}$，在单态上的本征值为 $-\dfrac{3\hbar^2}{4}$；
+\item $(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}})\chi_{1,\pm 1} = 0$，$(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}})\chi_{1,0} = \hbar\chi_{0,0}$，$(\hat{S}_{\mathrm{ez}} - \hat{S}_{\mathrm{pz}})\chi_{0,0} = \hbar\chi_{1,0}$。
+\end{itemize}
+因此在耦合基矢下，$\hat{H}'$ 的 $4\times 4$ 矩阵为分块对角阵：
+\[
+H' = \begin{pmatrix}
+\dfrac{A\hbar^2}{4} & 0 & 0 & 0 \\[8pt]
+0 & \dfrac{A\hbar^2}{4} & 0 & 0 \\[8pt]
+0 & 0 & \dfrac{A\hbar^2}{4} & \hbar\omega_B \\[8pt]
+0 & 0 & \hbar\omega_B & -\dfrac{3A\hbar^2}{4}
+\end{pmatrix}.
+\]
+前两个本征值直接读出为 $E_1^{(1)} = E_2^{(1)} = \dfrac{A\hbar^2}{4}$。后两个由右下角 $2\times 2$ 矩阵的久期方程确定：
+\[
+\left(\dfrac{A\hbar^2}{4} - E^{(1)}\right)\left(-\dfrac{3A\hbar^2}{4} - E^{(1)}\right) - \hbar^2\omega_B^2 = 0,
+\]
+解得
+\[
+E_{\pm}^{(1)} = -\dfrac{A\hbar^2}{4} \pm \sqrt{\dfrac{A^2\hbar^4}{4} + \left(\dfrac{eB\hbar}{mc}\right)^2}.
+\]
+因此，电子偶素基态能量 $E_0 = -\dfrac{me^4}{4\hbar^2}$ 至一级微扰修正后的四个能级为
+\[
+\boxed{
+\begin{aligned}
+E_{1,2} &= E_0 + \dfrac{A\hbar^2}{4} \quad \text{（2重简并）}, \\
+E_+ &= E_0 - \dfrac{A\hbar^2}{4} + \sqrt{\dfrac{A^2\hbar^4}{4} + \left(\dfrac{eB\hbar}{mc}\right)^2}, \\
+E_- &= E_0 - \dfrac{A\hbar^2}{4} - \sqrt{\dfrac{A^2\hbar^4}{4} + \left(\dfrac{eB\hbar}{mc}\right)^2}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-35}{第 6 章\quad 自旋与角动量}
+一个由三个非全同的自旋为 $\displaystyle 1/2$ 的粒子组成的体系, 其哈密顿量为 $\displaystyle \hat{H} = \dfrac{A}{\hbar^2}\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 + \dfrac{B}{\hbar^2} (\hat{\vec{S}}_1 + \hat{\vec{S}}_2) \cdot \hat{\vec{S}}_3$ , 其中 $\displaystyle \hat{\vec{S}}_1, \hat{\vec{S}}_2, \hat{\vec{S}}_3$ 分别是三个粒子的自旋算符, 求体系的能量与相应的简并度.
+\end{problem}
+
+\begin{solution}
+引入粒子 1、2 的合自旋 $\hat{\vec{S}}_{12} = \hat{\vec{S}}_1 + \hat{\vec{S}}_2$ 以及三粒子的总自旋 $\hat{\vec{S}} = \hat{\vec{S}}_{12} + \hat{\vec{S}}_3$。则
+\begin{align*}
+\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 &= \dfrac{1}{2}\left(\hat{S}_{12}^2 - \hat{S}_1^2 - \hat{S}_2^2\right), \\
+(\hat{\vec{S}}_1 + \hat{\vec{S}}_2) \cdot \hat{\vec{S}}_3 &= \hat{\vec{S}}_{12} \cdot \hat{\vec{S}}_3 = \dfrac{1}{2}\left(\hat{S}^2 - \hat{S}_{12}^2 - \hat{S}_3^2\right).
+\end{align*}
+由于 $\hat{S}_1^2, \hat{S}_2^2, \hat{S}_3^2, \hat{S}_{12}^2, \hat{S}^2, \hat{S}_z$ 构成互相对易的力学量完全集，哈密顿量在耦合表象 $\ket{s_1 s_2 (S_{12}) s_3; S, m_S}$ 中是对角的。利用 $\hat{S}_i^2 = \dfrac{3}{4}\hbar^2$ ($i=1,2,3$)，能量本征值公式为
+\[
+E(S_{12}, S) = \dfrac{A}{2}\left[S_{12}(S_{12} + 1) - \dfrac{3}{2}\right] + \dfrac{B}{2}\left[S(S + 1) - S_{12}(S_{12} + 1) - \dfrac{3}{4}\right].
+\]
+根据角动量耦合规则，$S_{12}$ 可取 $0$ 或 $1$：
+\begin{enumerate}
+\item 当 $S_{12} = 0$ 时，$S$ 只能取 $\dfrac{1}{2}$：
+\[
+E\!\left(0, \dfrac{1}{2}\right) = \dfrac{A}{2}\left(0 - \dfrac{3}{2}\right) + \dfrac{B}{2}\left(\dfrac{3}{4} - 0 - \dfrac{3}{4}\right) = -\dfrac{3}{4}A,
+\]
+简并度为 $2S + 1 = 2$。
+\item 当 $S_{12} = 1$ 时，$S$ 可取 $\dfrac{3}{2}$ 或 $\dfrac{1}{2}$：
+\begin{itemize}
+\item 对 $S = \dfrac{3}{2}$：
+\[
+E\!\left(1, \dfrac{3}{2}\right) = \dfrac{A}{2}\left(2 - \dfrac{3}{2}\right) + \dfrac{B}{2}\left(\dfrac{15}{4} - 2 - \dfrac{3}{4}\right) = \dfrac{1}{4}A + \dfrac{1}{2}B,
+\]
+简并度为 $2S + 1 = 4$。
+\item 对 $S = \dfrac{1}{2}$：
+\[
+E\!\left(1, \dfrac{1}{2}\right) = \dfrac{A}{2}\left(2 - \dfrac{3}{2}\right) + \dfrac{B}{2}\left(\dfrac{3}{4} - 2 - \dfrac{3}{4}\right) = \dfrac{1}{4}A - B,
+\]
+简并度为 $2S + 1 = 2$。
+\end{itemize}
+\end{enumerate}
+（验证：总简并度 $2 + 4 + 2 = 8 = 2^3$。）
+
+综上，体系的能量与简并度为（一般 $A \neq B$ 且 $B \neq 0$ 情形）
+\[
+\boxed{
+\begin{aligned}
+E_1 &= -\dfrac{3}{4}A &\quad &(S_{12}=0,\ S=\tfrac{1}{2},\ \text{简并度 } 2), \\
+E_2 &= \dfrac{1}{4}A + \dfrac{1}{2}B &\quad &(S_{12}=1,\ S=\tfrac{3}{2},\ \text{简并度 } 4), \\
+E_3 &= \dfrac{1}{4}A - B &\quad &(S_{12}=1,\ S=\tfrac{1}{2},\ \text{简并度 } 2).
+\end{aligned}
+}
+\]
+（注：特殊情形下会出现偶然简并，如 $B = A$ 时 $E_1 = E_3 = -\frac{3}{4}A$，简并度为 $4$；$B = 0$ 时 $E_2 = E_3 = \frac{1}{4}A$，简并度为 $6$。）
+\end{solution}
+
+\begin{problem}{题 6-36}{第 6 章\quad 自旋与角动量}
+考虑二维电子系统中存在自旋-轨道耦合, $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}_{s-o}$ , $\displaystyle \hat{H}_0$ 是二维自由电子哈密顿量: $\displaystyle \hat{H}_0 = \dfrac{\hat{\vec{p}}^{2}}{2m} = \dfrac{\hat{p}_x^2}{2m} + \dfrac{\hat{p}_y^2}{2m}$ . 电子在 $\displaystyle xy$ 平面中运动. $\displaystyle \hat{H}_{s-o}$ 表示电子自旋与轨道的耦合作用: $\displaystyle \hat{H}_{s-o} = \dfrac{\lambda}{\hbar} (\hat{p}_y \hat{\sigma}_x - \hat{p}_x \hat{\sigma}_y)$ . 假设电子波函数可表示为自旋波函数与轨道运动波函数的直积形式: $\displaystyle \psi(\vec{r}, s_z) = \psi(\vec{r}) \chi(s_z)$ .
+
+(1) 对哈密顿量 $\displaystyle \hat{H}_0$ , 求解本征值问题, 并说明对 $\displaystyle s_z = \pm \hbar / 2$ , 能量是简并的;
+
+(2) 对哈密顿量 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}_{s-o}$ , 求出本征值及相应的本征函数.
+\end{problem}
+
+\begin{solution}
+(1) 对于二维自由电子哈密顿量 $\hat{H}_0 = \dfrac{\hat{p}_x^2 + \hat{p}_y^2}{2m}$，它与 $\hat{p}_x, \hat{p}_y, \hat{S}_z$ 均对易。因此共同本征函数（按 $\delta$ 函数归一化）为平面波与自旋本征旋量的直积：
+\[
+\psi_{\vec{k}, \pm}(\vec{r}, s_z) = \dfrac{1}{2\pi}\mathrm{e}^{\mathrm{i}(k_x x + k_y y)}\chi_\pm,
+\]
+其中 $\chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$、$\chi_- = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ 分别对应 $s_z = +\dfrac{\hbar}{2}$ 与 $s_z = -\dfrac{\hbar}{2}$。代入 $\hat{H}_0\psi = E_0\psi$ 得能量本征值为
+\[
+\boxed{E_0(\vec{k}) = \dfrac{\hbar^2(k_x^2 + k_y^2)}{2m} = \dfrac{\hbar^2 k^2}{2m}.}
+\]
+由于 $\hat{H}_0$ 不含自旋算符，对同一波矢 $\vec{k} = (k_x, k_y)$，$s_z = +\dfrac{\hbar}{2}$ 与 $s_z = -\dfrac{\hbar}{2}$ 对应相同的能量 $E_0(\vec{k})$，因此能级对自旋是 \textbf{2 重简并}的（同时对固定大小 $k$ 的不同动量方向也有连续简并）。
+
+(2) 考虑总哈密顿量 $\hat{H} = \dfrac{\hat{p}_x^2 + \hat{p}_y^2}{2m} + \dfrac{\lambda}{\hbar}(\hat{p}_y\hat{\sigma}_x - \hat{p}_x\hat{\sigma}_y)$。由于 $\hat{H}$ 不含空间坐标 $x, y$，仍与动量算符 $\hat{p}_x, \hat{p}_y$ 对易，因此波函数仍可取平面波与常旋量的乘积形式：
+\[
+\psi_{\vec{k}}(\vec{r}, s_z) = \dfrac{1}{2\pi}\mathrm{e}^{\mathrm{i}(k_x x + k_y y)}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix}.
+\]
+代入定态薛定谔方程 $\hat{H}\psi_{\vec{k}} = E\psi_{\vec{k}}$，将 $\hat{p}_x, \hat{p}_y$ 换为本征值 $\hbar k_x, \hbar k_y$，得 $2\times 2$ 矩阵本征方程：
+\[
+\left[\dfrac{\hbar^2 k^2}{2m}I + \lambda\begin{pmatrix} 0 & k_y + \mathrm{i}k_x \\ k_y - \mathrm{i}k_x & 0 \end{pmatrix}\right]\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = E\begin{pmatrix} c_1 \\ c_2 \end{pmatrix}.
+\]
+令波矢极坐标为 $k_x = k\cos\varphi,\ k_y = k\sin\varphi$（$k = \sqrt{k_x^2 + k_y^2}$），则
+\[
+k_y + \mathrm{i}k_x = \mathrm{i}k(\cos\varphi - \mathrm{i}\sin\varphi) = \mathrm{i}k\mathrm{e}^{-\mathrm{i}\varphi}, \qquad
+k_y - \mathrm{i}k_x = -\mathrm{i}k\mathrm{e}^{\mathrm{i}\varphi}.
+\]
+由久期方程 $\left(\dfrac{\hbar^2 k^2}{2m} - E\right)^2 - \lambda^2 k^2 = 0$，解得两个能带本征值为
+\[
+E_\pm(\vec{k}) = \dfrac{\hbar^2 k^2}{2m} \pm \lambda k.
+\]
+（当 $k \neq 0$ 且 $\lambda \neq 0$ 时，自旋简并被解除；$k = 0$ 时仍有 2 重简并。）
+
+对应于 $E_\pm(\vec{k})$，由方程
+\[
+\mp\lambda k\, c_1 + \mathrm{i}\lambda k\mathrm{e}^{-\mathrm{i}\varphi}c_2 = 0 \implies c_2 = \mp\mathrm{i}\mathrm{e}^{\mathrm{i}\varphi}c_1,
+\]
+归一化取 $c_1 = \dfrac{1}{\sqrt{2}}$，得归一化自旋旋量 $\chi_\pm(\vec{k}) = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mp\mathrm{i}\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}$。
+
+综上，总哈密顿量的本征值与本征函数为
+\[
+\boxed{
+\begin{aligned}
+E_\pm(\vec{k}) &= \dfrac{\hbar^2 k^2}{2m} \pm \lambda k, \\
+\psi_{\vec{k}, \pm}(\vec{r}, s_z) &= \dfrac{1}{2\pi}\mathrm{e}^{\mathrm{i}(k_x x + k_y y)}\dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mp\mathrm{i}\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix},
+\end{aligned}
+}
+\]
+其中 $k = \sqrt{k_x^2 + k_y^2}$，$\mathrm{e}^{\mathrm{i}\varphi} = \dfrac{k_x + \mathrm{i}k_y}{k}$（$k \neq 0$）。
+\end{solution}
+
+\begin{problem}{题 6-37}{第 6 章\quad 自旋与角动量}
+两个自旋为 $\displaystyle 1/2$ 的非全同粒子体系. 以 $\displaystyle |+\rangle, |-\rangle$ 分别代表自旋向上与向下的两个态. 在 $\displaystyle t = 0$ 时体系波函数为 $\displaystyle \left|\psi(0)\right\rangle = \dfrac{1}{2}\left|++\right\rangle + \dfrac{1}{2}\left|+-\right\rangle + \dfrac{1}{\sqrt{2}}\left|--\right\rangle$ . 体系的哈密顿量为 $\displaystyle \hat{H} = \omega_1 \hat{S}_{1z} + \omega_2 \hat{S}_{2z}$ .
+
+(1) 求 $\displaystyle t$ 时刻波函数 $\displaystyle \left|\psi(t)\right\rangle$ ;
+
+(2) 求 $\displaystyle t$ 时刻的平均值: $\displaystyle \left\langle s_{1x}\right\rangle, \left\langle s_{1y}\right\rangle, \left\langle s_{2x}\right\rangle$ 与 $\displaystyle \left\langle s_{2y}\right\rangle$ .
+\end{problem}
+
+\begin{solution}
+(1) 哈密顿量 $\hat{H} = \omega_1 \hat{S}_{1z} + \omega_2 \hat{S}_{2z}$ 在非耦合表象 $\{\ket{++}, \ket{+-}, \ket{-+}, \ket{--}\}$ 中是对角的，其本征值分别为
+\begin{align*}
+\hat{H}\ket{++} &= \dfrac{\hbar}{2}(\omega_1 + \omega_2)\ket{++}, \\
+\hat{H}\ket{+-} &= \dfrac{\hbar}{2}(\omega_1 - \omega_2)\ket{+-}, \\
+\hat{H}\ket{--} &= -\dfrac{\hbar}{2}(\omega_1 + \omega_2)\ket{--}.
+\end{align*}
+由初始条件 $\ket{\psi(0)} = \dfrac{1}{2}\ket{++} + \dfrac{1}{2}\ket{+-} + \dfrac{1}{\sqrt{2}}\ket{--}$，经时间 $t$ 演化后波函数为
+\[
+\boxed{
+\ket{\psi(t)} = \dfrac{1}{2}\mathrm{e}^{-\mathrm{i}(\omega_1 + \omega_2)t/2}\ket{++}
++ \dfrac{1}{2}\mathrm{e}^{-\mathrm{i}(\omega_1 - \omega_2)t/2}\ket{+-}
++ \dfrac{1}{\sqrt{2}}\mathrm{e}^{\mathrm{i}(\omega_1 + \omega_2)t/2}\ket{--}.
+}
+\]
+
+(2) 分别计算各分量的平均值：
+\begin{itemize}
+\item 对于粒子 1：$\hat{S}_{1x} = \dfrac{\hbar}{2}\sigma_{1x}$、$\hat{S}_{1y} = \dfrac{\hbar}{2}\sigma_{1y}$ 会翻转粒子 1 的自旋而保持粒子 2 不变，即把 $\ket{++} \leftrightarrow \ket{-+}$、$\ket{+-} \leftrightarrow \ket{--}$。由于 $\ket{\psi(t)}$ 中不含 $\ket{-+}$ 且不同时含 $\ket{+-}$ 和 $\ket{--}$……注意 $\ket{\psi(t)}$ 中确实同时含 $\ket{+-}$ 和 $\ket{--}$，但它们的\textbf{粒子 2}自旋不同（分别是 $+$ 和 $-$）！故所有交叉项均为 $0$：
+\[
+\langle s_{1x} \rangle = 0, \qquad \langle s_{1y} \rangle = 0.
+\]
+\item 对于粒子 2：$\sigma_{2x}\ket{++} = \ket{+-},\ \sigma_{2x}\ket{+-} = \ket{++}$，因此
+\begin{align*}
+\langle s_{2x} \rangle &= \dfrac{\hbar}{2}\bra{\psi(t)}\sigma_{2x}\ket{\psi(t)} \\
+&= \dfrac{\hbar}{2}\cdot\dfrac{1}{4}\left[\mathrm{e}^{\mathrm{i}(\omega_1+\omega_2)t/2}\mathrm{e}^{-\mathrm{i}(\omega_1-\omega_2)t/2} + \mathrm{e}^{\mathrm{i}(\omega_1-\omega_2)t/2}\mathrm{e}^{-\mathrm{i}(\omega_1+\omega_2)t/2}\right] \\
+&= \dfrac{\hbar}{8}\left(\mathrm{e}^{\mathrm{i}\omega_2 t} + \mathrm{e}^{-\mathrm{i}\omega_2 t}\right) = \dfrac{\hbar}{4}\cos(\omega_2 t).
+\end{align*}
+同理，利用 $\sigma_{2y}\ket{++} = \mathrm{i}\ket{+-},\ \sigma_{2y}\ket{+-} = -\mathrm{i}\ket{++}$：
+\begin{align*}
+\langle s_{2y} \rangle &= \dfrac{\hbar}{2}\bra{\psi(t)}\sigma_{2y}\ket{\psi(t)} \\
+&= \dfrac{\hbar}{2}\cdot\dfrac{1}{4}\left[\mathrm{e}^{\mathrm{i}(\omega_1+\omega_2)t/2}(-\mathrm{i})\mathrm{e}^{-\mathrm{i}(\omega_1-\omega_2)t/2} + \mathrm{e}^{\mathrm{i}(\omega_1-\omega_2)t/2}(\mathrm{i})\mathrm{e}^{-\mathrm{i}(\omega_1+\omega_2)t/2}\right] \\
+&= \dfrac{\hbar}{8\mathrm{i}}\left(\mathrm{e}^{\mathrm{i}\omega_2 t} - \mathrm{e}^{-\mathrm{i}\omega_2 t}\right) = \dfrac{\hbar}{4}\sin(\omega_2 t).
+\end{align*}
+\end{itemize}
+最终结果为
+\[
+\boxed{\langle s_{1x} \rangle = 0, \qquad \langle s_{1y} \rangle = 0, \qquad \langle s_{2x} \rangle = \dfrac{\hbar}{4}\cos(\omega_2 t), \qquad \langle s_{2y} \rangle = \dfrac{\hbar}{4}\sin(\omega_2 t).}
+\]
+\end{solution}
+
+\begin{problem}{题 6-38}{第 6 章\quad 自旋与角动量}
+自旋均为 1/2 的两个非全同粒子构成孤立体系, 粒子间存在相互作用 $\displaystyle \alpha(\hat{S}_{1x}\hat{S}_{2x} + \hat{S}_{1y}\hat{S}_{2y} - \hat{S}_{1z}\hat{S}_{2z})$ , 其中 $\displaystyle \alpha$ 为实常数. 只考虑自旋自由度,
+
+(1) 求体系的能量本征值问题, 并讨论能量的简并度;
+
+(2) 设 $\displaystyle t = 0$ 时, 粒子 1 与 2 的自旋分别沿 $\displaystyle z$ 轴正向与 $\displaystyle x$ 轴负向, 求 $\displaystyle t > 0$ 时, 粒子 1 自旋反转的概率.
+\end{problem}
+
+\begin{solution}
+(1) 将哈密顿量改写为
+\[
+\hat{H} = \alpha\left(\hat{S}_{1x}\hat{S}_{2x} + \hat{S}_{1y}\hat{S}_{2y} - \hat{S}_{1z}\hat{S}_{2z}\right)
+= \alpha\left(\hat{\vec{S}}_1 \cdot \hat{\vec{S}}_2 - 2\hat{S}_{1z}\hat{S}_{2z}\right).
+\]
+在总自旋耦合基矢 $\{\chi_{1,1}, \chi_{1,0}, \chi_{1,-1}, \chi_{0,0}\}$ 中，利用 $\hat{\vec{S}}_1\cdot\hat{\vec{S}}_2$ 在三重态为 $+\dfrac{\hbar^2}{4}$、在单态为 $-\dfrac{3\hbar^2}{4}$，以及 $\hat{S}_{1z}\hat{S}_{2z}$ 在 $\chi_{1,\pm 1}$ 为 $+\dfrac{\hbar^2}{4}$、在 $\chi_{1,0}, \chi_{0,0}$ 为 $-\dfrac{\hbar^2}{4}$，可得：
+\begin{align*}
+\hat{H}\chi_{1,\pm 1} &= \alpha\left(\dfrac{\hbar^2}{4} - \dfrac{\hbar^2}{2}\right)\chi_{1,\pm 1} = -\dfrac{1}{4}\alpha\hbar^2\chi_{1,\pm 1}, \\
+\hat{H}\chi_{1,0} &= \alpha\left(\dfrac{\hbar^2}{4} + \dfrac{\hbar^2}{2}\right)\chi_{1,0} = +\dfrac{3}{4}\alpha\hbar^2\chi_{1,0}, \\
+\hat{H}\chi_{0,0} &= \alpha\left(-\dfrac{3\hbar^2}{4} + \dfrac{\hbar^2}{2}\right)\chi_{0,0} = -\dfrac{1}{4}\alpha\hbar^2\chi_{0,0}.
+\end{align*}
+可见 $\chi_{1,1}, \chi_{1,-1}, \chi_{0,0}$ 三个态具有相同的能量。因此能量本征值与简并度为
+\[
+\boxed{
+\begin{aligned}
+E_1 &= -\dfrac{1}{4}\alpha\hbar^2 \quad \text{（3重简并：}\chi_{1,1},\ \chi_{1,-1},\ \chi_{0,0}\text{）}, \\
+E_2 &= +\dfrac{3}{4}\alpha\hbar^2 \quad \text{（非简并：}\chi_{1,0}\text{）}.
+\end{aligned}
+}
+\]
+
+(2) 初始时刻 $t = 0$，粒子 1 处于 $\alpha_1$（$s_{1z} = +\hbar/2$），粒子 2 处于 $\ket{-}_{2x} = \dfrac{1}{\sqrt{2}}(\alpha_2 - \beta_2)$（$s_{2x} = -\hbar/2$）。体系初态为
+\[
+\ket{\psi(0)} = \dfrac{1}{\sqrt{2}}(\alpha_1\alpha_2 - \alpha_1\beta_2) = \dfrac{1}{\sqrt{2}}\chi_{1,1} - \dfrac{1}{2}\chi_{1,0} - \dfrac{1}{2}\chi_{0,0}.
+\]
+经时间 $t$ 演化后：
+\[
+\ket{\psi(t)} = \mathrm{e}^{-\mathrm{i}E_1 t/\hbar}\left(\dfrac{1}{\sqrt{2}}\chi_{1,1} - \dfrac{1}{2}\chi_{0,0}\right) - \dfrac{1}{2}\mathrm{e}^{-\mathrm{i}E_2 t/\hbar}\chi_{1,0}.
+\]
+将 $\chi_{1,0}$ 和 $\chi_{0,0}$ 展开回非耦合基矢，筛选出粒子 1 自旋反转（即含有 $\beta_1$）的项：
+\[
+\left.\ket{\psi(t)}\right|_{\beta_1} = \dfrac{1}{2\sqrt{2}}\left(\mathrm{e}^{-\mathrm{i}E_1 t/\hbar} - \mathrm{e}^{-\mathrm{i}E_2 t/\hbar}\right)\beta_1\alpha_2.
+\]
+因此，$t > 0$ 时粒子 1 自旋反转（测得 $s_{1z} = -\hbar/2$）的概率为
+\[
+P(t) = \dfrac{1}{8}\left|\mathrm{e}^{-\mathrm{i}E_1 t/\hbar} - \mathrm{e}^{-\mathrm{i}E_2 t/\hbar}\right|^2
+= \dfrac{1}{2}\sin^2\!\left(\dfrac{(E_2 - E_1)t}{2\hbar}\right)
+= \dfrac{1}{2}\sin^2\!\left(\dfrac{\alpha\hbar t}{2}\right).
+\]
+最终结果为
+\[
+\boxed{P(t) = \dfrac{1}{2}\sin^2\!\left(\dfrac{\alpha\hbar t}{2}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 6-39}{第 6 章\quad 自旋与角动量}
+磁矩为 $\displaystyle \hat{\pmb{\mu}} = -\gamma \hat{\pmb{S}}$ 的电子在恒定磁场 $\displaystyle \vec{B} = B\vec{e}_{y}$ 中运动 ( $\displaystyle \gamma, B$ 均为正实数). 初始时刻电子处于 $\displaystyle s_z = -\dfrac{\hbar}{2}$ 的态上, 求
+
+(1) $\displaystyle t > 0$ 时 $\displaystyle \hat{S}_y$ 与 $\displaystyle \hat{S}_z$ 的平均值;
+
+(2) 电子自旋 $\displaystyle x$ 分量反转周期 (由 $\displaystyle s_x = \dfrac{\hbar}{2} \to s_x = -\dfrac{\hbar}{2}$ 的时间).
+\end{problem}
+
+\begin{solution}
+电子在磁场 $\vec{B} = B\vec{e}_y$ 中的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{\mu}} \cdot \vec{B} = \gamma B \hat{S}_y = \omega_0 \hat{S}_y,
+\]
+其中拉莫尔角频率 $\omega_0 = \gamma B > 0$。
+
+(1) 由海森堡运动方程 $\dfrac{\dd\langle\hat{\vec{S}}\rangle}{\dd t} = \dfrac{1}{\mathrm{i}\hbar}\langle[\hat{\vec{S}}, \hat{H}]\rangle$，得
+\begin{align*}
+\dfrac{\dd\langle\hat{S}_x\rangle}{\dd t} &= \omega_0\langle\hat{S}_z\rangle, \\
+\dfrac{\dd\langle\hat{S}_y\rangle}{\dd t} &= 0, \\
+\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t} &= -\omega_0\langle\hat{S}_x\rangle.
+\end{align*}
+初始条件为 $t = 0$ 时处于 $s_z = -\dfrac{\hbar}{2}$ 态，即
+\[
+\langle\hat{S}_x\rangle(0) = 0, \qquad \langle\hat{S}_y\rangle(0) = 0, \qquad \langle\hat{S}_z\rangle(0) = -\dfrac{\hbar}{2}.
+\]
+立即得到 $\langle\hat{S}_y\rangle(t) = 0$。联立第一、三式消去 $\langle\hat{S}_x\rangle$ 得 $\dfrac{\dd^2\langle\hat{S}_z\rangle}{\dd t^2} + \omega_0^2\langle\hat{S}_z\rangle = 0$，结合初始条件 $\langle\hat{S}_z\rangle(0) = -\dfrac{\hbar}{2}$ 和 $\left.\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t}\right|_{t=0} = 0$，解得
+\[
+\langle\hat{S}_z\rangle(t) = -\dfrac{\hbar}{2}\cos(\gamma B t), \qquad
+\langle\hat{S}_x\rangle(t) = -\dfrac{1}{\omega_0}\dfrac{\dd\langle\hat{S}_z\rangle}{\dd t} = -\dfrac{\hbar}{2}\sin(\gamma B t).
+\]
+故 $t > 0$ 时 $\hat{S}_y$ 与 $\hat{S}_z$ 的平均值为
+\[
+\boxed{\langle\hat{S}_y\rangle(t) = 0, \qquad \langle\hat{S}_z\rangle(t) = -\dfrac{\hbar}{2}\cos(\gamma B t).}
+\]
+
+(2) 电子自旋在 $zx$ 平面内绕 $y$ 轴作匀速进动，完整进动周期为 $T = \dfrac{2\pi}{\omega_0} = \dfrac{2\pi}{\gamma B}$。因此，自旋 $x$ 分量由 $s_x = +\dfrac{\hbar}{2}$ 反转到 $s_x = -\dfrac{\hbar}{2}$ 所需的时间（半个拉莫尔进动周期）为
+\[
+\boxed{T_{1/2} = \dfrac{T}{2} = \dfrac{\pi}{\gamma B}.}
+\]
+（注：若按“完整往返周期”定义，则为 $T = \dfrac{2\pi}{\gamma B}$。）
+\end{solution}
+
+\begin{problem}{题 6-40}{第 6 章\quad 自旋与角动量}
+磁矩为 $\displaystyle \hat{\vec{M}}_s = -\gamma \hat{\vec{S}}$ 的电子在外磁场 $\displaystyle \vec{B} = B\vec{e}_{z}$ 中运动, 现加上另一外磁场 $\displaystyle \vec{B}' = B'\vec{e}_{x}$ ( $\displaystyle \gamma > 0, B, B'$ 均为实数).
+
+(1)严格求解该电子的能量本征值;
+
+(2)若将 $\displaystyle B'$ 的作用视为微扰, 求电子能量本征值至二级近似, 本征态至一级近似.
+\end{problem}
+
+\begin{solution}
+电子在总磁场 $\vec{B}_{\text{tot}} = B\vec{e}_z + B'\vec{e}_x$ 中的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B}_{\text{tot}} = \gamma\left(B\hat{S}_z + B'\hat{S}_x\right)
+= \dfrac{\gamma\hbar}{2}\begin{pmatrix} B & B' \\ B' & -B \end{pmatrix}.
+\]
+
+(1) 解久期方程 $\det\begin{pmatrix} \frac{\gamma\hbar B}{2} - E & \frac{\gamma\hbar B'}{2} \\ \frac{\gamma\hbar B'}{2} & -\frac{\gamma\hbar B}{2} - E \end{pmatrix} = 0$，即
+\[
+E^2 - \dfrac{\gamma^2\hbar^2}{4}\left(B^2 + B'^2\right) = 0,
+\]
+得严格能量本征值为
+\[
+\boxed{E_\pm = \pm\dfrac{\gamma\hbar}{2}\sqrt{B^2 + B'^2}.}
+\]
+
+(2) 设 $|B'| \ll |B|$，将 $\hat{H}$ 分解为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = \gamma B \hat{S}_z, \qquad \hat{H}' = \gamma B' \hat{S}_x.
+\]
+无微扰能量与本征态为（假设 $B \neq 0$）：
+\[
+E_+^{(0)} = +\dfrac{\gamma\hbar B}{2}, \quad \ket{+}^{(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}; \qquad
+E_-^{(0)} = -\dfrac{\gamma\hbar B}{2}, \quad \ket{-}^{(0)} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+\]
+微扰矩阵元为 $\bra{+}\hat{H}'\ket{+} = \bra{-}\hat{H}'\ket{-} = 0$，$\bra{-}\hat{H}'\ket{+} = \bra{+}\hat{H}'\ket{-} = \dfrac{\gamma\hbar B'}{2}$。
+\begin{itemize}
+\item 一级能量修正：$E_\pm^{(1)} = \bra{\pm}\hat{H}'\ket{\pm} = 0$；
+\item 二级能量修正：
+\[
+E_+^{(2)} = \dfrac{|\bra{-}\hat{H}'\ket{+}|^2}{E_+^{(0)} - E_-^{(0)}} = \dfrac{\gamma^2\hbar^2 B'^2 / 4}{\gamma\hbar B} = +\dfrac{\gamma\hbar B'^2}{4B}, \qquad
+E_-^{(2)} = -\dfrac{\gamma\hbar B'^2}{4B}.
+\]
+\item 一级本征态修正：
+\[
+\ket{+}^{(1)} = \dfrac{\bra{-}\hat{H}'\ket{+}}{E_+^{(0)} - E_-^{(0)}}\ket{-}^{(0)} = \dfrac{B'}{2B}\ket{-}^{(0)}, \qquad
+\ket{-}^{(1)} = \dfrac{\bra{+}\hat{H}'\ket{-}}{E_-^{(0)} - E_+^{(0)}}\ket{+}^{(0)} = -\dfrac{B'}{2B}\ket{+}^{(0)}.
+\]
+\end{itemize}
+因此，能量本征值至二级近似、本征态至一级近似分别为
+\[
+\boxed{
+\begin{aligned}
+E_\pm &\approx \pm\left(\dfrac{\gamma\hbar B}{2} + \dfrac{\gamma\hbar B'^2}{4B}\right), \\
+\ket{+} &\approx \begin{pmatrix} 1 \\ \dfrac{B'}{2B} \end{pmatrix}, \qquad
+\ket{-} \approx \begin{pmatrix} -\dfrac{B'}{2B} \\ 1 \end{pmatrix}.
+\end{aligned}
+}
+\]
+（检验：对严格解 $\pm\dfrac{\gamma\hbar B}{2}\sqrt{1 + (B'/B)^2}$ 作泰勒展开至 $(B'/B)^2$ 项，得 $\pm\dfrac{\gamma\hbar B}{2}\left(1 + \dfrac{B'^2}{2B^2}\right)$，与微扰结果完全一致。）
+\end{solution}
+
+\begin{problem}{题 6-41}{第 6 章\quad 自旋与角动量}
+(1)考虑自旋为 $\displaystyle 1 / 2$ 的系统. 试在 $\displaystyle \hat{S}^2, \hat{S}_z$ 表象中求算符 $\displaystyle A\hat{S}_y + B\hat{S}_z$ 的本征值及归一化的本征态, 其中 $\displaystyle \hat{S}_y, \hat{S}_z$ 是自旋角动量算符, 而 $\displaystyle A, B$ 为实常数.
+
+(2)假定此系统处于以上算符的一个本征态上, 求测量 $\displaystyle \hat{S}_y$ 得到结果为 $\displaystyle \hbar / 2$ 的概率.
+\end{problem}
+
+\begin{solution}
+(1) 在 $\hat{S}^2, \hat{S}_z$ 表象中，算符 $\hat{Q} = A\hat{S}_y + B\hat{S}_z$ 的矩阵表示为
+\[
+Q = \dfrac{\hbar}{2}\left(A\sigma_y + B\sigma_z\right) = \dfrac{\hbar}{2}\begin{pmatrix} B & -\mathrm{i}A \\ \mathrm{i}A & -B \end{pmatrix}.
+\]
+记 $C = \sqrt{A^2 + B^2}$。由久期方程 $\det(Q - \lambda I) = 0$，得
+\[
+\lambda^2 - \dfrac{\hbar^2}{4}(A^2 + B^2) = 0 \implies \lambda_\pm = \pm\dfrac{\hbar}{2}\sqrt{A^2 + B^2}.
+\]
+引入角度 $\theta \in [0, \pi]$ 满足 $\cos\theta = \dfrac{B}{C},\ \sin\theta = \dfrac{A}{C}$（假设 $C > 0$；若 $A=B=0$ 则 $\lambda=0$，任意归一化旋量均为本征态），注意到这是方向角为 $(\theta, \varphi = \pi/2)$ 的 $\vec{\sigma}\cdot\vec{n}$ 算符。由 $(Q - \lambda_\pm I)\chi_\pm = 0$，归一化本征态分别为
+\[
+\boxed{
+\begin{aligned}
+\lambda_+ &= +\dfrac{\hbar}{2}\sqrt{A^2 + B^2}, &\quad \chi_+ &= \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \mathrm{i}\sin\dfrac{\theta}{2} \end{pmatrix}, \\[8pt]
+\lambda_- &= -\dfrac{\hbar}{2}\sqrt{A^2 + B^2}, &\quad \chi_- &= \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \mathrm{i}\cos\dfrac{\theta}{2} \end{pmatrix},
+\end{aligned}
+}
+\]
+其中 $\cos\theta = \dfrac{B}{\sqrt{A^2 + B^2}},\ \sin\theta = \dfrac{A}{\sqrt{A^2 + B^2}}$。
+
+(2) $\hat{S}_y$ 本征值为 $+\dfrac{\hbar}{2}$ 的归一化本征态为 $\chi_+^{(y)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix}$。
+
+\begin{itemize}
+\item 若系统处于 $\chi_+$ 态，测得 $\hat{S}_y = +\dfrac{\hbar}{2}$ 的概率为
+\[
+P_+ = \left|\bigl(\chi_+^{(y)}\bigr)^\dagger \chi_+\right|^2
+= \dfrac{1}{2}\left|\cos\dfrac{\theta}{2} + \sin\dfrac{\theta}{2}\right|^2
+= \dfrac{1 + \sin\theta}{2}
+= \dfrac{1}{2}\left(1 + \dfrac{A}{\sqrt{A^2 + B^2}}\right).
+\]
+\item 若系统处于 $\chi_-$ 态，测得 $\hat{S}_y = +\dfrac{\hbar}{2}$ 的概率为
+\[
+P_- = \left|\bigl(\chi_+^{(y)}\bigr)^\dagger \chi_-\right|^2
+= \dfrac{1}{2}\left|-\sin\dfrac{\theta}{2} + \cos\dfrac{\theta}{2}\right|^2
+= \dfrac{1 - \sin\theta}{2}
+= \dfrac{1}{2}\left(1 - \dfrac{A}{\sqrt{A^2 + B^2}}\right).
+\]
+\end{itemize}
+综上，
+\[
+\boxed{P\!\left(\hat{S}_y = \dfrac{\hbar}{2}\right) = \dfrac{1}{2}\left(1 \pm \dfrac{A}{\sqrt{A^2 + B^2}}\right) \quad \text{（对应本征态 }\chi_\pm\text{）}.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-42}{第 6 章\quad 自旋与角动量}
+能量为 $\displaystyle E$ 的中子束沿 $\displaystyle x$ 轴入射, 在 $\displaystyle x > 0$ 区受到势场 $\displaystyle V(x) = V_0 + \omega_0\hat{S}_z$ 的作用, 其中 $\displaystyle V_0, \omega_0$ 是正实数, $\displaystyle \hat{S}_z$ 是中子自旋 $\displaystyle z$ 分量, 且 $\displaystyle 0 < \dfrac{\hbar \omega_0}{2} < V_0$ . 在 $\displaystyle x < 0$ 处, $\displaystyle V(x) = 0$ .
+
+(1) 设入射中子束中自旋 $\displaystyle z$ 分量向上和向下的中子各占一半. 求反射中子的极化度:$\displaystyle A=\dfrac{(\text{自旋向上中子数-自旋向下中子数})}{\text{中子总数}}$
+
+(2)入射中子能量为何值时,极化度最大?
+\end{problem}
+
+\begin{solution}
+在 $x > 0$ 区，势场 $V(x) = V_0 + \omega_0\hat{S}_z$ 与 $\hat{S}_z$ 对易，因此自旋向上（$s_z = +\hbar/2$）与自旋向下（$s_z = -\hbar/2$）的中子各自独立地遭遇一个一维阶梯势垒，其有效势高分别为
+\[
+V_+ = V_0 + \dfrac{\hbar\omega_0}{2}, \qquad V_- = V_0 - \dfrac{\hbar\omega_0}{2}.
+\]
+由题意 $0 < \dfrac{\hbar\omega_0}{2} < V_0$，故 $0 < V_- < V_+$。
+
+对于能量为 $E$ 的粒子入射到高度为 $V_\pm$ 的一维阶梯势，其反射系数为
+\[
+R_\pm(E) = \begin{cases}
+1, & 0 < E \le V_\pm, \\[6pt]
+\left(\dfrac{\sqrt{E} - \sqrt{E - V_\pm}}{\sqrt{E} + \sqrt{E - V_\pm}}\right)^2, & E > V_\pm.
+\end{cases}
+\]
+(1) 由于入射中子束中自旋向上与向下的粒子各占一半，反射波中两类粒子数正比于 $R_+$ 与 $R_-$，因此反射中子的极化度为
+\[
+A(E) = \dfrac{R_+(E) - R_-(E)}{R_+(E) + R_-(E)}.
+\]
+分三个能量区间讨论：
+\begin{itemize}
+\item 当 $0 < E \le V_-$ 时：$R_+ = R_- = 1$（全反射），故 $A = 0$；
+\item 当 $V_- < E \le V_+$ 时：$R_+ = 1$，$R_- = \left(\dfrac{\sqrt{E} - \sqrt{E - V_-}}{\sqrt{E} + \sqrt{E - V_-}}\right)^2$，故
+\[
+A = \dfrac{1 - R_-}{1 + R_-} = \dfrac{2\sqrt{E(E - V_-)}}{2E - V_-};
+\]
+\item 当 $E > V_+$ 时：
+\[
+A = \dfrac{\left(\dfrac{\sqrt{E} - \sqrt{E - V_+}}{\sqrt{E} + \sqrt{E - V_+}}\right)^2 - \left(\dfrac{\sqrt{E} - \sqrt{E - V_-}}{\sqrt{E} + \sqrt{E - V_-}}\right)^2}{\left(\dfrac{\sqrt{E} - \sqrt{E - V_+}}{\sqrt{E} + \sqrt{E - V_+}}\right)^2 + \left(\dfrac{\sqrt{E} - \sqrt{E - V_-}}{\sqrt{E} + \sqrt{E - V_-}}\right)^2}.
+\]
+\end{itemize}
+综上，
+\[
+\boxed{
+A(E) = \begin{cases}
+0, & 0 < E \le V_0 - \dfrac{\hbar\omega_0}{2}, \\[8pt]
+\dfrac{2\sqrt{E(E - V_-)}}{2E - V_-}, & V_0 - \dfrac{\hbar\omega_0}{2} < E \le V_0 + \dfrac{\hbar\omega_0}{2}, \\[10pt]
+\dfrac{R_+ - R_-}{R_+ + R_-}, & E > V_0 + \dfrac{\hbar\omega_0}{2},
+\end{cases}
+}
+\]
+其中 $V_\pm = V_0 \pm \dfrac{\hbar\omega_0}{2}$，$R_\pm = \left(\dfrac{\sqrt{E} - \sqrt{E - V_\pm}}{\sqrt{E} + \sqrt{E - V_\pm}}\right)^2$。
+
+(2) 在区间 $V_- < E \le V_+$ 内，$R_+(E) \equiv 1$，而 $R_-(E)$ 随 $E$ 的增大而严格单调减小，故 $A(E) = \dfrac{1 - R_-}{1 + R_-}$ 严格单调递增，在右端点 $E = V_+$ 处取得最大值：
+\[
+A(V_+) = \dfrac{2\sqrt{V_+(V_+ - V_-)}}{2V_+ - V_-} = \dfrac{2\sqrt{\hbar\omega_0\left(V_0 + \dfrac{\hbar\omega_0}{2}\right)}}{V_0 + \dfrac{3\hbar\omega_0}{2}}.
+\]
+当 $E > V_+$ 时，写 $x = \dfrac{V_+}{E} \in (0, 1)$ 及 $r = \dfrac{V_-}{V_+} \in (0, 1)$，因 $R_+$ 随 $E$ 增加下降得比 $R_-$ 更快，故 $R_-/R_+$ 单调增大，$A(E)$ 单调下降。因此，反射中子极化度在
+\[
+\boxed{E = V_+ = V_0 + \dfrac{\hbar\omega_0}{2}}
+\]
+处达到全局最大值。
+\end{solution}
+
+\begin{problem}{题 6-43}{第 6 章\quad 自旋与角动量}
+有一个自旋为 $\displaystyle 1/2$ , 磁矩为 $\displaystyle \mu$ 电荷为 0 的粒子, 置于磁场 $\displaystyle \vec{B}_0 = B_0\vec{e}_z$ 中, $\displaystyle t = 0$ 时处于自旋 “向下” 态 ( $\displaystyle \sigma_z = -1$ ), $\displaystyle t > 0$ 时再加上弱的磁场 $\displaystyle \vec{B}_1 = B_1\vec{e}_x$ . 求 $\displaystyle t > 0$ 时粒子的自旋态, 以及测得自旋 “向上” ( $\displaystyle \sigma_z = 1$ ) 的概率.
+\end{problem}
+
+\begin{solution}
+题中中性自旋 $1/2$ 粒子的自旋磁矩算符为 $\hat{\vec{M}}_s = \mu\vec{\sigma}$（其本征值为 $\pm\mu$）。在 $t > 0$ 时，总磁场为 $\vec{B} = B_0\vec{e}_z + B_1\vec{e}_x$，哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B} = -\mu\left(B_0\sigma_z + B_1\sigma_x\right) = -\hbar\left(\omega_0\sigma_z + \omega_1\sigma_x\right),
+\]
+其中 $\omega_0 = \dfrac{\mu B_0}{\hbar}$，$\omega_1 = \dfrac{\mu B_1}{\hbar}$。记有效角频率 $\Omega = \sqrt{\omega_0^2 + \omega_1^2}$ 及单位矢量 $\vec{n} = \left(\dfrac{\omega_1}{\Omega}, 0, \dfrac{\omega_0}{\Omega}\right)$，则 $\hat{H} = -\hbar\Omega\,\vec{\sigma}\cdot\vec{n}$。
+
+由初始条件 $\ket{\psi(0)} = \ket{-} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$，$t > 0$ 时的自旋态为
+\begin{align*}
+\ket{\psi(t)} &= \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar}\ket{-} = \mathrm{e}^{\mathrm{i}\Omega t\,\vec{\sigma}\cdot\vec{n}}\ket{-} \\
+&= \left[\cos(\Omega t) + \mathrm{i}\left(\dfrac{\omega_1}{\Omega}\sigma_x + \dfrac{\omega_0}{\Omega}\sigma_z\right)\sin(\Omega t)\right]\begin{pmatrix} 0 \\ 1 \end{pmatrix} \\
+&= \begin{pmatrix} \mathrm{i}\dfrac{\omega_1}{\Omega}\sin(\Omega t) \\[8pt] \cos(\Omega t) - \mathrm{i}\dfrac{\omega_0}{\Omega}\sin(\Omega t) \end{pmatrix}.
+\end{align*}
+代入 $\omega_0, \omega_1, \Omega$ 的定义，得到自旋态与测得自旋“向上”（$\sigma_z = +1$）的概率为
+\[
+\boxed{
+\begin{aligned}
+\ket{\psi(t)} &= \begin{pmatrix} \mathrm{i}\dfrac{B_1}{\sqrt{B_0^2 + B_1^2}}\sin\!\left(\dfrac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}t\right) \\[10pt] \cos\!\left(\dfrac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}t\right) - \mathrm{i}\dfrac{B_0}{\sqrt{B_0^2 + B_1^2}}\sin\!\left(\dfrac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}t\right) \end{pmatrix}, \\[10pt]
+P(\sigma_z = +1, t) &= \dfrac{B_1^2}{B_0^2 + B_1^2}\sin^2\!\left(\dfrac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}t\right).
+\end{aligned}
+}
+\]
+（当 $B_1 \ll B_0$ 时，近似有 $P(\sigma_z = +1, t) \approx \dfrac{B_1^2}{B_0^2}\sin^2\!\left(\dfrac{\mu B_0}{\hbar}t\right)$。）
+\end{solution}
+
+\begin{problem}{题 6-44}{第 6 章\quad 自旋与角动量}
+证明 $\displaystyle \sqrt{1 + \sigma_x}$ 是厄米算符, 其中 $\displaystyle \sigma_x$ 是泡利矩阵.
+\end{problem}
+
+\begin{solution}
+由于泡利矩阵 $\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ 是厄米矩阵，其特征值为 $+1$ 和 $-1$。因此，矩阵 $I + \sigma_x$ 的特征值为 $2$ 和 $0$（均为非负实数），即 $I + \sigma_x$ 是半正定厄米矩阵。
+
+\textbf{方法一（显式构造与验证）}：注意到 $\sigma_x^2 = I$，直接计算矩阵 $\hat{A} = \dfrac{1}{\sqrt{2}}(I + \sigma_x)$ 的平方：
+\[
+\hat{A}^2 = \dfrac{1}{2}(I + \sigma_x)^2 = \dfrac{1}{2}\left(I + 2\sigma_x + \sigma_x^2\right) = \dfrac{1}{2}(2I + 2\sigma_x) = I + \sigma_x.
+\]
+同时，$\hat{A}$ 的特征值为 $\dfrac{1}{\sqrt{2}}(1+1) = \sqrt{2} \ge 0$ 与 $\dfrac{1}{\sqrt{2}}(1-1) = 0 \ge 0$，故 $\hat{A}$ 正是 $I + \sigma_x$ 的（唯一半正定）算术平方根：
+\[
+\sqrt{I + \sigma_x} = \dfrac{1}{\sqrt{2}}(I + \sigma_x) = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}.
+\]
+由于 $I^\dagger = I$ 且 $\sigma_x^\dagger = \sigma_x$，立即有
+\[
+\left(\sqrt{I + \sigma_x}\right)^\dagger = \dfrac{1}{\sqrt{2}}\left(I^\dagger + \sigma_x^\dagger\right) = \dfrac{1}{\sqrt{2}}(I + \sigma_x) = \sqrt{I + \sigma_x}.
+\]
+
+\textbf{方法二（幺正对角化）}：存在幺正矩阵 $U$ 使 $I + \sigma_x = U\begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix}U^\dagger$，则
+\[
+\sqrt{I + \sigma_x} = U\begin{pmatrix} \sqrt{2} & 0 \\ 0 & 0 \end{pmatrix}U^\dagger.
+\]
+两边取厄米共轭得
+\[
+\left(\sqrt{I + \sigma_x}\right)^\dagger = \left(U^\dagger\right)^\dagger \begin{pmatrix} \sqrt{2} & 0 \\ 0 & 0 \end{pmatrix}^\dagger U^\dagger = U\begin{pmatrix} \sqrt{2} & 0 \\ 0 & 0 \end{pmatrix}U^\dagger = \sqrt{I + \sigma_x}.
+\]
+因此 $\boxed{\sqrt{1 + \sigma_x}\text{ 是厄米算符}}$，证毕。
+\end{solution}
+
+\begin{problem}{题 6-45}{第 6 章\quad 自旋与角动量}
+电子的磁矩定义为 $\displaystyle \hat{\vec{M}} = \hat{\vec{M}}_L + \hat{\vec{M}}_S = -\dfrac{e}{2\mu c}\left(\hat{\vec{L}} + 2\hat{\vec{S}}\right)$ . 计算它的 $\displaystyle z$ 分量 $\displaystyle \hat{M}_z = -\dfrac{e}{2\mu c}\left(\hat{L}_z + 2\hat{S}_z\right)$ 在 $\displaystyle \hat{L}^2, \hat{S}^2, \hat{J}^2, \hat{J}_z$ 的共同本征态 $\displaystyle \left|lsjm_j\right\rangle$ 上的平均值 $\displaystyle \left\langle M_z\right\rangle_{lsjm_j}$ , 其中 $\displaystyle m_j = j$ 的 $\displaystyle \left\langle M_z\right\rangle_{lsjj} \equiv \mu$ 用来表示电子磁矩的大小, 算出 $\displaystyle \mu$ . 将电子的磁矩的计算结果, 推广到原子磁矩. [此处提示中的态矢展开式在现有文本中缺失。]
+\end{problem}
+
+\begin{solution}
+利用总角动量 $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$，磁矩的 $z$ 分量可改写为
+\[
+\hat{M}_z = -\dfrac{e}{2\mu c}\left(\hat{L}_z + 2\hat{S}_z\right) = -\dfrac{e}{2\mu c}\left(\hat{J}_z + \hat{S}_z\right).
+\]
+在共同本征态 $\ket{l, s, j, m_j}$ 上，$\hat{J}_z$ 的平均值为 $m_j\hbar$。对于 $\hat{S}_z$ 的平均值，由角动量投影定理（维格纳-埃卡特定理对矢量算符的特例）：
+\[
+\bra{lsjm_j}\hat{\vec{S}}\ket{lsjm_j} = \dfrac{\bra{lsjm_j}\hat{\vec{S}}\cdot\hat{\vec{J}}\ket{lsjm_j}}{j(j+1)\hbar^2}\bra{lsjm_j}\hat{\vec{J}}\ket{lsjm_j}.
+\]
+（当 $j = 0$ 时，态矢球对称，$\langle \hat{M}_z \rangle = 0$。）由 $\hat{\vec{L}} = \hat{\vec{J}} - \hat{\vec{S}}$ 平方得 $\hat{L}^2 = \hat{J}^2 + \hat{S}^2 - 2\hat{\vec{S}}\cdot\hat{\vec{J}}$，因此
+\[
+\hat{\vec{S}}\cdot\hat{\vec{J}} = \dfrac{1}{2}\left(\hat{J}^2 + \hat{S}^2 - \hat{L}^2\right).
+\]
+代入 $z$ 分量，得到
+\[
+\langle \hat{S}_z \rangle_{lsjm_j} = \dfrac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}\,m_j\hbar.
+\]
+于是
+\[
+\langle \hat{L}_z + 2\hat{S}_z \rangle_{lsjm_j} = \left[1 + \dfrac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}\right]m_j\hbar \equiv g_j m_j\hbar,
+\]
+其中 $g_j = 1 + \dfrac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}$ 为朗德（Landé）$g$ 因子。
+
+记玻尔磁子 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$，则电子磁矩 $z$ 分量在 $\ket{lsjm_j}$ 上的平均值为
+\[
+\boxed{\langle M_z \rangle_{lsjm_j} = -g_j m_j \mu_{\mathrm{B}} = -\left[1 + \dfrac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}\right]m_j\mu_{\mathrm{B}}.}
+\]
+当 $m_j = j$ 时，电子磁矩（定义为 $\mu \equiv \langle M_z \rangle_{lsjj}$）为
+\[
+\boxed{\mu = -g_j j \mu_{\mathrm{B}} = -\left[j + \dfrac{j(j+1) + s(s+1) - l(l+1)}{2(j+1)}\right]\mu_{\mathrm{B}},}
+\]
+其大小 $|\mu| = g_j j \mu_{\mathrm{B}}$。对于单个电子（$s = \dfrac{1}{2}$，$j = l \pm \dfrac{1}{2}$），有
+\[
+g_j = \begin{cases}
+1 + \dfrac{1}{2l+1} = \dfrac{2l+2}{2l+1}, & j = l + \dfrac{1}{2}, \\[8pt]
+1 - \dfrac{1}{2l+1} = \dfrac{2l}{2l+1}, & j = l - \dfrac{1}{2}.
+\end{cases}
+\]
+
+\textbf{推广到原子磁矩}：在 $LS$ 耦合近似下，多电子原子的总轨道角动量 $\hat{\vec{L}} = \sum_i \hat{\vec{l}}_i$、总自旋角动量 $\hat{\vec{S}} = \sum_i \hat{\vec{s}}_i$ 与总角动量 $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ 满足相同的对易关系，原子总磁矩算符为 $\hat{\vec{M}} = -\dfrac{e}{2\mu c}(\hat{\vec{L}} + 2\hat{\vec{S}})$。因此只需将上述结果中的 $(l, s, j, m_j)$ 替换为原子的总量子数 $(L, S, J, M_J)$，即得
+\[
+\boxed{
+\begin{aligned}
+\langle M_z \rangle_{LSJM_J} &= -g_J M_J \mu_{\mathrm{B}}, \qquad \mu_{\text{原子}} = -g_J J \mu_{\mathrm{B}}, \\
+g_J &= 1 + \dfrac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-46}{第 6 章\quad 自旋与角动量}
+在电子的某个自旋态 $\displaystyle |\chi\rangle$ 中, 测量 $\displaystyle \hat{S}_z$ 得 $\displaystyle \hbar / 2$ 的概率为 1/6, 测量 $\displaystyle \hat{S}_y$ 得 $\displaystyle \hbar / 2$ 的概率为 1/3. 求该自旋态 $\displaystyle |\chi\rangle$ 和 $\displaystyle \hat{S}_x$ 的平均值.
+\end{problem}
+
+\begin{solution}
+在 $\hat{S}_z$ 表象中，将归一化自旋态 $\ket{\chi}$ 写为（忽略整体相因子，可令上分量为非负实数）：
+\[
+\ket{\chi} = \begin{pmatrix} a \\ b\,\mathrm{e}^{\mathrm{i}\delta} \end{pmatrix}, \qquad a, b \ge 0,\quad a^2 + b^2 = 1.
+\]
+由测量 $\hat{S}_z$ 得 $+\dfrac{\hbar}{2}$ 的概率为 $\dfrac{1}{6}$，得
+\[
+a^2 = \dfrac{1}{6} \implies a = \dfrac{1}{\sqrt{6}}, \qquad b = \sqrt{1 - \dfrac{1}{6}} = \sqrt{\dfrac{5}{6}}.
+\]
+$\hat{S}_y$ 本征值为 $+\dfrac{\hbar}{2}$ 的归一化本征态为 $\chi_+^{(y)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix}$。由测量 $\hat{S}_y$ 得 $+\dfrac{\hbar}{2}$ 的概率为 $\dfrac{1}{3}$，有
+\begin{align*}
+P\!\left(\hat{S}_y = \dfrac{\hbar}{2}\right) &= \left|\bigl(\chi_+^{(y)}\bigr)^\dagger \chi\right|^2
+= \dfrac{1}{2}\left|a - \mathrm{i}b\,\mathrm{e}^{\mathrm{i}\delta}\right|^2 \\
+&= \dfrac{1}{2}\left(a^2 + b^2 + 2ab\sin\delta\right) \\
+&= \dfrac{1}{2}\left(1 + \dfrac{\sqrt{5}}{3}\sin\delta\right) = \dfrac{1}{3}.
+\end{align*}
+解得
+\[
+\sin\delta = -\dfrac{1}{\sqrt{5}} \implies \cos\delta = \pm\dfrac{2}{\sqrt{5}}.
+\]
+因此存在两个满足条件的自旋态（相差整体相因子等价）：
+\[
+b\,\mathrm{e}^{\mathrm{i}\delta} = \sqrt{\dfrac{5}{6}}\left(\pm\dfrac{2}{\sqrt{5}} - \dfrac{\mathrm{i}}{\sqrt{5}}\right) = \dfrac{\pm 2 - \mathrm{i}}{\sqrt{6}},
+\]
+即
+\[
+\ket{\chi} = \dfrac{1}{\sqrt{6}}\begin{pmatrix} 1 \\ \pm 2 - \mathrm{i} \end{pmatrix}.
+\]
+（检验：归一化 $\dfrac{1}{6}(1 + 4 + 1) = 1$；$P(\hat{S}_y = \hbar/2) = \dfrac{1}{12}|1 - \mathrm{i}(\pm 2 - \mathrm{i})|^2 = \dfrac{4}{12} = \dfrac{1}{3}$。）
+
+在这两个态上，$\hat{S}_x = \dfrac{\hbar}{2}\sigma_x$ 的平均值分别为
+\[
+\langle \hat{S}_x \rangle = \dfrac{\hbar}{2}\bra{\chi}\sigma_x\ket{\chi}
+= \dfrac{\hbar}{2}\cdot\dfrac{1}{6}\left[(\pm 2 - \mathrm{i}) + (\pm 2 + \mathrm{i})\right]
+= \pm\dfrac{\hbar}{3}.
+\]
+最终结果为
+\[
+\boxed{
+\ket{\chi} = \dfrac{1}{\sqrt{6}}\begin{pmatrix} 1 \\ 2 - \mathrm{i} \end{pmatrix},\ \langle \hat{S}_x \rangle = +\dfrac{\hbar}{3};
+\qquad \text{或} \qquad
+\ket{\chi} = \dfrac{1}{\sqrt{6}}\begin{pmatrix} 1 \\ -2 - \mathrm{i} \end{pmatrix},\ \langle \hat{S}_x \rangle = -\dfrac{\hbar}{3}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-47}{第 6 章\quad 自旋与角动量}
+1/2 自旋算符可用泡利矩阵 $\displaystyle \vec{\sigma} = (\sigma_1, \sigma_2, \sigma_3)$ 表示为 $\displaystyle \hat{\vec{S}} = \hbar \vec{\sigma} / 2$ ，其中 $\displaystyle \sigma_3$ 的两个本征态为 $\displaystyle \alpha$ 与 $\displaystyle \beta$ 。
+
+(1) 求 $\displaystyle \vec{\sigma} \cdot \vec{n}$ 的本征态，其中 $\displaystyle \vec{n} = (\sin \theta \cos \varphi, \sin \theta \sin \varphi, \cos \theta)$ ；
+
+(2) 求算符 $\displaystyle \hat{U} = e^{-i\sigma_3\varphi / 2} e^{-i\sigma_2\theta / 2}$ 对 $\displaystyle \sigma_3$ 的两个本征态 $\displaystyle \alpha$ 与 $\displaystyle \beta$ 作用的结果；
+
+(3) 说明(1)和(2)题结果之间的关系及 $\displaystyle \hat{U}$ 的物理意义。
+\end{problem}
+
+\begin{solution}
+(1) 在 $\sigma_3$ 表象中，$\alpha = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$、$\beta = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$。由题 6-9 的结果，算符 $\vec{\sigma}\cdot\vec{n} = \begin{pmatrix} \cos\theta & \sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi} \\ \sin\theta\,\mathrm{e}^{\mathrm{i}\varphi} & -\cos\theta \end{pmatrix}$ 的本征值为 $\pm 1$，对应的归一化本征态分别为
+\[
+\boxed{
+\begin{aligned}
+\lambda &= +1: &\quad \chi_+(\vec{n}) &= \cos\dfrac{\theta}{2}\,\alpha + \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}\,\beta = \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}, \\
+\lambda &= -1: &\quad \chi_-(\vec{n}) &= -\sin\dfrac{\theta}{2}\,\alpha + \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}\,\beta = \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix}.
+\end{aligned}
+}
+\]
+
+(2) 利用矩阵指数恒等式 $\mathrm{e}^{-\mathrm{i}\alpha\sigma_j} = \cos\alpha - \mathrm{i}\sigma_j\sin\alpha$，将两个因子分别写出：
+\[
+\mathrm{e}^{-\mathrm{i}\sigma_3\varphi/2} = \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\varphi/2} & 0 \\ 0 & \mathrm{e}^{\mathrm{i}\varphi/2} \end{pmatrix}, \qquad
+\mathrm{e}^{-\mathrm{i}\sigma_2\theta/2} = \begin{pmatrix} \cos\dfrac{\theta}{2} & -\sin\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2} & \cos\dfrac{\theta}{2} \end{pmatrix}.
+\]
+相乘得到算符 $\hat{U}$ 的矩阵表示：
+\[
+\hat{U} = \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\varphi/2}\cos\dfrac{\theta}{2} & -\mathrm{e}^{-\mathrm{i}\varphi/2}\sin\dfrac{\theta}{2} \\[8pt] \mathrm{e}^{\mathrm{i}\varphi/2}\sin\dfrac{\theta}{2} & \mathrm{e}^{\mathrm{i}\varphi/2}\cos\dfrac{\theta}{2} \end{pmatrix}.
+\]
+将其分别作用于 $\alpha = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 与 $\beta = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得
+\[
+\boxed{
+\begin{aligned}
+\hat{U}\alpha &= \mathrm{e}^{-\mathrm{i}\varphi/2}\begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix} = \mathrm{e}^{-\mathrm{i}\varphi/2}\left(\cos\dfrac{\theta}{2}\,\alpha + \sin\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}\,\beta\right), \\
+\hat{U}\beta &= \mathrm{e}^{-\mathrm{i}\varphi/2}\begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi} \end{pmatrix} = \mathrm{e}^{-\mathrm{i}\varphi/2}\left(-\sin\dfrac{\theta}{2}\,\alpha + \cos\dfrac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\varphi}\,\beta\right).
+\end{aligned}
+}
+\]
+
+(3) \textbf{关系}：$\hat{U}\alpha = \mathrm{e}^{-\mathrm{i}\varphi/2}\chi_+(\vec{n})$，$\hat{U}\beta = \mathrm{e}^{-\mathrm{i}\varphi/2}\chi_-(\vec{n})$，即第(2)问的结果与第(1)问的本征态仅差一个无物理意义的整体相因子 $\mathrm{e}^{-\mathrm{i}\varphi/2}$，因此它们表示完全相同的量子态。
+
+\textbf{物理意义}：$\hat{U} = \mathrm{e}^{-\mathrm{i}\hat{S}_z\varphi/\hbar}\mathrm{e}^{-\mathrm{i}\hat{S}_y\theta/\hbar}$ 是自旋 $1/2$ 空间的\textbf{有限转动（幺正变换）算符}。它先将自旋态绕 $y$ 轴旋转 $\theta$ 角，再绕 $z$ 轴旋转 $\varphi$ 角，恰好把 $z$ 轴正方向的单位矢量 $\vec{e}_z$ 旋转到方向 $\vec{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$，同时满足算符变换关系
+\[
+\hat{U}\sigma_3\hat{U}^\dagger = \vec{\sigma}\cdot\vec{n},
+\]
+从而把 $\sigma_3$ 的本征态 $\alpha, \beta$ 分别映射为 $\vec{\sigma}\cdot\vec{n}$ 的本征态 $\chi_+(\vec{n}), \chi_-(\vec{n})$。
+\end{solution}
+
+\begin{problem}{题 6-48}{第 6 章\quad 自旋与角动量}
+一个质量为 $\displaystyle m$ ，无电荷但自旋为 $\displaystyle 1/2$ ，磁矩为 $\displaystyle \hat{\vec{M}}_s = -\dfrac{2\mu_0}{\hbar}\hat{\vec{S}}$ 的粒子在一维无限深势阱 $\displaystyle V(x) = \begin{cases} 0, & |x| < L \\ \infty, & |x| > L \end{cases}$ 中运动，其中 $\displaystyle \mu_0$ 和 $\displaystyle L$ 是正的常数， $\displaystyle \hat{\vec{S}}$ 为粒子的自旋算符。现考虑在 $\displaystyle x < 0$ 的半空间中有一沿 $\displaystyle z$ 方向的均匀磁场，大小为 $\displaystyle B$ ，而在 $\displaystyle x > 0$ 的半空间中有一同样大小但沿 $\displaystyle x$ 方向的均匀磁场。在弱磁场极限下用微扰论求出体系基态的能级和波函数，并指出 $\displaystyle B$ 能作为弱磁场处理的具体条件[微扰只需计算到最低阶，自旋空间的波函数在 $\displaystyle (\hat{S}^2, \hat{S}_z)$ 表象中写出]。
+\end{problem}
+
+\begin{solution}
+体系哈密顿量为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中 $\hat{H}_0 = -\dfrac{\hbar^2}{2m}\dfrac{\dd^2}{\dd x^2} + V(x)$ 为一维无限深势阱（阱宽 $2L$），磁场微扰为
+\[
+\hat{H}' = -\hat{\vec{M}}_s \cdot \vec{B}(x) = \dfrac{2\mu_0}{\hbar}\hat{\vec{S}}\cdot\vec{B}(x)
+= \begin{cases}
+\mu_0 B\,\sigma_z, & -L < x < 0, \\
+\mu_0 B\,\sigma_x, & 0 < x < L.
+\end{cases}
+\]
+无微扰基态（$n = 1$）与第一激发态（$n = 2$）的能量与空间波函数分别为
+\begin{align*}
+E_1^{(0)} &= \dfrac{\pi^2\hbar^2}{8mL^2}, &\quad \varphi_1(x) &= \dfrac{1}{\sqrt{L}}\cos\!\left(\dfrac{\pi x}{2L}\right), \\
+E_2^{(0)} &= \dfrac{4\pi^2\hbar^2}{8mL^2} = \dfrac{\pi^2\hbar^2}{2mL^2}, &\quad \varphi_2(x) &= \dfrac{1}{\sqrt{L}}\sin\!\left(\dfrac{\pi x}{L}\right).
+\end{align*}
+考虑自旋后，基态是 2 重简并的，基矢取为 $\ket{1, +} = \varphi_1(x)\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 与 $\ket{1, -} = \varphi_1(x)\begin{pmatrix} 0 \\ 1 \end{pmatrix}$。
+
+由于 $|\varphi_1(x)|^2 = \dfrac{1}{L}\cos^2\!\left(\dfrac{\pi x}{2L}\right)$ 为偶函数且在 $[-L, L]$ 上归一化，有
+\[
+\int_{-L}^{0} |\varphi_1(x)|^2\dd x = \int_{0}^{L} |\varphi_1(x)|^2\dd x = \dfrac{1}{2}.
+\]
+因此微扰 $\hat{H}'$ 在基态简并子空间中的 $2\times 2$ 矩阵为
+\[
+H' = \mu_0 B\left(\dfrac{1}{2}\sigma_z + \dfrac{1}{2}\sigma_x\right) = \dfrac{\mu_0 B}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+\]
+解久期方程 $\det(H' - E^{(1)}I) = \left(E^{(1)}\right)^2 - \dfrac{\mu_0^2 B^2}{2} = 0$，得一级能量修正为
+\[
+E_\pm^{(1)} = \pm\dfrac{\mu_0 B}{\sqrt{2}}.
+\]
+该矩阵等价于 $\dfrac{\mu_0 B}{\sqrt{2}}(\sigma_z\cos\theta + \sigma_x\sin\theta)$（其中 $\theta = \dfrac{\pi}{4},\ \varphi = 0$），其归一化本征旋量为
+\[
+\chi_+ = \begin{pmatrix} \cos\dfrac{\pi}{8} \\[6pt] \sin\dfrac{\pi}{8} \end{pmatrix}, \qquad
+\chi_- = \begin{pmatrix} -\sin\dfrac{\pi}{8} \\[6pt] \cos\dfrac{\pi}{8} \end{pmatrix}.
+\]
+（其中 $\cos\dfrac{\pi}{8} = \dfrac{\sqrt{2 + \sqrt{2}}}{2}$，$\sin\dfrac{\pi}{8} = \dfrac{\sqrt{2 - \sqrt{2}}}{2}$。）
+
+综上，在弱磁场极限下，体系基态劈裂为两个非简并能级：
+\[
+\boxed{
+\begin{aligned}
+E_+ &= \dfrac{\pi^2\hbar^2}{8mL^2} + \dfrac{\mu_0 B}{\sqrt{2}}, &\quad
+\psi_+ &= \dfrac{1}{\sqrt{L}}\cos\!\left(\dfrac{\pi x}{2L}\right)\begin{pmatrix} \cos\dfrac{\pi}{8} \\[6pt] \sin\dfrac{\pi}{8} \end{pmatrix}, \\[8pt]
+E_- &= \dfrac{\pi^2\hbar^2}{8mL^2} - \dfrac{\mu_0 B}{\sqrt{2}}, &\quad
+\psi_- &= \dfrac{1}{\sqrt{L}}\cos\!\left(\dfrac{\pi x}{2L}\right)\begin{pmatrix} -\sin\dfrac{\pi}{8} \\[6pt] \cos\dfrac{\pi}{8} \end{pmatrix}.
+\end{aligned}
+}
+\]
+
+\textbf{弱磁场条件}：一级微扰论要求磁场引起的能级修正远小于基态与第一激发态之间的能级间隔，即
+\[
+\mu_0 |B| \ll E_2^{(0)} - E_1^{(0)} = \dfrac{3\pi^2\hbar^2}{8mL^2}
+\implies \boxed{B \ll \dfrac{3\pi^2\hbar^2}{8\mu_0 m L^2}.}
+\]
+\end{solution}
+
+\begin{problem}{题 6-49}{第 6 章\quad 自旋与角动量}
+电子在磁场 $\displaystyle \vec{B} = (0, B_y, B_z)$ 中运动, $\displaystyle B_z$ 比 $\displaystyle B_y$ 小得多.
+
+(1) 只考虑自旋运动, 写出体系的哈密顿量 $\displaystyle \hat{H}$ , 求出本征能量并展开到 $\displaystyle B_z / B_y$ 的领头阶, 求出 $\displaystyle \hat{H}$ 的本征态;
+
+(2) 把 $\displaystyle B_z$ 看成微扰, 用定态微扰论计算体系的能量到 $\displaystyle B_z^2$ 阶.
+\end{problem}
+
+\begin{solution}
+电子自旋磁矩为 $\hat{\vec{M}}_s = -\dfrac{e}{\mu c}\hat{\vec{S}}$，记玻尔磁子 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$。
+
+(1) 体系的哈密顿量为
+\[
+\hat{H} = -\hat{\vec{M}}_s \cdot \vec{B} = \dfrac{e}{\mu c}\left(B_y\hat{S}_y + B_z\hat{S}_z\right) = \mu_{\mathrm{B}}\left(B_y\sigma_y + B_z\sigma_z\right) = \mu_{\mathrm{B}}\begin{pmatrix} B_z & -\mathrm{i}B_y \\ \mathrm{i}B_y & -B_z \end{pmatrix}.
+\]
+记 $B = \sqrt{B_y^2 + B_z^2}$，由久期方程 $E^2 - \mu_{\mathrm{B}}^2(B_y^2 + B_z^2) = 0$，得严格本征能量：
+\[
+E_\pm = \pm\mu_{\mathrm{B}}\sqrt{B_y^2 + B_z^2}.
+\]
+当 $|B_z| \ll |B_y|$ 时，展开到 $B_z/B_y$ 的领头非零阶（二阶）：
+\[
+E_\pm = \pm\mu_{\mathrm{B}}|B_y|\sqrt{1 + \left(\dfrac{B_z}{B_y}\right)^2}
+\approx \pm\mu_{\mathrm{B}}|B_y|\left(1 + \dfrac{B_z^2}{2B_y^2}\right).
+\]
+引入角度 $\theta \in [0, \pi]$ 满足 $\cos\theta = \dfrac{B_z}{B},\ \sin\theta = \dfrac{B_y}{B}$（设 $B_y > 0$，此时 $\varphi = \pi/2$），归一化本征态为
+\[
+\boxed{
+\begin{aligned}
+E_\pm &\approx \pm\mu_{\mathrm{B}}|B_y|\left(1 + \dfrac{B_z^2}{2B_y^2}\right), \\
+\chi_+ &= \begin{pmatrix} \cos\dfrac{\theta}{2} \\[6pt] \mathrm{i}\sin\dfrac{\theta}{2} \end{pmatrix}, \qquad
+\chi_- = \begin{pmatrix} -\sin\dfrac{\theta}{2} \\[6pt] \mathrm{i}\cos\dfrac{\theta}{2} \end{pmatrix},
+\end{aligned}
+}
+\]
+其中 $\cos\theta = \dfrac{B_z}{\sqrt{B_y^2 + B_z^2}}$，$\sin\theta = \dfrac{B_y}{\sqrt{B_y^2 + B_z^2}}$。
+
+(2) 将 $\hat{H}$ 分解为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = \mu_{\mathrm{B}} B_y \sigma_y, \qquad \hat{H}' = \mu_{\mathrm{B}} B_z \sigma_z.
+\]
+$\hat{H}_0$ 的本征值与归一化本征态分别为
+\[
+E_+^{(0)} = +\mu_{\mathrm{B}} B_y, \quad \ket{+}_y = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix}; \qquad
+E_-^{(0)} = -\mu_{\mathrm{B}} B_y, \quad \ket{-}_y = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -\mathrm{i} \end{pmatrix}.
+\]
+计算微扰矩阵元：
+\[
+\bra{\pm_y}\sigma_z\ket{\pm_y} = \dfrac{1}{2}\begin{pmatrix} 1 & \mp\mathrm{i} \end{pmatrix}\begin{pmatrix} 1 \\ \mp\mathrm{i} \end{pmatrix} = 0, \qquad
+\bra{\mp_y}\sigma_z\ket{\pm_y} = \dfrac{1}{2}\begin{pmatrix} 1 & \pm\mathrm{i} \end{pmatrix}\begin{pmatrix} 1 \\ \mp\mathrm{i} \end{pmatrix} = 1.
+\]
+因此：
+\begin{itemize}
+\item 一级能量修正：$E_\pm^{(1)} = \mu_{\mathrm{B}} B_z \bra{\pm_y}\sigma_z\ket{\pm_y} = 0$；
+\item 二级能量修正：
+\[
+E_+^{(2)} = \dfrac{|\bra{-_y}\hat{H}'\ket{+_y}|^2}{E_+^{(0)} - E_-^{(0)}} = \dfrac{\mu_{\mathrm{B}}^2 B_z^2}{2\mu_{\mathrm{B}} B_y} = +\dfrac{\mu_{\mathrm{B}} B_z^2}{2B_y}, \qquad
+E_-^{(2)} = -\dfrac{\mu_{\mathrm{B}} B_z^2}{2B_y}.
+\]
+\end{itemize}
+因此，体系能量至 $B_z^2$ 阶为
+\[
+\boxed{E_\pm \approx \pm\left(\mu_{\mathrm{B}} B_y + \dfrac{\mu_{\mathrm{B}} B_z^2}{2B_y}\right) = \pm\mu_{\mathrm{B}} B_y\left(1 + \dfrac{B_z^2}{2B_y^2}\right).}
+\]
+与第(1)问中严格解的展开式完全一致。
+\end{solution}
+
+\begin{problem}{题 6-50}{第 6 章\quad 自旋与角动量}
+氢原子处于沿 $\displaystyle z$ 轴方向的均匀电场与磁场中, 电场 $\displaystyle \pmb{E} = \varepsilon \pmb{k}$ , 磁场 $\displaystyle \pmb{B} = B\pmb{k}$ . 如果电场和磁场足够强, 以致可以忽略自旋-轨道耦合作用, 而电磁作用仍可当做微扰, 求计入电子自旋后氢原子 $\displaystyle n = 2$ 能级的分裂情况(一级近似).
+\end{problem}
+
+\begin{solution}
+忽略自旋-轨道耦合作用后，氢原子在强平行电磁场 $\vec{E} = \varepsilon\vec{k}$、$\vec{B} = B\vec{k}$ 中的微扰哈密顿量为（设 $e > 0$，电子电荷为 $-e$，玻尔磁子 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$）
+\[
+\hat{H}' = \hat{H}'_E + \hat{H}'_B = e\varepsilon z + \dfrac{eB}{2\mu c}\left(\hat{L}_z + 2\hat{S}_z\right).
+\]
+无微扰 $n = 2$ 能级 $E_2^{(0)} = -\dfrac{e^2}{8a}$ 计入自旋后是 \textbf{8 重简并}的，基矢取为 $\ket{2, l, m_l, m_s} = \psi_{2lm_l}(\vec{r})\chi_{m_s}$，其中 $(l, m_l)$ 可取 $(0,0),\ (1,0),\ (1,1),\ (1,-1)$，$m_s = \pm\dfrac{1}{2}$。
+
+注意到 $\hat{H}'_B$ 在上述基矢中已是对角的，对角元为 $\mu_{\mathrm{B}} B(m_l + 2m_s)$。同时，由于 $\hat{H}'_E = e\varepsilon z$ 与 $\hat{L}_z$、$\hat{S}_z$ 均对易，且宇称为奇，故它在 $n = 2$ 子空间内只有 $l = 0, m_l = 0$ 与 $l = 1, m_l = 0$（相同 $m_s$）之间存在非零矩阵元：
+\[
+\bra{2, 0, 0, m_s}e\varepsilon z\ket{2, 1, 0, m_s} = \bra{2, 1, 0, m_s}e\varepsilon z\ket{2, 0, 0, m_s} = -3e\varepsilon a,
+\]
+其中 $a = \dfrac{\hbar^2}{\mu e^2}$ 为玻尔半径（用氢原子波函数 $\psi_{200} = \dfrac{1}{\sqrt{32\pi a^3}}\left(2 - \dfrac{r}{a}\right)\mathrm{e}^{-r/2a}$ 和 $\psi_{210} = \dfrac{1}{\sqrt{32\pi a^3}}\dfrac{r}{a}\cos\theta\,\mathrm{e}^{-r/2a}$ 直接积分可得 $\int \psi_{200}^* r\cos\theta\,\psi_{210}\dd^3 r = -3a$）。
+
+由此，整个 $8\times 8$ 微扰矩阵分解为四个对角元和两个 $2\times 2$ 子块：
+\begin{enumerate}
+\item 对于 $m_l = 0,\ m_s = \pm\dfrac{1}{2}$ 的两个 $2\times 2$ 子空间 $\{\ket{2,0,0,m_s}, \ket{2,1,0,m_s}\}$：
+\[
+H'_{\text{sub}}(m_s) = \begin{pmatrix} 2m_s\mu_{\mathrm{B}} B & -3e\varepsilon a \\ -3e\varepsilon a & 2m_s\mu_{\mathrm{B}} B \end{pmatrix}.
+\]
+对角化后本征值为 $2m_s\mu_{\mathrm{B}} B \pm 3e\varepsilon a$（对应本征态 $\dfrac{1}{\sqrt{2}}(\ket{2,0,0,m_s} \mp \ket{2,1,0,m_s})$）。
+\item 对于 $m_l = \pm 1,\ m_s = \pm\dfrac{1}{2}$ 的四个态，$\hat{H}'_E$ 的矩阵元全为零，一级能量修正直接为 $\mu_{\mathrm{B}} B(m_l + 2m_s)$：
+\begin{itemize}
+\item $(m_l = +1,\ m_s = +\frac{1}{2})$：$E^{(1)} = +2\mu_{\mathrm{B}} B$；
+\item $(m_l = +1,\ m_s = -\frac{1}{2})$：$E^{(1)} = 0$；
+\item $(m_l = -1,\ m_s = +\frac{1}{2})$：$E^{(1)} = 0$；
+\item $(m_l = -1,\ m_s = -\frac{1}{2})$：$E^{(1)} = -2\mu_{\mathrm{B}} B$。
+\end{itemize}
+\end{enumerate}
+
+综上，氢原子 $n = 2$ 能级在一级微扰下一般分裂为 \textbf{7 个能级}（其中 1 个 2 重简并，6 个非简并）：
+\[
+\boxed{
+\begin{aligned}
+E &= E_2^{(0)} + 2\mu_{\mathrm{B}} B &\quad &\text{（非简并：}m_l=1, m_s=\tfrac{1}{2}\text{）}, \\
+E &= E_2^{(0)} &\quad &\text{（2重简并：}m_l=1, m_s=-\tfrac{1}{2};\ m_l=-1, m_s=\tfrac{1}{2}\text{）}, \\
+E &= E_2^{(0)} - 2\mu_{\mathrm{B}} B &\quad &\text{（非简并：}m_l=-1, m_s=-\tfrac{1}{2}\text{）}, \\
+E &= E_2^{(0)} + \mu_{\mathrm{B}} B \pm 3e\varepsilon a &\quad &\text{（各非简并：}m_l=0, m_s=\tfrac{1}{2}\text{）}, \\
+E &= E_2^{(0)} - \mu_{\mathrm{B}} B \pm 3e\varepsilon a &\quad &\text{（各非简并：}m_l=0, m_s=-\tfrac{1}{2}\text{）},
+\end{aligned}
+}
+\]
+其中 $\mu_{\mathrm{B}} = \dfrac{e\hbar}{2\mu c}$，$a = \dfrac{\hbar^2}{\mu e^2}$。
+\end{solution}
+
+\begin{problem}{题 6-51}{第 6 章\quad 自旋与角动量}
+已知电子某一时刻的波函数为 $\displaystyle \psi(r, t) = \psi_1(r)\chi_+(s_z) + \psi_2(r)\chi_-(s_z)$ ，其中 $\displaystyle \chi_+$ 与 $\displaystyle \chi_-$ 分别是电子自旋沿正 $\displaystyle z$ 轴与负 $\displaystyle z$ 轴的归一化波函数。试写出电子自旋沿正 $\displaystyle z$ 轴且在薄壳 $\displaystyle (r, r + dr)$ 内出现的概率 $\displaystyle P_1$ ；电子自旋沿负 $\displaystyle z$ 轴且在 $\displaystyle (\theta, \varphi)$ 方向 $\displaystyle \mathrm{d}\Omega = \sin \theta \mathrm{d}\theta \mathrm{d}\varphi$ 立体角内出现的概率 $\displaystyle P_2$ ；电子自旋沿正 $\displaystyle z$ 轴的概率 $\displaystyle P_3$ 。
+\end{problem}
+
+\begin{solution}
+在波函数的概率诠释中，$|\psi_1(\vec{r})|^2\dd^3 r$ 表示电子在位置 $\vec{r}$ 附近体积元 $\dd^3 r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\varphi$ 内且自旋沿正 $z$ 轴（$\chi_+$）出现的概率；$|\psi_2(\vec{r})|^2\dd^3 r$ 表示电子在 $\dd^3 r$ 内且自旋沿负 $z$ 轴（$\chi_-$）出现的概率（假设总波函数已归一化：$\int (|\psi_1|^2 + |\psi_2|^2)\dd^3 r = 1$）。
+
+\begin{enumerate}
+\item 电子自旋沿正 $z$ 轴且在球壳 $(r, r + \dd r)$ 内出现的概率，需对全部立体角 $\Omega$ 积分：
+\[
+\boxed{P_1 = r^2\,\dd r \int |\psi_1(\vec{r})|^2\,\dd\Omega = r^2\,\dd r \int_0^\pi \sin\theta\,\dd\theta \int_0^{2\pi} |\psi_1(r, \theta, \varphi)|^2\,\dd\varphi.}
+\]
+
+\item 电子自旋沿负 $z$ 轴且在 $(\theta, \varphi)$ 方向立体角 $\dd\Omega = \sin\theta\,\dd\theta\,\dd\varphi$ 内出现的概率，需对径向坐标 $r \in [0, \infty)$ 积分：
+\[
+\boxed{P_2 = \dd\Omega \int_0^\infty |\psi_2(r, \theta, \varphi)|^2\,r^2\,\dd r = \sin\theta\,\dd\theta\,\dd\varphi \int_0^\infty |\psi_2(r, \theta, \varphi)|^2\,r^2\,\dd r.}
+\]
+
+\item 电子自旋沿正 $z$ 轴的总概率，需对全空间体积积分：
+\[
+\boxed{P_3 = \int |\psi_1(\vec{r})|^2\,\dd^3 r = \int_0^\infty r^2\,\dd r \int_0^\pi \sin\theta\,\dd\theta \int_0^{2\pi} |\psi_1(r, \theta, \varphi)|^2\,\dd\varphi.}
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{题 6-52}{第 6 章\quad 自旋与角动量}
+一个自旋 $\displaystyle s = \dfrac{1}{2}$ 的粒子, 其哈密顿量为 $\displaystyle \hat{H} = \dfrac{\hbar\omega}{5}(3\sigma_z + 4\sigma_x)$ , 其中 $\displaystyle \omega$ 为常量, $\displaystyle \sigma_z$ 与 $\displaystyle \sigma_x$ 为泡利矩阵.
+
+(1) 求粒子的能级与相应的波函数;
+
+(2) 已知 $\displaystyle t = 0$ 时粒子的自旋沿正 $\displaystyle z$ 轴, 求 $\displaystyle t > 0$ 时粒子的波函数 $\displaystyle \left|\psi(t)\right\rangle$ , 粒子沿负 $\displaystyle z$ 轴的概率 $\displaystyle P$ , 以及能量的平均值 $\displaystyle \overline{E}$ .
+\end{problem}
+
+\begin{solution}
+(1) 将哈密顿量写为
+\[
+\hat{H} = \hbar\omega\left(\dfrac{4}{5}\sigma_x + \dfrac{3}{5}\sigma_z\right) = \dfrac{\hbar\omega}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}.
+\]
+注意到 $\vec{n} = \left(\dfrac{4}{5}, 0, \dfrac{3}{5}\right)$ 为单位矢量（$\left(\frac{4}{5}\right)^2 + \left(\frac{3}{5}\right)^2 = 1$），因此 $(\vec{\sigma}\cdot\vec{n})^2 = I$，本征值为 $\pm 1$。故粒子的能级为
+\[
+E_+ = +\hbar\omega, \qquad E_- = -\hbar\omega.
+\]
+设 $\cos\theta = \dfrac{3}{5},\ \sin\theta = \dfrac{4}{5}$，则 $\cos\dfrac{\theta}{2} = \sqrt{\dfrac{1 + 3/5}{2}} = \dfrac{2}{\sqrt{5}}$，$\sin\dfrac{\theta}{2} = \sqrt{\dfrac{1 - 3/5}{2}} = \dfrac{1}{\sqrt{5}}$。相应的归一化本征波函数为
+\[
+\boxed{
+\begin{aligned}
+E_+ &= +\hbar\omega, &\quad \chi_+ &= \dfrac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ 1 \end{pmatrix}, \\
+E_- &= -\hbar\omega, &\quad \chi_- &= \dfrac{1}{\sqrt{5}}\begin{pmatrix} -1 \\ 2 \end{pmatrix}.
+\end{aligned}
+}
+\]
+
+(2) 已知 $t = 0$ 时粒子的自旋沿正 $z$ 轴，即 $\ket{\psi(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$。将其按能量本征态展开：
+\[
+\ket{\psi(0)} = \dfrac{2}{\sqrt{5}}\chi_+ - \dfrac{1}{\sqrt{5}}\chi_-.
+\]
+因此，$t > 0$ 时粒子的波函数为
+\begin{align*}
+\ket{\psi(t)} &= \dfrac{2}{\sqrt{5}}\mathrm{e}^{-\mathrm{i}\omega t}\chi_+ - \dfrac{1}{\sqrt{5}}\mathrm{e}^{\mathrm{i}\omega t}\chi_- \\
+&= \dfrac{1}{5}\begin{pmatrix} 4\mathrm{e}^{-\mathrm{i}\omega t} + \mathrm{e}^{\mathrm{i}\omega t} \\ 2\mathrm{e}^{-\mathrm{i}\omega t} - 2\mathrm{e}^{\mathrm{i}\omega t} \end{pmatrix}
+= \begin{pmatrix} \cos(\omega t) - \dfrac{3}{5}\mathrm{i}\sin(\omega t) \\[8pt] -\dfrac{4}{5}\mathrm{i}\sin(\omega t) \end{pmatrix}.
+\end{align*}
+粒子自旋沿负 $z$ 轴的概率为下分量的模平方：
+\[
+P(t) = \left|-\dfrac{4}{5}\mathrm{i}\sin(\omega t)\right|^2 = \dfrac{16}{25}\sin^2(\omega t).
+\]
+由于哈密顿量不含时，能量的平均值守恒：
+\[
+\overline{E} = \bra{\psi(0)}\hat{H}\ket{\psi(0)} = \dfrac{\hbar\omega}{5}\begin{pmatrix} 1 & 0 \end{pmatrix}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \dfrac{3}{5}\hbar\omega.
+\]
+（检验：亦等于 $E_+\left|\frac{2}{\sqrt{5}}\right|^2 + E_-\left|\frac{-1}{\sqrt{5}}\right|^2 = \frac{4}{5}\hbar\omega - \frac{1}{5}\hbar\omega = \frac{3}{5}\hbar\omega$。）
+
+综上，
+\[
+\boxed{
+\ket{\psi(t)} = \begin{pmatrix} \cos(\omega t) - \dfrac{3}{5}\mathrm{i}\sin(\omega t) \\[6pt] -\dfrac{4}{5}\mathrm{i}\sin(\omega t) \end{pmatrix}, \qquad
+P(t) = \dfrac{16}{25}\sin^2(\omega t), \qquad
+\overline{E} = \dfrac{3}{5}\hbar\omega.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-53}{第 6 章\quad 自旋与角动量}
+(1)证明 $\displaystyle \hat{L}^2 = \vec{\sigma} \cdot \hat{\vec{L}} (\vec{\sigma} \cdot \hat{\vec{L}} +\hbar)$ , 其中 $\displaystyle \hat{\vec{L}}$ 是轨道角动量, $\displaystyle \vec{\sigma}$ 为泡利矩阵构成的矢量;
+
+(2)计算 $\displaystyle (\vec{\sigma}\cdot \hat{\vec{L}})^2$ 在 $\displaystyle \hat{L}^2,\hat{J}^2$ 与 $\displaystyle \hat{J}_z$ 的共同本征态 $\displaystyle \left|ljm_j\right\rangle$ 态上的平均值, 其中 $\displaystyle \hat{\vec{J}} = \hat{\vec{L}} +\hat{\vec{S}}$ 是总角动量, $\displaystyle \hat{\vec{S}} = \hbar \vec{\sigma} /2$ 是自旋.
+\end{problem}
+
+\begin{solution}
+(1) 对任意与泡利矩阵 $\vec{\sigma}$ 对易的两个矢量算符 $\vec{A}$ 和 $\vec{B}$，利用泡利矩阵乘法规则 $\sigma_i\sigma_j = \delta_{ij}I + \mathrm{i}\sum_k \varepsilon_{ijk}\sigma_k$，有恒等式：
+\[
+(\vec{\sigma}\cdot\vec{A})(\vec{\sigma}\cdot\vec{B}) = \vec{A}\cdot\vec{B} + \mathrm{i}\vec{\sigma}\cdot(\vec{A}\times\vec{B}).
+\]
+令 $\vec{A} = \vec{B} = \hat{\vec{L}}$。利用轨道角动量的对易关系 $[\hat{L}_i, \hat{L}_j] = \mathrm{i}\hbar\sum_k \varepsilon_{ijk}\hat{L}_k$，计算叉乘 $\hat{\vec{L}}\times\hat{\vec{L}}$ 的第 $k$ 分量：
+\[
+(\hat{\vec{L}}\times\hat{\vec{L}})_k = \sum_{i,j}\varepsilon_{kij}\hat{L}_i\hat{L}_j = \dfrac{1}{2}\sum_{i,j}\varepsilon_{kij}[\hat{L}_i, \hat{L}_j] = \dfrac{1}{2}\sum_{i,j,m}\varepsilon_{kij}\mathrm{i}\hbar\varepsilon_{ijm}\hat{L}_m = \mathrm{i}\hbar\hat{L}_k,
+\]
+即 $\hat{\vec{L}}\times\hat{\vec{L}} = \mathrm{i}\hbar\hat{\vec{L}}$。将其代入上述恒等式，得
+\[
+(\vec{\sigma}\cdot\hat{\vec{L}})^2 = \hat{L}^2 + \mathrm{i}\vec{\sigma}\cdot(\mathrm{i}\hbar\hat{\vec{L}}) = \hat{L}^2 - \hbar(\vec{\sigma}\cdot\hat{\vec{L}}).
+\]
+移项并因式分解，即证得
+\[
+\boxed{\hat{L}^2 = (\vec{\sigma}\cdot\hat{\vec{L}})^2 + \hbar(\vec{\sigma}\cdot\hat{\vec{L}}) = \vec{\sigma}\cdot\hat{\vec{L}}\bigl(\vec{\sigma}\cdot\hat{\vec{L}} + \hbar\bigr).}
+\]
+
+(2) 由总角动量 $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ 及 $\hat{\vec{S}} = \dfrac{\hbar}{2}\vec{\sigma}$，有
+\[
+\vec{\sigma}\cdot\hat{\vec{L}} = \dfrac{2}{\hbar}\hat{\vec{S}}\cdot\hat{\vec{L}} = \dfrac{1}{\hbar}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right).
+\]
+在 $\hat{L}^2, \hat{J}^2, \hat{J}_z$ 的共同本征态 $\ket{ljm_j}$ 上（$s = \dfrac{1}{2}$，$\hat{S}^2 = \dfrac{3}{4}\hbar^2$），$\vec{\sigma}\cdot\hat{\vec{L}}$ 是对角的，其本征值为
+\[
+\hbar\left[j(j+1) - l(l+1) - \dfrac{3}{4}\right] = \begin{cases}
+l\hbar, & j = l + \dfrac{1}{2}, \\[6pt]
+-(l+1)\hbar, & j = l - \dfrac{1}{2}\ (l \ge 1).
+\end{cases}
+\]
+平方后即得 $(\vec{\sigma}\cdot\hat{\vec{L}})^2$ 在 $\ket{ljm_j}$ 态上的平均值：
+\[
+\boxed{
+\langle (\vec{\sigma}\cdot\hat{\vec{L}})^2 \rangle_{ljm_j} = \begin{cases}
+l^2\hbar^2, & j = l + \dfrac{1}{2}, \\[6pt]
+(l + 1)^2\hbar^2, & j = l - \dfrac{1}{2}\ (l \ge 1).
+\end{cases}
+}
+\]
+（检验：对 $l = 0, j = \frac{1}{2}$，值为 $0$；同时代入第(1)问，两种情况均满足 $\langle(\vec{\sigma}\cdot\hat{\vec{L}})(\vec{\sigma}\cdot\hat{\vec{L}}+\hbar)\rangle = l(l+1)\hbar^2$。）
+\end{solution}
+
+\begin{problem}{题 6-54}{第 6 章\quad 自旋与角动量}
+证明如果在电子的某一态上测量自旋 $\displaystyle x$ 分量和 $\displaystyle y$ 分量的平均值均为0，则测量自旋 $\displaystyle z$ 分量时，不是 $\displaystyle \hbar /2$ ，就是- $\displaystyle \hbar /2$ ：
+\end{problem}
+
+\begin{solution}
+在 $\hat{S}_z$ 表象中，将电子的任意归一化纯自旋态表示为
+\[
+\ket{\chi} = \begin{pmatrix} a \\ b \end{pmatrix}, \qquad |a|^2 + |b|^2 = 1.
+\]
+计算 $\hat{S}_x = \dfrac{\hbar}{2}\sigma_x$ 与 $\hat{S}_y = \dfrac{\hbar}{2}\sigma_y$ 在该态上的平均值：
+\begin{align*}
+\langle \hat{S}_x \rangle &= \dfrac{\hbar}{2}\begin{pmatrix} a^* & b^* \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \dfrac{\hbar}{2}(a^* b + b^* a) = \hbar\,\mathrm{Re}(a^* b), \\
+\langle \hat{S}_y \rangle &= \dfrac{\hbar}{2}\begin{pmatrix} a^* & b^* \end{pmatrix}\begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \dfrac{\hbar}{2}(-\mathrm{i}a^* b + \mathrm{i}b^* a) = \hbar\,\mathrm{Im}(a^* b).
+\end{align*}
+由已知条件 $\langle \hat{S}_x \rangle = 0$ 且 $\langle \hat{S}_y \rangle = 0$，可得复数 $a^* b$ 的实部与虚部同时为零，即
+\[
+a^* b = 0.
+\]
+因此必有 $b = 0$ 或 $a = 0$：
+\begin{itemize}
+\item 若 $b = 0$，由归一化条件 $|a| = 1$，态矢为 $\ket{\chi} = \mathrm{e}^{\mathrm{i}\delta}\begin{pmatrix} 1 \\ 0 \end{pmatrix}$，它是 $\hat{S}_z$ 本征值为 $+\dfrac{\hbar}{2}$ 的本征态，测量 $\hat{S}_z$ 必然得到 $+\dfrac{\hbar}{2}$；
+\item 若 $a = 0$，由归一化条件 $|b| = 1$，态矢为 $\ket{\chi} = \mathrm{e}^{\mathrm{i}\delta}\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，它是 $\hat{S}_z$ 本征值为 $-\dfrac{\hbar}{2}$ 的本征态，测量 $\hat{S}_z$ 必然得到 $-\dfrac{\hbar}{2}$。
+\end{itemize}
+综上，在纯态中只要 $\langle \hat{S}_x \rangle = \langle \hat{S}_y \rangle = 0$，测量自旋 $z$ 分量时必定得到 $+\dfrac{\hbar}{2}$ 或 $-\dfrac{\hbar}{2}$ 之一。证毕。
+
+\textbf{注}：上述结论仅适用于\textbf{纯态}（满足 $\langle\sigma_x\rangle^2 + \langle\sigma_y\rangle^2 + \langle\sigma_z\rangle^2 = 1$）；对于非极化混态，同样有 $\langle\hat{S}_x\rangle = \langle\hat{S}_y\rangle = 0$，但此时 $\langle\hat{S}_z\rangle = 0$，测得 $\pm\hbar/2$ 的概率各为 $1/2$。
+\end{solution}
+
+\begin{problem}{题 6-55}{第 6 章\quad 自旋与角动量}
+自旋 $\displaystyle s = \dfrac{1}{2}$ 的核子处于三维各向同性谐振子势场 $\displaystyle V(r) = \dfrac{1}{2}\mu \omega^2 r^2$ 中, 定态波函数与能量为
+\begin{eqnarray*}
+    \psi_ {n _ {r} l m m _ {s}} &= \psi_ {n _ {r} l m} (r) \chi_ {m _ {s}} (s _ {z}) = R _ {n _ {r} l} (r) Y _ {l m} (\theta , \varphi) \chi_ {m _ {s}} (s _ {z}), E _ {N} = \left(N + \dfrac {3}{2}\right) \hbar \omega\\
+    n _ {r}, l &= 0, 1, 2, \dots , m = 0, \pm 1, \dots , \pm l, m _ {s} = \pm 1 / 2, N = 2 n _ {r} + l = 0, 1, 2, \dots
+\end{eqnarray*}
+
+(1) 指出 $\displaystyle N = 2$ 的能级 $\displaystyle E_{2}$ 的简并度；
+
+(2) 如果核子还受到 $\displaystyle \hat{H}' = -c\hat{\pmb{L}} \cdot \hat{\pmb{S}}$ ( $\displaystyle c$ 为正实数)的自旋-轨道耦合作用，讨论 $\displaystyle N = 2$ 的能级 $\displaystyle E_{2}$ 的分裂情况，并指出分裂后能级的简并度.
+\end{problem}
+
+\begin{solution}
+(1) 对于 $N = 2n_r + l = 2$，非负整数 $(n_r, l)$ 有两组可能取值：
+\begin{itemize}
+\item $n_r = 1,\ l = 0$（$2s$ 态）：磁量子数 $m$ 有 $2l + 1 = 1$ 个取值；
+\item $n_r = 0,\ l = 2$（$1d$ 态）：磁量子数 $m$ 有 $2l + 1 = 5$ 个取值。
+\end{itemize}
+故空间简并度为 $1 + 5 = 6$（与公式 $\dfrac{(N+1)(N+2)}{2} = \dfrac{3 \times 4}{2} = 6$ 一致）。再计入核子自旋 $s = \dfrac{1}{2}$ 的 $2s + 1 = 2$ 个取向（$m_s = \pm 1/2$），能级 $E_2 = \dfrac{7}{2}\hbar\omega$ 的总简并度为
+\[
+\boxed{g = 2 \times (1 + 5) = 12.}
+\]
+
+(2) 引入总角动量 $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$，自旋-轨道耦合微扰可写为
+\[
+\hat{H}' = -c\hat{\vec{L}}\cdot\hat{\vec{S}} = -\dfrac{c}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right).
+\]
+在耦合表象 $\ket{n_r, l, s, j, m_j}$ 中，$\hat{H}'$ 是对角的，其一级能量修正为
+\[
+\Delta E_{lj} = -\dfrac{c\hbar^2}{2}\left[j(j+1) - l(l+1) - \dfrac{3}{4}\right] =
+\begin{cases}
+-\dfrac{c\hbar^2}{2}l, & j = l + \dfrac{1}{2}, \\[8pt]
++\dfrac{c\hbar^2}{2}(l + 1), & j = l - \dfrac{1}{2}\ (l \ge 1).
+\end{cases}
+\]
+对 $N = 2$ 的两个轨道角动量态分别讨论：
+\begin{itemize}
+\item $n_r = 1,\ l = 0$：总角动量只能为 $j = \dfrac{1}{2}$（$2s_{1/2}$ 态），能量修正 $\Delta E = 0$，能量为
+\[
+E = \dfrac{7}{2}\hbar\omega, \qquad \text{简并度 } 2j + 1 = 2.
+\]
+\item $n_r = 0,\ l = 2$：总角动量可为 $j = \dfrac{5}{2}$（$1d_{5/2}$ 态）和 $j = \dfrac{3}{2}$（$1d_{3/2}$ 态）：
+  \begin{itemize}
+  \item $j = \dfrac{5}{2}$：$\Delta E = -\dfrac{c\hbar^2}{2}(2) = -c\hbar^2$，能量为
+  \[
+  E = \dfrac{7}{2}\hbar\omega - c\hbar^2, \qquad \text{简并度 } 2j + 1 = 6;
+  \]
+  \item $j = \dfrac{3}{2}$：$\Delta E = +\dfrac{c\hbar^2}{2}(3) = +\dfrac{3}{2}c\hbar^2$，能量为
+  \[
+  E = \dfrac{7}{2}\hbar\omega + \dfrac{3}{2}c\hbar^2, \qquad \text{简并度 } 2j + 1 = 4.
+  \]
+  \end{itemize}
+\end{itemize}
+（检查总简并度：$2 + 6 + 4 = 12$。）
+
+综上，由于 $c > 0$，$E_2$ 分裂为 3 个能级，按能量由低到高依次为：
+\[
+\boxed{
+\begin{aligned}
+E(1d_{5/2}) &= \dfrac{7}{2}\hbar\omega - c\hbar^2 &\quad &\text{（简并度为 } 6\text{）}, \\
+E(2s_{1/2}) &= \dfrac{7}{2}\hbar\omega &\quad &\text{（简并度为 } 2\text{）}, \\
+E(1d_{3/2}) &= \dfrac{7}{2}\hbar\omega + \dfrac{3}{2}c\hbar^2 &\quad &\text{（简并度为 } 4\text{）}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 6-56}{第 6 章\quad 自旋与角动量}
+质量为 $\displaystyle m$ ，能量 $\displaystyle E > 0$ ，自旋向上(沿 $\displaystyle z$ 轴方向)的电子沿 $\displaystyle x$ 轴从 $\displaystyle -\infty$ 向右运动，在 $\displaystyle x = 0$ 处被位势 $\displaystyle V(x, \sigma)$ 散射， $\displaystyle V(x, \sigma) = -A\delta(x)(\sigma_{+} + \sigma_{-})$ ，其中 $\displaystyle \sigma_{+}$ 与 $\displaystyle \sigma_{-}$ 为电子自旋的升降算符， $\displaystyle A > 0$ 。求散射后电子具有自旋向下(沿 $\displaystyle z$ 轴反方向)的反射份额。
+\end{problem}
+
+\begin{solution}
+沿用本章题 6-13 的标准定义 $\sigma_\pm = \sigma_x \pm \mathrm{i}\sigma_y$，则 $\sigma_+ + \sigma_- = 2\sigma_x$，散射势为
+\[
+V(x, \sigma) = -2A\delta(x)\sigma_x.
+\]
+由于势场只含 $\sigma_x$，在 $\sigma_x$ 的两个归一化本征态
+\[
+\chi_+^{(x)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}\ (\sigma_x = +1), \qquad
+\chi_-^{(x)} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\ (\sigma_x = -1)
+\]
+中，散射方程完全解耦为两个独立的一维 $\delta$ 势散射问题：
+\[
+V_+(x) = -2A\delta(x), \qquad V_-(x) = +2A\delta(x).
+\]
+
+对一般的一维 $\delta$ 势 $V(x) = g\delta(x)$，设入射波矢 $k = \dfrac{\sqrt{2mE}}{\hbar} > 0$，波函数形式为
+\[
+\psi(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}kx} + r\mathrm{e}^{-\mathrm{i}kx}, & x < 0, \\
+t\mathrm{e}^{\mathrm{i}kx}, & x > 0.
+\end{cases}
+\]
+由 $x = 0$ 处波函数连续条件及一阶导数跃变条件：
+\begin{align*}
+1 + r &= t, \\
+-\dfrac{\hbar^2}{2m}\bigl[\psi'(0^+) - \psi'(0^-)\bigr] + g\psi(0) &= 0 \implies -\dfrac{\mathrm{i}\hbar^2 k}{2m}(t - 1 + r) + g(1 + r) = 0.
+\end{align*}
+消去 $t = 1 + r$ 得 $\dfrac{\mathrm{i}\hbar^2 k}{m}r = g(1 + r)$，记无量纲参数 $\gamma = \dfrac{mg}{\hbar^2 k}$，解得反射振幅为
+\[
+r = \dfrac{-\mathrm{i}\gamma}{1 + \mathrm{i}\gamma}.
+\]
+
+令 $\beta = \dfrac{2mA}{\hbar^2 k} = \dfrac{A}{\hbar}\sqrt{\dfrac{2m}{E}} > 0$。对应两个自旋通道 $g_\pm = \mp 2A$（即 $\gamma_\pm = \mp\beta$），其反射振幅分别为
+\[
+r_+ = \dfrac{\mathrm{i}\beta}{1 - \mathrm{i}\beta}, \qquad r_- = \dfrac{-\mathrm{i}\beta}{1 + \mathrm{i}\beta}.
+\]
+
+入射电子自旋沿 $z$ 轴向上，可按 $\sigma_x$ 本征态展开为 $\chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \dfrac{1}{\sqrt{2}}\bigl(\chi_+^{(x)} + \chi_-^{(x)}\bigr)$。因此，反射波的自旋态与波函数为
+\begin{align*}
+\psi_r(x) &= \dfrac{1}{\sqrt{2}}\left(r_+\chi_+^{(x)} + r_-\chi_-^{(x)}\right)\mathrm{e}^{-\mathrm{i}kx} \\
+&= \dfrac{1}{2}\left[(r_+ + r_-)\chi_+ + (r_+ - r_-)\chi_-\right]\mathrm{e}^{-\mathrm{i}kx}.
+\end{align*}
+其中自旋向下（$\chi_-$）分量的反射振幅为
+\[
+r_\downarrow = \dfrac{1}{2}(r_+ - r_-) = \dfrac{1}{2}\left(\dfrac{\mathrm{i}\beta}{1 - \mathrm{i}\beta} + \dfrac{\mathrm{i}\beta}{1 + \mathrm{i}\beta}\right) = \dfrac{\mathrm{i}\beta}{1 + \beta^2}.
+\]
+取模平方并代入 $\beta = \dfrac{A}{\hbar}\sqrt{\dfrac{2m}{E}}$，即得散射后电子具有自旋向下的反射份额为
+\[
+R_\downarrow = |r_\downarrow|^2 = \dfrac{\beta^2}{(1 + \beta^2)^2} = \dfrac{2mA^2 \hbar^2 E}{\left(\hbar^2 E + 2mA^2\right)^2}.
+\]
+最终结果为
+\[
+\boxed{R_\downarrow = \dfrac{2mA^2 \hbar^2 E}{\left(\hbar^2 E + 2mA^2\right)^2}.}
+\]
+
+\textbf{注}：若采用另一常见约定 $\sigma_\pm = \dfrac{1}{2}(\sigma_x \pm \mathrm{i}\sigma_y)$，则 $\sigma_+ + \sigma_- = \sigma_x$，只需将上式中的 $2A$ 换为 $A$，即得 $R_\downarrow = \dfrac{mA^2\hbar^2 E / 2}{(\hbar^2 E + mA^2/2)^2}$。
+\end{solution}

@@ -1,0 +1,999 @@
+\bookchapter{3}{表象理论}
+
+\begin{problem}{题 3-1}{第 3 章\quad 表象理论}
+在 $\displaystyle p$ 表象求解 $\displaystyle \delta$ 势阱 $\displaystyle V(x) = -\gamma \delta (x)$ 中的定态能量和波函数 $\displaystyle (\gamma > 0)$ .
+\end{problem}
+
+\begin{solution}
+在动量表象中，坐标表象与动量表象波函数的关系为
+\[
+\psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\varphi(p)\mathrm{e}^{\mathrm{i}px/\hbar}\,\dd p, \qquad
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x.
+\]
+势能算符在动量表象中的作用为
+\[
+\langle p\vert V(\hat{x})\vert\varphi\rangle
+= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\mathrm{e}^{-\mathrm{i}px/\hbar}[-\gamma\delta(x)]\psi(x)\,\dd x
+= -\frac{\gamma}{\sqrt{2\pi\hbar}}\psi(0)
+= -\frac{\gamma}{2\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p'.
+\]
+因此，动量表象中的定态薛定谔方程为积分方程：
+\[
+\frac{p^2}{2\mu}\varphi(p) - \frac{\gamma}{2\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p' = E\varphi(p).
+\]
+考虑束缚态 $E < 0$，令
+\[
+k = \frac{\sqrt{-2\mu E}}{\hbar} > 0, \qquad E = -\frac{\hbar^2 k^2}{2\mu},
+\]
+以及常数 $C = \dfrac{\mu\gamma}{\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p'$。上述方程可改写为
+\[
+(p^2 + \hbar^2 k^2)\varphi(p) = C \implies \varphi(p) = \frac{C}{p^2 + \hbar^2 k^2}.
+\]
+（若 $C = 0$，则得到平凡解 $\varphi(p) \equiv 0$，故必有 $C \neq 0$。）将 $\varphi(p)$ 代回 $C$ 的定义式，得
+\[
+C = \frac{\mu\gamma}{\pi\hbar}\int_{-\infty}^{\infty}\frac{C}{p'^2 + \hbar^2 k^2}\,\dd p'
+= \frac{\mu\gamma C}{\pi\hbar}\cdot\frac{\pi}{\hbar k}
+= \frac{\mu\gamma}{\hbar^2 k}C.
+\]
+消去非零常数 $C$，得
+\[
+k = \frac{\mu\gamma}{\hbar^2}.
+\]
+于是束缚态能量为（唯一）
+\[
+\boxed{E = -\frac{\hbar^2 k^2}{2\mu} = -\frac{\mu\gamma^2}{2\hbar^2}.}
+\]
+由归一化条件 $\int_{-\infty}^{\infty}|\varphi(p)|^2\,\dd p = 1$，利用积分
+\[
+\int_{-\infty}^{\infty}\frac{\dd p}{(p^2 + \hbar^2 k^2)^2}
+= \frac{1}{\hbar^3 k^3}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,\dd\theta
+= \frac{\pi}{2\hbar^3 k^3}
+\]
+（其中作了代换 $p = \hbar k\tan\theta$），可得
+\[
+|C|^2\frac{\pi}{2\hbar^3 k^3} = 1 \implies C = \sqrt{\frac{2\hbar^3 k^3}{\pi}}
+\]
+（取实正相位）。因此，动量表象中归一化的束缚态波函数为
+\[
+\boxed{\varphi(p) = \sqrt{\frac{2\hbar^3 k^3}{\pi}}\,\frac{1}{p^2 + \hbar^2 k^2}, \qquad k = \frac{\mu\gamma}{\hbar^2}.}
+\]
+\textbf{注}：对于 $E > 0$ 的散射态（连续谱），方程变为 $(p^2 - p_0^2)\varphi(p) = C$（$p_0 = \sqrt{2\mu E}$），其广义解为 $\varphi(p) = \delta(p \mp p_0) + \dfrac{C}{\mathrm{P}(p^2-p_0^2)} + \cdots$，对应任意 $E > 0$ 的连续能谱。本题重点考察唯一束缚态解。
+\end{solution}
+
+\begin{problem}{题 3-2}{第 3 章\quad 表象理论}
+已知在 $\displaystyle \delta$ 势阱 $\displaystyle V(x) = -\gamma \delta (x)$ 中的定态归一化波函数（ $\displaystyle p$ 表象）为 $\displaystyle \varphi(p) = \dfrac{A}{p^2 + \hbar^2 k^2}, A = \sqrt{\dfrac{2\hbar^3 k^3}{\pi}}, k = \dfrac{\mu\gamma}{\hbar^2}$ ，试计算 $\displaystyle \Delta x \Delta p$ ，验证测不准关系。
+\end{problem}
+
+\begin{solution}
+由波函数 $\varphi(p) = \dfrac{A}{p^2 + \hbar^2 k^2}$ 是 $p$ 的实偶函数，可知
+\[
+\overline{p} = \int_{-\infty}^{\infty} p\,|\varphi(p)|^2\,\dd p = 0.
+\]
+计算 $\overline{p^2}$，作代换 $p = \hbar k\tan\theta$：
+\begin{align*}
+\overline{p^2} &= A^2 \int_{-\infty}^{\infty}\frac{p^2}{(p^2 + \hbar^2 k^2)^2}\,\dd p
+= \frac{A^2}{\hbar k}\int_{-\pi/2}^{\pi/2}\sin^2\theta\,\dd\theta \\
+&= \frac{2\hbar^3 k^3}{\pi}\cdot\frac{1}{\hbar k}\cdot\frac{\pi}{2}
+= \hbar^2 k^2.
+\end{align*}
+因此，动量的不确定度为
+\[
+\Delta p = \sqrt{\overline{p^2} - (\overline{p})^2} = \hbar k.
+\]
+在动量表象中，坐标算符为 $\hat{x} = \mathrm{i}\hbar\dfrac{\dd}{\dd p}$。由于 $\varphi(p)$ 为偶函数，$\dfrac{\dd\varphi}{\dd p}$ 为奇函数，故
+\[
+\overline{x} = \mathrm{i}\hbar\int_{-\infty}^{\infty}\varphi^*(p)\frac{\dd\varphi}{\dd p}\,\dd p = 0.
+\]
+对 $\varphi(p)$ 求导得
+\[
+\frac{\dd\varphi}{\dd p} = -\frac{2Ap}{(p^2 + \hbar^2 k^2)^2}.
+\]
+利用 $\hat{x}$ 的厄米性，计算 $\overline{x^2}$：
+\begin{align*}
+\overline{x^2} &= \int_{-\infty}^{\infty}\varphi^*(p)\left(-\hbar^2\frac{\dd^2\varphi}{\dd p^2}\right)\dd p
+= \hbar^2\int_{-\infty}^{\infty}\left|\frac{\dd\varphi}{\dd p}\right|^2\dd p \\
+&= 4\hbar^2 A^2\int_{-\infty}^{\infty}\frac{p^2}{(p^2 + \hbar^2 k^2)^4}\,\dd p.
+\end{align*}
+同样作代换 $p = \hbar k\tan\theta$，则
+\begin{align*}
+\int_{-\infty}^{\infty}\frac{p^2}{(p^2 + \hbar^2 k^2)^4}\,\dd p
+&= \frac{1}{\hbar^5 k^5}\int_{-\pi/2}^{\pi/2}\sin^2\theta\cos^4\theta\,\dd\theta \\
+&= \frac{1}{8\hbar^5 k^5}\int_{-\pi/2}^{\pi/2}\sin^2(2\theta)(1 + \cos 2\theta)\,\dd\theta \\
+&= \frac{1}{8\hbar^5 k^5}\cdot\frac{\pi}{2}
+= \frac{\pi}{16\hbar^5 k^5}.
+\end{align*}
+代入得
+\[
+\overline{x^2} = 4\hbar^2\cdot\frac{2\hbar^3 k^3}{\pi}\cdot\frac{\pi}{16\hbar^5 k^5} = \frac{1}{2k^2},
+\]
+故坐标的不确定度为
+\[
+\Delta x = \sqrt{\overline{x^2} - (\overline{x})^2} = \frac{1}{\sqrt{2}k}.
+\]
+因此，
+\[
+\boxed{\Delta x\,\Delta p = \frac{1}{\sqrt{2}k}\cdot\hbar k = \frac{\hbar}{\sqrt{2}} > \frac{\hbar}{2},}
+\]
+满足海森堡测不准关系。
+\end{solution}
+
+\begin{problem}{题 3-3}{第 3 章\quad 表象理论}
+在 p 表象计算一维谐振子定态能量和波函数.
+\end{problem}
+
+\begin{solution}
+一维谐振子的哈密顿算符为
+\[
+\hat{H} = \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu\omega^2\hat{x}^2.
+\]
+在动量表象中，$\hat{p} = p$，$\hat{x} = \mathrm{i}\hbar\dfrac{\dd}{\dd p}$，故定态薛定谔方程为
+\[
+-\frac{1}{2}\mu\omega^2\hbar^2\frac{\dd^2\varphi(p)}{\dd p^2} + \frac{p^2}{2\mu}\varphi(p) = E\varphi(p).
+\]
+引入无量纲变量与参数
+\[
+\eta = \frac{p}{\sqrt{\mu\omega\hbar}}, \qquad \lambda = \frac{2E}{\hbar\omega},
+\]
+则方程化为
+\[
+\frac{\dd^2\varphi}{\dd\eta^2} + (\lambda - \eta^2)\varphi = 0.
+\]
+这与坐标表象中的一维谐振子定态方程在形式上完全相同。要求波函数在 $\eta \to \pm\infty$ 时满足平方可积的边界条件，令 $\varphi(\eta) = H(\eta)\mathrm{e}^{-\eta^2/2}$，代入得厄米微分方程：
+\[
+H''(\eta) - 2\eta H'(\eta) + (\lambda - 1)H(\eta) = 0.
+\]
+级数解法要求截断成多项式，即 $\lambda - 1 = 2n$（$n = 0, 1, 2, \dots$），解为厄米多项式 $H_n(\eta)$。由此得定态能量本征值：
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega, \qquad n = 0, 1, 2, \dots}
+\]
+由归一化条件
+\[
+\int_{-\infty}^{\infty}|\varphi_n(p)|^2\,\dd p = \sqrt{\mu\omega\hbar}\int_{-\infty}^{\infty}|C_n|^2 H_n^2(\eta)\mathrm{e}^{-\eta^2}\,\dd\eta = |C_n|^2\sqrt{\pi\mu\omega\hbar}\,2^n n! = 1,
+\]
+可得归一化常数 $C_n = \dfrac{1}{(\pi\mu\omega\hbar)^{1/4}\sqrt{2^n n!}}$。因此，动量表象中归一化的定态波函数为
+\[
+\boxed{\varphi_n(p) = \frac{1}{(\pi\mu\omega\hbar)^{1/4}\sqrt{2^n n!}}\,H_n\!\left(\frac{p}{\sqrt{\mu\omega\hbar}}\right)\exp\!\left(-\frac{p^2}{2\mu\omega\hbar}\right), \qquad n = 0, 1, 2, \dots}
+\]
+\textbf{注}：若由坐标表象的实波函数 $\psi_n(x)$ 作傅里叶变换得到动量表象波函数，则会附带一个整体常数相位因子 $(-\mathrm{i})^n$，不影响任何物理测量结果。
+\end{solution}
+
+\begin{problem}{题 3-4}{第 3 章\quad 表象理论}
+质量为 $\displaystyle \mu$ 的粒子在均匀力场 $\displaystyle f(x) = -F(F > 0)$ 中运动, 运动的范围限制在 $\displaystyle x > 0$ . 给出动量表象中的定态方程, 并求出定态波函数 $\displaystyle \varphi(p)$ .
+\end{problem}
+
+\begin{solution}
+在均匀力场 $f(x) = -F$（$F > 0$）中，且粒子限制在 $x > 0$ 的半空间内，势能函数为
+\[
+V(x) = \begin{cases}
+Fx, & x > 0,\\
+\infty, & x \le 0.
+\end{cases}
+\]
+因此坐标表象中的波函数满足 $\psi(x) = 0$（$x \le 0$），且在 $x = 0$ 处有 $\psi(0) = 0$。动量表象波函数定义为
+\[
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_0^{\infty}\mathrm{e}^{-\mathrm{i}px/\hbar}\psi(x)\,\dd x.
+\]
+在 $x > 0$ 区域，定态薛定谔方程为
+\[
+-\frac{\hbar^2}{2\mu}\psi''(x) + Fx\psi(x) = E\psi(x).
+\]
+两边乘以 $\dfrac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{-\mathrm{i}px/\hbar}$ 并从 $0$ 到 $\infty$ 积分。对动能项两次分部积分（利用 $\psi(0) = 0$ 且无穷远处衰减）：
+\begin{align*}
+\frac{1}{\sqrt{2\pi\hbar}}\int_0^{\infty}\mathrm{e}^{-\mathrm{i}px/\hbar}\left(-\frac{\hbar^2}{2\mu}\psi''(x)\right)\dd x
+&= \frac{\hbar^2}{2\mu\sqrt{2\pi\hbar}}\psi'(0) + \frac{p^2}{2\mu}\varphi(p).
+\end{align*}
+对势能项利用 $x\mathrm{e}^{-\mathrm{i}px/\hbar} = \mathrm{i}\hbar\dfrac{\dd}{\dd p}\mathrm{e}^{-\mathrm{i}px/\hbar}$：
+\[
+\frac{1}{\sqrt{2\pi\hbar}}\int_0^{\infty}\mathrm{e}^{-\mathrm{i}px/\hbar}Fx\psi(x)\,\dd x = \mathrm{i}\hbar F\frac{\dd\varphi(p)}{\dd p}.
+\]
+因此，计入 $x = 0$ 处无限高势壁边界条件后，动量表象中的定态方程为
+\[
+\boxed{\mathrm{i}\hbar F\frac{\dd\varphi(p)}{\dd p} + \left(\frac{p^2}{2\mu} - E\right)\varphi(p) = -\frac{\hbar^2}{2\mu\sqrt{2\pi\hbar}}\psi'(0).}
+\]
+令右端常数 $K = -\dfrac{\hbar^2}{2\mu\sqrt{2\pi\hbar}}\psi'(0)$，并将方程整理为标准一阶线性常微分方程：
+\[
+\frac{\dd\varphi}{\dd p} + \frac{1}{\mathrm{i}\hbar F}\left(\frac{p^2}{2\mu} - E\right)\varphi = \frac{K}{\mathrm{i}\hbar F}.
+\]
+积分因子为
+\[
+\exp\!\left[\frac{1}{\mathrm{i}\hbar F}\left(\frac{p^3}{6\mu} - Ep\right)\right]
+= \exp\!\left[\frac{\mathrm{i}}{\hbar F}\left(Ep - \frac{p^3}{6\mu}\right)\right].
+\]
+两边乘以积分因子并积分，得到一般解：
+\[
+\varphi(p) = \exp\!\left[-\frac{\mathrm{i}}{\hbar F}\left(Ep - \frac{p^3}{6\mu}\right)\right]\left\{C + \frac{K}{\mathrm{i}\hbar F}\int_{p_0}^{p}\exp\!\left[\frac{\mathrm{i}}{\hbar F}\left(Ep' - \frac{p'^3}{6\mu}\right)\right]\dd p'\right\}.
+\]
+对于粒子在 $x > 0$ 中的束缚态，动量波函数在 $p \to \pm\infty$ 时需满足可积性（对应于坐标表象的 Airy 函数 $\psi(x) \propto \mathrm{Ai}\!\left[\left(\frac{2\mu F}{\hbar^2}\right)^{1/3}\left(x - \frac{E}{F}\right)\right]$），此时积分上限取为 $\infty$（或通过选择 $C$ 使 $p \to +\infty$ 的振荡发散项抵消），即
+\[
+\boxed{\varphi(p) = -\frac{K}{\mathrm{i}\hbar F}\exp\!\left[-\frac{\mathrm{i}}{\hbar F}\left(Ep - \frac{p^3}{6\mu}\right)\right]\int_{p}^{\infty}\exp\!\left[\frac{\mathrm{i}}{\hbar F}\left(Ep' - \frac{p'^3}{6\mu}\right)\right]\dd p',}
+\]
+其中 $K = -\dfrac{\hbar^2}{2\mu\sqrt{2\pi\hbar}}\psi'(0)$，能量 $E_n$ 由边界条件 $\psi(0) = \dfrac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\varphi(p)\,\dd p = 0$ 确定。
+
+\textbf{注}：若忽略 $x = 0$ 处无限高势壁的边界项（即 $K = 0$，对应全空间 $-\infty < x < \infty$ 中的均匀力场），方程简化为 $\mathrm{i}\hbar F\dfrac{\dd\varphi}{\dd p} + \left(\dfrac{p^2}{2\mu} - E\right)\varphi = 0$，其解为
+\[
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar F}}\exp\!\left[-\frac{\mathrm{i}}{\hbar F}\left(Ep - \frac{p^3}{6\mu}\right)\right],
+\]
+其傅里叶逆变换正是全空间 Airy 函数。
+\end{solution}
+
+\begin{problem}{题 3-5}{第 3 章\quad 表象理论}
+质量为 $\displaystyle \mu$ 的粒子在均匀力场 $\displaystyle f(x) = -F(F > 0)$ 中运动, $\displaystyle \rho(p, t)$ 为其在动量空间的概率密度, 求 $\displaystyle \partial \rho / \partial t$ 与 $\displaystyle \partial \rho / \partial p$ 的关系.
+\end{problem}
+
+\begin{solution}
+均匀力场 $f(x) = -F$ 对应的势能为 $V(x) = Fx$。在动量表象中，$\hat{x} = \mathrm{i}\hbar\dfrac{\partial}{\partial p}$，因此哈密顿算符为
+\[
+\hat{H} = \frac{p^2}{2\mu} + \mathrm{i}\hbar F\frac{\partial}{\partial p}.
+\]
+动量表象中的含时薛定谔方程及其复共轭方程分别为
+\begin{align*}
+\mathrm{i}\hbar\frac{\partial\varphi(p,t)}{\partial t} &= \frac{p^2}{2\mu}\varphi(p,t) + \mathrm{i}\hbar F\frac{\partial\varphi(p,t)}{\partial p}, \\
+-\mathrm{i}\hbar\frac{\partial\varphi^*(p,t)}{\partial t} &= \frac{p^2}{2\mu}\varphi^*(p,t) - \mathrm{i}\hbar F\frac{\partial\varphi^*(p,t)}{\partial p}.
+\end{align*}
+将第一式乘以 $\varphi^*(p,t)$，减去第二式乘以 $\varphi(p,t)$，动能项 $\dfrac{p^2}{2\mu}|\varphi|^2$ 相互抵消，得
+\[
+\mathrm{i}\hbar\left(\varphi^*\frac{\partial\varphi}{\partial t} + \varphi\frac{\partial\varphi^*}{\partial t}\right)
+= \mathrm{i}\hbar F\left(\varphi^*\frac{\partial\varphi}{\partial p} + \varphi\frac{\partial\varphi^*}{\partial p}\right).
+\]
+注意到动量空间的概率密度为 $\rho(p,t) = |\varphi(p,t)|^2 = \varphi^*(p,t)\varphi(p,t)$，上式即
+\[
+\mathrm{i}\hbar\frac{\partial\rho}{\partial t} = \mathrm{i}\hbar F\frac{\partial\rho}{\partial p}.
+\]
+两边同除以 $\mathrm{i}\hbar$，得
+\[
+\boxed{\frac{\partial\rho}{\partial t} = F\frac{\partial\rho}{\partial p}.}
+\]
+\textbf{注}：该方程的通解为 $\rho(p,t) = \rho(p + Ft, 0)$，表明动量空间概率分布整体以恒定速率 $\dot{p} = -F$ 向负动量方向平移，与经典牛顿第二定律一致。
+\end{solution}
+
+\begin{problem}{题 3-6}{第 3 章\quad 表象理论}
+已知 $\displaystyle t = 0$ 时一维自由粒子波函数在坐标表象和动量表象分别是
+$$
+\psi (x) = N x \exp \left(- a x ^ {2} + \mathrm{i} \dfrac {p _ {0} x}{\hbar}\right)
+$$
+$$
+\varphi (p) = C \left(p - p _ {0}\right) \exp \left[ - b \left(p - p _ {0}\right) ^ {2} \right]
+$$
+其中 $\displaystyle a, b$ 和 $\displaystyle p_0$ 都是已知实数， $\displaystyle N$ 与 $\displaystyle C$ 是归一化常数。试求 $\displaystyle t = 0$ 时和 $\displaystyle t > 0$ 时粒子坐标和动量的平均值 $\displaystyle \overline{x}$ 和 $\displaystyle \overline{p}$ 。
+\end{problem}
+
+\begin{solution}
+波函数可归一化要求 $a > 0$ 且 $b > 0$。
+
+\textbf{1. $t = 0$ 时刻：}
+
+在坐标表象中，概率密度为
+\[
+|\psi(x,0)|^2 = |N|^2 x^2 \exp(-2ax^2),
+\]
+这是关于 $x$ 的偶函数，因此
+\[
+\overline{x}(0) = \int_{-\infty}^{\infty} x\,|\psi(x,0)|^2\,\dd x = 0.
+\]
+在动量表象中，概率密度为
+\[
+|\varphi(p,0)|^2 = |C|^2 (p - p_0)^2 \exp\left[-2b(p - p_0)^2\right].
+\]
+作变量代换 $u = p - p_0$，则
+\begin{align*}
+\overline{p}(0) &= \int_{-\infty}^{\infty} p\,|\varphi(p,0)|^2\,\dd p
+= \int_{-\infty}^{\infty} (u + p_0)|C|^2 u^2 \mathrm{e}^{-2bu^2}\,\dd u \\
+&= |C|^2\underbrace{\int_{-\infty}^{\infty} u^3\mathrm{e}^{-2bu^2}\,\dd u}_{0}
++ p_0\underbrace{\int_{-\infty}^{\infty}|C|^2 u^2\mathrm{e}^{-2bu^2}\,\dd u}_{1}
+= p_0.
+\end{align*}
+
+\textbf{2. $t > 0$ 时刻：}
+
+一维自由粒子的哈密顿算符为 $\hat{H} = \dfrac{\hat{p}^2}{2\mu}$，它在动量表象中是对角的，因此 $t$ 时刻动量表象波函数为
+\[
+\varphi(p,t) = \varphi(p,0)\exp\!\left(-\frac{\mathrm{i}p^2 t}{2\mu\hbar}\right).
+\]
+由此可见动量空间的概率密度不随时间改变：
+\[
+|\varphi(p,t)|^2 = |\varphi(p,0)|^2,
+\]
+故动量的平均值为
+\[
+\overline{p}(t) = \overline{p}(0) = p_0.
+\]
+对于坐标平均值，由动量表象中的 $\hat{x} = \mathrm{i}\hbar\dfrac{\partial}{\partial p}$ 直接计算：
+\begin{align*}
+\overline{x}(t) &= \int_{-\infty}^{\infty}\varphi^*(p,t)\left(\mathrm{i}\hbar\frac{\partial}{\partial p}\varphi(p,t)\right)\dd p \\
+&= \int_{-\infty}^{\infty}\varphi^*(p,0)\left[\mathrm{i}\hbar\frac{\partial\varphi(p,0)}{\partial p} + \frac{pt}{\mu}\varphi(p,0)\right]\dd p \\
+&= \overline{x}(0) + \frac{\overline{p}(0)}{\mu}t
+= \frac{p_0}{\mu}t.
+\end{align*}
+（亦可直接由埃伦费斯特定理 $\dfrac{\dd\overline{x}}{\dd t} = \dfrac{\overline{p}}{\mu}$ 与 $\dfrac{\dd\overline{p}}{\dd t} = 0$ 积分得到相同结果。）
+
+综上所述：
+\[
+\boxed{t = 0:\quad \overline{x} = 0,\quad \overline{p} = p_0; \qquad t > 0:\quad \overline{x}(t) = \frac{p_0}{\mu}t,\quad \overline{p}(t) = p_0.}
+\]
+\end{solution}
+
+\begin{problem}{题 3-7}{第 3 章\quad 表象理论}
+中子 $\displaystyle n$ 和反中子 $\displaystyle \overline{n}$ 的质量都是 $\displaystyle m$ , 它们的态 $\displaystyle |n\rangle$ 和 $\displaystyle |\overline{n}\rangle$ 可以看成是一自由哈密顿量 $\displaystyle \hat{H}_0$ 的简并态: $\displaystyle \hat{H}_0 |n\rangle = mc^2 |n\rangle, \hat{H}_0 |\overline{n}\rangle = mc^2 |\overline{n}\rangle$ . 设有某种相互作用 $\displaystyle \hat{H}'$ 能使中子与反中子相互转变: $\displaystyle \hat{H}' |n\rangle = \alpha |\overline{n}\rangle, \hat{H}' |\overline{n}\rangle = \alpha^* |n\rangle$ , 其中 $\displaystyle \alpha = \alpha^*$ . 试求 $\displaystyle t = 0$ 时刻的一个中子在 $\displaystyle t$ 时刻变成反中子的概率.
+\end{problem}
+
+\begin{solution}
+选取正交归一基矢 $\{\ket{n}, \ket{\overline{n}}\}$ 作为表象。体系的总哈密顿量为 $\hat{H} = \hat{H}_0 + \hat{H}'$，在此表象中的矩阵表示为（因 $\alpha = \alpha^*$ 为实数）
+\[
+H = \begin{pmatrix}
+mc^2 & \alpha \\
+\alpha & mc^2
+\end{pmatrix}.
+\]
+求解本征方程 $\det(H - E I) = 0$：
+\[
+(mc^2 - E)^2 - \alpha^2 = 0 \implies E_\pm = mc^2 \pm \alpha.
+\]
+对应的归一化本征态矢为
+\[
+\ket{+} = \frac{1}{\sqrt{2}}\bigl(\ket{n} + \ket{\overline{n}}\bigr), \qquad
+\ket{-} = \frac{1}{\sqrt{2}}\bigl(\ket{n} - \ket{\overline{n}}\bigr).
+\]
+在 $t = 0$ 时刻，体系处于中子态 $\ket{\psi(0)} = \ket{n}$，按 $\hat{H}$ 的本征态展开为
+\[
+\ket{\psi(0)} = \frac{1}{\sqrt{2}}\bigl(\ket{+} + \ket{-}\bigr).
+\]
+由于 $\hat{H}$ 不显含时间，$t$ 时刻体系的态矢为
+\begin{align*}
+\ket{\psi(t)} &= \frac{1}{\sqrt{2}}\left(\mathrm{e}^{-\mathrm{i}E_+ t/\hbar}\ket{+} + \mathrm{e}^{-\mathrm{i}E_- t/\hbar}\ket{-}\right) \\
+&= \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}mc^2 t/\hbar}\left[\mathrm{e}^{-\mathrm{i}\alpha t/\hbar}\frac{\ket{n}+\ket{\overline{n}}}{\sqrt{2}} + \mathrm{e}^{\mathrm{i}\alpha t/\hbar}\frac{\ket{n}-\ket{\overline{n}}}{\sqrt{2}}\right] \\
+&= \mathrm{e}^{-\mathrm{i}mc^2 t/\hbar}\left[\cos\!\left(\frac{\alpha t}{\hbar}\right)\ket{n} - \mathrm{i}\sin\!\left(\frac{\alpha t}{\hbar}\right)\ket{\overline{n}}\right].
+\end{align*}
+因此，在 $t$ 时刻测量体系处于反中子态 $\ket{\overline{n}}$ 的概率为
+\[
+\boxed{P_{n \to \overline{n}}(t) = |\braket{\overline{n}}{\psi(t)}|^2 = \sin^2\!\left(\frac{\alpha t}{\hbar}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 3-8}{第 3 章\quad 表象理论}
+有一量子体系, 其态矢空间三维. 选择基矢 $\displaystyle \{|1\rangle, |2\rangle, |3\rangle\}$ . 体系的哈密顿量 $\displaystyle \hat{H}$ 及另外两个力学量 $\displaystyle \hat{A}$ 与 $\displaystyle \hat{B}$ 为
+$$
+\hat {H} = \hbar \omega_ {0} \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{array} \right), A = a \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right), B = b \left( \begin{array}{c c c} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{array} \right)
+$$
+设 $\displaystyle t = 0$ 时体系的态矢为 $\displaystyle \left|\psi(0)\right\rangle = \dfrac{1}{\sqrt{2}}\left|1\right\rangle + \dfrac{1}{2}\left|2\right\rangle + \dfrac{1}{2}\left|3\right\rangle$ ,
+
+(1) 在 $\displaystyle t = 0$ 时测量体系能量 $\displaystyle H$ 可得哪些结果？相应概率多大？计算 $\displaystyle H$ 平均值 $\displaystyle \bar{H}$ 及 $\displaystyle \Delta H = \sqrt{\overline{H^2} - (\bar{H})^2}$ .
+
+(2) 如 $\displaystyle t = 0$ 时测量 $\displaystyle A$ ，可能值与相应概率有多大？写出测量后体系的态矢量.
+
+(3) 计算任意 $\displaystyle t$ 时刻 $\displaystyle A$ 与 $\displaystyle B$ 的平均值 $\displaystyle \overline{A(t)}$ 与 $\displaystyle \overline{B(t)}$ .
+\end{problem}
+
+\begin{solution}
+在给定基矢下，初态矢的列向量表示为
+\[
+\ket{\psi(0)} = \begin{pmatrix} 1/\sqrt{2} \\ 1/2 \\ 1/2 \end{pmatrix},
+\]
+已满足归一化条件 $\left(\dfrac{1}{\sqrt{2}}\right)^2 + \left(\dfrac{1}{2}\right)^2 + \left(\dfrac{1}{2}\right)^2 = 1$。
+
+\textbf{(1)} $\hat{H}$ 已为对角矩阵，其本征值为 $E_1 = \hbar\omega_0$（非简并，本征态 $\ket{1}$）和 $E_2 = 2\hbar\omega_0$（二重简并，本征态 $\ket{2}$、$\ket{3}$）。因此在 $t = 0$ 时测量能量 $H$，可能结果与相应概率为：
+\[
+P(\hbar\omega_0) = |\braket{1}{\psi(0)}|^2 = \frac{1}{2}, \qquad
+P(2\hbar\omega_0) = |\braket{2}{\psi(0)}|^2 + |\braket{3}{\psi(0)}|^2 = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}.
+\]
+平均能量与均方能量为
+\begin{align*}
+\bar{H} &= \frac{1}{2}(\hbar\omega_0) + \frac{1}{2}(2\hbar\omega_0) = \frac{3}{2}\hbar\omega_0, \\
+\overline{H^2} &= \frac{1}{2}(\hbar\omega_0)^2 + \frac{1}{2}(2\hbar\omega_0)^2 = \frac{5}{2}\hbar^2\omega_0^2.
+\end{align*}
+因此能量涨落为
+\[
+\boxed{\bar{H} = \frac{3}{2}\hbar\omega_0, \qquad \Delta H = \sqrt{\frac{5}{2} - \frac{9}{4}}\,\hbar\omega_0 = \frac{1}{2}\hbar\omega_0.}
+\]
+
+\textbf{(2)} 求 $\hat{A}$ 的本征值方程 $\det(A - \lambda I) = 0$：
+\[
+(a - \lambda)(\lambda^2 - a^2) = 0 \implies \lambda_1 = \lambda_2 = a,\quad \lambda_3 = -a.
+\]
+对应的正交归一化的本征态矢为：
+\[
+\ket{a_1} = \ket{1}, \qquad
+\ket{a_2} = \frac{1}{\sqrt{2}}(\ket{2} + \ket{3}), \qquad
+\ket{a_3} = \frac{1}{\sqrt{2}}(\ket{2} - \ket{3}).
+\]
+将 $\ket{\psi(0)}$ 按 $\hat{A}$ 的本征态矢展开：
+\[
+\ket{\psi(0)} = \frac{1}{\sqrt{2}}\ket{1} + \frac{1}{\sqrt{2}}\cdot\frac{\ket{2}+\ket{3}}{\sqrt{2}}
+= \frac{1}{\sqrt{2}}\ket{a_1} + \frac{1}{\sqrt{2}}\ket{a_2} + 0\cdot\ket{a_3}.
+\]
+可见初态完全处于 $\hat{A}$ 的本征值 $a$ 对应的简并子空间内。因此：
+- 测量 $A$ 的唯一可能值为 $a$（概率 $P(a) = \dfrac{1}{2} + \dfrac{1}{2} = 1$；得 $-a$ 的概率为 $0$）；
+- 根据测量坍缩公设（Lüders 规则），测量后体系的态矢量即为 $\ket{\psi(0)}$ 在本征值 $a$ 子空间上的归一化投影，仍为
+\[
+\boxed{\ket{\psi_{\text{后}}} = \frac{1}{\sqrt{2}}\ket{1} + \frac{1}{2}\ket{2} + \frac{1}{2}\ket{3}.}
+\]
+
+\textbf{(3)} 由薛定谔方程得任意 $t$ 时刻的态矢为
+\[
+\ket{\psi(t)} = \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar}\ket{\psi(0)}
+= \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_0 t}\ket{1}
++ \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t}\ket{2}
++ \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t}\ket{3}.
+\]
+计算平均值：
+\begin{align*}
+\overline{A(t)} &= \bra{\psi(t)}\hat{A}\ket{\psi(t)}
+= a\begin{pmatrix} \frac{1}{\sqrt{2}}\mathrm{e}^{\mathrm{i}\omega_0 t} & \frac{1}{2}\mathrm{e}^{2\mathrm{i}\omega_0 t} & \frac{1}{2}\mathrm{e}^{2\mathrm{i}\omega_0 t} \end{pmatrix}
+\begin{pmatrix} \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_0 t} \\ \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t} \\ \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t} \end{pmatrix}
+= a\left(\frac{1}{2} + \frac{1}{4} + \frac{1}{4}\right) = a,
+\end{align*}
+（因为 $[\hat{A}, \hat{H}] = 0$，故 $\hat{A}$ 为守恒量，$\overline{A(t)}$ 不随时间变化。）
+\begin{align*}
+\overline{B(t)} &= \bra{\psi(t)}\hat{B}\ket{\psi(t)}
+= b\begin{pmatrix} \frac{1}{\sqrt{2}}\mathrm{e}^{\mathrm{i}\omega_0 t} & \frac{1}{2}\mathrm{e}^{2\mathrm{i}\omega_0 t} & \frac{1}{2}\mathrm{e}^{2\mathrm{i}\omega_0 t} \end{pmatrix}
+\begin{pmatrix} \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t} \\ \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_0 t} \\ \frac{1}{2}\mathrm{e}^{-2\mathrm{i}\omega_0 t} \end{pmatrix} \\
+&= b\left(\frac{1}{2\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_0 t} + \frac{1}{2\sqrt{2}}\mathrm{e}^{\mathrm{i}\omega_0 t} + \frac{1}{4}\right)
+= b\left(\frac{1}{4} + \frac{1}{\sqrt{2}}\cos\omega_0 t\right).
+\end{align*}
+因此：
+\[
+\boxed{\overline{A(t)} = a, \qquad \overline{B(t)} = b\left[\frac{1}{4} + \frac{1}{\sqrt{2}}\cos(\omega_0 t)\right].}
+\]
+\end{solution}
+
+\begin{problem}{题 3-9}{第 3 章\quad 表象理论}
+厄米算符 $\displaystyle \hat{A}$ 与 $\displaystyle \hat{B}$ 满足 $\displaystyle \hat{A}^2 = \hat{B}^2 = 1$ ，且 $\displaystyle \hat{A}\hat{B} + \hat{B}\hat{A} = 0$ 。求
+
+(1)在 $\displaystyle \hat{A}$ 表象中算符 $\displaystyle \hat{A}$ 与 $\displaystyle \hat{B}$ 的矩阵表示；
+
+(2)在 $\displaystyle \hat{A}$ 表象中算符 $\displaystyle \hat{B}$ 的本征值与本征态矢；
+
+(3)由 $\displaystyle \hat{A}$ 表象到 $\displaystyle \hat{B}$ 表象的幺正变换 $\displaystyle S$ 矩阵，并把 $\displaystyle \hat{B}$ 矩阵对角化。
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 由于 $\hat{A}$ 为厄米算符且 $\hat{A}^2 = 1$，其本征值满足 $\lambda^2 = 1$，即 $\lambda = \pm 1$。又因 $\hat{A}\hat{B} = -\hat{B}\hat{A}$，若 $\ket{a}$ 为 $\hat{A}$ 属于本征值 $a$ 的本征态，则
+\[
+\hat{A}(\hat{B}\ket{a}) = -\hat{B}\hat{A}\ket{a} = -a(\hat{B}\ket{a}),
+\]
+即 $\hat{B}\ket{a}$ 是 $\hat{A}$ 属于本征值 $-a$ 的本征态，故 $+1$ 与 $-1$ 必然成对出现。在最简单的二维不可约表示中（基矢为 $\{\ket{+}, \ket{-}\}$，分别对应本征值 $+1, -1$），$\hat{A}$ 的矩阵为
+\[
+A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+设 $\hat{B} = \begin{pmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{pmatrix}$。由反对易关系 $AB + BA = 0$ 得
+\[
+\begin{pmatrix} 2b_{11} & 0 \\ 0 & -2b_{22} \end{pmatrix} = 0 \implies b_{11} = b_{22} = 0.
+\]
+由厄米性 $B = B^\dagger$ 得 $b_{21} = b_{12}^*$；由 $B^2 = I$ 得 $|b_{12}|^2 = 1$，故可写 $b_{12} = \mathrm{e}^{\mathrm{i}\phi}$（$\phi$ 为实数）。适当选取基矢 $\ket{-}$ 的相位（取 $\phi = 0$），即得
+\[
+\boxed{A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.}
+\]
+（一般相位下 $B = \begin{pmatrix} 0 & \mathrm{e}^{\mathrm{i}\phi} \\ \mathrm{e}^{-\mathrm{i}\phi} & 0 \end{pmatrix}$。）
+
+\textbf{(2)} 由 $\det(B - bI) = b^2 - 1 = 0$，得 $\hat{B}$ 的本征值为 $b = \pm 1$。解本征方程 $B\ket{b} = b\ket{b}$（取 $\phi = 0$）：
+- 对 $b = +1$：$\ket{b_+} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$；
+- 对 $b = -1$：$\ket{b_-} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$。
+
+（一般相位下为 $\ket{b_\pm} = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm\mathrm{e}^{-\mathrm{i}\phi} \end{pmatrix}$。）
+
+\textbf{(3)} 按约定 $\psi_B = S\psi_A$、$B' = SBS^\dagger$，变换矩阵 $S$ 的矩阵元为 $S_{mn} = \braket{b_m}{a_n}$，即各行分别为 $\hat{B}$ 的归一化本征态矢的厄米共轭（取 $\phi = 0$）：
+\[
+\boxed{S = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.}
+\]
+显然 $S^\dagger = S$ 且 $S^\dagger S = I$，为幺正矩阵。将 $B$ 对角化：
+\[
+B' = SBS^\dagger = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+= \frac{1}{2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+（一般相位下，$S = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & \mathrm{e}^{\mathrm{i}\phi} \\ 1 & -\mathrm{e}^{\mathrm{i}\phi} \end{pmatrix}$，同样有 $SBS^\dagger = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$。）
+\end{solution}
+
+\begin{problem}{题 3-10}{第 3 章\quad 表象理论}
+在 $\displaystyle l = 1$ 的 $\displaystyle (\hat{L}^2, \hat{L}_z)$ 表象中, 基矢为
+$$
+\varphi_ {1} = Y _ {1 1} (\theta , \varphi), \varphi_ {2} = Y _ {1 0} (\theta , \varphi), \varphi_ {3} = Y _ {1 - 1} (\theta , \varphi)
+$$
+求 $\displaystyle \hat{L}_x, \hat{L}_y$ 与 $\displaystyle \hat{L}_z$ 的矩阵表示.
+\end{problem}
+
+\begin{solution}
+在 $(\hat{L}^2, \hat{L}_z)$ 表象中，$\hat{L}_z$ 是对角的：
+\[
+\hat{L}_z Y_{1m} = m\hbar Y_{1m} \quad (m = 1, 0, -1),
+\]
+故
+\[
+L_z = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+\]
+引入升降算符 $\hat{L}_\pm = \hat{L}_x \pm \mathrm{i}\hat{L}_y$，它们对球谐函数的作用为
+\[
+\hat{L}_\pm Y_{lm} = \hbar\sqrt{l(l+1) - m(m\pm 1)}\,Y_{l, m\pm 1}.
+\]
+对 $l = 1$，有
+\begin{align*}
+\hat{L}_+ Y_{11} &= 0, & \hat{L}_+ Y_{10} &= \sqrt{2}\hbar Y_{11}, & \hat{L}_+ Y_{1,-1} &= \sqrt{2}\hbar Y_{10}, \\
+\hat{L}_- Y_{11} &= \sqrt{2}\hbar Y_{10}, & \hat{L}_- Y_{10} &= \sqrt{2}\hbar Y_{1,-1}, & \hat{L}_- Y_{1,-1} &= 0.
+\end{align*}
+因此矩阵表示为
+\[
+L_+ = \sqrt{2}\hbar\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+L_- = \sqrt{2}\hbar\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}.
+\]
+利用 $\hat{L}_x = \dfrac{1}{2}(\hat{L}_+ + \hat{L}_-)$ 与 $\hat{L}_y = \dfrac{1}{2\mathrm{i}}(\hat{L}_+ - \hat{L}_-)$，可得
+\[
+\boxed{
+L_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+L_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -\mathrm{i} & 0 \\ \mathrm{i} & 0 & -\mathrm{i} \\ 0 & \mathrm{i} & 0 \end{pmatrix}, \qquad
+L_z = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 3-11}{第 3 章\quad 表象理论}
+已知在 $\displaystyle l = 1$ 的 $\displaystyle \left(\hat{L}^2, \hat{L}_z\right)$ 表象中，
+$$
+\hat {L} _ {x} = \dfrac {\hbar}{\sqrt {2}} \left( \begin{array}{l l l} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right), \hat {L} _ {y} = \dfrac {\hbar}{\sqrt {2}} \left( \begin{array}{l l l} 0 & - \mathrm{i} & 0 \\ \mathrm{i} & 0 & - \mathrm{i} \\ 0 & \mathrm{i} & 0 \end{array} \right), \hat {L} _ {z} = \hbar \left( \begin{array}{l l l} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & - 1 \end{array} \right)
+$$
+
+(1) 给出它们的本征值与本征态矢；
+
+(2)给出 $\displaystyle (\hat{L}^2, \hat{L}_z)$ 表象到 $\displaystyle (\hat{L}^2, \hat{L}_x)$ 表象变换的 $\displaystyle S$ 矩阵，并通过 $\displaystyle S$ 矩阵，求出在 $\displaystyle (\hat{L}^2, \hat{L}_x)$ 表象中 $\displaystyle \hat{L}_x, \hat{L}_y$ 与 $\displaystyle \hat{L}_z$ 的矩阵表示，本征值与本征态矢.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} $\hat{L}_x, \hat{L}_y, \hat{L}_z$ 均具有相同的本征值：$\hbar, 0, -\hbar$（分别由特征方程 $\lambda(\lambda^2 - \hbar^2) = 0$ 得到）。
+
+- \textbf{$\hat{L}_z$ 的本征态矢}：
+\[
+\ket{z, +} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad
+\ket{z, 0} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \qquad
+\ket{z, -} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}.
+\]
+
+- \textbf{$\hat{L}_x$ 的本征态矢}（解 $L_x\chi = m\hbar\chi$ 并归一化）：
+\[
+\ket{x, +} = \frac{1}{2}\begin{pmatrix} 1 \\ \sqrt{2} \\ 1 \end{pmatrix}, \qquad
+\ket{x, 0} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}, \qquad
+\ket{x, -} = \frac{1}{2}\begin{pmatrix} 1 \\ -\sqrt{2} \\ 1 \end{pmatrix}.
+\]
+
+- \textbf{$\hat{L}_y$ 的本征态矢}（解 $L_y\chi = m\hbar\chi$ 并归一化）：
+\[
+\ket{y, +} = \frac{1}{2}\begin{pmatrix} 1 \\ \mathrm{i}\sqrt{2} \\ -1 \end{pmatrix}, \qquad
+\ket{y, 0} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \qquad
+\ket{y, -} = \frac{1}{2}\begin{pmatrix} 1 \\ -\mathrm{i}\sqrt{2} \\ -1 \end{pmatrix}.
+\]
+
+\textbf{(2)} 按变换约定 $L'_\alpha = S L_\alpha S^\dagger$，变换矩阵 $S$ 的三行依次为 $\bra{x,+}, \bra{x,0}, \bra{x,-}$：
+\[
+\boxed{S = \begin{pmatrix}
+\frac{1}{2} & \frac{1}{\sqrt{2}} & \frac{1}{2} \\
+\frac{1}{\sqrt{2}} & 0 & -\frac{1}{\sqrt{2}} \\
+\frac{1}{2} & -\frac{1}{\sqrt{2}} & \frac{1}{2}
+\end{pmatrix}.}
+\]
+注意 $S$ 为实对称正交矩阵，即 $S^\dagger = S^T = S$，$S^2 = I$。据此逐一计算新表象中的矩阵：
+
+- $\hat{L}_x' = S L_x S^\dagger$：
+\[
+L_x' = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+\]
+
+- $\hat{L}_y' = S L_y S^\dagger$：先算
+\[
+L_y S = \frac{\hbar}{\sqrt{2}}\begin{pmatrix}
+-\frac{\mathrm{i}}{\sqrt{2}} & 0 & \frac{\mathrm{i}}{\sqrt{2}} \\
+0 & \mathrm{i}\sqrt{2} & 0 \\
+\frac{\mathrm{i}}{\sqrt{2}} & 0 & -\frac{\mathrm{i}}{\sqrt{2}}
+\end{pmatrix},
+\]
+再左乘 $S$：
+\[
+L_y' = S L_y S = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & \mathrm{i} & 0 \\ -\mathrm{i} & 0 & \mathrm{i} \\ 0 & -\mathrm{i} & 0 \end{pmatrix}.
+\]
+
+- $\hat{L}_z' = S L_z S^\dagger$：先算
+\[
+L_z S = \hbar\begin{pmatrix}
+\frac{1}{2} & \frac{1}{\sqrt{2}} & \frac{1}{2} \\
+0 & 0 & 0 \\
+-\frac{1}{2} & \frac{1}{\sqrt{2}} & -\frac{1}{2}
+\end{pmatrix},
+\]
+再左乘 $S$：
+\[
+L_z' = S L_z S = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
+\]
+
+在 $(\hat{L}^2, \hat{L}_x)$ 表象中，三个算符的本征值仍为 $\hbar, 0, -\hbar$，对应的本征态矢（由 $\chi' = S\chi$ 或直接求解给出）为：
+- $\hat{L}_x'$：$(1,0,0)^T$、$(0,1,0)^T$、$(0,0,1)^T$；
+- $\hat{L}_z'$：$\dfrac{1}{2}(1, \sqrt{2}, 1)^T$、$\dfrac{1}{\sqrt{2}}(1, 0, -1)^T$、$\dfrac{1}{2}(1, -\sqrt{2}, 1)^T$；
+- $\hat{L}_y'$：$\dfrac{1}{2}(1, -\mathrm{i}\sqrt{2}, -1)^T$、$\dfrac{1}{\sqrt{2}}(1, 0, 1)^T$、$\dfrac{1}{2}(1, \mathrm{i}\sqrt{2}, -1)^T$。
+\end{solution}
+
+\begin{problem}{题 3-12}{第 3 章\quad 表象理论}
+有一量子体系处于角动量 $\displaystyle \hat{L}^2$ 与 $\displaystyle \hat{L}_z$ 的共同本征态上, 总角动量平方值为 $\displaystyle 2\hbar^2$ . 已知测量 $\displaystyle \hat{L}_y$ 得值为 0 的概率是 $\displaystyle 1/2$ , 求测量 $\displaystyle \hat{L}_y$ 得值为 $\displaystyle \hbar$ 的概率.
+\end{problem}
+
+\begin{solution}
+由 $l(l+1)\hbar^2 = 2\hbar^2$，得轨道角动量量子数 $l = 1$。在 $(\hat{L}^2, \hat{L}_z)$ 表象中，$\hat{L}_y$ 的归一化本征态矢为（见题 3-11）：
+\[
+\ket{y, +} = \frac{1}{2}\begin{pmatrix} 1 \\ \mathrm{i}\sqrt{2} \\ -1 \end{pmatrix}, \qquad
+\ket{y, 0} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \qquad
+\ket{y, -} = \frac{1}{2}\begin{pmatrix} 1 \\ -\mathrm{i}\sqrt{2} \\ -1 \end{pmatrix}.
+\]
+体系处于 $\ket{l=1, m}$ 态，其中 $m \in \{1, 0, -1\}$。分别计算测量 $\hat{L}_y$ 得值为 $0$ 的概率：
+- $m = 1$：$|\braket{y, 0}{1, 1}|^2 = \left|\dfrac{1}{\sqrt{2}}\right|^2 = \dfrac{1}{2}$；
+- $m = 0$：$|\braket{y, 0}{1, 0}|^2 = 0$；
+- $m = -1$：$|\braket{y, 0}{1, -1}|^2 = \left|\dfrac{1}{\sqrt{2}}\right|^2 = \dfrac{1}{2}$。
+
+已知 $P(L_y = 0) = \dfrac{1}{2}$，故体系必定处于 $\ket{1, 1}$ 或 $\ket{1, -1}$。在这两个态上，测量 $\hat{L}_y$ 得值为 $\hbar$ 的概率均为：
+\[
+|\braket{y, +}{1, 1}|^2 = \left|\frac{1}{2}\right|^2 = \frac{1}{4}, \qquad
+|\braket{y, +}{1, -1}|^2 = \left|-\frac{1}{2}\right|^2 = \frac{1}{4}.
+\]
+因此，无论 $m = 1$ 还是 $m = -1$，测量 $\hat{L}_y$ 得值为 $\hbar$ 的概率均为
+\[
+\boxed{P(L_y = \hbar) = \frac{1}{4}.}
+\]
+\end{solution}
+
+\begin{problem}{题 3-13}{第 3 章\quad 表象理论}
+粒子处于态 $\displaystyle \psi = C\mathrm{e}^{-\alpha r}(x + y + 2z)$ , 其中 $\displaystyle \alpha$ 为正数, $\displaystyle C$ 为归一化常数. 求 $\displaystyle L^2$ 的取值, $\displaystyle L_z$ 的平均值, $\displaystyle L_z = \hbar$ 的概率, $\displaystyle L_x$ 的可能值及相应概率.
+\end{problem}
+
+\begin{solution}
+利用 $l = 1$ 的球谐函数：
+\[
+Y_{11} = -\sqrt{\frac{3}{8\pi}}\frac{x + \mathrm{i}y}{r}, \qquad
+Y_{10} = \sqrt{\frac{3}{4\pi}}\frac{z}{r}, \qquad
+Y_{1,-1} = \sqrt{\frac{3}{8\pi}}\frac{x - \mathrm{i}y}{r},
+\]
+反解出
+\[
+x = r\sqrt{\frac{2\pi}{3}}(Y_{1,-1} - Y_{11}), \qquad
+y = \mathrm{i}r\sqrt{\frac{2\pi}{3}}(Y_{1,-1} + Y_{11}), \qquad
+z = r\sqrt{\frac{4\pi}{3}}Y_{10}.
+\]
+代入波函数得
+\[
+\psi = C\mathrm{e}^{-\alpha r} r\sqrt{\frac{2\pi}{3}}\Bigl[(-1 + \mathrm{i})Y_{11} + 2\sqrt{2}\,Y_{10} + (1 + \mathrm{i})Y_{1,-1}\Bigr].
+\]
+计算角向展开系数的模方和：
+\[
+|-1 + \mathrm{i}|^2 + (2\sqrt{2})^2 + |1 + \mathrm{i}|^2 = 2 + 8 + 2 = 12.
+\]
+因此，归一化的角向部分在 $(\hat{L}^2, \hat{L}_z)$ 表象（基矢 $\{Y_{11}, Y_{10}, Y_{1,-1}\}$）中的列向量为
+\[
+\chi = \frac{1}{\sqrt{12}}\begin{pmatrix} -1 + \mathrm{i} \\ 2\sqrt{2} \\ 1 + \mathrm{i} \end{pmatrix}.
+\]
+
+1. \textbf{$\hat{L}^2$ 的取值}：该态完全是 $l = 1$ 的球谐函数线性叠加，故 $\hat{L}^2$ 有确定值
+\[
+\boxed{L^2 = l(l+1)\hbar^2 = 2\hbar^2.}
+\]
+
+2. \textbf{$L_z = \hbar$ 的概率与 $\overline{L_z}$}：
+\[
+P(L_z = \hbar) = \frac{|-1 + \mathrm{i}|^2}{12} = \frac{1}{6}, \qquad
+P(L_z = 0) = \frac{8}{12} = \frac{2}{3}, \qquad
+P(L_z = -\hbar) = \frac{|1 + \mathrm{i}|^2}{12} = \frac{1}{6}.
+\]
+因此
+\[
+\boxed{P(L_z = \hbar) = \frac{1}{6}, \qquad \overline{L_z} = \hbar\left(\frac{1}{6} - \frac{1}{6}\right) = 0.}
+\]
+
+3. \textbf{$L_x$ 的可能值及相应概率}：$l = 1$ 时 $L_x$ 的可能值为 $\hbar, 0, -\hbar$。利用题 3-11 中的 $\hat{L}_x$ 归一化本征态矢计算投影概率：
+\begin{align*}
+P(L_x = \hbar) &= |\braket{x, +}{\chi}|^2 = \left|\frac{1}{2\sqrt{12}}\bigl[(-1+\mathrm{i}) + \sqrt{2}(2\sqrt{2}) + (1+\mathrm{i})\bigr]\right|^2
+= \left|\frac{4 + 2\mathrm{i}}{2\sqrt{12}}\right|^2 = \frac{5}{12}, \\
+P(L_x = 0) &= |\braket{x, 0}{\chi}|^2 = \left|\frac{1}{\sqrt{24}}\bigl[(-1+\mathrm{i}) - (1+\mathrm{i})\bigr]\right|^2
+= \left|\frac{-2}{\sqrt{24}}\right|^2 = \frac{1}{6}, \\
+P(L_x = -\hbar) &= |\braket{x, -}{\chi}|^2 = \left|\frac{1}{2\sqrt{12}}\bigl[(-1+\mathrm{i}) - \sqrt{2}(2\sqrt{2}) + (1+\mathrm{i})\bigr]\right|^2
+= \left|\frac{-4 + 2\mathrm{i}}{2\sqrt{12}}\right|^2 = \frac{5}{12}.
+\end{align*}
+校验：$\dfrac{5}{12} + \dfrac{1}{6} + \dfrac{5}{12} = 1$。
+\[
+\boxed{P(L_x = \hbar) = \frac{5}{12}, \qquad P(L_x = 0) = \frac{1}{6}, \qquad P(L_x = -\hbar) = \frac{5}{12}.}
+\]
+\end{solution}
+
+\begin{problem}{题 3-14}{第 3 章\quad 表象理论}
+体系处于态 $\displaystyle \psi = c_{1}Y_{11} + c_{2}Y_{10}$ ( $\displaystyle |c_1|^2 + |c_2|^2 = 1$ ), 求
+
+(1) $\displaystyle L_{z}$ 的可能值及相应概率;
+
+(2) $\displaystyle L^{2}$ 的可能值及相应概率;
+
+(3) $\displaystyle L_{x}$ 的可能值及相应概率.
+\end{problem}
+
+\begin{solution}
+在 $l = 1$ 的 $(\hat{L}^2, \hat{L}_z)$ 表象中，态矢表示为 $\chi = (c_1, c_2, 0)^T$。
+
+\textbf{(1)} $L_z$ 的可能值为 $\hbar$ 和 $0$（若 $c_1, c_2 \neq 0$），相应概率为：
+\[
+\boxed{P(L_z = \hbar) = |c_1|^2, \qquad P(L_z = 0) = |c_2|^2.}
+\]
+
+\textbf{(2)} 两项均属于 $l = 1$，故 $L^2$ 的唯一可能值为：
+\[
+\boxed{L^2 = 2\hbar^2, \qquad P(L^2 = 2\hbar^2) = |c_1|^2 + |c_2|^2 = 1.}
+\]
+
+\textbf{(3)} $L_x$ 的可能值为 $\hbar, 0, -\hbar$。利用题 3-11 中 $\hat{L}_x$ 的本征态矢计算概率：
+\begin{align*}
+P(L_x = \hbar) &= \left|\frac{1}{2}(c_1 + \sqrt{2}c_2)\right|^2 = \frac{1}{4}|c_1 + \sqrt{2}c_2|^2, \\
+P(L_x = 0) &= \left|\frac{1}{\sqrt{2}}c_1\right|^2 = \frac{1}{2}|c_1|^2, \\
+P(L_x = -\hbar) &= \left|\frac{1}{2}(c_1 - \sqrt{2}c_2)\right|^2 = \frac{1}{4}|c_1 - \sqrt{2}c_2|^2.
+\end{align*}
+校验：三个概率之和为 $\dfrac{1}{4}(2|c_1|^2 + 4|c_2|^2) + \dfrac{1}{2}|c_1|^2 = |c_1|^2 + |c_2|^2 = 1$。
+\[
+\boxed{
+P(L_x = \hbar) = \frac{1}{4}|c_1 + \sqrt{2}c_2|^2, \quad
+P(L_x = 0) = \frac{1}{2}|c_1|^2, \quad
+P(L_x = -\hbar) = \frac{1}{4}|c_1 - \sqrt{2}c_2|^2.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 3-15}{第 3 章\quad 表象理论}
+体系处于态 $\displaystyle \psi = c_{1}Y_{11} + c_{2}Y_{20}$ ( $\displaystyle |c_1|^2 + |c_2|^2 = 1$ ), 求
+
+(1) $\displaystyle L_{z}$ 的可能值及相应概率;
+
+(2) $\displaystyle L^{2}$ 的可能值及相应概率;
+
+(3) $\displaystyle L_{x}$ 的可能值及相应概率.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} $Y_{11}$ 与 $Y_{20}$ 分别是 $\hat{L}_z$ 属于本征值 $\hbar$ 和 $0$ 的正交归一化本征态，故 $L_z$ 的可能值及相应概率为：
+\[
+\boxed{P(L_z = \hbar) = |c_1|^2, \qquad P(L_z = 0) = |c_2|^2.}
+\]
+
+\textbf{(2)} $Y_{11}$ 对应 $l = 1$（$L^2 = 2\hbar^2$），$Y_{20}$ 对应 $l = 2$（$L^2 = 6\hbar^2$），故 $L^2$ 的可能值及相应概率为：
+\[
+\boxed{P(L^2 = 2\hbar^2) = |c_1|^2, \qquad P(L^2 = 6\hbar^2) = |c_2|^2.}
+\]
+
+\textbf{(3)} 由于 $[\hat{L}_x, \hat{L}^2] = 0$，不同 $l$ 的子空间彼此正交且在 $\hat{L}_x$ 下不变，因此可分别在 $l = 1$ 和 $l = 2$ 子空间中将 $Y_{11}$ 和 $Y_{20}$ 按 $\hat{L}_x$ 的本征态 $Y_{l, m_x}^{(x)}$ 展开，再合并相同 $L_x$ 本征值的概率。
+
+- \textbf{$l = 1$ 子空间（$Y_{11}$）}：由题 3-14（令 $c_1 = 1, c_2 = 0$）得
+\[
+P_1(L_x = \hbar) = \frac{1}{4}, \qquad P_1(L_x = 0) = \frac{1}{2}, \qquad P_1(L_x = -\hbar) = \frac{1}{4}.
+\]
+
+- \textbf{$l = 2$ 子空间（$Y_{20}$）}：利用 $l = 2$ 的球谐函数表达式：
+\[
+Y_{20} = \sqrt{\frac{5}{16\pi}}\frac{3z^2 - r^2}{r^2}, \qquad
+Y_{2,\pm 2}^{(x)} = \sqrt{\frac{15}{32\pi}}\frac{(z \pm \mathrm{i}y)^2}{r^2}, \qquad
+Y_{20}^{(x)} = \sqrt{\frac{5}{16\pi}}\frac{3x^2 - r^2}{r^2}.
+\]
+注意到
+\[
+-\frac{1}{2}(3x^2 - r^2) + \frac{3}{2}(z^2 - y^2) = \frac{3}{2}(z^2 - x^2 - y^2) + \frac{1}{2}r^2 = 3z^2 - r^2,
+\]
+以及 $\dfrac{1}{\sqrt{2}}\left(Y_{2,2}^{(x)} + Y_{2,-2}^{(x)}\right) = \sqrt{\dfrac{15}{16\pi}}\dfrac{z^2 - y^2}{r^2}$，于是直接得到展开式：
+\[
+Y_{20} = -\frac{1}{2}Y_{20}^{(x)} + \sqrt{\frac{3}{8}}\,Y_{2,2}^{(x)} + \sqrt{\frac{3}{8}}\,Y_{2,-2}^{(x)}.
+\]
+因此 $Y_{20}$ 中测量 $L_x$ 的概率分布为
+\[
+P_2(L_x = \pm 2\hbar) = \frac{3}{8}, \qquad P_2(L_x = \pm\hbar) = 0, \qquad P_2(L_x = 0) = \frac{1}{4}.
+\]
+
+合并两个正交子空间的贡献，得 $L_x$ 的可能值及相应概率：
+\[
+\boxed{
+\begin{aligned}
+P(L_x = 2\hbar) &= \frac{3}{8}|c_2|^2, & P(L_x = -2\hbar) &= \frac{3}{8}|c_2|^2, \\
+P(L_x = \hbar) &= \frac{1}{4}|c_1|^2, & P(L_x = -\hbar) &= \frac{1}{4}|c_1|^2, \\
+P(L_x = 0) &= \frac{1}{2}|c_1|^2 + \frac{1}{4}|c_2|^2.
+\end{aligned}
+}
+\]
+校验：总概率为 $\left(\frac{1}{4}+\frac{1}{2}+\frac{1}{4}\right)|c_1|^2 + \left(\frac{3}{8}+\frac{1}{4}+\frac{3}{8}\right)|c_2|^2 = |c_1|^2 + |c_2|^2 = 1$。
+\end{solution}
+
+\begin{problem}{题 3-16}{第 3 章\quad 表象理论}
+在角动量 $\displaystyle \hat{J}^2$ 与 $\displaystyle \hat{J}_z$ 为对角矩阵的表象, 对 $\displaystyle j = \dfrac{3}{2}$ , 求 $\displaystyle \hat{J}^2, \hat{J}_x, \hat{J}_y$ 和 $\displaystyle \hat{J}_z$ 的矩阵表示.
+\end{problem}
+
+\begin{solution}
+对 $j = \dfrac{3}{2}$，磁量子数取 $m = \dfrac{3}{2}, \dfrac{1}{2}, -\dfrac{1}{2}, -\dfrac{3}{2}$，共 4 个基矢，按 $m$ 由大到小排列。由 $\hat{J}^2\ket{j,m} = j(j+1)\hbar^2\ket{j,m}$ 和 $\hat{J}_z\ket{j,m} = m\hbar\ket{j,m}$，得
+\[
+J^2 = \frac{15}{4}\hbar^2\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \qquad
+J_z = \frac{\hbar}{2}\begin{pmatrix} 3 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -3 \end{pmatrix}.
+\]
+利用升降算符公式 $\hat{J}_\pm\ket{j,m} = \hbar\sqrt{j(j+1) - m(m\pm 1)}\ket{j,m\pm 1}$，逐项计算非零矩阵元：
+\begin{align*}
+\bra{3/2, 3/2}\hat{J}_+\ket{3/2, 1/2} &= \hbar\sqrt{\frac{15}{4} - \frac{3}{4}} = \sqrt{3}\hbar, \\
+\bra{3/2, 1/2}\hat{J}_+\ket{3/2, -1/2} &= \hbar\sqrt{\frac{15}{4} + \frac{1}{4}} = 2\hbar, \\
+\bra{3/2, -1/2}\hat{J}_+\ket{3/2, -3/2} &= \hbar\sqrt{\frac{15}{4} - \frac{3}{4}} = \sqrt{3}\hbar.
+\end{align*}
+因此升降算符矩阵为（且 $J_- = J_+^\dagger$）：
+\[
+J_+ = \hbar\begin{pmatrix} 0 & \sqrt{3} & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & \sqrt{3} \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad
+J_- = \hbar\begin{pmatrix} 0 & 0 & 0 & 0 \\ \sqrt{3} & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & \sqrt{3} & 0 \end{pmatrix}.
+\]
+由 $\hat{J}_x = \dfrac{1}{2}(\hat{J}_+ + \hat{J}_-)$ 和 $\hat{J}_y = \dfrac{1}{2\mathrm{i}}(\hat{J}_+ - \hat{J}_-)$，得
+\[
+\boxed{
+J_x = \frac{\hbar}{2}\begin{pmatrix} 0 & \sqrt{3} & 0 & 0 \\ \sqrt{3} & 0 & 2 & 0 \\ 0 & 2 & 0 & \sqrt{3} \\ 0 & 0 & \sqrt{3} & 0 \end{pmatrix}, \qquad
+J_y = \frac{\hbar}{2}\begin{pmatrix} 0 & -\mathrm{i}\sqrt{3} & 0 & 0 \\ \mathrm{i}\sqrt{3} & 0 & -2\mathrm{i} & 0 \\ 0 & 2\mathrm{i} & 0 & -\mathrm{i}\sqrt{3} \\ 0 & 0 & \mathrm{i}\sqrt{3} & 0 \end{pmatrix}.
+}
+\]
+\end{solution}
+
+\begin{problem}{题 3-17}{第 3 章\quad 表象理论}
+在 $\displaystyle j = \dfrac{3}{2}$ 的 $\displaystyle (\hat{J}^2, \hat{J}_z)$ 表象中， $\displaystyle \hat{J}_x$ 的矩阵为
+$$
+\hat {J} _ {x} = \dfrac {\hbar}{2} \left( \begin{array}{c c c c} 0 & \sqrt {3} & 0 & 0 \\ \sqrt {3} & 0 & 2 & 0 \\ 0 & 2 & 0 & \sqrt {3} \\ 0 & 0 & \sqrt {3} & 0 \end{array} \right)
+$$
+其中行和列都是按 $\displaystyle \hat{J}_z$ 的量子数 $\displaystyle m$ 由大到小排列的.
+
+(1) 求出 $\displaystyle \hat{J}_y$ 的矩阵;
+
+(2) 求出与 $\displaystyle \hat{J}_y$ 最大本征值相应的本征态, 并说明其中各矩阵元的物理意义.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 在 $(\hat{J}^2, \hat{J}_z)$ 表象中，$J_z = \dfrac{\hbar}{2}\mathrm{diag}(3, 1, -1, -3)$。利用对易关系 $[\hat{J}_z, \hat{J}_x] = \mathrm{i}\hbar\hat{J}_y$，即 $J_y = \dfrac{1}{\mathrm{i}\hbar}(J_z J_x - J_x J_z)$，其矩阵元满足
+\[
+(J_y)_{mm'} = \frac{1}{\mathrm{i}\hbar}(m\hbar - m'\hbar)(J_x)_{mm'} = -\mathrm{i}(m - m')(J_x)_{mm'}.
+\]
+代入已知的 $J_x$ 矩阵元（仅 $m - m' = \pm 1$ 处非零），立即得
+\[
+\boxed{J_y = \frac{\hbar}{2}\begin{pmatrix}
+0 & -\mathrm{i}\sqrt{3} & 0 & 0 \\
+\mathrm{i}\sqrt{3} & 0 & -2\mathrm{i} & 0 \\
+0 & 2\mathrm{i} & 0 & -\mathrm{i}\sqrt{3} \\
+0 & 0 & \mathrm{i}\sqrt{3} & 0
+\end{pmatrix}.}
+\]
+
+\textbf{(2)} $\hat{J}_y$ 的最大本征值为 $\dfrac{3}{2}\hbar$。设对应的归一化本征态矢为 $\chi = (c_1, c_2, c_3, c_4)^T$，本征方程 $J_y\chi = \dfrac{3}{2}\hbar\chi$ 展开为：
+\begin{align*}
+-\mathrm{i}\sqrt{3}c_2 &= 3c_1, \\
+\mathrm{i}\sqrt{3}c_1 - 2\mathrm{i}c_3 &= 3c_2, \\
+2\mathrm{i}c_2 - \mathrm{i}\sqrt{3}c_4 &= 3c_3, \\
+\mathrm{i}\sqrt{3}c_3 &= 3c_4.
+\end{align*}
+由第一式得 $c_2 = \mathrm{i}\sqrt{3}c_1$；代入第二式得 $-2\mathrm{i}c_3 = 3\mathrm{i}\sqrt{3}c_1 - \mathrm{i}\sqrt{3}c_1 = 2\mathrm{i}\sqrt{3}c_1 \implies c_3 = -\sqrt{3}c_1$；代入第四式得 $c_4 = \dfrac{\mathrm{i}}{\sqrt{3}}(-\sqrt{3}c_1) = -\mathrm{i}c_1$。（代入第三式检验：$2\mathrm{i}(\mathrm{i}\sqrt{3}) - \mathrm{i}\sqrt{3}(-\mathrm{i}) = -3\sqrt{3} = 3(-\sqrt{3})$，完全满足。）
+
+由归一化条件 $|c_1|^2(1 + 3 + 3 + 1) = 8|c_1|^2 = 1$，取 $c_1 = \dfrac{1}{2\sqrt{2}}$，得
+\[
+\boxed{\ket{j = \tfrac{3}{2}, m_y = \tfrac{3}{2}} = \frac{1}{2\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i}\sqrt{3} \\ -\sqrt{3} \\ -\mathrm{i} \end{pmatrix}.}
+\]
+\textbf{各矩阵元的物理意义}：$c_1, c_2, c_3, c_4$ 分别是体系处于 $\ket{j = 3/2, m_y = 3/2}$ 态时，测量 $\hat{J}_z$ 得到本征值 $\dfrac{3}{2}\hbar, \dfrac{1}{2}\hbar, -\dfrac{1}{2}\hbar, -\dfrac{3}{2}\hbar$ 的\textbf{概率幅}，其模方分别给出相应的测量概率：
+\[
+P\!\left(\tfrac{3}{2}\hbar\right) = \frac{1}{8}, \qquad
+P\!\left(\tfrac{1}{2}\hbar\right) = \frac{3}{8}, \qquad
+P\!\left(-\tfrac{1}{2}\hbar\right) = \frac{3}{8}, \qquad
+P\!\left(-\tfrac{3}{2}\hbar\right) = \frac{1}{8}.
+\]
+\end{solution}
+
+\begin{problem}{题 3-18}{第 3 章\quad 表象理论}
+在由正交基矢 $\displaystyle \{|1\rangle, |2\rangle, |3\rangle\}$ 构成的三维态矢空间中, 哈密顿算符 $\displaystyle \hat{H}$ 与力学量 $\displaystyle \hat{A}$ 的矩阵为
+$$
+\hat {H} = E _ {0} \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & - 1 & 0 \\ 0 & 0 & - 1 \end{array} \right), \hat {A} = a \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right)
+$$
+
+(1)证明 $\displaystyle \hat{A}$ 为守恒量；
+
+(2)求出 $\displaystyle \hat{H}$ 与 $\displaystyle \hat{A}$ 的共同本征态矢组.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 算符 $\hat{A}$ 不显含时间（$\dfrac{\partial\hat{A}}{\partial t} = 0$）。直接计算对易子 $[\hat{H}, \hat{A}]$：
+\begin{align*}
+HA &= E_0 a\begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}
+= E_0 a\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & -1 & 0 \end{pmatrix}, \\
+AH &= E_0 a\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}
+= E_0 a\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & -1 & 0 \end{pmatrix}.
+\end{align*}
+因此 $[\hat{H}, \hat{A}] = HA - AH = 0$，且 $\dfrac{\partial\hat{A}}{\partial t} = 0$，故 $\hat{A}$ 为守恒量。
+
+\textbf{(2)} $\hat{H}$ 的本征值为 $E_0$（非简并，本征态 $\ket{1}$）和 $-E_0$（二重简并，子空间由 $\{\ket{2}, \ket{3}\}$ 张成）。
+- 对非简并态 $\ket{1}$，有 $\hat{A}\ket{1} = a\ket{1}$，已是共同本征态。
+- 在简并子空间 $\{\ket{2}, \ket{3}\}$ 中，$\hat{A}$ 的子矩阵为 $a\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$，其本征值为 $\pm a$，对应归一化本征态为 $\dfrac{1}{\sqrt{2}}(\ket{2} \pm \ket{3})$。
+
+综上所述，$\hat{H}$ 与 $\hat{A}$ 的正交归一共同本征态矢组为：
+\[
+\boxed{
+\begin{aligned}
+\ket{\psi_1} &= \ket{1}, & (E &= E_0,\quad A = a), \\
+\ket{\psi_2} &= \frac{1}{\sqrt{2}}(\ket{2} + \ket{3}), & (E &= -E_0,\quad A = a), \\
+\ket{\psi_3} &= \frac{1}{\sqrt{2}}(\ket{2} - \ket{3}), & (E &= -E_0,\quad A = -a).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 3-19}{第 3 章\quad 表象理论}
+一个空间转子, 其哈密顿量为 $\displaystyle \hat{H} = \dfrac{\hat{L}_x^2}{2I_x} + \dfrac{\hat{L}_y^2}{2I_y} + \dfrac{\hat{L}_z^2}{2I_z}$ . 转子的轨道角动量量子数 $\displaystyle l = 1$ , $\displaystyle I_x, I_y$ 与 $\displaystyle I_z$ 均为正实数.
+
+(1) 在角动量表象中求出 $\displaystyle \hat{L}_x, \hat{L}_y$ 与 $\displaystyle \hat{L}_z$ 的矩阵表示;
+
+(2) 求出 $\displaystyle \hat{H}$ 的本征值.
+\end{problem}
+
+\begin{solution}
+\textbf{(1)} 在 $l = 1$ 的 $(\hat{L}^2, \hat{L}_z)$ 表象中，角动量算符的矩阵表示为（推导过程同题 3-10）：
+\[
+\boxed{
+L_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+L_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -\mathrm{i} & 0 \\ \mathrm{i} & 0 & -\mathrm{i} \\ 0 & \mathrm{i} & 0 \end{pmatrix}, \qquad
+L_z = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+}
+\]
+
+\textbf{(2)} 计算各分量的平方矩阵：
+\[
+L_x^2 = \frac{\hbar^2}{2}\begin{pmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix}, \qquad
+L_y^2 = \frac{\hbar^2}{2}\begin{pmatrix} 1 & 0 & -1 \\ 0 & 2 & 0 \\ -1 & 0 & 1 \end{pmatrix}, \qquad
+L_z^2 = \hbar^2\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+代入哈密顿量 $\hat{H} = \dfrac{\hat{L}_x^2}{2I_x} + \dfrac{\hat{L}_y^2}{2I_y} + \dfrac{\hat{L}_z^2}{2I_z}$，得
+\[
+H = \hbar^2\begin{pmatrix}
+\dfrac{1}{4I_x} + \dfrac{1}{4I_y} + \dfrac{1}{2I_z} & 0 & \dfrac{1}{4I_x} - \dfrac{1}{4I_y} \\[8pt]
+0 & \dfrac{1}{2I_x} + \dfrac{1}{2I_y} & 0 \\[8pt]
+\dfrac{1}{4I_x} - \dfrac{1}{4I_y} & 0 & \dfrac{1}{4I_x} + \dfrac{1}{4I_y} + \dfrac{1}{2I_z}
+\end{pmatrix}.
+\]
+该矩阵为分块对角形式：
+- 由中间行/列直接得一个本征值：
+\[
+E_1 = \frac{\hbar^2}{2}\left(\frac{1}{I_x} + \frac{1}{I_y}\right)
+\]
+（对应本征态 $(0, 1, 0)^T$）。
+- 左上/右下组成的 $2\times 2$ 子矩阵形如 $\begin{pmatrix} p & q \\ q & p \end{pmatrix}$，其本征值为 $p \pm q$：
+\begin{align*}
+E_2 &= p - q = \hbar^2\left(\frac{1}{2I_y} + \frac{1}{2I_z}\right) = \frac{\hbar^2}{2}\left(\frac{1}{I_y} + \frac{1}{I_z}\right), \\
+E_3 &= p + q = \hbar^2\left(\frac{1}{2I_x} + \frac{1}{2I_z}\right) = \frac{\hbar^2}{2}\left(\frac{1}{I_z} + \frac{1}{I_x}\right),
+\end{align*}
+分别对应本征态 $\dfrac{1}{\sqrt{2}}(1, 0, -1)^T$ 和 $\dfrac{1}{\sqrt{2}}(1, 0, 1)^T$。
+
+因此，转子哈密顿量 $\hat{H}$ 的三个本征值为：
+\[
+\boxed{
+E_1 = \frac{\hbar^2}{2}\left(\frac{1}{I_x} + \frac{1}{I_y}\right), \qquad
+E_2 = \frac{\hbar^2}{2}\left(\frac{1}{I_y} + \frac{1}{I_z}\right), \qquad
+E_3 = \frac{\hbar^2}{2}\left(\frac{1}{I_z} + \frac{1}{I_x}\right).
+}
+\]
+\end{solution}
+
+\begin{problem}{题 3-20}{第 3 章\quad 表象理论}
+质量为 $\displaystyle \mu$ 的粒子受到力 $\displaystyle \boldsymbol{F}(\boldsymbol{r}) = -\nabla V(\boldsymbol{r})$ 的作用, 粒子的波函数满足动量空间薛定谔方程
+$$
+\mathrm{i} \hbar \dfrac {\partial}{\partial t} \phi (\boldsymbol {p}, t) = \left(\dfrac {p ^ {2}}{2 \mu} - \alpha \nabla_ {\boldsymbol {p}} ^ {2}\right) \phi (\boldsymbol {p}, t)
+$$
+
+其中 $\displaystyle \alpha$ 是实常数. 求 $\displaystyle F(r)$ .
+\end{problem}
+
+\begin{solution}
+在动量表象中，位置算符为 $\hat{\boldsymbol{r}} = \mathrm{i}\hbar\nabla_{\boldsymbol{p}}$，因此
+\[
+\hat{r}^2 = \hat{\boldsymbol{r}}\cdot\hat{\boldsymbol{r}} = -\hbar^2\nabla_{\boldsymbol{p}}^2 \implies -\nabla_{\boldsymbol{p}}^2 = \frac{\hat{r}^2}{\hbar^2}.
+\]
+对比动量空间的薛定谔方程
+\[
+\mathrm{i}\hbar\frac{\partial}{\partial t}\phi(\boldsymbol{p}, t) = \left[\frac{p^2}{2\mu} + V(\hat{\boldsymbol{r}})\right]\phi(\boldsymbol{p}, t)
+= \left(\frac{p^2}{2\mu} + \frac{\alpha}{\hbar^2}\hat{r}^2\right)\phi(\boldsymbol{p}, t),
+\]
+可知粒子在坐标空间中的势能函数为
+\[
+V(\boldsymbol{r}) = \frac{\alpha}{\hbar^2}r^2.
+\]
+于是粒子受到的力为
+\[
+\boldsymbol{F}(\boldsymbol{r}) = -\nabla V(\boldsymbol{r}) = -\frac{2\alpha}{\hbar^2}\boldsymbol{r}.
+\]
+该力为中心力，其径向分量（标量表达）为
+\[
+\boxed{F(r) = -\frac{\dd V}{\dd r} = -\frac{2\alpha}{\hbar^2}r \qquad \left(\text{矢量形式：}\boldsymbol{F}(\boldsymbol{r}) = -\frac{2\alpha}{\hbar^2}\boldsymbol{r}\right).}
+\]
+当 $\alpha > 0$ 时，为指向原点的线性恢复力（三维各向同性谐振子势）；当 $\alpha < 0$ 时，为背离原点的线性排斥力。
+\end{solution}

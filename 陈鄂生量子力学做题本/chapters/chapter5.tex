@@ -1,0 +1,2328 @@
+\bookchapter{5}{微扰论}
+
+\begin{problem}{题 5-1}{第 5 章\quad 微扰论}
+带有电荷 $\displaystyle q$ 的一维谐振子, 其哈密顿量为 $\displaystyle \hat{H} = -\dfrac{\hbar^2}{2\mu}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} + \dfrac{1}{2}\mu \omega^2 x^2$ . 振子受到恒定弱电场 $\displaystyle \vec{E} = \varepsilon \vec{e}_x$ 的作用. 电场的作用可视为微扰. 计算二级近似能量和一级近似波函数. 如果振子是各向同性介质中的离子(带有电荷 $\displaystyle q$ ), 计算由电场 $\displaystyle \varepsilon$ 引起的极化率.
+\end{problem}
+\begin{solution}
+体系的总哈密顿量为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x^2} + \frac{1}{2}\mu\omega^2 x^2, \qquad \hat{H}' = -q\varepsilon x.
+\]
+$\hat{H}_0$ 的本征能量和本征态为 $E_n^{(0)} = \left(n + \frac{1}{2}\right)\hbar\omega$，$|n\rangle$（$n = 0,1,2,\dots$）。
+
+利用谐振子的坐标矩阵元公式（设 $x = \sqrt{\frac{\hbar}{2\mu\omega}}(\hat{a} + \hat{a}^\dagger)$）：
+\[
+H'_{kn} = -q\varepsilon \langle k|x|n\rangle = -q\varepsilon \sqrt{\frac{\hbar}{2\mu\omega}}\left(\sqrt{n+1}\,\delta_{k,n+1} + \sqrt{n}\,\delta_{k,n-1}\right).
+\]
+因此一级能量修正为
+\[
+E_n^{(1)} = H'_{nn} = 0.
+\]
+二级能量修正为
+\begin{align*}
+E_n^{(2)} &= \sum_{k \neq n} \frac{|H'_{kn}|^2}{E_n^{(0)} - E_k^{(0)}} \\
+&= \frac{|H'_{n+1,n}|^2}{-\hbar\omega} + \frac{|H'_{n-1,n}|^2}{\hbar\omega} \\
+&= \frac{q^2\varepsilon^2\hbar}{2\mu\omega}\left(\frac{n+1}{-\hbar\omega} + \frac{n}{\hbar\omega}\right) = -\frac{q^2\varepsilon^2}{2\mu\omega^2}.
+\end{align*}
+（注意当 $n=0$ 时，第二项系数为 $0$，结果同样成立。）故二级近似能量为
+\[
+\boxed{E_n \approx \left(n + \frac{1}{2}\right)\hbar\omega - \frac{q^2\varepsilon^2}{2\mu\omega^2}.}
+\]
+一级近似波函数为
+\begin{align*}
+|\psi_n\rangle &\approx |n\rangle + \sum_{k \neq n}\frac{H'_{kn}}{E_n^{(0)} - E_k^{(0)}}|k\rangle \\
+&= |n\rangle + \frac{H'_{n+1,n}}{-\hbar\omega}|n+1\rangle + \frac{H'_{n-1,n}}{\hbar\omega}|n-1\rangle \\
+&= |n\rangle + \frac{q\varepsilon}{\sqrt{2\mu\hbar\omega^3}}\left(\sqrt{n+1}\,|n+1\rangle - \sqrt{n}\,|n-1\rangle\right).
+\end{align*}
+即在坐标表象中
+\[
+\boxed{\psi_n(x) \approx \psi_n^{(0)}(x) + \frac{q\varepsilon}{\sqrt{2\mu\hbar\omega^3}}\left(\sqrt{n+1}\,\psi_{n+1}^{(0)}(x) - \sqrt{n}\,\psi_{n-1}^{(0)}(x)\right).}
+\]
+对于各向同性介质中带电荷 $q$ 的离子，在外电场 $\varepsilon$ 作用下诱导的平均电偶极矩为
+\[
+\langle p_x\rangle = q\langle x\rangle = -\frac{\partial E_n}{\partial \varepsilon} = \frac{q^2}{\mu\omega^2}\varepsilon.
+\]
+因此极化率 $\alpha$ 为
+\[
+\boxed{\alpha = \frac{\langle p_x\rangle}{\varepsilon} = \frac{q^2}{\mu\omega^2}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-2}{第 5 章\quad 微扰论}
+已知体系的哈密顿量在某力学量表象中表示为
+$$
+\hat {H} = E _ {0} \left( \begin{array}{c c c} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right) + \varepsilon \left( \begin{array}{c c c} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array} \right)
+$$
+其中 $\displaystyle E_0, \varepsilon > 0, \varepsilon \ll E_0$ . 试用微扰方法求二级近似能量和一级近似态矢.
+\end{problem}
+\begin{solution}
+将哈密顿量分解为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = E_0\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+\hat{H}' = \varepsilon\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
+\]
+首先求 $\hat{H}_0$ 的本征值与本征态矢。由久期方程
+\[
+\det\begin{pmatrix} -\lambda & 1 & 0 \\ 1 & -\lambda & 1 \\ 0 & 1 & -\lambda \end{pmatrix} = -\lambda(\lambda^2 - 2) = 0,
+\]
+得三个非简并零级本征值：
+\[
+E_1^{(0)} = -\sqrt{2}\,E_0, \qquad E_2^{(0)} = 0, \qquad E_3^{(0)} = \sqrt{2}\,E_0.
+\]
+对应的归一化本征态矢为
+\[
+|1^{(0)}\rangle = \frac{1}{2}\begin{pmatrix} 1 \\ -\sqrt{2} \\ 1 \end{pmatrix}, \qquad
+|2^{(0)}\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}, \qquad
+|3^{(0)}\rangle = \frac{1}{2}\begin{pmatrix} 1 \\ \sqrt{2} \\ 1 \end{pmatrix}.
+\]
+计算微扰 $\hat{H}'$ 在 $\hat{H}_0$ 本征基下的矩阵元：
+\begin{align*}
+H'_{11} &= \frac{\varepsilon}{4}(-2\sqrt{2}) = -\frac{\sqrt{2}}{2}\varepsilon, &
+H'_{22} &= 0, &
+H'_{33} &= \frac{\varepsilon}{4}(2\sqrt{2}) = \frac{\sqrt{2}}{2}\varepsilon, \\
+H'_{12} &= \frac{\varepsilon}{2\sqrt{2}}(\sqrt{2}) = \frac{\varepsilon}{2}, &
+H'_{13} &= \frac{\varepsilon}{4}(0) = 0, &
+H'_{23} &= \frac{\varepsilon}{2\sqrt{2}}(-\sqrt{2}) = -\frac{\varepsilon}{2}.
+\end{align*}
+（所有矩阵元均为实数，故 $H'_{jk} = H'_{kj}$。）
+
+由此得到二级近似能量：
+\begin{align*}
+E_1 &\approx E_1^{(0)} + H'_{11} + \frac{|H'_{21}|^2}{E_1^{(0)} - E_2^{(0)}} + \frac{|H'_{31}|^2}{E_1^{(0)} - E_3^{(0)}}
+= -\sqrt{2}\,E_0 - \frac{\sqrt{2}}{2}\varepsilon - \frac{\varepsilon^2}{4\sqrt{2}\,E_0}, \\
+E_2 &\approx E_2^{(0)} + H'_{22} + \frac{|H'_{12}|^2}{E_2^{(0)} - E_1^{(0)}} + \frac{|H'_{32}|^2}{E_2^{(0)} - E_3^{(0)}}
+= 0 + 0 + \frac{\varepsilon^2}{4\sqrt{2}\,E_0} - \frac{\varepsilon^2}{4\sqrt{2}\,E_0} = 0, \\
+E_3 &\approx E_3^{(0)} + H'_{33} + \frac{|H'_{13}|^2}{E_3^{(0)} - E_1^{(0)}} + \frac{|H'_{23}|^2}{E_3^{(0)} - E_2^{(0)}}
+= \sqrt{2}\,E_0 + \frac{\sqrt{2}}{2}\varepsilon + \frac{\varepsilon^2}{4\sqrt{2}\,E_0}.
+\end{align*}
+即
+\[
+\boxed{E_1 \approx -\sqrt{2}\,E_0 - \frac{\sqrt{2}}{2}\varepsilon - \frac{\sqrt{2}}{8}\frac{\varepsilon^2}{E_0}, \quad E_2 \approx 0, \quad E_3 \approx \sqrt{2}\,E_0 + \frac{\sqrt{2}}{2}\varepsilon + \frac{\sqrt{2}}{8}\frac{\varepsilon^2}{E_0}.}
+\]
+一级近似态矢为 $|n\rangle \approx |n^{(0)}\rangle + \sum_{k \neq n}\frac{H'_{kn}}{E_n^{(0)} - E_k^{(0)}}|k^{(0)}\rangle$：
+\begin{align*}
+|1\rangle &\approx |1^{(0)}\rangle + \frac{H'_{21}}{E_1^{(0)} - E_2^{(0)}}|2^{(0)}\rangle = |1^{(0)}\rangle - \frac{\varepsilon}{2\sqrt{2}\,E_0}|2^{(0)}\rangle, \\
+|2\rangle &\approx |2^{(0)}\rangle + \frac{H'_{12}}{E_2^{(0)} - E_1^{(0)}}|1^{(0)}\rangle + \frac{H'_{32}}{E_2^{(0)} - E_3^{(0)}}|3^{(0)}\rangle = |2^{(0)}\rangle + \frac{\varepsilon}{2\sqrt{2}\,E_0}\left(|1^{(0)}\rangle + |3^{(0)}\rangle\right), \\
+|3\rangle &\approx |3^{(0)}\rangle + \frac{H'_{23}}{E_3^{(0)} - E_2^{(0)}}|2^{(0)}\rangle = |3^{(0)}\rangle - \frac{\varepsilon}{2\sqrt{2}\,E_0}|2^{(0)}\rangle.
+\end{align*}
+代回原力学量表象（列向量形式）：
+\[
+\boxed{
+\begin{aligned}
+|1\rangle &\approx \frac{1}{2}\begin{pmatrix} 1 - \frac{\varepsilon}{2E_0} \\ -\sqrt{2} \\ 1 + \frac{\varepsilon}{2E_0} \end{pmatrix}, \\
+|2\rangle &\approx \frac{1}{\sqrt{2}}\begin{pmatrix} 1 + \frac{\varepsilon}{2E_0} \\ 0 \\ -1 + \frac{\varepsilon}{2E_0} \end{pmatrix}, \\
+|3\rangle &\approx \frac{1}{2}\begin{pmatrix} 1 - \frac{\varepsilon}{2E_0} \\ \sqrt{2} \\ 1 + \frac{\varepsilon}{2E_0} \end{pmatrix}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-3}{第 5 章\quad 微扰论}
+在 $\displaystyle \hat{H}_0$ 表象中 $\displaystyle \hat{H}$ 的矩阵为
+$$
+\hat {H} = \left( \begin{array}{c c c} E _ {1} ^ {(0)} & 0 & a \\ 0 & E _ {2} ^ {(0)} & b \\ a ^ {*} & b ^ {*} & E _ {3} ^ {(0)} \end{array} \right)
+$$
+其中 $\displaystyle E_{i}^{(0)}(i = 1,2,3)$ 为实数，且 $\displaystyle \left|a\right|, \left|b\right|$ 比 $\displaystyle \left|E_{i}^{(0)}\right|$ 小得多. 试用微扰论求能量至二级近似.
+\end{problem}
+\begin{solution}
+在 $\hat{H}_0$ 表象中，$\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = \begin{pmatrix} E_1^{(0)} & 0 & 0 \\ 0 & E_2^{(0)} & 0 \\ 0 & 0 & E_3^{(0)} \end{pmatrix}, \qquad
+\hat{H}' = \begin{pmatrix} 0 & 0 & a \\ 0 & 0 & b \\ a^* & b^* & 0 \end{pmatrix}.
+\]
+显然微扰的对角矩阵元全为零：$H'_{11} = H'_{22} = H'_{33} = 0$，非零非对角矩阵元为 $H'_{13} = (H'_{31})^* = a$，$H'_{23} = (H'_{32})^* = b$。
+
+假设 $E_1^{(0)}, E_2^{(0)}, E_3^{(0)}$ 彼此不简并（且 $|a| \ll |E_1^{(0)} - E_3^{(0)}|$，$|b| \ll |E_2^{(0)} - E_3^{(0)}|$），应用非简并定态微扰公式 $E_n \approx E_n^{(0)} + H'_{nn} + \sum_{k \neq n}\frac{|H'_{kn}|^2}{E_n^{(0)} - E_k^{(0)}}$ 得：
+\begin{align*}
+E_1 &\approx E_1^{(0)} + \frac{|H'_{31}|^2}{E_1^{(0)} - E_3^{(0)}} = E_1^{(0)} + \frac{|a|^2}{E_1^{(0)} - E_3^{(0)}}, \\
+E_2 &\approx E_2^{(0)} + \frac{|H'_{32}|^2}{E_2^{(0)} - E_3^{(0)}} = E_2^{(0)} + \frac{|b|^2}{E_2^{(0)} - E_3^{(0)}}, \\
+E_3 &\approx E_3^{(0)} + \frac{|H'_{13}|^2}{E_3^{(0)} - E_1^{(0)}} + \frac{|H'_{23}|^2}{E_3^{(0)} - E_2^{(0)}} = E_3^{(0)} + \frac{|a|^2}{E_3^{(0)} - E_1^{(0)}} + \frac{|b|^2}{E_3^{(0)} - E_2^{(0)}}.
+\end{align*}
+故能量至二级近似为
+\[
+\boxed{
+\begin{aligned}
+E_1 &\approx E_1^{(0)} + \frac{|a|^2}{E_1^{(0)} - E_3^{(0)}}, \\
+E_2 &\approx E_2^{(0)} + \frac{|b|^2}{E_2^{(0)} - E_3^{(0)}}, \\
+E_3 &\approx E_3^{(0)} + \frac{|a|^2}{E_3^{(0)} - E_1^{(0)}} + \frac{|b|^2}{E_3^{(0)} - E_2^{(0)}}.
+\end{aligned}
+}
+\]
+**注**：若 $E_1^{(0)} = E_2^{(0)} \neq E_3^{(0)}$，由于 $\hat{H}'$ 在 $\{|1\rangle, |2\rangle\}$ 简并子空间内的矩阵元为零，且二级微扰矩阵元同样可以通过简并微扰（参见题 5-35）处理，此时分裂出的一级修正仍为零，二级修正为 $0$ 和 $\frac{|a|^2 + |b|^2}{E_1^{(0)} - E_3^{(0)}}$。
+\end{solution}
+
+\begin{problem}{题 5-4}{第 5 章\quad 微扰论}
+考虑到类氢原子核不是点电荷, 而是半径为 $\displaystyle R$ 的均匀带电 $\displaystyle Ze$ 的球体, 用微扰方法计算这种效应对类氢原子基态能量的一级修正. 已知电子在球形核电场的势能为
+\begingroup
+\renewcommand{\arraystretch}{1.8}
+\[
+V(r) = \begin{cases}
+-\dfrac{Ze^2}{r}, & r > R, \\[1.5em]
+\dfrac{Ze^2}{2R}\left(\dfrac{r^2}{R^2}-3\right), & r < R.
+\end{cases}
+\]
+\endgroup
+如果类氢原子核是半径为 $\displaystyle R$ 的均匀带电球面, 结果又如何?
+\end{problem}
+\begin{solution}
+将点电荷势能 $V_0(r) = -\frac{Ze^2}{r}$ 作为未微扰势能，微扰为 $\hat{H}' = V(r) - V_0(r)$。对于半径为 $R$ 的均匀带电球体：
+\[
+\hat{H}'(r) = \begin{cases}
+\dfrac{Ze^2}{2R}\left(\dfrac{r^2}{R^2} - 3\right) + \dfrac{Ze^2}{r}, & r < R, \\[1em]
+0, & r > R.
+\end{cases}
+\]
+类氢原子基态（$1s$）波函数为
+\[
+\psi_{100}(\vec{r}) = \frac{1}{\sqrt{\pi}}\left(\frac{Z}{a}\right)^{3/2} \mathrm{e}^{-Zr/a},
+\]
+其中 $a = \frac{\hbar^2}{\mu e^2}$ 为玻尔半径。基态能量的一级修正为
+\[
+\Delta E^{(1)} = \int_0^R \left[\frac{Ze^2}{2R}\left(\frac{r^2}{R^2} - 3\right) + \frac{Ze^2}{r}\right] \frac{1}{\pi}\left(\frac{Z}{a}\right)^3 \mathrm{e}^{-2Zr/a} \cdot 4\pi r^2\,\dd r.
+\]
+由于核半径远小于第一玻尔轨道半径（$R \ll a/Z$），在积分区间 $0 \le r \le R$ 内可近似取 $\mathrm{e}^{-2Zr/a} \approx 1$：
+\begin{align*}
+\Delta E^{(1)} &\approx 4Ze^2\left(\frac{Z}{a}\right)^3 \int_0^R \left[\frac{1}{2R}\left(\frac{r^2}{R^2} - 3\right) + \frac{1}{r}\right] r^2\,\dd r \\
+&= 4Ze^2\left(\frac{Z}{a}\right)^3 \left[\frac{R^2}{10} - \frac{R^2}{2} + \frac{R^2}{2}\right] \\
+&= \frac{2}{5}\frac{Z^2 e^2}{a}\left(\frac{ZR}{a}\right)^2.
+\end{align*}
+利用基态能量 $E_1^{(0)} = -\frac{Z^2 e^2}{2a}$，也可写作 $\Delta E^{(1)} = -\frac{4}{5}\left(\frac{ZR}{a}\right)^2 E_1^{(0)} > 0$。
+
+若原子核是半径为 $R$ 的均匀带电球面，则在球面内（$r < R$）势能为常数 $V(r) = -\frac{Ze^2}{R}$，于是微扰为
+\[
+\hat{H}'_{\text{shell}}(r) = \begin{cases}
+-\dfrac{Ze^2}{R} + \dfrac{Ze^2}{r}, & r < R, \\[1em]
+0, & r > R.
+\end{cases}
+\]
+同样在 $r \le R$ 内近似 $\mathrm{e}^{-2Zr/a} \approx 1$，得
+\begin{align*}
+\Delta E^{(1)}_{\text{shell}} &\approx 4Ze^2\left(\frac{Z}{a}\right)^3 \int_0^R \left(-\frac{1}{R} + \frac{1}{r}\right) r^2\,\dd r \\
+&= 4Ze^2\left(\frac{Z}{a}\right)^3 \left(-\frac{R^2}{3} + \frac{R^2}{2}\right) \\
+&= \frac{2}{3}\frac{Z^2 e^2}{a}\left(\frac{ZR}{a}\right)^2.
+\end{align*}
+因此结果分别为
+\[
+\boxed{\Delta E^{(1)}_{\text{sphere}} = \frac{2}{5}\frac{Z^2 e^2}{a}\left(\frac{ZR}{a}\right)^2, \qquad \Delta E^{(1)}_{\text{shell}} = \frac{2}{3}\frac{Z^2 e^2}{a}\left(\frac{ZR}{a}\right)^2.}
+\]
+可见核电荷分布越向外集中（球面比实心球），势阱底部变浅越多，基态能级抬高越大（$\frac{2}{3} > \frac{2}{5}$）。
+\end{solution}
+
+\begin{problem}{题 5-5}{第 5 章\quad 微扰论}
+一维无限深方势阱 $\displaystyle (0 < x < a)$ 中的粒子受到微扰 $\displaystyle \hat{H}' = A\cos (\pi x / a)$ $\displaystyle (0 < x < a)$ 的作用, 其中 $\displaystyle A$ 为实常数, 求基态能量的二级近似与波函数的一级近似.
+\end{problem}
+\begin{solution}
+未微扰一维无限深方势阱 $(0 < x < a)$ 的本征能量和本征波函数为
+\[
+E_n^{(0)} = \frac{n^2\pi^2\hbar^2}{2\mu a^2}, \qquad \psi_n^{(0)}(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a} \qquad (n = 1, 2, 3, \dots).
+\]
+计算微扰 $\hat{H}' = A\cos\frac{\pi x}{a}$ 在基态（$n=1$）与各态（$k$）之间的矩阵元：
+\begin{align*}
+H'_{k1} &= \frac{2A}{a}\int_0^a \sin\frac{k\pi x}{a}\cos\frac{\pi x}{a}\sin\frac{\pi x}{a}\,\dd x \\
+&= \frac{A}{a}\int_0^a \sin\frac{k\pi x}{a}\sin\frac{2\pi x}{a}\,\dd x \\
+&= \frac{A}{2}\,\delta_{k,2}.
+\end{align*}
+（因为 $\{\sqrt{\frac{2}{a}}\sin\frac{k\pi x}{a}\}$ 在 $(0,a)$ 上构成正交归一完备集。）
+
+于是只有 $k=2$ 的矩阵元非零：$H'_{21} = \frac{A}{2}$，且 $H'_{11} = 0$。
+
+基态能量的一级修正为 $E_1^{(1)} = H'_{11} = 0$。二级修正为
+\[
+E_1^{(2)} = \frac{|H'_{21}|^2}{E_1^{(0)} - E_2^{(0)}} = \frac{A^2/4}{(1 - 4)\dfrac{\pi^2\hbar^2}{2\mu a^2}} = -\frac{\mu a^2 A^2}{6\pi^2\hbar^2}.
+\]
+故基态能量的二级近似为
+\[
+\boxed{E_1 \approx \frac{\pi^2\hbar^2}{2\mu a^2} - \frac{\mu a^2 A^2}{6\pi^2\hbar^2}.}
+\]
+基态波函数的一级近似为
+\[
+\psi_1(x) \approx \psi_1^{(0)}(x) + \frac{H'_{21}}{E_1^{(0)} - E_2^{(0)}}\psi_2^{(0)}(x) = \psi_1^{(0)}(x) - \frac{\mu a^2 A}{3\pi^2\hbar^2}\psi_2^{(0)}(x).
+\]
+即
+\[
+\boxed{\psi_1(x) \approx \sqrt{\frac{2}{a}}\left(\sin\frac{\pi x}{a} - \frac{\mu a^2 A}{3\pi^2\hbar^2}\sin\frac{2\pi x}{a}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-6}{第 5 章\quad 微扰论}
+一维谐振子 $\displaystyle \left(V = \dfrac{1}{2}\mu \omega^2 x^2\right)$ 受到微扰 $\displaystyle \hat{H}' = \dfrac{1}{2}\lambda \mu \omega^2 x^2$ 的作用 $\displaystyle (|\lambda| \ll 1)$ , 计算能量的三级近似值, 并与严格值比较.
+\end{problem}
+\begin{solution}
+未微扰体系为一维谐振子，$\hat{H}_0 = \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu\omega^2 x^2$，本征能量 $E_n^{(0)} = \left(n + \frac{1}{2}\right)\hbar\omega$。
+微扰为
+\[
+\hat{H}' = \frac{1}{2}\lambda\mu\omega^2 x^2 = \frac{\lambda\hbar\omega}{4}(\hat{a} + \hat{a}^\dagger)^2 = \frac{\lambda\hbar\omega}{4}\left(\hat{a}^2 + (\hat{a}^\dagger)^2 + 2\hat{a}^\dagger\hat{a} + 1\right).
+\]
+因此微扰矩阵元仅有三条非零对角线：
+\begin{align*}
+H'_{nn} &= \frac{\lambda\hbar\omega}{4}(2n + 1) = \frac{\lambda}{2}E_n^{(0)}, \\
+H'_{n+2,n} &= H'_{n,n+2} = \frac{\lambda\hbar\omega}{4}\sqrt{(n+1)(n+2)}, \\
+H'_{n-2,n} &= H'_{n,n-2} = \frac{\lambda\hbar\omega}{4}\sqrt{n(n-1)}.
+\end{align*}
+依次计算各级修正：
+
+1. 一级修正：
+\[
+E_n^{(1)} = H'_{nn} = \frac{\lambda}{2}\left(n + \frac{1}{2}\right)\hbar\omega.
+\]
+2. 二级修正：
+\begin{align*}
+E_n^{(2)} &= \frac{|H'_{n+2,n}|^2}{-2\hbar\omega} + \frac{|H'_{n-2,n}|^2}{2\hbar\omega} \\
+&= \frac{\lambda^2\hbar\omega}{32}\left[-(n+1)(n+2) + n(n-1)\right] \\
+&= -\frac{\lambda^2}{8}\left(n + \frac{1}{2}\right)\hbar\omega.
+\end{align*}
+3. 三级修正（使用非简并三级能量微扰公式）：
+\[
+E_n^{(3)} = \sum_{k \neq n}\sum_{m \neq n}\frac{H'_{nk}H'_{km}H'_{mn}}{(E_n^{(0)}-E_k^{(0)})(E_n^{(0)}-E_m^{(0)})} - H'_{nn}\sum_{k \neq n}\frac{|H'_{kn}|^2}{(E_n^{(0)}-E_k^{(0)})^2}.
+\]
+由于 $H'$ 仅连接 $n$ 与 $n\pm 2$，第一项中只有 $k = m = n\pm 2$ 有贡献，于是两项可合并为
+\begin{align*}
+E_n^{(3)} &= \sum_{k = n\pm 2}\frac{(H'_{kk} - H'_{nn})|H'_{kn}|^2}{(E_n^{(0)} - E_k^{(0)})^2}.
+\end{align*}
+分别代入 $k = n+2$（$H'_{kk} - H'_{nn} = \lambda\hbar\omega$，分母 $4\hbar^2\omega^2$）和 $k = n-2$（$H'_{kk} - H'_{nn} = -\lambda\hbar\omega$，分母 $4\hbar^2\omega^2$）：
+\begin{align*}
+E_n^{(3)} &= \frac{\lambda\hbar\omega}{4\hbar^2\omega^2}\left[|H'_{n+2,n}|^2 - |H'_{n-2,n}|^2\right] \\
+&= \frac{\lambda^3\hbar\omega}{64}\left[(n+1)(n+2) - n(n-1)\right] \\
+&= \frac{\lambda^3}{16}\left(n + \frac{1}{2}\right)\hbar\omega.
+\end{align*}
+综上，三级近似能量为
+\[
+\boxed{E_n \approx \left(1 + \frac{1}{2}\lambda - \frac{1}{8}\lambda^2 + \frac{1}{16}\lambda^3\right)\left(n + \frac{1}{2}\right)\hbar\omega.}
+\]
+**与严格值比较**：总哈密顿量 $\hat{H} = \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu(1+\lambda)\omega^2 x^2$ 是一个角频率为 $\omega' = \omega\sqrt{1+\lambda}$ 的谐振子，其严格能量为
+\[
+E_n^{\text{exact}} = \left(n + \frac{1}{2}\right)\hbar\omega\sqrt{1+\lambda} = \left(1 + \frac{1}{2}\lambda - \frac{1}{8}\lambda^2 + \frac{1}{16}\lambda^3 - \cdots\right)\left(n + \frac{1}{2}\right)\hbar\omega.
+\]
+三级微扰结果与严格解对 $\lambda$ 的泰勒展开式至 $\lambda^3$ 阶完全一致。
+\end{solution}
+
+\begin{problem}{题 5-7}{第 5 章\quad 微扰论}
+试求哈密顿量为 $\displaystyle \hat{H} = -\dfrac{\hbar^2}{2\mu}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} +\dfrac{1}{2}\mu \omega^2 x^2 +ax^3 +bx^4$ 的体系的一级近似能量, 其中 $\displaystyle a$ 与 $\displaystyle b$ 是小的常数.
+\end{problem}
+\begin{solution}
+取 $\hat{H}_0 = -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x^2} + \frac{1}{2}\mu\omega^2 x^2$，微扰为 $\hat{H}' = ax^3 + bx^4$。
+$\hat{H}_0$ 的本征能量为 $E_n^{(0)} = \left(n + \frac{1}{2}\right)\hbar\omega$，对应本征态 $|n\rangle$。
+
+一级能量修正为
+\[
+E_n^{(1)} = \langle n|ax^3 + bx^4|n\rangle = a\langle n|x^3|n\rangle + b\langle n|x^4|n\rangle.
+\]
+由于谐振子本征态具有确定的宇称（$(-1)^n$），而 $x^3$ 是奇宇称算符，因此
+\[
+\langle n|x^3|n\rangle = 0.
+\]
+利用产生、湮灭算符 $x = \sqrt{\frac{\hbar}{2\mu\omega}}(\hat{a} + \hat{a}^\dagger)$ 计算 $\langle n|x^4|n\rangle$。在 $(\hat{a} + \hat{a}^\dagger)^4$ 的展开式中，只有含两个 $\hat{a}$ 和两个 $\hat{a}^\dagger$ 的 6 项对对角元有贡献：
+\[
+\hat{a}^2(\hat{a}^\dagger)^2 + (\hat{a}^\dagger)^2\hat{a}^2 + \hat{a}\hat{a}^\dagger\hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a}\hat{a}^\dagger\hat{a} + \hat{a}(\hat{a}^\dagger)^2\hat{a} + \hat{a}^\dagger\hat{a}^2\hat{a}^\dagger.
+\]
+它们在 $|n\rangle$ 上的期望值分别为：
+\begin{align*}
+\langle n|\hat{a}^2(\hat{a}^\dagger)^2|n\rangle &= (n+1)(n+2), &
+\langle n|(\hat{a}^\dagger)^2\hat{a}^2|n\rangle &= n(n-1), \\
+\langle n|\hat{a}\hat{a}^\dagger\hat{a}\hat{a}^\dagger|n\rangle &= (n+1)^2, &
+\langle n|\hat{a}^\dagger\hat{a}\hat{a}^\dagger\hat{a}|n\rangle &= n^2, \\
+\langle n|\hat{a}(\hat{a}^\dagger)^2\hat{a}|n\rangle &= n(n+1), &
+\langle n|\hat{a}^\dagger\hat{a}^2\hat{a}^\dagger|n\rangle &= n(n+1).
+\end{align*}
+六项之和为
+\[
+(n^2+3n+2) + (n^2-n) + (n^2+2n+1) + n^2 + 2(n^2+n) = 6n^2 + 6n + 3 = 3(2n^2 + 2n + 1).
+\]
+因此
+\[
+\langle n|x^4|n\rangle = \frac{3\hbar^2}{4\mu^2\omega^2}(2n^2 + 2n + 1).
+\]
+于是体系的一级近似能量为
+\[
+\boxed{E_n \approx \left(n + \frac{1}{2}\right)\hbar\omega + \frac{3b\hbar^2}{4\mu^2\omega^2}(2n^2 + 2n + 1).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-8}{第 5 章\quad 微扰论}
+粒子的哈密顿量 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ . $\displaystyle \hat{H}_0$ 与 $\displaystyle \hat{H}'$ 在 $\displaystyle Q$ 表象中的矩阵为
+$$
+\hat {H} _ {0} = E _ {0} \left( \begin{array}{c c c} 2 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 2 \end{array} \right), \hat {H} ^ {\prime} = \varepsilon \left( \begin{array}{c c c} 0 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{array} \right)
+$$
+其中 $\displaystyle E_0$ 为正实数, $\displaystyle \left|\varepsilon\right| \ll E_0$ , $\displaystyle \hat{H}'$ 为微扰.
+
+(1) 忽略微扰, 求出 $\displaystyle \hat{H}_0$ 的本征值与本征态矢;
+
+(2) 考虑微扰, 求出基态的二级近似能量和一级近似态矢.
+\end{problem}
+\begin{solution}
+**(1)** 求 $\hat{H}_0$ 的本征值与本征态矢。由久期方程
+\[
+\det\begin{pmatrix} 2-\lambda & 0 & 1 \\ 0 & 2-\lambda & 0 \\ 1 & 0 & 2-\lambda \end{pmatrix} = (2-\lambda)\left[(2-\lambda)^2 - 1\right] = 0,
+\]
+得本征值为（以 $E_0$ 为单位）：$\lambda = 1, 2, 3$，即
+\[
+\boxed{E_1^{(0)} = E_0 \text{（非简并，基态）}, \qquad E_2^{(0)} = 2E_0, \qquad E_3^{(0)} = 3E_0.}
+\]
+对应的归一化本征态矢为
+\[
+\boxed{
+|1^{(0)}\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}, \qquad
+|2^{(0)}\rangle = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \qquad
+|3^{(0)}\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}.
+}
+\]
+
+**(2)** 计算微扰 $\hat{H}' = \varepsilon\operatorname{diag}(0, 2, 2)$ 在基态 $|1^{(0)}\rangle$ 与各态之间的矩阵元：
+\begin{align*}
+H'_{11} &= \frac{\varepsilon}{2}(1, 0, -1)\begin{pmatrix} 0 \\ 0 \\ -2 \end{pmatrix} = \varepsilon, \\
+H'_{21} &= \frac{\varepsilon}{\sqrt{2}}(0, 1, 0)\begin{pmatrix} 0 \\ 0 \\ -2 \end{pmatrix} = 0, \\
+H'_{31} &= \frac{\varepsilon}{2}(1, 0, 1)\begin{pmatrix} 0 \\ 0 \\ -2 \end{pmatrix} = -\varepsilon.
+\end{align*}
+由于基态非简并，应用非简并微扰公式得基态二级近似能量：
+\[
+E_1 \approx E_1^{(0)} + H'_{11} + \frac{|H'_{21}|^2}{E_1^{(0)} - E_2^{(0)}} + \frac{|H'_{31}|^2}{E_1^{(0)} - E_3^{(0)}}
+= E_0 + \varepsilon + 0 + \frac{\varepsilon^2}{-2E_0}
+= E_0 + \varepsilon - \frac{\varepsilon^2}{2E_0}.
+\]
+基态一级近似态矢为
+\[
+|1\rangle \approx |1^{(0)}\rangle + \frac{H'_{31}}{E_1^{(0)} - E_3^{(0)}}|3^{(0)}\rangle
+= |1^{(0)}\rangle + \frac{-\varepsilon}{-2E_0}|3^{(0)}\rangle
+= |1^{(0)}\rangle + \frac{\varepsilon}{2E_0}|3^{(0)}\rangle.
+\]
+代回 $Q$ 表象：
+\[
+\boxed{E_1 \approx E_0 + \varepsilon - \frac{\varepsilon^2}{2E_0}, \qquad |1\rangle \approx \frac{1}{\sqrt{2}}\begin{pmatrix} 1 + \dfrac{\varepsilon}{2E_0} \\[0.6em] 0 \\[0.4em] -1 + \dfrac{\varepsilon}{2E_0} \end{pmatrix}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-9}{第 5 章\quad 微扰论}
+一个质量为 $\displaystyle \mu$ 的粒子在一维势场中运动, 势函数为
+$$
+V (x) = \left\{ \begin{array}{l l} \infty , & | x | > 3 a \\ 0, & a <   x <   3 a \\ V _ {0}, & | x | <   a \\ 0, & - 3 a <   x <   - a \end{array} \right.
+$$
+将 $\displaystyle V_{0}$ 部分视为在宽度为 $\displaystyle 6a$ 的无限深方势阱 $\displaystyle (V = 0, |x| < 3a; V = \infty, |x| > 3a)$ 中的微扰，用微扰方法求基态一级近似能量.
+\end{problem}
+\begin{solution}
+未微扰体系是宽度为 $L = 6a$、位于 $-3a < x < 3a$ 内的无限深方势阱。由于势阱关于原点对称，其基态能量和波函数为
+\[
+E_1^{(0)} = \frac{\pi^2\hbar^2}{2\mu(6a)^2} = \frac{\pi^2\hbar^2}{72\mu a^2}, \qquad
+\psi_1^{(0)}(x) = \frac{1}{\sqrt{3a}}\cos\left(\frac{\pi x}{6a}\right) \quad (|x| < 3a).
+\]
+微扰势能为
+\[
+\hat{H}'(x) = \begin{cases} V_0, & |x| < a, \\ 0, & a < |x| < 3a. \end{cases}
+\]
+基态能量的一级修正为
+\begin{align*}
+E_1^{(1)} &= \int_{-a}^{a} V_0 |\psi_1^{(0)}(x)|^2\,\dd x = \frac{2V_0}{3a}\int_0^a \cos^2\left(\frac{\pi x}{6a}\right)\,\dd x \\
+&= \frac{V_0}{3a}\int_0^a \left[1 + \cos\left(\frac{\pi x}{3a}\right)\right]\dd x \\
+&= \frac{V_0}{3a}\left[x + \frac{3a}{\pi}\sin\left(\frac{\pi x}{3a}\right)\right]_0^a \\
+&= \frac{V_0}{3}\left(1 + \frac{3\sqrt{3}}{2\pi}\right) = V_0\left(\frac{1}{3} + \frac{\sqrt{3}}{2\pi}\right).
+\end{align*}
+因此基态的一级近似能量为
+\[
+\boxed{E_1 \approx \frac{\pi^2\hbar^2}{72\mu a^2} + V_0\left(\frac{1}{3} + \frac{\sqrt{3}}{2\pi}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-10}{第 5 章\quad 微扰论}
+体系的哈密顿量 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ , 其中 $\displaystyle \hat{H}' = \mathrm{i}\lambda[\hat{A}, \hat{H}_0]$ 是微扰, $\displaystyle \hat{A}$ 是厄米算符, $\displaystyle \lambda$ 是实数. 令 $\displaystyle \hat{B}$ 是另一个厄米算符, $\displaystyle \hat{C} = \mathrm{i}[\hat{B}, \hat{A}]$ .
+
+(1)已知在 $\displaystyle \hat{H}_0$ 的非简并的基态上, 算符 $\displaystyle \hat{A}, \hat{B}$ 与 $\displaystyle \hat{C}$ 的平均值为 $\displaystyle \langle A \rangle_0, \langle B \rangle_0, \langle C \rangle_0$ . 考虑微扰后, 计算 $\displaystyle \hat{B}$ 在基态上的平均值 $\displaystyle \langle B \rangle$ 到 $\displaystyle \lambda$ 的一级近似.
+
+(2)在以下问题中检验你的结果,
+$$
+\hat {H} _ {0} = \sum_ {k = 1} ^ {3} \left(\dfrac {\hat {p} _ {k} ^ {2}}{2 \mu} + \dfrac {1}{2} \mu \omega^ {2} x _ {k} ^ {2}\right), \hat {H} ^ {\prime} = \lambda x _ {3}
+$$
+计算 $\displaystyle \langle x_k\rangle$ (基态)到 $\displaystyle \lambda$ 的一级近似, 用 $\displaystyle \langle x_k\rangle$ 的严格值同你的结果比较.
+\end{problem}
+\begin{solution}
+**(1)** 设 $\hat{H}_0$ 的非简并基态为 $|0\rangle$，其余本征态为 $|n\rangle$（$n \neq 0$），本征能量为 $E_n^{(0)}$。微扰矩阵元为
+\[
+H'_{n0} = \mathrm{i}\lambda \langle n|[\hat{A}, \hat{H}_0]|0\rangle = \mathrm{i}\lambda(E_0^{(0)} - E_n^{(0)})A_{n0},
+\]
+同样 $H'_{0n} = \mathrm{i}\lambda(E_n^{(0)} - E_0^{(0)})A_{0n}$。
+考虑微扰后，基态至 $\lambda$ 的一级近似为
+\[
+|\psi_0\rangle \approx |0\rangle + \sum_{n \neq 0}\frac{H'_{n0}}{E_0^{(0)} - E_n^{(0)}}|n\rangle = |0\rangle + \mathrm{i}\lambda\sum_{n \neq 0} A_{n0}|n\rangle.
+\]
+由于 $\sum_{n \neq 0} A_{n0}|n\rangle = (\hat{A} - \langle A\rangle_0)|0\rangle$，故
+\[
+|\psi_0\rangle \approx |0\rangle + \mathrm{i}\lambda(\hat{A} - \langle A\rangle_0)|0\rangle.
+\]
+因为 $\hat{A}$ 是厄米算符，$\lambda$ 为实数，共轭态为
+\[
+\langle\psi_0| \approx \langle 0| - \mathrm{i}\lambda\langle 0|(\hat{A} - \langle A\rangle_0).
+\]
+于是 $\hat{B}$ 在基态上的平均值至 $\lambda$ 的一级近似为
+\begin{align*}
+\langle B\rangle &= \langle\psi_0|\hat{B}|\psi_0\rangle \\
+&\approx \langle 0|\hat{B}|0\rangle + \mathrm{i}\lambda\langle 0|\hat{B}(\hat{A} - \langle A\rangle_0) - (\hat{A} - \langle A\rangle_0)\hat{B}|0\rangle \\
+&= \langle B\rangle_0 + \mathrm{i}\lambda\langle 0|[\hat{B}, \hat{A}]|0\rangle \\
+&= \langle B\rangle_0 + \lambda\langle C\rangle_0.
+\end{align*}
+即
+\[
+\boxed{\langle B\rangle \approx \langle B\rangle_0 + \lambda\langle C\rangle_0.}
+\]
+
+**(2)** 对于三维各向同性谐振子，希望找到厄米算符 $\hat{A}$ 使 $\hat{H}' = \lambda x_3 = \mathrm{i}\lambda[\hat{A}, \hat{H}_0]$。
+利用对易关系 $[\hat{p}_3, \hat{H}_0] = \left[\hat{p}_3, \frac{1}{2}\mu\omega^2 x_3^2\right] = -\mathrm{i}\hbar\mu\omega^2 x_3$，取
+\[
+\hat{A} = \frac{\hat{p}_3}{\hbar\mu\omega^2},
+\]
+则 $\mathrm{i}\lambda[\hat{A}, \hat{H}_0] = \mathrm{i}\lambda \frac{-\mathrm{i}\hbar\mu\omega^2 x_3}{\hbar\mu\omega^2} = \lambda x_3 = \hat{H}'$，符合条件。
+
+取 $\hat{B} = x_k$（$k = 1, 2, 3$），则
+\[
+\hat{C} = \mathrm{i}[x_k, \hat{A}] = \frac{\mathrm{i}}{\hbar\mu\omega^2}[x_k, \hat{p}_3] = \frac{\mathrm{i}}{\hbar\mu\omega^2}(\mathrm{i}\hbar\delta_{k3}) = -\frac{\delta_{k3}}{\mu\omega^2}.
+\]
+在基态上 $\langle x_k\rangle_0 = 0$，由 (1) 的公式立即得到
+\[
+\langle x_k\rangle \approx -\frac{\lambda}{\mu\omega^2}\delta_{k3}.
+\]
+**与严格值比较**：总哈密顿量可配方为
+\[
+\hat{H} = \sum_{k=1}^{2}\left(\frac{\hat{p}_k^2}{2\mu} + \frac{1}{2}\mu\omega^2 x_k^2\right) + \frac{\hat{p}_3^2}{2\mu} + \frac{1}{2}\mu\omega^2\left(x_3 + \frac{\lambda}{\mu\omega^2}\right)^2 - \frac{\lambda^2}{2\mu\omega^2},
+\]
+这表明平衡位置沿 $x_3$ 轴平移了 $-\frac{\lambda}{\mu\omega^2}$，因此严格值为
+\[
+\boxed{\langle x_k\rangle_{\text{exact}} = -\frac{\lambda}{\mu\omega^2}\delta_{k3},}
+\]
+与一级微扰结果完全一致。
+\end{solution}
+
+\begin{problem}{题 5-11}{第 5 章\quad 微扰论}
+一维谐振子哈密顿量 $\displaystyle \hat{H} = -\dfrac{\hbar^2}{2\mu}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} +\dfrac{1}{2}\mu \omega^2 x^2$ .微扰 $\displaystyle \hat{H}' = \dfrac{\lambda}{2}\mu \omega^2 x^{2n}$ ( $\displaystyle n$ 为正整数， $\displaystyle \lambda$ 为微小量).
+
+(1)求出基态能量的一级和二级修正值；
+
+(2)将 $\displaystyle n = 1$ 的结果同 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ 的精确结果比较.
+\end{problem}
+\begin{solution}
+**(1)** 令 $x = \alpha^{-1}\xi$，其中 $\alpha = \sqrt{\frac{\mu\omega}{\hbar}}$。未微扰谐振子基态能量为 $E_0^{(0)} = \frac{1}{2}\hbar\omega$，波函数为 $\psi_0(x) = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\mathrm{e}^{-\alpha^2 x^2/2}$。
+
+**一级能量修正**：
+\[
+E_0^{(1)} = \langle 0|\hat{H}'|0\rangle = \frac{\lambda}{2}\mu\omega^2\int_{-\infty}^\infty x^{2n}\frac{\alpha}{\sqrt{\pi}}\mathrm{e}^{-\alpha^2 x^2}\,\dd x
+= \frac{\lambda\hbar\omega}{2\sqrt{\pi}\alpha^{2n-2}}\int_{-\infty}^\infty \xi^{2n}\mathrm{e}^{-\xi^2}\,\dd\xi.
+\]
+利用高斯积分 $\int_{-\infty}^\infty \xi^{2n}\mathrm{e}^{-\xi^2}\,\dd\xi = \frac{(2n-1)!!}{2^n}\sqrt{\pi}$，得
+\[
+\boxed{E_0^{(1)} = \frac{\lambda}{2}\mu\omega^2 \frac{(2n-1)!!}{2^n}\left(\frac{\hbar}{\mu\omega}\right)^n = \frac{\lambda(2n-1)!!}{2^{n+1}}\left(\frac{\hbar}{\mu\omega}\right)^{n-1}\hbar\omega.}
+\]
+
+**二级能量修正**：利用 Dalgarno-Lewis 方法（或直接由 $H'_{k0}$ 求和）。注意对于 $x^{2n} = \left(\frac{\hbar}{2\mu\omega}\right)^n (\hat{a} + \hat{a}^\dagger)^{2n}$，其对基态的作用为
+\[
+E_0^{(2)} = -\sum_{k \neq 0}\frac{|H'_{k0}|^2}{k\hbar\omega} = -\frac{\lambda^2\mu^2\omega^4}{4\hbar\omega}\left(\frac{\hbar}{2\mu\omega}\right)^{2n}\sum_{m=1}^{n}\frac{|\langle 2m|(\hat{a}+\hat{a}^\dagger)^{2n}|0\rangle|^2}{2m}.
+\]
+由厄米多项式的展开 $\xi^{2n} = \frac{(2n)!}{2^{2n}}\sum_{m=0}^{n}\frac{H_{2m}(\xi)}{(2m)!(n-m)!}$，以及 $\langle 2m|H_{2m}(\xi)|0\rangle = \sqrt{2^{2m}(2m)!}$，有
+\[
+\langle 2m|\xi^{2n}|0\rangle = \frac{(2n)!}{2^{2n-m}(n-m)!\sqrt{(2m)!}}.
+\]
+代入 $H'_{2m,0} = \frac{\lambda}{2}\mu\omega^2\alpha^{-2n}\langle 2m|\xi^{2n}|0\rangle$，得
+\[
+\boxed{E_0^{(2)} = -\frac{\lambda^2}{8}\left(\frac{\hbar}{\mu\omega}\right)^{2n-2}\hbar\omega \cdot \frac{[(2n)!]^2}{2^{4n}}\sum_{m=1}^{n}\frac{2^{2m}}{m[(n-m)!]^2 (2m)!}.}
+\]
+
+**(2)** 当 $n = 1$ 时：
+\begin{align*}
+E_0^{(1)} &= \frac{\lambda \cdot 1}{4}\hbar\omega = \frac{\lambda}{4}\hbar\omega, \\
+E_0^{(2)} &= -\frac{\lambda^2}{8}\hbar\omega \cdot \frac{(2!)^2}{2^4} \cdot \frac{2^2}{1\cdot(0!)^2\cdot 2!} = -\frac{\lambda^2}{8}\hbar\omega \cdot \frac{4}{16} \cdot 2 = -\frac{\lambda^2}{16}\hbar\omega.
+\end{align*}
+故至二级近似：
+\[
+E_0 \approx \frac{1}{2}\hbar\omega\left(1 + \frac{\lambda}{2} - \frac{\lambda^2}{8}\right).
+\]
+精确哈密顿量为 $\hat{H} = \frac{\hat{p}^2}{2\mu} + \frac{1}{2}\mu\omega^2(1+\lambda)x^2$，精确基态能量为
+\[
+E_0^{\text{exact}} = \frac{1}{2}\hbar\omega\sqrt{1+\lambda} = \frac{1}{2}\hbar\omega\left(1 + \frac{\lambda}{2} - \frac{\lambda^2}{8} + \cdots\right),
+\]
+二者至 $\lambda^2$ 阶完全一致。
+\end{solution}
+
+\begin{problem}{题 5-12}{第 5 章\quad 微扰论}
+可以证明若点电荷在静电场中的势能为 $\displaystyle V(\pmb{r})$ ，则均匀带电小球在静电场中的势能为 $\displaystyle V(\pmb{r}) + \dfrac{1}{6} r_0^2 \nabla^2 V(\pmb{r})$ ，其中 $\displaystyle r_0$ 是小球的半径， $\displaystyle \pmb{r}$ 是球心的位置。试利用这一结果，计算氢原子 1s 态能级由于不是点电荷而带来的修正。已知 $\displaystyle \psi_{1s}(\pmb{r}) = \left(\pi a^3\right)^{-1/2} e^{-r/a}$ ，玻尔半径 $\displaystyle a = 0.529\,\text{\AA}$ 。取 $\displaystyle r_0 = e^2 / m_e c^2$ （电子的经典半径），其中 $\displaystyle e^2 = 1.44\mathrm{MeV} \cdot \mathrm{fm}$ ， $\displaystyle m_e = 0.511\mathrm{MeV} / c^2$ 。
+\end{problem}
+\begin{solution}
+在氢原子中，点电荷电子在质子库仑场中的势能为 $V(\vec{r}) = -\frac{e^2}{r}$。
+利用三维狄拉克 $\delta$ 函数恒等式 $\nabla^2\left(\frac{1}{r}\right) = -4\pi\delta(\vec{r})$，微扰哈密顿量为
+\[
+\hat{H}' = \frac{1}{6}r_0^2 \nabla^2 V(\vec{r}) = \frac{1}{6}r_0^2 \left(-e^2\right)\left(-4\pi\delta(\vec{r})\right) = \frac{2\pi}{3}r_0^2 e^2 \delta(\vec{r}).
+\]
+基态（$1s$）能级的一级修正为
+\begin{align*}
+\Delta E_{1s} &= \langle 1s|\hat{H}'|1s\rangle = \frac{2\pi}{3}r_0^2 e^2 |\psi_{1s}(0)|^2 \\
+&= \frac{2\pi}{3}r_0^2 e^2 \cdot \frac{1}{\pi a^3} = \frac{2}{3}\frac{e^2}{a}\left(\frac{r_0}{a}\right)^2.
+\end{align*}
+代入数值：$r_0 = \frac{e^2}{m_e c^2} = \frac{1.44\text{ MeV}\cdot\text{fm}}{0.511\text{ MeV}} \approx 2.818\text{ fm}$，$a = 0.529\,\text{\AA} = 5.29\times 10^4\text{ fm}$，且 $\frac{e^2}{a} = \frac{1.44\times 10^6\text{ eV}\cdot\text{fm}}{5.29\times 10^4\text{ fm}} \approx 27.22\text{ eV}$：
+\[
+\Delta E_{1s} = \frac{2}{3} \times 27.22\text{ eV} \times \left(\frac{2.818}{5.29\times 10^4}\right)^2 \approx 5.15\times 10^{-8}\text{ eV}.
+\]
+故修正结果为
+\[
+\boxed{\Delta E_{1s} = \frac{2}{3}\frac{e^2}{a}\left(\frac{r_0}{a}\right)^2 \approx 5.15\times 10^{-8}\text{ eV}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-13}{第 5 章\quad 微扰论}
+质量为 $\displaystyle \mu$ 的粒子在一维谐振子势场 $\displaystyle V(x) = \dfrac{1}{2}\mu \omega^2 x^2$ 中运动. 在动能 $\displaystyle T = \dfrac{p^2}{2\mu}$ 的非相对论近似下, 定态能量为 $\displaystyle E_n = \left(n + \dfrac{1}{2}\right)\hbar \omega$ , 定态波函数为 $\displaystyle \psi_n(x) = N_n e^{-\alpha^2 x^2 / 2} H_n(\alpha x)$ , 其中 $\displaystyle \alpha = \sqrt{\mu \omega / \hbar}$ , $\displaystyle N_n$ 为归一化常数. 考虑 $\displaystyle T$ 与 $\displaystyle p$ 的相对论修正, 计算能级 $\displaystyle E_n$ 的移动 $\displaystyle \Delta E$ 至 $\displaystyle 1 / c^2$ 阶. [提示:
+
+$$
+\dfrac {\mathrm{d} ^ {2} \psi_ {n}}{\mathrm{d} x ^ {2}} = \dfrac {\alpha^ {2}}{2} \left[ \sqrt {n (n - 1)} \psi_ {n - 2} - (2 n + 1) \psi_ {n} + \sqrt {(n + 1) (n + 2)} \psi_ {n + 2} \right] ]
+$$
+\end{problem}
+\begin{solution}
+相对论动能能量关系为
+\[
+T = \sqrt{p^2 c^2 + \mu^2 c^4} - \mu c^2 = \frac{p^2}{2\mu} - \frac{p^4}{8\mu^3 c^2} + O(c^{-4}).
+\]
+因此至 $1/c^2$ 阶的相对论微扰为
+\[
+\hat{H}' = -\frac{\hat{p}^4}{8\mu^3 c^2}.
+\]
+一级能级修正为
+\[
+\Delta E_n = -\frac{1}{8\mu^3 c^2}\langle \psi_n|\hat{p}^4|\psi_n\rangle = -\frac{1}{8\mu^3 c^2}\int_{-\infty}^\infty |\hat{p}^2\psi_n|^2\,\dd x.
+\]
+因为 $\hat{p}^2 = -\hbar^2\frac{\dd^2}{\dd x^2}$，利用题中提示：
+\[
+\hat{p}^2\psi_n = -\frac{\hbar^2\alpha^2}{2}\left[\sqrt{n(n-1)}\,\psi_{n-2} - (2n+1)\psi_n + \sqrt{(n+1)(n+2)}\,\psi_{n+2}\right].
+\]
+利用本征态的正交归一性 $\langle\psi_m|\psi_k\rangle = \delta_{mk}$，以及 $\hbar^2\alpha^2 = \mu\hbar\omega$：
+\begin{align*}
+\langle \psi_n|\hat{p}^4|\psi_n\rangle &= \frac{(\mu\hbar\omega)^2}{4}\left[n(n-1) + (2n+1)^2 + (n+1)(n+2)\right] \\
+&= \frac{(\mu\hbar\omega)^2}{4}\left(n^2 - n + 4n^2 + 4n + 1 + n^2 + 3n + 2\right) \\
+&= \frac{3(\mu\hbar\omega)^2}{4}(2n^2 + 2n + 1).
+\end{align*}
+代入 $\Delta E_n$ 得
+\[
+\boxed{\Delta E_n = -\frac{3(\hbar\omega)^2}{32\mu c^2}(2n^2 + 2n + 1).}
+\]
+（负号表示相对论效应使各能级降低，且高激发态降得更多。）
+\end{solution}
+
+\begin{problem}{题 5-14}{第 5 章\quad 微扰论}
+电子在类氢离子势场 $\displaystyle V(r) = -\dfrac{Ze^2}{r}$ 的定态能量为 $\displaystyle E_{n} = -\dfrac{Z^{2}e^{2}}{2an^{2}}$ ，定态波函数为 $\displaystyle \psi_{nlm}(r)$ . 这是在动能 $\displaystyle T = p^{2} / 2\mu$ 的非相对论近似下得到的结果. 现考虑 $\displaystyle T$ 与 $\displaystyle p$ 的相对论修正, 计算能级 $\displaystyle E_{n}$ 的移动 $\displaystyle \Delta E$ 至 $\displaystyle 1 / c^{2}$ 阶.
+$$
+\left[\ \text{提示：} \left\langle \dfrac {1}{r} \right\rangle_ {n l m} = \dfrac {Z}{a n ^ {2}}, \left\langle \dfrac {1}{r ^ {2}} \right\rangle_ {n l m} = \dfrac {2 Z ^ {2}}{(2 l + 1) a ^ {2} n ^ {3}} \right]
+$$
+\end{problem}
+\begin{solution}
+相对论动能修正至 $1/c^2$ 阶为
+\[
+\hat{H}' = -\frac{\hat{p}^4}{8\mu^3 c^2} = -\frac{1}{2\mu c^2}\left(\frac{\hat{p}^2}{2\mu}\right)^2 = -\frac{1}{2\mu c^2}\left(\hat{H}_0 - V(r)\right)^2.
+\]
+在类氢离子定态 $\psi_{nlm}$ 中，一级能级修正为
+\begin{align*}
+\Delta E_{nl} &= -\frac{1}{2\mu c^2}\langle (E_n - V)^2\rangle_{nlm} \\
+&= -\frac{1}{2\mu c^2}\left(E_n^2 + 2Ze^2 E_n\left\langle\frac{1}{r}\right\rangle_{nlm} + Z^2 e^4\left\langle\frac{1}{r^2}\right\rangle_{nlm}\right).
+\end{align*}
+代入 $E_n = -\frac{Z^2 e^2}{2an^2}$ 以及提示中的平均值：
+\begin{align*}
+\left\langle\frac{1}{r}\right\rangle_{nlm} &= \frac{Z}{an^2}, &
+\left\langle\frac{1}{r^2}\right\rangle_{nlm} &= \frac{2Z^2}{(2l+1)a^2 n^3}.
+\end{align*}
+于是
+\begin{align*}
+\langle (E_n - V)^2\rangle_{nlm} &= \frac{Z^4 e^4}{4a^2 n^4} - \frac{Z^4 e^4}{a^2 n^4} + \frac{2Z^4 e^4}{(2l+1)a^2 n^3} \\
+&= \frac{Z^4 e^4}{a^2 n^4}\left(\frac{2n}{2l+1} - \frac{3}{4}\right).
+\end{align*}
+注意到 $\frac{e^2}{a} = \alpha^2 \mu c^2$（其中 $\alpha = \frac{e^2}{\hbar c}$ 为精细结构常数），且 $E_n = -\frac{Z^2 e^2}{2an^2}$，故
+\begin{align*}
+\Delta E_{nl} &= -\frac{Z^4 e^4}{2\mu c^2 a^2 n^4}\left(\frac{2n}{2l+1} - \frac{3}{4}\right) \\
+&= -\frac{Z^2\alpha^2}{n^2}|E_n|\left(\frac{2n}{2l+1} - \frac{3}{4}\right) \\
+&= -\frac{\mu c^2 (Z\alpha)^4}{2n^4}\left(\frac{2n}{2l+1} - \frac{3}{4}\right) \\
+&= -\frac{E_n^2}{2\mu c^2}\left(\frac{8n}{2l+1} - 3\right).
+\end{align*}
+最终结果为
+\[
+\boxed{\Delta E_{nl} = -\frac{E_n^2}{2\mu c^2}\left(\frac{8n}{2l+1} - 3\right) = \frac{Z^2\alpha^2}{n^2}E_n\left(\frac{2n}{2l+1} - \frac{3}{4}\right).}
+\]
+（该修正解除了类氢离子关于角量子数 $l$ 的简并。）
+\end{solution}
+
+\begin{problem}{题 5-15}{第 5 章\quad 微扰论}
+一原子在 $\displaystyle z$ 向磁场 $\displaystyle B$ 中除了能级的塞曼分裂外, 还受到微扰 $\displaystyle \Delta \hat{H}_d = \dfrac{\mu_{\mathrm{B}}^2 B^2}{2e^2 a} r^2 \sin^2 \theta$ 的作用, 其中 $\displaystyle \mu_{\mathrm{B}}$ 为玻尔磁子, $\displaystyle a$ 为玻尔半径, $\displaystyle e$ 为电子电荷.
+
+(1)已知氢原子基态波函数 $\displaystyle \psi_{100} = (\pi a^3)^{-1/2} e^{-r/a}$ , 求一级微扰能 $\displaystyle \Delta E_d$ ;
+
+(2)估计这项修正的量级(设 $\displaystyle B = 10^4$ 高斯), 同塞曼分裂 ( $\displaystyle \mu_{\mathrm{B}} B$ 量级) 比较;
+
+(3)分析这项修正的物理意义.
+\end{problem}
+\begin{solution}
+**(1)** 一级微扰能量为
+\[
+\Delta E_d = \langle\psi_{100}|\Delta\hat{H}_d|\psi_{100}\rangle = \frac{\mu_{\mathrm{B}}^2 B^2}{2e^2 a}\cdot\frac{1}{\pi a^3}\int_0^\infty r^4 \mathrm{e}^{-2r/a}\,\dd r \int_0^\pi \sin^3\theta\,\dd\theta \int_0^{2\pi}\dd\varphi.
+\]
+分别计算三个积分：
+\begin{align*}
+\int_0^\infty r^4 \mathrm{e}^{-2r/a}\,\dd r &= \frac{4!}{(2/a)^5} = \frac{3}{4}a^5, \\
+\int_0^\pi \sin^3\theta\,\dd\theta &= \int_{-1}^1 (1 - u^2)\,\dd u = \frac{4}{3}, \\
+\int_0^{2\pi}\dd\varphi &= 2\pi.
+\end{align*}
+相乘得
+\[
+\Delta E_d = \frac{\mu_{\mathrm{B}}^2 B^2}{2e^2 a}\cdot\frac{1}{\pi a^3}\cdot\frac{3}{4}a^5\cdot\frac{4}{3}\cdot 2\pi = \frac{\mu_{\mathrm{B}}^2 B^2 a}{e^2}.
+\]
+即
+\[
+\boxed{\Delta E_d = \frac{\mu_{\mathrm{B}}^2 B^2 a}{e^2}.}
+\]
+
+**(2)** 将 $\Delta E_d$ 与塞曼分裂能级 $\Delta E_Z \sim \mu_{\mathrm{B}} B$ 比较：
+\[
+\frac{\Delta E_d}{\mu_{\mathrm{B}} B} = \frac{\mu_{\mathrm{B}} B}{e^2/a}.
+\]
+当 $B = 10^4\text{ G} = 1\text{ T}$ 时，$\mu_{\mathrm{B}} B \approx 5.79\times 10^{-5}\text{ eV}$，而原子特征能量 $e^2/a \approx 27.2\text{ eV}$，因此
+\[
+\frac{\Delta E_d}{\mu_{\mathrm{B}} B} \approx \frac{5.79\times 10^{-5}}{27.2} \approx 2.1\times 10^{-6}, \qquad \Delta E_d \approx 1.2\times 10^{-10}\text{ eV}.
+\]
+可见通常实验室磁场下，抗磁项比塞曼分裂小约 6 个数量级，可以忽略不计；只有在强磁场（如中子星、白矮星表面）中才不可忽略。
+
+**(3)** 该项来自带电粒子在磁场中的动能 $\frac{1}{2\mu}\left(\vec{p} + \frac{e}{c}\vec{A}\right)^2$ 展开出的 $A^2$ 项（即 $\frac{e^2 B^2}{8\mu c^2}(x^2 + y^2)$，利用 $\mu_{\mathrm{B}} = \frac{e\hbar}{2\mu c}$ 和 $a = \frac{\hbar^2}{\mu e^2}$ 可化为题给形式）。它总是使原子能量升高（$\Delta E_d > 0$），对应于外磁场在原子中诱导出的**抗磁矩**与磁场反向相互作用而产生的**抗磁性**（拉莫尔抗磁性）。
+\end{solution}
+
+\begin{problem}{题 5-16}{第 5 章\quad 微扰论}
+转动惯量为 $\displaystyle I$ 电偶极矩为 $\displaystyle \vec{D}$ 的平面转子绕 $\displaystyle z$ 轴转动, 体系的哈密顿量 $\displaystyle \hat{H}_0 = \dfrac{\hat{L}_z^2}{2I}$ , 定态能量 $\displaystyle E_m^{(0)} = \dfrac{m^2\hbar^2}{2I}$ , 定态波函数 $\displaystyle \psi_m^{(0)} = \dfrac{1}{\sqrt{2\pi}}\mathrm{e}^{\mathrm{i}m\varphi}, m = 0, \pm 1, \dots$ . 如果在 $\displaystyle x$ 方向存在均匀弱电场 $\displaystyle \vec{\varepsilon} = \varepsilon \vec{e}_x$ , 电偶极矩同电场的作用 $\displaystyle \hat{H}' = -\vec{D} \cdot \vec{\varepsilon} = -D\varepsilon \cos \varphi$ 可视为微扰, 计算二级近似能量和一级近似波函数.
+\end{problem}
+\begin{solution}
+未微扰平面转子的本征能量为 $E_m^{(0)} = \frac{m^2\hbar^2}{2I}$，波函数为 $\psi_m^{(0)}(\varphi) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{\mathrm{i}m\varphi}$（$m = 0, \pm 1, \pm 2, \dots$）。注意 $m=0$ 非简并，而 $m \neq 0$ 时 $\pm m$ 二重简并。
+
+计算微扰 $\hat{H}' = -D\varepsilon\cos\varphi = -\frac{D\varepsilon}{2}(\mathrm{e}^{\mathrm{i}\varphi} + \mathrm{e}^{-\mathrm{i}\varphi})$ 的矩阵元：
+\[
+H'_{km} = -\frac{D\varepsilon}{2}\cdot\frac{1}{2\pi}\int_0^{2\pi}\mathrm{e}^{\mathrm{i}(m-k)\varphi}(\mathrm{e}^{\mathrm{i}\varphi} + \mathrm{e}^{-\mathrm{i}\varphi})\,\dd\varphi = -\frac{D\varepsilon}{2}(\delta_{k,m+1} + \delta_{k,m-1}).
+\]
+可见所有对角元 $H'_{mm} = 0$，且在任意一对简并态 $\{|m\rangle, |-m\rangle\}$（$|m|\ge 1$）之间：
+\[
+H'_{m,-m} = -\frac{D\varepsilon}{2}(\delta_{m,-m+1} + \delta_{m,-m-1}) = 0 \quad (\text{因 } 2m \neq \pm 1).
+\]
+因此一级修正恒为零（$E_m^{(1)} = 0$），且简并在一级下不解除；在二级近似下，只有 $m = \pm 1$ 之间通过中间态 $m=0$ 有间接耦合：
+\[
+\sum_{k \neq \pm 1}\frac{H'_{1,k}H'_{k,-1}}{E_1^{(0)} - E_k^{(0)}} = \frac{H'_{1,0}H'_{0,-1}}{E_1^{(0)} - E_0^{(0)}} = \frac{(-D\varepsilon/2)^2}{\hbar^2/(2I)} = \frac{ID^2\varepsilon^2}{2\hbar^2}.
+\]
+其余 $|m| \ge 2$ 时，间接耦合 $\sum_k \frac{H'_{m,k}H'_{k,-m}}{E_m^{(0)} - E_k^{(0)}} = 0$（因为 $m\pm 1 \neq -m\pm 1$）。
+
+**情形 1：$m = 0$（非简并）**
+\[
+E_0^{(2)} = \frac{|H'_{1,0}|^2}{E_0^{(0)} - E_1^{(0)}} + \frac{|H'_{-1,0}|^2}{E_0^{(0)} - E_{-1}^{(0)}} = 2\cdot\frac{D^2\varepsilon^2/4}{-\hbar^2/(2I)} = -\frac{ID^2\varepsilon^2}{\hbar^2}.
+\]
+一级近似波函数为
+\[
+\psi_0(\varphi) \approx \psi_0^{(0)} + \frac{-D\varepsilon/2}{-\hbar^2/(2I)}(\psi_1^{(0)} + \psi_{-1}^{(0)}) = \frac{1}{\sqrt{2\pi}}\left(1 + \frac{2ID\varepsilon}{\hbar^2}\cos\varphi\right).
+\]
+
+**情形 2：$|m| = 1$（二级微扰解除简并）**
+在 $\{|1\rangle, |-1\rangle\}$ 子空间内，二级有效微扰矩阵为
+\[
+W = \begin{pmatrix} W_{1,1} & W_{1,-1} \\ W_{-1,1} & W_{-1,-1} \end{pmatrix},
+\]
+其中
+\begin{align*}
+W_{1,1} = W_{-1,-1} &= \frac{|H'_{2,1}|^2}{E_1^{(0)} - E_2^{(0)}} + \frac{|H'_{0,1}|^2}{E_1^{(0)} - E_0^{(0)}} = \frac{D^2\varepsilon^2}{4}\left(\frac{1}{-3\hbar^2/2I} + \frac{1}{\hbar^2/2I}\right) = \frac{ID^2\varepsilon^2}{3\hbar^2}, \\
+W_{1,-1} = W_{-1,1} &= \frac{ID^2\varepsilon^2}{2\hbar^2}.
+\end{align*}
+对角化 $W$ 得两个本征值：
+\begin{align*}
+E_{1+}^{(2)} &= W_{1,1} + W_{1,-1} = \frac{5ID^2\varepsilon^2}{6\hbar^2}, \qquad \psi_{1+}^{(0)} = \frac{1}{\sqrt{2}}(\psi_1^{(0)} + \psi_{-1}^{(0)}) = \frac{1}{\sqrt{\pi}}\cos\varphi, \\
+E_{1-}^{(2)} &= W_{1,1} - W_{1,-1} = -\frac{ID^2\varepsilon^2}{6\hbar^2}, \qquad \psi_{1-}^{(0)} = \frac{1}{\sqrt{2}}(\psi_1^{(0)} - \psi_{-1}^{(0)}) = \frac{\mathrm{i}}{\sqrt{\pi}}\sin\varphi.
+\end{align*}
+相应的一级近似波函数（由与 $k=0, \pm 2$ 态的混合得到）：
+\begin{align*}
+\psi_{1+}(\varphi) &\approx \frac{1}{\sqrt{\pi}}\cos\varphi - \frac{ID\varepsilon}{\sqrt{\pi}\hbar^2}\left(1 - \frac{1}{3}\cos 2\varphi\right), \\
+\psi_{1-}(\varphi) &\approx \frac{\mathrm{i}}{\sqrt{\pi}}\sin\varphi + \frac{\mathrm{i}ID\varepsilon}{3\sqrt{\pi}\hbar^2}\sin 2\varphi.
+\end{align*}
+
+**情形 3：$|m| \ge 2$**
+二级微扰矩阵已对角，二级能量修正为
+\begin{align*}
+E_m^{(2)} &= \frac{D^2\varepsilon^2}{4}\left[\frac{1}{\frac{m^2-(m+1)^2}{2I}\hbar^2} + \frac{1}{\frac{m^2-(m-1)^2}{2I}\hbar^2}\right] \\
+&= \frac{ID^2\varepsilon^2}{2\hbar^2}\left(\frac{1}{-2m-1} + \frac{1}{2m-1}\right) = \frac{ID^2\varepsilon^2}{(4m^2 - 1)\hbar^2}.
+\end{align*}
+一级近似波函数为
+\begin{align*}
+\psi_m(\varphi) &\approx \psi_m^{(0)} + \frac{ID\varepsilon}{\hbar^2}\left(\frac{1}{2m+1}\psi_{m+1}^{(0)} - \frac{1}{2m-1}\psi_{m-1}^{(0)}\right).
+\end{align*}
+
+汇总二级近似能量：
+\[
+\boxed{
+E_m \approx \begin{cases}
+-\dfrac{ID^2\varepsilon^2}{\hbar^2}, & m = 0, \\[0.8em]
+\dfrac{\hbar^2}{2I} + \dfrac{5ID^2\varepsilon^2}{6\hbar^2} \quad (\text{偶}), \qquad \dfrac{\hbar^2}{2I} - \dfrac{ID^2\varepsilon^2}{6\hbar^2} \quad (\text{奇}), & |m| = 1, \\[0.8em]
+\dfrac{m^2\hbar^2}{2I} + \dfrac{ID^2\varepsilon^2}{(4m^2 - 1)\hbar^2}, & |m| \ge 2.
+\end{cases}
+}
+\]
+（注：若按常规“忽略简并微扰”套用公式 $\frac{ID^2\varepsilon^2}{(4m^2-1)\hbar^2}$，对 $m=\pm 1$ 会得到 $\frac{ID^2\varepsilon^2}{3\hbar^2}$，恰为上面两个分裂能级 $\frac{5}{6}$ 与 $-\frac{1}{6}$ 的平均值！）
+\end{solution}
+
+\begin{problem}{题 5-17}{第 5 章\quad 微扰论}
+一根质量均匀分布长度为 $\displaystyle d$ 的杆, 以它的中心为固定点, 被约束在一平面上转动. 此杆具有质量 $\displaystyle M$ 和固定于两端点的电荷 $\displaystyle Q$ 与 $\displaystyle -Q$ .
+
+(1) 给出此体系的哈密顿量及其本征函数与本征值;
+
+(2) 如有一个处于该转动平面的恒定弱电场 $\displaystyle \varepsilon$ 作用于这个体系, 用微扰方法求基态新的本征函数(一级近似)与本征能量(二级近似);
+
+(3) 如果外磁场很强, 求基态近似波函数与能量.
+\end{problem}
+\begin{solution}
+**(1)** 均匀杆绕中心转动的转动惯量为
+\[
+I = \frac{1}{12}Md^2.
+\]
+体系的哈密顿量为
+\[
+\hat{H}_0 = \frac{\hat{L}_z^2}{2I} = -\frac{\hbar^2}{2I}\frac{\dd^2}{\dd\varphi^2} = -\frac{6\hbar^2}{Md^2}\frac{\dd^2}{\dd\varphi^2}.
+\]
+由周期性边界条件 $\psi(\varphi + 2\pi) = \psi(\varphi)$，得本征函数和本征值：
+\[
+\boxed{\psi_m^{(0)}(\varphi) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{\mathrm{i}m\varphi}, \qquad E_m^{(0)} = \frac{m^2\hbar^2}{2I} = \frac{6m^2\hbar^2}{Md^2} \quad (m = 0, \pm 1, \pm 2, \dots).}
+\]
+
+**(2)** 杆的电偶极矩大小为 $D = Qd$。设电场 $\vec{\varepsilon}$ 沿 $\varphi = 0$ 方向，则微扰为
+\[
+\hat{H}' = -\vec{D}\cdot\vec{\varepsilon} = -Qd\varepsilon\cos\varphi.
+\]
+此问题与题 5-16 完全相同（只需代入 $D = Qd$，$I = \frac{1}{12}Md^2$）。基态（$m = 0$）非简并，其二级近似能量为
+\[
+E_0 \approx -\frac{ID^2\varepsilon^2}{\hbar^2} = -\frac{MQ^2 d^4 \varepsilon^2}{12\hbar^2}.
+\]
+一级近似波函数为
+\[
+\psi_0(\varphi) \approx \frac{1}{\sqrt{2\pi}}\left(1 + \frac{2ID\varepsilon}{\hbar^2}\cos\varphi\right) = \frac{1}{\sqrt{2\pi}}\left(1 + \frac{MQd^3\varepsilon}{6\hbar^2}\cos\varphi\right).
+\]
+即
+\[
+\boxed{E_0 \approx -\frac{MQ^2 d^4 \varepsilon^2}{12\hbar^2}, \qquad \psi_0(\varphi) \approx \frac{1}{\sqrt{2\pi}}\left(1 + \frac{MQd^3\varepsilon}{6\hbar^2}\cos\varphi\right).}
+\]
+
+**(3)** 在强电场（题干“外磁场”为印刷笔误，应为“外电场”）下，$Qd\varepsilon \gg \frac{\hbar^2}{I}$，杆将被束缚在平衡位置 $\varphi = 0$ 附近作小角度摆动。将势能展开：
+\[
+V(\varphi) = -Qd\varepsilon\cos\varphi \approx -Qd\varepsilon + \frac{1}{2}Qd\varepsilon\,\varphi^2.
+\]
+于是哈密顿量近似为转动谐振子：
+\[
+\hat{H} \approx -Qd\varepsilon - \frac{\hbar^2}{2I}\frac{\dd^2}{\dd\varphi^2} + \frac{1}{2}I\omega^2\varphi^2,
+\]
+其中角频率为
+\[
+\omega = \sqrt{\frac{Qd\varepsilon}{I}} = \sqrt{\frac{12Q\varepsilon}{Md}}.
+\]
+基态近似能量和归一化波函数为
+\[
+\boxed{E_0 \approx -Qd\varepsilon + \frac{1}{2}\hbar\sqrt{\frac{12Q\varepsilon}{Md}}, \qquad \psi_0(\varphi) \approx \left(\frac{\alpha^2}{\pi}\right)^{1/4}\mathrm{e}^{-\alpha^2\varphi^2/2}, \quad \alpha = \left(\frac{IQd\varepsilon}{\hbar^2}\right)^{1/4}.}
+\]
+
+**注**：原题第 (3) 问中“如果外磁场很强”系印刷笔误，结合上下文应为“如果外电场很强”。
+\end{solution}
+
+\begin{problem}{题 5-18}{第 5 章\quad 微扰论}
+转动惯量为 $\displaystyle I$ 电偶极矩为 $\displaystyle \vec{D}$ 的空间转子绕固定点 $\displaystyle O$ 转动, 体系的哈密顿量为 $\displaystyle \hat{H}_0 = \dfrac{\hat{L}^2}{2I}$ , 定态能量为 $\displaystyle E_l^{(0)} = \dfrac{l(l + 1)\hbar^2}{2I}$ , 定态波函数为 $\displaystyle Y_{lm}(\theta, \varphi)$ . 如果在 $\displaystyle z$ 方向存在均匀弱电场 $\displaystyle \vec{\varepsilon} = \varepsilon \vec{e}_z$ , 电偶极矩同电场的作用 $\displaystyle \hat{H}' = -\vec{D} \cdot \vec{\varepsilon} = -D\varepsilon \cos \theta$ 可视为微扰, 计算能量的二级近似值.
+\end{problem}
+\begin{solution}
+空间转子的未微扰能级为 $E_l^{(0)} = \frac{l(l+1)\hbar^2}{2I}$，本征态为球谐函数 $Y_{lm}(\theta, \varphi)$（$l = 0,1,2,\dots$；$m = -l,\dots,l$）。
+微扰 $\hat{H}' = -D\varepsilon\cos\theta$ 与 $\varphi$ 无关，因此与 $\hat{L}_z$ 对易，仅连接相同 $m$ 的态。利用球谐函数的递推关系：
+\[
+\cos\theta\, Y_{lm} = \sqrt{\frac{(l+1)^2 - m^2}{(2l+1)(2l+3)}}\,Y_{l+1,m} + \sqrt{\frac{l^2 - m^2}{(2l-1)(2l+1)}}\,Y_{l-1,m}.
+\]
+因此非零矩阵元为
+\[
+\langle l+1, m|\hat{H}'|lm\rangle = -D\varepsilon\sqrt{\frac{(l+1)^2 - m^2}{(2l+1)(2l+3)}}, \qquad
+\langle l-1, m|\hat{H}'|lm\rangle = -D\varepsilon\sqrt{\frac{l^2 - m^2}{(2l-1)(2l+1)}}.
+\]
+对角元全为零（$E_{lm}^{(1)} = 0$），且在同一个 $l$ 的简并子空间内不同 $m$ 之间没有耦合，故可直接应用非简并二级微扰公式：
+\begin{align*}
+E_{lm}^{(2)} &= \frac{|\langle l+1,m|\hat{H}'|lm\rangle|^2}{E_l^{(0)} - E_{l+1}^{(0)}} + \frac{|\langle l-1,m|\hat{H}'|lm\rangle|^2}{E_l^{(0)} - E_{l-1}^{(0)}}.
+\end{align*}
+代入 $E_l^{(0)} - E_{l+1}^{(0)} = -\frac{(l+1)\hbar^2}{I}$ 和 $E_l^{(0)} - E_{l-1}^{(0)} = \frac{l\hbar^2}{I}$：
+\begin{align*}
+E_{lm}^{(2)} &= \frac{ID^2\varepsilon^2}{\hbar^2}\left[-\frac{(l+1)^2 - m^2}{(l+1)(2l+1)(2l+3)} + \frac{l^2 - m^2}{l(2l-1)(2l+1)}\right].
+\end{align*}
+通分化简分子（当 $l > 0$ 时）：
+\begin{align*}
+&\frac{-l(2l-1)[(l+1)^2 - m^2] + (l+1)(2l+3)(l^2 - m^2)}{l(l+1)(2l-1)(2l+1)(2l+3)} \\
+&= \frac{l(l+1)(2l+1) - m^2\cdot 3(2l+1)}{l(l+1)(2l-1)(2l+1)(2l+3)} \\
+&= \frac{l(l+1) - 3m^2}{l(l+1)(2l-1)(2l+3)}.
+\end{align*}
+因此对 $l \ge 1$：
+\[
+E_{lm}^{(2)} = \frac{ID^2\varepsilon^2}{\hbar^2}\frac{l(l+1) - 3m^2}{l(l+1)(2l-1)(2l+3)}.
+\]
+对 $l = 0, m = 0$，仅有 $l+1 = 1$ 一项有贡献：
+\[
+E_{00}^{(2)} = \frac{ID^2\varepsilon^2}{\hbar^2}\left(-\frac{1}{1\cdot 1\cdot 3}\right) = -\frac{ID^2\varepsilon^2}{3\hbar^2}.
+\]
+故二级近似能量为
+\[
+\boxed{
+E_{lm} \approx \begin{cases}
+-\dfrac{ID^2\varepsilon^2}{3\hbar^2}, & l = 0, \\[1em]
+\dfrac{l(l+1)\hbar^2}{2I} + \dfrac{ID^2\varepsilon^2}{\hbar^2}\dfrac{l(l+1) - 3m^2}{l(l+1)(2l-1)(2l+3)}, & l \ge 1.
+\end{cases}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-19}{第 5 章\quad 微扰论}
+空间转子作受碍转动, 哈密顿量为 $\displaystyle \hat{H} = A\hat{L}^2 + B\hbar^2\cos 2\varphi$ , 其中 $\displaystyle A$ 与 $\displaystyle B$ 为正实数, 且 $\displaystyle A \gg B$ . 试计算 $\displaystyle p$ 能级 $\displaystyle (l = 1)$ 的分裂, 及零级近似波函数.
+\end{problem}
+\begin{solution}
+将哈密顿量分解为 $\hat{H}_0 = A\hat{L}^2$ 和微扰 $\hat{H}' = B\hbar^2\cos 2\varphi = \frac{1}{2}B\hbar^2(\mathrm{e}^{2\mathrm{i}\varphi} + \mathrm{e}^{-2\mathrm{i}\varphi})$。
+对于 $p$ 能级（$l = 1$），零级能量为 $E_1^{(0)} = 2A\hbar^2$，三重简并，基矢为：
+\[
+Y_{1,1} = -\sqrt{\frac{3}{8\pi}}\sin\theta\,\mathrm{e}^{\mathrm{i}\varphi}, \qquad
+Y_{1,0} = \sqrt{\frac{3}{4\pi}}\cos\theta, \qquad
+Y_{1,-1} = \sqrt{\frac{3}{8\pi}}\sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi}.
+\]
+由于 $\hat{H}'$ 含有 $\mathrm{e}^{\pm 2\mathrm{i}\varphi}$，只有 $\Delta m = \pm 2$ 的矩阵元非零，即 $\langle Y_{1,1}|\hat{H}'|Y_{1,-1}\rangle$ 和它的复共轭：
+\begin{align*}
+\langle Y_{1,1}|\hat{H}'|Y_{1,-1}\rangle &= \frac{B\hbar^2}{2}\left(-\frac{3}{8\pi}\right)\int_0^\pi \sin^3\theta\,\dd\theta \int_0^{2\pi}\mathrm{e}^{-2\mathrm{i}\varphi}\mathrm{e}^{2\mathrm{i}\varphi}\,\dd\varphi \\
+&= -\frac{3B\hbar^2}{16\pi}\cdot\frac{4}{3}\cdot 2\pi = -\frac{1}{2}B\hbar^2.
+\end{align*}
+在 $\{Y_{1,1}, Y_{1,0}, Y_{1,-1}\}$ 表象下，微扰矩阵为
+\[
+H' = \begin{pmatrix}
+0 & 0 & -\frac{1}{2}B\hbar^2 \\
+0 & 0 & 0 \\
+-\frac{1}{2}B\hbar^2 & 0 & 0
+\end{pmatrix}.
+\]
+由久期方程 $\det(H' - E^{(1)}I) = 0$ 得三个一级修正：
+\[
+E^{(1)} = -\frac{1}{2}B\hbar^2, \qquad 0, \qquad +\frac{1}{2}B\hbar^2.
+\]
+对应的零级近似波函数为：
+\begin{align*}
+E_1 &= 2A\hbar^2 - \frac{1}{2}B\hbar^2: & \psi_1^{(0)} &= \frac{1}{\sqrt{2}}(Y_{1,1} + Y_{1,-1}) = -\mathrm{i}\sqrt{\frac{3}{4\pi}}\sin\theta\sin\varphi, \\
+E_2 &= 2A\hbar^2: & \psi_2^{(0)} &= Y_{1,0} = \sqrt{\frac{3}{4\pi}}\cos\theta, \\
+E_3 &= 2A\hbar^2 + \frac{1}{2}B\hbar^2: & \psi_3^{(0)} &= \frac{1}{\sqrt{2}}(Y_{1,1} - Y_{1,-1}) = -\sqrt{\frac{3}{4\pi}}\sin\theta\cos\varphi.
+\end{align*}
+即 $p$ 能级分裂为三个非简并能级：
+\[
+\boxed{
+\begin{aligned}
+E &= \left(2A - \frac{B}{2}\right)\hbar^2, & \psi^{(0)} &= \frac{1}{\sqrt{2}}(Y_{1,1} + Y_{1,-1}), \\
+E &= 2A\hbar^2, & \psi^{(0)} &= Y_{1,0}, \\
+E &= \left(2A + \frac{B}{2}\right)\hbar^2, & \psi^{(0)} &= \frac{1}{\sqrt{2}}(Y_{1,1} - Y_{1,-1}).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-20}{第 5 章\quad 微扰论}
+设在表象 $\displaystyle \hat{H}_0$ 中， $\displaystyle \hat{H}_0$ 与微扰 $\displaystyle \hat{H}'$ 的矩阵为
+$$
+\hat {H} _ {0} = E _ {0} \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{array} \right), \hat {H} ^ {\prime} = \varepsilon \left( \begin{array}{c c c} 2 & 1 & 3 \\ 1 & 2 & 3 \\ 3 & 3 & 1 \end{array} \right)
+$$
+其中 $\displaystyle E_0$ 与 $\displaystyle 2E_0$ 是基态与激发态的零级近似能量， $\displaystyle \varepsilon$ 是微小量。
+
+(1)求基态的一级近似能量与零级近似态矢；
+
+(2)求激发态的二级近似能量与一级近似态矢。
+\end{problem}
+\begin{solution}
+**(1)** 基态能级 $E_1^{(0)} = E_0$ 二重简并，对应子空间 $\{|1\rangle, |2\rangle\}$。微扰在该子空间内的矩阵为
+\[
+H'_{\text{sub}} = \varepsilon\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}.
+\]
+由久期方程 $(2\varepsilon - E^{(1)})^2 - \varepsilon^2 = 0$ 得两个一级修正：
+\[
+E_{1a}^{(1)} = \varepsilon, \qquad E_{1b}^{(1)} = 3\varepsilon.
+\]
+对应的归一化零级近似态矢为：
+\[
+|1a^{(0)}\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \qquad
+|1b^{(0)}\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}.
+\]
+故基态的一级近似能量与零级近似态矢为
+\[
+\boxed{
+\begin{aligned}
+E_{1a} &\approx E_0 + \varepsilon, & |1a^{(0)}\rangle &= \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \\
+E_{1b} &\approx E_0 + 3\varepsilon, & |1b^{(0)}\rangle &= \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}.
+\end{aligned}
+}
+\]
+
+**(2)** 激发态 $E_2^{(0)} = 2E_0$ 非简并，零级态矢为 $|3\rangle = (0, 0, 1)^\mathrm{T}$。
+微扰矩阵元为 $H'_{33} = \varepsilon$，$H'_{13} = H'_{31} = 3\varepsilon$，$H'_{23} = H'_{32} = 3\varepsilon$。
+应用非简并微扰公式得二级近似能量：
+\[
+E_2 \approx E_2^{(0)} + H'_{33} + \frac{|H'_{13}|^2}{E_2^{(0)} - E_1^{(0)}} + \frac{|H'_{23}|^2}{E_2^{(0)} - E_1^{(0)}}
+= 2E_0 + \varepsilon + \frac{9\varepsilon^2}{E_0} + \frac{9\varepsilon^2}{E_0}
+= 2E_0 + \varepsilon + \frac{18\varepsilon^2}{E_0}.
+\]
+激发态的一级近似态矢为
+\[
+|3\rangle \approx |3^{(0)}\rangle + \frac{H'_{13}}{E_2^{(0)} - E_1^{(0)}}|1^{(0)}\rangle + \frac{H'_{23}}{E_2^{(0)} - E_1^{(0)}}|2^{(0)}\rangle
+= \begin{pmatrix} \frac{3\varepsilon}{E_0} \\ \frac{3\varepsilon}{E_0} \\ 1 \end{pmatrix}.
+\]
+故
+\[
+\boxed{E_2 \approx 2E_0 + \varepsilon + \frac{18\varepsilon^2}{E_0}, \qquad |\psi_2\rangle \approx \begin{pmatrix} \dfrac{3\varepsilon}{E_0} \\[0.6em] \dfrac{3\varepsilon}{E_0} \\[0.4em] 1 \end{pmatrix}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-21}{第 5 章\quad 微扰论}
+质量为 $\displaystyle \mu$ 的粒子在 xy 面上运动, 其哈密顿量为
+$$
+\hat {H} = \dfrac {1}{2 \mu} (\hat {p} _ {x} ^ {2} + \hat {p} _ {y} ^ {2}) + \dfrac {1}{2} \mu \omega^ {2} (x ^ {2} + y ^ {2}) + \lambda x y
+$$
+其中 $\displaystyle \lambda$ 是小的实数， $\displaystyle \lambda xy$ 可视为微扰。试计算能量为 $\displaystyle 2\hbar\omega$ 的能级的分裂。
+\end{problem}
+\begin{solution}
+未微扰二维各向同性谐振子的能量为 $E_{n_x n_y}^{(0)} = (n_x + n_y + 1)\hbar\omega$。
+能量为 $2\hbar\omega$ 的能级对应 $n_x + n_y = 1$，二重简并，基矢为 $|1,0\rangle$ 与 $|0,1\rangle$。
+
+微扰为 $\hat{H}' = \lambda xy$。利用一维谐振子的矩阵元 $\langle 1|x|0\rangle = \langle 0|x|1\rangle = \sqrt{\frac{\hbar}{2\mu\omega}}$ 以及 $\langle n|x|n\rangle = 0$，得微扰在简并子空间 $\{|1,0\rangle, |0,1\rangle\}$ 内的矩阵元：
+\begin{align*}
+H'_{10,10} &= \lambda\langle 1|x|1\rangle\langle 0|y|0\rangle = 0, \\
+H'_{01,01} &= \lambda\langle 0|x|0\rangle\langle 1|y|1\rangle = 0, \\
+H'_{10,01} &= H'_{01,10} = \lambda\langle 1|x|0\rangle\langle 0|y|1\rangle = \frac{\lambda\hbar}{2\mu\omega}.
+\end{align*}
+微扰矩阵为
+\[
+H' = \frac{\lambda\hbar}{2\mu\omega}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+本征值为 $E^{(1)} = \pm\frac{\lambda\hbar}{2\mu\omega}$，对应的零级近似波函数为 $\frac{1}{\sqrt{2}}(|1,0\rangle \pm |0,1\rangle)$。
+
+因此 $2\hbar\omega$ 能级分裂为两个非简并能级：
+\[
+\boxed{E_{\pm} \approx 2\hbar\omega \pm \frac{\lambda\hbar}{2\mu\omega}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-22}{第 5 章\quad 微扰论}
+处于三维各向同性谐振子第一激发态的粒子, 受到微扰 $\displaystyle \hat{H}' = \lambda xy$ 的作用, 其中 $\displaystyle \lambda$ 为常数, 求能量的一级修正.
+\end{problem}
+\begin{solution}
+三维各向同性谐振子的零级能量为 $E_N^{(0)} = \left(N + \frac{3}{2}\right)\hbar\omega$（$N = n_x + n_y + n_z$）。
+第一激发态对应 $N = 1$，$E_1^{(0)} = \frac{5}{2}\hbar\omega$，三重简并，基矢为：
+\[
+|1\rangle = |1,0,0\rangle, \qquad |2\rangle = |0,1,0\rangle, \qquad |3\rangle = |0,0,1\rangle.
+\]
+微扰 $\hat{H}' = \lambda xy$ 不含 $z$，与 $\hat{H}_0$ 的 $z$ 部分对易。利用 $\langle 1|x|0\rangle = \langle 1|y|0\rangle = \sqrt{\frac{\hbar}{2\mu\omega}}$ 及对角元为零，微扰矩阵为
+\[
+H' = \frac{\lambda\hbar}{2\mu\omega}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+由久期方程得一级能量修正为：
+\[
+E^{(1)} = -\frac{\lambda\hbar}{2\mu\omega}, \qquad 0, \qquad +\frac{\lambda\hbar}{2\mu\omega}.
+\]
+对应的零级态分别为 $\frac{1}{\sqrt{2}}(|1,0,0\rangle - |0,1,0\rangle)$、$|0,0,1\rangle$ 和 $\frac{1}{\sqrt{2}}(|1,0,0\rangle + |0,1,0\rangle)$。
+故第一激发态分裂为三个非简并能级：
+\[
+\boxed{E \approx \frac{5}{2}\hbar\omega - \frac{\lambda\hbar}{2\mu\omega}, \quad \frac{5}{2}\hbar\omega, \quad \frac{5}{2}\hbar\omega + \frac{\lambda\hbar}{2\mu\omega}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-23}{第 5 章\quad 微扰论}
+设硼原子(原子序数为 5)受到 $\displaystyle \hat{H}' = f(r)xy$ 的微扰作用, 在一级近似下,
+
+(1)问价电子 $\displaystyle 2p$ 能级分裂成几个能级?
+
+(2)如已知其中一个能级的移动值 $\displaystyle A > 0$ , 求其余各能级的移动值;
+
+(3)求出各能级对应的波函数, 用原来的 $\displaystyle 2p$ 态波函数 $\displaystyle \psi_{211}, \psi_{210}$ 与 $\displaystyle \psi_{21-1}$ 表示.
+\end{problem}
+\begin{solution}
+硼原子价电子处于 $2p$ 态（$l = 1$），未微扰时三重简并，基矢为 $\psi_{211}, \psi_{210}, \psi_{21,-1}$。
+将微扰写成球坐标形式：
+\[
+\hat{H}' = f(r)xy = f(r)r^2\sin^2\theta\cos\varphi\sin\varphi = \frac{1}{4\mathrm{i}}f(r)r^2\sin^2\theta\left(\mathrm{e}^{2\mathrm{i}\varphi} - \mathrm{e}^{-2\mathrm{i}\varphi}\right).
+\]
+在 $\{|1\rangle = \psi_{211},\, |2\rangle = \psi_{210},\, |3\rangle = \psi_{21,-1}\}$ 表象下，由于 $\hat{H}'$ 仅含 $\mathrm{e}^{\pm 2\mathrm{i}\varphi}$，只有 $\Delta m = \pm 2$ 的矩阵元非零：
+\begin{align*}
+H'_{13} &= \int |R_{21}(r)|^2 f(r)r^4\,\dd r \cdot \frac{1}{4\mathrm{i}}\left(-\frac{3}{8\pi}\right)\int_0^\pi \sin^5\theta\,\dd\theta \int_0^{2\pi}\dd\varphi \\
+&= \mathrm{i}\frac{3}{16\pi}\cdot\frac{16}{15}\cdot 2\pi \cdot I_r = \mathrm{i}\frac{2}{5}I_r \equiv \mathrm{i}\alpha,
+\end{align*}
+其中 $I_r = \int_0^\infty |R_{21}(r)|^2 f(r)r^4\,\dd r$ 为实数（设 $\alpha = \frac{2}{5}I_r$，一般不失一般性地记 $|\alpha| = A > 0$）。由厄米性，$H'_{31} = -\mathrm{i}\alpha$。
+
+因此微扰矩阵为
+\[
+H' = \begin{pmatrix} 0 & 0 & \mathrm{i}\alpha \\ 0 & 0 & 0 \\ -\mathrm{i}\alpha & 0 & 0 \end{pmatrix}.
+\]
+久期方程为
+\[
+\det\begin{pmatrix} -E^{(1)} & 0 & \mathrm{i}\alpha \\ 0 & -E^{(1)} & 0 \\ -\mathrm{i}\alpha & 0 & -E^{(1)} \end{pmatrix} = -E^{(1)}\left[(E^{(1)})^2 - \alpha^2\right] = 0.
+\]
+解得三个一级能量修正：
+\[
+E^{(1)} = +\alpha, \qquad 0, \qquad -\alpha.
+\]
+
+**(1)** 价电子 $2p$ 能级分裂成 **3 个** 非简并能级：$\boxed{3\text{ 个}}$。
+
+**(2)** 已知其中一个能级的移动值为 $A > 0$，则其余两个能级的移动值为
+\[
+\boxed{0 \text{ 和 } -A.}
+\]
+
+**(3)** 分别求本征矢（不妨设 $\alpha > 0$，则 $\alpha = A$）：
+- 对 $E^{(1)} = +A$：$-Ac_1 + \mathrm{i}Ac_3 = 0 \implies c_1 = \mathrm{i}c_3$，归一化得 $\psi_+ = \frac{1}{\sqrt{2}}(\psi_{211} - \mathrm{i}\psi_{21,-1})$（或写为 $\frac{1}{\sqrt{2}}(\mathrm{i}\psi_{211} + \psi_{21,-1})$）。
+- 对 $E^{(1)} = 0$：$\psi_0 = \psi_{210}$。
+- 对 $E^{(1)} = -A$：$Ac_1 + \mathrm{i}Ac_3 = 0 \implies c_1 = -\mathrm{i}c_3$，归一化得 $\psi_- = \frac{1}{\sqrt{2}}(\psi_{211} + \mathrm{i}\psi_{21,-1})$。
+
+（注：若 $\alpha < 0$，则 $\psi_+$ 与 $\psi_-$ 对应的能级移动互换，即 $\psi_{+}$ 对应 $-A$，$\psi_{-}$ 对应 $+A$。）
+\[
+\boxed{
+\begin{aligned}
+E^{(1)} = A &: \quad \frac{1}{\sqrt{2}}(\psi_{211} - \mathrm{i}\psi_{21,-1}), \\
+E^{(1)} = 0 &: \quad \psi_{210}, \\
+E^{(1)} = -A &: \quad \frac{1}{\sqrt{2}}(\psi_{211} + \mathrm{i}\psi_{21,-1}).
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-24}{第 5 章\quad 微扰论}
+边长为 $\displaystyle a$ 的刚性立方势中电子具有能量 $\displaystyle \dfrac{3\pi^2\hbar^2}{\mu a^2}$ .如微扰哈密顿量 $\displaystyle \hat{H}^{\prime} = bxy$ ，试求它对能量的一级修正， $\displaystyle b$ 为常数.
+\end{problem}
+\begin{solution}
+边长为 $a$ 的刚性立方势阱（$0 < x, y, z < a$）中粒子的本征能量和本征波函数为
+\[
+E_{n_x n_y n_z}^{(0)} = \frac{\pi^2\hbar^2}{2\mu a^2}(n_x^2 + n_y^2 + n_z^2), \qquad
+\psi_{n_x n_y n_z} = \left(\frac{2}{a}\right)^{3/2}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}\sin\frac{n_z\pi z}{a}.
+\]
+已知 $E^{(0)} = \frac{3\pi^2\hbar^2}{\mu a^2}$，故 $n_x^2 + n_y^2 + n_z^2 = 6$。此能级为第一激发态，三重简并，基矢为：
+\[
+|1\rangle = |2,1,1\rangle, \qquad |2\rangle = |1,2,1\rangle, \qquad |3\rangle = |1,1,2\rangle.
+\]
+计算一维积分：
+\begin{align*}
+\langle 1|x|1\rangle &= \langle 2|x|2\rangle = \frac{2}{a}\int_0^a x\sin^2\frac{n\pi x}{a}\,\dd x = \frac{a}{2}, \\
+\langle 1|x|2\rangle &= \frac{2}{a}\int_0^a x\sin\frac{\pi x}{a}\sin\frac{2\pi x}{a}\,\dd x = \frac{1}{a}\int_0^a x\left(\cos\frac{\pi x}{a} - \cos\frac{3\pi x}{a}\right)\dd x \\
+&= \frac{a}{\pi^2}\left[(-2) - \left(-\frac{2}{9}\right)\right] = -\frac{16a}{9\pi^2}.
+\end{align*}
+利用正交性，微扰 $\hat{H}' = bxy$ 在 $\{|1\rangle, |2\rangle, |3\rangle\}$ 子空间内的矩阵元为：
+\begin{align*}
+H'_{11} &= H'_{22} = H'_{33} = b\cdot\frac{a}{2}\cdot\frac{a}{2} = \frac{ba^2}{4}, \\
+H'_{12} &= H'_{21} = b\left(-\frac{16a}{9\pi^2}\right)^2 = \frac{256ba^2}{81\pi^4}, \\
+H'_{13} &= H'_{23} = 0.
+\end{align*}
+故微扰矩阵为
+\[
+H' = ba^2\begin{pmatrix}
+\frac{1}{4} & \frac{256}{81\pi^4} & 0 \\
+\frac{256}{81\pi^4} & \frac{1}{4} & 0 \\
+0 & 0 & \frac{1}{4}
+\end{pmatrix}.
+\]
+对角化得三个一级能量修正：
+\[
+\boxed{E^{(1)} = \frac{ba^2}{4} \quad \text{及} \quad \frac{ba^2}{4} \pm \frac{256ba^2}{81\pi^4}.}
+\]
+对应零级波函数分别为 $|1,1,2\rangle$ 和 $\frac{1}{\sqrt{2}}(|2,1,1\rangle \pm |1,2,1\rangle)$。
+\end{solution}
+
+\begin{problem}{题 5-25}{第 5 章\quad 微扰论}
+一粒子在二维无限深方势阱中运动, $\displaystyle V(x,y) = \begin{cases} 0, & 0 < x, y < a \\ \infty, & \text{其他区} \end{cases}$ . 设加上微扰 $\displaystyle \hat{H}' = \lambda xy (0 < x, y < a)$ , 求基态和第一激发态的一阶能量修正.
+\end{problem}
+\begin{solution}
+二维无限深方势阱的零级能量和波函数为
+\[
+E_{n_x n_y}^{(0)} = \frac{\pi^2\hbar^2}{2\mu a^2}(n_x^2 + n_y^2), \qquad
+\psi_{n_x n_y}(x,y) = \frac{2}{a}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}.
+\]
+利用题 5-24 中的一维积分结果：
+\[
+\langle n|x|n\rangle = \frac{a}{2}, \qquad \langle 1|x|2\rangle = \langle 2|x|1\rangle = -\frac{16a}{9\pi^2}.
+\]
+
+**(1) 基态**（$n_x = 1, n_y = 1$，非简并）：
+\[
+E_{11}^{(1)} = \lambda\langle 1|x|1\rangle\langle 1|y|1\rangle = \frac{\lambda a^2}{4}.
+\]
+
+**(2) 第一激发态**（$(n_x, n_y) = (1,2), (2,1)$，二重简并）：
+在 $\{|1,2\rangle, |2,1\rangle\}$ 子空间内，微扰矩阵为
+\[
+H' = \lambda a^2\begin{pmatrix}
+\frac{1}{4} & \frac{256}{81\pi^4} \\
+\frac{256}{81\pi^4} & \frac{1}{4}
+\end{pmatrix}.
+\]
+本征值为
+\[
+E_{\pm}^{(1)} = \lambda a^2\left(\frac{1}{4} \pm \frac{256}{81\pi^4}\right).
+\]
+（对应零级近似波函数为 $\frac{1}{\sqrt{2}}(|1,2\rangle \pm |2,1\rangle)$。）
+
+汇总结果：
+\[
+\boxed{E_{11}^{(1)} = \frac{\lambda a^2}{4}, \qquad E_{\text{1st exc}}^{(1)} = \lambda a^2\left(\frac{1}{4} \pm \frac{256}{81\pi^4}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-26}{第 5 章\quad 微扰论}
+(1)设氢原子处于沿 $\displaystyle z$ 方向的均匀静磁场 $\displaystyle \pmb{B} = B\pmb{k}$ 中. 不考虑自旋, 在弱磁场下, 求 $\displaystyle n = 2$ 能级的分裂情况.
+
+(2)如果沿 $\displaystyle z$ 方向不仅有静磁场 $\displaystyle \pmb{B} = B\pmb{k}$ , 还有均匀静电场 $\displaystyle \pmb{E} = \varepsilon \pmb{k}$ , 用微扰方法求能级的分裂情况(一级近似).
+
+(3)如果电场方向沿 $\displaystyle z$ 轴, $\displaystyle \pmb{E} = \varepsilon \pmb{k}$ , 磁场方向沿 $\displaystyle x$ 轴, $\displaystyle \pmb{B} = B\pmb{i}$ , 再求能级的分裂情况(一级近似). 假若将电场与磁场方向对换, 结果又如何? (提示: $\displaystyle \langle 200|z|210\rangle = -3a$ )
+\end{problem}
+\begin{solution}
+氢原子 $n = 2$ 能级四重简并，基矢取为 $|1\rangle = |200\rangle$，$|2\rangle = |211\rangle$，$|3\rangle = |210\rangle$，$|4\rangle = |21,-1\rangle$。
+记拉莫尔频率 $\omega_L = \frac{eB}{2\mu c} = \frac{\mu_{\mathrm{B}} B}{\hbar}$，电场偶极参数 $\gamma = 3e\varepsilon a$。
+
+**(1)** 仅加均匀弱磁场 $\vec{B} = B\vec{k}$ 时（不计自旋），微扰为
+\[
+\hat{H}'_B = \frac{\mu_{\mathrm{B}} B}{\hbar}\hat{L}_z = \omega_L \hat{L}_z.
+\]
+它在 $\{|200\rangle, |211\rangle, |210\rangle, |21,-1\rangle\}$ 表象中已对角，一级修正为：
+\[
+\Delta E^{(1)} = \begin{cases}
++\mu_{\mathrm{B}} B, & |211\rangle, \\
+0, & |200\rangle,\, |210\rangle \text{（二重简并）}, \\
+-\mu_{\mathrm{B}} B, & |21,-1\rangle.
+\end{cases}
+\]
+$n=2$ 能级分裂为 **3 个能级**：
+\[
+\boxed{E_2^{(0)} - \mu_{\mathrm{B}} B, \quad E_2^{(0)} \text{（二重简并）}, \quad E_2^{(0)} + \mu_{\mathrm{B}} B.}
+\]
+
+**(2)** 同时沿 $z$ 方向加磁场 $\vec{B} = B\vec{k}$ 和电场 $\vec{E} = \varepsilon\vec{k}$ 时，微扰为
+\[
+\hat{H}' = \omega_L \hat{L}_z + e\varepsilon z.
+\]
+由提示 $\langle 200|z|210\rangle = -3a$，且其余关于 $z$ 的矩阵元全为零，在 $\{|200\rangle, |210\rangle, |211\rangle, |21,-1\rangle\}$ 表象下矩阵为
+\[
+H' = \begin{pmatrix}
+0 & -3e\varepsilon a & 0 & 0 \\
+-3e\varepsilon a & 0 & 0 & 0 \\
+0 & 0 & \mu_{\mathrm{B}} B & 0 \\
+0 & 0 & 0 & -\mu_{\mathrm{B}} B
+\end{pmatrix}.
+\]
+对角化左上 $2\times 2$ 块得 $\pm 3e\varepsilon a$。故 $n=2$ 能级完全解除简并，分裂为 **4 个能级**：
+\[
+\boxed{E_2^{(0)} \pm 3e\varepsilon a, \qquad E_2^{(0)} \pm \mu_{\mathrm{B}} B.}
+\]
+
+**(3)** 当 $\vec{E} = \varepsilon\vec{k}$，$\vec{B} = B\vec{i}$ 时，微扰为 $\hat{H}' = e\varepsilon z + \omega_L \hat{L}_x$。
+利用 $\hat{L}_x = \frac{1}{2}(\hat{L}_+ + \hat{L}_-)$ 在 $l=1$ 态间的矩阵元 $\langle 21,\pm 1|\hat{L}_x|210\rangle = \frac{\hbar}{\sqrt{2}}$，在 $\{|200\rangle, |210\rangle, |211\rangle, |21,-1\rangle\}$ 表象下矩阵为
+\[
+H' = \begin{pmatrix}
+0 & -\gamma & 0 & 0 \\
+-\gamma & 0 & \dfrac{\hbar\omega_L}{\sqrt{2}} & \dfrac{\hbar\omega_L}{\sqrt{2}} \\[0.8em]
+0 & \dfrac{\hbar\omega_L}{\sqrt{2}} & 0 & 0 \\[0.8em]
+0 & \dfrac{\hbar\omega_L}{\sqrt{2}} & 0 & 0
+\end{pmatrix}.
+\]
+计算久期方程 $\det(H' - \lambda I) = 0$。将第 3、4 行与第 3、4 列做正交变换 $\frac{1}{\sqrt{2}}(|211\rangle \pm |21,-1\rangle)$，其中反对称组合对应本征值 $\lambda = 0$，其余 $3\times 3$ 块为
+\[
+\begin{pmatrix}
+0 & -\gamma & 0 \\
+-\gamma & 0 & \hbar\omega_L \\
+0 & \hbar\omega_L & 0
+\end{pmatrix}.
+\]
+其久期方程为 $-\lambda\left[\lambda^2 - (\gamma^2 + \hbar^2\omega_L^2)\right] = 0$。
+因此 4 个一级能量修正为：
+\[
+\boxed{0\text{（二重简并）}, \qquad \pm\sqrt{(3e\varepsilon a)^2 + (\mu_{\mathrm{B}} B)^2}.}
+\]
+若将电场与磁场方向对换（$\vec{E} = \varepsilon\vec{i}$，$\vec{B} = B\vec{k}$），由于体系具有旋转对称性，两者仍相互垂直，能级分裂结果**完全不变**，仍为 $E_2^{(0)}$（二重简并）和 $E_2^{(0)} \pm \sqrt{(3e\varepsilon a)^2 + (\mu_{\mathrm{B}} B)^2}$。
+\end{solution}
+
+\begin{problem}{题 5-27}{第 5 章\quad 微扰论}
+考虑一个二维谐振子, 哈密顿量为 $\displaystyle \hat{H} = \dfrac{1}{2} (\hat{p}_x^2 + \hat{p}_y^2) + \dfrac{1}{2} (x^2 + y^2)$ . 已知其最低 3 个能量的本征态为
+$$
+\psi_ {0 0} = \sqrt {\dfrac {1}{\pi}} \mathrm{e} ^ {- (x ^ {2} + y ^ {2}) / 2}, \psi_ {1 0} = \sqrt {\dfrac {2}{\pi}} x \mathrm{e} ^ {- (x ^ {2} + y ^ {2}) / 2}, \psi_ {0 1} = \sqrt {\dfrac {2}{\pi}} y \mathrm{e} ^ {- (x ^ {2} + y ^ {2}) / 2}
+$$
+设有一微扰 $\displaystyle V(x,y) = \dfrac{1}{2}\varepsilon xy(x^2 +y^2)(\varepsilon \ll 1)$ ，试对上述态计算由 $\displaystyle V$ 引起的一级微扰修正.
+\end{problem}
+\begin{solution}
+未微扰体系为二维各向同性谐振子（$\hbar = \mu = \omega = 1$）：
+- 基态 $\psi_{00}$：$E_0^{(0)} = 1$，非简并；
+- 第一激发态 $\{\psi_{10}, \psi_{01}\}$：$E_1^{(0)} = 2$，二重简并。
+
+微扰为 $V(x,y) = \frac{1}{2}\varepsilon xy(x^2 + y^2)$，它对 $x$ 和 $y$ 均是奇函数。
+
+**(1) 基态 $\psi_{00}$**：
+由于 $\psi_{00}$ 是偶函数，$V(x,y)|\psi_{00}|^2$ 对 $x$（及 $y$）为奇函数，故
+\[
+E_{00}^{(1)} = \iint_{-\infty}^\infty V(x,y)|\psi_{00}|^2\,\dd x\,\dd y = 0.
+\]
+
+**(2) 第一激发态 $\{\psi_{10}, \psi_{01}\}$**：
+对角元：
+\[
+V_{10,10} = \iint_{-\infty}^\infty V(x,y)|\psi_{10}|^2\,\dd x\,\dd y = 0, \qquad V_{01,01} = 0
+\]
+（因被积函数对 $x$ 与 $y$ 均为奇函数）。
+
+非对角元：
+\begin{align*}
+V_{10,01} = V_{01,10} &= \iint_{-\infty}^\infty \frac{1}{2}\varepsilon xy(x^2+y^2)\cdot\frac{2}{\pi}xy\,\mathrm{e}^{-(x^2+y^2)}\,\dd x\,\dd y \\
+&= \frac{\varepsilon}{\pi}\iint_{-\infty}^\infty (x^4 y^2 + x^2 y^4)\mathrm{e}^{-(x^2+y^2)}\,\dd x\,\dd y \\
+&= \frac{2\varepsilon}{\pi}\left(\int_{-\infty}^\infty x^4\mathrm{e}^{-x^2}\,\dd x\right)\left(\int_{-\infty}^\infty y^2\mathrm{e}^{-y^2}\,\dd y\right).
+\end{align*}
+利用高斯积分 $\int_{-\infty}^\infty x^4\mathrm{e}^{-x^2}\,\dd x = \frac{3\sqrt{\pi}}{4}$，$\int_{-\infty}^\infty y^2\mathrm{e}^{-y^2}\,\dd y = \frac{\sqrt{\pi}}{2}$：
+\[
+V_{10,01} = \frac{2\varepsilon}{\pi}\cdot\frac{3\sqrt{\pi}}{4}\cdot\frac{\sqrt{\pi}}{2} = \frac{3}{4}\varepsilon.
+\]
+在 $\{\psi_{10}, \psi_{01}\}$ 子空间内微扰矩阵为
+\[
+V = \begin{pmatrix} 0 & \frac{3}{4}\varepsilon \\ \frac{3}{4}\varepsilon & 0 \end{pmatrix}.
+\]
+对角化得一级修正 $E^{(1)} = \pm\frac{3}{4}\varepsilon$（对应零级近似波函数为 $\frac{1}{\sqrt{2}}(\psi_{10} \pm \psi_{01})$）。
+
+汇总结果：
+\[
+\boxed{E_{00}^{(1)} = 0, \qquad E_{1}^{(1)} = \pm\frac{3}{4}\varepsilon.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-28}{第 5 章\quad 微扰论}
+二维谐振子体系哈密顿量 $\displaystyle \hat{H}_0 = \dfrac{1}{2\mu}\left(\hat{p}_x^2 +\hat{p}_y^2\right) + \dfrac{1}{2}\mu \omega^2\left(x^2 +y^2\right)$ . 体系还受到微扰 $\displaystyle \hat{H}' = \varepsilon \mu \omega^2 xy$ 的作用, 其中 $\displaystyle \varepsilon$ 是正的实数, $\displaystyle \varepsilon \ll 1$ . 求体系基态能量(二级近似)和波函数(一级近似). 再求精确能量和波函数, 比较近似能量和精确能量.
+\end{problem}
+\begin{solution}
+未微扰二维各向同性谐振子的本征态为 $|n_x, n_y\rangle$，本征能量为 $E_{n_x, n_y}^{(0)} = (n_x + n_y + 1)\hbar\omega$。
+微扰为 $\hat{H}' = \varepsilon\mu\omega^2 xy$，其对基态 $|0,0\rangle$ 的作用仅通过 $|1,1\rangle$ 耦合：
+\[
+\langle 1,1|\hat{H}'|0,0\rangle = \varepsilon\mu\omega^2\langle 1|x|0\rangle\langle 1|y|0\rangle = \varepsilon\mu\omega^2\cdot\frac{\hbar}{2\mu\omega} = \frac{1}{2}\varepsilon\hbar\omega,
+\]
+且其余矩阵元 $\langle n_x, n_y|\hat{H}'|0,0\rangle = 0$，特别地 $\langle 0,0|\hat{H}'|0,0\rangle = 0$。
+
+**微扰结果**：
+- 一级能量修正：$E_{00}^{(1)} = 0$。
+- 二级能量修正：
+\[
+E_{00}^{(2)} = \frac{|\langle 1,1|\hat{H}'|0,0\rangle|^2}{E_{00}^{(0)} - E_{11}^{(0)}} = \frac{\frac{1}{4}\varepsilon^2\hbar^2\omega^2}{-2\hbar\omega} = -\frac{1}{8}\varepsilon^2\hbar\omega.
+\]
+故基态二级近似能量为
+\[
+\boxed{E_{00} \approx \left(1 - \frac{1}{8}\varepsilon^2\right)\hbar\omega.}
+\]
+基态一级近似波函数为
+\[
+|\psi_{00}\rangle \approx |0,0\rangle + \frac{\frac{1}{2}\varepsilon\hbar\omega}{-2\hbar\omega}|1,1\rangle = |0,0\rangle - \frac{\varepsilon}{4}|1,1\rangle.
+\]
+在坐标表象中（利用 $\psi_1(x) = \sqrt{2}\alpha x\psi_0(x)$，其中 $\alpha = \sqrt{\frac{\mu\omega}{\hbar}}$）：
+\[
+\boxed{\psi_{00}(x,y) \approx \frac{\alpha}{\sqrt{\pi}}\left(1 - \frac{\varepsilon}{2}\alpha^2 xy\right)\mathrm{e}^{-\alpha^2(x^2+y^2)/2}.}
+\]
+
+**精确解**：作坐标旋转变换 $\xi = \frac{x+y}{\sqrt{2}}$，$\eta = \frac{x-y}{\sqrt{2}}$，则 $x^2+y^2 = \xi^2+\eta^2$，$xy = \frac{1}{2}(\xi^2-\eta^2)$，哈密顿量分离为两个独立的一维谐振子：
+\[
+\hat{H} = \left[\frac{\hat{p}_\xi^2}{2\mu} + \frac{1}{2}\mu\omega^2(1+\varepsilon)\xi^2\right] + \left[\frac{\hat{p}_\eta^2}{2\mu} + \frac{1}{2}\mu\omega^2(1-\varepsilon)\eta^2\right].
+\]
+角频率分别为 $\omega_+ = \omega\sqrt{1+\varepsilon}$，$\omega_- = \omega\sqrt{1-\varepsilon}$。故精确基态能量为
+\[
+E_{00}^{\text{exact}} = \frac{1}{2}\hbar\omega\left(\sqrt{1+\varepsilon} + \sqrt{1-\varepsilon}\right).
+\]
+精确基态波函数为
+\[
+\psi_{00}^{\text{exact}}(x,y) = \frac{\alpha}{\sqrt{\pi}}(1-\varepsilon^2)^{1/8}\exp\left[-\frac{\alpha^2}{2}\left(\sqrt{1+\varepsilon}\,\frac{(x+y)^2}{2} + \sqrt{1-\varepsilon}\,\frac{(x-y)^2}{2}\right)\right].
+\]
+
+**比较**：将精确基态能量按 $\varepsilon$ 展开：
+\[
+E_{00}^{\text{exact}} = \frac{1}{2}\hbar\omega\left[\left(1 + \frac{\varepsilon}{2} - \frac{\varepsilon^2}{8} + \cdots\right) + \left(1 - \frac{\varepsilon}{2} - \frac{\varepsilon^2}{8} + \cdots\right)\right] = \left(1 - \frac{1}{8}\varepsilon^2 - \frac{1}{128}\varepsilon^4 - \cdots\right)\hbar\omega,
+\]
+与二级微扰结果至 $\varepsilon^2$ 阶完全一致。
+\end{solution}
+
+\begin{problem}{题 5-29}{第 5 章\quad 微扰论}
+在谐振子的哈密顿量 $\displaystyle \hat{H}_0 = \dfrac{1}{2\mu}\hat{p}^2 +\dfrac{1}{2}\mu \omega^2 x^2$ 上，加上微扰项 $\displaystyle \hat{H}' = \lambda x^3$ 求能量的二级修正.
+\end{problem}
+\begin{solution}
+未微扰谐振子能量为 $E_n^{(0)} = \left(n + \frac{1}{2}\right)\hbar\omega$，微扰为
+\[
+\hat{H}' = \lambda x^3 = \lambda\left(\frac{\hbar}{2\mu\omega}\right)^{3/2}(\hat{a} + \hat{a}^\dagger)^3.
+\]
+展开 $(\hat{a} + \hat{a}^\dagger)^3$ 并利用对易关系 $[\hat{a}, \hat{a}^\dagger] = 1$：
+\begin{align*}
+(\hat{a} + \hat{a}^\dagger)^3 &= (\hat{a}^\dagger)^3 + \hat{a}^3 + 3(\hat{a}^\dagger)^2\hat{a} + 3\hat{a}^\dagger\hat{a}^2 + 3\hat{a}^\dagger + 3\hat{a} \\
+&= (\hat{a}^\dagger)^3 + \hat{a}^3 + 3(\hat{a}^\dagger\hat{n} + \hat{n}\hat{a}) + 3(\hat{a}^\dagger + \hat{a}).
+\end{align*}
+对角元全为零（$E_n^{(1)} = 0$）。非零非对角元仅有 $\Delta n = \pm 3, \pm 1$ 四项：
+\begin{align*}
+\langle n+3|(\hat{a}+\hat{a}^\dagger)^3|n\rangle &= \sqrt{(n+1)(n+2)(n+3)}, \\
+\langle n-3|(\hat{a}+\hat{a}^\dagger)^3|n\rangle &= \sqrt{n(n-1)(n-2)}, \\
+\langle n+1|(\hat{a}+\hat{a}^\dagger)^3|n\rangle &= 3(n+1)^{3/2}, \\
+\langle n-1|(\hat{a}+\hat{a}^\dagger)^3|n\rangle &= 3n^{3/2}.
+\end{align*}
+代入二级能量修正公式 $E_n^{(2)} = \sum_{k \neq n}\frac{|H'_{kn}|^2}{E_n^{(0)} - E_k^{(0)}}$：
+\begin{align*}
+E_n^{(2)} &= \frac{\lambda^2\hbar^3}{8\mu^3\omega^3\cdot\hbar\omega}\left[
+-\frac{(n+1)(n+2)(n+3)}{3} + \frac{n(n-1)(n-2)}{3} - 9(n+1)^3 + 9n^3
+\right].
+\end{align*}
+分别化简括号内的两对差分：
+\begin{align*}
+-\frac{1}{3}\left[(n+1)(n+2)(n+3) - n(n-1)(n-2)\right] &= -\frac{1}{3}(9n^2 + 9n + 6) = -(3n^2 + 3n + 2), \\
+-9\left[(n+1)^3 - n^3\right] &= -9(3n^2 + 3n + 1) = -(27n^2 + 27n + 9).
+\end{align*}
+两项相加为 $-(30n^2 + 30n + 11)$。故能量的二级修正为
+\[
+\boxed{E_n^{(2)} = -\frac{\lambda^2\hbar^2}{8\mu^3\omega^4}(30n^2 + 30n + 11).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-30}{第 5 章\quad 微扰论}
+一根长为 $\displaystyle l$ 无质量的绳子一端固定, 另一端系质量为 $\displaystyle m$ 的质点. 在重力作用下, 质点在竖直平面内摆动.
+
+(1) 写出质点运动的哈密顿量;
+
+(2) 在小角度下求系统的能级;
+
+(3) 求由于小角度近似的误差而产生的基态能量最低阶修正.
+\end{problem}
+\begin{solution}
+**(1)** 设单摆偏离竖直向下方向的摆角为 $\theta$，转动惯量 $I = ml^2$，重力势能零点取在最低点 $\theta = 0$，则经典哈密顿量为
+\[
+H = \frac{p_\theta^2}{2ml^2} + mgl(1 - \cos\theta).
+\]
+量子化后（$\hat{p}_\theta = -\mathrm{i}\hbar\frac{\dd}{\dd\theta}$）：
+\[
+\boxed{\hat{H} = -\frac{\hbar^2}{2ml^2}\frac{\dd^2}{\dd\theta^2} + mgl(1 - \cos\theta).}
+\]
+
+**(2)** 小角度近似下 $1 - \cos\theta \approx \frac{1}{2}\theta^2$，哈密顿量化为角谐振子：
+\[
+\hat{H}_0 = -\frac{\hbar^2}{2ml^2}\frac{\dd^2}{\dd\theta^2} + \frac{1}{2}mgl\theta^2,
+\]
+其角频率为 $\omega = \sqrt{\frac{g}{l}}$。因此小角度下系统的能级为
+\[
+\boxed{E_n^{(0)} = \left(n + \frac{1}{2}\right)\hbar\sqrt{\frac{g}{l}} \qquad (n = 0, 1, 2, \dots).}
+\]
+
+**(3)** 将 $1 - \cos\theta$ 展开至 $\theta^4$ 阶：$1 - \cos\theta = \frac{\theta^2}{2} - \frac{\theta^4}{24} + O(\theta^6)$，故最低阶微扰为
+\[
+\hat{H}' = -\frac{1}{24}mgl\,\theta^4.
+\]
+对角谐振子（质量参数 $I = ml^2$，角频率 $\omega = \sqrt{g/l}$），基态上 $\langle 0|\theta^4|0\rangle = \frac{3\hbar^2}{4I^2\omega^2} = \frac{3\hbar^2}{4m^2 gl^3}$。
+因此基态能量的最低阶修正为
+\[
+\Delta E_0^{(1)} = -\frac{1}{24}mgl\cdot\frac{3\hbar^2}{4m^2 gl^3} = -\frac{\hbar^2}{32ml^2}.
+\]
+即
+\[
+\boxed{\Delta E_0^{(1)} = -\frac{\hbar^2}{32ml^2}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-31}{第 5 章\quad 微扰论}
+一个对称陀螺, 转动惯量 $\displaystyle I_x = I_y, I_z \neq I_x$ . (1) 只考虑转动, 利用角动量算符写出体系的哈密顿量算符, 求出本征态、本征能量和简并度; (2) 考虑不对称陀螺, $\displaystyle I_x \neq I_y \neq I_z$ , $\displaystyle I_x = I + (a/2)$ , $\displaystyle I_y = I - (a/2)$ , 其中 $\displaystyle |a| \ll I$ . 对于 $\displaystyle l = 1$ 的本征态, 计算由 $\displaystyle a \neq 0$ 引起的对能量的修正, 要求精确到 $\displaystyle a$ 的一阶.
+\end{problem}
+\begin{solution}
+**(1)** 对称陀螺（$I_x = I_y \neq I_z$）的转动哈密顿量为
+\[
+\hat{H}_0 = \frac{\hat{L}_x^2 + \hat{L}_y^2}{2I_x} + \frac{\hat{L}_z^2}{2I_z} = \frac{\hat{L}^2}{2I_x} + \left(\frac{1}{2I_z} - \frac{1}{2I_x}\right)\hat{L}_z^2.
+\]
+本征态为球谐函数 $Y_{lm}(\theta,\varphi)$（$l = 0,1,2,\dots$；$m = -l,\dots,l$）。
+本征能量为
+\[
+\boxed{E_{lm}^{(0)} = \frac{l(l+1)\hbar^2}{2I_x} + \left(\frac{1}{2I_z} - \frac{1}{2I_x}\right)m^2\hbar^2.}
+\]
+简并度：$m = 0$ 时为 **1**（非简并）；$m \neq 0$ 时因 $\pm m$ 能量相同，简并度为 **2**。
+
+**(2)** 对于不对称陀螺，$I_x = I + \frac{a}{2}$，$I_y = I - \frac{a}{2}$（$|a| \ll I$），展开至 $a$ 的一阶：
+\[
+\frac{1}{2I_x} \approx \frac{1}{2I}\left(1 - \frac{a}{2I}\right), \qquad
+\frac{1}{2I_y} \approx \frac{1}{2I}\left(1 + \frac{a}{2I}\right).
+\]
+因此哈密顿量分解为 $\hat{H} = \hat{H}_0 + \hat{H}'$，其中
+\[
+\hat{H}_0 = \frac{\hat{L}^2}{2I} + \left(\frac{1}{2I_z} - \frac{1}{2I}\right)\hat{L}_z^2, \qquad
+\hat{H}' = \frac{a}{4I^2}(\hat{L}_y^2 - \hat{L}_x^2).
+\]
+利用 $\hat{L}_x^2 - \hat{L}_y^2 = \frac{1}{2}(\hat{L}_+^2 + \hat{L}_-^2)$，得
+\[
+\hat{H}' = -\frac{a}{8I^2}(\hat{L}_+^2 + \hat{L}_-^2).
+\]
+对于 $l = 1$ 的本征态：
+- $m = 0$ 非简并，$E_{1,0}^{(1)} = \langle 1,0|\hat{H}'|1,0\rangle = 0$。
+- $m = \pm 1$ 二重简并。计算矩阵元：
+\[
+\langle 1,1|\hat{L}_+^2|1,-1\rangle = \sqrt{2}\cdot\sqrt{2}\,\hbar^2 = 2\hbar^2.
+\]
+因此在 $\{|1,1\rangle, |1,-1\rangle\}$ 子空间内微扰矩阵为
+\[
+H' = \begin{pmatrix} 0 & -\dfrac{a\hbar^2}{4I^2} \\[0.6em] -\dfrac{a\hbar^2}{4I^2} & 0 \end{pmatrix}.
+\]
+本征值为 $E^{(1)} = \pm\frac{a\hbar^2}{4I^2}$。
+
+故对于 $l = 1$，精确到 $a$ 的一阶修正为：
+\[
+\boxed{E_{1,0}^{(1)} = 0, \qquad E_{1,\pm}^{(1)} = \pm\frac{a\hbar^2}{4I^2}.}
+\]
+（对应总能量为 $\frac{\hbar^2}{I}$ 和 $\frac{\hbar^2}{2I} + \frac{\hbar^2}{2I_z} \pm \frac{a\hbar^2}{4I^2}$。）
+\end{solution}
+
+\begin{problem}{题 5-32}{第 5 章\quad 微扰论}
+一维线性谐振子能量算符 $\displaystyle \hat{H}_0 = -\dfrac{\hbar^2}{2m}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} +\dfrac{1}{2} m\omega^2 x^2$ ，本征方程 $\displaystyle \hat{H}_0\phi_n = E_n^{(0)}\phi_n$ .现加一微扰 $\displaystyle \hat{H}' = \lambda \omega (x\hat{p} +\hat{p} x) / 2$ ，其中 $\displaystyle \lambda \ll 1$ .求体系能量 $\displaystyle E_{k}$ 至二级近似，基态与第一激发态波函数至一级近似.
+\end{problem}
+\begin{solution}
+用产生、湮灭算符表示 $x$ 和 $\hat{p}$：
+\[
+x = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger), \qquad \hat{p} = -\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}(\hat{a} - \hat{a}^\dagger).
+\]
+计算 $x\hat{p} + \hat{p}x$：
+\[
+x\hat{p} + \hat{p}x = -\frac{\mathrm{i}\hbar}{2}\left[(\hat{a}+\hat{a}^\dagger)(\hat{a}-\hat{a}^\dagger) + (\hat{a}-\hat{a}^\dagger)(\hat{a}+\hat{a}^\dagger)\right] = -\mathrm{i}\hbar\left(\hat{a}^2 - (\hat{a}^\dagger)^2\right).
+\]
+因此微扰算符为
+\[
+\hat{H}' = \frac{\lambda\omega}{2}(x\hat{p} + \hat{p}x) = -\frac{\mathrm{i}\lambda\hbar\omega}{2}\left(\hat{a}^2 - (\hat{a}^\dagger)^2\right).
+\]
+非零矩阵元为：
+\begin{align*}
+H'_{k+2,k} &= \frac{\mathrm{i}\lambda\hbar\omega}{2}\sqrt{(k+1)(k+2)}, \\
+H'_{k-2,k} &= -\frac{\mathrm{i}\lambda\hbar\omega}{2}\sqrt{k(k-1)},
+\end{align*}
+对角元全为零（$E_k^{(1)} = 0$）。
+
+二级能量修正为
+\begin{align*}
+E_k^{(2)} &= \frac{|H'_{k+2,k}|^2}{-2\hbar\omega} + \frac{|H'_{k-2,k}|^2}{2\hbar\omega} \\
+&= \frac{\lambda^2\hbar\omega}{8}\left[-(k+1)(k+2) + k(k-1)\right] \\
+&= -\frac{\lambda^2}{2}\left(k + \frac{1}{2}\right)\hbar\omega.
+\end{align*}
+故能量 $E_k$ 至二级近似为
+\[
+\boxed{E_k \approx \left(1 - \frac{\lambda^2}{2}\right)\left(k + \frac{1}{2}\right)\hbar\omega.}
+\]
+
+基态（$k=0$）与第一激发态（$k=1$）波函数的一级近似为：
+\begin{align*}
+|\psi_0\rangle &\approx |0\rangle + \frac{H'_{2,0}}{-2\hbar\omega}|2\rangle = |0\rangle - \frac{\mathrm{i}\lambda\sqrt{2}}{4}|2\rangle, \\
+|\psi_1\rangle &\approx |1\rangle + \frac{H'_{3,1}}{-2\hbar\omega}|3\rangle = |1\rangle - \frac{\mathrm{i}\lambda\sqrt{6}}{4}|3\rangle.
+\end{align*}
+即
+\[
+\boxed{\psi_0 \approx \phi_0 - \frac{\mathrm{i}\lambda\sqrt{2}}{4}\phi_2, \qquad \psi_1 \approx \phi_1 - \frac{\mathrm{i}\lambda\sqrt{6}}{4}\phi_3.}
+\]
+（注：严格哈密顿量经规范变换 $\hat{p}' = \hat{p} + \lambda m\omega x$ 可精确化为角频率 $\omega' = \omega\sqrt{1-\lambda^2}$ 的谐振子，展开得 $E_k^{\text{exact}} = \left(1 - \frac{\lambda^2}{2} - \cdots\right)\left(k+\frac{1}{2}\right)\hbar\omega$，与微扰结果完全吻合。）
+\end{solution}
+
+\begin{problem}{题 5-33}{第 5 章\quad 微扰论}
+粒子在中心力场 $\displaystyle V(r)$ 中运动, 本征方程为 $\displaystyle \hat{H}_0\left|nlm\right\rangle = E_{nl}^{(0)}\left|nlm\right\rangle$ . 若在 $\displaystyle \hat{H}_0$ 上依次加上 $\displaystyle \hat{H}_1 = \alpha (\hat{L}_x^2 + \hat{L}_y^2)$ 与 $\displaystyle \hat{H}_2 = \beta \hat{L}_y^2$ ( $\displaystyle \alpha, \beta$ 均为正实数, 且 $\displaystyle \beta \ll \alpha$ ).
+
+(1) 求 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}_1$ 的本征值与本征函数, 能量简并度;
+
+(2) 对 $\displaystyle n = 3, l = 1$ , 求 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}_1 + \hat{H}_2$ 的本征值至一级近似, 并求零级近似波函数.
+\end{problem}
+\begin{solution}
+**(1)** 将 $\hat{H}_1 = \alpha(\hat{L}_x^2 + \hat{L}_y^2)$ 改写为 $\hat{H}_1 = \alpha(\hat{L}^2 - \hat{L}_z^2)$，则
+\[
+\hat{H}_0 + \hat{H}_1 = \hat{H}_0 + \alpha(\hat{L}^2 - \hat{L}_z^2).
+\]
+由于 $\hat{H}_0$、$\hat{L}^2$、$\hat{L}_z$ 两两对易，共同本征态仍为 $|nlm\rangle$，本征值为
+\[
+\boxed{E_{nlm} = E_{nl}^{(0)} + \alpha\hbar^2\left[l(l+1) - m^2\right].}
+\]
+简并度：对于给定的 $n, l$，当 $m = 0$ 时非简并（简并度为 **1**）；当 $m \neq 0$ 时 $\pm m$ 能量相同，简并度为 **2**。
+
+**(2)** 对 $n = 3, l = 1$：
+- $m = 0$ 非简并，零级能量 $E_{3,1,0} = E_{31}^{(0)} + 2\alpha\hbar^2$，波函数为 $|310\rangle$。
+- $m = \pm 1$ 二重简并，零级能量 $E_{3,1,\pm 1} = E_{31}^{(0)} + \alpha\hbar^2$。
+
+利用 $\hat{L}_y = \frac{1}{2\mathrm{i}}(\hat{L}_+ - \hat{L}_-)$ 得
+\[
+\hat{H}_2 = \beta\hat{L}_y^2 = -\frac{\beta}{4}\left(\hat{L}_+^2 + \hat{L}_-^2 - \hat{L}_+\hat{L}_- - \hat{L}_-\hat{L}_+\right) = \frac{\beta}{2}(\hat{L}^2 - \hat{L}_z^2) - \frac{\beta}{4}(\hat{L}_+^2 + \hat{L}_-^2).
+\]
+计算一级修正：
+- 对 $m = 0$（非简并）：
+\[
+E_{3,1,0}^{(1)} = \langle 310|\hat{H}_2|310\rangle = \frac{\beta}{2}(2 - 0)\hbar^2 = \beta\hbar^2.
+\]
+- 对 $m = \pm 1$（二重简并）：在 $\{|311\rangle, |31,-1\rangle\}$ 子空间内，
+\begin{align*}
+\langle 31,\pm 1|\hat{H}_2|31,\pm 1\rangle &= \frac{\beta}{2}(2 - 1)\hbar^2 = \frac{1}{2}\beta\hbar^2, \\
+\langle 31,1|\hat{H}_2|31,-1\rangle &= -\frac{\beta}{4}\cdot 2\hbar^2 = -\frac{1}{2}\beta\hbar^2.
+\end{align*}
+微扰矩阵为
+\[
+H_2 = \frac{\beta\hbar^2}{2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}.
+\]
+其本征值为 $0$ 与 $\beta\hbar^2$，对应零级波函数分别为 $\frac{1}{\sqrt{2}}(|311\rangle + |31,-1\rangle)$ 与 $\frac{1}{\sqrt{2}}(|311\rangle - |31,-1\rangle)$。
+
+汇总 $n = 3, l = 1$ 的一级近似本征值与零级近似波函数：
+\[
+\boxed{
+\begin{aligned}
+E &= E_{31}^{(0)} + \alpha\hbar^2, & \psi^{(0)} &= \frac{1}{\sqrt{2}}(|311\rangle + |31,-1\rangle), \\
+E &= E_{31}^{(0)} + (\alpha + \beta)\hbar^2, & \psi^{(0)} &= \frac{1}{\sqrt{2}}(|311\rangle - |31,-1\rangle), \\
+E &= E_{31}^{(0)} + (2\alpha + \beta)\hbar^2, & \psi^{(0)} &= |310\rangle.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-34}{第 5 章\quad 微扰论}
+粒子的哈密顿量 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ ， $\displaystyle \hat{H}_0 = a\left(\hat{L}^2 + \hbar \hat{L}_z\right)$ ， $\displaystyle \hat{H}' = b\hbar \hat{L}_x$ ，其中 $\displaystyle a, b > 0, b \ll a$ 。
+
+(1) 不考虑微扰 $\displaystyle \hat{H}'$ ，给出 $\displaystyle \hat{H}_0$ 的本征能量和本征函数；
+
+(2) 考虑微扰 $\displaystyle \hat{H}'$ ，计算能量的二级近似和波函数的一级近似。
+\end{problem}
+\begin{solution}
+**(1)** $\hat{H}_0 = a(\hat{L}^2 + \hbar\hat{L}_z)$ 与 $\hat{L}^2, \hat{L}_z$ 对易，故本征函数为球谐函数 $Y_{lm}(\theta,\varphi)$，本征能量为
+\[
+\boxed{E_{lm}^{(0)} = a\hbar^2\left[l(l+1) + m\right] \qquad (l = 0,1,2,\dots;\ m = -l,\dots,l).}
+\]
+（对于给定的 $l$，所有 $2l+1$ 个磁量子数 $m$ 的能级均不简并。）
+
+**(2)** 微扰 $\hat{H}' = b\hbar\hat{L}_x = \frac{1}{2}b\hbar(\hat{L}_+ + \hat{L}_-)$ 与 $\hat{L}^2$ 对易，仅连接相同 $l$ 且 $\Delta m = \pm 1$ 的态：
+\begin{align*}
+\langle l, m+1|\hat{H}'|l, m\rangle &= \frac{b\hbar^2}{2}\sqrt{(l-m)(l+m+1)}, \\
+\langle l, m-1|\hat{H}'|l, m\rangle &= \frac{b\hbar^2}{2}\sqrt{(l+m)(l-m+1)}.
+\end{align*}
+对角元为零（$E_{lm}^{(1)} = 0$）。且 $E_{lm}^{(0)} - E_{l,m\pm 1}^{(0)} = \mp a\hbar^2$。
+
+应用非简并二级微扰公式：
+\begin{align*}
+E_{lm}^{(2)} &= \frac{|\langle l,m+1|\hat{H}'|l,m\rangle|^2}{-a\hbar^2} + \frac{|\langle l,m-1|\hat{H}'|l,m\rangle|^2}{a\hbar^2} \\
+&= \frac{b^2\hbar^2}{4a}\left[-(l-m)(l+m+1) + (l+m)(l-m+1)\right] \\
+&= \frac{b^2\hbar^2}{4a}\cdot 2m = \frac{b^2\hbar^2}{2a}m.
+\end{align*}
+故二级近似能量为
+\[
+\boxed{E_{lm} \approx a\hbar^2\left[l(l+1) + m\right] + \frac{b^2\hbar^2}{2a}m.}
+\]
+一级近似波函数为
+\[
+\boxed{\psi_{lm} \approx Y_{lm} - \frac{b}{2a}\sqrt{(l-m)(l+m+1)}\,Y_{l,m+1} + \frac{b}{2a}\sqrt{(l+m)(l-m+1)}\,Y_{l,m-1}.}
+\]
+（注：$\hat{H} = a\hat{L}^2 + \hbar\sqrt{a^2+b^2}\hat{L}_{z'}$ 的严格能量为 $a\hbar^2 l(l+1) + \hbar^2\sqrt{a^2+b^2}\,m \approx a\hbar^2[l(l+1)+m] + \frac{b^2\hbar^2}{2a}m$，与微扰结果完全一致。）
+\end{solution}
+
+\begin{problem}{题 5-35}{第 5 章\quad 微扰论}
+某体系能量算符为 $\displaystyle \hat{H}_0$ ，有两个能级， $\displaystyle E_1^{(0)}$ 二重简并， $\displaystyle E_2^{(0)}$ 无简并，受微扰 $\displaystyle \hat{H}'$ 作用后，能量算符（ $\displaystyle \hat{H}_0$ 表象）变成
+$$
+\hat {H} = \hat {H} _ {0} + \hat {H} ^ {\prime} = \left( \begin{array}{c c c} {{E _ {1} ^ {(0)}}} & {{0}} & {{a}} \\ {{0}} & {{E _ {1} ^ {(0)}}} & {{b}} \\ {{a}} & {{b}} & {{E _ {2} ^ {(0)}}} \end{array} \right) \quad (a, b \text {为实数})
+$$
+
+(1) 用微扰论公式求能级(二级近似);
+
+(2) 求能级的精确值, 并和微扰论结果比较.
+\end{problem}
+\begin{solution}
+**(1)** 设 $\Delta = E_1^{(0)} - E_2^{(0)} \neq 0$。微扰矩阵为
+\[
+\hat{H}' = \begin{pmatrix} 0 & 0 & a \\ 0 & 0 & b \\ a & b & 0 \end{pmatrix}.
+\]
+对非简并态 $E_2^{(0)}$：一级修正 $H'_{33} = 0$，二级修正为
+\[
+E_2^{(2)} = \frac{a^2}{E_2^{(0)} - E_1^{(0)}} + \frac{b^2}{E_2^{(0)} - E_1^{(0)}} = -\frac{a^2 + b^2}{\Delta}.
+\]
+对二重简并态 $E_1^{(0)}$：在子空间 $\{|1\rangle, |2\rangle\}$ 内，一级微扰矩阵全为零，二级有效微扰矩阵为
+\[
+W_{ij} = \frac{H'_{i3}H'_{3j}}{E_1^{(0)} - E_2^{(0)}} = \frac{1}{\Delta}\begin{pmatrix} a^2 & ab \\ ab & b^2 \end{pmatrix}.
+\]
+该矩阵的迹为 $\frac{a^2+b^2}{\Delta}$，行列式为 $0$，故两个本征值为 $0$ 和 $\frac{a^2+b^2}{\Delta}$。
+
+因此二级近似能级为
+\[
+\boxed{E_{1a} \approx E_1^{(0)}, \qquad E_{1b} \approx E_1^{(0)} + \frac{a^2 + b^2}{E_1^{(0)} - E_2^{(0)}}, \qquad E_2 \approx E_2^{(0)} - \frac{a^2 + b^2}{E_1^{(0)} - E_2^{(0)}}.}
+\]
+
+**(2)** 求精确值。由久期方程
+\[
+\det\begin{pmatrix} E_1^{(0)} - E & 0 & a \\ 0 & E_1^{(0)} - E & b \\ a & b & E_2^{(0)} - E \end{pmatrix} = (E_1^{(0)} - E)\left[(E_1^{(0)} - E)(E_2^{(0)} - E) - (a^2 + b^2)\right] = 0,
+\]
+解得三个精确能量：
+\[
+\boxed{
+E_{1a}^{\text{exact}} = E_1^{(0)}, \qquad
+E_{\pm}^{\text{exact}} = \frac{E_1^{(0)} + E_2^{(0)}}{2} \pm \sqrt{\left(\frac{E_1^{(0)} - E_2^{(0)}}{2}\right)^2 + a^2 + b^2}.
+}
+\]
+当 $a^2 + b^2 \ll \Delta^2$ 时，利用 $\sqrt{1 + x} \approx 1 + \frac{x}{2}$ 展开根号项：
+\[
+\sqrt{\frac{\Delta^2}{4} + a^2 + b^2} \approx \frac{|\Delta|}{2} + \frac{a^2 + b^2}{|\Delta|},
+\]
+代入得 $E_1^{(0)} + \frac{a^2+b^2}{E_1^{(0)} - E_2^{(0)}}$ 和 $E_2^{(0)} - \frac{a^2+b^2}{E_1^{(0)} - E_2^{(0)}}$（无论 $\Delta > 0$ 还是 $\Delta < 0$），与二级微扰结果完全一致；而 $E_{1a} = E_1^{(0)}$ 在所有阶上都是精确的。
+\end{solution}
+
+\begin{problem}{题 5-36}{第 5 章\quad 微扰论}
+距离表面 $\displaystyle x$ 处的一个电子受到势场 $\displaystyle V(x) = \begin{cases} -\dfrac{a}{x}, & x > 0 \\ \infty, & x < 0 \end{cases}$ 的作用, 其中 $\displaystyle a$ 是正的常数. 略去自旋影响,
+
+(1) 求基态能量和波函数;
+
+(2) 现加入一个电场强度为 $\displaystyle \varepsilon$ 的弱电场, 用微扰论求基态能量的一级修正.
+\end{problem}
+\begin{solution}
+**(1)** 在 $x > 0$ 区域，薛定谔方程为
+\[
+-\frac{\hbar^2}{2\mu}\frac{\dd^2\psi}{\dd x^2} - \frac{a}{x}\psi = E\psi,
+\]
+边界条件为 $\psi(0) = 0$（因为 $x < 0$ 处 $V = \infty$）及 $\psi(\infty) = 0$。
+这正是三维氢原子（$e^2 \to a$）的 $l = 0$ 径向方程（将 $u(r) = rR(r)$ 中的 $r$ 换成 $x$）！
+因此其能级与归一化基态（$n = 1$）波函数为：
+\[
+\boxed{E_1 = -\frac{\mu a^2}{2\hbar^2}, \qquad \psi_1(x) = \frac{2}{x_0^{3/2}}\,x\,\mathrm{e}^{-x/x_0} \quad (x > 0),}
+\]
+其中等效玻尔半径为 $x_0 = \frac{\hbar^2}{\mu a}$。
+（验证归一化：$\int_0^\infty |\psi_1(x)|^2\,\dd x = \frac{4}{x_0^3}\int_0^\infty x^2\mathrm{e}^{-2x/x_0}\,\dd x = \frac{4}{x_0^3}\cdot\frac{2!}{(2/x_0)^3} = 1$。）
+
+**(2)** 加入弱电场 $\varepsilon$ 后，微扰势能为 $\hat{H}' = e\varepsilon x$（或 $-e\varepsilon x$，取决于电场方向，此处取电子势能 $\hat{H}' = e\varepsilon x$）。
+基态能量的一级修正为
+\begin{align*}
+\Delta E_1^{(1)} &= \int_0^\infty e\varepsilon x\,|\psi_1(x)|^2\,\dd x = \frac{4e\varepsilon}{x_0^3}\int_0^\infty x^3\mathrm{e}^{-2x/x_0}\,\dd x \\
+&= \frac{4e\varepsilon}{x_0^3}\cdot\frac{3!}{(2/x_0)^4} = \frac{3}{2}e\varepsilon x_0 = \frac{3e\varepsilon\hbar^2}{2\mu a}.
+\end{align*}
+故一级修正为
+\[
+\boxed{\Delta E_1^{(1)} = \frac{3e\varepsilon\hbar^2}{2\mu a}.}
+\]
+（**注**：若电场方向使电子受力沿 $+x$ 方向，则符号取负，即 $-\frac{3e\varepsilon\hbar^2}{2\mu a}$。）
+\end{solution}
+
+\begin{problem}{题 5-37}{第 5 章\quad 微扰论}
+设 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ , $\displaystyle \hat{H}_0 = \begin{pmatrix} E_1^{(0)} & 0 \\ 0 & E_2^{(0)} \end{pmatrix}$ , $\displaystyle \hat{H}' = \begin{pmatrix} a & b \\ b & a \end{pmatrix}$ , $\displaystyle a, b$ 为实数.
+
+(1)用微扰方法求近似能量(准至三级近似);
+
+(2)求严格解, 并同近似解比较.
+\end{problem}
+\begin{solution}
+**(1)** 设 $\Delta = E_1^{(0)} - E_2^{(0)} \neq 0$。微扰矩阵元为 $H'_{11} = H'_{22} = a$，$H'_{12} = H'_{21} = b$。
+- 一级修正：$E_1^{(1)} = H'_{11} = a$，$E_2^{(1)} = H'_{22} = a$。
+- 二级修正：
+\[
+E_1^{(2)} = \frac{b^2}{E_1^{(0)} - E_2^{(0)}} = \frac{b^2}{\Delta}, \qquad E_2^{(2)} = \frac{b^2}{E_2^{(0)} - E_1^{(0)}} = -\frac{b^2}{\Delta}.
+\]
+- 三级修正：
+\[
+E_n^{(3)} = \sum_{k \neq n}\frac{(H'_{kk} - H'_{nn})|H'_{kn}|^2}{(E_n^{(0)} - E_k^{(0)})^2} = 0,
+\]
+因为 $H'_{11} = H'_{22} = a$，故 $E_1^{(3)} = E_2^{(3)} = 0$。
+
+因此准至三级近似的能量为
+\[
+\boxed{E_1 \approx E_1^{(0)} + a + \frac{b^2}{E_1^{(0)} - E_2^{(0)}}, \qquad E_2 \approx E_2^{(0)} + a - \frac{b^2}{E_1^{(0)} - E_2^{(0)}}.}
+\]
+
+**(2)** 精确本征值由久期方程
+\[
+(E_1^{(0)} + a - E)(E_2^{(0)} + a - E) - b^2 = 0
+\]
+解得
+\[
+\boxed{E_{\pm}^{\text{exact}} = \frac{E_1^{(0)} + E_2^{(0)}}{2} + a \pm \sqrt{\left(\frac{E_1^{(0)} - E_2^{(0)}}{2}\right)^2 + b^2}.}
+\]
+展开至 $b^3$ 阶（由于不含 $b$ 的奇次幂，三级项恰好为零）：
+\[
+E_{1,2}^{\text{exact}} = E_{1,2}^{(0)} + a \pm \frac{b^2}{E_1^{(0)} - E_2^{(0)}} + O(b^4),
+\]
+与微扰论至三级近似的结果完全一致。
+\end{solution}
+
+\begin{problem}{题 5-38}{第 5 章\quad 微扰论}
+在 $\displaystyle \hat{H}_0$ 表象中， $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ 的矩阵表示为
+$$
+\left( \begin{array}{c c c} E _ {1} ^ {(0)} + \varepsilon_ {1} & a & b \\ a & E _ {2} ^ {(0)} + \varepsilon_ {2} & c \\ b & c & E _ {3} ^ {(0)} + \varepsilon_ {3} \end{array} \right), E _ {1} ^ {(0)} <   E _ {2} ^ {(0)} <   E _ {3} ^ {(0)}
+$$
+a,b,c 为实数. 试用微扰论求体系的能量至三级修正.
+\end{problem}
+\begin{solution}
+将矩阵分解为对角未微扰部分 $\hat{H}_0 = \operatorname{diag}(E_1^{(0)}, E_2^{(0)}, E_3^{(0)})$ 和微扰
+\[
+\hat{H}' = \begin{pmatrix} \varepsilon_1 & a & b \\ a & \varepsilon_2 & c \\ b & c & \varepsilon_3 \end{pmatrix}.
+\]
+记 $E_{ij} = E_i^{(0)} - E_j^{(0)}$（由 $E_1^{(0)} < E_2^{(0)} < E_3^{(0)}$ 知体系非简并）。
+
+应用非简并定态微扰论至三级修正：
+\begin{align*}
+E_n^{(1)} &= H'_{nn} = \varepsilon_n, \\
+E_n^{(2)} &= \sum_{k \neq n}\frac{|H'_{kn}|^2}{E_{nk}}, \\
+E_n^{(3)} &= \sum_{k \neq n}\sum_{m \neq n}\frac{H'_{nk}H'_{km}H'_{mn}}{E_{nk}E_{nm}} - H'_{nn}\sum_{k \neq n}\frac{|H'_{kn}|^2}{E_{nk}^2}.
+\end{align*}
+在三级修正中，分离出 $k = m$ 项和 $k \neq m$ 项：
+\[
+E_n^{(3)} = \sum_{k \neq n}\frac{(\varepsilon_k - \varepsilon_n)(H'_{kn})^2}{E_{nk}^2} + \frac{2abc}{\prod_{k \neq n} E_{nk}}
+\]
+（因为对 $n=1,2,3$，两个不同的 $k \neq m$ 指标恰好遍取其余两个态，乘积 $H'_{nk}H'_{km}H'_{mn} = abc$ 出现两次，且均实数）。
+
+依次写出三个能级至三级近似：
+\begin{align*}
+E_1 &\approx E_1^{(0)} + \varepsilon_1 + \frac{a^2}{E_{12}} + \frac{b^2}{E_{13}} + \frac{a^2(\varepsilon_2 - \varepsilon_1)}{E_{12}^2} + \frac{b^2(\varepsilon_3 - \varepsilon_1)}{E_{13}^2} + \frac{2abc}{E_{12}E_{13}}, \\
+E_2 &\approx E_2^{(0)} + \varepsilon_2 + \frac{a^2}{E_{21}} + \frac{c^2}{E_{23}} + \frac{a^2(\varepsilon_1 - \varepsilon_2)}{E_{21}^2} + \frac{c^2(\varepsilon_3 - \varepsilon_2)}{E_{23}^2} + \frac{2abc}{E_{21}E_{23}}, \\
+E_3 &\approx E_3^{(0)} + \varepsilon_3 + \frac{b^2}{E_{31}} + \frac{c^2}{E_{32}} + \frac{b^2(\varepsilon_1 - \varepsilon_3)}{E_{31}^2} + \frac{c^2(\varepsilon_2 - \varepsilon_3)}{E_{32}^2} + \frac{2abc}{E_{31}E_{32}}.
+\end{align*}
+其中 $E_{ij} = E_i^{(0)} - E_j^{(0)}$。
+\[
+\boxed{
+\begin{aligned}
+E_1 &\approx E_1^{(0)} + \varepsilon_1 + \frac{a^2}{E_{12}} + \frac{b^2}{E_{13}} + \frac{a^2(\varepsilon_2 - \varepsilon_1)}{E_{12}^2} + \frac{b^2(\varepsilon_3 - \varepsilon_1)}{E_{13}^2} + \frac{2abc}{E_{12}E_{13}}, \\
+E_2 &\approx E_2^{(0)} + \varepsilon_2 + \frac{a^2}{E_{21}} + \frac{c^2}{E_{23}} + \frac{a^2(\varepsilon_1 - \varepsilon_2)}{E_{21}^2} + \frac{c^2(\varepsilon_3 - \varepsilon_2)}{E_{23}^2} + \frac{2abc}{E_{21}E_{23}}, \\
+E_3 &\approx E_3^{(0)} + \varepsilon_3 + \frac{b^2}{E_{31}} + \frac{c^2}{E_{32}} + \frac{b^2(\varepsilon_1 - \varepsilon_3)}{E_{31}^2} + \frac{c^2(\varepsilon_2 - \varepsilon_3)}{E_{32}^2} + \frac{2abc}{E_{31}E_{32}}.
+\end{aligned}
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-39}{第 5 章\quad 微扰论}
+用变分法计算一维谐振子的基态能量与波函数, 谐振子的哈密顿量为 $\displaystyle \hat{H} = -\dfrac{\hbar^2}{2\mu}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} + \dfrac{1}{2}\mu \omega^2 x^2$ . 试探波函数取 $\displaystyle \psi(\lambda, x) = N e^{-\lambda x^2}$ , 其中 $\displaystyle \lambda$ 为待定参数, $\displaystyle N$ 为归一化常数.
+\end{problem}
+\begin{solution}
+取试探波函数 $\psi(\lambda, x) = N\mathrm{e}^{-\lambda x^2}$（要求 $\lambda > 0$ 以保证平方可积）。
+由归一化条件：
+\[
+\int_{-\infty}^\infty |\psi|^2\,\dd x = N^2\int_{-\infty}^\infty \mathrm{e}^{-2\lambda x^2}\,\dd x = N^2\sqrt{\frac{\pi}{2\lambda}} = 1 \implies N = \left(\frac{2\lambda}{\pi}\right)^{1/4}.
+\]
+计算动能与势能的期望值：
+\begin{align*}
+\langle\hat{T}\rangle &= \frac{\hbar^2}{2\mu}\int_{-\infty}^\infty \left|\frac{\dd\psi}{\dd x}\right|^2\dd x = \frac{\hbar^2}{2\mu}N^2\int_{-\infty}^\infty 4\lambda^2 x^2\mathrm{e}^{-2\lambda x^2}\,\dd x = \frac{\hbar^2\lambda}{2\mu}, \\
+\langle\hat{V}\rangle &= \frac{1}{2}\mu\omega^2 N^2\int_{-\infty}^\infty x^2\mathrm{e}^{-2\lambda x^2}\,\dd x = \frac{\mu\omega^2}{8\lambda}.
+\end{align*}
+因此能量期望值为
+\[
+E(\lambda) = \frac{\hbar^2\lambda}{2\mu} + \frac{\mu\omega^2}{8\lambda}.
+\]
+由变分极值条件 $\frac{\dd E}{\dd\lambda} = 0$：
+\[
+\frac{\hbar^2}{2\mu} - \frac{\mu\omega^2}{8\lambda^2} = 0 \implies \lambda_0 = \frac{\mu\omega}{2\hbar}.
+\]
+代入得基态能量和波函数：
+\[
+\boxed{E_0 = \frac{1}{2}\hbar\omega, \qquad \psi_0(x) = \left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\exp\left(-\frac{\mu\omega}{2\hbar}x^2\right).}
+\]
+由于试探波函数恰好包含一维谐振子的真实基态，变分法给出的是精确解。
+\end{solution}
+
+\begin{problem}{题 5-40}{第 5 章\quad 微扰论}
+质量为 $\displaystyle \mu$ 的粒子在一维势场 $\displaystyle V(z) = \begin{cases} \infty, & z < 0 \\ Gz, & z > 0 \end{cases}$ 中运动, 式中 $\displaystyle G > 0$ .
+
+(1) 用变分法计算基态能量, 在 $\displaystyle z > 0$ 区域内的试探波函数应取下列波函数中的哪一个? 为什么?
+$$
+(a) z + \lambda z ^ {2}, (b) e ^ {- \lambda z ^ {2}}, (c) z e ^ {- \lambda z}, (d) \sin \lambda z
+$$
+
+(2)算出基态能量.
+\end{problem}
+\begin{solution}
+**(1)** 合格的试探波函数必须满足边界条件 $\psi(0) = 0$（因为 $z < 0$ 处 $V = \infty$）、$\psi(z \to \infty) \to 0$，以及平方可积性 $\int_0^\infty |\psi|^2\,\dd z < \infty$。逐一检查四个选项：
+- (a) $z + \lambda z^2$：当 $z \to \infty$ 时发散，不可归一化；
+- (b) $\mathrm{e}^{-\lambda z^2}$：在 $z = 0$ 处不为零，不满足边界条件 $\psi(0) = 0$；
+- (c) $z\mathrm{e}^{-\lambda z}$（$\lambda > 0$）：满足 $\psi(0) = 0$、$\psi(\infty) = 0$ 且平方可积，**唯一合格**；
+- (d) $\sin\lambda z$：在 $(0, \infty)$ 上不可归一化。
+
+故应选择 $\boxed{\text{(c) } z\mathrm{e}^{-\lambda z}}$。
+
+**(2)** 对 $\psi(z) = Nz\mathrm{e}^{-\lambda z}$（$z > 0, \lambda > 0$），由归一化条件：
+\[
+N^2\int_0^\infty z^2\mathrm{e}^{-2\lambda z}\,\dd z = N^2\frac{2!}{(2\lambda)^3} = \frac{N^2}{4\lambda^3} = 1 \implies N = 2\lambda^{3/2}.
+\]
+计算能量期望值：
+\begin{align*}
+\langle\hat{T}\rangle &= \frac{\hbar^2}{2\mu}N^2\int_0^\infty (1 - \lambda z)^2\mathrm{e}^{-2\lambda z}\,\dd z = \frac{\hbar^2}{2\mu}(4\lambda^3)\left(\frac{1}{2\lambda} - \frac{1}{2\lambda} + \frac{1}{4\lambda}\right) = \frac{\hbar^2\lambda^2}{2\mu}, \\
+\langle\hat{V}\rangle &= GN^2\int_0^\infty z^3\mathrm{e}^{-2\lambda z}\,\dd z = 4G\lambda^3\cdot\frac{3!}{(2\lambda)^4} = \frac{3G}{2\lambda}.
+\end{align*}
+总能量为
+\[
+E(\lambda) = \frac{\hbar^2\lambda^2}{2\mu} + \frac{3G}{2\lambda}.
+\]
+由 $\frac{\dd E}{\dd\lambda} = \frac{\hbar^2\lambda}{\mu} - \frac{3G}{2\lambda^2} = 0$ 得
+\[
+\lambda_0 = \left(\frac{3\mu G}{2\hbar^2}\right)^{1/3}.
+\]
+代回得基态能量的变分上限：
+\[
+\boxed{E_0 \le E(\lambda_0) = \frac{9G}{4\lambda_0} = \frac{3}{2}\left(\frac{9G^2\hbar^2}{4\mu}\right)^{1/3} = \left(\frac{243}{32}\right)^{1/3}\left(\frac{G^2\hbar^2}{\mu}\right)^{1/3}.}
+\]
+（数值系数约 $1.965$，与精确艾里函数解 $1.856$ 相当接近。）
+\end{solution}
+
+\begin{problem}{题 5-41}{第 5 章\quad 微扰论}
+一体系的哈密顿量 $\displaystyle \hat{H} = \hat{T} + V(x)$ , $\displaystyle V(x) = \begin{cases} \infty, & x < 0 \\ Ax, & x > 0 \end{cases}$ , $\displaystyle A > 0$ .
+
+(1)用变分法取试探波函数 $\displaystyle \psi_1(x) = \sqrt{\dfrac{2}{b\sqrt{\pi}}} e^{-x^2 / 2b^2}$ , 求基态能量上限 $\displaystyle E_1$ .
+
+(2)已知如果取试探波函数 $\displaystyle \psi_2(x) = \sqrt{\dfrac{1}{b\sqrt{\pi}}} \dfrac{2x}{b} e^{-x^2 / 2b^2}$ , 则基态能量上限为 $\displaystyle E_2 = \left(\dfrac{81}{4\pi}\right)^{1/3} \left(\dfrac{A^2\hbar^2}{\mu}\right)^{1/3}$ . 对这两个上限, 你能接受哪一个? 为什么?
+\end{problem}
+\begin{solution}
+**(1)** 验证归一化：$\int_0^\infty |\psi_1(x)|^2\,\dd x = \frac{2}{b\sqrt{\pi}}\int_0^\infty \mathrm{e}^{-x^2/b^2}\,\dd x = 1$。
+计算动能和势能的期望值：
+\begin{align*}
+\langle\hat{T}\rangle_1 &= \frac{\hbar^2}{2\mu}\int_0^\infty \left(\frac{\dd\psi_1}{\dd x}\right)^2\dd x = \frac{\hbar^2}{2\mu}\cdot\frac{2}{b\sqrt{\pi}}\int_0^\infty \frac{x^2}{b^4}\mathrm{e}^{-x^2/b^2}\,\dd x \\
+&= \frac{\hbar^2}{\mu b^5\sqrt{\pi}}\cdot\frac{\sqrt{\pi}\,b^3}{4} = \frac{\hbar^2}{4\mu b^2}, \\
+\langle\hat{V}\rangle_1 &= A\cdot\frac{2}{b\sqrt{\pi}}\int_0^\infty x\mathrm{e}^{-x^2/b^2}\,\dd x = \frac{2A}{b\sqrt{\pi}}\cdot\frac{b^2}{2} = \frac{Ab}{\sqrt{\pi}}.
+\end{align*}
+因此
+\[
+E_1(b) = \frac{\hbar^2}{4\mu b^2} + \frac{Ab}{\sqrt{\pi}}.
+\]
+由 $\frac{\dd E_1}{\dd b} = -\frac{\hbar^2}{2\mu b^3} + \frac{A}{\sqrt{\pi}} = 0$ 得
+\[
+b_0 = \left(\frac{\sqrt{\pi}\,\hbar^2}{2\mu A}\right)^{1/3}.
+\]
+代入得
+\[
+\boxed{E_1 = \frac{3}{2}\frac{Ab_0}{\sqrt{\pi}} = \frac{3}{2}\left(\frac{1}{2\pi}\right)^{1/3}\left(\frac{A^2\hbar^2}{\mu}\right)^{1/3} = \left(\frac{27}{16\pi}\right)^{1/3}\left(\frac{A^2\hbar^2}{\mu}\right)^{1/3}.}
+\]
+
+**(2)** 比较两个数值系数：
+\[
+E_1 \approx 0.813\left(\frac{A^2\hbar^2}{\mu}\right)^{1/3}, \qquad E_2 \approx 1.861\left(\frac{A^2\hbar^2}{\mu}\right)^{1/3}.
+\]
+只能接受 $\boxed{E_2}$。原因在于：在 $x = 0$ 处势能跃升为无穷大，要求物理波函数必须满足边界条件 $\psi(0) = 0$。$\psi_1(x)$ 在 $x = 0$ 处不为零（$\psi_1(0) \neq 0$），在 $x = 0$ 处存在跳变，因此不能作为变分法有效的试探波函数（其算出的 $E_1$ 甚至远低于真实基态能量 $\approx 1.856\left(\frac{A^2\hbar^2}{\mu}\right)^{1/3}$）；而 $\psi_2(0) = 0$，满足边界条件，给出的 $E_2$ 是真正的基态能量上限。
+\end{solution}
+
+\begin{problem}{题 5-42}{第 5 章\quad 微扰论}
+质量为 $\displaystyle \mu$ 的粒子在势场 $\displaystyle V(x) = \begin{cases} \infty, & x < 0 \\ Cx^2, & x > 0 \end{cases}, C > 0$ 中运动.
+
+(1)用变分法估算粒子基态能量, 试探波函数取 $\displaystyle \psi(x) = Axe^{-\lambda x}$ , $\displaystyle \lambda$ 为变分参量.
+
+(2)它是精确解的上限, 还是下限? 将它同精确解比较.
+\end{problem}
+\begin{solution}
+**(1)** 由归一化条件（$x > 0$，$\lambda > 0$）：
+\[
+A^2\int_0^\infty x^2\mathrm{e}^{-2\lambda x}\,\dd x = \frac{A^2}{4\lambda^3} = 1 \implies A = 2\lambda^{3/2}.
+\]
+动能期望值（与题 5-40 完全相同）：
+\[
+\langle\hat{T}\rangle = \frac{\hbar^2\lambda^2}{2\mu}.
+\]
+势能期望值：
+\[
+\langle\hat{V}\rangle = CA^2\int_0^\infty x^4\mathrm{e}^{-2\lambda x}\,\dd x = 4C\lambda^3\cdot\frac{4!}{(2\lambda)^5} = \frac{3C}{\lambda^2}.
+\]
+总能量为
+\[
+E(\lambda) = \frac{\hbar^2\lambda^2}{2\mu} + \frac{3C}{\lambda^2}.
+\]
+由 $\frac{\dd E}{\dd\lambda} = \frac{\hbar^2\lambda}{\mu} - \frac{6C}{\lambda^3} = 0$ 得
+\[
+\lambda_0 = \left(\frac{6\mu C}{\hbar^2}\right)^{1/4}.
+\]
+代回得基态能量的变分估算值：
+\[
+\boxed{E_0 \le E(\lambda_0) = 2\sqrt{\frac{\hbar^2}{2\mu}\cdot 3C} = \hbar\sqrt{\frac{6C}{\mu}}.}
+\]
+
+**(2)** 由于试探波函数满足边界条件 $\psi(0) = 0, \psi(\infty) = 0$ 且平方可积，根据变分原理，它是精确基态能量的**上限**。
+
+对于半谐振子 $V(x) = \frac{1}{2}\mu\omega^2 x^2$（$x>0$），有 $C = \frac{1}{2}\mu\omega^2$，其本征态为全空间谐振子中所有奇宇称定态（$n = 1, 3, 5, \dots$），故精确基态能量对应 $n = 1$：
+\[
+E_0^{\text{exact}} = \frac{3}{2}\hbar\omega = \frac{3}{2}\hbar\sqrt{\frac{2C}{\mu}} = \hbar\sqrt{\frac{9C}{2\mu}}.
+\]
+而变分结果为
+\[
+E(\lambda_0) = \hbar\sqrt{\frac{6C}{\mu}} = \sqrt{3}\,\hbar\omega \approx 1.732\,\hbar\omega > 1.5\,\hbar\omega = E_0^{\text{exact}},
+\]
+相对误差为 $\frac{\sqrt{3}-1.5}{1.5} \approx 15.5\%$，确实是精确解的上限。
+\end{solution}
+
+\begin{problem}{题 5-43}{第 5 章\quad 微扰论}
+对非简谐振子 $\displaystyle \hat{H} = -\dfrac{\hbar^2}{2m}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2} + \lambda x^4$ ，取试探波函数 $\displaystyle \mathbf{e}^{-\alpha^2 x^2}$ ，试用变分法求基态能量.
+\end{problem}
+\begin{solution}
+取试探波函数 $\psi(x) = N\mathrm{e}^{-\alpha^2 x^2}$（设 $\alpha > 0$）。
+由归一化条件：
+\[
+N^2\int_{-\infty}^\infty \mathrm{e}^{-2\alpha^2 x^2}\,\dd x = N^2\frac{\sqrt{\pi}}{\sqrt{2}\,\alpha} = 1 \implies N = \left(\frac{2\alpha^2}{\pi}\right)^{1/4}.
+\]
+计算动能与势能的期望值：
+\begin{align*}
+\langle\hat{T}\rangle &= \frac{\hbar^2}{2m}N^2\int_{-\infty}^\infty 4\alpha^4 x^2\mathrm{e}^{-2\alpha^2 x^2}\,\dd x = \frac{\hbar^2\alpha^2}{2m}, \\
+\langle\hat{V}\rangle &= \lambda N^2\int_{-\infty}^\infty x^4\mathrm{e}^{-2\alpha^2 x^2}\,\dd x = \lambda\frac{\sqrt{2}\,\alpha}{\sqrt{\pi}}\cdot\frac{3\sqrt{\pi}}{4(2\alpha^2)^{5/2}} = \frac{3\lambda}{16\alpha^4}.
+\end{align*}
+因此能量期望值为
+\[
+E(\alpha) = \frac{\hbar^2\alpha^2}{2m} + \frac{3\lambda}{16\alpha^4}.
+\]
+令 $u = \alpha^2$，由 $\frac{\dd E}{\dd u} = \frac{\hbar^2}{2m} - \frac{3\lambda}{8u^3} = 0$ 得
+\[
+u_0 = \alpha_0^2 = \left(\frac{3m\lambda}{4\hbar^2}\right)^{1/3}.
+\]
+代回得基态能量变分上限：
+\[
+\boxed{E_0 \le E(\alpha_0) = \frac{3}{2}\cdot\frac{\hbar^2 u_0}{2m} = \frac{3}{4}\left(\frac{3}{4}\right)^{1/3}\left(\frac{\lambda\hbar^4}{m^2}\right)^{1/3} = \left(\frac{3}{4}\right)^{4/3}\left(\frac{\lambda\hbar^4}{m^2}\right)^{1/3}.}
+\]
+（数值系数约为 $0.6814$，与精确值 $0.6680$ 相差仅约 $2\%$。）
+\end{solution}
+
+\begin{problem}{题 5-44}{第 5 章\quad 微扰论}
+质量为 $\displaystyle \mu$ 的粒子在势场 $\displaystyle V(x) = -\alpha \delta (x)(\alpha >0)$ 中运动, 以谐振子基态型波函数为试探波函数, 求基态近似能量.
+\end{problem}
+\begin{solution}
+取谐振子基态型高斯试探波函数 $\psi(x) = \left(\frac{2\lambda}{\pi}\right)^{1/4}\mathrm{e}^{-\lambda x^2}$（$\lambda > 0$）。
+由题 5-39 可知动能期望值为
+\[
+\langle\hat{T}\rangle = \frac{\hbar^2\lambda}{2\mu}.
+\]
+势能期望值为
+\[
+\langle\hat{V}\rangle = -\alpha\int_{-\infty}^\infty \delta(x)|\psi(x)|^2\,\dd x = -\alpha|\psi(0)|^2 = -\alpha\sqrt{\frac{2\lambda}{\pi}}.
+\]
+因此总能量为
+\[
+E(\lambda) = \frac{\hbar^2\lambda}{2\mu} - \alpha\sqrt{\frac{2\lambda}{\pi}}.
+\]
+由 $\frac{\dd E}{\dd\lambda} = \frac{\hbar^2}{2\mu} - \frac{\alpha}{\sqrt{2\pi\lambda}} = 0$ 得
+\[
+\sqrt{\lambda_0} = \frac{\sqrt{2}\,\mu\alpha}{\sqrt{\pi}\,\hbar^2}.
+\]
+代回得基态近似能量（变分上限）：
+\[
+\boxed{E_0 \le E(\lambda_0) = -\frac{\mu\alpha^2}{\pi\hbar^2}.}
+\]
+（与精确基态能量 $E_0^{\text{exact}} = -\frac{\mu\alpha^2}{2\hbar^2}$ 相比，因 $\frac{1}{\pi} \approx 0.318 < 0.5$，满足变分上限条件。）
+\end{solution}
+
+\begin{problem}{题 5-45}{第 5 章\quad 微扰论}
+设在氘核中, 质子和中子之间的相互作用势为 $\displaystyle V(r) = -V_0 \mathrm{e}^{-r / a}$ ( $\displaystyle r, a$ 为正实数). 取试探波函数 $\displaystyle \psi = \mathrm{e}^{-\lambda r / 2a}$ , 其中 $\displaystyle \lambda$ 为待定参数.
+
+(1)用变分法求基态能量近似值;
+
+(2)若 $\displaystyle V_0 = 32.7\mathrm{MeV}$ , $\displaystyle a = 2.16\mathrm{fm}$ . 试确定 $\displaystyle \lambda$ 的值.
+\end{problem}
+\begin{solution}
+**(1)** 试探波函数为 $\psi(r) = N\mathrm{e}^{-\lambda r/(2a)}$（$\lambda > 0$）。由归一化条件：
+\[
+N^2\int_0^\infty \mathrm{e}^{-\lambda r/a}\cdot 4\pi r^2\,\dd r = 4\pi N^2\frac{2a^3}{\lambda^3} = 1 \implies N^2 = \frac{\lambda^3}{8\pi a^3}.
+\]
+计算动能与势能的期望值（$\mu$ 为质子与中子的约化质量 $\mu = \frac{m_p m_n}{m_p + m_n} \approx \frac{m_p}{2}$）：
+\begin{align*}
+\langle\hat{T}\rangle &= \frac{\hbar^2}{2\mu}\int_0^\infty \left(\frac{\dd\psi}{\dd r}\right)^2 4\pi r^2\,\dd r = \frac{\hbar^2}{2\mu}\left(\frac{\lambda}{2a}\right)^2 = \frac{\hbar^2\lambda^2}{8\mu a^2}, \\
+\langle\hat{V}\rangle &= -V_0\cdot\frac{\lambda^3}{8\pi a^3}\int_0^\infty \mathrm{e}^{-(\lambda+1)r/a}\cdot 4\pi r^2\,\dd r = -V_0\frac{\lambda^3}{2a^3}\cdot\frac{2a^3}{(\lambda+1)^3} = -V_0\left(\frac{\lambda}{\lambda+1}\right)^3.
+\end{align*}
+总能量为
+\[
+\boxed{E(\lambda) = \frac{\hbar^2\lambda^2}{8\mu a^2} - V_0\left(\frac{\lambda}{\lambda+1}\right)^3.}
+\]
+由变分极值条件 $\frac{\dd E}{\dd\lambda} = 0$：
+\[
+\frac{\hbar^2\lambda}{4\mu a^2} - \frac{3V_0\lambda^2}{(\lambda+1)^4} = 0 \implies \frac{(\lambda+1)^4}{\lambda} = \frac{12\mu a^2 V_0}{\hbar^2}.
+\]
+
+**(2)** 代入数值：$V_0 = 32.7\text{ MeV}$，$a = 2.16\text{ fm}$，$\hbar c \approx 197.3\text{ MeV}\cdot\text{fm}$，$\mu c^2 \approx \frac{938.9}{2} = 469.5\text{ MeV}$：
+\[
+\frac{\hbar^2}{8\mu a^2} = \frac{(\hbar c)^2}{8(\mu c^2)a^2} = \frac{197.3^2}{8\times 469.5\times 2.16^2} \approx 2.222\text{ MeV}.
+\]
+于是右端无量纲数为
+\[
+\frac{12\mu a^2 V_0}{\hbar^2} = \frac{3V_0}{2\times 2.222} = \frac{3\times 32.7}{4.444} \approx 22.07.
+\]
+解超越方程 $\frac{(\lambda+1)^4}{\lambda} = 22.07$，得两个正根：$\lambda \approx 0.055$（对应极大值 $E > 0$，舍去）和 $\lambda \approx 1.328$（对应极小值）。
+代入 $\lambda \approx 1.33$ 得基态能量近似值 $E_0 \approx -2.15\text{ MeV}$（与实验束缚能 $-2.22\text{ MeV}$ 非常接近）。
+\[
+\boxed{\lambda \approx 1.33 \qquad (\text{对应 } E_0 \approx -2.15\text{ MeV}).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-46}{第 5 章\quad 微扰论}
+设 $\displaystyle t < 0$ 时, 一维量子体系处于 $\displaystyle \hat{H}_0$ 的某一本征态 $\displaystyle \psi_k$ 上, $\displaystyle t > 0$ 时受到一微弱的外界作用 $\displaystyle \hat{H}'(x,t)$ .
+
+(1) 求 $\displaystyle t > 0$ 时该体系由 $\displaystyle \psi_k$ 态跃迁到 $\displaystyle \hat{H}_0$ 的另一本征态 $\displaystyle \psi_l(l \neq k)$ 的跃迁概率 $\displaystyle W_{k \to l}$ 的一级近似表示式;
+
+(2) 若 $\displaystyle \psi_k$ 为该体系的基态 $\displaystyle \psi_0$ , 而 $\displaystyle \hat{H}'(x,t) = F(x)e^{-t / \tau}$ , 求在 $\displaystyle t \gg \tau$ 时, 体系处于某一激发态 $\displaystyle \psi_n$ 的概率 $\displaystyle W_{0 \to n}$ .
+\end{problem}
+\begin{solution}
+**(1)** 将体系态矢按未微扰本征态展开：
+\[
+|\psi(t)\rangle = \sum_n c_n(t)\mathrm{e}^{-\mathrm{i}E_n t/\hbar}|\psi_n\rangle.
+\]
+代入含时薛定谔方程 $\mathrm{i}\hbar\frac{\partial}{\partial t}|\psi(t)\rangle = (\hat{H}_0 + \hat{H}'(x,t))|\psi(t)\rangle$，得
+\[
+\mathrm{i}\hbar\dot{c}_l(t) = \sum_n c_n(t) H'_{ln}(t)\mathrm{e}^{\mathrm{i}\omega_{ln}t},
+\]
+其中 $\omega_{ln} = \frac{E_l - E_n}{\hbar}$，$H'_{ln}(t) = \langle\psi_l|\hat{H}'(x,t)|\psi_n\rangle$。
+
+在一级近似下，用初始条件 $c_n(0) = \delta_{nk}$ 代入右端并从 $0$ 到 $t$ 积分（$l \neq k$）：
+\[
+c_l^{(1)}(t) = \frac{1}{\mathrm{i}\hbar}\int_0^t H'_{lk}(t')\mathrm{e}^{\mathrm{i}\omega_{lk}t'}\,\dd t'.
+\]
+因此跃迁概率的一级近似表示式为
+\[
+\boxed{W_{k \to l}(t) = |c_l^{(1)}(t)|^2 = \frac{1}{\hbar^2}\left|\int_0^t H'_{lk}(t')\mathrm{e}^{\mathrm{i}\omega_{lk}t'}\,\dd t'\right|^2.}
+\]
+
+**(2)** 若 $k = 0$，且 $\hat{H}'(x,t) = F(x)\mathrm{e}^{-t/\tau}$，则 $H'_{n0}(t') = F_{n0}\mathrm{e}^{-t'/\tau}$，其中 $F_{n0} = \langle\psi_n|F(x)|\psi_0\rangle$。
+代入积分：
+\[
+c_n^{(1)}(t) = \frac{F_{n0}}{\mathrm{i}\hbar}\int_0^t \mathrm{e}^{(\mathrm{i}\omega_{n0} - 1/\tau)t'}\,\dd t' = \frac{F_{n0}}{\mathrm{i}\hbar}\frac{\mathrm{e}^{(\mathrm{i}\omega_{n0} - 1/\tau)t} - 1}{\mathrm{i}\omega_{n0} - 1/\tau}.
+\]
+当 $t \gg \tau$ 时，$\mathrm{e}^{-t/\tau} \to 0$，于是
+\[
+c_n^{(1)}(t) \approx \frac{-F_{n0}}{\mathrm{i}\hbar(\mathrm{i}\omega_{n0} - 1/\tau)}.
+\]
+取模平方得跃迁概率：
+\[
+\boxed{W_{0 \to n} = \frac{|F_{n0}|^2}{\hbar^2(\omega_{n0}^2 + \tau^{-2})} = \frac{|F_{n0}|^2\tau^2}{\hbar^2(1 + \omega_{n0}^2\tau^2)}.}
+\]
+\end{solution}
+
+\begin{problem}{题 5-47}{第 5 章\quad 微扰论}
+求在方向一致空间均匀, 但随时间衰减的电场 $\displaystyle \varepsilon(t) = \begin{cases} 0, & t < 0 \\ \varepsilon_0 e^{-t/\tau}, & t > 0 \end{cases} (\varepsilon_0$ 与 $\displaystyle \tau$ 为常数, $\displaystyle \tau > 0$ ) 中, 原处于基态的氢原子后处于 $\displaystyle 2p$ 态的概率. 已知
+\end{problem}
+\begin{solution}
+设电场沿 $z$ 方向，微扰哈密顿量为 $\hat{H}'(t) = e\varepsilon_0 z\,\mathrm{e}^{-t/\tau}$（$t > 0$）。
+由题 5-46(2) 的结果，在 $t \gg \tau$ 时，由基态 $|100\rangle$ 跃迁到某 $2p$ 态 $|21m\rangle$ 的一级概率为
+\[
+W_{100 \to 21m} = \frac{e^2\varepsilon_0^2|\langle 21m|z|100\rangle|^2}{\hbar^2(\omega_{21}^2 + \tau^{-2})},
+\]
+其中玻尔频率 $\omega_{21} = \frac{E_2 - E_1}{\hbar} = \frac{3e^2}{8a\hbar}$。
+
+由于 $z = r\cos\theta \propto Y_{10}$，只有 $m = 0$ 的矩阵元非零：
+\begin{align*}
+\langle 210|z|100\rangle &= \int_0^\infty R_{21}R_{10}r^3\,\dd r \int_0^\pi \sqrt{\frac{3}{4\pi}}\cos\theta\cdot\cos\theta\cdot\sqrt{\frac{1}{4\pi}}\sin\theta\,\dd\theta \int_0^{2\pi}\dd\varphi \\
+&= \frac{1}{\sqrt{3}}\cdot\frac{2}{a^{3/2}}\cdot\frac{1}{2\sqrt{6}a^{3/2}}\cdot\frac{1}{a}\int_0^\infty r^4\mathrm{e}^{-3r/(2a)}\,\dd r \\
+&= \frac{1}{3\sqrt{2}a^4}\cdot\frac{4!}{\left(\frac{3}{2a}\right)^5} = \frac{2^7\sqrt{2}}{3^5}\,a.
+\end{align*}
+因此 $|\langle 210|z|100\rangle|^2 = \frac{2^{15}}{3^{10}}\,a^2$。
+
+代入概率公式得 $t \gg \tau$ 时氢原子处于 $2p$ 态的总概率为
+\[
+\boxed{W_{1s \to 2p} = \frac{2^{15}}{3^{10}}\frac{e^2\varepsilon_0^2 a^2}{\hbar^2(\omega_{21}^2 + \tau^{-2})} = \frac{2^{15}}{3^{10}}\frac{e^2\varepsilon_0^2 a^2\tau^2}{\hbar^2(1 + \omega_{21}^2\tau^2)}.}
+\]
+（若要求任意时刻 $t > 0$ 的概率，只需乘以因子 $\left|1 - \mathrm{e}^{(\mathrm{i}\omega_{21} - 1/\tau)t}\right|^2 = 1 + \mathrm{e}^{-2t/\tau} - 2\mathrm{e}^{-t/\tau}\cos(\omega_{21}t)$。）
+
+**注**：原题末尾“已知”后内容缺失，解答中直接采用标准氢原子 $1s$、$2p$ 波函数（详见题 5-49）计算矩阵元 $\langle 210|z|100\rangle$。
+\end{solution}
+
+\begin{problem}{题 5-48}{第 5 章\quad 微扰论}
+带有电荷 q 的一维谐振子在光照下发生跃迁。
+
+(1)给出电偶极跃迁的选择定则；
+
+(2)设照射光的强度为 $\displaystyle I(\omega)$ ，计算振子由基态到第一激发态的跃迁速率。
+\end{problem}
+\begin{solution}
+**(1)** 一维谐振子的电偶极矩算符为 $\hat{d} = qx = q\sqrt{\frac{\hbar}{2\mu\omega_0}}(\hat{a} + \hat{a}^\dagger)$（设振子固有频率为 $\omega_0$）。
+其矩阵元为
+\[
+\langle m|qx|n\rangle = q\sqrt{\frac{\hbar}{2\mu\omega_0}}\left(\sqrt{n+1}\,\delta_{m,n+1} + \sqrt{n}\,\delta_{m,n-1}\right).
+\]
+因此电偶极跃迁的选择定则为
+\[
+\boxed{\Delta n = \pm 1.}
+\]
+
+**(2)** 设入射非相干光为沿 $x$ 方向偏振、频谱强度为 $I(\omega)$ 的光（或对于各向同性非偏振光，平均 $\overline{\cos^2\theta} = \frac{1}{3}$）。这里先按**各向同性非偏振光**（或标准教材定义 $I(\omega)$ 为单位频率间隔的辐射能量密度 $u(\omega)$）给出推导：
+
+- 若 $I(\omega)$ 为单位频率间隔的辐射能流密度，则能量密度为 $u(\omega) = \frac{I(\omega)}{c}$。在偶极近似下，沿 $x$ 方向偏振光的诱导跃迁速率（费米黄金定则）为：
+\[
+W_{0 \to 1} = \frac{2\pi}{\hbar^2}\left|\frac{q\varepsilon_0}{2}\langle 1|x|0\rangle\right|^2 \delta(\omega - \omega_0) \longrightarrow \frac{4\pi^2}{3\hbar^2}|q\langle 1|x|0\rangle|^2 u(\omega_0) \quad (\text{高斯制，各向同性}).
+\]
+代入 $|\langle 1|x|0\rangle|^2 = \frac{\hbar}{2\mu\omega_0}$ 和 $u(\omega_0) = \frac{I(\omega_0)}{c}$：
+  - 对于**各向同性非偏振光**（高斯制，$u = \frac{I}{c}$）：
+  \[
+  W_{0 \to 1} = \frac{4\pi^2}{3\hbar^2}\cdot\frac{q^2\hbar}{2\mu\omega_0}\cdot\frac{I(\omega_0)}{c} = \frac{2\pi^2 q^2}{3\mu\hbar c\omega_0}I(\omega_0).
+  \]
+  - 对于**沿 $x$ 方向线偏振光**（高斯制，去掉 $\frac{1}{3}$ 因子）：
+  \[
+  W_{0 \to 1} = \frac{2\pi^2 q^2}{\mu\hbar c\omega_0}I(\omega_0).
+  \]
+  - 在 **SI 单位制** 下（将高斯制 $q^2$ 替换为 $\frac{q^2}{4\pi\varepsilon_0}$）：
+  \[
+  W_{0 \to 1}^{\text{SI}} = \frac{\pi q^2}{6\varepsilon_0\mu\hbar c\omega_0}I(\omega_0) \quad (\text{各向同性}), \qquad \frac{\pi q^2}{2\varepsilon_0\mu\hbar c\omega_0}I(\omega_0) \quad (x\text{ 偏振}).
+  \]
+故（以高斯制、各向同性光为例）：
+\[
+\boxed{W_{0 \to 1} = \frac{2\pi^2 q^2}{3\mu\hbar c\omega_0}I(\omega_0) \qquad \left(\text{若 } I(\omega) \text{ 沿 } x \text{ 偏振则无因子 }\frac{1}{3}\right).}
+\]
+\end{solution}
+
+\begin{problem}{题 5-49}{第 5 章\quad 微扰论}
+计算氢原子在强度为 $\displaystyle I(\omega)$ 的光照下, 由基态到2p态跃迁的速率. 已知氢原子波函数 $\displaystyle \psi_{nlm} = R_{nl}(r)Y_{lm}(\theta, \varphi)$ , 其中
+
+$$
+R _ {1 0} = \dfrac {2}{a ^ {3 / 2}} \mathrm{e} ^ {- r / a}, R _ {2 1} = \dfrac {1}{2 \sqrt {6} a ^ {3 / 2}} \left(\dfrac {r}{a}\right) \mathrm{e} ^ {- r / 2 a}
+$$
+
+$$
+Y _ {0 0} = \sqrt {\dfrac {1}{4 \pi}}, Y _ {1 0} = \sqrt {\dfrac {3}{4 \pi}} \cos \theta , Y _ {1, \pm 1} = \mp \sqrt {\dfrac {3}{8 \pi}} \sin \theta \mathrm{e} ^ {\pm \mathrm{i} \varphi}
+$$
+\end{problem}
+\begin{solution}
+在电偶极近似下，由基态 $|100\rangle$ 到 $2p$ 态 $|21m\rangle$ 的受激吸收跃迁速率（高斯制，各向同性非偏振光，能量密度 $u(\omega) = \frac{I(\omega)}{c}$）为
+\[
+W_{100 \to 21m} = \frac{4\pi^2 e^2}{3\hbar^2}|\langle 21m|\vec{r}|100\rangle|^2 \frac{I(\omega_{21})}{c}.
+\]
+对三个 $2p$ 末态求和。由球对称性，三个分量的平方之和等于 $3|\langle 210|z|100\rangle|^2$（具体地：$|\langle 210|z|100\rangle|^2 = |\langle 21,\pm 1|x|100\rangle|^2 + |\langle 21,\pm 1|y|100\rangle|^2$，故 $\sum_{m=-1}^{1}|\langle 21m|\vec{r}|100\rangle|^2 = 3|\langle 210|z|100\rangle|^2$）。
+
+利用题给波函数计算 $\langle 210|z|100\rangle$：
+\begin{align*}
+\langle 210|z|100\rangle &= \int_0^\infty R_{21}R_{10}r^3\,\dd r \int Y_{10}^*(\theta,\varphi)\cos\theta\, Y_{00}(\theta,\varphi)\,\dd\Omega \\
+&= \frac{1}{\sqrt{3}}\cdot\frac{1}{\sqrt{6}\,a^4}\int_0^\infty r^4\mathrm{e}^{-3r/(2a)}\,\dd r \\
+&= \frac{1}{3\sqrt{2}\,a^4}\cdot\frac{24}{(3/2a)^5} = \frac{2^7\sqrt{2}}{3^5}\,a.
+\end{align*}
+于是
+\[
+\sum_{m=-1}^{1}|\langle 21m|\vec{r}|100\rangle|^2 = 3\cdot\frac{2^{15}}{3^{10}}\,a^2 = \frac{2^{15}}{3^9}\,a^2.
+\]
+代入总跃迁速率公式得（高斯制）：
+\[
+\boxed{W_{1s \to 2p} = \frac{4\pi^2 e^2}{3\hbar^2 c}\cdot\frac{2^{15}}{3^9}a^2\,I(\omega_{21}) = \frac{2^{17}\pi^2 e^2 a^2}{3^{10}\hbar^2 c}I(\omega_{21}).}
+\]
+（注：若采用 SI 单位制，只需将 $e^2$ 替换为 $\frac{e^2}{4\pi\varepsilon_0}$，得 $W_{1s\to 2p}^{\text{SI}} = \frac{2^{15}\pi e^2 a^2}{3^{10}\varepsilon_0\hbar^2 c}I(\omega_{21})$。）
+\end{solution}
+
+\begin{problem}{题 5-50}{第 5 章\quad 微扰论}
+计算氢原子由 2p 态到 1s 态的自发跃迁速率.
+\end{problem}
+\begin{solution}
+在电偶极近似下，原子从初态 $|i\rangle$ 自发跃迁到末态 $|f\rangle$ 的速率（爱因斯坦 $A$ 系数，高斯制）为
+\[
+A_{i \to f} = \frac{4\omega_{if}^3}{3\hbar c^3}|\langle f|\vec{d}|i\rangle|^2 = \frac{4e^2\omega_{if}^3}{3\hbar c^3}|\langle f|\vec{r}|i\rangle|^2.
+\]
+对于 $2p \to 1s$ 跃迁，三个初始简并态 $|21m\rangle$（$m = 0, \pm 1$）各自跃迁到 $|100\rangle$ 的速率相同，由题 5-49 的结果：
+\[
+|\langle 100|\vec{r}|21m\rangle|^2 = |\langle 100|z|210\rangle|^2 = \frac{2^{15}}{3^{10}}\,a^2.
+\]
+跃迁角频率为
+\[
+\omega_{21} = \frac{E_2 - E_1}{\hbar} = \frac{3e^2}{8a\hbar}.
+\]
+代入自发跃迁速率公式：
+\begin{align*}
+A_{2p \to 1s} &= \frac{4e^2}{3\hbar c^3}\left(\frac{3e^2}{8a\hbar}\right)^3 \cdot \frac{2^{15}}{3^{10}}a^2 \\
+&= \frac{4}{3}\cdot\frac{3^3}{2^9}\cdot\frac{2^{15}}{3^{10}}\cdot\frac{e^8}{\hbar^4 c^3 a} \\
+&= \left(\frac{2}{3}\right)^8 \frac{\alpha^5 m_e c^2}{\hbar}.
+\end{align*}
+（最后一步利用了 $\alpha = \frac{e^2}{\hbar c}$ 和 $a = \frac{\hbar^2}{m_e e^2}$，从而 $\frac{e^8}{\hbar^4 c^3 a} = \frac{e^{10} m_e}{\hbar^6 c^3} = \alpha^5\frac{m_e c^2}{\hbar}$.)
+
+代入数值 $\alpha \approx \frac{1}{137.036}$，$m_e c^2 \approx 0.511\text{ MeV}$，$\hbar \approx 6.582\times 10^{-22}\text{ MeV}\cdot\text{s}$：
+\[
+\boxed{A_{2p \to 1s} = \left(\frac{2}{3}\right)^8 \frac{\alpha^5 m_e c^2}{\hbar} \approx 6.27\times 10^8\,\mathrm{s}^{-1}.}
+\]
+（对应 $2p$ 态的平均寿命 $\tau_{2p} = A_{2p\to 1s}^{-1} \approx 1.60\times 10^{-9}\text{ s}$.)
+\end{solution}
+
+\begin{problem}{题 5-51}{第 5 章\quad 微扰论}
+原子两个态之间的电偶极跃迁概率同两个态之间的电偶极跃迁矩阵元绝对值平方成正比. 已知氢原子的波函数 $\displaystyle \psi_{nlm}(\boldsymbol{r}) = R_{nl}(r)Y_{lm}(\theta, \varphi)$ . 取玻尔半径 $\displaystyle a = \dfrac{\hbar^2}{\mu e^2}$ 为长度单位, 则
+$$
+R _ {1 0} = 2 \mathrm{e} ^ {- r}, R _ {2 0} = \left(\dfrac {1}{2}\right) ^ {3 / 2} (2 - r) \mathrm{e} ^ {- r / 2}, R _ {2 1} = \left(\dfrac {1}{2}\right) ^ {3 / 2} \dfrac {r}{\sqrt {3}} \mathrm{e} ^ {- r / 2}
+$$
+$$
+Y _ {0 0} = \sqrt {\dfrac {1}{4 \pi}}, Y _ {1 0} (\theta , \varphi) = \sqrt {\dfrac {3}{4 \pi}} \cos \theta , Y _ {1, \pm 1} (\theta , \varphi) = \mp \sqrt {\dfrac {3}{8 \pi}} \sin \theta e ^ {\pm i \varphi}
+$$
+
+(1)算出 $\displaystyle n = 2$ 的所有矩阵元 $\displaystyle \left\langle \psi_{nlm} \mid z \mid \psi_{100} \right\rangle$ ;
+
+(2)结合你的计算结果, 讨论这种矩阵元所涉及的有关 $\displaystyle \Delta m$ 与 $\displaystyle \Delta l$ 的选择定则(不考虑自旋).
+\end{problem}
+\begin{solution}
+**(1)** 以玻尔半径 $a$ 为长度单位，$z = r\cos\theta = \sqrt{\frac{4\pi}{3}}\,r\,Y_{10}(\theta,\varphi)$。
+于是矩阵元可分解为径向积分与角向积分的乘积：
+\[
+\langle\psi_{2lm}|z|\psi_{100}\rangle = \left(\int_0^\infty R_{2l}(r)R_{10}(r)r^3\,\dd r\right)\left(\int Y_{lm}^*(\theta,\varphi)\sqrt{\frac{4\pi}{3}}Y_{10}(\theta,\varphi)Y_{00}(\theta,\varphi)\,\dd\Omega\right).
+\]
+由于 $Y_{00} = \frac{1}{\sqrt{4\pi}}$，角向积分化简为球谐函数的正交归一化关系：
+\[
+\int Y_{lm}^*(\theta,\varphi)\sqrt{\frac{4\pi}{3}}Y_{10}(\theta,\varphi)\frac{1}{\sqrt{4\pi}}\,\dd\Omega = \frac{1}{\sqrt{3}}\int Y_{lm}^*(\theta,\varphi)Y_{10}(\theta,\varphi)\,\dd\Omega = \frac{1}{\sqrt{3}}\,\delta_{l,1}\,\delta_{m,0}.
+\]
+因此：
+\[
+\langle\psi_{200}|z|\psi_{100}\rangle = \langle\psi_{211}|z|\psi_{100}\rangle = \langle\psi_{21,-1}|z|\psi_{100}\rangle = 0.
+\]
+对 $l = 1, m = 0$，计算径向积分：
+\begin{align*}
+\int_0^\infty R_{21}(r)R_{10}(r)r^3\,\dd r &= \frac{1}{2\sqrt{6}}\cdot 2\int_0^\infty r^4\mathrm{e}^{-3r/2}\,\dd r \\
+&= \frac{1}{\sqrt{6}}\cdot\frac{4!}{(3/2)^5} = \frac{24\cdot 32}{243\sqrt{6}} = \frac{2^8}{3^4\sqrt{6}} = \frac{2^7\sqrt{2}}{3^4\sqrt{3}}.
+\end{align*}
+乘以角向因子 $\frac{1}{\sqrt{3}}$ 得
+\[
+\langle\psi_{210}|z|\psi_{100}\rangle = \frac{2^7\sqrt{2}}{3^5} \quad (\text{以 } a \text{ 为单位}).
+\]
+汇总 $n = 2$ 的全部矩阵元：
+\[
+\boxed{
+\langle\psi_{200}|z|\psi_{100}\rangle = \langle\psi_{211}|z|\psi_{100}\rangle = \langle\psi_{21,-1}|z|\psi_{100}\rangle = 0, \qquad
+\langle\psi_{210}|z|\psi_{100}\rangle = \frac{128\sqrt{2}}{243}\,a.
+}
+\]
+
+**(2)** 选择定则讨论：
+- 由角向积分中的 $\delta_{m,0}$ 知，对于 $z$ 方向电偶极矩矩阵元，必须满足 $\boxed{\Delta m = 0}$。（更一般地，对于含 $x, y$ 的分量，有 $\Delta m = \pm 1$，合并为 $\Delta m = 0, \pm 1$。）
+- 由角向积分中的 $\delta_{l,1}$ 知，初态 $l=0$ 只能跃迁到 $l=1$（即 $\Delta l = +1$），不能跃迁到 $l=0$（$\Delta l = 0$ 禁戒）。一般地，由角动量耦合与宇称守恒可知，电偶极跃迁的选择定则为 $\boxed{\Delta l = \pm 1}$。
+\end{solution}
+
+\begin{problem}{题 5-52}{第 5 章\quad 微扰论}
+一维谐振子的能量本征态为 $\displaystyle |n\rangle, \hat{H}_0 |n\rangle = \left(n + \dfrac{1}{2}\right)\hbar\omega |n\rangle, n = 0,1,2,\cdots$ . 设有一微扰 $\displaystyle \hat{H}'$ ，满足 $\displaystyle \langle m|\hat{H}'|n\rangle = \begin{cases} \lambda, & n^2 + m^2 = 1 \\ 0, & \text{其他情况} \end{cases}$ 。体系的哈密顿量为 $\displaystyle \hat{H} = \hat{H}_0 + \hat{H}'$ 。如果 $\displaystyle t = 0$ 时体系处于基态，求 $\displaystyle t > 0$ 时体系处于各个态 $\displaystyle |n\rangle$ 上的概率。
+\end{problem}
+\begin{solution}
+条件 $n^2 + m^2 = 1$（$n, m \in \{0,1,2,\dots\}$）仅有两个解：$(n,m) = (0,1)$ 和 $(1,0)$。
+因此微扰 $\hat{H}'$ 仅耦合 $|0\rangle$ 与 $|1\rangle$，矩阵元为 $\langle 0|\hat{H}'|1\rangle = \langle 1|\hat{H}'|0\rangle = \lambda$，其余所有矩阵元均为零。
+
+**方法一（含时微扰一级近似）**：
+若 $\lambda \ll \hbar\omega$，在一级微扰下：
+- 对 $n \ge 2$：$c_n^{(1)}(t) = 0 \implies P_n(t) = 0$。
+- 对 $n = 1$：
+\[
+c_1^{(1)}(t) = \frac{\lambda}{\mathrm{i}\hbar}\int_0^t \mathrm{e}^{\mathrm{i}\omega t'}\,\dd t' = \frac{\lambda}{\hbar\omega}(1 - \mathrm{e}^{\mathrm{i}\omega t}),
+\]
+故跃迁概率为
+\[
+P_1(t) = |c_1^{(1)}(t)|^2 = \frac{4\lambda^2}{\hbar^2\omega^2}\sin^2\left(\frac{\omega t}{2}\right).
+\]
+- 对 $n = 0$：由概率守恒，$P_0(t) \approx 1 - \frac{4\lambda^2}{\hbar^2\omega^2}\sin^2\left(\frac{\omega t}{2}\right)$。
+
+**方法二（精确二能级解）**：
+由于 $|0\rangle, |1\rangle$ 与其余所有态完全退耦，该子空间内的精确哈密顿量为
+\[
+\hat{H}_{\text{sub}} = \begin{pmatrix} \frac{1}{2}\hbar\omega & \lambda \\ \lambda & \frac{3}{2}\hbar\omega \end{pmatrix} = \hbar\omega I + \begin{pmatrix} -\frac{1}{2}\hbar\omega & \lambda \\ \lambda & \frac{1}{2}\hbar\omega \end{pmatrix}.
+\]
+拉比频率为 $\Omega = \sqrt{\omega^2 + \frac{4\lambda^2}{\hbar^2}}$。初始在 $|0\rangle$ 时，精确概率为：
+\[
+\boxed{
+\begin{aligned}
+P_0(t) &= 1 - \frac{4\lambda^2}{\hbar^2\omega^2 + 4\lambda^2}\sin^2\left(\frac{\Omega t}{2}\right), \\
+P_1(t) &= \frac{4\lambda^2}{\hbar^2\omega^2 + 4\lambda^2}\sin^2\left(\frac{\Omega t}{2}\right), \\
+P_n(t) &= 0 \qquad (n \ge 2).
+\end{aligned}
+}
+\]
+当 $|\lambda| \ll \hbar\omega$ 时，精确解自动退化为一级微扰结果 $P_1(t) \approx \frac{4\lambda^2}{\hbar^2\omega^2}\sin^2\left(\frac{\omega t}{2}\right)$。
+\end{solution}
+
+\begin{problem}{题 5-53}{第 5 章\quad 微扰论}
+当 $\displaystyle t < 0$ 时, 质量为 $\displaystyle \mu$ , 角频率为 $\displaystyle \omega$ , 沿 $\displaystyle x$ 方向振动的一维谐振子处于基态. 从 $\displaystyle t > 0$ 时起, 该振子受到沿 $\displaystyle x$ 方向的力 (不是势) $\displaystyle F(t) = F_0 e^{-t / \tau}$ 的作用, 其中 $\displaystyle F_0$ 和 $\displaystyle \tau$ 是正的实数. 假若 $\displaystyle F_0$ 很小, 利用含时微扰论, 准至一阶, 求出振子在充分长时间后, 处于各激发态的概率.
+\end{problem}
+\begin{solution}
+沿 $x$ 方向的力 $F(t) = F_0\mathrm{e}^{-t/\tau}$ 对应的微扰势能为
+\[
+\hat{H}'(x,t) = -F(t)x = -F_0 x\,\mathrm{e}^{-t/\tau} \qquad (t > 0).
+\]
+由题 5-46(2) 的结果，充分长时间（$t \gg \tau$）后，体系由基态 $|0\rangle$ 跃迁到激发态 $|n\rangle$（$n \ge 1$）的一级概率为
+\[
+P_n = \frac{F_0^2 |\langle n|x|0\rangle|^2}{\hbar^2(\omega_{n0}^2 + \tau^{-2})}.
+\]
+利用一维谐振子坐标矩阵元：
+\[
+\langle n|x|0\rangle = \sqrt{\frac{\hbar}{2\mu\omega}}\,\delta_{n,1}.
+\]
+因此只有第一激发态（$n = 1$）有非零的一级跃迁概率，且 $\omega_{10} = \omega$：
+\[
+P_1 = \frac{F_0^2}{\hbar^2(\omega^2 + \tau^{-2})}\cdot\frac{\hbar}{2\mu\omega} = \frac{F_0^2\tau^2}{2\mu\hbar\omega(1 + \omega^2\tau^2)}.
+\]
+而对所有更高的激发态（$n \ge 2$），在一阶微扰下跃迁概率为零：$P_n = 0$。
+
+故最终结果为
+\[
+\boxed{
+P_1 = \frac{F_0^2\tau^2}{2\mu\hbar\omega(1 + \omega^2\tau^2)}, \qquad P_n = 0 \quad (n \ge 2).
+}
+\]
+\end{solution}
+
+\begin{problem}{题 5-54}{第 5 章\quad 微扰论}
+利用能量时间不确定关系, 估算正负电子对能发生湮没相距的最大距离.
+\end{problem}
+\begin{solution}
+设正负电子对在发生湮没过程中能量涨落（或虚过程所需的特征能量）为静能量 $\Delta E \sim 2m_e c^2$。
+由能量-时间不确定关系 $\Delta E\cdot\Delta t \sim \hbar$，可得该过程允许持续的特征时间为
+\[
+\Delta t \sim \frac{\hbar}{\Delta E} \sim \frac{\hbar}{2m_e c^2}.
+\]
+在这段时间内，相互作用（或电子与正电子的信号）所能传播的最大距离为（以光速 $c$ 计）：
+\[
+d_{\max} \sim c\,\Delta t \sim \frac{\hbar}{2m_e c} = \frac{\lambda_{\mathrm{C}}}{2},
+\]
+其中 $\lambda_{\mathrm{C}} = \frac{\hbar}{m_e c} \approx 3.86\times 10^{-13}\text{ m}$ 为电子的约化康普顿波长。
+
+代入数值计算：
+\[
+d_{\max} \sim \frac{3.86\times 10^{-13}\text{ m}}{2} \approx 1.93\times 10^{-13}\text{ m} = 193\text{ fm}.
+\]
+（若取 $\Delta E \sim m_e c^2$ 或 $\Delta E\cdot\Delta t \gtrsim \hbar/2$，则在量级上均为 $\sim 10^{-13}\text{ m}$，即电子康普顿波长的量级。）
+\[
+\boxed{d_{\max} \sim \frac{\hbar}{2m_e c} \approx 1.9\times 10^{-13}\text{ m}.}
+\]
+\end{solution}
