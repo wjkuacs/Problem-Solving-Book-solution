@@ -1,0 +1,247 @@
+\bookchapter{7}{粒子在电磁场中的运动}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 7.2.1}{第 7 章\quad 正文练习}
+在均匀磁场 $\vec{B} = (0,0,B)$（取对称规范 $\vec{A} = \frac{1}{2}\vec{B}\times\vec{r}$）中，忽略电子在 $z$ 方向的自由运动，并令
+\[
+q = -\frac{c}{eB}\left(\hat{P}_x - \frac{eB}{2c}y\right), \qquad p = \left(\hat{P}_y + \frac{eB}{2c}x\right).
+\]
+证明 $[q, p] = \mathrm{i}\hbar$，并由此求出电子的 Landau 能级。
+\end{problem}
+
+\begin{solution}
+在对称规范 $\vec{A} = \frac{1}{2}\vec{B}\times\vec{r} = \left(-\frac{1}{2}By, \frac{1}{2}Bx, 0\right)$ 下，质量为 $\mu$、电荷为 $-e$（取 $e > 0$，或一般地令 $\omega_c = \frac{|eB|}{\mu c}$）的电子忽略 $z$ 方向运动后，其横向 Hamilton 量为
+\[
+H_\perp = \frac{1}{2\mu}\left(\hat{\vec{P}} + \frac{e}{c}\vec{A}\right)_\perp^2 = \frac{1}{2\mu}\left[\left(\hat{P}_x - \frac{eB}{2c}y\right)^2 + \left(\hat{P}_y + \frac{eB}{2c}x\right)^2\right].
+\]
+利用正则对易关系 $[\hat{P}_x, x] = [\hat{P}_y, y] = -\mathrm{i}\hbar$ 以及 $[x, y] = [\hat{P}_x, \hat{P}_y] = [x, \hat{P}_y] = [y, \hat{P}_x] = 0$，计算 $q$ 与 $p$ 的对易子：
+\begin{align*}
+[q, p] &= -\frac{c}{eB}\left[\hat{P}_x - \frac{eB}{2c}y,\, \hat{P}_y + \frac{eB}{2c}x\right] \\
+&= -\frac{c}{eB}\left(\frac{eB}{2c}[\hat{P}_x, x] - \frac{eB}{2c}[y, \hat{P}_y]\right) \\
+&= -\frac{c}{eB}\left(-\frac{\mathrm{i}\hbar eB}{2c} - \frac{\mathrm{i}\hbar eB}{2c}\right) \\
+&= \mathrm{i}\hbar.
+\end{align*}
+由此可见，$(q, p)$ 构成一对共轭的正则坐标与正则动量算符。由题设定义可知
+\[
+\hat{P}_x - \frac{eB}{2c}y = -\frac{eB}{c}q, \qquad \hat{P}_y + \frac{eB}{2c}x = p.
+\]
+代入 $H_\perp$，得到
+\[
+H_\perp = \frac{p^2}{2\mu} + \frac{1}{2\mu}\left(\frac{eB}{c}\right)^2 q^2 = \frac{p^2}{2\mu} + \frac{1}{2}\mu\omega_c^2 q^2,
+\]
+其中 $\omega_c = \frac{|eB|}{\mu c}$ 为电子的回旋角频率。该 Hamilton 量与一维线性谐振子的形式完全相同，而 $[q, p] = \mathrm{i}\hbar$ 与一维谐振子的正则对易关系一致，且 $q$、$p$ 均为厄米算符，因此其能量本征值（Landau 能级）为
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega_c = \left(n + \frac{1}{2}\right)\frac{\hbar |eB|}{\mu c}, \qquad n = 0, 1, 2, \dots}
+\]
+\textbf{物理讨论}：由于二维运动被化为一个有效的“一维”谐振子，另一个独立自由度未出现在 $H_\perp$ 中（见下一题），所以每个 Landau 能级均具有无穷大简并度。若取电子质量符号为 $m_e$、$eB > 0$，则写成 $E_n = \left(n + \frac{1}{2}\right)\frac{\hbar eB}{m_e c}$。
+\end{solution}
+
+\begin{problem}{练习 7.2.2}{第 7 章\quad 正文练习}
+同上题，令
+\[
+q' = \left(\hat{P}_y - \frac{eB}{2c}x\right), \qquad p' = -\frac{c}{eB}\left(\hat{P}_x + \frac{eB}{2c}y\right).
+\]
+同样证明 $[q', p'] = \mathrm{i}\hbar$，且 $(q', p')$ 与 $(q, p)$ 对易，即 $[q', q] = [q', p] = 0$，$[p', q] = [p', p] = 0$。
+\end{problem}
+
+\begin{solution}
+先计算 $[q', p']$。利用基本正则对易关系 $[\hat{P}_x, x] = [\hat{P}_y, y] = -\mathrm{i}\hbar$（其余坐标与动量分量之间均对易），有
+\begin{align*}
+[q', p'] &= -\frac{c}{eB}\left[\hat{P}_y - \frac{eB}{2c}x,\, \hat{P}_x + \frac{eB}{2c}y\right] \\
+&= -\frac{c}{eB}\left(\frac{eB}{2c}[\hat{P}_y, y] - \frac{eB}{2c}[x, \hat{P}_x]\right) \\
+&= -\frac{c}{eB}\left(-\frac{\mathrm{i}\hbar eB}{2c} - \frac{\mathrm{i}\hbar eB}{2c}\right) \\
+&= \mathrm{i}\hbar.
+\end{align*}
+再分别计算 $(q', p')$ 与 $(q, p)$ 之间的四个对易子：
+\begin{align*}
+[q', q] &= -\frac{c}{eB}\left[\hat{P}_y - \frac{eB}{2c}x,\, \hat{P}_x - \frac{eB}{2c}y\right] \\
+&= -\frac{c}{eB}\left(-\frac{eB}{2c}[\hat{P}_y, y] - \frac{eB}{2c}[x, \hat{P}_x]\right) \\
+&= -\frac{c}{eB}\left(\frac{\mathrm{i}\hbar eB}{2c} - \frac{\mathrm{i}\hbar eB}{2c}\right) = 0, \\[4pt]
+[q', p] &= \left[\hat{P}_y - \frac{eB}{2c}x,\, \hat{P}_y + \frac{eB}{2c}x\right] = 0, \\[4pt]
+[p', q] &= \left(\frac{c}{eB}\right)^2\left[\hat{P}_x + \frac{eB}{2c}y,\, \hat{P}_x - \frac{eB}{2c}y\right] = 0, \\[4pt]
+[p', p] &= -\frac{c}{eB}\left[\hat{P}_x + \frac{eB}{2c}y,\, \hat{P}_y + \frac{eB}{2c}x\right] \\
+&= -\frac{c}{eB}\left(\frac{eB}{2c}[\hat{P}_x, x] + \frac{eB}{2c}[y, \hat{P}_y]\right) \\
+&= -\frac{c}{eB}\left(-\frac{\mathrm{i}\hbar eB}{2c} + \frac{\mathrm{i}\hbar eB}{2c}\right) = 0.
+\end{align*}
+综上，已证得
+\[
+\boxed{[q', p'] = \mathrm{i}\hbar, \qquad [q', q] = [q', p] = [p', q] = [p', p] = 0.}
+\]
+\textbf{物理讨论}：$(q', p')$ 正比于回旋运动引导中心（圆心）坐标 $(X_0, Y_0)$。由于它们与 $(q, p)$ 对易，因而与横向 Hamilton 量 $H_\perp$ 对易，是运动积分；同时 $[q', p'] = \mathrm{i}\hbar \neq 0$ 说明 $X_0$ 与 $Y_0$ 不可同时确定，这直接导致 Landau 能级的高度简并性。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 7.1}{第 7 章\quad 课后习题}
+证明粒子速度算符 $\hat{\vec{v}} = \frac{1}{\mu}\left(\hat{\vec{P}} - \frac{q}{c}\vec{A}\right)$ 各分量满足下列对易关系：
+\[
+[\hat{v}_x, \hat{v}_y] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_z, \qquad [\hat{v}_y, \hat{v}_z] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_x, \qquad [\hat{v}_z, \hat{v}_x] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_y,
+\]
+即 $\hat{\vec{v}}\times\hat{\vec{v}} = \frac{\mathrm{i}\hbar q}{\mu^2 c}\vec{B}$。再证明
+\[
+[\hat{\vec{v}}, \hat{\vec{v}}^2] = \frac{\mathrm{i}\hbar q}{\mu^2 c}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}}).
+\]
+在只有磁场的情况下，把 Hamilton 量写成 $H = \frac{\mu}{2}\hat{\vec{v}}^2$，由此证明
+\[
+\mu\frac{\dd}{\dd t}\hat{\vec{v}} = \frac{q}{2c}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}}),
+\]
+并解释其物理意义。
+\end{problem}
+
+\begin{solution}
+\textbf{（1）速度算符各分量的对易关系}
+
+利用 $[\hat{P}_i, \hat{P}_j] = 0$、$[A_i(\vec{r}), A_j(\vec{r})] = 0$ 以及 $[\hat{P}_i, f(\vec{r})] = -\mathrm{i}\hbar\frac{\partial f}{\partial x_i}$，计算 $[\hat{v}_x, \hat{v}_y]$：
+\begin{align*}
+[\hat{v}_x, \hat{v}_y] &= \frac{1}{\mu^2}\left[\hat{P}_x - \frac{q}{c}A_x,\, \hat{P}_y - \frac{q}{c}A_y\right] \\
+&= -\frac{q}{\mu^2 c}\left([\hat{P}_x, A_y] + [A_x, \hat{P}_y]\right) \\
+&= -\frac{q}{\mu^2 c}\left([\hat{P}_x, A_y] - [\hat{P}_y, A_x]\right) \\
+&= \frac{\mathrm{i}\hbar q}{\mu^2 c}\left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) \\
+&= \frac{\mathrm{i}\hbar q}{\mu^2 c}(\nabla\times\vec{A})_z = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_z.
+\end{align*}
+将指标 $(x, y, z)$ 作循环轮换，立即得到
+\[
+\boxed{[\hat{v}_x, \hat{v}_y] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_z, \qquad [\hat{v}_y, \hat{v}_z] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_x, \qquad [\hat{v}_z, \hat{v}_x] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B_y.}
+\]
+注意到 $(\hat{\vec{v}}\times\hat{\vec{v}})_z = \hat{v}_x\hat{v}_y - \hat{v}_y\hat{v}_x = [\hat{v}_x, \hat{v}_y]$（其余分量同理），故上述三式可写为矢量形式
+\[
+\hat{\vec{v}}\times\hat{\vec{v}} = \frac{\mathrm{i}\hbar q}{\mu^2 c}\vec{B}.
+\]
+
+\textbf{（2）对易关系 $[\hat{\vec{v}}, \hat{\vec{v}}^2]$}
+
+以 $x$ 分量为例，利用 $[A, B^2] = [A, B]B + B[A, B]$ 以及上述对易关系（注意一般磁场 $\vec{B}(\vec{r})$ 与 $\hat{\vec{v}}$ 不对易，须保留次序）：
+\begin{align*}
+[\hat{v}_x, \hat{\vec{v}}^2] &= [\hat{v}_x, \hat{v}_x^2 + \hat{v}_y^2 + \hat{v}_z^2] \\
+&= [\hat{v}_x, \hat{v}_y]\hat{v}_y + \hat{v}_y[\hat{v}_x, \hat{v}_y] + [\hat{v}_x, \hat{v}_z]\hat{v}_z + \hat{v}_z[\hat{v}_x, \hat{v}_z] \\
+&= \frac{\mathrm{i}\hbar q}{\mu^2 c}\left(B_z\hat{v}_y + \hat{v}_y B_z - B_y\hat{v}_z - \hat{v}_z B_y\right) \\
+&= \frac{\mathrm{i}\hbar q}{\mu^2 c}\left[(\hat{v}_y B_z - \hat{v}_z B_y) - (B_y\hat{v}_z - B_z\hat{v}_y)\right] \\
+&= \frac{\mathrm{i}\hbar q}{\mu^2 c}\left[(\hat{\vec{v}}\times\vec{B})_x - (\vec{B}\times\hat{\vec{v}})_x\right].
+\end{align*}
+由 $(x, y, z)$ 循环对称性，矢量形式为
+\[
+\boxed{[\hat{\vec{v}}, \hat{\vec{v}}^2] = \frac{\mathrm{i}\hbar q}{\mu^2 c}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}}).}
+\]
+
+\textbf{（3）Heisenberg 运动方程与物理意义}
+
+在只有静磁场（$\frac{\partial\vec{A}}{\partial t} = 0$）的情况下，$H = \frac{\mu}{2}\hat{\vec{v}}^2$，且 $\frac{\partial\hat{\vec{v}}}{\partial t} = 0$。由 Heisenberg 运动方程得
+\[
+\frac{\dd\hat{\vec{v}}}{\dd t} = \frac{1}{\mathrm{i}\hbar}[\hat{\vec{v}}, H] = \frac{\mu}{2\mathrm{i}\hbar}[\hat{\vec{v}}, \hat{\vec{v}}^2] = \frac{q}{2\mu c}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}}).
+\]
+两边乘以 $\mu$，即得
+\[
+\boxed{\mu\frac{\dd}{\dd t}\hat{\vec{v}} = \frac{q}{2c}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}}).}
+\]
+\textbf{物理意义}：这是经典 Lorentz 力公式 $\mu\frac{\dd\vec{v}}{\dd t} = \frac{q}{c}\vec{v}\times\vec{B}$ 在量子力学中的对应形式。在一般非均匀磁场中，速度算符 $\hat{\vec{v}}$ 与位置函数 $\vec{B}(\vec{r})$ 不对易，故 $\hat{\vec{v}}\times\vec{B}$ 本身不是厄米算符；通过对称化组合 $\frac{1}{2}(\hat{\vec{v}}\times\vec{B} - \vec{B}\times\hat{\vec{v}})$ 可保证右端力学量算符的厄米性。当磁场均匀（$\vec{B}$ 为常矢量，与 $\hat{\vec{v}}$ 对易）或在经典极限（$\hbar \to 0$）下，$-\vec{B}\times\hat{\vec{v}} = \hat{\vec{v}}\times\vec{B}$，上式便退化为经典 Lorentz 力公式。
+\end{solution}
+
+\begin{problem}{习题 7.2}{第 7 章\quad 课后习题}
+荷电 $q$、质量为 $\mu$ 的粒子在均匀外磁场 $\vec{B}$ 中运动，Hamilton 量为
+\[
+H = \frac{1}{2\mu}\left(\hat{\vec{P}} - \frac{q}{c}\vec{A}\right)^2 = \frac{1}{2}\mu\hat{\vec{v}}^2, \qquad \hat{\vec{v}} = \frac{1}{\mu}\left(\hat{\vec{P}} - \frac{q}{c}\vec{A}\right).
+\]
+假设 $\vec{B}$ 沿 $z$ 轴方向，只考虑粒子在 $xy$ 平面中的运动，令
+\[
+\hat{Q} = \sqrt{\frac{\mu^2 c}{\hbar q B}}\,\hat{v}_x, \qquad \hat{P} = \sqrt{\frac{\mu^2 c}{\hbar q B}}\,\hat{v}_y \qquad (q > 0),
+\]
+证明 $[\hat{Q}, \hat{P}] = \mathrm{i}$，且 $H = \frac{1}{2}\mu(\hat{v}_x^2 + \hat{v}_y^2) = \frac{1}{2}(\hat{Q}^2 + \hat{P}^2)\hbar\omega_c$（其中 $\omega_c = qB/\mu c$ 为回旋角频率）。由此求出其能量本征值（Landau 能级）。
+\end{problem}
+
+\begin{solution}
+由于外磁场均匀且沿 $z$ 方向，$\vec{B} = (0, 0, B)$（这里按题设取 $q > 0$，且设 $B > 0$ 以保证根号内为正，回旋角频率 $\omega_c = \frac{qB}{\mu c} > 0$）。由习题 7.1 的结论，
+\[
+[\hat{v}_x, \hat{v}_y] = \frac{\mathrm{i}\hbar q}{\mu^2 c}B.
+\]
+代入 $\hat{Q}$ 与 $\hat{P}$ 的定义，计算其对易关系：
+\[
+[\hat{Q}, \hat{P}] = \frac{\mu^2 c}{\hbar q B}[\hat{v}_x, \hat{v}_y] = \frac{\mu^2 c}{\hbar q B}\cdot\frac{\mathrm{i}\hbar q}{\mu^2 c}B = \mathrm{i}.
+\]
+又由定义可得
+\[
+\hat{v}_x^2 + \hat{v}_y^2 = \frac{\hbar q B}{\mu^2 c}(\hat{Q}^2 + \hat{P}^2),
+\]
+因此只考虑 $xy$ 平面运动的 Hamilton 量为
+\[
+H = \frac{1}{2}\mu(\hat{v}_x^2 + \hat{v}_y^2) = \frac{1}{2}\frac{\hbar q B}{\mu c}(\hat{Q}^2 + \hat{P}^2) = \frac{1}{2}(\hat{Q}^2 + \hat{P}^2)\hbar\omega_c,
+\]
+其中 $\omega_c = \frac{qB}{\mu c}$。
+
+为求能量本征值，引入产生、湮灭算符
+\[
+\hat{a} = \frac{1}{\sqrt{2}}(\hat{Q} + \mathrm{i}\hat{P}), \qquad \hat{a}^+ = \frac{1}{\sqrt{2}}(\hat{Q} - \mathrm{i}\hat{P}).
+\]
+由于 $\hat{Q}$、$\hat{P}$ 厄米且 $[\hat{Q}, \hat{P}] = \mathrm{i}$，有
+\[
+[\hat{a}, \hat{a}^+] = \frac{1}{2}[\hat{Q} + \mathrm{i}\hat{P},\, \hat{Q} - \mathrm{i}\hat{P}] = -\mathrm{i}[\hat{Q}, \hat{P}] = 1,
+\]
+并且
+\[
+\hat{a}^+\hat{a} = \frac{1}{2}(\hat{Q}^2 + \hat{P}^2 + \mathrm{i}[\hat{Q}, \hat{P}]) = \frac{1}{2}(\hat{Q}^2 + \hat{P}^2 - 1),
+\]
+从而
+\[
+H = \left(\hat{a}^+\hat{a} + \frac{1}{2}\right)\hbar\omega_c.
+\]
+粒子数算符 $\hat{N} = \hat{a}^+\hat{a}$ 的本征值为 $n = 0, 1, 2, \dots$，故该粒子在 $xy$ 平面内运动的能量本征值（Landau 能级）为
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega_c = \left(n + \frac{1}{2}\right)\frac{\hbar q B}{\mu c}, \qquad n = 0, 1, 2, \dots}
+\]
+\textbf{注}：该方法完全不依赖于规范 $\vec{A}$ 的具体选取，直接利用速度算符对易关系导出 Landau 能级，体现了 Landau 能级的规范不变性。若考虑三维运动，则总能量还需加上 $z$ 方向的自由粒子动能 $\frac{P_z^2}{2\mu}$。
+\end{solution}
+
+\begin{problem}{习题 7.3}{第 7 章\quad 课后习题}
+求互相垂直的均匀电场和磁场中的带电粒子的能量本征值。
+
+提示：设电场沿 $y$ 方向，$\vec{\mathcal{E}} = (0, \mathcal{E}, 0)$，磁场沿 $z$ 方向，选 Landau 规范，$\vec{A} = (-By, 0, 0)$，则在 $xy$ 平面内运动粒子的 Hamilton 量为
+\[
+\]
+\end{problem}
+
+\begin{solution}
+在 Landau 规范 $\vec{A} = (-By, 0, 0)$ 与静电势 $\varphi = -\mathcal{E}y$ 下，粒子在 $xy$ 平面内运动的 Hamilton 量为
+\[
+H_\perp = \frac{1}{2M}\left[\left(\hat{P}_x + \frac{qB}{c}y\right)^2 + \hat{P}_y^2\right] - q\mathcal{E}y.
+\]
+由于 $H_\perp$ 不显含坐标 $x$，故 $[\hat{P}_x, H_\perp] = 0$，$\hat{P}_x$ 是守恒量。可取 $H_\perp$ 与 $\hat{P}_x$ 的共同本征函数
+\[
+\psi(x, y) = \mathrm{e}^{\mathrm{i}k_x x}\phi(y), \qquad \hat{P}_x\psi = \hbar k_x\psi.
+\]
+将 $\hat{P}_x$ 代换为其本征值 $\hbar k_x$，得到关于 $y$ 方向运动的本征方程 $H_y\phi(y) = E_\perp\phi(y)$，其中
+\[
+H_y = \frac{\hat{P}_y^2}{2M} + \frac{1}{2M}\left(\hbar k_x + \frac{qB}{c}y\right)^2 - q\mathcal{E}y.
+\]
+设 $qB \neq 0$，引入回旋角频率 $\omega_c = \frac{|qB|}{Mc}$ 以及无电场时的平衡位置 $y_0 = -\frac{c\hbar k_x}{qB}$，则
+\[
+\frac{1}{2M}\left(\hbar k_x + \frac{qB}{c}y\right)^2 = \frac{1}{2}M\omega_c^2(y - y_0)^2.
+\]
+对 $H_y$ 中的势能项进行配方：
+\begin{align*}
+\frac{1}{2}M\omega_c^2(y - y_0)^2 - q\mathcal{E}y
+&= \frac{1}{2}M\omega_c^2\left[(y - y_0)^2 - \frac{2q\mathcal{E}}{M\omega_c^2}(y - y_0)\right] - q\mathcal{E}y_0 \\
+&= \frac{1}{2}M\omega_c^2\left(y - y_0'\right)^2 - q\mathcal{E}y_0 - \frac{q^2\mathcal{E}^2}{2M\omega_c^2},
+\end{align*}
+其中平移后的平衡位置为
+\[
+y_0' = y_0 + \frac{q\mathcal{E}}{M\omega_c^2} = -\frac{c\hbar k_x}{qB} + \frac{Mc^2\mathcal{E}}{qB^2}.
+\]
+将 $y_0$ 与 $\omega_c$ 代入后两项常数：
+\[
+-q\mathcal{E}y_0 = \frac{c\mathcal{E}}{B}\hbar k_x, \qquad -\frac{q^2\mathcal{E}^2}{2M\omega_c^2} = -\frac{1}{2}M\left(\frac{c\mathcal{E}}{B}\right)^2.
+\]
+因此 $H_y$ 可化为
+\[
+H_y = \left[\frac{\hat{P}_y^2}{2M} + \frac{1}{2}M\omega_c^2(y - y_0')^2\right] + \frac{c\mathcal{E}}{B}\hbar k_x - \frac{1}{2}M\left(\frac{c\mathcal{E}}{B}\right)^2.
+\]
+方括号内正是一维线性谐振子（角频率 $\omega_c$、平衡位置 $y_0'$）的 Hamilton 量，其本征值为 $\left(n + \frac{1}{2}\right)\hbar\omega_c$（$n = 0, 1, 2, \dots$）。因此，粒子在 $xy$ 平面内的能量本征值为
+\[
+\boxed{E_{n, k_x} = \left(n + \frac{1}{2}\right)\hbar\omega_c + \frac{c\mathcal{E}}{B}\hbar k_x - \frac{1}{2}M\left(\frac{c\mathcal{E}}{B}\right)^2, \qquad n = 0, 1, 2, \dots}
+\]
+其中 $\omega_c = \frac{|qB|}{Mc}$，$k_x$ 取实数。
+
+\textbf{物理讨论}：
+\begin{enumerate}
+  \item 引入漂移速度 $v_d = \frac{c\mathcal{E}}{B}$（即 $\vec{v}_d = \frac{c\vec{\mathcal{E}}\times\vec{B}}{B^2}$ 沿 $+x$ 方向），则能量可改写为 $E_{n, k_x} = \left(n + \frac{1}{2}\right)\hbar\omega_c + \hbar k_x v_d - \frac{1}{2}Mv_d^2$。附加的电场解除了 Landau 能级关于 $k_x$ 的简并。
+  \item 若 $\mathcal{E} \to 0$，则 $E_{n, k_x} \to \left(n + \frac{1}{2}\right)\hbar\omega_c$，回到纯均匀磁场中的 Landau 能级。
+  \item 若考虑三维运动，$z$ 方向自由运动还会贡献一项 $\frac{\hbar^2 k_z^2}{2M}$，即 $E_{n, k_x, k_z} = E_{n, k_x} + \frac{\hbar^2 k_z^2}{2M}$。
+\end{enumerate}
+\end{solution}

@@ -28,6 +28,7 @@ flutter:
     - assets/figures/landau_mechanics/
     - assets/figures/gao_classical_mechanics/
     - assets/figures/shuyousheng_mechanics/
+    - assets/figures/zeng_quantum_mechanics/
     - assets/branding/
     - assets/web/
     - assets/web/katex/

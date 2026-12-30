@@ -137,8 +137,9 @@ def extract_figures_and_replace(
 def expand_simple_macros(tex: str) -> str:
     """Expand common book-level LaTeX macros that KaTeX doesn't define natively."""
     tex = re.sub(r"\\dd(?![a-zA-Z])", r"\\mathrm{d}", tex)
+    tex = re.sub(r"\\lambdabar(?![a-zA-Z])", r"\\bar{\\lambda}", tex)
 
-    # Expand \avg{...} -> \left\langle ... \right\rangle handling nested braces
+    # Expand \avg{...}, \ket{...}, \bra{...}, \braket{...}{...} handling nested braces
     out: list[str] = []
     i = 0
     while i < len(tex):
@@ -150,6 +151,35 @@ def expand_simple_macros(tex: str) -> str:
                 out.append(r"\left\langle " + inner + r"\right\rangle")
                 i = brace_end + 1
                 continue
+        if tex.startswith("\\ket{", i):
+            brace_start = i + 4
+            brace_end = find_matching_brace(tex, brace_start)
+            if brace_end != -1:
+                inner = expand_simple_macros(tex[brace_start + 1 : brace_end])
+                out.append(r"\lvert " + inner + r"\rangle ")
+                i = brace_end + 1
+                continue
+        if tex.startswith("\\bra{", i):
+            brace_start = i + 4
+            brace_end = find_matching_brace(tex, brace_start)
+            if brace_end != -1:
+                inner = expand_simple_macros(tex[brace_start + 1 : brace_end])
+                out.append(r"\langle " + inner + r"\rvert ")
+                i = brace_end + 1
+                continue
+        if tex.startswith("\\braket{", i):
+            b1_start = i + 7
+            b1_end = find_matching_brace(tex, b1_start)
+            if b1_end != -1:
+                b2_start = b1_end + 1
+                if b2_start < len(tex) and tex[b2_start] == "{":
+                    b2_end = find_matching_brace(tex, b2_start)
+                    if b2_end != -1:
+                        inner1 = expand_simple_macros(tex[b1_start + 1 : b1_end])
+                        inner2 = expand_simple_macros(tex[b2_start + 1 : b2_end])
+                        out.append(r"\langle " + inner1 + r"\vert " + inner2 + r"\rangle")
+                        i = b2_end + 1
+                        continue
         out.append(tex[i])
         i += 1
     tex = "".join(out)

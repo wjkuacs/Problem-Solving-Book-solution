@@ -1,0 +1,895 @@
+\bookchapter{2}{波函数与 Schrödinger 方程}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 2.1.1}{第 2 章\quad 正文练习}
+粒子在一维无限深势阱（$0 < x < a$）中运动，设 $\psi(x) = A\sin\frac{\pi x}{a}$，求归一化常数 $A$。又设 $\psi(x) = Ax(a - x)$，求归一化常数 $A$，并求粒子在何处概率最大？
+\end{problem}
+\begin{solution}
+由于粒子被限制在 $0 < x < a$ 内，归一化条件为 $\int_0^a |\psi(x)|^2\,\dd x = 1$。不妨取 $A$ 为正实数（整体相差一个常数相位因子 $\mathrm{e}^{\mathrm{i}\gamma}$ 不影响物理状态）。
+
+\begin{enumerate}
+  \item \textbf{对于 $\psi(x) = A\sin\frac{\pi x}{a}$：}
+  \[
+  \int_0^a |A|^2 \sin^2\frac{\pi x}{a}\,\dd x = |A|^2 \int_0^a \frac{1 - \cos\frac{2\pi x}{a}}{2}\,\dd x = |A|^2 \cdot \frac{a}{2} = 1,
+  \]
+  解得
+  \[
+  \boxed{A = \sqrt{\frac{2}{a}}}.
+  \]
+
+  \item \textbf{对于 $\psi(x) = Ax(a - x)$：}
+  \begin{align*}
+  \int_0^a |A|^2 x^2(a - x)^2\,\dd x &= |A|^2 \int_0^a (a^2 x^2 - 2ax^3 + x^4)\,\dd x \\
+  &= |A|^2 \left(\frac{a^5}{3} - \frac{a^5}{2} + \frac{a^5}{5}\right) \\
+  &= |A|^2 \cdot \frac{10 - 15 + 6}{30}a^5 = |A|^2 \cdot \frac{a^5}{30} = 1,
+  \end{align*}
+  解得
+  \[
+  \boxed{A = \sqrt{\frac{30}{a^5}}}.
+  \]
+  位置概率密度为 $\rho(x) = |\psi(x)|^2 = \frac{30}{a^5}[x(a - x)]^2$。由于 $x(a - x) = \frac{a^2}{4} - \left(x - \frac{a}{2}\right)^2$ 在 $0 < x < a$ 内非负且在 $x = \frac{a}{2}$ 处取最大值 $\frac{a^2}{4}$，故粒子在势阱正中央
+  \[
+  \boxed{x = \frac{a}{2}}
+  \]
+  处出现的概率最大（最大概率密度为 $\rho_{\max} = \frac{15}{8a}$）。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 2.1.2}{第 2 章\quad 正文练习}
+设 $\psi(x) = A\exp\left(-\frac{1}{2}\alpha^2 x^2\right)$，$\alpha$ 为实常数，求归一化常数 $A$。
+\end{problem}
+\begin{solution}
+假设实常数 $\alpha \neq 0$（若 $\alpha = 0$ 则波函数为常数，无法归一化）。由一维全空间归一化条件 $\int_{-\infty}^{+\infty} |\psi(x)|^2\,\dd x = 1$：
+\[
+|A|^2 \int_{-\infty}^{+\infty} \exp(-\alpha^2 x^2)\,\dd x = 1.
+\]
+利用 Gauss 积分公式 $\int_{-\infty}^{+\infty}\mathrm{e}^{-u^2}\,\dd u = \sqrt{\pi}$（令 $u = |\alpha|x$，$\dd x = \frac{\dd u}{|\alpha|}$），得
+\[
+|A|^2 \frac{\sqrt{\pi}}{|\alpha|} = 1 \implies |A| = \left(\frac{|\alpha|}{\sqrt{\pi}}\right)^{1/2} = \left(\frac{\alpha^2}{\pi}\right)^{1/4}.
+\]
+取 $A$ 为正实数（忽略任意常数相位因子），归一化常数为
+\[
+\boxed{A = \left(\frac{\alpha^2}{\pi}\right)^{1/4} = \sqrt{\frac{|\alpha|}{\sqrt{\pi}}}}.
+\]
+\end{solution}
+
+\begin{problem}{练习 2.1.3}{第 2 章\quad 正文练习}
+设 $\psi(x) = \exp(\mathrm{i}kx)$，粒子的位置概率分布如何？这个波函数能否归一化？
+\end{problem}
+\begin{solution}
+设波矢 $k$ 为实常数。粒子的位置概率密度为
+\[
+\rho(x) = |\psi(x)|^2 = \mathrm{e}^{-\mathrm{i}kx}\mathrm{e}^{\mathrm{i}kx} = \boxed{1}.
+\]
+这表明粒子在全空间 $-\infty < x < +\infty$ 各处出现的\textbf{概率密度处处相等（均匀分布）}。
+
+检验归一化积分：
+\[
+\int_{-\infty}^{+\infty} |\psi(x)|^2\,\dd x = \int_{-\infty}^{+\infty} 1\,\dd x = +\infty.
+\]
+因此，该波函数\boxed{\text{不能按通常意义归一化}}（即不属于平方可积函数空间 $L^2(\mathbb{R})$）。在量子力学中，对于平面波通常改用箱归一化或 $\delta$ 函数归一化（如 $\psi_k(x) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{\mathrm{i}kx}$）。
+\end{solution}
+
+\begin{problem}{练习 2.1.4}{第 2 章\quad 正文练习}
+设 $\psi(x) = \delta(x)$，粒子的位置分布概率如何？这个波函数能否归一化？
+\end{problem}
+\begin{solution}
+对于 $\psi(x) = \delta(x)$，在所有 $x \neq 0$ 处均有 $\psi(x) = 0$，而在 $x = 0$ 处趋于无穷大。因此，粒子的位置概率密度 $|\delta(x)|^2$ 仅在 $x = 0$ 处非零且发散，这表示\textbf{粒子严格定域于 $x = 0$ 一点}（在 $x \neq 0$ 处找到粒子的概率为零）。
+
+检验通常意义下的归一化积分：
+\[
+\int_{-\infty}^{+\infty} |\psi(x)|^2\,\dd x = \int_{-\infty}^{+\infty} [\delta(x)]^2\,\dd x = \delta(0)\int_{-\infty}^{+\infty}\delta(x)\,\dd x = \delta(0) = +\infty.
+\]
+因此，该波函数\boxed{\text{不能按通常意义归一化}}。但在广义函数意义下，它满足 $\delta$ 函数正交归一条件 $\int_{-\infty}^{+\infty}\delta(x - x')\delta(x - x'')\,\dd x = \delta(x' - x'')$，作为连续谱（坐标本征态）处理。
+\end{solution}
+
+\begin{problem}{练习 2.1.5}{第 2 章\quad 正文练习}
+设粒子波函数为 $\psi(x,y,z)$，求在 $(x, x+\dd x)$ 范围中找到粒子的概率。
+\end{problem}
+\begin{solution}
+设波函数 $\psi(x,y,z)$ 已归一化，即 $\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}|\psi(x,y,z)|^2\,\dd x\,\dd y\,\dd z = 1$。在体积元 $\dd x\,\dd y\,\dd z$ 中找到粒子的概率为 $|\psi(x,y,z)|^2\,\dd x\,\dd y\,\dd z$。
+
+题目只要求粒子的 $x$ 坐标落在 $(x, x + \dd x)$ 内，对其 $y$、$z$ 坐标不加限制，因此需对 $y$、$z$ 在全空间积分。所求概率为
+\[
+\dd P(x) = \boxed{\left[\int_{-\infty}^{+\infty}\dd y\int_{-\infty}^{+\infty}\dd z\,|\psi(x,y,z)|^2\right]\dd x}.
+\]
+\end{solution}
+
+\begin{problem}{练习 2.1.6}{第 2 章\quad 正文练习}
+设在球坐标系中，粒子波函数表示为 $\psi(r,\theta,\varphi)$。试求：
+\begin{enumerate}[label=(\alph*)]
+  \item 在球壳 $(r, r+\dd r)$ 中找到粒子的概率；
+  \item 在 $(\theta,\varphi)$ 方向的立体角 $\dd\Omega = \sin\theta\,\dd\theta\,\dd\varphi$ 中找到粒子的概率。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设波函数 $\psi(r,\theta,\varphi)$ 已归一化。球坐标系中的体积元为
+\[
+\dd^3 x = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\varphi = r^2\,\dd r\,\dd\Omega.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item 在球壳 $(r, r+\dd r)$ 内找到粒子，需对所有角度 $(\theta, \varphi)$ 积分：
+  \[
+  \dd P(r) = \boxed{r^2\,\dd r\int_0^{2\pi}\dd\varphi\int_0^{\pi}\sin\theta\,\dd\theta\,|\psi(r,\theta,\varphi)|^2}.
+  \]
+
+  \item 在 $(\theta,\varphi)$ 方向的立体角 $\dd\Omega$ 内找到粒子，需对径向坐标 $r$ 从 $0$ 到 $\infty$ 积分：
+  \[
+  \dd P(\Omega) = \boxed{\dd\Omega\int_0^{\infty} r^2\,\dd r\,|\psi(r,\theta,\varphi)|^2}.
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 2.1.7}{第 2 章\quad 正文练习}
+$N$ 粒子系的波函数为 $\psi(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N)$，求在 $(\vec{r}_1, \vec{r}_1+\dd\vec{r}_1)$ 范围中找到粒子 1 的概率（其他粒子位置不限制）。
+\end{problem}
+\begin{solution}
+设 $N$ 粒子系的波函数已归一化，即
+\[
+\int\cdots\int |\psi(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N)|^2\,\dd^3 r_1\,\dd^3 r_2\cdots\dd^3 r_N = 1.
+\]
+由于对粒子 $2, 3, \cdots, N$ 的位置不加限制，需对其余 $N - 1$ 个粒子的坐标在全空间积分。因此在 $(\vec{r}_1, \vec{r}_1 + \dd\vec{r}_1)$ 内找到粒子 1 的概率为
+\[
+\dd P(\vec{r}_1) = \boxed{\dd^3 r_1 \int\cdots\int |\psi(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N)|^2\,\dd^3 r_2\cdots\dd^3 r_N}.
+\]
+\end{solution}
+
+\begin{problem}{练习 2.1.8}{第 2 章\quad 正文练习}
+对于 2.1.2 节的练习 1$\sim$4 中的粒子，求它的位置和动量的平均值。
+\end{problem}
+\begin{solution}
+一维位置与动量的平均值公式为（对已归一化的波函数）
+\[
+\bar{x} = \int_{-\infty}^{+\infty}\psi^*(x)\,x\,\psi(x)\,\dd x, \qquad \bar{p} = \int_{-\infty}^{+\infty}\psi^*(x)\left(-\mathrm{i}\hbar\frac{\dd}{\dd x}\right)\psi(x)\,\dd x.
+\]
+注意到一般性结论：若 $\psi(x)$ 为实函数且在积分区间边界处为零，则
+\[
+\bar{p} = -\mathrm{i}\hbar\int_a^b \psi(x)\frac{\dd\psi}{\dd x}\,\dd x = -\frac{\mathrm{i}\hbar}{2}\Big[\psi^2(x)\Big]_a^b = 0.
+\]
+下面逐一计算练习 2.1.1$\sim$2.1.4 的情形：
+
+\begin{enumerate}
+  \item \textbf{练习 2.1.1（$\psi_1 = \sqrt{\frac{2}{a}}\sin\frac{\pi x}{a}$ 与 $\psi_2 = \sqrt{\frac{30}{a^5}}x(a - x)$，$0 < x < a$）：}
+  \begin{itemize}
+    \item 对 $\psi_1(x)$：因 $|\psi_1(x)|^2$ 关于 $x = \frac{a}{2}$ 对称，令 $u = x - \frac{a}{2}$ 可直接得
+    \[
+    \bar{x} = \frac{2}{a}\int_0^a x\sin^2\frac{\pi x}{a}\,\dd x = \boxed{\frac{a}{2}}.
+    \]
+    又 $\psi_1$ 为实函数且 $\psi_1(0) = \psi_1(a) = 0$，故 \boxed{\bar{p} = 0}。
+
+    \item 对 $\psi_2(x)$：同理直接积分校验：
+    \[
+    \bar{x} = \frac{30}{a^5}\int_0^a x^3(a - x)^2\,\dd x = \frac{30}{a^5}a^6\left(\frac{1}{4} - \frac{2}{5} + \frac{1}{6}\right) = 30a\cdot\frac{1}{60} = \boxed{\frac{a}{2}}.
+    \]
+    又 $\psi_2$ 为实函数且 $\psi_2(0) = \psi_2(a) = 0$，故 \boxed{\bar{p} = 0}。
+  \end{itemize}
+
+  \item \textbf{练习 2.1.2（$\psi(x) = \left(\frac{\alpha^2}{\pi}\right)^{1/4}\exp\left(-\frac{1}{2}\alpha^2 x^2\right)$）：}
+  \[
+  \bar{x} = \frac{|\alpha|}{\sqrt{\pi}}\int_{-\infty}^{+\infty} x\,\mathrm{e}^{-\alpha^2 x^2}\,\dd x = \boxed{0} \quad (\text{奇函数在对称区间积分为零}).
+  \]
+  \[
+  \bar{p} = -\mathrm{i}\hbar\frac{|\alpha|}{\sqrt{\pi}}\int_{-\infty}^{+\infty} (-\alpha^2 x)\,\mathrm{e}^{-\alpha^2 x^2}\,\dd x = \boxed{0}.
+  \]
+
+  \item \textbf{练习 2.1.3（$\psi(x) = \mathrm{e}^{\mathrm{i}kx}$）：}
+  该态为动量本征态，满足 $\hat{p}\psi = -\mathrm{i}\hbar\frac{\dd}{\dd x}\mathrm{e}^{\mathrm{i}kx} = \hbar k\psi$，因此粒子具有确定的动量，
+  \[
+  \boxed{\bar{p} = \hbar k}.
+  \]
+  由于 $\psi$ 不能归一化，位置平均值 $\bar{x} = \frac{\int_{-\infty}^{+\infty} x\,\dd x}{\int_{-\infty}^{+\infty}\dd x}$ 严格无定义；若按对称主值（有限箱 $[-L, L]$ 再令 $L \to \infty$）计算，则 $\bar{x} = \lim_{L\to\infty}\frac{1}{2L}\int_{-L}^L x\,\dd x = \boxed{0}$。
+
+  \item \textbf{练习 2.1.4（$\psi(x) = \delta(x)$）：}
+  粒子严格定域于 $x = 0$，故
+  \[
+  \boxed{\bar{x} = 0}.
+  \]
+  在动量表象中其波函数为常数 $\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}$，故动量平均值 $\bar{p}$ 在全空间积分 $\int_{-\infty}^{+\infty} p\,\dd p$ 严格无定义；按对称主值意义取 \boxed{\bar{p} = 0}。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 2.2.1}{第 2 章\quad 正文练习}
+设 $\psi_1$ 与 $\psi_2$ 是 Schrödinger 方程的两个解，证明
+\[
+\int \psi_1^*(\vec{r},t)\psi_2(\vec{r},t)\,\dd^3 x
+\]
+与时间无关。
+\end{problem}
+\begin{solution}
+假设粒子所处势场 $V(\vec{r})$ 为实函数。$\psi_1$ 与 $\psi_2$ 满足含时 Schrödinger 方程：
+\[
+\mathrm{i}\hbar\frac{\partial\psi_2}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi_2 + V\psi_2, \qquad
+-\mathrm{i}\hbar\frac{\partial\psi_1^*}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi_1^* + V\psi_1^*.
+\]
+对内积积分求时间导数：
+\begin{align*}
+\frac{\dd}{\dd t}\int \psi_1^*\psi_2\,\dd^3 x &= \int \left(\frac{\partial\psi_1^*}{\partial t}\psi_2 + \psi_1^*\frac{\partial\psi_2}{\partial t}\right)\dd^3 x \\
+&= \frac{1}{\mathrm{i}\hbar}\int \left[\psi_1^*\left(-\frac{\hbar^2}{2m}\nabla^2\psi_2 + V\psi_2\right) - \psi_2\left(-\frac{\hbar^2}{2m}\nabla^2\psi_1^* + V\psi_1^*\right)\right]\dd^3 x.
+\end{align*}
+由于 $V$ 为实函数，两项中的势能项 $\psi_1^* V\psi_2 - \psi_2 V\psi_1^* = 0$ 相互抵消，剩下
+\begin{align*}
+\frac{\dd}{\dd t}\int \psi_1^*\psi_2\,\dd^3 x &= \frac{\mathrm{i}\hbar}{2m}\int (\psi_1^*\nabla^2\psi_2 - \psi_2\nabla^2\psi_1^*)\,\dd^3 x \\
+&= \frac{\mathrm{i}\hbar}{2m}\int \nabla\cdot(\psi_1^*\nabla\psi_2 - \psi_2\nabla\psi_1^*)\,\dd^3 x \\
+&= \frac{\mathrm{i}\hbar}{2m}\oiint_{S_\infty} (\psi_1^*\nabla\psi_2 - \psi_2\nabla\psi_1^*)\cdot\dd\vec{S}.
+\end{align*}
+由束缚态波函数在无穷远处的自然边界条件（$r \to \infty$ 时 $\psi_1, \psi_2$ 足够快地趋于零），上述无穷远曲面积分为零。因此
+\[
+\boxed{\frac{\dd}{\dd t}\int \psi_1^*(\vec{r},t)\psi_2(\vec{r},t)\,\dd^3 x = 0},
+\]
+即该积分与时间无关（特例：$\psi_1 = \psi_2$ 即为概率守恒；若 $t=0$ 时两者正交，则任意时刻保持正交）。
+\end{solution}
+
+\begin{problem}{练习 2.2.2}{第 2 章\quad 正文练习}
+当势能 $V(\vec{r})$ 改变一个常量 $C$ 时，即 $V(\vec{r}) \to V(\vec{r}) + C$，粒子的能量本征波函数改变否？能量本征值改变否？
+\end{problem}
+\begin{solution}
+设原势场 $V(\vec{r})$ 下的定态 Schrödinger 方程为
+\[
+\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right]\psi(\vec{r}) = E\psi(\vec{r}).
+\]
+当 $V(\vec{r}) \to V'(\vec{r}) = V(\vec{r}) + C$ 时，新的定态 Schrödinger 方程为
+\[
+\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r}) + C\right]\psi'(\vec{r}) = E'\psi'(\vec{r}),
+\]
+移项得
+\[
+\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right]\psi'(\vec{r}) = (E' - C)\psi'(\vec{r}).
+\]
+与原方程比较，并注意到边界条件不变，立即可得：
+\[
+\boxed{\psi'(\vec{r}) = \psi(\vec{r}), \qquad E' = E + C}.
+\]
+因此：
+\begin{itemize}
+  \item \textbf{能量本征波函数不改变}（若考虑含时定态波函数，则仅多出一个整体相位因子 $\mathrm{e}^{-\mathrm{i}Ct/\hbar}$，不改变任何可观测量的概率分布或平均值）；
+  \item \textbf{能量本征值整体平移常量 $C$}（而能级差 $E_n' - E_m' = E_n - E_m$ 保持不变）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{练习 2.2.3}{第 2 章\quad 正文练习}
+设粒子势能 $V(\vec{r})$ 的极小值表示为 $V_{\min}$，证明粒子的能量本征值 $E > V_{\min}$。
+
+提示：在能量本征态下，$E = \overline{T} + \overline{V}$，$\overline{T} \geqslant 0$，$\overline{V} \geqslant V_{\min}$。
+\end{problem}
+\begin{solution}
+设 $\psi(\vec{r})$ 为能量本征值 $E$ 对应的归一化本征态波函数，即 $\int |\psi|^2\,\dd^3 x = 1$ 且满足
+\[
+\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right]\psi(\vec{r}) = E\psi(\vec{r}).
+\]
+两边左乘 $\psi^*(\vec{r})$ 并在全空间积分，得
+\[
+E = \overline{T} + \overline{V},
+\]
+其中动能和势能的平均值分别为：
+\begin{align*}
+\overline{T} &= \int \psi^*\left(-\frac{\hbar^2}{2m}\nabla^2\psi\right)\dd^3 x \\
+&= -\frac{\hbar^2}{2m}\oiint_{S_\infty}\psi^*\nabla\psi\cdot\dd\vec{S} + \frac{\hbar^2}{2m}\int |\nabla\psi|^2\,\dd^3 x \\
+&= \frac{\hbar^2}{2m}\int |\nabla\psi|^2\,\dd^3 x \geqslant 0,
+\end{align*}
+（无穷远边界项由归一化条件为零）以及
+\[
+\overline{V} = \int V(\vec{r})|\psi(\vec{r})|^2\,\dd^3 x \geqslant V_{\min}\int |\psi(\vec{r})|^2\,\dd^3 x = V_{\min}.
+\]
+由此立刻有 $E \geqslant V_{\min}$。
+
+\textbf{严格大于的证明：}假设 $E = V_{\min}$，则必同时满足 $\overline{T} = 0$ 与 $\overline{V} = V_{\min}$。
+\begin{itemize}
+  \item 由 $\overline{T} = \frac{\hbar^2}{2m}\int |\nabla\psi|^2\,\dd^3 x = 0$ 及被积函数非负连续，必有 $\nabla\psi(\vec{r}) \equiv 0$，即 $\psi(\vec{r})$ 为全空间常数。
+  \item 对于可归一化的物理束缚态（在全空间上），唯一可归一化的常数波函数是 $\psi \equiv 0$，不代表物理态。
+  \item 即使在有限区域（如箱内）允许 $\psi = \text{const} \neq 0$，若 $V(\vec{r})$ 并非处处等于 $V_{\min}$ 的常势场，则 $\overline{V} = \int V(\vec{r})|\psi|^2\,\dd^3 x > V_{\min}$。
+\end{itemize}
+因此，对于任何非平庸势阱中的粒子能量本征态，均严格成立
+\[
+\boxed{E > V_{\min}}.
+\]
+（注：对于全空间自由粒子 $V(\vec{r}) \equiv V_0$，其平面波本征态能量 $E = V_0 + \frac{p^2}{2m}$，当 $p = 0$ 时可以取到 $E = V_0$。）
+\end{solution}
+
+\begin{problem}{练习 2.2.4}{第 2 章\quad 正文练习}
+设 $\psi(\vec{r},0) = c_1\psi_{E_1}(\vec{r}) + c_2\psi_{E_2}(\vec{r})$，求 $\psi(\vec{r},t)$。讨论 $\rho(\vec{r},t)$、$\vec{j}(\vec{r},t)$ 以及它们随时间变化的周期 $\tau$。
+\end{problem}
+\begin{solution}
+每个能量本征态 $\psi_{E_k}(\vec{r})$ 随时间以因子 $\mathrm{e}^{-\mathrm{i}E_k t/\hbar}$ 演化。由 Schrödinger 方程的线性叠加原理，任意时刻 $t$ 的波函数为
+\[
+\boxed{\psi(\vec{r},t) = c_1\psi_{E_1}(\vec{r})\mathrm{e}^{-\mathrm{i}E_1 t/\hbar} + c_2\psi_{E_2}(\vec{r})\mathrm{e}^{-\mathrm{i}E_2 t/\hbar}}.
+\]
+令 Bohr 跃迁角频率为 $\omega_{21} = \frac{E_2 - E_1}{\hbar}$。
+
+\begin{enumerate}
+  \item \textbf{概率密度 $\rho(\vec{r},t)$：}
+  \begin{align*}
+  \rho(\vec{r},t) &= |\psi(\vec{r},t)|^2 \\
+  &= |c_1|^2|\psi_{E_1}(\vec{r})|^2 + |c_2|^2|\psi_{E_2}(\vec{r})|^2 + c_1^* c_2\psi_{E_1}^*(\vec{r})\psi_{E_2}(\vec{r})\mathrm{e}^{-\mathrm{i}\omega_{21}t} + c_2^* c_1\psi_{E_2}^*(\vec{r})\psi_{E_1}(\vec{r})\mathrm{e}^{\mathrm{i}\omega_{21}t} \\
+  &= |c_1|^2|\psi_{E_1}(\vec{r})|^2 + |c_2|^2|\psi_{E_2}(\vec{r})|^2 + 2\operatorname{Re}\left[c_1^* c_2\psi_{E_1}^*(\vec{r})\psi_{E_2}(\vec{r})\mathrm{e}^{-\mathrm{i}\omega_{21}t}\right].
+  \end{align*}
+  前两项为定态概率密度的非相干叠加，不随时间变化；第三项为\textbf{量子干涉项}，以角频率 $|\omega_{21}|$ 随时间做简谐振荡。
+
+  \item \textbf{概率流密度 $\vec{j}(\vec{r},t)$：}
+  利用 $\vec{j} = \frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla\psi - \psi\nabla\psi^*) = \frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)$，记 $\vec{j}_k = \frac{\hbar}{m}\operatorname{Im}(\psi_{E_k}^*\nabla\psi_{E_k})$（$k=1,2$）。代入 $\psi(\vec{r},t)$ 得
+  \begin{align*}
+  \psi^*\nabla\psi &= |c_1|^2\psi_{E_1}^*\nabla\psi_{E_1} + |c_2|^2\psi_{E_2}^*\nabla\psi_{E_2} \\
+  &\quad + c_1^* c_2\psi_{E_1}^*\nabla\psi_{E_2}\,\mathrm{e}^{-\mathrm{i}\omega_{21}t} + c_2^* c_1\psi_{E_2}^*\nabla\psi_{E_1}\,\mathrm{e}^{\mathrm{i}\omega_{21}t}.
+  \end{align*}
+  取虚部（利用 $\operatorname{Im}(z^*) = -\operatorname{Im}(z)$），得
+  \[
+  \vec{j}(\vec{r},t) = |c_1|^2\vec{j}_1(\vec{r}) + |c_2|^2\vec{j}_2(\vec{r}) + \frac{\hbar}{m}\operatorname{Im}\left\{c_1^* c_2\left[\psi_{E_1}^*(\vec{r})\nabla\psi_{E_2}(\vec{r}) - \psi_{E_2}(\vec{r})\nabla\psi_{E_1}^*(\vec{r})\right]\mathrm{e}^{-\mathrm{i}\omega_{21}t}\right\}.
+  \]
+  同样由不随时间变化的定态项与以角频率 $|\omega_{21}|$ 振荡的干涉项组成。
+
+  \item \textbf{变化周期 $\tau$：}
+  若 $E_1 = E_2$（简并态），则 $\omega_{21} = 0$，$\rho$ 与 $\vec{j}$ 均不随时间变化（仍为定态）。
+  若 $E_1 \neq E_2$ 且 $c_1, c_2 \neq 0$，则 $\rho(\vec{r},t)$ 与 $\vec{j}(\vec{r},t)$ 均以角频率 $|\omega_{21}| = \frac{|E_2 - E_1|}{\hbar}$ 做周期振荡，周期为
+  \[
+  \boxed{\tau = \frac{2\pi}{|\omega_{21}|} = \frac{2\pi\hbar}{|E_2 - E_1|} = \frac{h}{|E_2 - E_1|}}.
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 2.3.1}{第 2 章\quad 正文练习}
+平面单色波 $\psi_{\vec{p}_0}(x) = \frac{1}{\sqrt{2\pi\hbar}}\exp(\mathrm{i}p_0 x/\hbar)$ 所描述的态下，粒子具有确定的动量 $p = p_0$，量子力学中称之为动量本征态，动量本征值为 $p_0$。试在动量表象中写出此量子态。
+\end{problem}
+\begin{solution}
+一维坐标表象到动量表象的 Fourier 变换为
+\[
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\psi(x)\exp\left(-\frac{\mathrm{i}}{\hbar}px\right)\dd x.
+\]
+将 $\psi_{p_0}(x) = \frac{1}{\sqrt{2\pi\hbar}}\exp\left(\frac{\mathrm{i}}{\hbar}p_0 x\right)$ 代入得
+\[
+\varphi_{p_0}(p) = \frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty}\exp\left[\frac{\mathrm{i}}{\hbar}(p_0 - p)x\right]\dd x.
+\]
+利用 Dirac $\delta$ 函数的积分表示 $\frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty}\mathrm{e}^{\mathrm{i}(p_0-p)x/\hbar}\,\dd x = \delta(p - p_0)$，立即可得动量表象中的波函数：
+\[
+\boxed{\varphi_{p_0}(p) = \delta(p - p_0)}.
+\]
+这直观地表明：在动量表象中，动量本征值为 $p_0$ 的态严格“定域”于动量空间中的 $p = p_0$ 一点。
+\end{solution}
+
+\begin{problem}{练习 2.3.2}{第 2 章\quad 正文练习}
+$\delta$ 函数 $\psi_{x_0}(x) = \delta(x - x_0)$ 描述的是粒子具有确定位置 $x = x_0$ 的量子态，称为粒子位置（坐标）本征态，位置本征值为 $x_0$。试在动量表象中写出此量子态。
+\end{problem}
+\begin{solution}
+利用 Fourier 变换公式，将 $\psi_{x_0}(x) = \delta(x - x_0)$ 变换到动量表象：
+\[
+\varphi_{x_0}(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\delta(x - x_0)\exp\left(-\frac{\mathrm{i}}{\hbar}px\right)\dd x.
+\]
+由 Dirac $\delta$ 函数的筛选性质 $\int f(x)\delta(x - x_0)\,\dd x = f(x_0)$，立即得
+\[
+\boxed{\varphi_{x_0}(p) = \frac{1}{\sqrt{2\pi\hbar}}\exp\left(-\frac{\mathrm{i}}{\hbar}px_0\right)}.
+\]
+其模方 $|\varphi_{x_0}(p)|^2 = \frac{1}{2\pi\hbar}$ 为常数，表明位置完全确定（$\Delta x = 0$）时，粒子的动量在全动量空间均匀分布（$\Delta p = \infty$），符合不确定度关系。
+\end{solution}
+
+\begin{problem}{练习 2.3.3}{第 2 章\quad 正文练习}
+量子态在坐标表象中用 $\psi(\vec{r})$ 描述，粒子位置的平均值表示成 $\bar{\vec{r}} = \int \psi^*(\vec{r})\vec{r}\psi(\vec{r})\,\dd^3 x$。试在动量表象中计算 $\bar{\vec{r}}$。
+\end{problem}
+\begin{solution}
+三维坐标波函数与其动量表象波函数 $\varphi(\vec{p})$ 之间满足 Fourier 变换关系：
+\[
+\psi(\vec{r}) = \frac{1}{(2\pi\hbar)^{3/2}}\int \varphi(\vec{p})\mathrm{e}^{\mathrm{i}\vec{p}\cdot\vec{r}/\hbar}\,\dd^3 p, \qquad
+\psi^*(\vec{r}) = \frac{1}{(2\pi\hbar)^{3/2}}\int \varphi^*(\vec{p}')\mathrm{e}^{-\mathrm{i}\vec{p}'\cdot\vec{r}/\hbar}\,\dd^3 p'.
+\]
+注意到恒等式
+\[
+\vec{r}\,\mathrm{e}^{\mathrm{i}\vec{p}\cdot\vec{r}/\hbar} = -\mathrm{i}\hbar\nabla_{\vec{p}}\,\mathrm{e}^{\mathrm{i}\vec{p}\cdot\vec{r}/\hbar}.
+\]
+将其代入 $\bar{\vec{r}}$ 的积分中，并对 $\vec{p}$ 分部积分（利用 $|\vec{p}| \to \infty$ 时 $\varphi(\vec{p}) \to 0$ 的边界条件）：
+\begin{align*}
+\bar{\vec{r}} &= \frac{1}{(2\pi\hbar)^3}\int\dd^3 x\int\dd^3 p'\int\dd^3 p\,\varphi^*(\vec{p}')\varphi(\vec{p})\mathrm{e}^{-\mathrm{i}\vec{p}'\cdot\vec{r}/\hbar}\left(-\mathrm{i}\hbar\nabla_{\vec{p}}\,\mathrm{e}^{\mathrm{i}\vec{p}\cdot\vec{r}/\hbar}\right) \\
+&= \frac{1}{(2\pi\hbar)^3}\int\dd^3 x\int\dd^3 p'\int\dd^3 p\,\varphi^*(\vec{p}')\left[\mathrm{i}\hbar\nabla_{\vec{p}}\varphi(\vec{p})\right]\mathrm{e}^{\mathrm{i}(\vec{p}-\vec{p}')\cdot\vec{r}/\hbar} \\
+&= \int\dd^3 p'\int\dd^3 p\,\varphi^*(\vec{p}')\left[\mathrm{i}\hbar\nabla_{\vec{p}}\varphi(\vec{p})\right]\delta(\vec{p} - \vec{p}') \\
+&= \boxed{\int \varphi^*(\vec{p})\left(\mathrm{i}\hbar\nabla_{\vec{p}}\right)\varphi(\vec{p})\,\dd^3 p}.
+\end{align*}
+可见，在动量表象中位置算符表示为 $\hat{\vec{r}} = \mathrm{i}\hbar\nabla_{\vec{p}}$。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 2.1}{第 2 章\quad 课后习题}
+对于一维自由粒子，设 $\psi(x,0) = \frac{1}{(2\pi\hbar)^{1/2}}\exp(\mathrm{i}p_0 x/\hbar)$，求 $\psi(x,t)$。
+\end{problem}
+\begin{solution}
+一维自由粒子的 Hamilton 算符为
+\[
+\hat{H} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}.
+\]
+将初态波函数 $\psi(x,0)$ 代入定态作用：
+\[
+\hat{H}\psi(x,0) = -\frac{\hbar^2}{2m}\left(\frac{\mathrm{i}p_0}{\hbar}\right)^2 \psi(x,0) = \frac{p_0^2}{2m}\psi(x,0).
+\]
+因此，$\psi(x,0)$ 本身就是自由粒子的能量本征态，本征值为 $E_0 = \frac{p_0^2}{2m}$。由含时 Schrödinger 方程 $\mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \hat{H}\psi$，其时间演化只需乘以定态相位因子 $\mathrm{e}^{-\mathrm{i}E_0 t/\hbar}$：
+\[
+\psi(x,t) = \psi(x,0)\mathrm{e}^{-\mathrm{i}E_0 t/\hbar} = \boxed{\frac{1}{(2\pi\hbar)^{1/2}}\exp\left[\frac{\mathrm{i}}{\hbar}\left(p_0 x - \frac{p_0^2}{2m}t\right)\right]}.
+\]
+\textbf{检验：}直接求导可得 $\mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \frac{p_0^2}{2m}\psi = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}$，且 $t = 0$ 时还原为给定初态。
+\end{solution}
+
+\begin{problem}{习题 2.2}{第 2 章\quad 课后习题}
+对于一维自由运动粒子，设 $\psi(x,0) = \delta(x)$，求 $|\psi(x,t)|^2$。
+
+提示：利用 Fresnel 积分公式
+\[
+\int_{-\infty}^{+\infty} \cos(\xi^2)\,\dd\xi = \int_{-\infty}^{+\infty} \sin(\xi^2)\,\dd\xi = \sqrt{\frac{\pi}{2}}, \qquad \text{或} \qquad \int_{-\infty}^{+\infty} \exp(\mathrm{i}\xi^2)\,\dd\xi = \sqrt{\pi}\exp(\mathrm{i}\pi/4).
+\]
+\end{problem}
+\begin{solution}
+先将初态 $\psi(x,0) = \delta(x)$ 展开为动量本征态（平面波）的叠加：
+\[
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\delta(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x = \frac{1}{\sqrt{2\pi\hbar}}.
+\]
+对每个动量分量乘以自由演化因子 $\exp\left(-\frac{\mathrm{i}p^2 t}{2m\hbar}\right)$（$t > 0$），得到 $t$ 时刻波函数：
+\[
+\psi(x,t) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\varphi(p)\exp\left[\frac{\mathrm{i}}{\hbar}\left(px - \frac{p^2 t}{2m}\right)\right]\dd p = \frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty}\exp\left[\frac{\mathrm{i}}{\hbar}\left(px - \frac{p^2 t}{2m}\right)\right]\dd p.
+\]
+对指数部分配方：
+\[
+px - \frac{p^2 t}{2m} = -\frac{t}{2m}\left(p - \frac{mx}{t}\right)^2 + \frac{mx^2}{2t}.
+\]
+作变量代换 $\xi = \sqrt{\frac{t}{2m\hbar}}\left(p - \frac{mx}{t}\right)$，则 $\dd p = \sqrt{\frac{2m\hbar}{t}}\,\dd\xi$。利用提示中 Fresnel 积分的复共轭形式
+\[
+\int_{-\infty}^{+\infty}\mathrm{e}^{-\mathrm{i}\xi^2}\,\dd\xi = \sqrt{\pi}\,\mathrm{e}^{-\mathrm{i}\pi/4},
+\]
+得到
+\begin{align*}
+\psi(x,t) &= \frac{1}{2\pi\hbar}\exp\left(\frac{\mathrm{i}mx^2}{2\hbar t}\right)\sqrt{\frac{2m\hbar}{t}}\int_{-\infty}^{+\infty}\mathrm{e}^{-\mathrm{i}\xi^2}\,\dd\xi \\
+&= \frac{1}{2\pi\hbar}\sqrt{\frac{2\pi m\hbar}{t}}\mathrm{e}^{-\mathrm{i}\pi/4}\exp\left(\frac{\mathrm{i}mx^2}{2\hbar t}\right) \\
+&= \sqrt{\frac{m}{2\pi\hbar t}}\exp\left(\frac{\mathrm{i}mx^2}{2\hbar t} - \frac{\mathrm{i}\pi}{4}\right).
+\end{align*}
+（此即一维自由粒子传播子 $K(x, t; 0, 0)$。）取模方得到位置概率密度：
+\[
+\boxed{|\psi(x,t)|^2 = \frac{m}{2\pi\hbar t}} \qquad (t > 0).
+\]
+\textbf{物理讨论：}在 $t = 0$ 时粒子严格定域于 $x = 0$（$\Delta x = 0$），因而动量完全不确定（$\Delta p = \infty$，各动量分量等幅分布）。在任意 $t > 0$ 时，粒子瞬间扩散到全空间各处，概率密度与 $x$ 无关，且随时间按 $1/t$ 衰减（这是非相对论 Schrödinger 方程中存在任意大动量成分所致）。
+\end{solution}
+
+\begin{problem}{习题 2.3}{第 2 章\quad 课后习题}
+设一维自由粒子的初态为
+\[
+\psi(x,0) = \frac{1}{(2\pi a^2)^{1/4}}\exp\left[-\frac{(x - x_0)^2}{4a^2}\right].
+\]
+利用
+\[
+\psi(x,t) = \mathrm{e}^{-\mathrm{i}Ht/\hbar}\psi(x,0) = \sum_{n=0}^{\infty}\frac{1}{n!}\left(\frac{\mathrm{i}\hbar t}{2\mu}\right)^n \frac{\partial^{2n}}{\partial x^{2n}}\exp\left[-\frac{(x - x_0)^2}{4a^2}\right]\cdot\frac{1}{(2\pi a^2)^{1/4}} \qquad \left(H = -\frac{\hbar^2}{2\mu}\frac{\partial^2}{\partial x^2}\right)
+\]
+以及恒等式
+\[
+\frac{\partial^2}{\partial x^2}\left[\frac{1}{\sqrt{\rho}}\mathrm{e}^{-\frac{(x-x_0)^2}{4\rho}}\right] = \frac{\partial}{\partial \rho}\left[\frac{1}{\sqrt{\rho}}\mathrm{e}^{-\frac{(x-x_0)^2}{4\rho}}\right] \qquad \text{和} \qquad \mathrm{e}^{\alpha\frac{\partial}{\partial z}}f(z) = \sum_{n=0}^{\infty}\frac{\alpha^n}{n!}\frac{\partial^n}{\partial z^n}f(z) = f(z+\alpha),
+\]
+求出 $\psi(x,t)$ 和 $|\psi(x,t)|^2$，并给出波包宽度 $a(t)$。
+\end{problem}
+\begin{solution}
+定义函数 $f(\rho) = \frac{1}{\sqrt{\rho}}\exp\left[-\frac{(x - x_0)^2}{4\rho}\right]$。先验证题给恒等式：
+\begin{align*}
+\frac{\partial^2 f}{\partial x^2} &= \frac{\partial}{\partial x}\left[-\frac{x - x_0}{2\rho}f(\rho)\right] = \left[-\frac{1}{2\rho} + \frac{(x - x_0)^2}{4\rho^2}\right]f(\rho), \\
+\frac{\partial f}{\partial \rho} &= \left[-\frac{1}{2}\rho^{-3/2} + \rho^{-1/2}\frac{(x - x_0)^2}{4\rho^2}\right]\exp\left[-\frac{(x - x_0)^2}{4\rho}\right] = \left[-\frac{1}{2\rho} + \frac{(x - x_0)^2}{4\rho^2}\right]f(\rho).
+\end{align*}
+故 $\frac{\partial^2 f}{\partial x^2} = \frac{\partial f}{\partial \rho}$。反复应用 $n$ 次得 $\frac{\partial^{2n} f}{\partial x^{2n}} = \frac{\partial^n f}{\partial \rho^n}$。
+
+将初态改写为 $f(\rho)$ 在 $\rho = a^2$ 处的值：
+\[
+\psi(x,0) = \frac{\sqrt{a^2}}{(2\pi a^2)^{1/4}}f(a^2) = \left(\frac{a^2}{2\pi}\right)^{1/4}f(a^2).
+\]
+代入时间演化展开式，并利用平移算符恒等式 $\mathrm{e}^{\alpha\frac{\partial}{\partial\rho}}f(\rho) = f(\rho + \alpha)$（其中 $\alpha = \frac{\mathrm{i}\hbar t}{2\mu}$）：
+\begin{align*}
+\psi(x,t) &= \left(\frac{a^2}{2\pi}\right)^{1/4}\left.\sum_{n=0}^{\infty}\frac{1}{n!}\left(\frac{\mathrm{i}\hbar t}{2\mu}\right)^n \frac{\partial^n}{\partial\rho^n}f(\rho)\right|_{\rho = a^2} \\
+&= \left(\frac{a^2}{2\pi}\right)^{1/4}f\left(a^2 + \frac{\mathrm{i}\hbar t}{2\mu}\right) \\
+&= \boxed{\left(\frac{a^2}{2\pi}\right)^{1/4}\frac{1}{\sqrt{a^2 + \frac{\mathrm{i}\hbar t}{2\mu}}}\exp\left[-\frac{(x - x_0)^2}{4\left(a^2 + \frac{\mathrm{i}\hbar t}{2\mu}\right)}\right]}.
+\end{align*}
+下面计算概率密度 $|\psi(x,t)|^2$。注意到
+\[
+\left|a^2 + \frac{\mathrm{i}\hbar t}{2\mu}\right| = \sqrt{a^4 + \frac{\hbar^2 t^2}{4\mu^2}} = a^2\sqrt{1 + \frac{\hbar^2 t^2}{4\mu^2 a^4}},
+\]
+以及指数实部为
+\[
+\operatorname{Re}\left[-\frac{(x - x_0)^2}{4\left(a^2 + \frac{\mathrm{i}\hbar t}{2\mu}\right)}\right] = -\frac{(x - x_0)^2}{4}\cdot\frac{a^2}{a^4 + \frac{\hbar^2 t^2}{4\mu^2}} = -\frac{(x - x_0)^2}{4a^2\left(1 + \frac{\hbar^2 t^2}{4\mu^2 a^4}\right)}.
+\]
+定义波包宽度
+\[
+\boxed{a(t) = a\sqrt{1 + \frac{\hbar^2 t^2}{4\mu^2 a^4}}},
+\]
+则 $|\psi(x,t)|^2$ 可写为标准 Gauss 分布形式：
+\[
+\boxed{|\psi(x,t)|^2 = \frac{1}{\sqrt{2\pi}\,a(t)}\exp\left[-\frac{(x - x_0)^2}{2a^2(t)}\right]}.
+\]
+\textbf{检验：}全空间积分为 $\int_{-\infty}^{+\infty}|\psi(x,t)|^2\,\dd x = 1$（满足概率守恒）；$t = 0$ 时 $a(0) = a$，还原初态；波包中心停留在 $x_0$，宽度 $a(t)$ 随时间单调扩散。
+\end{solution}
+
+\begin{problem}{习题 2.4}{第 2 章\quad 课后习题}
+设一维自由粒子的初态为
+\[
+\psi(x,0) = (2\pi a^2)^{-1/4}\exp\left[\mathrm{i}k_0(x - x_0) - \left(\frac{x - x_0}{2a}\right)^2\right] \qquad (a > 0).
+\]
+求 $t > 0$ 时 $\psi(x,t)$ 及波包运动特征。
+\end{problem}
+\begin{solution}
+采用动量表象（Fourier 变换法）求解。初态对应的波矢表象波函数为
+\begin{align*}
+\varphi(k) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\psi(x,0)\mathrm{e}^{-\mathrm{i}kx}\,\dd x \\
+&= \frac{1}{\sqrt{2\pi}}(2\pi a^2)^{-1/4}\mathrm{e}^{-\mathrm{i}kx_0}\int_{-\infty}^{+\infty}\exp\left[-\frac{u^2}{4a^2} - \mathrm{i}(k - k_0)u\right]\dd u \qquad (u = x - x_0).
+\end{align*}
+利用 Gauss 积分 $\int_{-\infty}^{+\infty}\mathrm{e}^{-\alpha u^2 + \beta u}\,\dd u = \sqrt{\frac{\pi}{\alpha}}\mathrm{e}^{\beta^2/(4\alpha)}$（$\operatorname{Re}\alpha > 0$），得
+\[
+\varphi(k) = \left(\frac{2a^2}{\pi}\right)^{1/4}\mathrm{e}^{-\mathrm{i}kx_0}\exp\left[-a^2(k - k_0)^2\right].
+\]
+自由粒子每个平面波分量以 $\exp\left(-\mathrm{i}\frac{\hbar k^2}{2m}t\right)$ 演化，因此 $t > 0$ 时的波函数为
+\[
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\varphi(k)\exp\left[\mathrm{i}\left(kx - \frac{\hbar k^2 t}{2m}\right)\right]\dd k.
+\]
+令 $q = k - k_0$，并记波包群速度为 $v_0 = \frac{\hbar k_0}{m}$，则指数中的相位展开为
+\[
+kx - kx_0 - \frac{\hbar k^2 t}{2m} = k_0(x - x_0) - \frac{\hbar k_0^2 t}{2m} + q(x - x_0 - v_0 t) - \frac{\hbar q^2 t}{2m}.
+\]
+于是
+\[
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\left(\frac{2a^2}{\pi}\right)^{1/4}\exp\left[\mathrm{i}k_0(x - x_0) - \frac{\mathrm{i}\hbar k_0^2 t}{2m}\right]\int_{-\infty}^{+\infty}\exp\left[-\left(a^2 + \frac{\mathrm{i}\hbar t}{2m}\right)q^2 + \mathrm{i}(x - x_0 - v_0 t)q\right]\dd q.
+\]
+再次应用 Gauss 积分公式（此时 $\alpha = a^2 + \frac{\mathrm{i}\hbar t}{2m}$，$\operatorname{Re}\alpha = a^2 > 0$）：
+\[
+\psi(x,t) = \boxed{(2\pi a^2)^{-1/4}\frac{1}{\sqrt{1 + \frac{\mathrm{i}\hbar t}{2ma^2}}}\exp\left[\mathrm{i}k_0(x - x_0) - \frac{\mathrm{i}\hbar k_0^2 t}{2m} - \frac{(x - x_0 - v_0 t)^2}{4\left(a^2 + \frac{\mathrm{i}\hbar t}{2m}\right)}\right]},
+\]
+其中 $v_0 = \frac{\hbar k_0}{m}$。
+
+取模方得到位置概率密度：
+\[
+|\psi(x,t)|^2 = \frac{1}{\sqrt{2\pi}\,a(t)}\exp\left[-\frac{(x - x_0 - v_0 t)^2}{2a^2(t)}\right], \qquad a(t) = a\sqrt{1 + \frac{\hbar^2 t^2}{4m^2 a^4}}.
+\]
+
+\textbf{波包运动特征：}
+\begin{enumerate}
+  \item \textbf{整体匀速平移：}波包中心位置 $\bar{x}(t) = x_0 + v_0 t$ 以群速度 $v_0 = \frac{\hbar k_0}{m}$ 做匀速直线运动，与经典自由粒子一致；
+  \item \textbf{形状保持 Gauss 分布但不断扩散：}位置标准差 $\Delta x(t) = a(t) = a\sqrt{1 + \frac{\hbar^2 t^2}{4m^2 a^4}}$ 随时间增大；当 $t \gg \frac{2ma^2}{\hbar}$ 时，$a(t) \approx \frac{\hbar t}{2ma} = \frac{\Delta p}{m}t$（因为初态满足 $\Delta p = \frac{\hbar}{2a}$）。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 2.5}{第 2 章\quad 课后习题}
+设一维自由粒子的初态为 $\psi(x,0)$，证明在足够长时间之后，
+\[
+\psi(x,t) = \sqrt{\frac{m}{\hbar t}}\exp(-\mathrm{i}\pi/4)\exp(\mathrm{i}mx^2/2\hbar t)\varphi\left(\frac{mx}{\hbar t}\right),
+\]
+其中
+\[
+\varphi(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\psi(x,0)\exp(-\mathrm{i}kx)\,\dd x.
+\]
+提示：利用 $\lim_{\alpha\to\infty}\sqrt{\frac{\alpha}{\pi}}\exp(\mathrm{i}\pi/4)\exp(-\mathrm{i}\alpha x^2) = \delta(x)$。
+\end{problem}
+\begin{solution}
+由习题 2.2 的结果，一维自由粒子的传播子为
+\[
+K(x - x', t) = \sqrt{\frac{m}{2\pi\hbar t}}\exp\left(-\frac{\mathrm{i}\pi}{4}\right)\exp\left[\frac{\mathrm{i}m(x - x')^2}{2\hbar t}\right].
+\]
+任意初态 $\psi(x,0)$ 在 $t > 0$ 时的演化解为
+\begin{align*}
+\psi(x,t) &= \int_{-\infty}^{+\infty}K(x - x', t)\psi(x',0)\,\dd x' \\
+&= \sqrt{\frac{m}{2\pi\hbar t}}\mathrm{e}^{-\mathrm{i}\pi/4}\int_{-\infty}^{+\infty}\exp\left[\frac{\mathrm{i}m(x^2 - 2xx' + x'^2)}{2\hbar t}\right]\psi(x',0)\,\dd x' \\
+&= \sqrt{\frac{m}{\hbar t}}\mathrm{e}^{-\mathrm{i}\pi/4}\mathrm{e}^{\mathrm{i}mx^2/(2\hbar t)}\cdot\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\exp\left(-\mathrm{i}\frac{mx}{\hbar t}x'\right)\exp\left(\frac{\mathrm{i}mx'^2}{2\hbar t}\right)\psi(x',0)\,\dd x'.
+\end{align*}
+设初态波函数 $\psi(x',0)$ 具有有限的特征尺度 $d$（即当 $|x'| \gg d$ 时可忽略）。当演化时间 $t$ 足够长，使得
+\[
+t \gg \frac{md^2}{2\hbar}
+\]
+时，在 $\psi(x',0)$ 显著非零的区域内恒有 $\frac{mx'^2}{2\hbar t} \ll 1$，因此可以近似取 $\exp\left(\frac{\mathrm{i}mx'^2}{2\hbar t}\right) \approx 1$。代入上式即得
+\[
+\psi(x,t) \approx \sqrt{\frac{m}{\hbar t}}\mathrm{e}^{-\mathrm{i}\pi/4}\mathrm{e}^{\mathrm{i}mx^2/(2\hbar t)}\cdot\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\psi(x',0)\exp\left(-\mathrm{i}\frac{mx}{\hbar t}x'\right)\dd x',
+\]
+即
+\[
+\boxed{\psi(x,t) = \sqrt{\frac{m}{\hbar t}}\exp(-\mathrm{i}\pi/4)\exp(\mathrm{i}mx^2/2\hbar t)\varphi\left(\frac{mx}{\hbar t}\right)}.
+\]
+\textbf{物理意义：}经过足够长时间后，到达位置 $x$ 的粒子主要来自速度 $v \approx x/t$（即波矢 $k = \frac{mv}{\hbar} = \frac{mx}{\hbar t}$）的分量，因此空间概率分布 $|\psi(x,t)|^2 \dd x = \left|\varphi(k)\right|^2 \dd k$ 直接反映了初始动量分布。
+\end{solution}
+
+\begin{problem}{习题 2.6}{第 2 章\quad 课后习题}
+设粒子在势场 $V(\vec{r})$ 中运动。
+\begin{enumerate}
+  \item 证明其能量平均值为
+  \[
+  E = \int \dd^3 x\,W = \int \dd^3 x\left(\frac{\hbar^2}{2m}\nabla\psi^*\cdot\nabla\psi + \psi^* V\psi\right),
+  \]
+  $W$ 称为能量密度。
+
+  提示：利用归一化条件 $\int \psi^*\psi\,\dd^3 x = 1$ 对 $\psi$ 在 $r \to \infty$ 处的行为的限制，即 $\psi \to r^{-3/2-\epsilon}\ (\epsilon > 0)$。
+  \item 证明能量守恒公式
+  \[
+  \frac{\partial W}{\partial t} + \nabla\cdot\vec{S} = 0,
+  \]
+  其中 $\vec{S} = -\frac{\hbar^2}{2m}\left(\frac{\partial\psi^*}{\partial t}\nabla\psi + \frac{\partial\psi}{\partial t}\nabla\psi^*\right)$（能流密度）。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+假设势能 $V(\vec{r})$ 为不显含时间的实函数。
+\begin{enumerate}
+  \item \textbf{能量平均值表达式：}
+  能量平均值定义为
+  \[
+  E = \int \dd^3 x\,\psi^*\hat{H}\psi = \int \dd^3 x\,\psi^*\left(-\frac{\hbar^2}{2m}\nabla^2\psi + V\psi\right).
+  \]
+  利用矢量恒等式 $\psi^*\nabla^2\psi = \nabla\cdot(\psi^*\nabla\psi) - \nabla\psi^*\cdot\nabla\psi$ 及 Gauss 散度定理：
+  \[
+  E = -\frac{\hbar^2}{2m}\oiint_{S_\infty}\psi^*\nabla\psi\cdot\dd\vec{S} + \int \dd^3 x\left(\frac{\hbar^2}{2m}\nabla\psi^*\cdot\nabla\psi + \psi^* V\psi\right).
+  \]
+  由归一化条件，$r \to \infty$ 时 $\psi \sim r^{-3/2-\epsilon}$（$\epsilon > 0$），从而 $|\nabla\psi| \sim r^{-5/2-\epsilon}$，面积元 $|\dd\vec{S}| \sim r^2$。因此无穷远球面上的被积函数量级为
+  \[
+  |\psi^*\nabla\psi|\cdot r^2 \sim r^{-3/2-\epsilon}\cdot r^{-5/2-\epsilon}\cdot r^2 = r^{-2-2\epsilon} \xrightarrow{r\to\infty} 0.
+  \]
+  于是曲面积分为零，证得
+  \[
+  \boxed{E = \int \dd^3 x\,W = \int \dd^3 x\left(\frac{\hbar^2}{2m}\nabla\psi^*\cdot\nabla\psi + \psi^* V\psi\right)}.
+  \]
+
+  \item \textbf{能量守恒（连续性）方程：}
+  由于 $V(\vec{r})$ 不显含时间，对 $W$ 求时间偏导数：
+  \[
+  \frac{\partial W}{\partial t} = \frac{\hbar^2}{2m}\left(\nabla\frac{\partial\psi^*}{\partial t}\cdot\nabla\psi + \nabla\psi^*\cdot\nabla\frac{\partial\psi}{\partial t}\right) + V\left(\frac{\partial\psi^*}{\partial t}\psi + \psi^*\frac{\partial\psi}{\partial t}\right).
+  \]
+  利用恒等式 $\nabla f\cdot\nabla g = \nabla\cdot(f\nabla g) - f\nabla^2 g$ 分别改写前两项：
+  \begin{align*}
+  \frac{\partial W}{\partial t} &= \frac{\hbar^2}{2m}\nabla\cdot\left(\frac{\partial\psi^*}{\partial t}\nabla\psi + \frac{\partial\psi}{\partial t}\nabla\psi^*\right) \\
+  &\quad + \frac{\partial\psi^*}{\partial t}\left(-\frac{\hbar^2}{2m}\nabla^2\psi + V\psi\right) + \frac{\partial\psi}{\partial t}\left(-\frac{\hbar^2}{2m}\nabla^2\psi^* + V\psi^*\right).
+  \end{align*}
+  由含时 Schrödinger 方程及其复共轭：
+  \[
+  -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi = \mathrm{i}\hbar\frac{\partial\psi}{\partial t}, \qquad
+  -\frac{\hbar^2}{2m}\nabla^2\psi^* + V\psi^* = -\mathrm{i}\hbar\frac{\partial\psi^*}{\partial t}.
+  \]
+  代入上式，最后两项恰好抵消：
+  \[
+  \frac{\partial\psi^*}{\partial t}\left(\mathrm{i}\hbar\frac{\partial\psi}{\partial t}\right) + \frac{\partial\psi}{\partial t}\left(-\mathrm{i}\hbar\frac{\partial\psi^*}{\partial t}\right) = 0.
+  \]
+  结合能流密度 $\vec{S} = -\frac{\hbar^2}{2m}\left(\frac{\partial\psi^*}{\partial t}\nabla\psi + \frac{\partial\psi}{\partial t}\nabla\psi^*\right)$ 的定义，即证得
+  \[
+  \boxed{\frac{\partial W}{\partial t} + \nabla\cdot\vec{S} = 0}.
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 2.7}{第 2 章\quad 课后习题}
+考虑单粒子的 Schrödinger 方程
+\[
+\mathrm{i}\hbar\frac{\partial}{\partial t}\psi(\vec{r},t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\vec{r},t) + [V_1(\vec{r}) + \mathrm{i}V_2(\vec{r})]\psi(\vec{r},t),
+\]
+$V_1$ 与 $V_2$（$V_2 \neq 0$）为实函数，证明粒子的概率不守恒。求出在空间体积 $\Omega$ 中粒子概率“丧失”或“增加”的速率。
+
+提示：
+\[
+\frac{\dd}{\dd t}\iiint_{\Omega} \psi^*\psi\,\dd^3 x = -\frac{\hbar}{2\mathrm{i}m}\iint_{S} (\psi^*\nabla\psi - \psi\nabla\psi^*)\cdot\dd\vec{S} + \frac{2}{\hbar}\iiint_{\Omega} V_2\psi^*\psi\,\dd^3 x.
+\]
+\end{problem}
+\begin{solution}
+由题给 Schrödinger 方程及其复共轭，得到
+\begin{align*}
+\frac{\partial\psi}{\partial t} &= \frac{1}{\mathrm{i}\hbar}\left[-\frac{\hbar^2}{2m}\nabla^2\psi + (V_1 + \mathrm{i}V_2)\psi\right], \\
+\frac{\partial\psi^*}{\partial t} &= -\frac{1}{\mathrm{i}\hbar}\left[-\frac{\hbar^2}{2m}\nabla^2\psi^* + (V_1 - \mathrm{i}V_2)\psi^*\right].
+\end{align*}
+计算概率密度 $\rho = \psi^*\psi$ 的时间偏导数：
+\begin{align*}
+\frac{\partial\rho}{\partial t} &= \psi^*\frac{\partial\psi}{\partial t} + \psi\frac{\partial\psi^*}{\partial t} \\
+&= -\frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla^2\psi - \psi\nabla^2\psi^*) + \frac{1}{\mathrm{i}\hbar}\left[(V_1 + \mathrm{i}V_2) - (V_1 - \mathrm{i}V_2)\right]\psi^*\psi \\
+&= -\nabla\cdot\vec{j} + \frac{2}{\hbar}V_2(\vec{r})\rho,
+\end{align*}
+其中 $\vec{j} = \frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla\psi - \psi\nabla\psi^*)$ 为通常的概率流密度。
+
+对任一固定空间体积 $\Omega$（边界面为 $S$）积分，并应用 Gauss 散度定理：
+\[
+\frac{\dd}{\dd t}\iiint_\Omega \psi^*\psi\,\dd^3 x = -\frac{\hbar}{2\mathrm{i}m}\oiint_S (\psi^*\nabla\psi - \psi\nabla\psi^*)\cdot\dd\vec{S} + \frac{2}{\hbar}\iiint_\Omega V_2(\vec{r})\psi^*\psi\,\dd^3 x.
+\]
+当积分区域扩展到全空间（无穷远边界面上曲面积分为零）时，有
+\[
+\frac{\dd}{\dd t}\int \psi^*\psi\,\dd^3 x = \frac{2}{\hbar}\int V_2(\vec{r})|\psi(\vec{r},t)|^2\,\dd^3 x.
+\]
+因为 $V_2(\vec{r}) \neq 0$，右端一般不为零，故\textbf{粒子的总概率不守恒}。
+
+在空间体积 $\Omega$ 中，除通过边界面 $S$ 流入/流出的概率流项外，由虚部势引起的粒子概率变化速率为
+\[
+\boxed{\left(\frac{\dd P_\Omega}{\dd t}\right)_{\text{源/汇}} = \frac{2}{\hbar}\iiint_\Omega V_2(\vec{r})\psi^*\psi\,\dd^3 x}.
+\]
+具体而言：若 $V_2(\vec{r}) < 0$，则该速率为负，表示粒子概率不断“丧失”（对应吸收/衰变过程，如核物理光学模型）；若 $V_2(\vec{r}) > 0$，则该速率为正，表示粒子概率不断“增加”（对应粒子产生源）。
+\end{solution}
+
+\begin{problem}{习题 2.8}{第 2 章\quad 课后习题}
+证明从单粒子 Schrödinger 方程得出的粒子速度场是非旋的，即求证
+\[
+\nabla\times\vec{v} = 0,
+\]
+其中 $\vec{v} = \vec{j}/\rho$。
+\end{problem}
+\begin{solution}
+将任意单粒子波函数写成模与相位的极坐标（Madelung）形式：
+\[
+\psi(\vec{r},t) = R(\vec{r},t)\exp\left[\frac{\mathrm{i}}{\hbar}S(\vec{r},t)\right],
+\]
+其中 $R(\vec{r},t) \geqslant 0$ 与 $S(\vec{r},t)$ 均为实函数。此时概率密度为
+\[
+\rho(\vec{r},t) = |\psi(\vec{r},t)|^2 = R^2(\vec{r},t).
+\]
+计算 $\psi^*\nabla\psi$：
+\[
+\psi^*\nabla\psi = R\mathrm{e}^{-\mathrm{i}S/\hbar}\left(\nabla R + \frac{\mathrm{i}}{\hbar}R\nabla S\right)\mathrm{e}^{\mathrm{i}S/\hbar} = R\nabla R + \frac{\mathrm{i}}{\hbar}R^2\nabla S.
+\]
+代入概率流密度公式 $\vec{j} = \frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla\psi - \psi\nabla\psi^*) = \frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)$：
+\[
+\vec{j} = \frac{\hbar}{m}\cdot\frac{R^2}{\hbar}\nabla S = \frac{R^2}{m}\nabla S = \frac{\rho}{m}\nabla S.
+\]
+因此在 $\rho \neq 0$ 的区域内，粒子速度场为
+\[
+\vec{v} = \frac{\vec{j}}{\rho} = \frac{1}{m}\nabla S.
+\]
+在 $\psi \neq 0$ 且相位 $S$ 二阶连续可微的区域内，由矢量恒等式“任何标量场梯度的旋度恒为零”，立即可得
+\[
+\boxed{\nabla\times\vec{v} = \frac{1}{m}\nabla\times(\nabla S) = 0}.
+\]
+即粒子速度场是无旋（势流）场。
+
+\textbf{注：}在波函数节点（$\rho = 0$）处，相位 $S$ 可能出现奇异性；绕过节点闭合环路时，$\oint \vec{v}\cdot\dd\vec{l} = \frac{1}{m}\Delta S = \frac{nh}{m}$（$n \in \mathbb{Z}$），即量子涡旋现象。
+\end{solution}
+
+\begin{problem}{习题 2.9}{第 2 章\quad 课后习题}
+在非定域势 $V(\vec{r},\vec{r}')$ 中粒子的 Schrödinger 方程表示为
+\[
+\mathrm{i}\hbar\frac{\partial}{\partial t}\psi(\vec{r},t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\vec{r},t) + \int V(\vec{r},\vec{r}')\psi(\vec{r}',t)\,\dd^3 r'.
+\]
+求概率守恒对非定域势的要求。此时，只依赖于波函数 $\psi$ 在空间一点的值的概率流是否存在？
+\end{problem}
+\begin{solution}
+写出非定域势 Schrödinger 方程及其复共轭：
+\begin{align*}
+\mathrm{i}\hbar\frac{\partial\psi(\vec{r},t)}{\partial t} &= -\frac{\hbar^2}{2m}\nabla^2\psi(\vec{r},t) + \int V(\vec{r},\vec{r}')\psi(\vec{r}',t)\,\dd^3 r', \\
+-\mathrm{i}\hbar\frac{\partial\psi^*(\vec{r},t)}{\partial t} &= -\frac{\hbar^2}{2m}\nabla^2\psi^*(\vec{r},t) + \int V^*(\vec{r},\vec{r}')\psi^*(\vec{r}',t)\,\dd^3 r'.
+\end{align*}
+将第一式左乘 $\psi^*(\vec{r},t)$、第二式左乘 $\psi(\vec{r},t)$，两式相减后除以 $\mathrm{i}\hbar$，得到概率密度 $\rho(\vec{r},t) = \psi^*(\vec{r},t)\psi(\vec{r},t)$ 满足的方程：
+\[
+\frac{\partial\rho(\vec{r},t)}{\partial t} + \nabla\cdot\vec{j}_0(\vec{r},t) = \frac{1}{\mathrm{i}\hbar}\int \left[\psi^*(\vec{r},t)V(\vec{r},\vec{r}')\psi(\vec{r}',t) - \psi(\vec{r},t)V^*(\vec{r},\vec{r}')\psi^*(\vec{r}',t)\right]\dd^3 r',
+\]
+其中 $\vec{j}_0 = \frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla\psi - \psi\nabla\psi^*)$ 为标准局域概率流。
+
+\begin{enumerate}
+  \item \textbf{总概率守恒对非定域势的要求：}
+  将上式对 $\vec{r}$ 在全空间积分（$\int \nabla\cdot\vec{j}_0\,\dd^3 r = 0$）：
+  \[
+  \frac{\dd}{\dd t}\int \rho(\vec{r},t)\,\dd^3 r = \frac{1}{\mathrm{i}\hbar}\iint \left[\psi^*(\vec{r})V(\vec{r},\vec{r}')\psi(\vec{r}') - \psi(\vec{r})V^*(\vec{r},\vec{r}')\psi^*(\vec{r}')\right]\dd^3 r\,\dd^3 r'.
+  \]
+  在第二项中互换哑积分变量 $\vec{r} \leftrightarrow \vec{r}'$，得
+  \[
+  \frac{\dd}{\dd t}\int \rho(\vec{r},t)\,\dd^3 r = \frac{1}{\mathrm{i}\hbar}\iint \psi^*(\vec{r},t)\left[V(\vec{r},\vec{r}') - V^*(\vec{r}',\vec{r})\right]\psi(\vec{r}',t)\,\dd^3 r\,\dd^3 r'.
+  \]
+  要使总概率对\textbf{任意}波函数 $\psi$ 均守恒（$\frac{\dd}{\dd t}\int\rho\,\dd^3 r = 0$），必须要求非定域势满足厄米（Hermite）条件：
+  \[
+  \boxed{V(\vec{r},\vec{r}') = V^*(\vec{r}',\vec{r})}.
+  \]
+
+  \item \textbf{局域概率流是否存在：}
+  在局域连续性方程中，源项
+  \[
+  \frac{1}{\mathrm{i}\hbar}\int \left[\psi^*(\vec{r},t)V(\vec{r},\vec{r}')\psi(\vec{r}',t) - \psi(\vec{r},t)V^*(\vec{r},\vec{r}')\psi^*(\vec{r}',t)\right]\dd^3 r'
+  \]
+  即便在满足 $V(\vec{r},\vec{r}') = V^*(\vec{r}',\vec{r})$ 时也一般不为零（仅在全空间积分后抵消）。因此，\boxed{\text{只依赖于空间一点 }\vec{r}\text{ 处波函数值的局域概率流不存在}}；若要强行定义满足 $\frac{\partial\rho}{\partial t} + \nabla\cdot\vec{j} = 0$ 的电流，它必须包含非定域的积分贡献（依赖于波函数在其他空间点 $\vec{r}'$ 的值）。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 2.10}{第 2 章\quad 课后习题}
+设 $N$ 粒子系的 Hamilton 量为
+\[
+H = -\sum_{i=1}^{N}\frac{\hbar^2\nabla_i^2}{2m} + \sum_{i<j}^{N} V_{ij}(|\vec{r}_i - \vec{r}_j|),
+\]
+$\psi(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N,t)$ 是它的任一态函数。定义
+\[
+\rho(\vec{r},t) = \sum_{i}\rho_i(\vec{r},t), \qquad \vec{j}(\vec{r},t) = \sum_{i}\vec{j}_i(\vec{r},t),
+\]
+其中
+\begin{align*}
+\rho_1(\vec{r}_1,t) &= \int \dd^3 r_2\cdots\dd^3 r_N\,\psi^*\psi, \\
+\rho_2(\vec{r}_2,t) &= \int \dd^3 r_1\,\dd^3 r_3\cdots\dd^3 r_N\,\psi^*\psi, \quad \cdots \\
+\vec{j}_1(\vec{r}_1,t) &= \frac{\hbar}{2\mathrm{i}m}\int \dd^3 r_2\cdots\dd^3 r_N\,(\psi^*\nabla_1\psi - \psi\nabla_1\psi^*), \\
+\vec{j}_2(\vec{r}_2,t) &= \frac{\hbar}{2\mathrm{i}m}\int \dd^3 r_1\,\dd^3 r_3\cdots\dd^3 r_N\,(\psi^*\nabla_2\psi - \psi\nabla_2\psi^*), \quad \cdots
+\end{align*}
+求证：
+\[
+\frac{\partial\rho}{\partial t} + \nabla\cdot\vec{j} = 0.
+\]
+\end{problem}
+\begin{solution}
+假设两体相互作用势 $V_{ij}(|\vec{r}_i - \vec{r}_j|)$ 为实函数。$N$ 粒子系的含时 Schrödinger 方程及其复共轭为：
+\begin{align*}
+\mathrm{i}\hbar\frac{\partial\psi}{\partial t} &= -\sum_{k=1}^{N}\frac{\hbar^2}{2m}\nabla_k^2\psi + \sum_{i<j}^{N}V_{ij}\psi, \\
+-\mathrm{i}\hbar\frac{\partial\psi^*}{\partial t} &= -\sum_{k=1}^{N}\frac{\hbar^2}{2m}\nabla_k^2\psi^* + \sum_{i<j}^{N}V_{ij}\psi^*.
+\end{align*}
+第一式左乘 $\psi^*$，第二式左乘 $\psi$，相减后势能项全部抵消，除以 $\mathrm{i}\hbar$ 得 $3N$ 维构形空间中的概率连续性方程：
+\[
+\frac{\partial(\psi^*\psi)}{\partial t} = -\sum_{k=1}^{N}\nabla_k\cdot\vec{J}_k(\vec{r}_1,\cdots,\vec{r}_N,t),
+\]
+其中 $\vec{J}_k = \frac{\hbar}{2\mathrm{i}m}(\psi^*\nabla_k\psi - \psi\nabla_k\psi^*)$。
+
+现在固定指标 $i$，将上式对除 $\vec{r}_i$ 以外的所有粒子坐标 $\vec{r}_k$（$k \neq i$）在全空间积分：
+\[
+\frac{\partial\rho_i(\vec{r}_i,t)}{\partial t} = -\nabla_i\cdot\vec{j}_i(\vec{r}_i,t) - \sum_{k \neq i}\int \dd^3 r_1\cdots\widehat{\dd^3 r_i}\cdots\dd^3 r_N\,\nabla_k\cdot\vec{J}_k,
+\]
+（其中 $\widehat{\dd^3 r_i}$ 表示跳过对 $\vec{r}_i$ 的积分）。对于每个 $k \neq i$ 的项，先对 $\vec{r}_k$ 积分并应用 Gauss 散度定理：
+\[
+\int \nabla_k\cdot\vec{J}_k\,\dd^3 r_k = \oiint_{S_{k,\infty}}\vec{J}_k\cdot\dd\vec{S}_k = 0,
+\]
+因为波函数及其梯度在 $|\vec{r}_k| \to \infty$ 时足够快地趋于零。于是每个粒子分量单独满足连续性方程：
+\[
+\frac{\partial\rho_i(\vec{r}_i,t)}{\partial t} + \nabla_i\cdot\vec{j}_i(\vec{r}_i,t) = 0 \qquad (i = 1, 2, \cdots, N).
+\]
+将每个方程中的自变量统一记为 $\vec{r}$，并对 $i = 1, 2, \cdots, N$ 求和，即得
+\[
+\frac{\partial}{\partial t}\left[\sum_{i=1}^{N}\rho_i(\vec{r},t)\right] + \nabla\cdot\left[\sum_{i=1}^{N}\vec{j}_i(\vec{r},t)\right] = 0,
+\]
+即证得
+\[
+\boxed{\frac{\partial\rho(\vec{r},t)}{\partial t} + \nabla\cdot\vec{j}(\vec{r},t) = 0}.
+\]
+\end{solution}
+
+\begin{problem}{习题 2.11}{第 2 章\quad 课后习题}
+写出动量表象中的不含时间的 Schrödinger 方程（分别考虑一维和三维情形）。
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{一维情形：}
+  坐标表象中的定态 Schrödinger 方程为
+  \[
+  -\frac{\hbar^2}{2m}\frac{\dd^2\psi(x)}{\dd x^2} + V(x)\psi(x) = E\psi(x).
+  \]
+  两边乘以 $\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{-\mathrm{i}px/\hbar}$ 并对 $x$ 在 $(-\infty, +\infty)$ 上积分：
+  \begin{itemize}
+    \item 动能项（分部积分两次）：
+    \[
+    \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\left(-\frac{\hbar^2}{2m}\frac{\dd^2\psi}{\dd x^2}\right)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x = \frac{p^2}{2m}\varphi(p).
+    \]
+    \item 势能项（代入逆变换 $\psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}\varphi(p')\mathrm{e}^{\mathrm{i}p'x/\hbar}\,\dd p'$）：
+    \[
+    \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{+\infty}V(x)\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x = \int_{-\infty}^{+\infty}\left[\frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty}V(x)\mathrm{e}^{-\mathrm{i}(p-p')x/\hbar}\,\dd x\right]\varphi(p')\,\dd p'.
+    \]
+  \end{itemize}
+  因此，一维动量表象中的不含时 Schrödinger 方程（积分方程形式）为
+  \[
+  \boxed{\frac{p^2}{2m}\varphi(p) + \int_{-\infty}^{+\infty}\bar{V}(p - p')\varphi(p')\,\dd p' = E\varphi(p)},
+  \]
+  其中 $\bar{V}(q) = \frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty}V(x)\mathrm{e}^{-\mathrm{i}qx/\hbar}\,\dd x$。（若写成微分算符形式，也可写作 $\left[\frac{p^2}{2m} + V\left(\mathrm{i}\hbar\frac{\dd}{\dd p}\right)\right]\varphi(p) = E\varphi(p)$。）
+
+  \item \textbf{三维情形：}
+  坐标表象方程为 $\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right]\psi(\vec{r}) = E\psi(\vec{r})$。两边乘以 $\frac{1}{(2\pi\hbar)^{3/2}}\mathrm{e}^{-\mathrm{i}\vec{p}\cdot\vec{r}/\hbar}$ 并对全空间积分，完全同理得到
+  \[
+  \boxed{\frac{p^2}{2m}\varphi(\vec{p}) + \int \bar{V}(\vec{p} - \vec{p}')\varphi(\vec{p}')\,\dd^3 p' = E\varphi(\vec{p})},
+  \]
+  其中
+  \[
+  \bar{V}(\vec{q}) = \frac{1}{(2\pi\hbar)^3}\int V(\vec{r})\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}/\hbar}\,\dd^3 r.
+  \]
+  （其等价的算符形式为 $\left[\frac{p^2}{2m} + V(\mathrm{i}\hbar\nabla_{\vec{p}})\right]\varphi(\vec{p}) = E\varphi(\vec{p})$。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 2.12}{第 2 章\quad 课后习题}
+设粒子在对数中心势 $V(r) = V_0\ln(r/r_0)$ 中运动（$V_0, r_0 \neq 0$，常数），证明粒子的能谱与其质量无关。
+
+提示：做尺度变换，令 $r' = \sqrt{m}r$，$m$ 是粒子质量。
+\end{problem}
+\begin{solution}
+粒子在对数中心势中的定态 Schrödinger 方程为
+\[
+\left[-\frac{\hbar^2}{2m}\nabla_{\vec{r}}^2 + V_0\ln\left(\frac{r}{r_0}\right)\right]\psi(\vec{r}) = E\psi(\vec{r}).
+\]
+按提示作尺度变换 $\vec{r}' = \sqrt{m}\,\vec{r}$（即 $r' = \sqrt{m}\,r$，角度不变）。此时 Laplacian 算符及势能分别变换为
+\[
+\nabla_{\vec{r}}^2 = m\nabla_{\vec{r}'}^2, \qquad
+V_0\ln\left(\frac{r}{r_0}\right) = V_0\ln\left(\frac{r'}{\sqrt{m}\,r_0}\right) = V_0\ln\left(\frac{r'}{r_0}\right) - \frac{1}{2}V_0\ln m.
+\]
+代入原 Schrödinger 方程得
+\[
+\left[-\frac{\hbar^2}{2}\nabla_{\vec{r}'}^2 + V_0\ln\left(\frac{r'}{r_0}\right) - \frac{1}{2}V_0\ln m\right]\tilde{\psi}(\vec{r}') = E\tilde{\psi}(\vec{r}'),
+\]
+其中 $\tilde{\psi}(\vec{r}') = \psi(\vec{r}'/\sqrt{m})$。移项整理为
+\[
+\left[-\frac{\hbar^2}{2}\nabla_{\vec{r}'}^2 + V_0\ln\left(\frac{r'}{r_0}\right)\right]\tilde{\psi}(\vec{r}') = \varepsilon\,\tilde{\psi}(\vec{r}'), \qquad \varepsilon \equiv E + \frac{1}{2}V_0\ln m.
+\]
+观察到左端算符与边界条件（$r' \to 0$ 时正则，$r' \to \infty$ 时趋于零）\textbf{完全不含质量 $m$}！因此本征值 $\varepsilon_n$ 与质量 $m$ 无关，从而原体系的能量本征值为
+\[
+E_n(m) = \varepsilon_n - \frac{1}{2}V_0\ln m.
+\]
+对于任意两个能级 $n$ 与 $k$，其\textbf{能级间隔（能谱结构/跃迁频率）}为
+\[
+\boxed{\Delta E_{nk} = E_n(m) - E_k(m) = \varepsilon_n - \varepsilon_k},
+\]
+与粒子质量 $m$ 严格无关。
+
+\textbf{注：}严格来说，质量 $m$ 会使所有能级整体平移一个常数 $-\frac{1}{2}V_0\ln m$，而所有能级间隔（即实验上观测到的跃迁光谱）与质量 $m$ 无关。这一性质是高能物理中用对数势解释粲偶素（$c\bar{c}$）与底偶素（$b\bar{b}$）能级间隔几乎相同的著名结论。
+\end{solution}

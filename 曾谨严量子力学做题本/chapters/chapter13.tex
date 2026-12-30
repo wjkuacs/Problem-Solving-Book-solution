@@ -1,0 +1,824 @@
+\bookchapter{13}{散射理论}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 13.4.1}{第 13 章\quad 正文练习}
+在分波法中，当只考虑 $\mathrm{s}$ 波与 $\mathrm{p}$ 波时，试求微分散射截面 $\sigma(\theta)$，并讨论角分布有何特点。
+\end{problem}
+\begin{solution}
+分波法的散射波幅一般表示式为
+\[
+f(\theta) = \frac{1}{k}\sum_{l=0}^{\infty}(2l+1)\mathrm{e}^{\mathrm{i}\delta_l}\sin\delta_l\,P_l(\cos\theta).
+\]
+只保留 $l = 0$（$\mathrm{s}$ 波，$P_0 = 1$）和 $l = 1$（$\mathrm{p}$ 波，$P_1 = \cos\theta$）时，
+\[
+f(\theta) = \frac{1}{k}\left(\mathrm{e}^{\mathrm{i}\delta_0}\sin\delta_0 + 3\mathrm{e}^{\mathrm{i}\delta_1}\sin\delta_1\cos\theta\right).
+\]
+微分散射截面为 $\sigma(\theta) = |f(\theta)|^2$：
+\begin{align*}
+\sigma(\theta) &= \frac{1}{k^2}\left[\sin^2\delta_0 + 9\sin^2\delta_1\cos^2\theta + 3\sin\delta_0\sin\delta_1\left(\mathrm{e}^{\mathrm{i}(\delta_1 - \delta_0)} + \mathrm{e}^{-\mathrm{i}(\delta_1 - \delta_0)}\right)\cos\theta\right] \\
+&= \boxed{\frac{1}{k^2}\left[\sin^2\delta_0 + 6\sin\delta_0\sin\delta_1\cos(\delta_1 - \delta_0)\cos\theta + 9\sin^2\delta_1\cos^2\theta\right].}
+\end{align*}
+
+\textbf{角分布特点}：
+\begin{enumerate}
+  \item 纯 $\mathrm{s}$ 波项（$\sin^2\delta_0$）各向同性，与 $\theta$ 无关；
+  \item 纯 $\mathrm{p}$ 波项（$9\sin^2\delta_1\cos^2\theta$）关于 $\theta = \pi/2$ 前后对称，在 $\theta = 0, \pi$ 处取极大值，在 $\theta = \pi/2$ 处为零；
+  \item $\mathrm{s}$--$\mathrm{p}$ 干涉项正比于 $\cos\theta$，破坏了前后对称性（$\sigma(\theta) \neq \sigma(\pi - \theta)$）。当 $\sin\delta_0\sin\delta_1\cos(\delta_1 - \delta_0) > 0$ 时前向散射强于后向散射，反之则后向强于前向。但对全立体角积分时干涉项为零，总截面仍为 $\sigma_t = \frac{4\pi}{k^2}(\sin^2\delta_0 + 3\sin^2\delta_1)$。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 13.4.2}{第 13 章\quad 正文练习}
+能量为 $1\,\mathrm{keV}$ 的电子，对原子（$a \approx 10^{-8}\,\mathrm{cm}$）散射，大致要计算多少分波？
+\end{problem}
+\begin{solution}
+在分波法中，当角动量量子数 $l$ 对应的经典瞄准参数 $b \approx \frac{l}{k} > a$ 时，粒子几乎不进入势场作用区，高分波相移可以忽略。因此需要计算的最大分波数约为 $l_{\max} \approx ka$。
+
+计算 $1\,\mathrm{keV}$ 电子的波数 $k$（取 $m_e = 9.109\times 10^{-31}\,\mathrm{kg}$，$E = 10^3\,\mathrm{eV} = 1.602\times 10^{-16}\,\mathrm{J}$，$\hbar = 1.055\times 10^{-34}\,\mathrm{J\cdot s}$）：
+\[
+k = \frac{\sqrt{2m_e E}}{\hbar} = \frac{\sqrt{2\times 9.109\times 10^{-31}\times 1.602\times 10^{-16}}}{1.055\times 10^{-34}}\,\mathrm{m}^{-1} \approx 1.62\times 10^{11}\,\mathrm{m}^{-1} = 1.62\times 10^9\,\mathrm{cm}^{-1}.
+\]
+乘以原子线度 $a \approx 10^{-8}\,\mathrm{cm}$：
+\[
+ka \approx 1.62\times 10^9 \times 10^{-8} \approx 16.
+\]
+因此，大致需要计算到 $l \approx 16$，即约 \boxed{16\sim 17\text{ 个分波}}（$l = 0, 1, \cdots, 16$）。
+\end{solution}
+
+\begin{problem}{练习 13.4.3}{第 13 章\quad 正文练习}
+对于低能粒子被球方势阱的散射，验证当 $V_0 \to \infty$（无限深球方势阱）时，低能粒子的散射截面与半径为 $a$ 的刚球的散射截面相同。
+\end{problem}
+\begin{solution}
+低能（$ka \ll 1$）散射中只需考虑 $\mathrm{s}$ 波（$l = 0$）。对于球方势阱
+\[
+V(r) = \begin{cases} -V_0, & r < a, \\ 0, & r > a, \end{cases}
+\]
+径向波函数 $u(r) = rR_0(r)$ 满足：
+\begin{itemize}
+  \item $r < a$：$u(r) = A\sin(Kr)$，其中 $K = \frac{\sqrt{2\mu(E + V_0)}}{\hbar}$；
+  \item $r > a$：$u(r) = B\sin(kr + \delta_0)$，其中 $k = \frac{\sqrt{2\mu E}}{\hbar}$。
+\end{itemize}
+由 $r = a$ 处波函数及其一阶导数连续（对数导数连续），得
+\[
+K\cot(Ka) = k\cot(ka + \delta_0) \implies \tan(ka + \delta_0) = \frac{k}{K}\tan(Ka).
+\]
+当 $V_0 \to \infty$ 时，$K \to \infty$，从而 $\frac{k}{K} \to 0$。除离散共振点 $Ka = \left(n + \frac{1}{2}\right)\pi$ 外，有
+\[
+\tan(ka + \delta_0) \to 0 \implies \delta_0 = -ka\pmod{\pi}.
+\]
+此相移与半径为 $a$ 的刚球散射的 $\mathrm{s}$ 波相移完全相同。低能极限 $ka \ll 1$ 下，散射总截面为
+\[
+\boxed{\sigma_t = \frac{4\pi}{k^2}\sin^2\delta_0 \approx \frac{4\pi}{k^2}\sin^2(ka) \approx 4\pi a^2,}
+\]
+与半径为 $a$ 的刚球的低能散射截面完全一致（为经典几何截面 $\pi a^2$ 的 $4$ 倍）。
+
+\textbf{注}：若势场为排斥球方势垒（$V = +V_0 > 0$，$r < a$），则内部解为 $u(r) = A\sinh(\kappa r)$，$\kappa = \sqrt{2\mu(V_0 - E)}/\hbar$，匹配条件给出 $\tan(ka + \delta_0) = \frac{k}{\kappa}\tanh(\kappa a)$。当 $V_0 \to \infty$ 时 $\frac{k}{\kappa}\tanh(\kappa a) \to 0$ 一致成立，不存在共振奇点。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 13.1}{第 13 章\quad 课后习题}
+用 Born 一级近似，求在下列势场中的散射微分散截面：
+\begin{enumerate}
+  \item $V(r) = \begin{cases} -V_0, & r < a, \\ 0, & r > a; \end{cases}$
+  \item $V(r) = V_0\exp(-\alpha r^2)\ (\alpha > 0)$；
+  \item $V(r) = \chi\exp(-\alpha r)/r\ (\alpha > 0)$；
+  \item $V(r) = V_0\exp(-\alpha r)\ (\alpha > 0)$；
+  \item $V(r) = \alpha/r^2$。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+对中心势场 $V(r)$，Born 一级近似的散射波幅为
+\[
+f_B(\theta) = -\frac{2\mu}{\hbar^2 q}\int_0^\infty rV(r)\sin(qr)\,\dd r, \qquad q = |\vec{k} - \vec{k}_0| = 2k\sin\frac{\theta}{2},
+\]
+微分散射截面为 $\sigma(\theta) = |f_B(\theta)|^2$。
+
+\textbf{1.} 球方势阱 $V(r) = -V_0\ (r < a)$：
+\[
+\int_0^a r\sin(qr)\,\dd r = \frac{\sin(qa) - qa\cos(qa)}{q^2},
+\]
+故
+\[
+f_B(\theta) = \frac{2\mu V_0}{\hbar^2 q^3}\left[\sin(qa) - qa\cos(qa)\right], \qquad
+\boxed{\sigma(\theta) = \left(\frac{2\mu V_0 a^3}{\hbar^2}\right)^2\left[\frac{\sin(qa) - qa\cos(qa)}{(qa)^3}\right]^2.}
+\]
+
+\textbf{2.} 高斯势 $V(r) = V_0\mathrm{e}^{-\alpha r^2}\ (\alpha > 0)$：
+
+由标准高斯积分 $\int_{-\infty}^\infty \mathrm{e}^{-\alpha r^2 + \mathrm{i}qr}\,\dd r = \sqrt{\frac{\pi}{\alpha}}\mathrm{e}^{-q^2/(4\alpha)}$ 对 $q$ 求导得
+\[
+\int_0^\infty r\mathrm{e}^{-\alpha r^2}\sin(qr)\,\dd r = \frac{q\sqrt{\pi}}{4\alpha^{3/2}}\mathrm{e}^{-q^2/(4\alpha)},
+\]
+故
+\[
+f_B(\theta) = -\frac{\mu V_0\sqrt{\pi}}{2\hbar^2\alpha^{3/2}}\mathrm{e}^{-q^2/(4\alpha)}, \qquad
+\boxed{\sigma(\theta) = \frac{\pi\mu^2 V_0^2}{4\hbar^4\alpha^3}\exp\!\left(-\frac{q^2}{2\alpha}\right).}
+\]
+
+\textbf{3.} Yukawa 势 $V(r) = \frac{\chi}{r}\mathrm{e}^{-\alpha r}\ (\alpha > 0)$：
+\[
+\int_0^\infty \mathrm{e}^{-\alpha r}\sin(qr)\,\dd r = \frac{q}{q^2 + \alpha^2},
+\]
+故
+\[
+f_B(\theta) = -\frac{2\mu\chi}{\hbar^2(q^2 + \alpha^2)}, \qquad
+\boxed{\sigma(\theta) = \frac{4\mu^2\chi^2}{\hbar^4(q^2 + \alpha^2)^2}.}
+\]
+
+\textbf{4.} 指数势 $V(r) = V_0\mathrm{e}^{-\alpha r}\ (\alpha > 0)$：
+
+对第 (3) 小题的积分关于 $\alpha$ 求导：
+\[
+\int_0^\infty r\mathrm{e}^{-\alpha r}\sin(qr)\,\dd r = -\frac{\partial}{\partial\alpha}\left(\frac{q}{q^2 + \alpha^2}\right) = \frac{2\alpha q}{(q^2 + \alpha^2)^2},
+\]
+故
+\[
+f_B(\theta) = -\frac{4\mu V_0\alpha}{\hbar^2(q^2 + \alpha^2)^2}, \qquad
+\boxed{\sigma(\theta) = \frac{16\mu^2 V_0^2\alpha^2}{\hbar^4(q^2 + \alpha^2)^4}.}
+\]
+
+\textbf{5.} 平方反比势 $V(r) = \alpha/r^2$：
+
+利用 Dirichlet 积分 $\int_0^\infty \frac{\sin(qr)}{r}\,\dd r = \frac{\pi}{2}\ (q > 0)$，得
+\[
+f_B(\theta) = -\frac{\pi\mu\alpha}{\hbar^2 q} = -\frac{\pi\mu\alpha}{2\hbar^2 k\sin(\theta/2)}, \qquad
+\boxed{\sigma(\theta) = \frac{\pi^2\mu^2\alpha^2}{\hbar^4 q^2} = \frac{\pi^2\mu^2\alpha^2}{4\hbar^4 k^2\sin^2(\theta/2)}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 13.2}{第 13 章\quad 课后习题}
+证明散射波幅的 Born 二级修正表示式为
+\[
+f^{(2)}(\theta) = \left(\frac{2m}{\hbar^2}\right)^2\frac{1}{4\pi}\cdot\frac{1}{(2\pi)^3}\int\frac{V(\vec{k}-\vec{k}')V(\vec{k}'-\vec{k}_0)}{k'^2 - k^2}\,\dd^3 k',
+\]
+其中 $V(\vec{q}) = \int \exp(-\mathrm{i}\vec{q}\cdot\vec{r})V(\vec{r})\,\dd^3 r$。
+\end{problem}
+\begin{solution}
+散射波函数满足 Lippmann-Schwinger 积分方程：
+\[
+\psi(\vec{r}) = \mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}} - \frac{2m}{\hbar^2}\int G_0^+(\vec{r}, \vec{r}')V(\vec{r}')\psi(\vec{r}')\,\dd^3 r',
+\]
+其中自由粒子出射球面波 Green 函数为
+\[
+G_0^+(\vec{r}, \vec{r}') = \frac{\mathrm{e}^{\mathrm{i}k|\vec{r}-\vec{r}'|}}{4\pi|\vec{r}-\vec{r}'|} = \frac{1}{(2\pi)^3}\int\frac{\mathrm{e}^{\mathrm{i}\vec{k}'\cdot(\vec{r}-\vec{r}')}}{k'^2 - k^2 - \mathrm{i}\epsilon}\,\dd^3 k'\qquad (\epsilon \to 0^+).
+\]
+（检验：$(\nabla^2 + k^2)\mathrm{e}^{\mathrm{i}\vec{k}'\cdot\vec{r}} = (k^2 - k'^2)\mathrm{e}^{\mathrm{i}\vec{k}'\cdot\vec{r}}$，故 $(\nabla^2 + k^2)G_0^+ = -\delta(\vec{r}-\vec{r}')$。）
+
+在渐近区 $r \to \infty$，散射波幅的精确积分表示式为
+\[
+f(\theta) = -\frac{2m}{4\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r}}V(\vec{r})\psi(\vec{r})\,\dd^3 r,
+\]
+其中 $\vec{k}$ 为出射波矢（$|\vec{k}| = |\vec{k}_0| = k$）。将一级近似波函数
+\[
+\psi^{(1)}(\vec{r}) = \mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}} - \frac{2m}{\hbar^2}\int G_0^+(\vec{r}, \vec{r}')V(\vec{r}')\mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}'}\,\dd^3 r'
+\]
+代入 $f(\theta)$，抽出二级修正项：
+\[
+f^{(2)}(\theta) = \left(\frac{2m}{\hbar^2}\right)^2\frac{1}{4\pi}\iint\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r}}V(\vec{r})G_0^+(\vec{r}, \vec{r}')V(\vec{r}')\mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}'}\,\dd^3 r\,\dd^3 r'.
+\]
+将 $G_0^+$ 的傅里叶表示代入并交换积分次序：
+\begin{align*}
+f^{(2)}(\theta) &= \left(\frac{2m}{\hbar^2}\right)^2\frac{1}{4\pi}\cdot\frac{1}{(2\pi)^3}\int\frac{\dd^3 k'}{k'^2 - k^2 - \mathrm{i}\epsilon}
+\left[\int\mathrm{e}^{-\mathrm{i}(\vec{k}-\vec{k}')\cdot\vec{r}}V(\vec{r})\,\dd^3 r\right]
+\left[\int\mathrm{e}^{-\mathrm{i}(\vec{k}'-\vec{k}_0)\cdot\vec{r}'}V(\vec{r}')\,\dd^3 r'\right] \\
+&= \boxed{\left(\frac{2m}{\hbar^2}\right)^2\frac{1}{4\pi}\cdot\frac{1}{(2\pi)^3}\int\frac{V(\vec{k}-\vec{k}')V(\vec{k}'-\vec{k}_0)}{k'^2 - k^2 - \mathrm{i}\epsilon}\,\dd^3 k'.}
+\end{align*}
+\textbf{注}：分母中的 $-\mathrm{i}\epsilon\ (\epsilon \to 0^+)$ 用于确定 $k' = k$ 奇点处的积分路径，以保证散射波满足出射球面波边界条件（题干中略去了 $-\mathrm{i}\epsilon$ 的书写）。证毕。
+\end{solution}
+
+\begin{problem}{习题 13.3}{第 13 章\quad 课后习题}
+用 Born 近似处理快速电子对氢原子（处于基态）的散射，证明：
+\begin{enumerate}
+  \item 氢原子的形状因子为 $F(\theta) = \left(1 + \frac{q^2 a^2}{4}\right)^{-2}$，其中 $q = 2k\sin(\theta/2)$，$k = \sqrt{2\mu E}/\hbar$，$a = \hbar^2/\mu e^2$（Bohr 半径）；
+  \item 微分散截面为 $\sigma(\theta) = \frac{4a^2(8 + q^2 a^2)^2}{(4 + q^2 a^2)^4}$；
+  \item 总截面为 $\sigma_t = \frac{\pi a^2}{3}\frac{7k^4 a^4 + 18k^2 a^2 + 12}{(k^2 a^2 + 1)^3}$；
+  \item 在高能极限下，$\sigma_t \approx \frac{7\pi}{3k^2}$。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+入射电子与基态氢原子之间的静电相互作用势为（Gauss 单位制）
+\[
+V(\vec{r}) = -\frac{e^2}{r} + \int\frac{e^2|\psi_{100}(\vec{r}')|^2}{|\vec{r} - \vec{r}'|}\,\dd^3 r',
+\]
+其中 $\psi_{100}(r') = \frac{1}{\sqrt{\pi a^3}}\mathrm{e}^{-r'/a}$。
+
+\textbf{1. 形状因子}
+
+利用 $\int\frac{\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}}}{|\vec{r} - \vec{r}'|}\,\dd^3 r = \frac{4\pi}{q^2}\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}'}$，势场的傅里叶变换为
+\[
+V(\vec{q}) = -\frac{4\pi e^2}{q^2}\left[1 - F(\theta)\right],
+\]
+其中原子形状因子定义为
+\begin{align*}
+F(\theta) &= \int\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}'}|\psi_{100}(\vec{r}')|^2\,\dd^3 r' = \frac{1}{\pi a^3}\int\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}' - 2r'/a}\,\dd^3 r' \\
+&= \frac{4}{a^3 q}\int_0^\infty r'\mathrm{e}^{-2r'/a}\sin(qr')\,\dd r' = \frac{4}{a^3 q}\cdot\frac{2(2/a)q}{\left(q^2 + 4/a^2\right)^2} \\
+&= \boxed{\left(1 + \frac{q^2 a^2}{4}\right)^{-2}.}
+\end{align*}
+
+\textbf{2. 微分散射截面}
+
+Born 一级近似散射波幅为（利用 $a = \frac{\hbar^2}{\mu e^2}$）：
+\begin{align*}
+f_B(\theta) &= -\frac{\mu}{2\pi\hbar^2}V(\vec{q}) = \frac{2\mu e^2}{\hbar^2 q^2}\left[1 - \left(1 + \frac{q^2 a^2}{4}\right)^{-2}\right] \\
+&= \frac{2}{a q^2}\cdot\frac{\frac{1}{2}q^2 a^2 + \frac{1}{16}q^4 a^4}{\left(1 + \frac{1}{4}q^2 a^2\right)^2} = \frac{2a(8 + q^2 a^2)}{(4 + q^2 a^2)^2}.
+\end{align*}
+因此，微分散射截面为
+\[
+\boxed{\sigma(\theta) = |f_B(\theta)|^2 = \frac{4a^2(8 + q^2 a^2)^2}{(4 + q^2 a^2)^4}.}
+\]
+
+\textbf{3. 总截面}
+
+由于 $q = 2k\sin(\theta/2)$，有 $\dd\Omega = 2\pi\sin\theta\,\dd\theta = \frac{2\pi q\,\dd q}{k^2}$。引入变量 $u = \frac{q^2 a^2}{4} \in [0, k^2 a^2]$，则 $\dd u = \frac{a^2}{2}q\,\dd q$，故
+\[
+\sigma_t = \int_0^{2k}\frac{4a^2(8 + q^2 a^2)^2}{(4 + q^2 a^2)^4}\cdot\frac{2\pi q\,\dd q}{k^2} = \frac{\pi a^2}{k^2 a^2}\int_0^{k^2 a^2}\frac{(2 + u)^2}{(1 + u)^4}\,\dd u.
+\]
+再令 $v = 1 + u$，$(2 + u)^2 = (1 + v)^2 = v^2 + 2v + 1$，记 $x = k^2 a^2$：
+\begin{align*}
+\sigma_t &= \frac{\pi a^2}{x}\int_1^{1+x}\left(v^{-2} + 2v^{-3} + v^{-4}\right)\dd v = \frac{\pi a^2}{x}\left[-v^{-1} - v^{-2} - \frac{1}{3}v^{-3}\right]_1^{1+x} \\
+&= \frac{\pi a^2}{3x}\left[7 - \frac{3(1+x)^2 + 3(1+x) + 1}{(1+x)^3}\right] = \frac{\pi a^2}{3x}\cdot\frac{7x^3 + 18x^2 + 12x}{(1+x)^3} \\
+&= \boxed{\frac{\pi a^2}{3}\frac{7k^4 a^4 + 18k^2 a^2 + 12}{(k^2 a^2 + 1)^3}.}
+\end{align*}
+
+\textbf{4. 高能极限}
+
+当 $ka \gg 1$ 时，分子由 $7k^4 a^4$ 主导，分母由 $k^6 a^6$ 主导，故
+\[
+\boxed{\sigma_t \approx \frac{\pi a^2}{3}\cdot\frac{7k^4 a^4}{k^6 a^6} = \frac{7\pi}{3k^2}.}
+\]
+证毕。
+\end{solution}
+
+\begin{problem}{习题 13.4}{第 13 章\quad 课后习题}
+质量为 $\mu$ 的粒子被球壳势场 $V(r) = \gamma\delta(r-a)$ 散射，在高能散射情况下，可用 Born 近似计算其散射波幅和截面，给出计算结果。
+\end{problem}
+\begin{solution}
+将 $V(r) = \gamma\delta(r-a)$ 代入中心势的 Born 一级近似散射波幅公式（$q = 2k\sin\frac{\theta}{2}$）：
+\[
+f_B(\theta) = -\frac{2\mu}{\hbar^2 q}\int_0^\infty r\gamma\delta(r-a)\sin(qr)\,\dd r = \boxed{-\frac{2\mu\gamma a}{\hbar^2 q}\sin(qa) = -\frac{\mu\gamma a}{\hbar^2 k\sin(\theta/2)}\sin\!\left(2ka\sin\frac{\theta}{2}\right).}
+\]
+微分散射截面为
+\[
+\boxed{\sigma(\theta) = |f_B(\theta)|^2 = \frac{4\mu^2\gamma^2 a^2}{\hbar^4 q^2}\sin^2(qa) = \frac{\mu^2\gamma^2 a^2}{\hbar^4 k^2\sin^2(\theta/2)}\sin^2\!\left(2ka\sin\frac{\theta}{2}\right).}
+\]
+利用 $\dd\Omega = \frac{2\pi q\,\dd q}{k^2}$ 并令 $u = qa$，总散射截面为
+\[
+\boxed{\sigma_t = \frac{2\pi}{k^2}\int_0^{2k}\frac{4\mu^2\gamma^2 a^2}{\hbar^4 q^2}\sin^2(qa)\,q\,\dd q = \frac{8\pi\mu^2\gamma^2 a^2}{\hbar^4 k^2}\int_0^{2ka}\frac{\sin^2 u}{u}\,\dd u.}
+\]
+\end{solution}
+
+\begin{problem}{习题 13.5}{第 13 章\quad 课后习题}
+用 Born 近似法计算粒子对 $\delta$ 势 $V(r) = V_0\delta(\vec{r})$ 的散射截面。截面有何特点？并与低能粒子的散射截面及 Coulomb 势的散射截面的特点比较。
+\end{problem}
+\begin{solution}
+设粒子质量为 $\mu$。由 Born 一级近似公式：
+\[
+f_B(\theta) = -\frac{\mu}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}}V_0\delta(\vec{r})\,\dd^3 r = -\frac{\mu V_0}{2\pi\hbar^2}.
+\]
+因此，微分散射截面和总散射截面分别为
+\[
+\boxed{\sigma(\theta) = |f_B(\theta)|^2 = \frac{\mu^2 V_0^2}{4\pi^2\hbar^4}, \qquad \sigma_t = 4\pi\sigma(\theta) = \frac{\mu^2 V_0^2}{\pi\hbar^4}.}
+\]
+
+\textbf{截面特点及比较}：
+\begin{enumerate}
+  \item $\delta$ 势的 Born 截面既与散射角 $\theta$ 无关（各向同性，纯 $\mathrm{s}$ 波散射），也与入射粒子能量 $E$ 无关；
+  \item \textbf{与短程势低能散射比较}：两者完全相似，截面均各向同性且趋于常数（$\sigma_t = 4\pi a_s^2$），这是因为低能时粒子波长远大于力程，有限力程势看起来如同零力程的 $\delta$ 势；
+  \item \textbf{与 Coulomb 势散射比较}：Coulomb 散射截面 $\sigma_C(\theta) = \left(\frac{Z_1 Z_2 e^2}{4E\sin^2(\theta/2)}\right)^2$ 对角度依赖极其强烈（$\theta \to 0$ 时发散），且随能量按 $E^{-2}$ 迅速衰减。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 13.6}{第 13 章\quad 课后习题}
+质量为 $m$、自旋为 $\frac{1}{2}$、能量为 $E$ 的两个全同粒子，从相反方向入射（质心系即实验室坐标系），发生弹性散射。设粒子之间作用势为 Yukawa 势 $V(r) = \frac{\beta}{r}\exp(-\alpha r)\ (\alpha > 0)$。两个粒子均未极化。
+\begin{enumerate}
+  \item 设入射能很大（$ka \gg 1$），用 Born 近似求散射截面；
+  \item 设在 $\theta$ 和 $\pi-\theta$ 方向同时测两个出射粒子，求它们处于自旋三重态（$S=1$）的概率，以及两个粒子自旋都向上的概率。如 $E \to 0$，两个粒子自旋都向上的概率又如何？
+  \item 讨论 Born 近似对能量 $E$ 的要求。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+在质心系中，两粒子的约化质量为 $\mu = \frac{m}{2}$。因每个粒子的动能为 $E$，其动量大小为 $p = \sqrt{2mE}$，相对动量大小同样为 $p_{\text{rel}} = \mu(2v) = mv = \sqrt{2mE}$，故相对波数 $k = \frac{\sqrt{2mE}}{\hbar}$。
+
+\textbf{1. 未极化全同自旋 $1/2$ 粒子的散射截面}
+
+由习题 13.1(3)，Yukawa 势的 Born 一级近似散射波幅为（$q = 2k\sin\frac{\theta}{2}$）
+\[
+f(\theta) = -\frac{2\mu\beta}{\hbar^2(q^2 + \alpha^2)} = -\frac{m\beta}{\hbar^2\left(4k^2\sin^2\frac{\theta}{2} + \alpha^2\right)}.
+\]
+对于未极化的两个全同自旋 $1/2$ 粒子（自旋单态权重 $\frac{1}{4}$ 对应空间对称，三重态权重 $\frac{3}{4}$ 对应空间反对称）：
+\begin{align*}
+\sigma(\theta) &= \frac{1}{4}|f(\theta) + f(\pi - \theta)|^2 + \frac{3}{4}|f(\theta) - f(\pi - \theta)|^2 \\
+&= |f(\theta)|^2 + |f(\pi - \theta)|^2 - \mathrm{Re}\left[f^*(\theta)f(\pi - \theta)\right].
+\end{align*}
+代入实函数 $f(\theta)$ 及 $f(\pi - \theta) = -\frac{m\beta}{\hbar^2\left(4k^2\cos^2\frac{\theta}{2} + \alpha^2\right)}$，得
+\[
+\boxed{\sigma(\theta) = \frac{m^2\beta^2}{\hbar^4}\left[\frac{1}{\left(\alpha^2 + 4k^2\sin^2\frac{\theta}{2}\right)^2} + \frac{1}{\left(\alpha^2 + 4k^2\cos^2\frac{\theta}{2}\right)^2} - \frac{1}{\left(\alpha^2 + 4k^2\sin^2\frac{\theta}{2}\right)\left(\alpha^2 + 4k^2\cos^2\frac{\theta}{2}\right)}\right].}
+\]
+
+\textbf{2. 自旋三重态概率与自旋都向上的概率}
+
+在 $\theta$ 和 $\pi - \theta$ 方向同时测得两个出射粒子时，它们处于自旋三重态（$S = 1$）的概率为
+\[
+\boxed{P_{S=1}(\theta) = \frac{\frac{3}{4}|f(\theta) - f(\pi - \theta)|^2}{\sigma(\theta)}.}
+\]
+三重态包含 $\ket{1,+1}=\ket{\uparrow\uparrow}$、$\ket{1,0}$、$\ket{1,-1}$ 三个等概率分量，故两个粒子自旋都向上的概率为
+\[
+\boxed{P_{\uparrow\uparrow}(\theta) = \frac{1}{3}P_{S=1}(\theta) = \frac{\frac{1}{4}|f(\theta) - f(\pi - \theta)|^2}{\sigma(\theta)}.}
+\]
+当 $E \to 0$（即 $k \to 0$）时，$f(\theta)$ 与 $f(\pi - \theta)$ 均趋于同一常数 $-\frac{m\beta}{\hbar^2\alpha^2}$，从而 $f(\theta) - f(\pi - \theta) \to 0$，故
+\[
+\boxed{\lim_{E\to 0} P_{\uparrow\uparrow}(\theta) = 0.}
+\]
+这是 Pauli 不相容原理的直接结果：低能下仅 $\mathrm{s}$ 波（空间对称）参与散射，两个全同费米子不能处于自旋对称态。
+
+\textbf{3. Born 近似对能量 $E$ 的要求}
+
+对于 Yukawa 势（力程 $a = 1/\alpha$），高能（$ka \gg 1$）下 Born 近似成立的条件是
+\[
+\frac{\mu|\beta|}{\hbar^2 k} \ll 1 \implies \boxed{E \gg \frac{m\beta^2}{8\hbar^2}.}
+\]
+（若势场很弱，满足 $\frac{m|\beta|}{\hbar^2\alpha} \ll 1$，则 Born 近似在低能 $ka \ll 1$ 时也能成立。）
+\end{solution}
+
+\begin{problem}{习题 13.7}{第 13 章\quad 课后习题}
+设中性原子的电荷分布为球对称，密度 $\rho(r)$ 具有如下性质：$r \to \infty$，$\rho(r)$ 迅速趋于 $0$，且 $\int\rho(r)\,\dd^3 x = 0$，但 $\int\rho(r)r^2\,\dd^3 x = A \neq 0$（正负电荷分布不均匀）。今有质量为 $m$、荷电 $e$ 粒子沿 $z$ 轴方向入射，受到此电荷分布所产生静电场的散射。试用 Born 近似计算向前散射（$\theta=0$）的微分散截面。
+\end{problem}
+\begin{solution}
+电荷分布产生的静电势满足 $\phi(\vec{r}) = \int\frac{\rho(r')}{|\vec{r}-\vec{r}'|}\,\dd^3 x'$，入射粒子受到的相互作用势能为 $V(\vec{r}) = e\phi(\vec{r})$。
+
+利用傅里叶变换 $\int\frac{\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}}}{|\vec{r}-\vec{r}'|}\,\dd^3 x = \frac{4\pi}{q^2}\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}'}$，得
+\[
+V(\vec{q}) = \frac{4\pi e}{q^2}\int\rho(r')\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}'}\,\dd^3 x'.
+\]
+在向前散射极限 $\theta \to 0$（$q \to 0$）下，将指数函数按 $q$ 展开至二阶：
+\[
+\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}'} = 1 - \mathrm{i}\vec{q}\cdot\vec{r}' - \frac{1}{2}(\vec{q}\cdot\vec{r}')^2 + \cdots.
+\]
+利用中性条件 $\int\rho(r')\,\dd^3 x' = 0$ 与球对称性（$\int\rho(r')(\vec{q}\cdot\vec{r}')\,\dd^3 x' = 0$，$\int\rho(r')(\vec{q}\cdot\vec{r}')^2\,\dd^3 x' = \frac{q^2}{3}\int\rho(r')r'^2\,\dd^3 x' = \frac{q^2 A}{3}$），得
+\[
+V(0) = \lim_{q\to 0}\frac{4\pi e}{q^2}\left(-\frac{q^2 A}{6}\right) = -\frac{2\pi e A}{3}.
+\]
+因此，Born 一级近似的向前散射波幅与微分散射截面为
+\[
+f_B(0) = -\frac{m}{2\pi\hbar^2}V(0) = \frac{meA}{3\hbar^2}, \qquad
+\boxed{\sigma(0) = |f_B(0)|^2 = \frac{m^2 e^2 A^2}{9\hbar^4}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 13.8}{第 13 章\quad 课后习题}
+考虑中子束对双原子分子 $\mathrm{H}_2$ 的散射。中子束沿 $z$ 轴方向入射，两个氢原子核位于 $x = \pm a$ 处，中子与电子无相互作用，中子与氢原子核（即质子）之间的短程作用取为
+\[
+V(\vec{r}) = -V_0[\delta(x-a)\delta(y)\delta(z) + \delta(x+a)\delta(y)\delta(z)].
+\]
+为简单起见，不考虑反冲，试用 Born 一级近似公式计算散射波幅及微分散截面。
+\end{problem}
+\begin{solution}
+设中子质量为 $m$，入射波矢 $\vec{k}_0 = (0, 0, k)$，出射波矢 $\vec{k} = k(\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$，动量转移矢量 $\vec{q} = \vec{k} - \vec{k}_0$ 的 $x$ 分量为 $q_x = k\sin\theta\cos\varphi$。
+
+由 Born 一级近似公式：
+\begin{align*}
+f_B(\theta, \varphi) &= -\frac{m}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}}V(\vec{r})\,\dd^3 r \\
+&= \frac{mV_0}{2\pi\hbar^2}\left(\mathrm{e}^{-\mathrm{i}q_x a} + \mathrm{e}^{\mathrm{i}q_x a}\right) = \frac{mV_0}{\pi\hbar^2}\cos(q_x a).
+\end{align*}
+代入 $q_x = k\sin\theta\cos\varphi$，得散射波幅及微分散射截面：
+\[
+\boxed{f_B(\theta, \varphi) = \frac{mV_0}{\pi\hbar^2}\cos(ka\sin\theta\cos\varphi), \qquad
+\sigma(\theta, \varphi) = \frac{m^2 V_0^2}{\pi^2\hbar^4}\cos^2(ka\sin\theta\cos\varphi).}
+\]
+结果显示出类似双缝衍射的相干干涉条纹。
+\end{solution}
+
+\begin{problem}{习题 13.9}{第 13 章\quad 课后习题}
+质量为 $\mu$ 的粒子被中心势 $V(r) = \frac{\alpha}{r^2}\ (\alpha > 0)$ 散射。
+\begin{enumerate}
+  \item 求各分波的相移 $\delta_l$；
+  \item 设作用势较弱 $8\mu\alpha/\hbar^2 \ll 1$，求相移、散射波幅和截面的表达式；
+  \item 用 Born 近似计算散射波幅和截面，并与 (2) 结果比较。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{1. 各分波的精确相移}
+
+径向方程（$u_l(r) = rR_l(r)$）为
+\[
+\frac{\dd^2 u_l}{\dd r^2} + \left[k^2 - \frac{l(l+1) + \beta}{r^2}\right]u_l = 0, \qquad \beta = \frac{2\mu\alpha}{\hbar^2}.
+\]
+引入有效角动量参数 $\nu_l > 0$，使其满足 $\nu_l(\nu_l + 1) = l(l+1) + \beta$，即
+\[
+\nu_l = \sqrt{\left(l + \frac{1}{2}\right)^2 + \beta} - \frac{1}{2}.
+\]
+在 $r = 0$ 处正则的解为 $u_l(r) = kr\,j_{\nu_l}(kr)$。利用球 Bessel 函数的渐近形式，当 $r \to \infty$ 时
+\[
+u_l(r) \sim \sin\!\left(kr - \frac{\nu_l\pi}{2}\right) = \sin\!\left(kr - \frac{l\pi}{2} + \delta_l\right).
+\]
+由此得到各分波的精确相移（与能量 $k$ 无关）：
+\[
+\boxed{\delta_l = \frac{\pi}{2}(l - \nu_l) = \frac{\pi}{2}\left[\left(l + \frac{1}{2}\right) - \sqrt{\left(l + \frac{1}{2}\right)^2 + \frac{2\mu\alpha}{\hbar^2}}\right].}
+\]
+
+\textbf{2. 弱势近似（$8\mu\alpha/\hbar^2 \ll 1$）}
+
+对于一切 $l \geqslant 0$，都有 $\frac{\beta}{(l+1/2)^2} \leqslant 4\beta = \frac{8\mu\alpha}{\hbar^2} \ll 1$。将平方根展开至一阶：
+\[
+\boxed{\delta_l \approx -\frac{\pi\beta}{2(2l+1)} = -\frac{\pi\mu\alpha}{\hbar^2(2l+1)}.}
+\]
+因 $|\delta_l| \ll 1$，有 $\mathrm{e}^{\mathrm{i}\delta_l}\sin\delta_l \approx \delta_l$，代入分波展开：
+\[
+f(\theta) \approx \frac{1}{k}\sum_{l=0}^{\infty}(2l+1)\delta_l P_l(\cos\theta) = -\frac{\pi\mu\alpha}{\hbar^2 k}\sum_{l=0}^{\infty}P_l(\cos\theta).
+\]
+利用 Legendre 多项式母函数 $\sum_{l=0}^\infty t^l P_l(\cos\theta) = (1 - 2t\cos\theta + t^2)^{-1/2}$ 取极限 $t \to 1^-$，得 $\sum_{l=0}^\infty P_l(\cos\theta) = \frac{1}{2\sin(\theta/2)}$。因此，
+\[
+\boxed{f(\theta) \approx -\frac{\pi\mu\alpha}{2\hbar^2 k\sin(\theta/2)}, \qquad \sigma(\theta) \approx \frac{\pi^2\mu^2\alpha^2}{4\hbar^4 k^2\sin^2(\theta/2)}.}
+\]
+
+\textbf{3. Born 近似及比较}
+
+由习题 13.1(5)，Born 一级近似给出的结果为
+\[
+f_B(\theta) = -\frac{\pi\mu\alpha}{\hbar^2 q} = -\frac{\pi\mu\alpha}{2\hbar^2 k\sin(\theta/2)}, \qquad \sigma_B(\theta) = \frac{\pi^2\mu^2\alpha^2}{4\hbar^4 k^2\sin^2(\theta/2)}.
+\]
+这与第 (2) 问由分波法弱势近似得到的结果\textbf{完全一致}。
+\end{solution}
+
+\begin{problem}{习题 13.10}{第 13 章\quad 课后习题}
+质量为 $\mu$ 的粒子被球壳势场 $V(r) = \gamma\delta(r-a)$ 散射，求各分波的相移 $\delta_l$，并和刚球散射的结果比较。
+\end{problem}
+\begin{solution}
+在 $r \neq a$ 的区域内粒子是自由的，第 $l$ 分波的径向波函数为
+\[
+R_l(r) = \begin{cases} A_l\,j_l(kr), & r < a, \\ B_l\left[j_l(kr)\cos\delta_l - n_l(kr)\sin\delta_l\right], & r > a. \end{cases}
+\]
+在 $r = a$ 处，波函数连续：$R_l(a^+) = R_l(a^-)$；将径向方程在 $[a-\epsilon, a+\epsilon]$ 上积分并令 $\epsilon \to 0^+$，得一阶导数的跃变条件：
+\[
+R_l'(a^+) - R_l'(a^-) = g\,R_l(a), \qquad g = \frac{2\mu\gamma}{\hbar^2}.
+\]
+记 $x = ka$ 及 $f_l(x) = j_l(x)\cos\delta_l - n_l(x)\sin\delta_l$，由连续条件消去 $A_l, B_l$，得
+\[
+k\left[f_l'(x) - \frac{j_l'(x)}{j_l(x)}f_l(x)\right] = g\,f_l(x).
+\]
+利用球 Bessel 函数的 Wronskian 行列式 $j_l(x)n_l'(x) - j_l'(x)n_l(x) = \frac{1}{x^2}$，上式左侧化为
+\[
+-\frac{k\sin\delta_l}{x^2 j_l(x)} = g\left[j_l(x)\cos\delta_l - n_l(x)\sin\delta_l\right].
+\]
+整理求解 $\tan\delta_l$，得各分波的相移公式：
+\[
+\boxed{\tan\delta_l = -\frac{gka^2\,j_l^2(ka)}{1 - gka^2\,j_l(ka)n_l(ka)}, \qquad g = \frac{2\mu\gamma}{\hbar^2}.}
+\]
+
+\textbf{与刚球散射的比较}：当排斥强度 $\gamma \to +\infty$（即 $g \to +\infty$）时，上式退化为
+\[
+\tan\delta_l \to \frac{j_l(ka)}{n_l(ka)},
+\]
+这正是半径为 $a$ 的刚球散射的精确相移公式（因为 $\gamma \to +\infty$ 意味着 $r=a$ 处形成不可穿透的刚性球壳边界 $R_l(a) = 0$）。而在弱排斥极限 $g \to 0^+$ 下，$\tan\delta_l \approx -gka^2 j_l^2(ka) < 0$，相移为负。
+\end{solution}
+
+\begin{problem}{习题 13.11}{第 13 章\quad 课后习题}
+粒子被势场 $V(r) = \alpha/r^4\ (\alpha > 0)$ 散射，求低能极限下（只考虑 $\mathrm{s}$ 波）散射的散射长度、相移、散射波幅和截面。
+
+提示：引进无量纲变量 $\xi = \hbar r/\sqrt{2\mu\alpha}$。
+\end{problem}
+\begin{solution}
+在低能极限 $k \to 0$ 下，零能 $\mathrm{s}$ 波径向方程（$u(r) = rR_0(r)$）为
+\[
+\frac{\dd^2 u}{\dd r^2} - \frac{2\mu\alpha}{\hbar^2 r^4}u = 0.
+\]
+记特征长度 $b = \frac{\sqrt{2\mu\alpha}}{\hbar}$，按提示引进无量纲变量 $\xi = \frac{r}{b}$，方程化为
+\[
+\frac{\dd^2 u}{\dd \xi^2} - \frac{1}{\xi^4}u = 0.
+\]
+再作变换 $\eta = \frac{1}{\xi}$，$u(\xi) = \xi\,v(\eta)$，计算二阶导数：
+\[
+\frac{\dd u}{\dd\xi} = v - \frac{1}{\xi}v'(\eta), \qquad \frac{\dd^2 u}{\dd\xi^2} = \frac{1}{\xi^3}v''(\eta).
+\]
+代入原方程得 $v''(\eta) - v(\eta) = 0$，通解为 $v(\eta) = c_1\mathrm{e}^\eta + c_2\mathrm{e}^{-\eta}$，即
+\[
+u(\xi) = \xi\left(c_1\mathrm{e}^{1/\xi} + c_2\mathrm{e}^{-1/\xi}\right).
+\]
+由原点 $r \to 0$（$\xi \to 0^+$）处波函数的正则性（$u(0) = 0$），必有 $c_1 = 0$，故
+\[
+u(r) = c_2\xi\,\mathrm{e}^{-1/\xi}.
+\]
+考察远区渐近行为（$r \to \infty$，即 $\xi \gg 1$）：
+\[
+u(r) = c_2\xi\left(1 - \frac{1}{\xi} + O(\xi^{-2})\right) \sim \frac{c_2}{b}(r - b).
+\]
+与零能 $\mathrm{s}$ 波渐近形式 $u(r) \propto \sin(kr + \delta_0) \approx k(r - a_s)$ 对比，立即得到：
+\begin{itemize}
+  \item 散射长度：$\boxed{a_s = b = \frac{\sqrt{2\mu\alpha}}{\hbar}}$；
+  \item $\mathrm{s}$ 波相移：$\boxed{\delta_0 \approx -ka_s = -\frac{k\sqrt{2\mu\alpha}}{\hbar}}$；
+  \item 散射波幅：$\boxed{f(\theta) \approx -a_s = -\frac{\sqrt{2\mu\alpha}}{\hbar}}$；
+  \item 散射总截面：$\boxed{\sigma_t = 4\pi a_s^2 = \frac{8\pi\mu\alpha}{\hbar^2}}$。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 13.12}{第 13 章\quad 课后习题}
+粒子被势场 $V(r) = -\frac{\hbar^2}{\mu}\left[\frac{\lambda}{\cosh(\lambda r)}\right]^2$ 散射，求低能散射（只考虑 $\mathrm{s}$ 波）的截面。
+\end{problem}
+\begin{solution}
+$\mathrm{s}$ 波径向方程（$u(r) = rR_0(r)$，$k = \sqrt{2\mu E}/\hbar$）为
+\[
+\frac{\dd^2 u}{\dd r^2} + \left[k^2 + \frac{2\lambda^2}{\cosh^2(\lambda r)}\right]u = 0.
+\]
+该方程（P\"oschl-Teller 势）有如下两个线性无关的精确解：
+\[
+u_\pm(r) = \left[\pm\mathrm{i}k - \lambda\tanh(\lambda r)\right]\mathrm{e}^{\pm\mathrm{i}kr}.
+\]
+（验证：对 $u_+$ 求二阶导数得 $u_+'' = -(k^2 + 2\lambda^2\mathrm{sech}^2(\lambda r))u_+$。）
+
+由原点条件 $u(0) = 0$，注意到 $u_+(0) = \mathrm{i}k$、$u_-(0) = -\mathrm{i}k$，故正则解取等权叠加：
+\[
+u(r) = C\left[u_+(r) + u_-(r)\right] = -2C\left[k\sin(kr) + \lambda\tanh(\lambda r)\cos(kr)\right].
+\]
+当 $r \to +\infty$ 时，$\tanh(\lambda r) \to 1$，因此
+\[
+u(r) \sim -2C\left[k\sin(kr) + \lambda\cos(kr)\right] = -2C\sqrt{k^2 + \lambda^2}\,\sin(kr + \delta_0),
+\]
+其中 $\mathrm{s}$ 波相移满足
+\[
+\tan\delta_0 = \frac{\lambda}{k} \implies \sin^2\delta_0 = \frac{\lambda^2}{k^2 + \lambda^2}.
+\]
+因此，$\mathrm{s}$ 波散射截面为
+\[
+\boxed{\sigma_0 = \frac{4\pi}{k^2}\sin^2\delta_0 = \frac{4\pi\lambda^2}{k^2(k^2 + \lambda^2)}.}
+\]
+
+\textbf{物理讨论}：当 $k \to 0$ 时，$\delta_0 \to \frac{\pi}{2}$，$\sigma_0 \approx \frac{4\pi}{k^2} \to \infty$（达到么正极限）。这是由于该势阱恰好在零能 $E = 0$ 处存在一个半束缚态（零能共振），对应散射长度 $a_s = \infty$。
+\end{solution}
+
+\begin{problem}{习题 13.13}{第 13 章\quad 课后习题}
+计及 $\mathrm{s}$ 波、$\mathrm{p}$ 波及 $\mathrm{d}$ 波情况下，给出截面与散射角 $\theta$ 的依赖关系的一般表示式。
+\end{problem}
+\begin{solution}
+计及 $l = 0, 1, 2$ 三个分波时，散射波幅为
+\[
+f(\theta) = a_0 P_0(\cos\theta) + a_1 P_1(\cos\theta) + a_2 P_2(\cos\theta), \qquad a_l = \frac{2l+1}{k}\mathrm{e}^{\mathrm{i}\delta_l}\sin\delta_l.
+\]
+代入 $P_0(x) = 1$，$P_1(x) = x$，$P_2(x) = \frac{1}{2}(3x^2 - 1)$（其中 $x = \cos\theta$），展开 $\sigma(\theta) = |f(\theta)|^2$：
+\[
+\sigma(\theta) = |a_0|^2 + |a_1|^2 P_1^2 + |a_2|^2 P_2^2 + 2\mathrm{Re}(a_0^* a_1)P_1 + 2\mathrm{Re}(a_0^* a_2)P_2 + 2\mathrm{Re}(a_1^* a_2)P_1 P_2.
+\]
+按 $\cos\theta$ 的幂次合并同类项，得一般表示式：
+\[
+\boxed{\sigma(\theta) = A_0 + A_1\cos\theta + A_2\cos^2\theta + A_3\cos^3\theta + A_4\cos^4\theta,}
+\]
+其中各项系数为（记 $s_l = \sin\delta_l$）：
+\begin{align*}
+A_0 &= \frac{1}{k^2}\left[s_0^2 + \frac{25}{4}s_2^2 - 5s_0 s_2\cos(\delta_2 - \delta_0)\right], \\
+A_1 &= \frac{1}{k^2}\left[6s_0 s_1\cos(\delta_1 - \delta_0) - 15s_1 s_2\cos(\delta_2 - \delta_1)\right], \\
+A_2 &= \frac{1}{k^2}\left[9s_1^2 - \frac{75}{2}s_2^2 + 15s_0 s_2\cos(\delta_2 - \delta_0)\right], \\
+A_3 &= \frac{45}{k^2}\,s_1 s_2\cos(\delta_2 - \delta_1), \\
+A_4 &= \frac{225}{4k^2}\,s_2^2.
+\end{align*}
+\end{solution}
+
+\begin{problem}{习题 13.14}{第 13 章\quad 课后习题}
+求中子--中子低能（$E \to 0$）$\mathrm{s}$ 波的散射截面。设中子--中子作用势为
+\[
+V = \begin{cases} \vec{\sigma}_1\cdot\vec{\sigma}_2 V_0, & r < a\ (V_0 > 0), \\ 0, & r > a. \end{cases}
+\]
+设入射中子及靶中子均未极化。
+\end{problem}
+\begin{solution}
+两个中子是全同自旋 $1/2$ 费米子，总波函数必须反对称。在低能 $\mathrm{s}$ 波（$l = 0$）散射中，空间波函数是对称的，因此由 Pauli 不相容原理，\textbf{只有自旋反对称的单态（$S = 0$）允许发生 $\mathrm{s}$ 波散射}，自旋三重态（$S = 1$）对 $\mathrm{s}$ 波散射无贡献。
+
+利用 $\vec{\sigma}_1\cdot\vec{\sigma}_2 = 2S(S+1) - 3$，在单态 $S = 0$ 下 $\vec{\sigma}_1\cdot\vec{\sigma}_2 = -3$，故相互作用为深 $3V_0$ 的球方势阱：
+\[
+V_s(r) = \begin{cases} -3V_0, & r < a, \\ 0, & r > a. \end{cases}
+\]
+两中子的约化质量为 $\mu = \frac{m_n}{2}$，定义波数 $\kappa = \frac{\sqrt{2\mu(3V_0)}}{\hbar} = \frac{\sqrt{3m_n V_0}}{\hbar}$。零能 $\mathrm{s}$ 波径向方程的解为
+\[
+u(r) = \begin{cases} A\sin(\kappa r), & r < a, \\ B(r - a_s), & r > a. \end{cases}
+\]
+在 $r = a$ 处匹配对数导数：
+\[
+\kappa\cot(\kappa a) = \frac{1}{a - a_s} \implies a_s = a\left[1 - \frac{\tan(\kappa a)}{\kappa a}\right].
+\]
+对于未极化的两个全同中子，单态的统计权重为 $\frac{1}{4}$。在质心系中，全同粒子的单态散射截面因交换干涉增强为 $|f_s(\theta) + f_s(\pi-\theta)|^2 = 4|f_s|^2 = 4a_s^2$，故未极化微分散射截面为
+\[
+\sigma(\theta) = \frac{1}{4}\cdot 4a_s^2 = a_s^2.
+\]
+对全立体角积分，得低能 $\mathrm{s}$ 波散射总截面（质心系）：
+\[
+\boxed{\sigma_t = 4\pi a_s^2 = 4\pi a^2\left[1 - \frac{\tan(\kappa a)}{\kappa a}\right]^2, \qquad \kappa = \frac{\sqrt{3m_n V_0}}{\hbar}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 13.15}{第 13 章\quad 课后习题}
+慢中子对氢分子散射。设散射波幅近似等于中子被两个质子散射的波幅之和，即散射波幅算符可表示成
+\[
+f = \frac{f_1 + 3f_3}{2} + \frac{f_3 - f_1}{4}\big[\vec{\sigma}_n\cdot(\vec{\sigma}_{p1} + \vec{\sigma}_{p2})\big].
+\]
+令 $\vec{S} = \frac{1}{2}(\vec{\sigma}_{p1} + \vec{\sigma}_{p2})$（取 $\hbar = 1$），表示两个质子总自旋。
+\begin{enumerate}
+  \item 证明 $(\vec{\sigma}_n\cdot\vec{S})^2 = \vec{S}^2 - \vec{\sigma}_n\cdot\vec{S}$；
+  \item 证明 $\hat{f} = \frac{1}{4}[(3f_3+f_1)^2 + (5f_3^2-3f_1^2-2f_1 f_3)(\vec{\sigma}_n\cdot\vec{S}) + (f_3-f_1)^2\vec{S}^2]$；
+  \item 对于正氢分子（$S=1$），总截面 $\sigma_{\text{正}} = \pi(11f_3^2 + 3f_1^2 + 2f_3 f_1)$。对于仲氢分子（$S=0$），$\sigma_{\text{仲}} = \pi(3f_3 + f_1)^2$。从而证明 $\sigma_{\text{正}}/\sigma_{\text{仲}} = 1 + \frac{2(f_3 - f_1)^2}{(3f_3 + f_1)^2}$；
+  \item 常温下，氢气中约 $\frac{3}{4}$ 为正氢，$\frac{1}{4}$ 为仲氢，求总截面平均值。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{1. 证明 $(\vec{\sigma}_n\cdot\vec{S})^2 = \vec{S}^2 - \vec{\sigma}_n\cdot\vec{S}$}
+
+因为中子自旋 $\vec{\sigma}_n$ 与质子总自旋 $\vec{S}$ 对易，利用 Pauli 矩阵恒等式 $(\vec{\sigma}_n\cdot\vec{A})(\vec{\sigma}_n\cdot\vec{B}) = \vec{A}\cdot\vec{B} + \mathrm{i}\vec{\sigma}_n\cdot(\vec{A}\times\vec{B})$，并注意到总自旋满足对易关系 $\vec{S}\times\vec{S} = \mathrm{i}\vec{S}$（$\hbar = 1$），即得
+\[
+(\vec{\sigma}_n\cdot\vec{S})^2 = \vec{S}^2 + \mathrm{i}\vec{\sigma}_n\cdot(\vec{S}\times\vec{S}) = \vec{S}^2 + \mathrm{i}\vec{\sigma}_n\cdot(\mathrm{i}\vec{S}) = \vec{S}^2 - \vec{\sigma}_n\cdot\vec{S}.
+\]
+
+\textbf{2. 证明 $f^2$ 的表示式（题干记作 $\hat{f}$）}
+
+用 $\vec{S} = \frac{1}{2}(\vec{\sigma}_{p1} + \vec{\sigma}_{p2})$ 重写散射波幅算符：
+\[
+f = \frac{3f_3 + f_1}{2} + \frac{f_3 - f_1}{2}\,(\vec{\sigma}_n\cdot\vec{S}).
+\]
+对慢中子，$f_1, f_3$ 可视为实数。将其平方并代入第 (1) 问的恒等式：
+\begin{align*}
+f^2 &= \frac{(3f_3 + f_1)^2}{4} + \frac{(3f_3 + f_1)(f_3 - f_1)}{2}\,(\vec{\sigma}_n\cdot\vec{S}) + \frac{(f_3 - f_1)^2}{4}\left(\vec{S}^2 - \vec{\sigma}_n\cdot\vec{S}\right) \\
+&= \frac{1}{4}\left[(3f_3 + f_1)^2 + (f_3 - f_1)(5f_3 + 3f_1)(\vec{\sigma}_n\cdot\vec{S}) + (f_3 - f_1)^2\vec{S}^2\right] \\
+&= \frac{1}{4}\left[(3f_3 + f_1)^2 + (5f_3^2 - 3f_1^2 - 2f_1 f_3)(\vec{\sigma}_n\cdot\vec{S}) + (f_3 - f_1)^2\vec{S}^2\right].
+\end{align*}
+证毕。
+
+\textbf{3. 正氢与仲氢的总截面及比值}
+
+对于未极化中子束，自旋平均值 $\avg{\vec{\sigma}_n} = 0$，故 $\avg{\vec{\sigma}_n\cdot\vec{S}} = 0$。由于慢中子散射各向同性，总截面为 $\sigma = 4\pi\avg{f^2}$：
+\begin{itemize}
+  \item 正氢分子（$S = 1$，$\vec{S}^2 = S(S+1) = 2$）：
+  \[
+  \sigma_{\text{正}} = \pi\left[(3f_3 + f_1)^2 + 2(f_3 - f_1)^2\right] = \pi\left(11f_3^2 + 3f_1^2 + 2f_3 f_1\right);
+  \]
+  \item 仲氢分子（$S = 0$，$\vec{S}^2 = 0$）：
+  \[
+  \sigma_{\text{仲}} = \pi(3f_3 + f_1)^2.
+  \]
+\end{itemize}
+两者之比为
+\[
+\boxed{\frac{\sigma_{\text{正}}}{\sigma_{\text{仲}}} = \frac{(3f_3 + f_1)^2 + 2(f_3 - f_1)^2}{(3f_3 + f_1)^2} = 1 + \frac{2(f_3 - f_1)^2}{(3f_3 + f_1)^2}.}
+\]
+
+\textbf{4. 常温下氢气的总截面平均值}
+
+按 $\frac{3}{4}$ 正氢、$\frac{1}{4}$ 仲氢加权平均：
+\begin{align*}
+\bar{\sigma} &= \frac{3}{4}\sigma_{\text{正}} + \frac{1}{4}\sigma_{\text{仲}} = \pi\left[(3f_3 + f_1)^2 + \frac{3}{2}(f_3 - f_1)^2\right] \\
+&= \boxed{\frac{\pi}{2}\left(21f_3^2 + 5f_1^2 + 6f_1 f_3\right).}
+\end{align*}
+\end{solution}
+
+\begin{problem}{习题 13.16}{第 13 章\quad 课后习题}
+质量为 $m$ 的粒子被一个很重的靶粒子散射，两粒子的自旋均为 $1/2$。设相互作用势为 $V = A\vec{s}_1\cdot\vec{s}_2\delta(\vec{r})$，$\vec{r} = \vec{r}_1 - \vec{r}_2$，$A$ 是很小的常量，因此可以用 Born 一级近似来处理。设入射粒子的自旋“向上”，靶粒子的自旋取向为无规分布，求散射总截面以及散射后粒子自旋仍然保持“向上”的概率。
+\end{problem}
+\begin{solution}
+因靶粒子很重，约化质量 $\mu \approx m$。在 Born 一级近似下，散射波幅算符为
+\[
+\hat{f} = -\frac{m}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\vec{q}\cdot\vec{r}}A(\vec{s}_1\cdot\vec{s}_2)\delta(\vec{r})\,\dd^3 r = -\frac{mA}{2\pi\hbar^2}\,\vec{s}_1\cdot\vec{s}_2.
+\]
+利用升降算符展开 $\vec{s}_1\cdot\vec{s}_2 = s_{1z}s_{2z} + \frac{1}{2}(s_{1+}s_{2-} + s_{1-}s_{2+})$。入射粒子自旋向上（$\ket{\uparrow}_1$），无规靶粒子的自旋态为 $\ket{\uparrow}_2$ 与 $\ket{\downarrow}_2$ 等概率（各 $\frac{1}{2}$）非相干混合：
+
+\begin{enumerate}
+  \item \textbf{初态 $\ket{\uparrow\uparrow}$（概率 $\frac{1}{2}$）}：
+  \[
+  \hat{f}\ket{\uparrow\uparrow} = -\frac{mA}{2\pi\hbar^2}\left(\frac{\hbar^2}{4}\right)\ket{\uparrow\uparrow} = -\frac{mA}{8\pi}\ket{\uparrow\uparrow}.
+  \]
+  散射后入射粒子仍保持自旋向上，对应总截面为
+  \[
+  \sigma_1 = 4\pi\left(\frac{mA}{8\pi}\right)^2 = \frac{m^2 A^2}{16\pi}.
+  \]
+  \item \textbf{初态 $\ket{\uparrow\downarrow}$（概率 $\frac{1}{2}$）}：
+  \[
+  \hat{f}\ket{\uparrow\downarrow} = -\frac{mA}{2\pi\hbar^2}\left(-\frac{\hbar^2}{4}\ket{\uparrow\downarrow} + \frac{\hbar^2}{2}\ket{\downarrow\uparrow}\right) = \frac{mA}{8\pi}\ket{\uparrow\downarrow} - \frac{mA}{4\pi}\ket{\downarrow\uparrow}.
+  \]
+  入射粒子保持自旋向上（$\ket{\uparrow\downarrow}$）和反转为向下（$\ket{\downarrow\uparrow}$）的截面分别为
+  \[
+  \sigma_{2,\uparrow} = 4\pi\left(\frac{mA}{8\pi}\right)^2 = \frac{m^2 A^2}{16\pi}, \qquad
+  \sigma_{2,\downarrow} = 4\pi\left(\frac{mA}{4\pi}\right)^2 = \frac{m^2 A^2}{4\pi}.
+  \]
+\end{enumerate}
+对两种初态按概率 $\frac{1}{2}$ 求平均，得自旋保持向上、自旋反转及散射总截面：
+\begin{align*}
+\sigma_{\uparrow} &= \frac{1}{2}\sigma_1 + \frac{1}{2}\sigma_{2,\uparrow} = \frac{m^2 A^2}{16\pi}, \\
+\sigma_{\downarrow} &= \frac{1}{2}\sigma_{2,\downarrow} = \frac{m^2 A^2}{8\pi}, \\
+\sigma_{\text{tot}} &= \sigma_{\uparrow} + \sigma_{\downarrow} = \boxed{\frac{3m^2 A^2}{16\pi}.}
+\end{align*}
+因此，散射后粒子自旋仍然保持“向上”的概率为
+\[
+\boxed{P_{\uparrow} = \frac{\sigma_{\uparrow}}{\sigma_{\text{tot}}} = \frac{1}{3}.}
+\]
+（检验：利用三重态与单态权重 $\sigma_{\text{tot}} = 4\pi\left(\frac{mA}{2\pi}\right)^2\left[\frac{3}{4}\left(\frac{1}{4}\right)^2 + \frac{1}{4}\left(-\frac{3}{4}\right)^2\right] = \frac{3m^2 A^2}{16\pi}$，完全一致。）
+\end{solution}
+
+\begin{problem}{习题 13.17}{第 13 章\quad 课后习题}
+考虑 $\mathrm{np}$ 低能 $\mathrm{s}$ 波散射，相移与自旋态有关。三重态和单态下的 $\mathrm{s}$ 波相移分别记为 $\delta_t$ 和 $\delta_s$。设入射中子自旋指向前进方向（$z$ 轴），靶质子则未极化。试求：
+\begin{enumerate}
+  \item 中子自旋取向不变的散射截面；
+  \item 中子自旋反向的散射截面；
+  \item 总截面。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+记三重态（$S = 1$）和单态（$S = 0$）下的 $\mathrm{s}$ 波散射波幅分别为
+\[
+f_t = \frac{1}{k}\mathrm{e}^{\mathrm{i}\delta_t}\sin\delta_t, \qquad f_s = \frac{1}{k}\mathrm{e}^{\mathrm{i}\delta_s}\sin\delta_s.
+\]
+入射中子处于 $\ket{\uparrow_n}$，未极化的靶质子处于 $\ket{\uparrow_p}$ 与 $\ket{\downarrow_p}$ 等概率（各 $\frac{1}{2}$）的混合态：
+
+\begin{itemize}
+  \item \textbf{初态 $\ket{\uparrow_n\uparrow_p} = \ket{1, +1}$}（概率 $\frac{1}{2}$）：为纯三重态，散射后波幅为 $f_t\ket{\uparrow_n\uparrow_p}$，中子自旋保持不变。
+  \item \textbf{初态 $\ket{\uparrow_n\downarrow_p} = \frac{1}{\sqrt{2}}(\ket{1, 0} + \ket{0, 0})$}（概率 $\frac{1}{2}$）：散射后自旋态波幅为
+  \begin{align*}
+  \frac{1}{\sqrt{2}}\left(f_t\ket{1, 0} + f_s\ket{0, 0}\right) &= \frac{f_t}{2}\left(\ket{\uparrow_n\downarrow_p} + \ket{\downarrow_n\uparrow_p}\right) + \frac{f_s}{2}\left(\ket{\uparrow_n\downarrow_p} - \ket{\downarrow_n\uparrow_p}\right) \\
+  &= \frac{f_t + f_s}{2}\ket{\uparrow_n\downarrow_p} + \frac{f_t - f_s}{2}\ket{\downarrow_n\uparrow_p}.
+  \end{align*}
+\end{itemize}
+
+因 $\mathrm{s}$ 波各向同性，总截面为 $\sigma = 4\pi|f|^2$。
+
+\textbf{1. 中子自旋取向不变的散射截面}
+\begin{align*}
+\sigma_{\uparrow} &= 4\pi\left(\frac{1}{2}|f_t|^2 + \frac{1}{2}\left|\frac{f_t + f_s}{2}\right|^2\right) = \frac{\pi}{2}\left[5|f_t|^2 + |f_s|^2 + 2\mathrm{Re}(f_t^* f_s)\right] \\
+&= \boxed{\frac{\pi}{2k^2}\left[5\sin^2\delta_t + \sin^2\delta_s + 2\sin\delta_t\sin\delta_s\cos(\delta_t - \delta_s)\right].}
+\end{align*}
+
+\textbf{2. 中子自旋反向的散射截面}
+
+利用 $f_t - f_s = \frac{1}{2\mathrm{i}k}(\mathrm{e}^{2\mathrm{i}\delta_t} - \mathrm{e}^{2\mathrm{i}\delta_s}) = \frac{1}{k}\mathrm{e}^{\mathrm{i}(\delta_t + \delta_s)}\sin(\delta_t - \delta_s)$，得
+\[
+\sigma_{\downarrow} = 4\pi\cdot\frac{1}{2}\left|\frac{f_t - f_s}{2}\right|^2 = \frac{\pi}{2}|f_t - f_s|^2 = \boxed{\frac{\pi}{2k^2}\sin^2(\delta_t - \delta_s).}
+\]
+
+\textbf{3. 总截面}
+
+注意到 $\sin^2(\delta_t - \delta_s) = \sin^2\delta_t + \sin^2\delta_s - 2\sin\delta_t\sin\delta_s\cos(\delta_t - \delta_s)$，将两式相加得
+\[
+\boxed{\sigma_{\text{tot}} = \sigma_{\uparrow} + \sigma_{\downarrow} = \frac{\pi}{k^2}\left(3\sin^2\delta_t + \sin^2\delta_s\right).}
+\]
+\end{solution}
+
+\begin{problem}{习题 13.18}{第 13 章\quad 课后习题}
+能量为 $E = \hbar^2 k^2/2\mu$ 的粒子被一个非定域势 $V(\vec{r}, \vec{r}')$ 散射，波函数满足方程
+\[
+(\nabla^2 + k^2)\psi(\vec{r}) = \frac{2\mu}{\hbar^2}\int V(\vec{r}, \vec{r}')\psi(\vec{r}')\,\dd^3 r'. \tag{1}
+\]
+设 $V$ 可分离变量如下：
+\[
+\frac{2\mu}{\hbar^2}V(\vec{r}, \vec{r}') = -\lambda U(r)U(r'). \tag{2}
+\]
+证明：只有 $\mathrm{s}$ 波对散射有贡献，并证明在 Born 近似下散射波幅可表示为（注意，与角度无关！）
+\[
+f(k) = 4\pi\lambda |U(k)|^2\left[1 - \frac{2\lambda}{\pi}\int\frac{|U(k')|^2}{k^2 - k'^2 + \mathrm{i}\epsilon}\,\dd^3 k'\right], \qquad \epsilon \to 0^+,
+\]
+其中 $U(k) = \int_{0}^{\infty} U(r)\frac{\sin kr}{kr}r^2\,\dd r$。
+
+提示：势场是轴对称的，不仅入射波为轴对称，散射波也是轴对称。令 $\psi(r,\theta) = \sum_{l} R_l(r)Y_l^0(\theta)$ 代入式 (1)，利用式 (2)，由于 $\int Y_l^0(\theta)\,\dd\Omega = 0$（对 $l \neq 0$），只有 $\mathrm{s}$ 波对式 (1) 右边积分有贡献。
+\end{problem}
+\begin{solution}
+\textbf{1. 证明只有 $\mathrm{s}$ 波对散射有贡献}
+
+将式 (2) 代入式 (1)，得
+\[
+(\nabla^2 + k^2)\psi(\vec{r}) = -\lambda U(r)\int U(r')\psi(\vec{r}')\,\dd^3 r'.
+\]
+按提示将轴对称波函数展开为 $\psi(r, \theta) = \sum_{l=0}^{\infty} R_l(r)Y_l^0(\theta)$，代入右端积分：
+\[
+\int U(r')\psi(\vec{r}')\,\dd^3 r' = \sum_{l=0}^{\infty}\left[\int_0^\infty U(r')R_l(r')r'^2\,\dd r'\right]\left[\int Y_l^0(\theta')\,\dd\Omega'\right].
+\]
+由于 $Y_0^0 = \frac{1}{\sqrt{4\pi}}$ 及球谐函数的正交性，$\int Y_l^0(\theta')\,\dd\Omega' = \sqrt{4\pi}\int Y_0^{0*}Y_l^0\,\dd\Omega' = \sqrt{4\pi}\,\delta_{l0}$。因此右端积分只保留 $l = 0$ 项，整个右端项仅正比于 $Y_0^0$（球对称）。
+
+将方程两侧分别投影到 $Y_l^0(\theta)$ 上，对于一切 $l \geqslant 1$ 的分波都满足无势场的自由径向方程，故 $\delta_l = 0\ (l \geqslant 1)$。因此，\textbf{只有 $\mathrm{s}$ 波（$l = 0$）对散射有贡献}，散射波幅与角度无关。
+
+\textbf{2. 推导二阶 Born 近似散射波幅}
+
+利用自由粒子出射球面波 Green 函数 $G_0^+(\vec{r}, \vec{r}'') = \frac{\mathrm{e}^{\mathrm{i}k|\vec{r}-\vec{r}''|}}{4\pi|\vec{r}-\vec{r}''|}$（满足 $(\nabla^2 + k^2)G_0^+ = -\delta(\vec{r}-\vec{r}'')$），原方程改写为 Lippmann-Schwinger 积分方程：
+\[
+\psi(\vec{r}) = \mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}} + \lambda\int G_0^+(\vec{r}, \vec{r}'')U(r'')\,\dd^3 r''\int U(r')\psi(\vec{r}')\,\dd^3 r'.
+\]
+取远区渐近极限 $r \to \infty$（$G_0^+(\vec{r}, \vec{r}'') \sim \frac{\mathrm{e}^{\mathrm{i}kr}}{4\pi r}\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r}''}$），读出散射波幅：
+\[
+f(k) = \frac{\lambda}{4\pi}\left[\int\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r}''}U(r'')\,\dd^3 r''\right]\left[\int U(r')\psi(\vec{r}')\,\dd^3 r'\right].
+\]
+先计算实球对称函数 $U(r)$ 的三维傅里叶变换：
+\[
+\int\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r}}U(r)\,\dd^3 r = 2\pi\int_0^\infty U(r)r^2\,\dd r\int_{-1}^{1}\mathrm{e}^{-\mathrm{i}kr\cos\theta}\,\dd(\cos\theta) = 4\pi\int_0^\infty U(r)\frac{\sin kr}{kr}r^2\,\dd r = 4\pi U(k).
+\]
+将积分方程迭代一次，得到一级近似波函数：
+\[
+\psi^{(1)}(\vec{r}') = \mathrm{e}^{\mathrm{i}\vec{k}_0\cdot\vec{r}'} + \lambda\left[4\pi U(k)\right]\int G_0^+(\vec{r}', \vec{r}''')U(r''')\,\dd^3 r'''.
+\]
+代入 $f(k)$ 的表示式（假设 $U(r)$ 为实函数，故 $U(k)^2 = |U(k)|^2$）：
+\begin{itemize}
+  \item \textbf{Born 一级项}：
+  \[
+  f^{(1)}(k) = \frac{\lambda}{4\pi}\left[4\pi U(k)\right]\left[4\pi U(k)\right] = 4\pi\lambda |U(k)|^2.
+  \]
+  \item \textbf{Born 二级项}：利用 $G_0^+(\vec{r}', \vec{r}''') = \frac{1}{(2\pi)^3}\int\frac{\mathrm{e}^{\mathrm{i}\vec{k}'\cdot(\vec{r}'-\vec{r}''')}}{k'^2 - k^2 - \mathrm{i}\epsilon}\,\dd^3 k'$（$\epsilon \to 0^+$），有
+  \begin{align*}
+  f^{(2)}(k) &= \frac{\lambda^2}{4\pi}\left[4\pi U(k)\right]^2\iint U(r')G_0^+(\vec{r}', \vec{r}''')U(r''')\,\dd^3 r'\,\dd^3 r''' \\
+  &= 4\pi\lambda^2 |U(k)|^2\cdot\frac{1}{(2\pi)^3}\int\frac{\dd^3 k'}{k'^2 - k^2 - \mathrm{i}\epsilon}\left[4\pi U(k')\right]^2 \\
+  &= 4\pi\lambda |U(k)|^2\left[-\frac{2\lambda}{\pi}\int\frac{|U(k')|^2}{k^2 - k'^2 + \mathrm{i}\epsilon}\,\dd^3 k'\right].
+  \end{align*}
+\end{itemize}
+合并一、二级项，即得（结果与散射角无关）
+\[
+\boxed{f(k) = 4\pi\lambda |U(k)|^2\left[1 - \frac{2\lambda}{\pi}\int\frac{|U(k')|^2}{k^2 - k'^2 + \mathrm{i}\epsilon}\,\dd^3 k'\right], \qquad \epsilon \to 0^+.}
+\]
+证毕。
+\end{solution}

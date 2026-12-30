@@ -1,0 +1,1092 @@
+\bookchapter{5}{力学量随时间的演化与对称性}
+
+\booksection{正文例题与练习}
+\begin{problem}{例 5.5.2}{第 5 章\quad 正文例题}
+设有自旋为零的两个粒子，所处状态可以用两个波包 $\varphi_1(x)$ 与 $\varphi_2(x)$ 描述（为简单起见，取为一维粒子）。设 $\varphi_1$ 与 $\varphi_2$ 在空间不重叠（如图 5.5），两粒子的相互作用为 $V(|x_1 - x_2|)$，试分别在不考虑交换对称性、交换对称和交换反对称三种情况下计算相互作用的平均值。
+\begin{center}
+\input{figures/chapter5/fig_5_5.tex}
+\par\smallskip{\small 图 5.5}
+\end{center}
+\end{problem}
+\begin{solution}
+由于 $\varphi_1(x)$ 与 $\varphi_2(x)$ 为归一化的单粒子波包，且在空间互不重叠，即对任意 $x$ 均有
+\[
+\varphi_1^*(x)\varphi_2(x) = 0, \qquad \int |\varphi_1(x)|^2\,\dd x = \int |\varphi_2(x)|^2\,\dd x = 1.
+\]
+\begin{enumerate}
+  \item \textbf{不考虑交换对称性（可分辨粒子）：}两粒子态函数为
+  \[
+  \psi(x_1, x_2) = \varphi_1(x_1)\varphi_2(x_2),
+  \]
+  易见已归一化。相互作用势 $V(|x_1 - x_2|)$ 的平均值为
+  \[
+  \overline{V} = \iint |\varphi_1(x_1)|^2 |\varphi_2(x_2)|^2 V(|x_1 - x_2|)\,\dd x_1\,\dd x_2 \equiv J,
+  \]
+  其中 $J$ 称为直接积分。
+
+  \item \textbf{交换对称（玻色子）：}对称化的两粒子态函数为
+  \[
+  \psi_{\mathrm{S}}(x_1, x_2) = C_{\mathrm{S}}\bigl[\varphi_1(x_1)\varphi_2(x_2) + \varphi_2(x_1)\varphi_1(x_2)\bigr].
+  \]
+  利用 $\varphi_1$ 与 $\varphi_2$ 在空间不重叠，交叉项积分
+  \[
+  \iint \varphi_1^*(x_1)\varphi_2^*(x_2)\varphi_2(x_1)\varphi_1(x_2)\,\dd x_1\,\dd x_2 = \left|\int \varphi_1^*(x)\varphi_2(x)\,\dd x\right|^2 = 0,
+  \]
+  故归一化常数 $C_{\mathrm{S}} = 1/\sqrt{2}$。相互作用的平均值展开为
+  \begin{align*}
+  \overline{V}_{\mathrm{S}} &= \frac{1}{2}\iint \bigl(|\varphi_1(x_1)|^2|\varphi_2(x_2)|^2 + |\varphi_2(x_1)|^2|\varphi_1(x_2)|^2\bigr) V(|x_1 - x_2|)\,\dd x_1\,\dd x_2 \\
+  &\quad + \frac{1}{2}\iint \bigl[\varphi_1^*(x_1)\varphi_2(x_1)\varphi_2^*(x_2)\varphi_1(x_2) + \text{c.c.}\bigr] V(|x_1 - x_2|)\,\dd x_1\,\dd x_2.
+  \end{align*}
+  由于 $V(|x_1 - x_2|)$ 关于 $x_1 \leftrightarrow x_2$ 对称，第一行两项积分相等，均等于 $J$；第二行即为交换积分 $K$，因 $\varphi_1^*(x)\varphi_2(x) \equiv 0$，故 $K = 0$。于是
+  \[
+  \overline{V}_{\mathrm{S}} = J + K = J.
+  \]
+
+  \item \textbf{交换反对称（形式反对称态）：}反对称化的态函数为
+  \[
+  \psi_{\mathrm{A}}(x_1, x_2) = \frac{1}{\sqrt{2}}\bigl[\varphi_1(x_1)\varphi_2(x_2) - \varphi_2(x_1)\varphi_1(x_2)\bigr].
+  \]
+  与对称情况完全同理，归一化常数仍为 $1/\sqrt{2}$，且交换积分 $K = 0$，故
+  \[
+  \overline{V}_{\mathrm{A}} = J - K = J.
+  \]
+\end{enumerate}
+
+综上，三种情况下的结果完全相同：
+\[
+\boxed{\overline{V} = \overline{V}_{\mathrm{S}} = \overline{V}_{\mathrm{A}} = \iint |\varphi_1(x_1)|^2 |\varphi_2(x_2)|^2 V(|x_1 - x_2|)\,\dd x_1\,\dd x_2 = J.}
+\]
+\textbf{讨论与注：}当两个全同粒子的波包在空间不重叠时，交换项（干涉项）恒为零，交换对称性对相互作用平均值（以及一般力学量）没有可观测效应，两粒子表现得如同可分辨粒子。另外，自旋为零的全同粒子按自旋统计关系属于玻色子，实际只允许交换对称态；此处一并计算交换反对称态仅作对比说明。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 5.1}{第 5 章\quad 课后习题}
+证明：力学量 $A$（不含显含 $t$）的平均值对时间的二次微商为
+\[
+-\hbar^2\frac{\dd^2}{\dd t^2}\overline{A} = \overline{[[A, H], H]} \qquad (H\text{ 是 Hamilton 量}).
+\]
+\end{problem}
+\begin{solution}
+假设体系的 Hamilton 量 $H$ 不显含时间 $t$（$\frac{\partial H}{\partial t} = 0$）。对于任意不显含 $t$ 的力学量 $A$（$\frac{\partial A}{\partial t} = 0$），由力学量平均值随时间演化的方程（Ehrenfest 关系）有
+\[
+\frac{\dd}{\dd t}\overline{A} = \frac{1}{\mathrm{i}\hbar}\overline{[A, H]}.
+\]
+因为 $A$ 与 $H$ 均不显含 $t$，对易子 $B \equiv [A, H]$ 也不显含 $t$（即 $\frac{\partial B}{\partial t} = 0$）。再对 $B$ 应用上述演化方程，可得
+\begin{align*}
+\frac{\dd^2}{\dd t^2}\overline{A} &= \frac{\dd}{\dd t}\left(\frac{1}{\mathrm{i}\hbar}\overline{[A, H]}\right) = \frac{1}{\mathrm{i}\hbar}\left(\frac{1}{\mathrm{i}\hbar}\overline{[[A, H], H]}\right) \\
+&= \frac{1}{(\mathrm{i}\hbar)^2}\overline{[[A, H], H]} = -\frac{1}{\hbar^2}\overline{[[A, H], H]}.
+\end{align*}
+两边同乘以 $-\hbar^2$，即证得
+\[
+\boxed{-\hbar^2\frac{\dd^2}{\dd t^2}\overline{A} = \overline{[[A, H], H]}.}
+\]
+\textbf{注：}若 $H$ 显含时间 $t$，则 $\frac{\dd^2}{\dd t^2}\overline{A}$ 中还会多出一项 $\frac{1}{\mathrm{i}\hbar}\overline{\left[A, \frac{\partial H}{\partial t}\right]}$。
+\end{solution}
+
+\begin{problem}{习题 5.2}{第 5 章\quad 课后习题}
+证明：在不连续的能量本征态（束缚定态）下，不显含 $t$ 的物理量（算符）对 $t$ 的导数的平均值为 $0$。
+\end{problem}
+\begin{solution}
+设体系处于离散能谱的能量本征态（束缚定态）$\ket{n}$，满足
+\[
+H\ket{n} = E_n\ket{n},
+\]
+其中 $E_n$ 为实数本征能量，且 $\ket{n}$ 是平方可积的束缚态波函数。因此 $H$ 在 $\ket{n}$ 上满足厄米性：$\bra{n}H = E_n\bra{n}$（波函数在无穷远处衰减为零，边界项为零）。
+
+对于不显含时间 $t$ 的物理量 $A$（$\frac{\partial A}{\partial t} = 0$），其对时间的导数算符为
+\[
+\frac{\dd A}{\dd t} = \frac{1}{\mathrm{i}\hbar}[A, H] = \frac{1}{\mathrm{i}\hbar}(AH - HA).
+\]
+在定态 $\ket{n}$ 中求平均值，得
+\begin{align*}
+\overline{\frac{\dd A}{\dd t}} &= \bra{n}\frac{\dd A}{\dd t}\ket{n} = \frac{1}{\mathrm{i}\hbar}\bigl(\bra{n}AH\ket{n} - \bra{n}HA\ket{n}\bigr) \\
+&= \frac{1}{\mathrm{i}\hbar}\bigl(E_n\bra{n}A\ket{n} - E_n\bra{n}A\ket{n}\bigr) = 0.
+\end{align*}
+即
+\[
+\boxed{\overline{\frac{\dd A}{\dd t}} = 0.}
+\]
+\textbf{物理说明：}对于连续谱非束缚态，波函数在无穷远处不趋于零，在分部积分时可能出现非零的边界流项，因此 $\bra{E}HA\ket{E} = E\bra{E}A\ket{E}$ 未必成立（例如自由粒子波包中 $\frac{\dd}{\dd t}\overline{x} = \overline{p}/m \neq 0$）；而对于束缚定态，一切不显含时间的力学量平均值都不随时间改变。
+\end{solution}
+
+\begin{problem}{习题 5.3}{第 5 章\quad 课后习题}
+证明：对于波包（一维），有
+\[
+\frac{\dd}{\dd t}\overline{x^2} = \frac{1}{m}(\overline{xp} + \overline{px}).
+\]
+\end{problem}
+\begin{solution}
+设一维粒子的 Hamilton 量为 $H = \frac{p^2}{2m} + V(x)$。算符 $x^2$ 不显含时间 $t$，且与势能 $V(x)$ 对易，因此
+\[
+\frac{\dd}{\dd t}\overline{x^2} = \frac{1}{\mathrm{i}\hbar}\overline{[x^2, H]} = \frac{1}{2m\mathrm{i}\hbar}\overline{[x^2, p^2]}.
+\]
+利用对易关系 $[A, BC] = B[A, C] + [A, B]C$ 以及 $[x, p] = \mathrm{i}\hbar$，先计算 $[x, p^2]$：
+\[
+[x, p^2] = p[x, p] + [x, p]p = 2\mathrm{i}\hbar p.
+\]
+再计算 $[x^2, p^2]$：
+\[
+[x^2, p^2] = x[x, p^2] + [x, p^2]x = 2\mathrm{i}\hbar(xp + px).
+\]
+将其代入平均值演化方程，即得
+\[
+\frac{\dd}{\dd t}\overline{x^2} = \frac{1}{2m\mathrm{i}\hbar}\cdot 2\mathrm{i}\hbar\,\overline{(xp + px)} = \frac{1}{m}(\overline{xp} + \overline{px}).
+\]
+证毕：
+\[
+\boxed{\frac{\dd}{\dd t}\overline{x^2} = \frac{1}{m}(\overline{xp} + \overline{px}).}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.4}{第 5 章\quad 课后习题}
+对于一维运动粒子，设 $H = p^2/2m + V(x)$，
+\begin{enumerate}
+  \item 利用 $[x, p] = \mathrm{i}\hbar$，证明：
+  \[
+  \frac{\dd}{\dd t}\overline{x^2} = \frac{1}{m}\overline{(xp + px)}, \qquad \frac{\dd}{\dd t}\overline{p^2} = -\overline{\left(p\frac{\partial V}{\partial x} + \frac{\partial V}{\partial x}p\right)}.
+  \]
+  \item 定义 $\delta x = x - \bar{x}$，$(\Delta x)^2 = \overline{(\delta x)^2} = \overline{(x - \bar{x})^2} = \overline{x^2} - \bar{x}^2$，$\delta p = p - \bar{p}$，$(\Delta p)^2 = \overline{(\delta p)^2} = \overline{(p - \bar{p})^2} = \overline{p^2} - \bar{p}^2$，证明：
+  \begin{align*}
+  \frac{\dd}{\dd t}(\Delta x)^2 &= \frac{1}{m}[\overline{(xp + px)} - 2\bar{x}\bar{p}], \\
+  \frac{\dd}{\dd t}(\Delta p)^2 &= -[\overline{(p\dot{p} + \dot{p}p)} - 2\bar{p}\bar{\dot{p}}],
+  \end{align*}
+  式中 $\dot{p} = \frac{\dd}{\dd t}p = m\ddot{x}$。
+  \item 定义 $\delta\dot{x} = \dot{x} - \bar{\dot{x}}$，$\delta\dot{p} = \dot{p} - \bar{\dot{p}}$，证明：
+  \begin{align*}
+  \frac{\dd}{\dd t}(\Delta x)^2 &= \overline{(\delta x\,\delta\dot{x} + \delta\dot{x}\,\delta x)}, \qquad \frac{\dd}{\dd t}(\Delta p)^2 = \overline{(\delta p\,\delta\dot{p} + \delta\dot{p}\,\delta p)}, \\
+  \frac{\dd}{\dd t}\Delta(xp) &\equiv \frac{\dd}{\dd t}\overline{(\delta x\,\delta p + \delta p\,\delta x)} = \overline{(\delta\dot{x}\,\delta p + \delta x\,\delta\dot{p} + \delta\dot{p}\,\delta x + \delta p\,\delta\dot{x})}.
+  \end{align*}
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item 由 $H = \frac{p^2}{2m} + V(x)$ 及 $[x, p] = \mathrm{i}\hbar$：
+  \begin{itemize}
+    \item 对于 $x^2$：由 $[x, p^2] = 2\mathrm{i}\hbar p$ 得 $[x^2, H] = \frac{1}{2m}[x^2, p^2] = \frac{\mathrm{i}\hbar}{m}(xp + px)$，故
+    \[
+    \frac{\dd}{\dd t}\overline{x^2} = \frac{1}{\mathrm{i}\hbar}\overline{[x^2, H]} = \frac{1}{m}\overline{(xp + px)}.
+    \]
+    \item 对于 $p^2$：因 $[p, V(x)] = -\mathrm{i}\hbar\frac{\partial V}{\partial x}$，故
+    \[
+    [p^2, H] = [p^2, V(x)] = p[p, V(x)] + [p, V(x)]p = -\mathrm{i}\hbar\left(p\frac{\partial V}{\partial x} + \frac{\partial V}{\partial x}p\right).
+    \]
+    从而
+    \[
+    \frac{\dd}{\dd t}\overline{p^2} = \frac{1}{\mathrm{i}\hbar}\overline{[p^2, H]} = -\overline{\left(p\frac{\partial V}{\partial x} + \frac{\partial V}{\partial x}p\right)}.
+    \]
+  \end{itemize}
+
+  \item 由 Ehrenfest 定理，
+  \[
+  \dot{x} = \frac{1}{\mathrm{i}\hbar}[x, H] = \frac{p}{m}, \qquad \dot{p} = \frac{1}{\mathrm{i}\hbar}[p, H] = -\frac{\partial V}{\partial x},
+  \]
+  取平均值有 $\frac{\dd\bar{x}}{\dd t} = \bar{\dot{x}} = \frac{\bar{p}}{m}$ 和 $\frac{\dd\bar{p}}{\dd t} = \bar{\dot{p}} = -\overline{\frac{\partial V}{\partial x}}$。于是
+  \begin{align*}
+  \frac{\dd}{\dd t}(\Delta x)^2 &= \frac{\dd}{\dd t}\bigl(\overline{x^2} - \bar{x}^2\bigr) = \frac{\dd\overline{x^2}}{\dd t} - 2\bar{x}\frac{\dd\bar{x}}{\dd t} \\
+  &= \frac{1}{m}\bigl[\overline{(xp + px)} - 2\bar{x}\bar{p}\bigr].
+  \end{align*}
+  同理，对于 $(\Delta p)^2$，将 $-\frac{\partial V}{\partial x} = \dot{p}$ 代入第 (1) 问结果，得
+  \begin{align*}
+  \frac{\dd}{\dd t}(\Delta p)^2 &= \frac{\dd}{\dd t}\bigl(\overline{p^2} - \bar{p}^2\bigr) = \frac{\dd\overline{p^2}}{\dd t} - 2\bar{p}\frac{\dd\bar{p}}{\dd t} \\
+  &= \overline{(p\dot{p} + \dot{p}p)} - 2\bar{p}\bar{\dot{p}}.
+  \end{align*}
+
+  \item 展开 $\delta x\,\delta\dot{x} + \delta\dot{x}\,\delta x$ 并取平均值（注意 $\bar{x}$、$\bar{\dot{x}}$ 是普通数）：
+  \begin{align*}
+  \overline{(\delta x\,\delta\dot{x} + \delta\dot{x}\,\delta x)} &= \overline{(x - \bar{x})(\dot{x} - \bar{\dot{x}}) + (\dot{x} - \bar{\dot{x}})(x - \bar{x})} \\
+  &= \overline{(x\dot{x} + \dot{x}x)} - 2\bar{x}\bar{\dot{x}} \\
+  &= \frac{1}{m}\bigl[\overline{(xp + px)} - 2\bar{x}\bar{p}\bigr] = \frac{\dd}{\dd t}(\Delta x)^2.
+  \end{align*}
+  完全同理，
+  \[
+  \overline{(\delta p\,\delta\dot{p} + \delta\dot{p}\,\delta p)} = \overline{(p\dot{p} + \dot{p}p)} - 2\bar{p}\bar{\dot{p}} = \frac{\dd}{\dd t}(\Delta p)^2.
+  \]
+  对于协方差项 $\Delta(xp) = \overline{(\delta x\,\delta p + \delta p\,\delta x)} = \overline{(xp + px)} - 2\bar{x}\bar{p}$，先计算
+  \[
+  \frac{\dd}{\dd t}(xp + px) = \frac{1}{\mathrm{i}\hbar}[xp + px, H] = \dot{x}p + x\dot{p} + \dot{p}x + p\dot{x}.
+  \]
+  于是
+  \begin{align*}
+  \frac{\dd}{\dd t}\Delta(xp) &= \overline{(\dot{x}p + x\dot{p} + \dot{p}x + p\dot{x})} - 2\bar{\dot{x}}\bar{p} - 2\bar{x}\bar{\dot{p}} \\
+  &= \overline{(\delta\dot{x}\,\delta p + \delta x\,\delta\dot{p} + \delta\dot{p}\,\delta x + \delta p\,\delta\dot{x})}.
+  \end{align*}
+\end{enumerate}
+\textbf{注：}原题第 (2) 问第二个式子 $\frac{\dd}{\dd t}(\Delta p)^2$ 等号右侧多印了一个负号。由 $\dot{p} = -\frac{\partial V}{\partial x}$ 与第 (1) 问结果可知正确符号应为正号，即 $\frac{\dd}{\dd t}(\Delta p)^2 = \overline{(p\dot{p} + \dot{p}p)} - 2\bar{p}\bar{\dot{p}}$，这也与第 (3) 问的 $\overline{(\delta p\,\delta\dot{p} + \delta\dot{p}\,\delta p)}$ 完全一致。
+\end{solution}
+
+\begin{problem}{习题 5.5}{第 5 章\quad 课后习题}
+多粒子系，如不受外力，Hamilton 量表示成
+\[
+H = \sum_{i}\frac{\vec{p}_i^2}{2m_i} + \sum_{i<j} V(|\vec{r}_i - \vec{r}_j|).
+\]
+证明：总动量 $\vec{P} = \sum_{i}\vec{p}_i$ 守恒。
+\end{problem}
+\begin{solution}
+总动量算符 $\vec{P} = \sum_{k}\vec{p}_k$ 不显含时间 $t$。要证明 $\vec{P}$ 守恒，只需证明 $[\vec{P}, H] = 0$。
+
+将 $H$ 代入对易子：
+\[
+[\vec{P}, H] = \sum_{k, i}\frac{1}{2m_i}[\vec{p}_k, \vec{p}_i^2] + \sum_{k}\sum_{i<j}[\vec{p}_k, V(|\vec{r}_i - \vec{r}_j|)].
+\]
+第一项中，不同粒子和不同方向的动量分量彼此对易，故 $[\vec{p}_k, \vec{p}_i^2] = 0$。
+
+对于第二项，利用坐标表象中 $\vec{p}_k = -\mathrm{i}\hbar\nabla_k$，对任意函数 $f(\vec{r}_1, \vec{r}_2, \dots)$ 有 $[\vec{p}_k, f] = -\mathrm{i}\hbar\nabla_k f$。因此
+\[
+\sum_{k}[\vec{p}_k, V(|\vec{r}_i - \vec{r}_j|)] = -\mathrm{i}\hbar\bigl(\nabla_i + \nabla_j\bigr)V(|\vec{r}_i - \vec{r}_j|).
+\]
+记相对位矢 $\vec{r}_{ij} = \vec{r}_i - \vec{r}_j$，$r_{ij} = |\vec{r}_{ij}|$，由链式法则有
+\[
+\nabla_i V(r_{ij}) = \frac{\dd V}{\dd r_{ij}}\frac{\vec{r}_{ij}}{r_{ij}}, \qquad \nabla_j V(r_{ij}) = -\frac{\dd V}{\dd r_{ij}}\frac{\vec{r}_{ij}}{r_{ij}}.
+\]
+二者相加恰为零（牛顿第三定律在量子力学中的体现）。因此
+\[
+[\vec{P}, H] = 0 \implies \frac{\dd\vec{P}}{\dd t} = \frac{1}{\mathrm{i}\hbar}[\vec{P}, H] = 0.
+\]
+即
+\[
+\boxed{[\vec{P}, H] = 0,\qquad \vec{P} = \sum_{i}\vec{p}_i \text{ 守恒}.}
+\]
+\textbf{物理意义：}孤立多粒子体系的 Hamilton 量在空间整体平移变换 $\vec{r}_i \to \vec{r}_i + \vec{a}$ 下保持不变，其生成元为总动量 $\vec{P}$，故总动量守恒。
+\end{solution}
+
+\begin{problem}{习题 5.6}{第 5 章\quad 课后习题}
+多粒子系，如所受外力矩为 $0$，证明总角动量 $\vec{L} = \sum_{i}\vec{l}_i$ 守恒。
+\end{problem}
+\begin{solution}
+设多粒子系的总角动量算符为 $\vec{L} = \sum_{k}\vec{l}_k = \sum_{k}\vec{r}_k \times \vec{p}_k$。系统所受外力矩为零时，Hamilton 量在整体空间转动下不变；对于一般孤立体系（两体中心力相互作用），
+\[
+H = \sum_{i}\frac{\vec{p}_i^2}{2m_i} + \sum_{i<j}V(|\vec{r}_i - \vec{r}_j|).
+\]
+（若存在各向同性的中心外场 $\sum_i V_{\mathrm{ext}}(r_i)$，其外力矩同样为零。）计算 $[\vec{L}, H]$：
+\begin{enumerate}
+  \item \textbf{动能项：}对单个粒子，由 $[\vec{l}_i, \vec{p}_i^2] = 0$（以及不同粒子的力学量对易），有
+  \[
+  \left[\vec{L}, \sum_{i}\frac{\vec{p}_i^2}{2m_i}\right] = \sum_{i}\frac{1}{2m_i}[\vec{l}_i, \vec{p}_i^2] = 0.
+  \]
+  \item \textbf{中心外场项（若有）：}同理 $[\vec{l}_i, V_{\mathrm{ext}}(r_i)] = -\mathrm{i}\hbar(\vec{r}_i \times \nabla_i V_{\mathrm{ext}}(r_i)) = -\mathrm{i}\hbar\frac{V'_{\mathrm{ext}}(r_i)}{r_i}(\vec{r}_i \times \vec{r}_i) = 0$。
+  \item \textbf{两体内力项：}只有 $k = i$ 与 $k = j$ 贡献非零对易子，
+  \begin{align*}
+  \bigl[\vec{L}, V(r_{ij})\bigr] &= \bigl[\vec{l}_i + \vec{l}_j, V(r_{ij})\bigr] \\
+  &= -\mathrm{i}\hbar\bigl(\vec{r}_i \times \nabla_i V(r_{ij}) + \vec{r}_j \times \nabla_j V(r_{ij})\bigr).
+  \end{align*}
+  因 $\nabla_j V(r_{ij}) = -\nabla_i V(r_{ij}) = -\frac{V'(r_{ij})}{r_{ij}}(\vec{r}_i - \vec{r}_j)$，代入得
+  \[
+  \bigl[\vec{L}, V(r_{ij})\bigr] = -\mathrm{i}\hbar(\vec{r}_i - \vec{r}_j) \times \left[\frac{V'(r_{ij})}{r_{ij}}(\vec{r}_i - \vec{r}_j)\right] = 0.
+  \]
+\end{enumerate}
+由于 $\vec{L}$ 不显含时间 $t$，故
+\[
+\boxed{[\vec{L}, H] = 0,\qquad \frac{\dd\vec{L}}{\dd t} = \frac{1}{\mathrm{i}\hbar}[\vec{L}, H] = 0,}
+\]
+总角动量 $\vec{L} = \sum_i \vec{l}_i$ 守恒。
+\end{solution}
+
+\begin{problem}{习题 5.7}{第 5 章\quad 课后习题}
+证明：对于经典力学体系，若 $A$ 与 $B$ 为守恒量，则 $\{A, B\}$（Poisson 括号）也是守恒量（但不一定是新的守恒量）。对于量子力学体系，若 $\hat{A}$ 与 $\hat{B}$ 为守恒量，则 $[\hat{A}, \hat{B}]$ 也是守恒量（不一定是新的守恒量）。
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{经典力学体系（Poisson 定理）：}
+  力学量 $F(q, p, t)$ 随时间的全导数为
+  \[
+  \frac{\dd F}{\dd t} = \frac{\partial F}{\partial t} + \{F, H\}.
+  \]
+  若 $A$ 与 $B$ 为守恒量，则
+  \[
+  \frac{\partial A}{\partial t} + \{A, H\} = 0, \qquad \frac{\partial B}{\partial t} + \{B, H\} = 0.
+  \]
+  对 $\{A, B\}$ 求时间全导数，并利用 Poisson 括号的 Jacobi 恒等式
+  \[
+  \{\{A, B\}, H\} + \{\{B, H\}, A\} + \{\{H, A\}, B\} = 0,
+  \]
+  可得
+  \begin{align*}
+  \frac{\dd}{\dd t}\{A, B\} &= \left\{\frac{\partial A}{\partial t}, B\right\} + \left\{A, \frac{\partial B}{\partial t}\right\} + \{\{A, B\}, H\} \\
+  &= \bigl\{\tfrac{\partial A}{\partial t} + \{A, H\}, B\bigr\} + \bigl\{A, \tfrac{\partial B}{\partial t} + \{B, H\}\bigr\} \\
+  &= \{0, B\} + \{A, 0\} = 0.
+  \end{align*}
+  （其中用到 $\{\{B, H\}, A\} = -\{A, \{B, H\}\}$ 与 $\{\{H, A\}, B\} = -\{\{A, H\}, B\}$。）因此 $\{A, B\}$ 是守恒量。
+
+  \item \textbf{量子力学体系：}
+  算符 $\hat{F}$ 的时间全导数为 $\frac{\dd\hat{F}}{\dd t} = \frac{\partial\hat{F}}{\partial t} + \frac{1}{\mathrm{i}\hbar}[\hat{F}, H]$。若 $\hat{A}$、$\hat{B}$ 为守恒量，则
+  \[
+  \frac{\partial\hat{A}}{\partial t} + \frac{1}{\mathrm{i}\hbar}[\hat{A}, H] = 0, \qquad \frac{\partial\hat{B}}{\partial t} + \frac{1}{\mathrm{i}\hbar}[\hat{B}, H] = 0.
+  \]
+  利用对易子的 Jacobi 恒等式
+  \[
+  [[\hat{A}, \hat{B}], H] = [[\hat{A}, H], \hat{B}] + [\hat{A}, [\hat{B}, H]],
+  \]
+  可得
+  \begin{align*}
+  \frac{\dd}{\dd t}[\hat{A}, \hat{B}] &= \left[\frac{\partial\hat{A}}{\partial t}, \hat{B}\right] + \left[\hat{A}, \frac{\partial\hat{B}}{\partial t}\right] + \frac{1}{\mathrm{i}\hbar}[[\hat{A}, \hat{B}], H] \\
+  &= \left[\frac{\partial\hat{A}}{\partial t} + \frac{1}{\mathrm{i}\hbar}[\hat{A}, H], \hat{B}\right] + \left[\hat{A}, \frac{\partial\hat{B}}{\partial t} + \frac{1}{\mathrm{i}\hbar}[\hat{B}, H]\right] = 0.
+  \end{align*}
+  因此 $[\hat{A}, \hat{B}]$ 也是守恒量。
+\end{enumerate}
+
+\textbf{不一定是新的守恒量：}例如（1）若 $A$ 与 $B$ 对易（或 Poisson 括号为零），则 $[A, B] = 0$ 是平凡常数；（2）对中心力场中的角动量分量，$[l_x, l_y] = \mathrm{i}\hbar l_z$，得到的是已有的守恒量 $l_z$，而非独立的新守恒量。
+\[
+\boxed{\frac{\dd}{\dd t}\{A, B\} = 0,\qquad \frac{\dd}{\dd t}[\hat{A}, \hat{B}] = 0.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.8}{第 5 章\quad 课后习题}
+\[
+D_x(a) = \exp(-\mathrm{i}a p_x/\hbar) = \exp\left(-a\frac{\partial}{\partial x}\right)
+\]
+表示体系沿 $x$ 方向的平移距离 $a$ 的算符，设 $f(x)$ 与 $D_x(a)$ 对易，求 $f(x)$ 的一般形式。
+\end{problem}
+\begin{solution}
+对任意测试波函数 $\psi(x)$，由 Taylor 展开可知平移算符的作用为
+\[
+D_x(a)\psi(x) = \exp\left(-a\frac{\partial}{\partial x}\right)\psi(x) = \sum_{n=0}^{\infty}\frac{(-a)^n}{n!}\frac{\partial^n\psi(x)}{\partial x^n} = \psi(x - a).
+\]
+已知 $[f(x), D_x(a)] = 0$，即对任意波函数 $\psi(x)$ 有
+\[
+f(x)D_x(a)\psi(x) = D_x(a)\bigl[f(x)\psi(x)\bigr].
+\]
+左边等于 $f(x)\psi(x - a)$；右边等于 $f(x - a)\psi(x - a)$。因此对所有 $x$ 有
+\[
+f(x) = f(x - a) \qquad \text{（等价地，} f(x + a) = f(x)\text{）}.
+\]
+\begin{itemize}
+  \item 若 $f(x)$ 与\textbf{固定距离} $a$ 的平移算符 $D_x(a)$ 对易，则 $f(x)$ 的一般形式是以 $a$ 为周期的任意周期函数：
+  \[
+  \boxed{f(x) = f(x + a)\quad \text{（以 } a \text{ 为周期的函数）}.}
+  \]
+  （也可写成 Fourier 级数 $f(x) = \sum_{n=-\infty}^{\infty} c_n \mathrm{e}^{\mathrm{i}\frac{2\pi n}{a}x}$。）
+  \item 若 $f(x)$ 与\textbf{任意连续实数} $a$ 的平移算符 $D_x(a)$ 都对易，则 $f(x) = \text{const}$ 为常数。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 5.9}{第 5 章\quad 课后习题}
+证明：周期场中的 Bloch 波函数（见 3.8 节）
+\[
+\varphi(x) = \exp(\mathrm{i}kx)\phi_k(x), \qquad \phi_k(x + a) = \phi_k(x)
+\]
+是 $D_x(a)$ 的本征态，相应本征值为 $\exp(-\mathrm{i}ka)$。
+\end{problem}
+\begin{solution}
+平移算符 $D_x(a) = \exp\left(-a\frac{\partial}{\partial x}\right)$ 作用于任意可微函数 $\psi(x)$ 的结果为 $D_x(a)\psi(x) = \psi(x - a)$。将其作用于 Bloch 波函数 $\varphi(x) = \exp(\mathrm{i}kx)\phi_k(x)$，并利用周期性条件 $\phi_k(x + a) = \phi_k(x)$（即 $\phi_k(x - a) = \phi_k(x)$），可得
+\begin{align*}
+D_x(a)\varphi(x) &= \varphi(x - a) \\
+&= \exp\bigl[\mathrm{i}k(x - a)\bigr]\phi_k(x - a) \\
+&= \exp(-\mathrm{i}ka)\exp(\mathrm{i}kx)\phi_k(x) \\
+&= \exp(-\mathrm{i}ka)\varphi(x).
+\end{align*}
+因此，Bloch 波函数 $\varphi(x)$ 是平移算符 $D_x(a)$ 的本征态，对应的本征值为 $\exp(-\mathrm{i}ka)$：
+\[
+\boxed{D_x(a)\varphi(x) = \exp(-\mathrm{i}ka)\varphi(x).}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.10}{第 5 章\quad 课后习题}
+设 $\psi_m^{(0)}$ 是 $\hat{l}_z$ 本征态，相应本征值为 $m$（取 $\hbar = 1$），证明
+\[
+\psi_m = \exp(-\mathrm{i}\hat{l}_z\varphi)\exp(-\mathrm{i}\hat{l}_y\theta)\psi_m^{(0)}
+\]
+是 $\hat{l}_n = \hat{l}_x\sin\theta\cos\varphi + \hat{l}_y\sin\theta\sin\varphi + \hat{l}_z\cos\theta$ 的本征态（见图 5.6）。
+\begin{center}
+\input{figures/chapter5/fig_5_6.tex}
+\par\smallskip{\small 图 5.6}
+\end{center}
+\end{problem}
+\begin{solution}
+记转动算符
+\[
+R(\varphi, \theta) = \exp(-\mathrm{i}\hat{l}_z\varphi)\exp(-\mathrm{i}\hat{l}_y\theta),
+\]
+则 $\psi_m = R\psi_m^{(0)}$，且 $R$ 为幺正算符（$R^+ = R^{-1} = \exp(\mathrm{i}\hat{l}_y\theta)\exp(\mathrm{i}\hat{l}_z\varphi)$）。
+
+下面利用 Baker--Campbell--Hausdorff 恒等式
+\[
+\mathrm{e}^{\hat{A}}\hat{B}\mathrm{e}^{-\hat{A}} = \hat{B} + [\hat{A}, \hat{B}] + \frac{1}{2!}[\hat{A}, [\hat{A}, \hat{B}]] + \cdots
+\]
+及角动量对易关系（$\hbar = 1$）：$[\hat{l}_x, \hat{l}_y] = \mathrm{i}\hat{l}_z$，$[\hat{l}_y, \hat{l}_z] = \mathrm{i}\hat{l}_x$，$[\hat{l}_z, \hat{l}_x] = \mathrm{i}\hat{l}_y$，计算 $R\hat{l}_z R^+$。
+
+\textbf{第一步：}计算 $\mathrm{e}^{-\mathrm{i}\hat{l}_y\theta}\hat{l}_z\mathrm{e}^{\mathrm{i}\hat{l}_y\theta}$。由于
+\[
+[-\mathrm{i}\hat{l}_y\theta, \hat{l}_z] = -\mathrm{i}\theta(\mathrm{i}\hat{l}_x) = \theta\hat{l}_x, \qquad [-\mathrm{i}\hat{l}_y\theta, \hat{l}_x] = -\mathrm{i}\theta(-\mathrm{i}\hat{l}_z) = -\theta\hat{l}_z,
+\]
+故级数按奇偶次项分开求和为
+\[
+\mathrm{e}^{-\mathrm{i}\hat{l}_y\theta}\hat{l}_z\mathrm{e}^{\mathrm{i}\hat{l}_y\theta} = \hat{l}_z\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k}}{(2k)!} + \hat{l}_x\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k+1}}{(2k+1)!} = \hat{l}_z\cos\theta + \hat{l}_x\sin\theta.
+\]
+
+\textbf{第二步：}再作 $\mathrm{e}^{-\mathrm{i}\hat{l}_z\varphi}(\cdots)\mathrm{e}^{\mathrm{i}\hat{l}_z\varphi}$ 变换。显然 $\mathrm{e}^{-\mathrm{i}\hat{l}_z\varphi}\hat{l}_z\mathrm{e}^{\mathrm{i}\hat{l}_z\varphi} = \hat{l}_z$；而由
+\[
+[-\mathrm{i}\hat{l}_z\varphi, \hat{l}_x] = -\mathrm{i}\varphi(\mathrm{i}\hat{l}_y) = \varphi\hat{l}_y, \qquad [-\mathrm{i}\hat{l}_z\varphi, \hat{l}_y] = -\mathrm{i}\varphi(-\mathrm{i}\hat{l}_x) = -\varphi\hat{l}_x,
+\]
+同理可得
+\[
+\mathrm{e}^{-\mathrm{i}\hat{l}_z\varphi}\hat{l}_x\mathrm{e}^{\mathrm{i}\hat{l}_z\varphi} = \hat{l}_x\cos\varphi + \hat{l}_y\sin\varphi.
+\]
+
+综合两步得到
+\[
+R\hat{l}_z R^+ = \hat{l}_x\sin\theta\cos\varphi + \hat{l}_y\sin\theta\sin\varphi + \hat{l}_z\cos\theta = \hat{l}_n.
+\]
+于是将 $\hat{l}_n$ 作用于 $\psi_m = R\psi_m^{(0)}$：
+\[
+\hat{l}_n\psi_m = (R\hat{l}_z R^+)(R\psi_m^{(0)}) = R\hat{l}_z\psi_m^{(0)} = mR\psi_m^{(0)} = m\psi_m.
+\]
+因此 $\psi_m$ 是 $\hat{l}_n$ 的本征态，本征值仍为 $m$：
+\[
+\boxed{\hat{l}_n\psi_m = m\psi_m.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.11}{第 5 章\quad 课后习题}
+采用 Heisenberg 图像，对于一维谐振子，计算 $[x(t_1), x(t_2)]$、$[p(t_1), p(t_2)]$ 及 $[x(t_1), p(t_2)]$。
+\end{problem}
+\begin{solution}
+一维谐振子的 Hamilton 量为
+\[
+H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2.
+\]
+在 Heisenberg 图像中，$x(t)$ 和 $p(t)$ 满足运动方程
+\[
+\dot{x}(t) = \frac{1}{\mathrm{i}\hbar}[x(t), H] = \frac{p(t)}{m}, \qquad \dot{p}(t) = \frac{1}{\mathrm{i}\hbar}[p(t), H] = -m\omega^2 x(t).
+\]
+由等时对易关系 $[x(0), p(0)] = \mathrm{i}\hbar$ 及上述方程解得
+\begin{align*}
+x(t) &= x(0)\cos\omega t + \frac{p(0)}{m\omega}\sin\omega t, \\
+p(t) &= p(0)\cos\omega t - m\omega x(0)\sin\omega t.
+\end{align*}
+利用 $[x(0), x(0)] = [p(0), p(0)] = 0$ 与 $[x(0), p(0)] = -[p(0), x(0)] = \mathrm{i}\hbar$，逐一计算不同时刻的对易子：
+\begin{enumerate}
+  \item 计算 $[x(t_1), x(t_2)]$：
+  \begin{align*}
+  [x(t_1), x(t_2)] &= \frac{1}{m\omega}\cos\omega t_1\sin\omega t_2\,[x(0), p(0)] + \frac{1}{m\omega}\sin\omega t_1\cos\omega t_2\,[p(0), x(0)] \\
+  &= \frac{\mathrm{i}\hbar}{m\omega}\bigl(\cos\omega t_1\sin\omega t_2 - \sin\omega t_1\cos\omega t_2\bigr) \\
+  &= \frac{\mathrm{i}\hbar}{m\omega}\sin\bigl[\omega(t_2 - t_1)\bigr].
+  \end{align*}
+
+  \item 计算 $[p(t_1), p(t_2)]$：
+  \begin{align*}
+  [p(t_1), p(t_2)] &= -m\omega\cos\omega t_1\sin\omega t_2\,[p(0), x(0)] - m\omega\sin\omega t_1\cos\omega t_2\,[x(0), p(0)] \\
+  &= \mathrm{i}\hbar m\omega\bigl(\cos\omega t_1\sin\omega t_2 - \sin\omega t_1\cos\omega t_2\bigr) \\
+  &= \mathrm{i}\hbar m\omega\sin\bigl[\omega(t_2 - t_1)\bigr].
+  \end{align*}
+
+  \item 计算 $[x(t_1), p(t_2)]$：
+  \begin{align*}
+  [x(t_1), p(t_2)] &= \cos\omega t_1\cos\omega t_2\,[x(0), p(0)] - \sin\omega t_1\sin\omega t_2\,[p(0), x(0)] \\
+  &= \mathrm{i}\hbar\bigl(\cos\omega t_1\cos\omega t_2 + \sin\omega t_1\sin\omega t_2\bigr) \\
+  &= \mathrm{i}\hbar\cos\bigl[\omega(t_2 - t_1)\bigr].
+  \end{align*}
+\end{enumerate}
+
+汇总如下：
+\[
+\boxed{
+\begin{aligned}
+[x(t_1), x(t_2)] &= \frac{\mathrm{i}\hbar}{m\omega}\sin\bigl[\omega(t_2 - t_1)\bigr], \\
+[p(t_1), p(t_2)] &= \mathrm{i}\hbar m\omega\sin\bigl[\omega(t_2 - t_1)\bigr], \\
+[x(t_1), p(t_2)] &= \mathrm{i}\hbar\cos\bigl[\omega(t_2 - t_1)\bigr].
+\end{aligned}
+}
+\]
+当 $t_1 = t_2$ 时，正确退化为等时正则对易关系 $[x, x] = [p, p] = 0$，$[x, p] = \mathrm{i}\hbar$。
+\end{solution}
+
+\begin{problem}{习题 5.12}{第 5 章\quad 课后习题}
+设 Hamilton 算符表示为
+\[
+H = \frac{l_x^2}{2J_1} + \frac{l_y^2}{2J_2} + \frac{l_z^2}{2J_3} - (a_1 x + a_2 y + a_3 z).
+\]
+\begin{enumerate}
+  \item 写出 $\vec{r}$ 和 $\vec{l}$（角动量）的 Heisenberg 方程；
+  \item 若 $J_1 = J_2$，$a_1 = a_2 = 0$，列出主要的守恒量。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item 利用 Heisenberg 方程 $\dot{A} = \frac{1}{\mathrm{i}\hbar}[A, H]$ 及基本对易关系（记 $\varepsilon_{ijk}$ 为 Levi-Civita 符号）：
+  \[
+  [l_i, l_j] = \mathrm{i}\hbar\varepsilon_{ijk}l_k, \qquad [l_i, r_j] = \mathrm{i}\hbar\varepsilon_{ijk}r_k.
+  \]
+  先求 $\dot{x} = \frac{1}{\mathrm{i}\hbar}[x, H]$。因 $x$ 与 $l_x, x, y, z$ 对易，且 $[x, l_y] = \mathrm{i}\hbar z$、$[x, l_z] = -\mathrm{i}\hbar y$，有
+  \begin{align*}
+  [x, l_y^2] &= l_y[x, l_y] + [x, l_y]l_y = \mathrm{i}\hbar(l_y z + z l_y), \\
+  [x, l_z^2] &= l_z[x, l_z] + [x, l_z]l_z = -\mathrm{i}\hbar(l_z y + y l_z).
+  \end{align*}
+  因此
+  \[
+  \dot{x} = \frac{1}{2J_2}(l_y z + z l_y) - \frac{1}{2J_3}(l_z y + y l_z).
+  \]
+  由轮换对称性写出 $\vec{r}$ 的全部三个分量：
+  \[
+  \boxed{
+  \begin{aligned}
+  \dot{x} &= \frac{1}{2J_2}(l_y z + z l_y) - \frac{1}{2J_3}(l_z y + y l_z), \\
+  \dot{y} &= \frac{1}{2J_3}(l_z x + x l_z) - \frac{1}{2J_1}(l_x z + z l_x), \\
+  \dot{z} &= \frac{1}{2J_1}(l_x y + y l_x) - \frac{1}{2J_2}(l_y x + x l_y).
+  \end{aligned}
+  }
+  \]
+  注意这里必须保留反对易对称化顺序（如 $l_y z + z l_y$），以保证 $\dot{x}, \dot{y}, \dot{z}$ 的厄米性。
+
+  再求 $\dot{l}_x = \frac{1}{\mathrm{i}\hbar}[l_x, H]$。由
+  \begin{align*}
+  [l_x, l_y^2] &= \mathrm{i}\hbar(l_y l_z + l_z l_y), \qquad [l_x, l_z^2] = -\mathrm{i}\hbar(l_y l_z + l_z l_y), \\
+  [l_x, -(a_1 x + a_2 y + a_3 z)] &= -a_2(\mathrm{i}\hbar z) - a_3(-\mathrm{i}\hbar y) = \mathrm{i}\hbar(a_3 y - a_2 z),
+  \end{align*}
+  可得
+  \[
+  \dot{l}_x = \frac{1}{2}\left(\frac{1}{J_2} - \frac{1}{J_3}\right)(l_y l_z + l_z l_y) + (a_3 y - a_2 z).
+  \]
+  由轮换对称性写出 $\vec{l}$ 的 Heisenberg 方程（量子 Euler 方程）：
+  \[
+  \boxed{
+  \begin{aligned}
+  \dot{l}_x &= \frac{1}{2}\left(\frac{1}{J_2} - \frac{1}{J_3}\right)(l_y l_z + l_z l_y) + (a_3 y - a_2 z), \\
+  \dot{l}_y &= \frac{1}{2}\left(\frac{1}{J_3} - \frac{1}{J_1}\right)(l_z l_x + l_x l_z) + (a_1 z - a_3 x), \\
+  \dot{l}_z &= \frac{1}{2}\left(\frac{1}{J_1} - \frac{1}{J_2}\right)(l_x l_y + l_y l_x) + (a_2 x - a_1 y).
+  \end{aligned}
+  }
+  \]
+  其中后一项正是外力 $\vec{a} = (a_1, a_2, a_3)$ 产生的力矩 $\vec{r} \times \vec{a}$。
+
+  \item 当 $J_1 = J_2$ 且 $a_1 = a_2 = 0$ 时，Hamilton 量简化为
+  \[
+  H = \frac{\vec{l}^2}{2J_1} + \frac{1}{2}\left(\frac{1}{J_3} - \frac{1}{J_1}\right)l_z^2 - a_3 z.
+  \]
+  此时 $\dot{l}_z = 0$（系统绕 $z$ 轴转动对称），且 $H$ 不显含时间 $t$，故主要的守恒量为：
+  \[
+  \boxed{H \quad \text{与} \quad l_z.}
+  \]
+  （注：若 $a_3 \neq 0$，由于 $[\vec{l}^2, z] \neq 0$，总角动量平方 $\vec{l}^2$ \textbf{不守恒}；仅当进一步有 $a_3 = 0$ 时，$\vec{l}^2$ 才守恒。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 5.13}{第 5 章\quad 课后习题}
+设 $H = \frac{\vec{p}^2}{2\mu} + \omega l_z$，求 $\vec{l}$ 和 $\vec{p}$ 的 Heisenberg 方程，以及它们的平均值随时间变化的规律。
+\end{problem}
+\begin{solution}
+因为 $[\vec{l}, \vec{p}^2] = 0$ 且 $[\vec{p}, \vec{p}^2] = 0$，所以 $\vec{l}$ 和 $\vec{p}$ 的 Heisenberg 方程仅由 $\omega l_z$ 项决定：
+\begin{align*}
+\dot{l}_x &= \frac{\omega}{\mathrm{i}\hbar}[l_x, l_z] = \frac{\omega}{\mathrm{i}\hbar}(-\mathrm{i}\hbar l_y) = -\omega l_y, \\
+\dot{l}_y &= \frac{\omega}{\mathrm{i}\hbar}[l_y, l_z] = \frac{\omega}{\mathrm{i}\hbar}(\mathrm{i}\hbar l_x) = \omega l_x, \\
+\dot{l}_z &= \frac{\omega}{\mathrm{i}\hbar}[l_z, l_z] = 0.
+\end{align*}
+同理，利用 $[p_x, l_z] = [p_x, x p_y - y p_x] = -\mathrm{i}\hbar p_y$，$[p_y, l_z] = [p_y, x p_y - y p_x] = \mathrm{i}\hbar p_x$，$[p_z, l_z] = 0$，可得
+\begin{align*}
+\dot{p}_x &= \frac{\omega}{\mathrm{i}\hbar}[p_x, l_z] = -\omega p_y, \\
+\dot{p}_y &= \frac{\omega}{\mathrm{i}\hbar}[p_y, l_z] = \omega p_x, \\
+\dot{p}_z &= \frac{\omega}{\mathrm{i}\hbar}[p_z, l_z] = 0.
+\end{align*}
+（也可统一写成矢量形式 $\dot{\vec{l}} = \vec{\omega} \times \vec{l}$，$\dot{\vec{p}} = \vec{\omega} \times \vec{p}$，其中 $\vec{\omega} = \omega\vec{e}_z$。）
+
+对上述线性方程取平均值，得到完全相同的微分方程组。引入复组合 $\overline{l_+}(t) = \overline{l_x}(t) + \mathrm{i}\overline{l_y}(t)$，则
+\[
+\frac{\dd}{\dd t}\overline{l_+} = -\omega\overline{l_y} + \mathrm{i}\omega\overline{l_x} = \mathrm{i}\omega\overline{l_+} \implies \overline{l_+}(t) = \overline{l_+}(0)\mathrm{e}^{\mathrm{i}\omega t}.
+\]
+分离实部与虚部，并对 $\overline{\vec{p}}(t)$ 作完全相同的求解，得
+\[
+\boxed{
+\begin{aligned}
+\overline{l_x}(t) &= \overline{l_x}(0)\cos\omega t - \overline{l_y}(0)\sin\omega t, & \overline{p_x}(t) &= \overline{p_x}(0)\cos\omega t - \overline{p_y}(0)\sin\omega t, \\
+\overline{l_y}(t) &= \overline{l_x}(0)\sin\omega t + \overline{l_y}(0)\cos\omega t, & \overline{p_y}(t) &= \overline{p_x}(0)\sin\omega t + \overline{p_y}(0)\cos\omega t, \\
+\overline{l_z}(t) &= \overline{l_z}(0), & \overline{p_z}(t) &= \overline{p_z}(0).
+\end{aligned}
+}
+\]
+\textbf{物理意义：}$\overline{\vec{l}}(t)$ 与 $\overline{\vec{p}}(t)$ 均绕 $z$ 轴以角速度 $\vec{\omega} = \omega\vec{e}_z$ 作匀速进动，其 $z$ 分量及模长保持不变。
+\end{solution}
+
+\begin{problem}{习题 5.14}{第 5 章\quad 课后习题}
+\begin{enumerate}
+  \item 设 $U(t)$ 为幺正算符，对 $t$ 可微，证明 $\mathrm{i}\hbar\frac{\dd U}{\dd t}$ 可以表示成
+  \[
+  \mathrm{i}\hbar\frac{\dd U}{\dd t} = HU,
+  \]
+  其中 $H$ 为厄米算符。
+  \item 设 $\mathrm{i}\hbar\frac{\dd U}{\dd t} = HU$ 成立，$H$ 为厄米算符，证明 $UU^+$ 满足方程
+  \[
+  \mathrm{i}\hbar\frac{\dd}{\dd t}(UU^+) = [H, UU^+],
+  \]
+  进而再证明，如 $t = t_0$ 时 $U(t_0)$ 为幺正算符，则 $U(t)$ 总是幺正算符。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item 由 $U(t)$ 为幺正算符，恒有 $U(t)U^+(t) = I$。两边对时间 $t$ 求导：
+  \[
+  \frac{\dd U}{\dd t}U^+ + U\frac{\dd U^+}{\dd t} = 0.
+  \]
+  定义算符
+  \[
+  H(t) \equiv \mathrm{i}\hbar\frac{\dd U}{\dd t}U^+.
+  \]
+  验证其厄米性：
+  \[
+  H^+ = -\mathrm{i}\hbar\left(U^+\right)^+\left(\frac{\dd U}{\dd t}\right)^+ = -\mathrm{i}\hbar U\frac{\dd U^+}{\dd t} = \mathrm{i}\hbar\frac{\dd U}{\dd t}U^+ = H.
+  \]
+  故 $H$ 是厄米算符。再将 $H$ 右乘 $U$，并利用 $U^+ U = I$，得
+  \[
+  HU = \mathrm{i}\hbar\frac{\dd U}{\dd t}U^+ U = \mathrm{i}\hbar\frac{\dd U}{\dd t}.
+  \]
+  证毕。
+
+  \item 已知 $\mathrm{i}\hbar\frac{\dd U}{\dd t} = HU$ 且 $H^+ = H$。对该方程两边取厄米共轭，得
+  \[
+  -\mathrm{i}\hbar\frac{\dd U^+}{\dd t} = U^+ H^+ = U^+ H \implies \mathrm{i}\hbar\frac{\dd U^+}{\dd t} = -U^+ H.
+  \]
+  于是
+  \begin{align*}
+  \mathrm{i}\hbar\frac{\dd}{\dd t}(UU^+) &= \left(\mathrm{i}\hbar\frac{\dd U}{\dd t}\right)U^+ + U\left(\mathrm{i}\hbar\frac{\dd U^+}{\dd t}\right) \\
+  &= HUU^+ - UU^+ H = [H, UU^+].
+  \end{align*}
+  设 $t = t_0$ 时 $U(t_0)$ 为幺正算符，则 $U(t_0)U^+(t_0) = I$ 且 $U^+(t_0)U(t_0) = I$。令 $F(t) \equiv UU^+ - I$，由于 $[H, I] = 0$，它满足齐次线性微分方程与零初值条件：
+  \[
+  \mathrm{i}\hbar\frac{\dd F}{\dd t} = [H, F], \qquad F(t_0) = 0.
+  \]
+  显然 $F(t) \equiv 0$ 是其解，由一阶线性微分方程解的唯一性知 $F(t) = 0$ 对一切 $t$ 成立，即 $U(t)U^+(t) = I$。
+
+  此外，直接计算 $U^+ U$ 的时间导数：
+  \[
+  \mathrm{i}\hbar\frac{\dd}{\dd t}(U^+ U) = (-U^+ H)U + U^+(HU) = 0,
+  \]
+  故 $U^+(t)U(t) = U^+(t_0)U(t_0) = I$。由 $U(t)U^+(t) = U^+(t)U(t) = I$ 可知 $U(t)$ 始终是幺正算符。
+\end{enumerate}
+\[
+\boxed{\mathrm{i}\hbar\frac{\dd U}{\dd t} = HU \quad (H^+ = H) \iff U(t) \text{ 保持幺正性}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.15}{第 5 章\quad 课后习题}
+验证积分方程
+\[
+\hat{B}(t) = \hat{B}_0 + \mathrm{i}\left[\hat{A}, \int_{0}^{t}\hat{B}(\tau)\,\dd\tau\right]
+\]
+有下列解：
+\[
+\hat{B}(t) = \exp(\mathrm{i}\hat{A}t)B(0)\exp(-\mathrm{i}\hat{A}t),
+\]
+其中 $\hat{A}$ 与时间无关。
+\end{problem}
+\begin{solution}
+将 $\hat{B}(t) = \exp(\mathrm{i}\hat{A}t)\hat{B}(0)\exp(-\mathrm{i}\hat{A}t)$（其中 $\hat{B}_0 = \hat{B}(0)$）对时间 $t$ 求导。因为 $\hat{A}$ 与时间无关，且 $\hat{A}$ 与 $\exp(\pm\mathrm{i}\hat{A}t)$ 对易，所以
+\begin{align*}
+\frac{\dd\hat{B}(\tau)}{\dd\tau} &= \mathrm{i}\hat{A}\exp(\mathrm{i}\hat{A}\tau)\hat{B}(0)\exp(-\mathrm{i}\hat{A}\tau) + \exp(\mathrm{i}\hat{A}\tau)\hat{B}(0)\exp(-\mathrm{i}\hat{A}\tau)(-\mathrm{i}\hat{A}) \\
+&= \mathrm{i}\hat{A}\hat{B}(\tau) - \mathrm{i}\hat{B}(\tau)\hat{A} = \mathrm{i}[\hat{A}, \hat{B}(\tau)].
+\end{align*}
+两边从 $\tau = 0$ 到 $\tau = t$ 积分，并利用 $\hat{A}$ 与 $\tau$ 无关（可移出积分号外）：
+\[
+\hat{B}(t) - \hat{B}(0) = \mathrm{i}\int_{0}^{t}[\hat{A}, \hat{B}(\tau)]\,\dd\tau = \mathrm{i}\left[\hat{A}, \int_{0}^{t}\hat{B}(\tau)\,\dd\tau\right].
+\]
+移项并记 $\hat{B}_0 = \hat{B}(0)$，即得
+\[
+\boxed{\hat{B}(t) = \hat{B}_0 + \mathrm{i}\left[\hat{A}, \int_{0}^{t}\hat{B}(\tau)\,\dd\tau\right].}
+\]
+因此 $\hat{B}(t) = \exp(\mathrm{i}\hat{A}t)\hat{B}(0)\exp(-\mathrm{i}\hat{A}t)$ 确实是该积分方程的解。
+\end{solution}
+
+\begin{problem}{习题 5.16}{第 5 章\quad 课后习题}
+证明：在 Galileo 变换下，Schrödinger 方程具有不变性，即设惯性坐标系 $K'$ 以速度 $v$ 相对于惯性系 $K$（沿正 $x$ 轴方向）运动（图 5.7），空间任何一点在两个坐标系中的坐标满足
+\[
+\begin{cases} x = x' + vt',\quad y = y',\quad z = z', \\ t' = t, \end{cases}
+\]
+势能在 $K'$、$K$ 两坐标系中的表示式有下列关系：$V'(x', t') = V'(x - vt, t) = V(x, t)$。
+\begin{center}
+\input{figures/chapter5/fig_5_7.tex}
+\par\smallskip{\small 图 5.7}
+\end{center}
+证明：若在 $K'$ 中 Schrödinger 方程为 $\mathrm{i}\hbar\frac{\partial\psi'}{\partial t'} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x'^2} + V'\right)\psi'$，则在 $K$ 中 $\mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V\right)\psi$，其中
+\[
+\psi(x, t) = \exp\left[\mathrm{i}\left(\frac{mv}{\hbar}x - \frac{mv^2}{2\hbar}t\right)\right]\psi'(x - vt, t).
+\]
+\end{problem}
+\begin{solution}
+由 Galileo 变换 $x' = x - vt$、$t' = t$，根据复合函数求导法则有
+\[
+\frac{\partial}{\partial x} = \frac{\partial}{\partial x'}, \qquad \frac{\partial^2}{\partial x^2} = \frac{\partial^2}{\partial x'^2}, \qquad \frac{\partial}{\partial t} = \frac{\partial}{\partial t'} - v\frac{\partial}{\partial x'}.
+\]
+设相位因子 $\phi(x, t) = \frac{mv}{\hbar}x - \frac{mv^2}{2\hbar}t$，则 $\psi(x, t) = \mathrm{e}^{\mathrm{i}\phi(x, t)}\psi'(x', t')$。分别计算 Schrödinger 方程的左右两边：
+
+\textbf{左边：}
+\begin{align*}
+\mathrm{i}\hbar\frac{\partial\psi}{\partial t} &= \mathrm{i}\hbar\mathrm{e}^{\mathrm{i}\phi}\left(-\mathrm{i}\frac{mv^2}{2\hbar}\psi' + \frac{\partial\psi'}{\partial t'} - v\frac{\partial\psi'}{\partial x'}\right) \\
+&= \mathrm{e}^{\mathrm{i}\phi}\left(\frac{1}{2}mv^2\psi' + \mathrm{i}\hbar\frac{\partial\psi'}{\partial t'} - \mathrm{i}\hbar v\frac{\partial\psi'}{\partial x'}\right).
+\end{align*}
+
+\textbf{右边：}先求一阶与二阶空间偏导：
+\begin{align*}
+\frac{\partial\psi}{\partial x} &= \mathrm{e}^{\mathrm{i}\phi}\left(\mathrm{i}\frac{mv}{\hbar}\psi' + \frac{\partial\psi'}{\partial x'}\right), \\
+\frac{\partial^2\psi}{\partial x^2} &= \mathrm{e}^{\mathrm{i}\phi}\left(-\frac{m^2v^2}{\hbar^2}\psi' + 2\mathrm{i}\frac{mv}{\hbar}\frac{\partial\psi'}{\partial x'} + \frac{\partial^2\psi'}{\partial x'^2}\right).
+\end{align*}
+代入动能与势能项，并利用 $V(x, t) = V'(x', t')$，得
+\begin{align*}
+\left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V\right)\psi &= \mathrm{e}^{\mathrm{i}\phi}\left(\frac{1}{2}mv^2\psi' - \mathrm{i}\hbar v\frac{\partial\psi'}{\partial x'} - \frac{\hbar^2}{2m}\frac{\partial^2\psi'}{\partial x'^2} + V'\psi'\right).
+\end{align*}
+
+比较左右两边：相同的项 $\frac{1}{2}mv^2\psi'$ 与 $-\mathrm{i}\hbar v\frac{\partial\psi'}{\partial x'}$ 彼此抵消，由于 $\mathrm{e}^{\mathrm{i}\phi} \neq 0$，且在 $K'$ 系中成立
+\[
+\mathrm{i}\hbar\frac{\partial\psi'}{\partial t'} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x'^2} + V'\right)\psi',
+\]
+故在 $K$ 系中严格成立
+\[
+\boxed{\mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V\right)\psi.}
+\]
+这表明在 Galileo 变换下 Schrödinger 方程保持形式不变，波函数仅附加一个局域相位因子 $\exp\!\left[\mathrm{i}\!\left(\frac{mv}{\hbar}x - \frac{mv^2}{2\hbar}t\right)\right]$，概率密度 $|\psi(x, t)|^2 = |\psi'(x', t')|^2$ 完全不变。
+\end{solution}
+
+\begin{problem}{习题 5.17}{第 5 章\quad 课后习题}
+设体系能量本征态记为 $\ket{n}$，$H\ket{n} = E_n\ket{n}$，力学量 $A$ 在能量表象中矩阵元记为 $A_{kn} = \bra{k}A\ket{n}$，证明：
+\[
+\left(\frac{\dd A}{\dd t}\right)_{kn} = \mathrm{i}\omega_{kn} A_{kn}, \qquad \text{其中} \quad \omega_{kn} = \frac{E_k - E_n}{\hbar}.
+\]
+\end{problem}
+\begin{solution}
+假设力学量算符 $A$ 不显含时间 $t$（$\frac{\partial A}{\partial t} = 0$）。其时间导数算符为
+\[
+\frac{\dd A}{\dd t} = \frac{1}{\mathrm{i}\hbar}[A, H] = \frac{1}{\mathrm{i}\hbar}(AH - HA).
+\]
+在能量表象中取 $(k, n)$ 矩阵元，并利用 $H\ket{n} = E_n\ket{n}$ 及 $\bra{k}H = E_k\bra{k}$（$H$ 为厄米算符），可得
+\begin{align*}
+\left(\frac{\dd A}{\dd t}\right)_{kn} &= \bra{k}\frac{1}{\mathrm{i}\hbar}(AH - HA)\ket{n} \\
+&= \frac{1}{\mathrm{i}\hbar}\bigl(E_n\bra{k}A\ket{n} - E_k\bra{k}A\ket{n}\bigr) \\
+&= \frac{E_n - E_k}{\mathrm{i}\hbar}A_{kn} = \mathrm{i}\frac{E_k - E_n}{\hbar}A_{kn} = \mathrm{i}\omega_{kn}A_{kn}.
+\end{align*}
+其中用到 $\frac{1}{\mathrm{i}} = -\mathrm{i}$ 及 $\omega_{kn} = \frac{E_k - E_n}{\hbar}$。证毕：
+\[
+\boxed{\left(\frac{\dd A}{\dd t}\right)_{kn} = \mathrm{i}\omega_{kn}A_{kn}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.18}{第 5 章\quad 课后习题}
+设 $H = \vec{p}^2/2\mu + V(\vec{r})$，试用纯矩阵的运算，证明下列求和规则：
+\[
+\sum_{n}(E_n - E_m)|x_{nm}|^2 = \frac{\hbar^2}{2\mu},
+\]
+其中 $x$ 是 $\vec{r}$ 的一个 Cartesian 分量，$\sum_{n}$ 指对一切可能态求和，$E_n$ 是相应于 $n$ 态的能量。
+
+提示：求 $[H, x]$，$[[H, x], x]$，然后求矩阵元 $\bra{n}[[H, x], x]\ket{m}$。
+\end{problem}
+\begin{solution}
+因为 $H = \frac{\vec{p}^2}{2\mu} + V(\vec{r})$ 中 $V(\vec{r})$ 以及 $p_y, p_z$ 均与 $x$ 对易，故
+\[
+[H, x] = \frac{1}{2\mu}[p_x^2, x] = \frac{1}{2\mu}\bigl(p_x[p_x, x] + [p_x, x]p_x\bigr) = -\frac{\mathrm{i}\hbar}{\mu}p_x.
+\]
+再与 $x$ 求对易子：
+\[
+[[H, x], x] = -\frac{\mathrm{i}\hbar}{\mu}[p_x, x] = -\frac{\mathrm{i}\hbar}{\mu}(-\mathrm{i}\hbar) = -\frac{\hbar^2}{\mu}.
+\]
+另一方面，展开二重对易子并取能量表象矩阵元 $\bra{n}\cdots\ket{m}$：
+\[
+[[H, x], x] = (Hx - xH)x - x(Hx - xH) = Hx^2 - 2xHx + x^2 H.
+\]
+利用完备性关系 $\sum_{k}\ket{k}\bra{k} = I$ 及 $H\ket{m} = E_m\ket{m}$、$\bra{n}H = E_n\bra{n}$，得
+\begin{align*}
+\bra{n}[[H, x], x]\ket{m} &= (E_n + E_m)\bra{n}x^2\ket{m} - 2\sum_{k}\bra{n}x\ket{k}\bra{k}H\ket{k}\bra{k}x\ket{m} \\
+&= \sum_{k}(E_n + E_m - 2E_k)x_{nk}x_{km}.
+\end{align*}
+同时由 $[[H, x], x] = -\frac{\hbar^2}{\mu}$ 有 $\bra{n}[[H, x], x]\ket{m} = -\frac{\hbar^2}{\mu}\delta_{nm}$。令 $n = m$（并将哑指标 $k$ 改写为 $n$），并利用 $x$ 为厄米算符（$x_{mn} = x_{nm}^*$），可得
+\[
+2\sum_{n}(E_m - E_n)|x_{nm}|^2 = -\frac{\hbar^2}{\mu}.
+\]
+两边同除以 $-2$，即得 Thomas--Reiche--Kuhn 求和规则：
+\[
+\boxed{\sum_{n}(E_n - E_m)|x_{nm}|^2 = \frac{\hbar^2}{2\mu}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.19}{第 5 章\quad 课后习题}
+设 $F(\vec{r}, \vec{p})$ 为厄米算符，证明在能量表象中的求和规则：
+\[
+\sum_{n}(E_n - E_k)|F_{nk}|^2 = \frac{1}{2}\bra{k}[F, [H, F]]\ket{k}.
+\]
+\end{problem}
+\begin{solution}
+将二重对易子 $[F, [H, F]]$ 展开：
+\[
+[F, [H, F]] = F(HF - FH) - (HF - FH)F = 2FHF - F^2 H - HF^2.
+\]
+在能量本征态 $\ket{k}$ 中取对角矩阵元，并插入完备性关系 $\sum_{n}\ket{n}\bra{n} = I$：
+\begin{align*}
+\bra{k}[F, [H, F]]\ket{k} &= 2\sum_{n}\bra{k}F\ket{n}\bra{n}H\ket{n}\bra{n}F\ket{k} - E_k\bra{k}F^2\ket{k} - E_k\bra{k}F^2\ket{k} \\
+&= 2\sum_{n}E_n F_{kn}F_{nk} - 2E_k\sum_{n}F_{kn}F_{nk} \\
+&= 2\sum_{n}(E_n - E_k)F_{kn}F_{nk}.
+\end{align*}
+因为 $F$ 为厄米算符，有 $F_{kn} = F_{nk}^*$，从而 $F_{kn}F_{nk} = |F_{nk}|^2$。两边同除以 $2$，即证得
+\[
+\boxed{\sum_{n}(E_n - E_k)|F_{nk}|^2 = \frac{1}{2}\bra{k}[F, [H, F]]\ket{k}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.20}{第 5 章\quad 课后习题}
+对任意算符 $F(\vec{r}, \vec{p})$ 及其厄米共轭 $F^+$，证明在能量表象中有下列求和规则：
+\[
+\sum_{n}(E_n - E_k)(|F_{nk}|^2 + |F_{kn}|^2) = \bra{k}[F^+, [H, F]]\ket{k}.
+\]
+\end{problem}
+\begin{solution}
+展开二重对易子 $[F^+, [H, F]]$：
+\[
+[F^+, [H, F]] = F^+ HF - F^+ FH - HFF^+ + FHF^+.
+\]
+在能量本征态 $\ket{k}$ 中取期望值，并插入完备性关系 $\sum_{n}\ket{n}\bra{n} = I$：
+\begin{align*}
+\bra{k}[F^+, [H, F]]\ket{k} &= \sum_{n}E_n (F^+)_{kn}F_{nk} - E_k\sum_{n}(F^+)_{kn}F_{nk} \\
+&\quad - E_k\sum_{n}F_{kn}(F^+)_{nk} + \sum_{n}E_n F_{kn}(F^+)_{nk} \\
+&= \sum_{n}(E_n - E_k)\bigl[(F^+)_{kn}F_{nk} + F_{kn}(F^+)_{nk}\bigr].
+\end{align*}
+由厄米共轭的定义 $(F^+)_{kn} = F_{nk}^*$ 和 $(F^+)_{nk} = F_{kn}^*$, 有
+\[
+(F^+)_{kn}F_{nk} = |F_{nk}|^2, \qquad F_{kn}(F^+)_{nk} = |F_{kn}|^2.
+\]
+代入即得
+\[
+\boxed{\sum_{n}(E_n - E_k)\bigl(|F_{nk}|^2 + |F_{kn}|^2\bigr) = \bra{k}[F^+, [H, F]]\ket{k}.}
+\]
+\textbf{注：}当 $F$ 为厄米算符（$F^+ = F$）时，$|F_{kn}| = |F_{nk}|$，本式直接退化为习题 5.19 的结果。
+\end{solution}
+
+\begin{problem}{习题 5.21}{第 5 章\quad 课后习题}
+对于一维运动粒子，设 $H = \frac{p^2}{2\mu} + V(x)$，设 $F(x)$ 为 $x$ 的可微函数，证明：
+\[
+\sum_{n}(E_n - E_k)|F_{nk}|^2 = \frac{\hbar^2}{2\mu}\bra{k}|F'|^2\ket{k}.
+\]
+特例：令 $F(x) = x$，则 $\sum_{n}(E_n - E_k)|x_{nk}|^2 = \frac{\hbar^2}{2\mu}$。推广到三维运动粒子，$H = \vec{p}^2/2\mu + V(\vec{r})$，设 $F(\vec{r})$ 为可微函数，证明：
+\[
+\sum_{n}(E_n - E_k)|\bra{n}F\ket{k}|^2 = \frac{\hbar^2}{2\mu}\bra{k}|\nabla F|^2\ket{k}.
+\]
+\end{problem}
+\begin{solution}
+先在一维情形下计算 $[F^+, [H, F]]$，其中 $F = F(x)$，$F^+ = F^*(x)$。因 $V(x)$ 与 $F(x)$ 对易，且 $[p, F(x)] = -\mathrm{i}\hbar F'(x)$，有
+\[
+[H, F] = \frac{1}{2\mu}[p^2, F] = \frac{1}{2\mu}\bigl(p[p, F] + [p, F]p\bigr) = -\frac{\mathrm{i}\hbar}{2\mu}\bigl(pF' + F'p\bigr).
+\]
+再与 $F^*$ 求对易子，注意 $F^*$ 与 $F'$ 对易，且 $[F^*, p] = \mathrm{i}\hbar (F')^*$：
+\begin{align*}
+[F^+, [H, F]] &= -\frac{\mathrm{i}\hbar}{2\mu}\bigl([F^*, p]F' + F'[F^*, p]\bigr) \\
+&= -\frac{\mathrm{i}\hbar}{2\mu}\bigl(2\mathrm{i}\hbar\, (F')^* F'\bigr) = \frac{\hbar^2}{\mu}|F'(x)|^2.
+\end{align*}
+由习题 5.20 可得
+\[
+\sum_{n}(E_n - E_k)\bigl(|F_{nk}|^2 + |F_{kn}|^2\bigr) = \frac{\hbar^2}{\mu}\bra{k}|F'|^2\ket{k}.
+\]
+对于一维束缚态（实势 $H$），能量本征函数 $\psi_n(x)$ 均可取为实函数，故 $F_{kn} = \int \psi_k F\psi_n\,\dd x = \int \psi_n F\psi_k\,\dd x = F_{nk}$，于是 $|F_{kn}|^2 = |F_{nk}|^2$（当 $F$ 为实函数时，因 $F$ 厄米，这一等式对任意本征基都自动成立）。两边同除以 $2$，即得
+\[
+\boxed{\sum_{n}(E_n - E_k)|F_{nk}|^2 = \frac{\hbar^2}{2\mu}\bra{k}|F'|^2\ket{k}.}
+\]
+当 $F(x) = x$ 时，$F'(x) = 1$，立即退化为 $\sum_{n}(E_n - E_k)|x_{nk}|^2 = \frac{\hbar^2}{2\mu}$。
+
+\textbf{推广到三维：}对 $H = \frac{\vec{p}^2}{2\mu} + V(\vec{r})$ 及可微函数 $F(\vec{r})$，在每个 Cartesian 分量上完全类似地有
+\[
+[H, F(\vec{r})] = -\frac{\mathrm{i}\hbar}{2\mu}\bigl(\vec{p}\cdot\nabla F + \nabla F\cdot\vec{p}\bigr),
+\]
+以及 $[F^*, \vec{p}] = \mathrm{i}\hbar\nabla F^*$，从而
+\[
+[F^+, [H, F]] = -\frac{\mathrm{i}\hbar}{2\mu}\cdot 2\mathrm{i}\hbar\,\nabla F^*\cdot\nabla F = \frac{\hbar^2}{\mu}|\nabla F|^2.
+\]
+代入习题 5.20，得
+\[
+\sum_{n}(E_n - E_k)\bigl(|F_{nk}|^2 + |F_{kn}|^2\bigr) = \frac{\hbar^2}{\mu}\bra{k}|\nabla F|^2\ket{k}.
+\]
+当 $F(\vec{r})$ 为实函数（厄米算符），或能量本征函数取实函数表象（此时 $F_{kn} = F_{nk}$）时，$|F_{kn}|^2 = |F_{nk}|^2$，即证得
+\[
+\boxed{\sum_{n}(E_n - E_k)|\bra{n}F\ket{k}|^2 = \frac{\hbar^2}{2\mu}\bra{k}|\nabla F|^2\ket{k}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.22}{第 5 章\quad 课后习题}
+一维运动粒子，$H = p^2/2\mu + V(x)$，设 $\lambda$ 为实参数，证明在能量表象中：
+\[
+\sum_{n}(E_n - E_k)|\bra{n}\exp(\mathrm{i}\lambda x)\ket{k}|^2 = \frac{\hbar^2\lambda^2}{2\mu}.
+\]
+\end{problem}
+\begin{solution}
+取 $F(x) = \exp(\mathrm{i}\lambda x)$（$\lambda \in \mathbb{R}$），则 $F^+(x) = \exp(-\mathrm{i}\lambda x)$，且
+\[
+F'(x) = \mathrm{i}\lambda\exp(\mathrm{i}\lambda x), \qquad |F'(x)|^2 = \lambda^2.
+\]
+直接利用习题 5.21（或代入习题 5.20 计算 $[F^+, [H, F]] = \frac{\hbar^2\lambda^2}{\mu}$ 并利用一维实本征函数给出 $|F_{kn}|^2 = |F_{nk}|^2$）：
+\begin{align*}
+\sum_{n}(E_n - E_k)|\bra{n}\exp(\mathrm{i}\lambda x)\ket{k}|^2 &= \frac{\hbar^2}{2\mu}\bra{k}|F'(x)|^2\ket{k} \\
+&= \frac{\hbar^2}{2\mu}\bra{k}\lambda^2\ket{k} = \frac{\hbar^2\lambda^2}{2\mu}.
+\end{align*}
+证毕：
+\[
+\boxed{\sum_{n}(E_n - E_k)|\bra{n}\exp(\mathrm{i}\lambda x)\ket{k}|^2 = \frac{\hbar^2\lambda^2}{2\mu}.}
+\]
+\textbf{物理意义：}这正是粒子散射理论中的 $f$-求和规则（动态结构因子的能量一阶矩），$\frac{\hbar^2\lambda^2}{2\mu}$ 恰为动量转移为 $\hbar\lambda$ 的自由粒子反冲能量。
+\end{solution}
+
+\begin{problem}{习题 5.23}{第 5 章\quad 课后习题}
+设 $F(\vec{r}, \vec{p})$ 为任意算符，$F^+$ 为其厄米共轭，证明在能量表象中的求和规则：
+\[
+\sum_{n}(E_n - E_k)^2 |F_{nk}|^2 = \bra{k}[H, F][H, F]^+\ket{k}.
+\]
+如 $F$ 为厄米算符，则
+\[
+\sum_{n}(E_n - E_k)^2 |F_{nk}|^2 = -\bra{k}[H, F]^2\ket{k}.
+\]
+\end{problem}
+\begin{solution}
+记算符 $C = [H, F]$，其能量表象矩阵元为
+\[
+C_{nk} = \bra{n}(HF - FH)\ket{k} = (E_n - E_k)F_{nk}, \qquad C_{kn} = (E_k - E_n)F_{kn}.
+\]
+插入完备性关系 $\sum_{n}\ket{n}\bra{n} = I$，计算 $\bra{k}C^+ C\ket{k}$：
+\begin{align*}
+\bra{k}[H, F]^+[H, F]\ket{k} &= \sum_{n}\bra{k}C^+\ket{n}\bra{n}C\ket{k} = \sum_{n}C_{nk}^* C_{nk} \\
+&= \sum_{n}|C_{nk}|^2 = \sum_{n}(E_n - E_k)^2 |F_{nk}|^2.
+\end{align*}
+类似地，若按 $[H, F][H, F]^+$ 的顺序计算，则为
+\[
+\bra{k}[H, F][H, F]^+\ket{k} = \sum_{n}C_{kn}C_{kn}^* = \sum_{n}(E_n - E_k)^2 |F_{kn}|^2.
+\]
+（因此对一般非厄米算符 $F$，与 $|F_{nk}|^2$ 对应的是 $\bra{k}[H, F]^+[H, F]\ket{k}$；而与 $|F_{kn}|^2$ 对应的才是 $\bra{k}[H, F][H, F]^+\ket{k}$。）
+
+当 $F$ 为\textbf{厄米算符}（$F^+ = F$）时，因为 $H^+ = H$，有
+\[
+[H, F]^+ = (HF - FH)^+ = FH - HF = -[H, F],
+\]
+且 $|F_{kn}|^2 = |F_{nk}|^2$，此时两个顺序完全相同：
+\[
+\sum_{n}(E_n - E_k)^2 |F_{nk}|^2 = \bra{k}[H, F][H, F]^+\ket{k} = -\bra{k}[H, F]^2\ket{k}.
+\]
+汇总：
+\[
+\boxed{
+\begin{aligned}
+\sum_{n}(E_n - E_k)^2 |F_{nk}|^2 &= \bra{k}[H, F]^+[H, F]\ket{k} \quad (\text{一般算符}), \\
+\sum_{n}(E_n - E_k)^2 |F_{nk}|^2 &= -\bra{k}[H, F]^2\ket{k} \quad (F^+ = F).
+\end{aligned}
+}
+\]
+\textbf{注：}原题第一个等式右侧将 $[H, F]^+[H, F]$ 误排为 $[H, F][H, F]^+$，两者在 $F$ 为非厄米算符时分别对应 $\sum_n(E_n-E_k)^2|F_{nk}|^2$ 与 $\sum_n(E_n-E_k)^2|F_{kn}|^2$；当 $F$ 厄米时二者相等。
+\end{solution}
+
+\begin{problem}{习题 5.24}{第 5 章\quad 课后习题}
+对于一维粒子，$H = p^2/2\mu + V(x)$，证明求和规则：
+\[
+\sum_{n}(E_n - E_k)^2 |x_{nk}|^2 = -2\hbar^2\frac{\partial E_k}{\partial\mu}.
+\]
+\end{problem}
+\begin{solution}
+算符 $x$ 是厄米算符，利用习题 5.23 的结果及 $[H, x] = -\frac{\mathrm{i}\hbar}{\mu}p$，有
+\[
+\sum_{n}(E_n - E_k)^2 |x_{nk}|^2 = -\bra{k}[H, x]^2\ket{k} = -\bra{k}\left(-\frac{\mathrm{i}\hbar}{\mu}p\right)^2\ket{k} = \frac{\hbar^2}{\mu^2}\bra{k}p^2\ket{k}.
+\]
+另一方面，对本征能量 $E_k(\mu) = \bra{k}H(\mu)\ket{k}$ 关于质量参数 $\mu$ 求偏导（Hellmann--Feynman 定理），利用归一化条件 $\frac{\partial}{\partial\mu}\braket{k}{k} = 0$：
+\[
+\frac{\partial E_k}{\partial\mu} = \bra{k}\frac{\partial H}{\partial\mu}\ket{k} = \bra{k}\left(-\frac{p^2}{2\mu^2}\right)\ket{k} = -\frac{1}{2\mu^2}\bra{k}p^2\ket{k}.
+\]
+将 $\frac{1}{\mu^2}\bra{k}p^2\ket{k} = -2\frac{\partial E_k}{\partial\mu}$ 代入上式，即证得
+\[
+\boxed{\sum_{n}(E_n - E_k)^2 |x_{nk}|^2 = -2\hbar^2\frac{\partial E_k}{\partial\mu}.}
+\]
+\textbf{物理说明：}质量 $\mu$ 增大时动能项减小，束缚态能级 $E_k$ 下降（$\frac{\partial E_k}{\partial\mu} < 0$），故右侧为正值，与左侧非负一致。
+\end{solution}
+
+\begin{problem}{习题 5.25}{第 5 章\quad 课后习题}
+对于中心力场中粒子的 $\mathrm{s}$ 态（$l=0$）和 $\mathrm{p}$ 态（$l=1$），证明：
+\[
+\sum_{n}(E_{n'\mathrm{s}} - E_{n\mathrm{p}})^2 |z_{n'\mathrm{s}, n\mathrm{p}}|^2 = \frac{2\hbar^2}{3\mu}\left\langle\frac{\vec{p}^2}{2\mu}\right\rangle_{n'\mathrm{s}}.
+\]
+如中心力场 $V(r) \propto r^\nu$，利用位力（virial）定理，进一步证明：
+\[
+\sum_{n}(E_{n'\mathrm{s}} - E_{n\mathrm{p}})^2 |z_{n'\mathrm{s}, n\mathrm{p}}|^2 = \frac{2\nu}{3(2+\nu)}\frac{\hbar^2}{\mu}E_{n'\mathrm{s}}.
+\]
+\end{problem}
+\begin{solution}
+算符 $z$ 为厄米算符，且 $[H, z] = -\frac{\mathrm{i}\hbar}{\mu}p_z$。对 $\mathrm{s}$ 态 $\ket{k} = \ket{n'\mathrm{s}}$（$l = 0, m = 0$）应用习题 5.23 的求和规则，得
+\[
+\sum_{n, l, m}(E_{n'\mathrm{s}} - E_{nlm})^2 |z_{n'\mathrm{s}, nlm}|^2 = -\bra{n'\mathrm{s}}[H, z]^2\ket{n'\mathrm{s}} = \frac{\hbar^2}{\mu^2}\bra{n'\mathrm{s}}p_z^2\ket{n'\mathrm{s}}.
+\]
+由电偶极跃迁选择定则（$\Delta l = \pm 1$，$\Delta m = 0$），从 $\mathrm{s}$ 态（$l = 0, m = 0$）出发，算符 $z = r\cos\theta$ 仅与 $\mathrm{p}$ 态（$l = 1, m = 0$）有非零矩阵元，因此左侧求和只保留 $l = 1$（即 $n\mathrm{p}$ 态）的贡献。
+
+又因 $\mathrm{s}$ 态具有球对称性，动能算符各分量平均值相等：
+\[
+\bra{n'\mathrm{s}}p_x^2\ket{n'\mathrm{s}} = \bra{n'\mathrm{s}}p_y^2\ket{n'\mathrm{s}} = \bra{n'\mathrm{s}}p_z^2\ket{n'\mathrm{s}} = \frac{1}{3}\bra{n'\mathrm{s}}\vec{p}^2\ket{n'\mathrm{s}}.
+\]
+代入即证得第一式：
+\[
+\boxed{\sum_{n}(E_{n'\mathrm{s}} - E_{n\mathrm{p}})^2 |z_{n'\mathrm{s}, n\mathrm{p}}|^2 = \frac{\hbar^2}{3\mu^2}\bra{n'\mathrm{s}}\vec{p}^2\ket{n'\mathrm{s}} = \frac{2\hbar^2}{3\mu}\left\langle\frac{\vec{p}^2}{2\mu}\right\rangle_{n'\mathrm{s}}.}
+\]
+
+当中心力场 $V(r) \propto r^\nu$ 时，由三维位力（virial）定理：
+\[
+2\langle T\rangle = \langle \vec{r}\cdot\nabla V(r)\rangle = \nu\langle V\rangle.
+\]
+结合总能量 $E = \langle T\rangle + \langle V\rangle = \left(1 + \frac{2}{\nu}\right)\langle T\rangle = \frac{2+\nu}{\nu}\langle T\rangle$，解得
+\[
+\left\langle\frac{\vec{p}^2}{2\mu}\right\rangle_{n'\mathrm{s}} = \langle T\rangle_{n'\mathrm{s}} = \frac{\nu}{2+\nu}E_{n'\mathrm{s}}.
+\]
+代入第一式，即证得第二式：
+\[
+\boxed{\sum_{n}(E_{n'\mathrm{s}} - E_{n\mathrm{p}})^2 |z_{n'\mathrm{s}, n\mathrm{p}}|^2 = \frac{2\nu}{3(2+\nu)}\frac{\hbar^2}{\mu}E_{n'\mathrm{s}}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 5.26}{第 5 章\quad 课后习题}
+对于一维谐振子，试利用能级公式、位力（virial）定理及求和规则，计算矩阵元 $x_{nk}$。
+\end{problem}
+\begin{solution}
+设一维谐振子的 Hamilton 量为 $H = \frac{p^2}{2\mu} + \frac{1}{2}\mu\omega^2 x^2$，其能级公式为
+\[
+E_n = \left(n + \frac{1}{2}\right)\hbar\omega \qquad (n = 0, 1, 2, \dots),
+\]
+相邻能级间隔恒为 $E_n - E_k = (n - k)\hbar\omega$。
+
+\textbf{第一步：利用位力定理与求和规则列出三个方程。}
+\begin{enumerate}
+  \item 由位力定理（$V(x) \propto x^2$，故 $\nu = 2$），有
+  \[
+  \langle T\rangle_k = \langle V\rangle_k = \frac{1}{2}E_k = \frac{1}{2}\left(k + \frac{1}{2}\right)\hbar\omega.
+  \]
+  由 $\langle V\rangle_k = \frac{1}{2}\mu\omega^2\bra{k}x^2\ket{k} = \frac{1}{2}\mu\omega^2\sum_n |x_{nk}|^2$，得
+  \[
+  \sum_{n}|x_{nk}|^2 = \frac{\hbar}{\mu\omega}\left(k + \frac{1}{2}\right).
+  \]
+  \item 由习题 5.18 的求和规则，得
+  \[
+  \sum_{n}(E_n - E_k)|x_{nk}|^2 = \frac{\hbar^2}{2\mu}.
+  \]
+  \item 由习题 5.23（或习题 5.24）的求和规则，得
+  \[
+  \sum_{n}(E_n - E_k)^2 |x_{nk}|^2 = \frac{\hbar^2}{\mu^2}\bra{k}p^2\ket{k} = \frac{2\hbar^2}{\mu}\langle T\rangle_k = \frac{\hbar^2}{\mu}\left(k + \frac{1}{2}\right)\hbar\omega.
+  \]
+\end{enumerate}
+
+\textbf{第二步：确定选择定则（非零矩阵元位置）。}
+由方程 (1) 与方程 (3) 消去 $\left(k + \frac{1}{2}\right)$，可得
+\[
+\sum_{n}\bigl[(E_n - E_k)^2 - (\hbar\omega)^2\bigr]|x_{nk}|^2 = 0.
+\]
+代入 $E_n - E_k = (n - k)\hbar\omega$ 并约去 $(\hbar\omega)^2$，得
+\[
+\sum_{n}\bigl[(n - k)^2 - 1\bigr]|x_{nk}|^2 = 0.
+\]
+\begin{itemize}
+  \item 当 $n = k$ 时，由于谐振子势能 $V(-x) = V(x)$ 具有空间反演对称性，能量本征态 $\ket{k}$ 具有确定宇称，而 $x$ 是奇宇称算符，故对角元 $x_{kk} = 0$。
+  \item 其余各项中，对于 $|n - k| \ge 2$ 均有 $(n - k)^2 - 1 > 0$ 且 $|x_{nk}|^2 \ge 0$；而 $n = k \pm 1$ 对应系数恰为零。
+\end{itemize}
+因此必须有
+\[
+x_{nk} = 0 \qquad (|n - k| \neq 1),
+\]
+即矩阵元仅在 $n = k + 1$ 与 $n = k - 1$ 处可能非零。
+
+\textbf{第三步：求解非零矩阵元。}
+将选择定则代入方程 (1) 和方程 (2)（对 $k \ge 1$）：
+\[
+\begin{cases}
+|x_{k+1, k}|^2 + |x_{k-1, k}|^2 = \dfrac{\hbar}{\mu\omega}\left(k + \dfrac{1}{2}\right), \\[1em]
+|x_{k+1, k}|^2 - |x_{k-1, k}|^2 = \dfrac{\hbar}{2\mu\omega}.
+\end{cases}
+\]
+两式相加与相减，解得
+\[
+|x_{k+1, k}|^2 = \frac{\hbar}{2\mu\omega}(k + 1), \qquad |x_{k-1, k}|^2 = \frac{\hbar}{2\mu\omega}k.
+\]
+（当 $k = 0$ 时，不存在 $n = -1$ 态，两式直接给出 $|x_{1, 0}|^2 = \frac{\hbar}{2\mu\omega}$，与上述公式在 $k = 0$ 时完全一致。）
+
+忽略可任意选取的相位因子（取实正相位约定），即得一维谐振子的坐标矩阵元：
+\[
+\boxed{x_{nk} = \sqrt{\frac{\hbar}{2\mu\omega}}\left(\sqrt{k + 1}\,\delta_{n, k+1} + \sqrt{k}\,\delta_{n, k-1}\right).}
+\]
+\end{solution}

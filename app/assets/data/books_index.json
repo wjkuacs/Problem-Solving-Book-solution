@@ -32,6 +32,17 @@
       "problemCount": 542,
       "solvedCount": 542,
       "figureCount": 247
+    },
+    {
+      "id": "zeng_quantum_mechanics",
+      "title": "曾谨言《量子力学（卷 I）》",
+      "author": "曾谨言",
+      "subtitle": "第四版 · 第 1–14 章 · 例题（练习）与课后习题",
+      "asset": "assets/data/zeng_quantum_mechanics.json",
+      "chapterCount": 14,
+      "problemCount": 377,
+      "solvedCount": 377,
+      "figureCount": 26
     }
   ]
 }

@@ -1,0 +1,2244 @@
+\bookchapter{4}{力学量用算符表达}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 4.1.1}{第 4 章\quad 正文练习}
+证明：
+\[
+[\hat{p}_\alpha, f(\vec{r})] = -\mathrm{i}\hbar\frac{\partial f}{\partial x_\alpha} \qquad (\alpha = 1,2,3).
+\]
+\end{problem}
+
+\begin{solution}
+在坐标表象中，动量算符的分量为 $\hat{p}_\alpha = -\mathrm{i}\hbar\frac{\partial}{\partial x_\alpha}$（$\alpha = 1,2,3$）。任取一满足正则性条件的波函数 $\psi(\vec{r})$，将对易式 $[\hat{p}_\alpha, f(\vec{r})]$ 作用于 $\psi(\vec{r})$ 上，利用求导的 Leibniz 法则得
+\begin{align*}
+[\hat{p}_\alpha, f(\vec{r})]\psi(\vec{r})
+&= \hat{p}_\alpha\bigl(f(\vec{r})\psi(\vec{r})\bigr) - f(\vec{r})\hat{p}_\alpha\psi(\vec{r}) \\
+&= -\mathrm{i}\hbar\frac{\partial}{\partial x_\alpha}\bigl(f\psi\bigr) + \mathrm{i}\hbar f\frac{\partial\psi}{\partial x_\alpha} \\
+&= -\mathrm{i}\hbar\frac{\partial f}{\partial x_\alpha}\psi - \mathrm{i}\hbar f\frac{\partial\psi}{\partial x_\alpha} + \mathrm{i}\hbar f\frac{\partial\psi}{\partial x_\alpha} \\
+&= -\mathrm{i}\hbar\frac{\partial f}{\partial x_\alpha}\psi(\vec{r}).
+\end{align*}
+由于 $\psi(\vec{r})$ 是任意波函数，故得算符等式
+\[
+\boxed{[\hat{p}_\alpha, f(\vec{r})] = -\mathrm{i}\hbar\frac{\partial f}{\partial x_\alpha} \qquad (\alpha = 1,2,3).}
+\]
+当 $f(\vec{r}) = x_\beta$ 时，此式退化为正则对易关系 $[\hat{p}_\alpha, x_\beta] = -\mathrm{i}\hbar\delta_{\alpha\beta}$，符合预期。
+\end{solution}
+
+\begin{problem}{练习 4.1.2}{第 4 章\quad 正文练习}
+令 $\hat{l}_{\pm} = \hat{l}_x \pm \mathrm{i}\hat{l}_y$，证明：
+\[
+\hat{l}_z\hat{l}_{\pm} = \hat{l}_{\pm}(\hat{l}_z \pm \hbar), \qquad \text{即} \qquad [\hat{l}_z, \hat{l}_{\pm}] = \pm\hbar\hat{l}_{\pm}.
+\]
+\end{problem}
+
+\begin{solution}
+利用角动量分量的基本对易关系：
+\[
+[\hat{l}_z, \hat{l}_x] = \mathrm{i}\hbar\hat{l}_y, \qquad [\hat{l}_z, \hat{l}_y] = -\mathrm{i}\hbar\hat{l}_x.
+\]
+计算 $[\hat{l}_z, \hat{l}_{\pm}]$：
+\begin{align*}
+[\hat{l}_z, \hat{l}_{\pm}]
+&= [\hat{l}_z, \hat{l}_x \pm \mathrm{i}\hat{l}_y] \\
+&= [\hat{l}_z, \hat{l}_x] \pm \mathrm{i}[\hat{l}_z, \hat{l}_y] \\
+&= \mathrm{i}\hbar\hat{l}_y \pm \mathrm{i}(-\mathrm{i}\hbar\hat{l}_x) \\
+&= \mathrm{i}\hbar\hat{l}_y \pm \hbar\hat{l}_x \\
+&= \pm\hbar(\hat{l}_x \pm \mathrm{i}\hat{l}_y) = \pm\hbar\hat{l}_{\pm}.
+\end{align*}
+由对易式的定义 $[\hat{l}_z, \hat{l}_{\pm}] = \hat{l}_z\hat{l}_{\pm} - \hat{l}_{\pm}\hat{l}_z$，移项即得
+\[
+\boxed{\hat{l}_z\hat{l}_{\pm} = \hat{l}_{\pm}(\hat{l}_z \pm \hbar), \qquad [\hat{l}_z, \hat{l}_{\pm}] = \pm\hbar\hat{l}_{\pm}.}
+\]
+这表明 $\hat{l}_+$ 与 $\hat{l}_-$ 分别是 $\hat{l}_z$ 本征值的升算符与降算符。
+\end{solution}
+
+\begin{problem}{练习 4.1.3}{第 4 章\quad 正文练习}
+证明：
+\[
+[\hat{l}_\alpha, r^2] = 0, \qquad [\hat{l}_\alpha, \hat{p}^2] = 0, \qquad [\hat{l}_\alpha, \vec{r}\cdot\hat{\vec{p}}] = 0 \qquad (\alpha = x,y,z,\ \vec{r}\cdot\hat{\vec{p}} \equiv x\hat{p}_x + y\hat{p}_y + z\hat{p}_z).
+\]
+\end{problem}
+
+\begin{solution}
+利用角动量分量与坐标、动量分量的对易关系（采用指标 $\alpha, \beta, \gamma \in \{1,2,3\}$ 及 Levi-Civita 符号 $\varepsilon_{\alpha\beta\gamma}$）：
+\[
+[\hat{l}_\alpha, x_\beta] = \mathrm{i}\hbar\sum_{\gamma}\varepsilon_{\alpha\beta\gamma}x_\gamma, \qquad
+[\hat{l}_\alpha, \hat{p}_\beta] = \mathrm{i}\hbar\sum_{\gamma}\varepsilon_{\alpha\beta\gamma}\hat{p}_\gamma.
+\]
+\begin{enumerate}
+  \item 计算 $[\hat{l}_\alpha, r^2]$：因为 $r^2 = \sum_\beta x_\beta^2$，所以
+  \begin{align*}
+  [\hat{l}_\alpha, r^2]
+  &= \sum_{\beta}\bigl(x_\beta[\hat{l}_\alpha, x_\beta] + [\hat{l}_\alpha, x_\beta]x_\beta\bigr) \\
+  &= 2\mathrm{i}\hbar\sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma}x_\beta x_\gamma = 0,
+  \end{align*}
+  最后一步利用了 $\varepsilon_{\alpha\beta\gamma}$ 关于 $\beta, \gamma$ 反对称，而 $x_\beta x_\gamma$ 关于 $\beta, \gamma$ 对称。
+
+  \item 计算 $[\hat{l}_\alpha, \hat{p}^2]$：同理，$\hat{p}^2 = \sum_\beta \hat{p}_\beta^2$，且 $[\hat{p}_\beta, \hat{p}_\gamma] = 0$，故
+  \begin{align*}
+  [\hat{l}_\alpha, \hat{p}^2]
+  &= \sum_{\beta}\bigl(\hat{p}_\beta[\hat{l}_\alpha, \hat{p}_\beta] + [\hat{l}_\alpha, \hat{p}_\beta]\hat{p}_\beta\bigr) \\
+  &= 2\mathrm{i}\hbar\sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma}\hat{p}_\beta\hat{p}_\gamma = 0.
+  \end{align*}
+
+  \item 计算 $[\hat{l}_\alpha, \vec{r}\cdot\hat{\vec{p}}]$：
+  \begin{align*}
+  [\hat{l}_\alpha, \vec{r}\cdot\hat{\vec{p}}]
+  &= \sum_{\beta}\bigl([\hat{l}_\alpha, x_\beta]\hat{p}_\beta + x_\beta[\hat{l}_\alpha, \hat{p}_\beta]\bigr) \\
+  &= \mathrm{i}\hbar\sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma}(x_\gamma\hat{p}_\beta + x_\beta\hat{p}_\gamma).
+  \end{align*}
+  由于 $x_\gamma\hat{p}_\beta + x_\beta\hat{p}_\gamma$ 关于指标 $\beta, \gamma$ 对称，而 $\varepsilon_{\alpha\beta\gamma}$ 关于 $\beta, \gamma$ 反对称，求和结果为 $0$。
+\end{enumerate}
+综上，
+\[
+\boxed{[\hat{l}_\alpha, r^2] = 0, \qquad [\hat{l}_\alpha, \hat{p}^2] = 0, \qquad [\hat{l}_\alpha, \vec{r}\cdot\hat{\vec{p}}] = 0.}
+\]
+从物理上看，$r^2$、$\hat{p}^2$ 与 $\vec{r}\cdot\hat{\vec{p}}$ 均为转动不变量（标量算符），而 $\hat{l}_\alpha$ 是绕 $\alpha$ 轴无穷小转动的生成元，故三者均与 $\hat{l}_\alpha$ 对易。
+\end{solution}
+
+\begin{problem}{练习 4.1.4}{第 4 章\quad 正文练习}
+证明：
+\[
+\hat{l}_{\pm}\hat{l}_{\mp} = \hat{\vec{l}}^2 - \hat{l}_z^2 \pm \hbar\hat{l}_z, \qquad [\hat{l}_+, \hat{l}_-] = 2\hbar\hat{l}_z.
+\]
+\end{problem}
+
+\begin{solution}
+将 $\hat{l}_{\pm} = \hat{l}_x \pm \mathrm{i}\hat{l}_y$ 直接展开并利用 $[\hat{l}_x, \hat{l}_y] = \mathrm{i}\hbar\hat{l}_z$：
+\begin{align*}
+\hat{l}_{\pm}\hat{l}_{\mp}
+&= (\hat{l}_x \pm \mathrm{i}\hat{l}_y)(\hat{l}_x \mp \mathrm{i}\hat{l}_y) \\
+&= \hat{l}_x^2 + \hat{l}_y^2 \mp \mathrm{i}(\hat{l}_x\hat{l}_y - \hat{l}_y\hat{l}_x) \\
+&= (\hat{\vec{l}}^2 - \hat{l}_z^2) \mp \mathrm{i}[\hat{l}_x, \hat{l}_y] \\
+&= \hat{\vec{l}}^2 - \hat{l}_z^2 \mp \mathrm{i}(\mathrm{i}\hbar\hat{l}_z) \\
+&= \hat{\vec{l}}^2 - \hat{l}_z^2 \pm \hbar\hat{l}_z.
+\end{align*}
+由此立得对易关系：
+\begin{align*}
+[\hat{l}_+, \hat{l}_-]
+&= \hat{l}_+\hat{l}_- - \hat{l}_-\hat{l}_+ \\
+&= (\hat{\vec{l}}^2 - \hat{l}_z^2 + \hbar\hat{l}_z) - (\hat{\vec{l}}^2 - \hat{l}_z^2 - \hbar\hat{l}_z) \\
+&= 2\hbar\hat{l}_z.
+\end{align*}
+即
+\[
+\boxed{\hat{l}_{\pm}\hat{l}_{\mp} = \hat{\vec{l}}^2 - \hat{l}_z^2 \pm \hbar\hat{l}_z, \qquad [\hat{l}_+, \hat{l}_-] = 2\hbar\hat{l}_z.}
+\]
+\end{solution}
+
+\begin{problem}{练习 4.1.5}{第 4 章\quad 正文练习}
+证明：
+\[
+[\hat{p}_x^2, f(x)] = -\hbar^2\frac{\partial^2 f}{\partial x^2} - 2\mathrm{i}\hbar\frac{\partial f}{\partial x}\hat{p}_x.
+\]
+\end{problem}
+
+\begin{solution}
+利用对易式恒等式 $[\hat{A}\hat{B}, \hat{C}] = \hat{A}[\hat{B}, \hat{C}] + [\hat{A}, \hat{C}]\hat{B}$ 以及练习 4.1.1 的结论 $[\hat{p}_x, g(x)] = -\mathrm{i}\hbar\frac{\partial g}{\partial x}$，可得
+\begin{align*}
+[\hat{p}_x^2, f(x)]
+&= \hat{p}_x[\hat{p}_x, f(x)] + [\hat{p}_x, f(x)]\hat{p}_x \\
+&= \hat{p}_x\left(-\mathrm{i}\hbar\frac{\partial f}{\partial x}\right) + \left(-\mathrm{i}\hbar\frac{\partial f}{\partial x}\right)\hat{p}_x \\
+&= -\mathrm{i}\hbar\left(\left[\hat{p}_x, \frac{\partial f}{\partial x}\right] + \frac{\partial f}{\partial x}\hat{p}_x\right) - \mathrm{i}\hbar\frac{\partial f}{\partial x}\hat{p}_x \\
+&= -\mathrm{i}\hbar\left(-\mathrm{i}\hbar\frac{\partial^2 f}{\partial x^2}\right) - 2\mathrm{i}\hbar\frac{\partial f}{\partial x}\hat{p}_x \\
+&= -\hbar^2\frac{\partial^2 f}{\partial x^2} - 2\mathrm{i}\hbar\frac{\partial f}{\partial x}\hat{p}_x.
+\end{align*}
+故
+\[
+\boxed{[\hat{p}_x^2, f(x)] = -\hbar^2\frac{\partial^2 f}{\partial x^2} - 2\mathrm{i}\hbar\frac{\partial f}{\partial x}\hat{p}_x.}
+\]
+若写成对称化形式，亦有 $[\hat{p}_x^2, f] = -\mathrm{i}\hbar\left(\hat{p}_x\frac{\partial f}{\partial x} + \frac{\partial f}{\partial x}\hat{p}_x\right)$。
+\end{solution}
+
+\begin{problem}{练习 4.1.6}{第 4 章\quad 正文练习}
+证明：$[\hat{\vec{l}}, V(r)] = 0$，其中 $V(r)$ 是径向坐标 $r$ 的函数。
+\end{problem}
+
+\begin{solution}
+由于 $r = \sqrt{x^2 + y^2 + z^2}$，$V(r)$ 是坐标的函数。利用 $[\hat{l}_\alpha, x_\beta] = \mathrm{i}\hbar\sum_\gamma \varepsilon_{\alpha\beta\gamma}x_\gamma$ 以及求导链式法则，对任意函数 $f(\vec{r})$ 有
+\begin{align*}
+[\hat{l}_\alpha, f(\vec{r})]
+&= \sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma} x_\beta[\hat{p}_\gamma, f(\vec{r})] \\
+&= -\mathrm{i}\hbar\sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma} x_\beta\frac{\partial f}{\partial x_\gamma}.
+\end{align*}
+取 $f(\vec{r}) = V(r)$，则
+\[
+\frac{\partial V(r)}{\partial x_\gamma} = \frac{\dd V}{\dd r}\frac{\partial r}{\partial x_\gamma} = \frac{\dd V}{\dd r}\frac{x_\gamma}{r}.
+\]
+代入上式得
+\[
+[\hat{l}_\alpha, V(r)] = -\mathrm{i}\hbar\frac{1}{r}\frac{\dd V}{\dd r}\sum_{\beta,\gamma}\varepsilon_{\alpha\beta\gamma}x_\beta x_\gamma = 0,
+\]
+因为 $\varepsilon_{\alpha\beta\gamma}$ 关于 $\beta, \gamma$ 反对称而 $x_\beta x_\gamma$ 对称。此式对 $\alpha = x, y, z$ 均成立，故
+\[
+\boxed{[\hat{\vec{l}}, V(r)] = 0.}
+\]
+从球坐标系看，$\hat{\vec{l}}$ 仅含角度变量 $\theta, \varphi$ 及其偏导数，不涉及 $r$ 或 $\partial/\partial r$，显然与 $V(r)$ 对易。
+\end{solution}
+
+\begin{problem}{练习 4.1.7}{第 4 章\quad 正文练习}
+证明：
+\[
+\hat{T} = -\frac{\hbar^2}{2m}\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} + \frac{\hat{\vec{l}}^2}{2mr^2} = \frac{\hat{p}_r^2}{2m} + \frac{\hat{\vec{l}}^2}{2mr^2},
+\]
+其中 $\hat{p}_r = -\mathrm{i}\hbar\left(\frac{\partial}{\partial r} + \frac{1}{r}\right)$。
+\end{problem}
+
+\begin{solution}
+在球坐标系 $(r, \theta, \varphi)$ 下，拉普拉斯算符为
+\[
+\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right) + \frac{1}{r^2}\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right].
+\]
+而轨道角动量平方算符在球坐标系中的表达式为
+\[
+\hat{\vec{l}}^2 = -\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right].
+\]
+因此动能算符 $\hat{T} = -\frac{\hbar^2}{2m}\nabla^2$ 可写成
+\[
+\hat{T} = -\frac{\hbar^2}{2m}\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} + \frac{\hat{\vec{l}}^2}{2mr^2}.
+\]
+下面验证 $\hat{p}_r^2 = -\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r}$。将 $\hat{p}_r = -\mathrm{i}\hbar\left(\frac{\partial}{\partial r} + \frac{1}{r}\right) = -\mathrm{i}\hbar\frac{1}{r}\frac{\partial}{\partial r}r$ 平方并作用于任意函数 $\psi$ 上：
+\begin{align*}
+\hat{p}_r^2\psi
+&= (-\mathrm{i}\hbar)^2\left(\frac{1}{r}\frac{\partial}{\partial r}r\right)\left(\frac{1}{r}\frac{\partial}{\partial r}r\psi\right) \\
+&= -\hbar^2\frac{1}{r}\frac{\partial^2}{\partial r^2}(r\psi) \\
+&= -\hbar^2\frac{1}{r}\frac{\partial}{\partial r}\left(\psi + r\frac{\partial\psi}{\partial r}\right) \\
+&= -\hbar^2\frac{1}{r}\left(2\frac{\partial\psi}{\partial r} + r\frac{\partial^2\psi}{\partial r^2}\right) \\
+&= -\hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right)\psi \\
+&= -\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\psi}{\partial r}\right).
+\end{align*}
+于是得
+\[
+\boxed{\hat{T} = -\frac{\hbar^2}{2m}\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} + \frac{\hat{\vec{l}}^2}{2mr^2} = \frac{\hat{p}_r^2}{2m} + \frac{\hat{\vec{l}}^2}{2mr^2}.}
+\]
+其中 $\frac{\hat{p}_r^2}{2m}$ 代表径向动能，而 $\frac{\hat{\vec{l}}^2}{2mr^2}$ 代表离心（转动）动能。
+\end{solution}
+
+\begin{problem}{练习 4.1.8}{第 4 章\quad 正文练习}
+设 $\hat{A}$ 和 $\hat{B}$ 之逆算符都存在，证明：$(\hat{A}\hat{B})^{-1} = \hat{B}^{-1}\hat{A}^{-1}$。
+\end{problem}
+
+\begin{solution}
+根据逆算符的定义，只需验证 $\hat{B}^{-1}\hat{A}^{-1}$ 与 $\hat{A}\hat{B}$ 从左、右相乘均等于单位算符 $\hat{I}$：
+\begin{align*}
+(\hat{A}\hat{B})(\hat{B}^{-1}\hat{A}^{-1}) &= \hat{A}(\hat{B}\hat{B}^{-1})\hat{A}^{-1} = \hat{A}\hat{I}\hat{A}^{-1} = \hat{A}\hat{A}^{-1} = \hat{I}, \\
+(\hat{B}^{-1}\hat{A}^{-1})(\hat{A}\hat{B}) &= \hat{B}^{-1}(\hat{A}^{-1}\hat{A})\hat{B} = \hat{B}^{-1}\hat{I}\hat{B} = \hat{B}^{-1}\hat{B} = \hat{I}.
+\end{align*}
+由于逆算符若存在则必唯一，故
+\[
+\boxed{(\hat{A}\hat{B})^{-1} = \hat{B}^{-1}\hat{A}^{-1}.}
+\]
+注意算符乘积求逆时须颠倒次序。
+\end{solution}
+
+\begin{problem}{练习 4.1.9}{第 4 章\quad 正文练习}
+证明：$\exp\left(a\frac{\dd}{\dd x}\right)f(x) = f(x + a)$。
+\end{problem}
+
+\begin{solution}
+假设函数 $f(x)$ 在点 $x$ 附近解析（其 Taylor 级数在 $x+a$ 处收敛）。利用算符指数函数的幂级数定义，将 $\exp\left(a\frac{\dd}{\dd x}\right)$ 展开并作用于 $f(x)$：
+\begin{align*}
+\exp\left(a\frac{\dd}{\dd x}\right)f(x)
+&= \sum_{n=0}^{\infty}\frac{1}{n!}\left(a\frac{\dd}{\dd x}\right)^n f(x) \\
+&= \sum_{n=0}^{\infty}\frac{a^n}{n!}\frac{\dd^n f(x)}{\dd x^n} \\
+&= f(x) + a f'(x) + \frac{a^2}{2!}f''(x) + \cdots \\
+&= f(x + a),
+\end{align*}
+最后一步即为 $f(x+a)$ 在 $x$ 处的 Taylor 展开式。故
+\[
+\boxed{\exp\left(a\frac{\dd}{\dd x}\right)f(x) = f(x + a).}
+\]
+注意到 $\hat{p}_x = -\mathrm{i}\hbar\frac{\dd}{\dd x}$，上式也可写成 $\exp\left(\frac{\mathrm{i}}{\hbar}a\hat{p}_x\right)f(x) = f(x+a)$，说明动量算符是空间平移变换的生成元。
+\end{solution}
+
+\begin{problem}{练习 4.1.10}{第 4 章\quad 正文练习}
+证明在 $x$ 表象中，$\widetilde{\hat{p}}_x = -\hat{p}_x$。
+\end{problem}
+
+\begin{solution}
+算符 $\hat{A}$ 的转置算符 $\widetilde{\hat{A}}$ 由如下内积关系定义（对任意满足边界条件的波函数 $\varphi(x), \psi(x)$）：
+\[
+\int_{-\infty}^{\infty}\varphi(x)\bigl(\widetilde{\hat{A}}\psi(x)\bigr)\dd x = \int_{-\infty}^{\infty}\bigl(\hat{A}\varphi(x)\bigr)\psi(x)\dd x.
+\]
+在 $x$ 表象中，$\hat{p}_x = -\mathrm{i}\hbar\frac{\partial}{\partial x}$。设 $\varphi(x), \psi(x)$ 在 $x \to \pm\infty$ 时满足 $\varphi(x)\psi(x) \to 0$，利用分部积分法得
+\begin{align*}
+\int_{-\infty}^{\infty}\bigl(\hat{p}_x\varphi(x)\bigr)\psi(x)\dd x
+&= \int_{-\infty}^{\infty}\left(-\mathrm{i}\hbar\frac{\partial\varphi}{\partial x}\right)\psi(x)\dd x \\
+&= \Bigl[-\mathrm{i}\hbar\varphi(x)\psi(x)\Bigr]_{-\infty}^{\infty} + \int_{-\infty}^{\infty}\varphi(x)\left(\mathrm{i}\hbar\frac{\partial\psi}{\partial x}\right)\dd x \\
+&= \int_{-\infty}^{\infty}\varphi(x)\bigl(-\hat{p}_x\psi(x)\bigr)\dd x.
+\end{align*}
+对比转置算符的定义，并注意到 $\varphi, \psi$ 的任意性，即得
+\[
+\boxed{\widetilde{\hat{p}}_x = -\hat{p}_x.}
+\]
+\end{solution}
+
+\begin{problem}{练习 4.1.11}{第 4 章\quad 正文练习}
+证明：$\widetilde{(\hat{A}\hat{B})} = \widetilde{\hat{B}}\widetilde{\hat{A}}$（$\hat{A}$ 与 $\hat{B}$ 是任意两个算符）。
+\end{problem}
+
+\begin{solution}
+对任意满足定义域及边界条件的波函数 $\varphi, \psi$，连续应用两次转置算符的定义（记 $\langle \varphi | \psi \rangle_{\mathrm{T}} = \int \varphi \psi\,\dd\tau$）：
+\begin{align*}
+\int \varphi\,\bigl(\widetilde{\hat{A}\hat{B}}\,\psi\bigr)\dd\tau
+&= \int \bigl(\hat{A}\hat{B}\varphi\bigr)\psi\,\dd\tau \\
+&= \int \bigl(\hat{A}(\hat{B}\varphi)\bigr)\psi\,\dd\tau \\
+&= \int (\hat{B}\varphi)\bigl(\widetilde{\hat{A}}\psi\bigr)\dd\tau \\
+&= \int \varphi\,\bigl(\widetilde{\hat{B}}\widetilde{\hat{A}}\psi\bigr)\dd\tau.
+\end{align*}
+因 $\varphi, \psi$ 为任意波函数，故有
+\[
+\boxed{\widetilde{(\hat{A}\hat{B})} = \widetilde{\hat{B}}\widetilde{\hat{A}}.}
+\]
+（注：从矩阵元角度看，$(\widetilde{AB})_{ij} = (AB)_{ji} = \sum_k A_{jk}B_{ki} = \sum_k (\widetilde{B})_{ik}(\widetilde{A})_{kj} = (\widetilde{B}\widetilde{A})_{ij}$，完全一致。）
+\end{solution}
+
+\begin{problem}{练习 4.1.12}{第 4 章\quad 正文练习}
+证明：$\hat{p}_x^+ = \hat{p}_x$。
+\end{problem}
+
+\begin{solution}
+厄米共轭算符 $\hat{A}^+$ 满足 $(\varphi, \hat{A}^+\psi) = (\hat{A}\varphi, \psi)$，其中内积为 $(\varphi, \psi) = \int_{-\infty}^{\infty}\varphi^*(x)\psi(x)\dd x$。设 $\varphi(x), \psi(x)$ 在 $x \to \pm\infty$ 时满足 $\varphi^*(x)\psi(x) \to 0$（例如平方可积波函数），利用分部积分法计算：
+\begin{align*}
+(\hat{p}_x\varphi, \psi)
+&= \int_{-\infty}^{\infty}\left(-\mathrm{i}\hbar\frac{\partial\varphi}{\partial x}\right)^*\psi(x)\dd x \\
+&= \int_{-\infty}^{\infty}\mathrm{i}\hbar\frac{\partial\varphi^*}{\partial x}\psi(x)\dd x \\
+&= \Bigl[\mathrm{i}\hbar\varphi^*(x)\psi(x)\Bigr]_{-\infty}^{\infty} - \int_{-\infty}^{\infty}\varphi^*(x)\mathrm{i}\hbar\frac{\partial\psi}{\partial x}\dd x \\
+&= \int_{-\infty}^{\infty}\varphi^*(x)\left(-\mathrm{i}\hbar\frac{\partial\psi}{\partial x}\right)\dd x \\
+&= (\varphi, \hat{p}_x\psi).
+\end{align*}
+由于 $\varphi, \psi$ 是任意的，故得
+\[
+\boxed{\hat{p}_x^+ = \hat{p}_x.}
+\]
+亦可由练习 4.1.10 得出：在 $x$ 表象中 $\hat{p}_x^* = -\hat{p}_x$，且 $\widetilde{\hat{p}}_x = -\hat{p}_x$，故 $\hat{p}_x^+ = \widetilde{\hat{p}_x^*} = (-\widetilde{\hat{p}}_x) = \hat{p}_x$。
+\end{solution}
+
+\begin{problem}{练习 4.1.13}{第 4 章\quad 正文练习}
+证明：
+\[
+(\hat{A}\hat{B}\hat{C}\cdots)^* = \hat{A}^*\hat{B}^*\hat{C}^*\cdots, \qquad (\hat{A}\hat{B}\hat{C}\cdots)^+ = \cdots\hat{C}^+\hat{B}^+\hat{A}^+.
+\]
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+  \item 先证复共轭关系：算符 $\hat{O}$ 的复共轭算符 $\hat{O}^*$ 定义为 $\hat{O}^*\psi^* = (\hat{O}\psi)^*$（等价地，$\hat{O}^*\psi = (\hat{O}\psi^*)^*$）。对两个算符 $\hat{A}, \hat{B}$ 及任意波函数 $\psi$，有
+  \[
+  (\hat{A}\hat{B})^*\psi = \bigl(\hat{A}\hat{B}\psi^*\bigr)^* = \bigl(\hat{A}(\hat{B}^*\psi)^*\bigr)^* = \hat{A}^*(\hat{B}^*\psi) = (\hat{A}^*\hat{B}^*)\psi,
+  \]
+  故 $(\hat{A}\hat{B})^* = \hat{A}^*\hat{B}^*$。由数学归纳法推广至任意有限个算符的乘积，得
+  \[
+  \boxed{(\hat{A}\hat{B}\hat{C}\cdots)^* = \hat{A}^*\hat{B}^*\hat{C}^*\cdots.}
+  \]
+
+  \item 再证厄米共轭关系：对两个算符 $\hat{A}, \hat{B}$ 及任意波函数 $\varphi, \psi$，连续应用厄米共轭的定义得
+  \[
+  \bigl(\varphi, (\hat{A}\hat{B})^+\psi\bigr) = (\hat{A}\hat{B}\varphi, \psi) = (\hat{B}\varphi, \hat{A}^+\psi) = (\varphi, \hat{B}^+\hat{A}^+\psi),
+  \]
+  所以 $(\hat{A}\hat{B})^+ = \hat{B}^+\hat{A}^+$。利用归纳法逐次拆分（例如 $(\hat{A}\hat{B}\hat{C})^+ = \hat{C}^+(\hat{A}\hat{B})^+ = \hat{C}^+\hat{B}^+\hat{A}^+$），即得
+  \[
+  \boxed{(\hat{A}\hat{B}\hat{C}\cdots)^+ = \cdots\hat{C}^+\hat{B}^+\hat{A}^+.}
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 4.1.14}{第 4 章\quad 正文练习}
+证明 $\hat{T} = \hat{\vec{p}}^2/2m$、$\hat{\vec{l}} = \vec{r}\times\hat{\vec{p}}$ 是厄米算符。
+\end{problem}
+
+\begin{solution}
+已知坐标算符 $x, y, z$ 与动量算符 $\hat{p}_x, \hat{p}_y, \hat{p}_z$ 均为厄米算符（$x_\alpha^+ = x_\alpha$，$\hat{p}_\alpha^+ = \hat{p}_\alpha$），且不同直角坐标方向的分量相互对易（$[x_\alpha, \hat{p}_\beta] = 0$ 当 $\alpha \neq \beta$）。
+\begin{enumerate}
+  \item 对于动能算符 $\hat{T} = \frac{1}{2m}(\hat{p}_x^2 + \hat{p}_y^2 + \hat{p}_z^2)$，由练习 4.1.13 及 $m$ 为实常数，有
+  \[
+  \hat{T}^+ = \frac{1}{2m}\bigl((\hat{p}_x^+)^2 + (\hat{p}_y^+)^2 + (\hat{p}_z^+)^2\bigr) = \frac{1}{2m}(\hat{p}_x^2 + \hat{p}_y^2 + \hat{p}_z^2) = \hat{T}.
+  \]
+  故 $\hat{T}$ 是厄米算符。
+
+  \item 对于角动量算符 $\hat{\vec{l}} = \vec{r}\times\hat{\vec{p}}$，先检验 $z$ 分量 $\hat{l}_z = x\hat{p}_y - y\hat{p}_x$：
+  \[
+  \hat{l}_z^+ = (x\hat{p}_y)^+ - (y\hat{p}_x)^+ = \hat{p}_y^+ x^+ - \hat{p}_x^+ y^+ = \hat{p}_y x - \hat{p}_x y = x\hat{p}_y - y\hat{p}_x = \hat{l}_z,
+  \]
+  其中利用了 $[x, \hat{p}_y] = 0$ 和 $[y, \hat{p}_x] = 0$。同理可证 $\hat{l}_x^+ = \hat{l}_x$、$\hat{l}_y^+ = \hat{l}_y$。
+\end{enumerate}
+因此
+\[
+\boxed{\hat{T}^+ = \hat{T}, \qquad \hat{\vec{l}}^+ = \hat{\vec{l}},}
+\]
+两者均为厄米算符。
+\end{solution}
+
+\begin{problem}{练习 4.1.15}{第 4 章\quad 正文练习}
+设 $\hat{A}$ 和 $\hat{B}$ 为厄米算符，证明 $\frac{1}{2}(\hat{A}\hat{B} + \hat{B}\hat{A})$ 及 $\frac{1}{2\mathrm{i}}(\hat{A}\hat{B} - \hat{B}\hat{A})$ 也是厄米算符。由此证明，任何算符 $\hat{O}$ 可以分解为 $\hat{O} = \hat{O}_+ + \mathrm{i}\hat{O}_-$，其中 $\hat{O}_+ = \frac{1}{2}(\hat{O} + \hat{O}^+)$，$\hat{O}_- = \frac{1}{2\mathrm{i}}(\hat{O} - \hat{O}^+)$ 都是厄米算符。
+\end{problem}
+
+\begin{solution}
+已知 $\hat{A}^+ = \hat{A}$，$\hat{B}^+ = \hat{B}$。利用 $(\hat{A}\hat{B})^+ = \hat{B}^+\hat{A}^+ = \hat{B}\hat{A}$ 及 $(\hat{B}\hat{A})^+ = \hat{A}^+\hat{B}^+ = \hat{A}\hat{B}$，分别求厄米共轭：
+\begin{align*}
+\left[\frac{1}{2}(\hat{A}\hat{B} + \hat{B}\hat{A})\right]^+
+&= \frac{1}{2}\bigl((\hat{A}\hat{B})^+ + (\hat{B}\hat{A})^+\bigr) = \frac{1}{2}(\hat{B}\hat{A} + \hat{A}\hat{B}) = \frac{1}{2}(\hat{A}\hat{B} + \hat{B}\hat{A}), \\
+\left[\frac{1}{2\mathrm{i}}(\hat{A}\hat{B} - \hat{B}\hat{A})\right]^+
+&= \frac{1}{-2\mathrm{i}}\bigl((\hat{A}\hat{B})^+ - (\hat{B}\hat{A})^+\bigr) = -\frac{1}{2\mathrm{i}}(\hat{B}\hat{A} - \hat{A}\hat{B}) = \frac{1}{2\mathrm{i}}(\hat{A}\hat{B} - \hat{B}\hat{A}).
+\end{align*}
+故两者均为厄米算符。
+
+对于任意算符 $\hat{O}$，定义
+\[
+\hat{O}_+ = \frac{1}{2}(\hat{O} + \hat{O}^+), \qquad \hat{O}_- = \frac{1}{2\mathrm{i}}(\hat{O} - \hat{O}^+).
+\]
+直接相加得
+\[
+\hat{O}_+ + \mathrm{i}\hat{O}_- = \frac{1}{2}(\hat{O} + \hat{O}^+) + \frac{1}{2}(\hat{O} - \hat{O}^+) = \hat{O}.
+\]
+利用 $(\hat{O}^+)^+ = \hat{O}$，验证其厄米性：
+\begin{align*}
+\hat{O}_+^+ &= \frac{1}{2}\bigl(\hat{O}^+ + (\hat{O}^+)^+\bigr) = \frac{1}{2}(\hat{O}^+ + \hat{O}) = \hat{O}_+, \\
+\hat{O}_-^+ &= \frac{1}{-2\mathrm{i}}\bigl(\hat{O}^+ - (\hat{O}^+)^+\bigr) = -\frac{1}{2\mathrm{i}}(\hat{O}^+ - \hat{O}) = \frac{1}{2\mathrm{i}}(\hat{O} - \hat{O}^+) = \hat{O}_-.
+\end{align*}
+因此 $\hat{O}_+$ 与 $\hat{O}_-$ 都是厄米算符，此分解是复数分解 $z = \operatorname{Re} z + \mathrm{i}\operatorname{Im} z$ 在算符中的推广。
+\[
+\boxed{\hat{O} = \hat{O}_+ + \mathrm{i}\hat{O}_-, \qquad \hat{O}_+^+ = \hat{O}_+, \qquad \hat{O}_-^+ = \hat{O}_-.}
+\]
+\end{solution}
+
+\begin{problem}{练习 4.3.1}{第 4 章\quad 正文练习}
+对于一维自由粒子，$\hat{p}_x = -\mathrm{i}\hbar\frac{\partial}{\partial x}$ 是否构成一个 CSCO？$\hat{H} = \frac{1}{2m}\hat{p}_x^2$ 可否选为一个 CSCO？
+
+定义空间反射算符 $\hat{P}$，$\hat{P}\psi(x) = \psi(-x)$。显然 $\hat{P}^2\psi(x) = \hat{P}\psi(-x) = \psi(x)$，所以 $\hat{P}^2 = 1$，因而 $\hat{P}$ 的本征值为 $\pm 1$，相应的本征态分别称为偶宇称态和奇宇称态。对于一维自由粒子，可否取 $(\hat{H}, \hat{P})$ 为一个 CSCO？如果可以，试写出其共同本征态。
+\end{problem}
+
+\begin{solution}
+力学量完全集（CSCO）要求集中各算符相互对易，且其共同本征态没有简并（即一组本征值唯一确定一个量子态，不计常数相位/归一化因子）。
+\begin{enumerate}
+  \item 对于 $\hat{p}_x = -\mathrm{i}\hbar\frac{\partial}{\partial x}$：其本征方程 $-\mathrm{i}\hbar\frac{\partial\psi}{\partial x} = p\psi$ 是一阶常微分方程，对每个实本征值 $p \in (-\infty, +\infty)$，只存在唯一的线性无关本征态（按 $\delta$ 函数归一化）：
+  \[
+  \psi_p(x) = \frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}px/\hbar}.
+  \]
+  本征态无简并且构成完备集，故 $\hat{p}_x$ **构成**一个 CSCO。
+
+  \item 对于 $\hat{H} = \frac{1}{2m}\hat{p}_x^2 = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}$：对每个能级 $E > 0$（令 $k = \sqrt{2mE}/\hbar > 0$），本征方程有两个线性无关的解 $\mathrm{e}^{\mathrm{i}kx}$ 与 $\mathrm{e}^{-\mathrm{i}kx}$（对应动量 $\pm\hbar k$），能级是二度简并的。故单独的 $\hat{H}$ **不能**构成 CSCO。
+
+  \item 对于 $(\hat{H}, \hat{P})$：首先验证对易性。对任意波函数 $\psi(x)$，令 $x' = -x$，有
+  \[
+  \hat{P}\hat{H}\psi(x) = -\frac{\hbar^2}{2m}\left.\frac{\dd^2\psi(u)}{\dd u^2}\right|_{u=-x} = -\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}\bigl[\psi(-x)\bigr] = \hat{H}\hat{P}\psi(x),
+  \]
+  所以 $[\hat{H}, \hat{P}] = 0$。其次，对每个能量 $E > 0$（$k = \sqrt{2mE}/\hbar > 0$），将简并子空间中的基函数按宇称组合，得到：
+  \begin{align*}
+  \psi_{E,+}(x) &= C_+\cos(kx) \quad (\text{偶宇称 } P = +1), \\
+  \psi_{E,-}(x) &= C_-\sin(kx) \quad (\text{奇宇称 } P = -1).
+  \end{align*}
+  当 $E = 0$（$k = 0$）时，有界本征态为常数 $\psi_{0,+}(x) = C_0$（偶宇称 $P = +1$），无简并。因此每一组允许的 $(E, P)$ 都唯一确定一个量子态，故 $(\hat{H}, \hat{P})$ **可以**构成一个 CSCO。按能量 $E$ 归一化时，其共同本征态（$E > 0$，$k = \sqrt{2mE}/\hbar$）为
+  \[
+  \boxed{\psi_{E,+}(x) = \sqrt{\frac{m}{\pi\hbar^2 k}}\cos(kx), \qquad \psi_{E,-}(x) = \sqrt{\frac{m}{\pi\hbar^2 k}}\sin(kx).}
+  \]
+  （验证归一化：利用 $\int_{-\infty}^{\infty}\cos(kx)\cos(k'x)\dd x = \pi\delta(k-k') = \frac{\pi\hbar^2 k}{m}\delta(E-E')$，$k,k'>0$，即得 $\langle\psi_{E,P}|\psi_{E',P'}\rangle = \delta(E-E')\delta_{PP'}$。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 4.3.2}{第 4 章\quad 正文练习}
+对于平面转子，可否选 $\hat{L}_z = -\mathrm{i}\hbar\frac{\partial}{\partial\varphi}$ 为一个 CSCO？可否选 $\hat{H} = -\frac{\hbar^2}{2I}\frac{\partial^2}{\partial\varphi^2}$ 为一个 CSCO？可否选 $(\hat{H}, \hat{P}_\varphi)$ 为一个 CSCO？这里 $\hat{P}_\varphi$ 是在 $xy$ 平面中对 $x$ 轴的镜象反射算符，$\hat{P}_\varphi\psi(\varphi) = \psi(-\varphi)$，或 $\hat{P}_\varphi\psi(x,y) = \psi(x,-y)$。可以证明 $\hat{P}_\varphi$ 的本征值为 $\pm 1$。
+\end{problem}
+
+\begin{solution}
+平面转子的位形空间是圆周 $\varphi \in [0, 2\pi)$，波函数满足单值周期性边界条件 $\psi(\varphi + 2\pi) = \psi(\varphi)$。
+\begin{enumerate}
+  \item 对于 $\hat{L}_z = -\mathrm{i}\hbar\frac{\partial}{\partial\varphi}$：本征值为 $L_z = m\hbar$（$m = 0, \pm 1, \pm 2, \cdots$），每个 $m$ 唯一对应一个归一化本征态
+  \[
+  \psi_m(\varphi) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{\mathrm{i}m\varphi}.
+  \]
+  无简并且构成完备正交归一系，故 $\hat{L}_z$ **可以**选为一个 CSCO。
+
+  \item 对于 $\hat{H} = \frac{\hat{L}_z^2}{2I} = -\frac{\hbar^2}{2I}\frac{\partial^2}{\partial\varphi^2}$：能级为 $E_m = \frac{m^2\hbar^2}{2I}$（$m = 0, 1, 2, \cdots$）。基态 $E_0 = 0$ 非简并，但所有激发态 $E_m$（$m \geqslant 1$）均为二度简并，对应 $\mathrm{e}^{\mathrm{i}m\varphi}$ 与 $\mathrm{e}^{-\mathrm{i}m\varphi}$。因此单独的 $\hat{H}$ **不能**选为一个 CSCO。
+
+  \item 对于 $(\hat{H}, \hat{P}_\varphi)$：先检验对易性，对任意 $\psi(\varphi)$ 有
+  \[
+  \hat{P}_\varphi\hat{H}\psi(\varphi) = -\frac{\hbar^2}{2I}\left.\frac{\dd^2\psi(u)}{\dd u^2}\right|_{u=-\varphi} = -\frac{\hbar^2}{2I}\frac{\dd^2}{\dd\varphi^2}\bigl[\psi(-\varphi)\bigr] = \hat{H}\hat{P}_\varphi\psi(\varphi),
+  \]
+  故 $[\hat{H}, \hat{P}_\varphi] = 0$。同时 $\hat{P}_\varphi^2 = 1$，本征值为 $\pm 1$。在简并能级 $E_m$（$m \geqslant 1$）的子空间中，构造共同本征态：
+  \begin{align*}
+  \psi_{m,+}(\varphi) &= \frac{1}{\sqrt{\pi}}\cos(m\varphi) \qquad (P_\varphi = +1), \\
+  \psi_{m,-}(\varphi) &= \frac{1}{\sqrt{\pi}}\sin(m\varphi) \qquad (P_\varphi = -1),
+  \end{align*}
+  而 $m = 0$ 对应唯一的态 $\psi_{0,+}(\varphi) = \frac{1}{\sqrt{2\pi}}$（$P_\varphi = +1$）。每个允许的 $(E_m, P_\varphi)$ 唯一确定一个量子态，故 $(\hat{H}, \hat{P}_\varphi)$ **可以**选为一个 CSCO。
+\end{enumerate}
+\[
+\boxed{\hat{L}_z\text{ 可以};\qquad \hat{H}\text{ 不可以};\qquad (\hat{H}, \hat{P}_\varphi)\text{ 可以}.}
+\]
+\end{solution}
+
+\begin{problem}{练习 4.3.3}{第 4 章\quad 正文练习}
+对于三维自由粒子，$\hat{H} = \frac{1}{2m}(\hat{p}_x^2 + \hat{p}_y^2 + \hat{p}_z^2)$，$\hat{H}$ 是否构成一个 CSCO？$(\hat{p}_x, \hat{p}_y, \hat{p}_z)$ 是否构成一个 CSCO？$(\hat{H}, \hat{\vec{l}}^2, \hat{l}_z)$ 可否选为一个 CSCO？$(x,y,z)$ 可否选为一个 CSCO？如果可以，写出它们的共同本征态。$(x, y, \hat{p}_z)$ 可否选为一个 CSCO？如果可以，写出它们的共同本征态。
+\end{problem}
+
+\begin{solution}
+逐一考察各算符集合的对易性与共同本征态的简并度（三维空间无自旋自由粒子）：
+\begin{enumerate}
+  \item $\hat{H}$：**不能**构成 CSCO。对给定能量 $E = \frac{p^2}{2m} > 0$，动量矢量 $\vec{p}$ 可指向半径为 $p = \sqrt{2mE}$ 的球面上任意方向，能量存在无穷度简并。
+
+  \item $(\hat{p}_x, \hat{p}_y, \hat{p}_z)$：**可以**构成 CSCO。三者彼此对易，其共同本征值 $(p_x, p_y, p_z)$ 唯一确定归一化平面波本征态：
+  \[
+  \psi_{\vec{p}}(\vec{r}) = \frac{1}{(2\pi\hbar)^{3/2}}\exp\left[\frac{\mathrm{i}}{\hbar}(p_x x + p_y y + p_z z)\right].
+  \]
+
+  \item $(\hat{H}, \hat{\vec{l}}^2, \hat{l}_z)$：**可以**构成 CSCO。三者彼此对易（$[\hat{H}, \hat{\vec{l}}^2] = [\hat{H}, \hat{l}_z] = [\hat{\vec{l}}^2, \hat{l}_z] = 0$）。在球坐标系下，对于给定的 $E = \frac{\hbar^2 k^2}{2m} > 0$、$l(l+1)\hbar^2$（$l = 0,1,2,\cdots$）和 $m\hbar$（$m = -l, \cdots, l$），径向方程的两个线性无关解中仅球 Bessel 函数 $j_l(kr)$ 在原点 $r = 0$ 处正则有限，故共同本征态唯一确定（无简并）：
+  \[
+  \psi_{klm}(r,\theta,\varphi) = \sqrt{\frac{2mk}{\pi\hbar^2}}\,j_l(kr)Y_l^m(\theta,\varphi).
+  \]
+  （注：上式按能量 $E$ 归一化；若按 $k$ 归一化，则前系数为 $\sqrt{\frac{2}{\pi}}\,k$。）
+
+  \item $(x, y, z)$：**可以**构成 CSCO。三者彼此对易，共同本征值 $(x', y', z')$ 唯一确定三维 Dirac $\delta$ 函数本征态：
+  \[
+  \boxed{\psi_{x'y'z'}(x,y,z) = \delta(x - x')\delta(y - y')\delta(z - z').}
+  \]
+
+  \item $(x, y, \hat{p}_z)$：**可以**构成 CSCO。不同直角坐标方向的分量彼此对易：$[x, y] = [x, \hat{p}_z] = [y, \hat{p}_z] = 0$。共同本征值 $(x', y', p_z')$ 唯一确定共同本征态：
+  \[
+  \boxed{\psi_{x'y'p_z'}(x,y,z) = \delta(x - x')\delta(y - y')\frac{1}{\sqrt{2\pi\hbar}}\exp\left(\frac{\mathrm{i}}{\hbar}p_z' z\right).}
+  \]
+\end{enumerate}
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 4.1}{第 4 章\quad 课后习题}
+证明 $F(p) = \sum_{n=0}^{\infty} A_n p^n$（$A_n$ 实数）是厄米算符。
+\end{problem}
+
+\begin{solution}
+首先证明对任意非负整数 $n$，$p^n$ 是厄米算符。已知动量算符 $p$ 是厄米算符，即 $p^+ = p$。利用算符乘积的厄米共轭规则 $(AB)^+ = B^+ A^+$，有
+\[
+(p^n)^+ = (\underbrace{p\cdot p\cdots p}_{n\text{ 个}})^+ = \underbrace{p^+\cdot p^+\cdots p^+}_{n\text{ 个}} = (p^+)^n = p^n.
+\]
+当 $n = 0$ 时，$p^0 = 1$，显然 $1^+ = 1$。再对 $F(p) = \sum_{n=0}^{\infty} A_n p^n$ 取厄米共轭，由于系数 $A_n$ 为实数（$A_n^* = A_n$），在级数收敛意义下逐项取共轭得
+\[
+F^+(p) = \left(\sum_{n=0}^{\infty} A_n p^n\right)^+ = \sum_{n=0}^{\infty} A_n^* (p^n)^+ = \sum_{n=0}^{\infty} A_n p^n = F(p).
+\]
+因此，
+\[
+\boxed{F^+(p) = F(p),}
+\]
+即 $F(p)$ 是厄米算符。
+\end{solution}
+
+\begin{problem}{习题 4.2}{第 4 章\quad 课后习题}
+证明 $\sum_{n,m=0}^{\infty} A_{n,m}\frac{p^n x^m + x^m p^n}{2}$（$A_{n,m}$ 实数）是厄米算符。
+\end{problem}
+
+\begin{solution}
+令 $\hat{S} = \sum_{n,m=0}^{\infty} A_{n,m}\frac{p^n x^m + x^m p^n}{2}$。由于 $x^+ = x$、$p^+ = p$，由习题 4.1 可知对任意非负整数 $n, m$ 均有 $(p^n)^+ = p^n$ 及 $(x^m)^+ = x^m$。利用 $(AB)^+ = B^+ A^+$ 计算单个对称化项的厄米共轭：
+\begin{align*}
+\left(\frac{p^n x^m + x^m p^n}{2}\right)^+
+&= \frac{1}{2}\Bigl((p^n x^m)^+ + (x^m p^n)^+\Bigr) \\
+&= \frac{1}{2}\Bigl((x^m)^+(p^n)^+ + (p^n)^+(x^m)^+\Bigr) \\
+&= \frac{p^n x^m + x^m p^n}{2}.
+\end{align*}
+因 $A_{n,m}$ 为实数（$A_{n,m}^* = A_{n,m}$），在级数收敛意义下对 $\hat{S}$ 逐项取厄米共轭得
+\[
+\hat{S}^+ = \sum_{n,m=0}^{\infty} A_{n,m}^*\left(\frac{p^n x^m + x^m p^n}{2}\right)^+ = \sum_{n,m=0}^{\infty} A_{n,m}\frac{p^n x^m + x^m p^n}{2} = \hat{S}.
+\]
+故
+\[
+\boxed{\left(\sum_{n,m=0}^{\infty} A_{n,m}\frac{p^n x^m + x^m p^n}{2}\right)^+ = \sum_{n,m=0}^{\infty} A_{n,m}\frac{p^n x^m + x^m p^n}{2},}
+\]
+所给算符是厄米算符。
+\end{solution}
+
+\begin{problem}{习题 4.3}{第 4 章\quad 课后习题}
+设 $[q, p] = \mathrm{i}\hbar$，$f(q)$ 是 $q$ 的可微函数，证明：
+\begin{enumerate}
+  \item $[q, p^2 f] = 2\mathrm{i}\hbar pf$；
+  \item $[q, pfp] = \mathrm{i}\hbar(fp + pf)$；
+  \item $[q, fp^2] = 2\mathrm{i}\hbar fp$；
+  \item $[p, p^2 f] = \frac{\hbar}{\mathrm{i}}p^2 f'$；
+  \item $[p, pfp] = \frac{\hbar}{\mathrm{i}}pf'p$；
+  \item $[p, fp^2] = \frac{\hbar}{\mathrm{i}}f'p^2$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+由基本对易关系 $[q, p] = \mathrm{i}\hbar$ 及 $f = f(q)$ 为 $q$ 的可微函数，有以下常用结论：
+\[
+[q, f] = 0, \qquad [q, p^2] = p[q, p] + [q, p]p = 2\mathrm{i}\hbar p, \qquad [p, f] = -\mathrm{i}\hbar f' = \frac{\hbar}{\mathrm{i}}f'.
+\]
+反复利用对易式 Leibniz 法则 $[A, BC] = [A, B]C + B[A, C]$，逐一证明如下：
+\begin{enumerate}
+  \item $[q, p^2 f] = [q, p^2]f + p^2[q, f] = 2\mathrm{i}\hbar pf + 0 = \boxed{2\mathrm{i}\hbar pf}$.
+
+  \item $[q, pfp] = [q, p]fp + p[q, f]p + pf[q, p] = \mathrm{i}\hbar fp + 0 + \mathrm{i}\hbar pf = \boxed{\mathrm{i}\hbar(fp + pf)}$.
+
+  \item $[q, fp^2] = [q, f]p^2 + f[q, p^2] = 0 + 2\mathrm{i}\hbar fp = \boxed{2\mathrm{i}\hbar fp}$.
+
+  \item $[p, p^2 f] = [p, p^2]f + p^2[p, f] = 0 + p^2\left(\frac{\hbar}{\mathrm{i}}f'\right) = \boxed{\frac{\hbar}{\mathrm{i}}p^2 f'}$.
+
+  \item $[p, pfp] = [p, p]fp + p[p, f]p + pf[p, p] = 0 + p\left(\frac{\hbar}{\mathrm{i}}f'\right)p + 0 = \boxed{\frac{\hbar}{\mathrm{i}}pf'p}$.
+
+  \item $[p, fp^2] = [p, f]p^2 + f[p, p^2] = \frac{\hbar}{\mathrm{i}}f'p^2 + 0 = \boxed{\frac{\hbar}{\mathrm{i}}f'p^2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.4}{第 4 章\quad 课后习题}
+设算符 $A$ 和 $B$ 与它们的对易式 $[A, B]$ 都对易，证明：
+\[
+[A, B^n] = nB^{n-1}[A, B], \qquad [A^n, B] = nA^{n-1}[A, B].
+\]
+\end{problem}
+
+\begin{solution}
+记 $C = [A, B]$，已知 $[A, C] = 0$ 且 $[B, C] = 0$。用数学归纳法证明两式（对正整数 $n$ 成立；若约定 $0\cdot B^{-1} = 0$，对 $n = 0$ 亦成立）。
+
+\textbf{第一式}：当 $n = 1$ 时，$[A, B^1] = [A, B] = 1\cdot B^0[A, B]$，显然成立。设对 $n = k$ 成立，即 $[A, B^k] = kB^{k-1}C$。对 $n = k + 1$，有
+\begin{align*}
+[A, B^{k+1}]
+&= [A, B^k B] = [A, B^k]B + B^k[A, B] \\
+&= kB^{k-1}CB + B^k C \\
+&= kB^{k-1}BC + B^k C \qquad (\text{因 } [B, C] = 0) \\
+&= (k + 1)B^k C = (k + 1)B^k[A, B].
+\end{align*}
+由数学归纳法得 $[A, B^n] = nB^{n-1}[A, B]$。
+
+\textbf{第二式}：当 $n = 1$ 时，$[A^1, B] = [A, B]$，成立。设对 $n = k$ 有 $[A^k, B] = kA^{k-1}C$。对 $n = k + 1$，有
+\begin{align*}
+[A^{k+1}, B]
+&= [A^k A, B] = A^k[A, B] + [A^k, B]A \\
+&= A^k C + kA^{k-1}CA \\
+&= A^k C + kA^{k-1}AC \qquad (\text{因 } [A, C] = 0) \\
+&= (k + 1)A^k C = (k + 1)A^k[A, B].
+\end{align*}
+综上，
+\[
+\boxed{[A, B^n] = nB^{n-1}[A, B], \qquad [A^n, B] = nA^{n-1}[A, B].}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.5}{第 4 章\quad 课后习题}
+证明：
+\[
+[A, B^n] = \sum_{s=0}^{n-1} B^s [A, B] B^{n-s-1},
+\]
+并由此证明 $[q, p^n] = n\mathrm{i}\hbar p^{n-1}$，$q$、$p$ 是一维体系的正则坐标及相应的正则动量。
+\end{problem}
+
+\begin{solution}
+用数学归纳法证明第一式（$n \geqslant 1$ 为正整数）：
+
+当 $n = 1$ 时，左边为 $[A, B]$，右边为 $\sum_{s=0}^{0} B^0[A, B]B^0 = [A, B]$，等式成立。
+
+假设对 $n = k$ 等式成立，即 $[A, B^k] = \sum_{s=0}^{k-1} B^s [A, B] B^{k-s-1}$。则当 $n = k + 1$ 时，
+\begin{align*}
+[A, B^{k+1}]
+&= [A, B^k B] = [A, B^k]B + B^k[A, B] \\
+&= \left(\sum_{s=0}^{k-1} B^s [A, B] B^{k-s-1}\right)B + B^k [A, B] B^0 \\
+&= \sum_{s=0}^{k-1} B^s [A, B] B^{k-s} + B^k [A, B] B^{(k+1)-k-1} \\
+&= \sum_{s=0}^{k} B^s [A, B] B^{(k+1)-s-1}.
+\end{align*}
+故由数学归纳法得
+\[
+\boxed{[A, B^n] = \sum_{s=0}^{n-1} B^s [A, B] B^{n-s-1}.}
+\]
+（注：展开 RHS 亦可直接逐项相消验证：$\sum_{s=0}^{n-1}(B^s A B^{n-s} - B^{s+1} A B^{n-s-1}) = A B^n - B^n A = [A, B^n]$。）
+
+现取 $A = q$、$B = p$。因为 $[q, p] = \mathrm{i}\hbar$ 是常数，与 $p$ 对易，代入上式得
+\[
+[q, p^n] = \sum_{s=0}^{n-1} p^s (\mathrm{i}\hbar) p^{n-s-1} = \mathrm{i}\hbar\sum_{s=0}^{n-1} p^{n-1} = n\mathrm{i}\hbar p^{n-1}.
+\]
+即
+\[
+\boxed{[q, p^n] = n\mathrm{i}\hbar p^{n-1}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.6}{第 4 章\quad 课后习题}
+设 $F(x,p)$ 是 $x_k$ 和 $p_k$ 的整函数，证明：
+\[
+[p_k, F] = \frac{\hbar}{\mathrm{i}}\frac{\partial F}{\partial x_k}, \qquad [x_k, F] = \mathrm{i}\hbar\frac{\partial F}{\partial p_k}.
+\]
+整函数是指 $F(x,p)$ 可以展开成 $F(x,p) = \sum_{m,n}\left(\sum_{k,l=1}^{3} C_{kl}^{nm} x_k^m p_l^n\right)$，$C_{kl}^{nm}$ 是数值系数。
+\end{problem}
+
+\begin{solution}
+在三维正则对易关系中，$[x_j, x_l] = 0$，$[p_j, p_l] = 0$，$[x_j, p_l] = \mathrm{i}\hbar\delta_{jl}$（等价地 $[p_j, x_l] = -\mathrm{i}\hbar\delta_{jl} = \frac{\hbar}{\mathrm{i}}\delta_{jl}$）。
+
+首先由习题 4.4 可知，对任意非负整数 $m, n$ 和指标 $k, j, l \in \{1,2,3\}$：
+\begin{align*}
+[p_k, x_j^m] &= m x_j^{m-1}[p_k, x_j] = \frac{\hbar}{\mathrm{i}} m x_j^{m-1}\delta_{kj} = \frac{\hbar}{\mathrm{i}}\frac{\partial (x_j^m)}{\partial x_k}, \\
+[x_k, p_l^n] &= n p_l^{n-1}[x_k, p_l] = \mathrm{i}\hbar n p_l^{n-1}\delta_{kl} = \mathrm{i}\hbar\frac{\partial (p_l^n)}{\partial p_k}.
+\end{align*}
+现计算单项算符 $x_j^m p_l^n$ 的对易式：
+\begin{align*}
+[p_k, x_j^m p_l^n]
+&= [p_k, x_j^m]p_l^n + x_j^m[p_k, p_l^n] \\
+&= \frac{\hbar}{\mathrm{i}}\left(\frac{\partial x_j^m}{\partial x_k}\right)p_l^n + 0 = \frac{\hbar}{\mathrm{i}}\frac{\partial}{\partial x_k}(x_j^m p_l^n), \\
+[x_k, x_j^m p_l^n]
+&= [x_k, x_j^m]p_l^n + x_j^m[x_k, p_l^n] \\
+&= 0 + \mathrm{i}\hbar x_j^m\left(\frac{\partial p_l^n}{\partial p_k}\right) = \mathrm{i}\hbar\frac{\partial}{\partial p_k}(x_j^m p_l^n).
+\end{align*}
+将展开式中的求和哑指标改记为 $j, l$，即 $F(x,p) = \sum_{m,n}\sum_{j,l=1}^{3} C_{jl}^{nm} x_j^m p_l^n$。利用对易式的线性性，在级数收敛意义下逐项求和得
+\begin{align*}
+[p_k, F] &= \sum_{m,n}\sum_{j,l=1}^{3} C_{jl}^{nm}[p_k, x_j^m p_l^n] = \frac{\hbar}{\mathrm{i}}\frac{\partial F}{\partial x_k}, \\
+[x_k, F] &= \sum_{m,n}\sum_{j,l=1}^{3} C_{jl}^{nm}[x_k, x_j^m p_l^n] = \mathrm{i}\hbar\frac{\partial F}{\partial p_k}.
+\end{align*}
+即
+\[
+\boxed{[p_k, F] = \frac{\hbar}{\mathrm{i}}\frac{\partial F}{\partial x_k}, \qquad [x_k, F] = \mathrm{i}\hbar\frac{\partial F}{\partial p_k}.}
+\]
+（注：即使 $F$ 的展开项中 $x_j$ 与 $p_l$ 的排列次序任意，只要保持各项中 $x$ 与 $p$ 的原有先后次序并对算符求形式偏导，利用 Leibniz 法则同样可以得到上述结论。）
+\end{solution}
+
+\begin{problem}{习题 4.7}{第 4 章\quad 课后习题}
+证明 $\lim_{\hbar\to 0}\frac{[A, B]}{\mathrm{i}\hbar} = \{A, B\}$，其中 $A(p,q)$、$B(p,q)$ 是经典正则动量 $p$ 和坐标 $q$ 的函数，上式左边是相应的算符。
+\end{problem}
+
+\begin{solution}
+假定 $A(p, q)$ 与 $B(p, q)$ 可以展开为 $p, q$ 的幂级数（或为多项式，多维情形类似）。先考虑单自由度情形，经典 Poisson 括号定义为
+\[
+\{A, B\} = \frac{\partial A}{\partial q}\frac{\partial B}{\partial p} - \frac{\partial A}{\partial p}\frac{\partial B}{\partial q}.
+\]
+首先验证基本情形：
+\[
+\frac{[q, p]}{\mathrm{i}\hbar} = 1 = \{q, p\}, \qquad \frac{[q, q]}{\mathrm{i}\hbar} = 0 = \{q, q\}, \qquad \frac{[p, p]}{\mathrm{i}\hbar} = 0 = \{p, p\}.
+\]
+其次，量子对易式除以 $\mathrm{i}\hbar$ 后与经典 Poisson 括号具有完全相同的代数结构（反对称性、双线性性及 Leibniz 乘积法则）：
+\begin{align*}
+\frac{[A_1 A_2, B]}{\mathrm{i}\hbar} &= A_1\frac{[A_2, B]}{\mathrm{i}\hbar} + \frac{[A_1, B]}{\mathrm{i}\hbar}A_2, \\
+\frac{[A, B_1 B_2]}{\mathrm{i}\hbar} &= \frac{[A, B_1]}{\mathrm{i}\hbar}B_2 + B_1\frac{[A, B_2]}{\mathrm{i}\hbar}.
+\end{align*}
+对于任意算符 $X, Y$，其对易子 $[X, Y]$ 的阶数为 $\mathcal{O}(\hbar)$，所以在经典极限 $\hbar \to 0$ 下，算符乘法次序的差异属于 $\mathcal{O}(\hbar)$ 高阶小量，可按普通函数对易处理。
+
+具体地，先由习题 4.6 对单项式 $B = q^r p^s$ 及任意算符 $A(p, q)$，对 $A$ 的展开项反复应用 Leibniz 法则：
+当 $A = q^m p^n$，$B = q^r p^s$ 时，利用 $[q^m, p^s] = \mathrm{i}\hbar m s\,q^{m-1}p^{s-1} + \mathcal{O}(\hbar^2)$ 与 $[p^n, q^r] = -\mathrm{i}\hbar n r\,q^{r-1}p^{n-1} + \mathcal{O}(\hbar^2)$：
+\begin{align*}
+[q^m p^n, q^r p^s]
+&= q^m[p^n, q^r]p^s + q^r[q^m, p^s]p^n \\
+&= \mathrm{i}\hbar\bigl(ms\,q^{m+r-1}p^{n+s-1} - nr\,q^{m+r-1}p^{n+s-1}\bigr) + \mathcal{O}(\hbar^2) \\
+&= \mathrm{i}\hbar\left(\frac{\partial(q^m p^n)}{\partial q}\frac{\partial(q^r p^s)}{\partial p} - \frac{\partial(q^m p^n)}{\partial p}\frac{\partial(q^r p^s)}{\partial q}\right) + \mathcal{O}(\hbar^2).
+\end{align*}
+（算符次序的重新排列产生的额外对易子均至少包含一个额外的 $\mathrm{i}\hbar$ 因子，故合并为 $\mathcal{O}(\hbar^2)$。）
+
+两边同除以 $\mathrm{i}\hbar$ 并取极限 $\hbar \to 0$，得
+\[
+\lim_{\hbar\to 0}\frac{[q^m p^n, q^r p^s]}{\mathrm{i}\hbar} = \{q^m p^n, q^r p^s\}.
+\]
+由双线性性推广至一般函数 $A(p, q)$、$B(p, q)$（及多自由度情形），即得 Dirac 对应关系：
+\[
+\boxed{\lim_{\hbar\to 0}\frac{[A, B]}{\mathrm{i}\hbar} = \{A, B\}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.8}{第 4 章\quad 课后习题}
+证明：当 $x \to \pm\infty$ 时若 $\frac{\partial^n}{\partial x^n}\psi$ 并不趋于 $0$，则 $\left(\frac{\hbar}{\mathrm{i}}\frac{\partial}{\partial x}\right)^{n+1}$ 不一定是厄米算符。
+\end{problem}
+
+\begin{solution}
+记 $\hat{p} = \frac{\hbar}{\mathrm{i}}\frac{\partial}{\partial x}$。算符 $\hat{p}^{n+1}$ 为厄米算符的充要条件是：对其定义域内任意两个波函数 $\varphi, \psi$，都有
+\[
+(\varphi, \hat{p}^{n+1}\psi) = (\hat{p}^{n+1}\varphi, \psi).
+\]
+反复利用分部积分法将 $\hat{p}$ 从右向左转移。每转移一次 $\hat{p}$ 会产生一个边界项：
+\begin{align*}
+\int_{-\infty}^{\infty} \varphi^* (\hat{p} g)\,\dd x
+&= \int_{-\infty}^{\infty} \varphi^*\left(\frac{\hbar}{\mathrm{i}}\frac{\partial g}{\partial x}\right)\dd x \\
+&= \left[\frac{\hbar}{\mathrm{i}}\varphi^* g\right]_{-\infty}^{\infty} + \int_{-\infty}^{\infty}\left(\frac{\hbar}{\mathrm{i}}\frac{\partial\varphi}{\partial x}\right)^* g\,\dd x \\
+&= \left[\frac{\hbar}{\mathrm{i}}\varphi^* g\right]_{-\infty}^{\infty} + (\hat{p}\varphi, g).
+\end{align*}
+连续进行 $n+1$ 次分部积分，得
+\[
+(\varphi, \hat{p}^{n+1}\psi) - (\hat{p}^{n+1}\varphi, \psi) = \frac{\hbar}{\mathrm{i}}\sum_{k=0}^{n}\left[\bigl(\hat{p}^k\varphi\bigr)^*\bigl(\hat{p}^{n-k}\psi\bigr)\right]_{-\infty}^{\infty}.
+\]
+特别地，考虑 $k = 0$ 的边界项：
+\[
+\frac{\hbar}{\mathrm{i}}\left[\varphi^*(x)\,\hat{p}^n\psi(x)\right]_{-\infty}^{\infty} = \left(\frac{\hbar}{\mathrm{i}}\right)^{n+1}\left[\varphi^*(x)\frac{\partial^n\psi(x)}{\partial x^n}\right]_{-\infty}^{\infty}.
+\]
+当 $x \to \pm\infty$ 时，若 $\frac{\partial^n\psi}{\partial x^n}$ 并不趋于 $0$，则上述边界项之和一般不为 $0$（例如可取 $\varphi(x)$ 在 $x \to \pm\infty$ 衰减得不够快，或者通过具体反例说明：当 $\varphi, \psi$ 仅满足平方可积但 $n$ 阶导数不趋于 $0$ 时，边界项不一定抵消）。例如对于 $n = 0$，在半无穷区间 $[0, +\infty)$ 上若 $\psi(0) \neq 0$，则 $(\psi, \hat{p}\psi) - (\hat{p}\psi, \psi) = \mathrm{i}\hbar|\psi(0)|^2 \neq 0$；在全空间 $(-\infty, +\infty)$ 上，若 $\frac{\partial^n\psi}{\partial x^n}$ 在 $x \to \pm\infty$ 趋于不同的非零常数或振荡而不衰减（如 $\psi$ 与 $\varphi$ 满足 $\left[\varphi^*\frac{\partial^n\psi}{\partial x^n}\right]_{-\infty}^{\infty} \neq 0$），则
+\[
+(\varphi, \hat{p}^{n+1}\psi) \neq (\hat{p}^{n+1}\varphi, \psi).
+\]
+因此，当 $x \to \pm\infty$ 时若 $\frac{\partial^n\psi}{\partial x^n} \not\to 0$，则 $\left(\frac{\hbar}{\mathrm{i}}\frac{\partial}{\partial x}\right)^{n+1}$ **不一定**是厄米算符。
+\[
+\boxed{(\varphi, \hat{p}^{n+1}\psi) - (\hat{p}^{n+1}\varphi, \psi) = \frac{\hbar}{\mathrm{i}}\sum_{k=0}^{n}\left[\bigl(\hat{p}^k\varphi\bigr)^*\bigl(\hat{p}^{n-k}\psi\bigr)\right]_{-\infty}^{\infty} \not\equiv 0.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.9}{第 4 章\quad 课后习题}
+设力学量 $\hat{A}$ 满足的最简单的代数方程为
+\[
+f(\hat{A}) = \hat{A}^n + C_1\hat{A}^{n-1} + C_2\hat{A}^{n-2} + \cdots + C_n = 0,
+\]
+$C_1, C_2, \cdots, C_n$ 是常系数。证明 $\hat{A}$ 有 $n$ 个本征值，它们都是 $f(x) = 0$ 的根。
+\end{problem}
+
+\begin{solution}
+这里的“最简单的代数方程”是指 $\hat{A}$ 满足的**最低次**首一多项式方程（即最小多项式）。
+
+\textbf{第一步：证明 $\hat{A}$ 的每个本征值都是 $f(x) = 0$ 的根。}
+
+设 $a$ 是 $\hat{A}$ 的任意一个本征值，$\psi_a \neq 0$ 为相应的本征态，即 $\hat{A}\psi_a = a\psi_a$。则 $\hat{A}^k\psi_a = a^k\psi_a$（$k = 0, 1, \cdots, n$）。将 $f(\hat{A}) = 0$ 作用于 $\psi_a$ 上，得
+\[
+0 = f(\hat{A})\psi_a = \left(\hat{A}^n + C_1\hat{A}^{n-1} + \cdots + C_n\right)\psi_a = f(a)\psi_a.
+\]
+因 $\psi_a \neq 0$，必有 $f(a) = 0$。故 $\hat{A}$ 的一切本征值都是代数方程 $f(x) = 0$ 的根。
+
+\textbf{第二步：证明 $f(x) = 0$ 的每个根都是 $\hat{A}$ 的本征值。}
+
+由代数基本定理，将 $f(x)$ 在复数域上完全因式分解（因 $\hat{A}$ 是力学量即厄米算符，其本征值均为实数，实际这些根均为实根，且无重根）：
+\[
+f(x) = (x - a_1)(x - a_2)\cdots(x - a_n).
+\]
+首先说明 $a_1, a_2, \cdots, a_n$ 彼此互不相等（无重根）。假设存在重根，不妨设 $a_1 = a_2$，令 $g(\hat{A}) = (\hat{A} - a_2)(\hat{A} - a_3)\cdots(\hat{A} - a_n)$，它是 $n-1$ 次多项式。则
+\[
+(\hat{A} - a_1)g(\hat{A}) = f(\hat{A}) = 0.
+\]
+对于任意态 $\psi$，记 $\varphi = g(\hat{A})\psi$。于是 $(\hat{A} - a_1)\varphi = 0$。由于 $\hat{A}$ 是厄米算符，其自身与 $(\hat{A} - a_1)$ 亦为厄米算符。若 $a_1$ 为实数，则对任意 $\psi$，
+\[
+\|g(\hat{A})\psi\|^2 = (\varphi, \varphi) = \bigl(\psi, g^+(\hat{A})(\hat{A}-a_1)\cdots\bigr).
+\]
+更直接地，取 $\hat{A}$ 的本征态完备基 $\{\psi_\alpha\}$（本征值 $a_\alpha$），将 $g(\hat{A})$ 作用于 $\psi_\alpha$ 上：$g(\hat{A})\psi_\alpha = g(a_\alpha)\psi_\alpha$。由于第一步已证 $f(a_\alpha) = 0$，即 $a_\alpha \in \{a_1, \cdots, a_n\}$，且 $g(x)$ 包含所有不同的根因子，故对一切 $a_\alpha$ 均有 $g(a_\alpha) = 0$，从而 $g(\hat{A}) = 0$！这与 $f(\hat{A})$ 为最低次（最简单）代数方程矛盾。因此 $a_1, a_2, \cdots, a_n$ 必为 $n$ 个**互不相同**的实数。
+
+现在固定任意一个根 $a_k$（$1 \leqslant k \leqslant n$），定义 $n-1$ 次算符多项式：
+\[
+g_k(\hat{A}) = \prod_{j \neq k}(\hat{A} - a_j).
+\]
+因为 $f(\hat{A}) = 0$ 是 $\hat{A}$ 满足的最低次代数方程，所以 $g_k(\hat{A}) \neq 0$。于是必存在某个态 $\psi$，使得 $\psi_k \equiv g_k(\hat{A})\psi \neq 0$。将 $(\hat{A} - a_k)$ 作用于 $\psi_k$ 上，有
+\[
+(\hat{A} - a_k)\psi_k = (\hat{A} - a_k)\prod_{j \neq k}(\hat{A} - a_j)\psi = f(\hat{A})\psi = 0,
+\]
+即
+\[
+\hat{A}\psi_k = a_k\psi_k \qquad (\psi_k \neq 0).
+\]
+这表明 $f(x) = 0$ 的每一个根 $a_k$ 都是 $\hat{A}$ 的本征值。
+
+综上，$\hat{A}$ 恰有 $n$ 个互不相同的本征值 $a_1, a_2, \cdots, a_n$，它们正是 $f(x) = 0$ 的 $n$ 个根：
+\[
+\boxed{f(a_k) = 0 \quad (k = 1, 2, \cdots, n).}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.10}{第 4 章\quad 课后习题}
+定义反对易式 $[A, B]_+ = AB + BA$，证明：
+\begin{align*}
+[AB, C] &= A[B, C]_+ - [A, C]_+ B, \\
+[A, BC] &= [A, B]_+ C - B[A, C]_+,
+\end{align*}
+并与下列二式比较：
+\begin{align*}
+[AB, C] &= A[B, C] + [A, C]B, \\
+[A, BC] &= [A, B]C + B[A, C].
+\end{align*}
+（上列代数恒等式在计算 Fermi 子算符的对易式时极为有用。）
+\end{problem}
+
+\begin{solution}
+将右边按反对易式定义 $[X, Y]_+ = XY + YX$ 直接展开，利用中间项相互抵消即可：
+\begin{align*}
+A[B, C]_+ - [A, C]_+ B
+&= A(BC + CB) - (AC + CA)B \\
+&= ABC + ACB - ACB - CAB \\
+&= ABC - CAB = [AB, C].
+\end{align*}
+同理，
+\begin{align*}
+[A, B]_+ C - B[A, C]_+
+&= (AB + BA)C - B(AC + CA) \\
+&= ABC + BAC - BAC - BCA \\
+&= ABC - BCA = [A, BC].
+\end{align*}
+即
+\[
+\boxed{[AB, C] = A[B, C]_+ - [A, C]_+ B, \qquad [A, BC] = [A, B]_+ C - B[A, C]_+.}
+\]
+\textbf{与对易式展开规则的比较：}
+\begin{itemize}
+  \item 在对易式版本中，两项之间为**加号**，且右侧均用对易式 $[\cdot, \cdot]$ 表示，适合计算满足对易关系的玻色子算符；
+  \item 在反对易式版本中，两项之间为**减号**（第二项前带负号），且右侧均用反对易式 $[\cdot, \cdot]_+$ 表示，特别适合处理满足反对易关系的费米子产生、湮灭算符（其双线性算符 $a_i^\dagger a_j$ 类似于玻色算符，常用上述公式化简对易关系）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 4.11}{第 4 章\quad 课后习题}
+设 $\vec{A}$、$\vec{B}$、$\vec{C}$ 为矢量算符，$\vec{A}$ 的直角坐标分量记为 $A_\alpha$（$\alpha=1,2,3$），其余类推。$\vec{A}$、$\vec{B}$ 的标积和矢积定义为
+\[
+\vec{A}\cdot\vec{B} = \sum_{\alpha} A_\alpha B_\alpha, \qquad (\vec{A}\times\vec{B})_\gamma = \sum_{\alpha\beta}\varepsilon_{\alpha\beta\gamma} A_\alpha B_\beta,
+\]
+$\varepsilon_{\alpha\beta\gamma}$ 为 Levi-Civita 符号。试验证：
+\begin{align*}
+\vec{A}\cdot(\vec{B}\times\vec{C}) &= (\vec{A}\times\vec{B})\cdot\vec{C} = \sum_{\alpha\beta\gamma}\varepsilon_{\alpha\beta\gamma} A_\alpha B_\beta C_\gamma, \\
+[\vec{A}\times(\vec{B}\times\vec{C})]_\alpha &= \vec{A}\cdot(B_\alpha\vec{C}) - (\vec{A}\cdot\vec{B})C_\alpha, \\
+[(\vec{A}\times\vec{B})\times\vec{C}]_\alpha &= \vec{A}\cdot(B_\alpha\vec{C}) - A_\alpha(\vec{B}\cdot\vec{C}).
+\end{align*}
+\end{problem}
+
+\begin{solution}
+在全部推导中严格保持算符次序 $A, B, C$ 不变，并利用 Levi-Civita 符号的轮换对称性 $\varepsilon_{\alpha\beta\gamma} = \varepsilon_{\beta\gamma\alpha} = \varepsilon_{\gamma\alpha\beta}$ 及缩并恒等式：
+\[
+\sum_{\gamma}\varepsilon_{\alpha\beta\gamma}\varepsilon_{\mu\nu\gamma} = \delta_{\alpha\mu}\delta_{\beta\nu} - \delta_{\alpha\nu}\delta_{\beta\mu}.
+\]
+\begin{enumerate}
+  \item \textbf{混合积}：
+  \begin{align*}
+  \vec{A}\cdot(\vec{B}\times\vec{C})
+  &= \sum_{\alpha} A_\alpha (\vec{B}\times\vec{C})_\alpha
+  = \sum_{\alpha\beta\gamma} \varepsilon_{\beta\gamma\alpha} A_\alpha B_\beta C_\gamma
+  = \sum_{\alpha\beta\gamma} \varepsilon_{\alpha\beta\gamma} A_\alpha B_\beta C_\gamma, \\
+  (\vec{A}\times\vec{B})\cdot\vec{C}
+  &= \sum_{\gamma} (\vec{A}\times\vec{B})_\gamma C_\gamma
+  = \sum_{\alpha\beta\gamma} \varepsilon_{\alpha\beta\gamma} A_\alpha B_\beta C_\gamma.
+  \end{align*}
+  故 $\boxed{\vec{A}\cdot(\vec{B}\times\vec{C}) = (\vec{A}\times\vec{B})\cdot\vec{C} = \sum_{\alpha\beta\gamma}\varepsilon_{\alpha\beta\gamma} A_\alpha B_\beta C_\gamma}$。
+
+  \item \textbf{第一双重矢积}：
+  \begin{align*}
+  [\vec{A}\times(\vec{B}\times\vec{C})]_\alpha
+  &= \sum_{\beta\gamma} \varepsilon_{\beta\gamma\alpha} A_\beta (\vec{B}\times\vec{C})_\gamma \\
+  &= \sum_{\beta\gamma\mu\nu} \varepsilon_{\alpha\beta\gamma}\varepsilon_{\mu\nu\gamma} A_\beta B_\mu C_\nu \\
+  &= \sum_{\beta\mu\nu} (\delta_{\alpha\mu}\delta_{\beta\nu} - \delta_{\alpha\nu}\delta_{\beta\mu}) A_\beta B_\mu C_\nu \\
+  &= \sum_{\beta} A_\beta B_\alpha C_\beta - \sum_{\beta} A_\beta B_\beta C_\alpha \\
+  &= \vec{A}\cdot(B_\alpha\vec{C}) - (\vec{A}\cdot\vec{B})C_\alpha.
+  \end{align*}
+  故 $\boxed{[\vec{A}\times(\vec{B}\times\vec{C})]_\alpha = \vec{A}\cdot(B_\alpha\vec{C}) - (\vec{A}\cdot\vec{B})C_\alpha}$。
+
+  \item \textbf{第二双重矢积}：
+  \begin{align*}
+  [(\vec{A}\times\vec{B})\times\vec{C}]_\alpha
+  &= \sum_{\gamma\nu} \varepsilon_{\gamma\nu\alpha} (\vec{A}\times\vec{B})_\gamma C_\nu \\
+  &= \sum_{\gamma\nu\mu\beta} \varepsilon_{\nu\alpha\gamma}\varepsilon_{\mu\beta\gamma} A_\mu B_\beta C_\nu \\
+  &= \sum_{\nu\mu\beta} (\delta_{\nu\mu}\delta_{\alpha\beta} - \delta_{\nu\beta}\delta_{\alpha\mu}) A_\mu B_\beta C_\nu \\
+  &= \sum_{\mu} A_\mu B_\alpha C_\mu - \sum_{\beta} A_\alpha B_\beta C_\beta \\
+  &= \vec{A}\cdot(B_\alpha\vec{C}) - A_\alpha(\vec{B}\cdot\vec{C}).
+  \end{align*}
+  故 $\boxed{[(\vec{A}\times\vec{B})\times\vec{C}]_\alpha = \vec{A}\cdot(B_\alpha\vec{C}) - A_\alpha(\vec{B}\cdot\vec{C})}$。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.12}{第 4 章\quad 课后习题}
+设 $\vec{A}$、$\vec{B}$ 为矢量算符，$F$ 为标量算符，证明：
+\begin{align*}
+[F, \vec{A}\cdot\vec{B}] &= [F, \vec{A}]\cdot\vec{B} + \vec{A}\cdot[F, \vec{B}], \\
+[F, \vec{A}\times\vec{B}] &= [F, \vec{A}]\times\vec{B} + \vec{A}\times[F, \vec{B}].
+\end{align*}
+\end{problem}
+
+\begin{solution}
+在直角坐标系中，按分量展开并应用对易式的 Leibniz 法则 $[F, XY] = [F, X]Y + X[F, Y]$。
+\begin{enumerate}
+  \item \textbf{标积}：
+  \begin{align*}
+  [F, \vec{A}\cdot\vec{B}]
+  &= \sum_{\alpha} [F, A_\alpha B_\alpha] \\
+  &= \sum_{\alpha} \bigl([F, A_\alpha]B_\alpha + A_\alpha[F, B_\alpha]\bigr) \\
+  &= [F, \vec{A}]\cdot\vec{B} + \vec{A}\cdot[F, \vec{B}].
+  \end{align*}
+
+  \item \textbf{矢积}：对第 $\gamma$ 个分量计算得
+  \begin{align*}
+  [F, \vec{A}\times\vec{B}]_\gamma
+  &= \sum_{\alpha\beta} \varepsilon_{\alpha\beta\gamma}[F, A_\alpha B_\beta] \\
+  &= \sum_{\alpha\beta} \varepsilon_{\alpha\beta\gamma}\bigl([F, A_\alpha]B_\beta + A_\alpha[F, B_\beta]\bigr) \\
+  &= \bigl([F, \vec{A}]\times\vec{B}\bigr)_\gamma + \bigl(\vec{A}\times[F, \vec{B}]\bigr)_\gamma.
+  \end{align*}
+\end{enumerate}
+写成矢量形式即得
+\[
+\boxed{[F, \vec{A}\cdot\vec{B}] = [F, \vec{A}]\cdot\vec{B} + \vec{A}\cdot[F, \vec{B}], \qquad [F, \vec{A}\times\vec{B}] = [F, \vec{A}]\times\vec{B} + \vec{A}\times[F, \vec{B}].}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.13}{第 4 章\quad 课后习题}
+设 $F$ 是由 $\vec{r}$ 与 $\vec{p}$ 构成的标量算符，证明：
+\[
+[\vec{l}, F] = \mathrm{i}\hbar\frac{\partial F}{\partial\vec{p}}\times\vec{p} - \mathrm{i}\hbar\vec{r}\times\frac{\partial F}{\partial\vec{r}}.
+\]
+\end{problem}
+
+\begin{solution}
+将 $\vec{l} = \vec{r}\times\vec{p}$ 的第 $\alpha$ 个分量写成 $l_\alpha = \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma} x_\beta p_\gamma$。利用对易式的 Leibniz 法则，
+\[
+[l_\alpha, F] = \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}\bigl(x_\beta[p_\gamma, F] + [x_\beta, F]p_\gamma\bigr).
+\]
+由习题 4.6（对整函数或可微算符函数 $F(\vec{r}, \vec{p})$，保持算符次序理解形式偏导）：
+\[
+[p_\gamma, F] = -\mathrm{i}\hbar\frac{\partial F}{\partial x_\gamma}, \qquad [x_\beta, F] = \mathrm{i}\hbar\frac{\partial F}{\partial p_\beta}.
+\]
+代入上式，得
+\begin{align*}
+[l_\alpha, F]
+&= \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}\left(-\mathrm{i}\hbar x_\beta\frac{\partial F}{\partial x_\gamma} + \mathrm{i}\hbar\frac{\partial F}{\partial p_\beta}p_\gamma\right) \\
+&= \mathrm{i}\hbar\left(\frac{\partial F}{\partial\vec{p}}\times\vec{p}\right)_\alpha - \mathrm{i}\hbar\left(\vec{r}\times\frac{\partial F}{\partial\vec{r}}\right)_\alpha.
+\end{align*}
+写成矢量形式即得
+\[
+\boxed{[\vec{l}, F] = \mathrm{i}\hbar\frac{\partial F}{\partial\vec{p}}\times\vec{p} - \mathrm{i}\hbar\vec{r}\times\frac{\partial F}{\partial\vec{r}}.}
+\]
+**检验**：取 $F = r^2$，则 $\frac{\partial F}{\partial\vec{p}} = 0$、$\frac{\partial F}{\partial\vec{r}} = 2\vec{r}$，于是 $[\vec{l}, r^2] = -2\mathrm{i}\hbar(\vec{r}\times\vec{r}) = 0$；取 $F = \vec{p}^2$，得 $[\vec{l}, \vec{p}^2] = 2\mathrm{i}\hbar(\vec{p}\times\vec{p}) = 0$；取 $F = \vec{r}\cdot\vec{p}$，得 $[\vec{l}, \vec{r}\cdot\vec{p}] = \mathrm{i}\hbar\vec{r}\times\vec{p} - \mathrm{i}\hbar\vec{r}\times\vec{p} = 0$。均与练习 4.1.3 完全吻合。
+\end{solution}
+
+\begin{problem}{习题 4.14}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+\vec{p}\times\vec{l} + \vec{l}\times\vec{p} &= 2\mathrm{i}\hbar\vec{p}, \\
+\mathrm{i}\hbar(\vec{p}\times\vec{l} - \vec{l}\times\vec{p}) &= [\vec{l}^2, \vec{p}].
+\end{align*}
+\end{problem}
+
+\begin{solution}
+利用对易关系 $[l_\beta, p_\gamma] = \mathrm{i}\hbar\sum_{\delta}\varepsilon_{\beta\gamma\delta}p_\delta$。
+
+\textbf{第一式}：计算第 $\alpha$ 个分量：
+\begin{align*}
+(\vec{p}\times\vec{l} + \vec{l}\times\vec{p})_\alpha
+&= \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}(p_\beta l_\gamma + l_\beta p_\gamma) \\
+&= \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}(p_\beta l_\gamma - l_\gamma p_\beta) \\
+&= \sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}[p_\beta, l_\gamma] \\
+&= \sum_{\beta\gamma\delta}\varepsilon_{\alpha\beta\gamma}(-\mathrm{i}\hbar\varepsilon_{\gamma\beta\delta}p_\delta) \\
+&= \mathrm{i}\hbar\sum_{\beta\gamma\delta}\varepsilon_{\alpha\beta\gamma}\varepsilon_{\delta\beta\gamma}p_\delta \\
+&= \mathrm{i}\hbar\sum_{\delta} 2\delta_{\alpha\delta}p_\delta = 2\mathrm{i}\hbar p_\alpha.
+\end{align*}
+（其中用到了 $\varepsilon_{\alpha\beta\gamma}l_\beta p_\gamma = -\varepsilon_{\alpha\gamma\beta}l_\beta p_\gamma = -\varepsilon_{\alpha\beta\gamma}l_\gamma p_\beta$ 及 $\sum_{\beta\gamma}\varepsilon_{\alpha\beta\gamma}\varepsilon_{\delta\beta\gamma} = 2\delta_{\alpha\delta}$。）写成矢量形式即
+\[
+\boxed{\vec{p}\times\vec{l} + \vec{l}\times\vec{p} = 2\mathrm{i}\hbar\vec{p}.}
+\]
+
+\textbf{第二式}：展开 $[\vec{l}^2, p_\alpha]$：
+\begin{align*}
+[\vec{l}^2, p_\alpha]
+&= \sum_{\beta}\bigl(l_\beta[l_\beta, p_\alpha] + [l_\beta, p_\alpha]l_\beta\bigr) \\
+&= \mathrm{i}\hbar\sum_{\beta\gamma}\varepsilon_{\beta\alpha\gamma}(l_\beta p_\gamma + p_\gamma l_\beta) \\
+&= \mathrm{i}\hbar\sum_{\beta\gamma}\bigl(\varepsilon_{\alpha\gamma\beta}p_\gamma l_\beta - \varepsilon_{\alpha\beta\gamma}l_\beta p_\gamma\bigr) \\
+&= \mathrm{i}\hbar\bigl[(\vec{p}\times\vec{l})_\alpha - (\vec{l}\times\vec{p})_\alpha\bigr].
+\end{align*}
+故
+\[
+\boxed{\mathrm{i}\hbar(\vec{p}\times\vec{l} - \vec{l}\times\vec{p}) = [\vec{l}^2, \vec{p}].}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.15}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+\vec{r}\cdot\vec{l} &= \vec{l}\cdot\vec{r} = 0, & \vec{p}\cdot\vec{l} &= \vec{l}\cdot\vec{p} = 0, \\
+(\vec{l}\times\vec{p})\cdot\vec{p} &= 0, & \vec{p}\cdot(\vec{p}\times\vec{l}) &= 0, \\
+(\vec{p}\times\vec{l})\cdot\vec{p} &= 2\mathrm{i}\hbar\vec{p}^2, & \vec{p}\cdot(\vec{l}\times\vec{p}) &= 2\mathrm{i}\hbar\vec{p}^2, \\
+(\vec{p}\times\vec{l})\cdot\vec{l} &= 0, & \vec{l}\cdot(\vec{l}\times\vec{p}) &= 0, \\
+(\vec{l}\times\vec{p})\cdot\vec{l} &= 0, & \vec{l}\cdot(\vec{p}\times\vec{l}) &= 0, \\
+\vec{p}\times(\vec{l}\times\vec{p}) &= -(\vec{l}\times\vec{p})\times\vec{p} = \vec{l}^2\vec{p}^2.
+\end{align*}
+\end{problem}
+
+\begin{solution}
+逐行证明如下（采用爱因斯坦求和约定）：
+\begin{enumerate}
+  \item \textbf{第一行}：由 $\vec{l} = \vec{r}\times\vec{p}$ 及 $[x_\beta, x_\gamma] = 0$，
+  \[
+  \vec{r}\cdot\vec{l} = \varepsilon_{\alpha\beta\gamma}x_\alpha x_\beta p_\gamma = 0.
+  \]
+  因 $[x_\alpha, l_\alpha] = 0$（对每个 $\alpha$，无求和），故 $\vec{l}\cdot\vec{r} = \vec{r}\cdot\vec{l} = 0$。同理，
+  \[
+  \vec{l}\cdot\vec{p} = \varepsilon_{\alpha\beta\gamma}x_\beta p_\gamma p_\alpha = 0,
+  \]
+  且 $[p_\alpha, l_\alpha] = 0$，故 $\vec{p}\cdot\vec{l} = \vec{l}\cdot\vec{p} = 0$。
+
+  \item \textbf{第二行}：因 $[p_\beta, p_\gamma] = 0$ 且 $\varepsilon_{\alpha\beta\gamma}$ 反对称，
+  \begin{align*}
+  (\vec{l}\times\vec{p})\cdot\vec{p} &= \varepsilon_{\alpha\beta\gamma}l_\alpha p_\beta p_\gamma = 0, \\
+  \vec{p}\cdot(\vec{p}\times\vec{l}) &= \varepsilon_{\alpha\beta\gamma}p_\alpha p_\beta l_\gamma = 0.
+  \end{align*}
+
+  \item \textbf{第三行}：由习题 4.14 第一式 $\vec{p}\times\vec{l} + \vec{l}\times\vec{p} = 2\mathrm{i}\hbar\vec{p}$ 及第二行结果，分别右乘、左乘 $\vec{p}$ 得
+  \begin{align*}
+  (\vec{p}\times\vec{l})\cdot\vec{p} &= -(\vec{l}\times\vec{p})\cdot\vec{p} + 2\mathrm{i}\hbar\vec{p}^2 = 2\mathrm{i}\hbar\vec{p}^2, \\
+  \vec{p}\cdot(\vec{l}\times\vec{p}) &= -\vec{p}\cdot(\vec{p}\times\vec{l}) + 2\mathrm{i}\hbar\vec{p}^2 = 2\mathrm{i}\hbar\vec{p}^2.
+  \end{align*}
+
+  \item \textbf{第四行}：由习题 4.11 的混合积恒等式，
+  \begin{align*}
+  (\vec{p}\times\vec{l})\cdot\vec{l} &= \vec{p}\cdot(\vec{l}\times\vec{l}) = \mathrm{i}\hbar(\vec{p}\cdot\vec{l}) = 0, \\
+  \vec{l}\cdot(\vec{l}\times\vec{p}) &= (\vec{l}\times\vec{l})\cdot\vec{p} = \mathrm{i}\hbar(\vec{l}\cdot\vec{p}) = 0,
+  \end{align*}
+  其中用到了 $\vec{l}\times\vec{l} = \mathrm{i}\hbar\vec{l}$ 与第一行结果 $\vec{p}\cdot\vec{l} = \vec{l}\cdot\vec{p} = 0$。
+
+  \item \textbf{第五行}：由习题 4.14 第一式及第四行结果，分别右乘、左乘 $\vec{l}$ 得
+  \begin{align*}
+  (\vec{l}\times\vec{p})\cdot\vec{l} &= -(\vec{p}\times\vec{l})\cdot\vec{l} + 2\mathrm{i}\hbar(\vec{p}\cdot\vec{l}) = 0, \\
+  \vec{l}\cdot(\vec{p}\times\vec{l}) &= -\vec{l}\cdot(\vec{l}\times\vec{p}) + 2\mathrm{i}\hbar(\vec{l}\cdot\vec{p}) = 0.
+  \end{align*}
+
+  \item \textbf{第六行}：利用习题 4.11 的双重矢积恒等式及 $[l_\alpha, p_\beta] = \mathrm{i}\hbar\varepsilon_{\alpha\beta\rho}p_\rho$：
+  \begin{align*}
+  [\vec{p}\times(\vec{l}\times\vec{p})]_\alpha
+  &= p_\beta l_\alpha p_\beta - (\vec{p}\cdot\vec{l})p_\alpha \\
+  &= p_\beta l_\alpha p_\beta \\
+  &= (l_\alpha p_\beta - \mathrm{i}\hbar\varepsilon_{\alpha\beta\rho}p_\rho)p_\beta \\
+  &= l_\alpha\vec{p}^2 - \mathrm{i}\hbar\varepsilon_{\alpha\beta\rho}p_\rho p_\beta = l_\alpha\vec{p}^2.
+  \end{align*}
+  同理，
+  \begin{align*}
+  [(\vec{l}\times\vec{p})\times\vec{p}]_\alpha
+  &= l_\beta p_\alpha p_\beta - l_\alpha(\vec{p}\cdot\vec{p}) \\
+  &= (\vec{l}\cdot\vec{p})p_\alpha - l_\alpha\vec{p}^2 = -l_\alpha\vec{p}^2.
+  \end{align*}
+  故
+  \[
+  \boxed{\vec{p}\times(\vec{l}\times\vec{p}) = -(\vec{l}\times\vec{p})\times\vec{p} = \vec{l}\vec{p}^2.}
+  \]
+\end{enumerate}
+
+\textbf{注}：原题第六行右端印作 $\vec{l}^2\vec{p}^2$，应为 $\vec{l}\vec{p}^2$（原书排印多了一个上标 $2$，因为左端 $\vec{p}\times(\vec{l}\times\vec{p})$ 是矢量且量纲为 $[\vec{l}][\vec{p}^2]$）。
+\end{solution}
+
+\begin{problem}{习题 4.16}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+\left[\vec{p}, \frac{1}{r}\right] &= \mathrm{i}\hbar\frac{\vec{r}}{r^3}, & [\vec{p}, r^2] &= -2\mathrm{i}\hbar\vec{r}, \\
+\left[\vec{p}^2, \frac{1}{r}\right] &= 2\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}, & [\vec{p}^2, r^2] &= -4\hbar^2 r\frac{\partial}{\partial r} - 6\hbar^2, \\
+[\vec{p}^2, \vec{r}] &= -2\mathrm{i}\hbar\vec{p}, & \left[\vec{p}^2, \frac{\vec{r}}{r}\right] &= 2\hbar^2\left(\frac{\vec{r}}{r^3} + \frac{\vec{r}}{r^2}\frac{\partial}{\partial r} - \frac{1}{r}\nabla\right).
+\end{align*}
+\end{problem}
+
+\begin{solution}
+在坐标表象中，$\vec{p} = -\mathrm{i}\hbar\nabla$。由练习 4.1.1 及练习 4.1.5 的三维推广，对任意光滑函数 $f(\vec{r})$ 均有
+\begin{align*}
+[\vec{p}, f(\vec{r})] &= -\mathrm{i}\hbar(\nabla f), \\
+[\vec{p}^2, f(\vec{r})] &= -\hbar^2(\nabla^2 f) - 2\mathrm{i}\hbar(\nabla f)\cdot\vec{p} = -\hbar^2(\nabla^2 f) - 2\hbar^2(\nabla f)\cdot\nabla.
+\end{align*}
+逐一代入验证如下：
+\begin{enumerate}
+  \item 取 $f = \frac{1}{r}$：$\nabla\left(\frac{1}{r}\right) = -\frac{\vec{r}}{r^3}$，故
+  \[
+  \boxed{\left[\vec{p}, \frac{1}{r}\right] = -\mathrm{i}\hbar\left(-\frac{\vec{r}}{r^3}\right) = \mathrm{i}\hbar\frac{\vec{r}}{r^3}.}
+  \]
+
+  \item 取 $f = r^2$：$\nabla(r^2) = 2\vec{r}$，故
+  \[
+  \boxed{[\vec{p}, r^2] = -\mathrm{i}\hbar(2\vec{r}) = -2\mathrm{i}\hbar\vec{r}.}
+  \]
+
+  \item 对 $f = \frac{1}{r}$（$r > 0$）：$\nabla^2\left(\frac{1}{r}\right) = 0$，且 $\vec{r}\cdot\nabla = r\frac{\partial}{\partial r}$，于是
+  \[
+  \boxed{\left[\vec{p}^2, \frac{1}{r}\right] = -2\hbar^2\left(-\frac{\vec{r}}{r^3}\right)\cdot\nabla = 2\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}.}
+  \]
+  （**注**：若严格包含原点 $r = 0$，则 $\nabla^2(1/r) = -4\pi\delta(\vec{r})$，会多出局域项 $4\pi\hbar^2\delta(\vec{r})$。）
+
+  \item 对 $f = r^2$：$\nabla^2(r^2) = 6$，$\nabla(r^2)\cdot\nabla = 2\vec{r}\cdot\nabla = 2r\frac{\partial}{\partial r}$，故
+  \[
+  \boxed{[\vec{p}^2, r^2] = -6\hbar^2 - 4\hbar^2 r\frac{\partial}{\partial r}.}
+  \]
+
+  \item 对分量 $x_\alpha$：
+  \[
+  [p_\alpha^2, x_\alpha] = p_\alpha[p_\alpha, x_\alpha] + [p_\alpha, x_\alpha]p_\alpha = -2\mathrm{i}\hbar p_\alpha,
+  \]
+  且当 $\beta \neq \alpha$ 时 $[p_\beta^2, x_\alpha] = 0$。故
+  \[
+  \boxed{[\vec{p}^2, \vec{r}] = -2\mathrm{i}\hbar\vec{p}.}
+  \]
+
+  \item 对分量 $f_\alpha = \frac{x_\alpha}{r}$：
+  \[
+  \partial_\beta\left(\frac{x_\alpha}{r}\right) = \frac{\delta_{\alpha\beta}}{r} - \frac{x_\alpha x_\beta}{r^3}.
+  \]
+  再求散度得 $\nabla^2\left(\frac{x_\alpha}{r}\right)$（$r > 0$）：
+  \begin{align*}
+  \nabla^2\left(\frac{x_\alpha}{r}\right)
+  &= \sum_{\beta}\partial_\beta\left(\frac{\delta_{\alpha\beta}}{r} - \frac{x_\alpha x_\beta}{r^3}\right) \\
+  &= -\frac{x_\alpha}{r^3} - \frac{x_\alpha + 3x_\alpha}{r^3} + \frac{3x_\alpha r^2}{r^5} = -\frac{2x_\alpha}{r^3}.
+  \end{align*}
+  以及梯度与 $\nabla$ 的点积：
+  \[
+  \sum_{\beta}\partial_\beta\left(\frac{x_\alpha}{r}\right)\partial_\beta = \frac{1}{r}\partial_\alpha - \frac{x_\alpha}{r^3}\vec{r}\cdot\nabla = \frac{1}{r}\partial_\alpha - \frac{x_\alpha}{r^2}\frac{\partial}{\partial r}.
+  \]
+  代入 $[\vec{p}^2, f_\alpha] = -\hbar^2\nabla^2 f_\alpha - 2\hbar^2(\nabla f_\alpha)\cdot\nabla$，得
+  \[
+  \left[\vec{p}^2, \frac{x_\alpha}{r}\right] = 2\hbar^2\frac{x_\alpha}{r^3} - 2\hbar^2\left(\frac{1}{r}\partial_\alpha - \frac{x_\alpha}{r^2}\frac{\partial}{\partial r}\right) = 2\hbar^2\left(\frac{x_\alpha}{r^3} + \frac{x_\alpha}{r^2}\frac{\partial}{\partial r} - \frac{1}{r}\partial_\alpha\right).
+  \]
+  写成矢量形式即
+  \[
+  \boxed{\left[\vec{p}^2, \frac{\vec{r}}{r}\right] = 2\hbar^2\left(\frac{\vec{r}}{r^3} + \frac{\vec{r}}{r^2}\frac{\partial}{\partial r} - \frac{1}{r}\nabla\right).}
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.17}{第 4 章\quad 课后习题}
+定义径向动量算符 $p_r = \frac{1}{2}\left(\frac{1}{r}\vec{r}\cdot\vec{p} + \vec{p}\cdot\vec{r}\frac{1}{r}\right)$，证明：
+\begin{enumerate}
+  \item $p_r^+ = p_r$；
+  \item $p_r = -\mathrm{i}\hbar\left(\frac{\partial}{\partial r} + \frac{1}{r}\right)$；
+  \item $[r, p_r] = \mathrm{i}\hbar$；
+  \item $p_r^2 = -\hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right) = -\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r}$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{证明 $p_r^+ = p_r$}：因为 $\vec{r}^+ = \vec{r}$、$\vec{p}^+ = \vec{p}$ 且 $(1/r)^+ = 1/r$，直接取厄米共轭：
+  \begin{align*}
+  p_r^+
+  &= \frac{1}{2}\left[\left(\frac{1}{r}\vec{r}\cdot\vec{p}\right)^+ + \left(\vec{p}\cdot\vec{r}\frac{1}{r}\right)^+\right] \\
+  &= \frac{1}{2}\left(\vec{p}\cdot\vec{r}\frac{1}{r} + \frac{1}{r}\vec{r}\cdot\vec{p}\right) = p_r.
+  \end{align*}
+  故 $\boxed{p_r^+ = p_r}$。（注：在严格 Hilbert 空间定义域上，还要求径向波函数在 $r = 0$ 满足 $r\psi(r) \to 0$，以使分部积分边界项为零。）
+
+  \item \textbf{证明微分形式}：将 $p_r$ 作用于任意波函数 $\psi(\vec{r})$ 上，利用 $\vec{r}\cdot\vec{p} = -\mathrm{i}\hbar\vec{r}\cdot\nabla = -\mathrm{i}\hbar r\frac{\partial}{\partial r}$：
+  \[
+  \frac{1}{r}\vec{r}\cdot\vec{p}\psi = -\mathrm{i}\hbar\frac{\partial\psi}{\partial r}.
+  \]
+  对于第二项，利用 $\nabla\cdot\left(\frac{\vec{r}}{r}\right) = \frac{3}{r} - \frac{r^2}{r^3} = \frac{2}{r}$：
+  \[
+  \vec{p}\cdot\left(\frac{\vec{r}}{r}\psi\right) = -\mathrm{i}\hbar\left[\left(\nabla\cdot\frac{\vec{r}}{r}\right)\psi + \frac{\vec{r}}{r}\cdot\nabla\psi\right] = -\mathrm{i}\hbar\left(\frac{2}{r} + \frac{\partial}{\partial r}\right)\psi.
+  \]
+  取两项平均值，得
+  \[
+  \boxed{p_r = \frac{1}{2}\left[-\mathrm{i}\hbar\frac{\partial}{\partial r} - \mathrm{i}\hbar\left(\frac{\partial}{\partial r} + \frac{2}{r}\right)\right] = -\mathrm{i}\hbar\left(\frac{\partial}{\partial r} + \frac{1}{r}\right).}
+  \]
+
+  \item \textbf{证明 $[r, p_r] = \mathrm{i}\hbar$}：将 $[r, p_r]$ 作用于任意波函数 $\psi$ 上：
+  \begin{align*}
+  [r, p_r]\psi
+  &= r\left[-\mathrm{i}\hbar\left(\frac{\partial\psi}{\partial r} + \frac{\psi}{r}\right)\right] + \mathrm{i}\hbar\left[\frac{\partial(r\psi)}{\partial r} + \frac{r\psi}{r}\right] \\
+  &= -\mathrm{i}\hbar r\frac{\partial\psi}{\partial r} - \mathrm{i}\hbar\psi + \mathrm{i}\hbar\psi + \mathrm{i}\hbar r\frac{\partial\psi}{\partial r} + \mathrm{i}\hbar\psi \\
+  &= \mathrm{i}\hbar\psi.
+  \end{align*}
+  故 $\boxed{[r, p_r] = \mathrm{i}\hbar}$。
+
+  \item \textbf{证明 $p_r^2$ 的形式}：注意到 $p_r = -\mathrm{i}\hbar\frac{1}{r}\frac{\partial}{\partial r}r$，因此
+  \begin{align*}
+  p_r^2\psi
+  &= -\hbar^2\left(\frac{1}{r}\frac{\partial}{\partial r}r\right)\left(\frac{1}{r}\frac{\partial}{\partial r}(r\psi)\right)
+  = -\hbar^2\frac{1}{r}\frac{\partial^2}{\partial r^2}(r\psi) \\
+  &= -\hbar^2\frac{1}{r}\left(2\frac{\partial\psi}{\partial r} + r\frac{\partial^2\psi}{\partial r^2}\right) \\
+  &= -\hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right)\psi \\
+  &= -\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\psi}{\partial r}\right).
+  \end{align*}
+  即 $\boxed{p_r^2 = -\hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right) = -\hbar^2\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r}}$。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.18}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+\vec{l}^2 &= r^2\vec{p}^2 - (\vec{r}\cdot\vec{p})^2 + \mathrm{i}\hbar\vec{r}\cdot\vec{p}, \\
+\vec{p}^2 &= \frac{1}{r^2}\vec{l}^2 + p_r^2 = \frac{1}{r^2}\vec{l}^2 - \hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right).
+\end{align*}
+\end{problem}
+
+\begin{solution}
+\textbf{第一式}：利用 Levi-Civita 符号展开 $\vec{l}^2 = (\vec{r}\times\vec{p})\cdot(\vec{r}\times\vec{p})$（采用求和约定）：
+\begin{align*}
+\vec{l}^2
+&= \varepsilon_{\alpha\beta\gamma}\varepsilon_{\alpha\mu\nu} x_\beta p_\gamma x_\mu p_\nu \\
+&= (\delta_{\beta\mu}\delta_{\gamma\nu} - \delta_{\beta\nu}\delta_{\gamma\mu}) x_\beta p_\gamma x_\mu p_\nu \\
+&= x_\beta p_\gamma x_\beta p_\gamma - x_\beta p_\gamma x_\gamma p_\beta.
+\end{align*}
+分别将坐标移到左侧、动量移到右侧，使用 $p_\gamma x_\beta = x_\beta p_\gamma - \mathrm{i}\hbar\delta_{\beta\gamma}$：
+\begin{align*}
+x_\beta p_\gamma x_\beta p_\gamma
+&= x_\beta(x_\beta p_\gamma - \mathrm{i}\hbar\delta_{\beta\gamma})p_\gamma
+= r^2\vec{p}^2 - \mathrm{i}\hbar\vec{r}\cdot\vec{p}, \\
+x_\beta p_\gamma x_\gamma p_\beta
+&= x_\beta(x_\gamma p_\gamma - 3\mathrm{i}\hbar)p_\beta
+= x_\beta x_\gamma p_\gamma p_\beta - 3\mathrm{i}\hbar\vec{r}\cdot\vec{p}.
+\end{align*}
+另一方面，将 $(\vec{r}\cdot\vec{p})^2$ 展开：
+\[
+(\vec{r}\cdot\vec{p})^2 = x_\beta p_\beta x_\gamma p_\gamma = x_\beta(x_\gamma p_\beta - \mathrm{i}\hbar\delta_{\beta\gamma})p_\gamma = x_\beta x_\gamma p_\gamma p_\beta - \mathrm{i}\hbar\vec{r}\cdot\vec{p},
+\]
+即 $x_\beta x_\gamma p_\gamma p_\beta = (\vec{r}\cdot\vec{p})^2 + \mathrm{i}\hbar\vec{r}\cdot\vec{p}$。代入前面式子得
+\begin{align*}
+\vec{l}^2
+&= \bigl(r^2\vec{p}^2 - \mathrm{i}\hbar\vec{r}\cdot\vec{p}\bigr) - \bigl((\vec{r}\cdot\vec{p})^2 + \mathrm{i}\hbar\vec{r}\cdot\vec{p} - 3\mathrm{i}\hbar\vec{r}\cdot\vec{p}\bigr) \\
+&= r^2\vec{p}^2 - (\vec{r}\cdot\vec{p})^2 + \mathrm{i}\hbar\vec{r}\cdot\vec{p}.
+\end{align*}
+故
+\[
+\boxed{\vec{l}^2 = r^2\vec{p}^2 - (\vec{r}\cdot\vec{p})^2 + \mathrm{i}\hbar\vec{r}\cdot\vec{p}.}
+\]
+
+\textbf{第二式}：将第一式两边左乘 $\frac{1}{r^2}$ 并移项，得
+\[
+\vec{p}^2 = \frac{1}{r^2}\vec{l}^2 + \frac{1}{r^2}\bigl[(\vec{r}\cdot\vec{p})^2 - \mathrm{i}\hbar\vec{r}\cdot\vec{p}\bigr].
+\]
+利用 $\vec{r}\cdot\vec{p} = -\mathrm{i}\hbar r\frac{\partial}{\partial r}$，直接计算括号内的算符：
+\begin{align*}
+\frac{1}{r^2}\bigl[(\vec{r}\cdot\vec{p})^2 - \mathrm{i}\hbar\vec{r}\cdot\vec{p}\bigr]
+&= \frac{1}{r^2}\left[-\hbar^2 r\frac{\partial}{\partial r}\left(r\frac{\partial}{\partial r}\right) - \hbar^2 r\frac{\partial}{\partial r}\right] \\
+&= \frac{1}{r^2}\left[-\hbar^2 r\frac{\partial}{\partial r} - \hbar^2 r^2\frac{\partial^2}{\partial r^2} - \hbar^2 r\frac{\partial}{\partial r}\right] \\
+&= -\hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right) = p_r^2,
+\end{align*}
+最后一步利用了习题 4.17 的结果。于是
+\[
+\boxed{\vec{p}^2 = \frac{1}{r^2}\vec{l}^2 + p_r^2 = \frac{1}{r^2}\vec{l}^2 - \hbar^2\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right).}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.19}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+(\vec{l}\times\vec{p})\cdot\frac{\vec{r}}{r} &= -\frac{\vec{l}^2}{r}, \\
+\frac{\vec{r}}{r}\cdot(\vec{l}\times\vec{p}) &= -\frac{\vec{l}^2}{r} + 2\hbar\frac{\partial}{\partial r}, \\
+\frac{\vec{r}}{r}\times(\vec{l}\times\vec{p}) + (\vec{l}\times\vec{p})\times\frac{\vec{r}}{r} &= 2\mathrm{i}\hbar\frac{\vec{l}}{r}.
+\end{align*}
+\end{problem}
+
+\begin{solution}
+采用爱因斯坦求和约定，并利用 $[\vec{l}, 1/r] = 0$。
+
+\textbf{第一式}：利用 $\left[p_\beta, \frac{x_\gamma}{r}\right] = -\mathrm{i}\hbar\left(\frac{\delta_{\beta\gamma}}{r} - \frac{x_\beta x_\gamma}{r^3}\right)$，注意到右端关于 $\beta, \gamma$ 对称，与 $\varepsilon_{\alpha\beta\gamma}$ 缩并后为 $0$。因此
+\begin{align*}
+(\vec{l}\times\vec{p})\cdot\frac{\vec{r}}{r}
+&= \varepsilon_{\alpha\beta\gamma} l_\alpha p_\beta \frac{x_\gamma}{r}
+= \varepsilon_{\alpha\beta\gamma} l_\alpha \frac{x_\gamma}{r} p_\beta \\
+&= -\varepsilon_{\alpha\gamma\beta} l_\alpha \frac{x_\gamma}{r} p_\beta
+= -\frac{1}{r}\vec{l}\cdot(\vec{r}\times\vec{p}) = -\frac{\vec{l}^2}{r}.
+\end{align*}
+故 $\boxed{(\vec{l}\times\vec{p})\cdot\frac{\vec{r}}{r} = -\frac{\vec{l}^2}{r}}$。
+
+\textbf{第二式}：利用 $[l_\beta, x_\alpha/r] = \mathrm{i}\hbar\varepsilon_{\beta\alpha\delta}(x_\delta/r)$，即 $\frac{x_\alpha}{r}l_\beta = l_\beta\frac{x_\alpha}{r} - \mathrm{i}\hbar\varepsilon_{\beta\alpha\delta}\frac{x_\delta}{r}$：
+\begin{align*}
+\frac{\vec{r}}{r}\cdot(\vec{l}\times\vec{p})
+&= \varepsilon_{\alpha\beta\gamma}\frac{x_\alpha}{r}l_\beta p_\gamma \\
+&= \varepsilon_{\alpha\beta\gamma}l_\beta\frac{x_\alpha}{r}p_\gamma - \mathrm{i}\hbar\varepsilon_{\alpha\beta\gamma}\varepsilon_{\beta\alpha\delta}\frac{x_\delta}{r}p_\gamma.
+\end{align*}
+第一项为 $-\frac{1}{r}\varepsilon_{\beta\alpha\gamma}l_\beta x_\alpha p_\gamma = -\frac{\vec{l}^2}{r}$；第二项利用 $\varepsilon_{\alpha\beta\gamma}\varepsilon_{\beta\alpha\delta} = -\varepsilon_{\alpha\beta\gamma}\varepsilon_{\alpha\beta\delta} = -2\delta_{\gamma\delta}$，得
+\[
+-\mathrm{i}\hbar(-2\delta_{\gamma\delta})\frac{x_\delta}{r}p_\gamma = 2\mathrm{i}\hbar\frac{\vec{r}}{r}\cdot\vec{p} = 2\mathrm{i}\hbar\left(-\mathrm{i}\hbar\frac{\partial}{\partial r}\right) = 2\hbar^2\frac{\partial}{\partial r}.
+\]
+故
+\[
+\boxed{\frac{\vec{r}}{r}\cdot(\vec{l}\times\vec{p}) = -\frac{\vec{l}^2}{r} + 2\hbar^2\frac{\partial}{\partial r}.}
+\]
+（**注**：原题第二式右端印作 $+2\hbar\frac{\partial}{\partial r}$，系漏印平方指数，正确结果应为 $+2\hbar^2\frac{\partial}{\partial r}$，由量纲分析 $[{\vec{l}^2}/{r}] = \hbar^2/L = [\hbar^2\partial/\partial r]$ 亦可核实。）
+
+\textbf{第三式}：利用习题 4.11 的双重矢积恒等式，设 $\vec{K} = \vec{l}\times\vec{p}$、$\hat{e}_r = \vec{r}/r$：
+\begin{align*}
+(\hat{e}_r\times\vec{K})_\alpha
+&= (\hat{e}_r)_\beta l_\alpha p_\beta - (\hat{e}_r\cdot\vec{l})p_\alpha = (\hat{e}_r)_\beta l_\alpha p_\beta, \\
+(\vec{K}\times\hat{e}_r)_\alpha
+&= l_\beta p_\alpha (\hat{e}_r)_\beta - l_\alpha(\vec{p}\cdot\hat{e}_r).
+\end{align*}
+将 $\hat{e}_r\times\vec{K}$ 中的 $(\hat{e}_r)_\beta$ 移到 $l_\alpha$ 右侧：
+\[
+(\hat{e}_r)_\beta l_\alpha p_\beta = l_\alpha(\hat{e}_r)_\beta p_\beta - \mathrm{i}\hbar\varepsilon_{\alpha\beta\delta}(\hat{e}_r)_\delta p_\beta = l_\alpha(\hat{e}_r\cdot\vec{p}) + \mathrm{i}\hbar\frac{l_\alpha}{r}.
+\]
+将 $\vec{K}\times\hat{e}_r$ 中的 $(\hat{e}_r)_\beta$ 移到 $p_\alpha$ 左侧：
+\begin{align*}
+l_\beta p_\alpha(\hat{e}_r)_\beta
+&= l_\beta(\hat{e}_r)_\beta p_\alpha - \mathrm{i}\hbar l_\beta\left(\frac{\delta_{\alpha\beta}}{r} - \frac{x_\alpha x_\beta}{r^3}\right) \\
+&= (\vec{l}\cdot\hat{e}_r)p_\alpha - \mathrm{i}\hbar\frac{l_\alpha}{r} + \mathrm{i}\hbar\frac{x_\alpha}{r^3}(\vec{l}\cdot\vec{r}) = -\mathrm{i}\hbar\frac{l_\alpha}{r}.
+\end{align*}
+注意 $l_\alpha(\hat{e}_r\cdot\vec{p}) - l_\alpha(\vec{p}\cdot\hat{e}_r) = l_\alpha[\hat{e}_r\cdot, \vec{p}] = l_\alpha\left(\mathrm{i}\hbar\nabla\cdot\hat{e}_r\right) = l_\alpha\left(\frac{2\mathrm{i}\hbar}{r}\right) = \frac{2\mathrm{i}\hbar}{r}l_\alpha$。于是两项相加得
+\[
+(\hat{e}_r\times\vec{K} + \vec{K}\times\hat{e}_r)_\alpha
+= \left(\mathrm{i}\hbar\frac{l_\alpha}{r} - \mathrm{i}\hbar\frac{l_\alpha}{r}\right) + l_\alpha(\hat{e}_r\cdot\vec{p} - \vec{p}\cdot\hat{e}_r)
+= 2\mathrm{i}\hbar\frac{l_\alpha}{r}.
+\]
+写成矢量形式即
+\[
+\boxed{\frac{\vec{r}}{r}\times(\vec{l}\times\vec{p}) + (\vec{l}\times\vec{p})\times\frac{\vec{r}}{r} = 2\mathrm{i}\hbar\frac{\vec{l}}{r}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.20}{第 4 章\quad 课后习题}
+证明：
+\begin{align*}
+(\vec{l}\times\vec{p})^2 &= (\vec{p}\times\vec{l})^2 = -(\vec{l}\times\vec{p})\cdot(\vec{p}\times\vec{l}) = \vec{l}^2\vec{p}^2, \\
+-(\vec{p}\times\vec{l})\cdot(\vec{l}\times\vec{p}) &= \vec{l}^2\vec{p}^2 + 4\hbar^2\vec{p}^2, \\
+(\vec{l}\times\vec{p})\times(\vec{l}\times\vec{p}) &= -\mathrm{i}\hbar\vec{l}^2\vec{p}^2.
+\end{align*}
+\end{problem}
+
+\begin{solution}
+记 $\vec{K} = \vec{l}\times\vec{p}$。由习题 4.14 与习题 4.15 已知：
+\[
+\vec{p}\times\vec{l} = -\vec{K} + 2\mathrm{i}\hbar\vec{p}, \qquad \vec{K}\cdot\vec{p} = 0, \qquad \vec{p}\cdot\vec{K} = 2\mathrm{i}\hbar\vec{p}^2.
+\]
+\begin{enumerate}
+  \item \textbf{先算 $\vec{K}^2 = (\vec{l}\times\vec{p})^2$}：利用 $\varepsilon_{\alpha\beta\gamma}\varepsilon_{\alpha\mu\nu} = \delta_{\beta\mu}\delta_{\gamma\nu} - \delta_{\beta\nu}\delta_{\gamma\mu}$：
+  \begin{align*}
+  \vec{K}^2
+  &= \varepsilon_{\alpha\beta\gamma}\varepsilon_{\alpha\mu\nu} l_\beta p_\gamma l_\mu p_\nu \\
+  &= l_\beta p_\gamma l_\beta p_\gamma - l_\beta(\vec{p}\cdot\vec{l})p_\beta.
+  \end{align*}
+  第二项因 $\vec{p}\cdot\vec{l} = 0$ 而为零；第一项利用 $p_\gamma l_\beta = l_\beta p_\gamma - \mathrm{i}\hbar\varepsilon_{\beta\gamma\rho}p_\rho$：
+  \[
+  \vec{K}^2 = l_\beta(l_\beta p_\gamma - \mathrm{i}\hbar\varepsilon_{\beta\gamma\rho}p_\rho)p_\gamma = \vec{l}^2\vec{p}^2 - \mathrm{i}\hbar\varepsilon_{\beta\gamma\rho}l_\beta p_\rho p_\gamma = \vec{l}^2\vec{p}^2.
+  \]
+
+  \item \textbf{第一行其余等式}：
+  \begin{align*}
+  -(\vec{l}\times\vec{p})\cdot(\vec{p}\times\vec{l})
+  &= -\vec{K}\cdot(-\vec{K} + 2\mathrm{i}\hbar\vec{p})
+  = \vec{K}^2 - 2\mathrm{i}\hbar(\vec{K}\cdot\vec{p}) = \vec{l}^2\vec{p}^2, \\
+  (\vec{p}\times\vec{l})^2
+  &= (-\vec{K} + 2\mathrm{i}\hbar\vec{p})\cdot(-\vec{K} + 2\mathrm{i}\hbar\vec{p}) \\
+  &= \vec{K}^2 - 2\mathrm{i}\hbar(\vec{K}\cdot\vec{p}) - 2\mathrm{i}\hbar(\vec{p}\cdot\vec{K}) - 4\hbar^2\vec{p}^2 \\
+  &= \vec{l}^2\vec{p}^2 - 0 - 2\mathrm{i}\hbar(2\mathrm{i}\hbar\vec{p}^2) - 4\hbar^2\vec{p}^2 = \vec{l}^2\vec{p}^2.
+  \end{align*}
+  故 $\boxed{(\vec{l}\times\vec{p})^2 = (\vec{p}\times\vec{l})^2 = -(\vec{l}\times\vec{p})\cdot(\vec{p}\times\vec{l}) = \vec{l}^2\vec{p}^2}$。
+
+  \item \textbf{第二行}：
+  \begin{align*}
+  -(\vec{p}\times\vec{l})\cdot(\vec{l}\times\vec{p})
+  &= -(-\vec{K} + 2\mathrm{i}\hbar\vec{p})\cdot\vec{K} \\
+  &= \vec{K}^2 - 2\mathrm{i}\hbar(\vec{p}\cdot\vec{K}) \\
+  &= \vec{l}^2\vec{p}^2 - 2\mathrm{i}\hbar(2\mathrm{i}\hbar\vec{p}^2) = \vec{l}^2\vec{p}^2 + 4\hbar^2\vec{p}^2.
+  \end{align*}
+  故 $\boxed{-(\vec{p}\times\vec{l})\cdot(\vec{l}\times\vec{p}) = \vec{l}^2\vec{p}^2 + 4\hbar^2\vec{p}^2}$。
+
+  \item \textbf{第三行}：注意到 $(\vec{K}\times\vec{K})_\gamma = \varepsilon_{\gamma\alpha\beta}K_\alpha K_\beta = \frac{1}{2}\varepsilon_{\gamma\alpha\beta}[K_\alpha, K_\beta]$。先求对易关系 $[K_\alpha, K_\beta]$：
+  因 $\vec{K}$ 为矢量算符，有 $[K_\alpha, l_\mu] = \mathrm{i}\hbar\varepsilon_{\alpha\mu\rho}K_\rho$；又
+  \begin{align*}
+  [K_\alpha, p_\nu]
+  &= \varepsilon_{\alpha\sigma\tau}[l_\sigma, p_\nu]p_\tau
+  = \mathrm{i}\hbar\varepsilon_{\alpha\sigma\tau}\varepsilon_{\sigma\nu\rho}p_\rho p_\tau \\
+  &= -\mathrm{i}\hbar(\delta_{\alpha\nu}\delta_{\tau\rho} - \delta_{\alpha\rho}\delta_{\tau\nu})p_\rho p_\tau
+  = \mathrm{i}\hbar(p_\alpha p_\nu - \delta_{\alpha\nu}\vec{p}^2).
+  \end{align*}
+  于是
+  \begin{align*}
+  [K_\alpha, K_\beta]
+  &= \varepsilon_{\beta\mu\nu}\bigl([K_\alpha, l_\mu]p_\nu + l_\mu[K_\alpha, p_\nu]\bigr) \\
+  &= \mathrm{i}\hbar\varepsilon_{\beta\mu\nu}\varepsilon_{\alpha\mu\rho}K_\rho p_\nu + \mathrm{i}\hbar\varepsilon_{\beta\mu\nu}l_\mu(p_\alpha p_\nu - \delta_{\alpha\nu}\vec{p}^2) \\
+  &= \mathrm{i}\hbar(\delta_{\alpha\beta}\vec{K}\cdot\vec{p} - K_\beta p_\alpha) + \mathrm{i}\hbar K_\beta p_\alpha - \mathrm{i}\hbar\varepsilon_{\beta\mu\alpha}l_\mu\vec{p}^2 \\
+  &= -\mathrm{i}\hbar\varepsilon_{\alpha\beta\mu}l_\mu\vec{p}^2.
+  \end{align*}
+  代回 $(\vec{K}\times\vec{K})_\gamma$ 得
+  \[
+  (\vec{K}\times\vec{K})_\gamma = \frac{1}{2}\varepsilon_{\gamma\alpha\beta}(-\mathrm{i}\hbar\varepsilon_{\alpha\beta\mu}l_\mu\vec{p}^2) = -\mathrm{i}\hbar l_\gamma\vec{p}^2.
+  \]
+  即
+  \[
+  \boxed{(\vec{l}\times\vec{p})\times(\vec{l}\times\vec{p}) = -\mathrm{i}\hbar\vec{l}\vec{p}^2.}
+  \]
+\end{enumerate}
+
+\textbf{注}：原题第三行右端印作 $-\mathrm{i}\hbar\vec{l}^2\vec{p}^2$，应为 $-\mathrm{i}\hbar\vec{l}\vec{p}^2$（原书排印多了一个上标 $2$，左端为矢量，量纲为 $[\vec{l}^2\vec{p}^2] = [\hbar\vec{l}\vec{p}^2]$）。
+\end{solution}
+
+\begin{problem}{习题 4.21}{第 4 章\quad 课后习题}
+利用不确定度关系估计谐振子的基态能量。
+\end{problem}
+
+\begin{solution}
+一维线性谐振子的哈密顿算符为
+\[
+\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2.
+\]
+由于势阱关于原点对称，在基态下坐标与动量的平均值均为零：$\bar{x} = 0$，$\bar{p} = 0$。因此
+\[
+\overline{x^2} = \overline{(\Delta x)^2}, \qquad \overline{p^2} = \overline{(\Delta p)^2}.
+\]
+于是基态能量的平均值为
+\[
+E = \overline{H} = \frac{\overline{(\Delta p)^2}}{2m} + \frac{1}{2}m\omega^2\overline{(\Delta x)^2}.
+\]
+由 Heisenberg 不确定度关系 $\overline{(\Delta x)^2}\cdot\overline{(\Delta p)^2} \geqslant \frac{\hbar^2}{4}$，有
+\[
+\overline{(\Delta p)^2} \geqslant \frac{\hbar^2}{4\,\overline{(\Delta x)^2}}.
+\]
+代入能量表达式并应用均值不等式（AM-GM 不等式）：
+\begin{align*}
+E &\geqslant \frac{\hbar^2}{8m\,\overline{(\Delta x)^2}} + \frac{1}{2}m\omega^2\overline{(\Delta x)^2} \\
+  &\geqslant 2\sqrt{\frac{\hbar^2}{8m\,\overline{(\Delta x)^2}}\cdot\frac{1}{2}m\omega^2\overline{(\Delta x)^2}} \\
+  &= 2\sqrt{\frac{\hbar^2\omega^2}{16}} = \frac{1}{2}\hbar\omega.
+\end{align*}
+等号成立的条件是 $\frac{\hbar^2}{8m\,\overline{(\Delta x)^2}} = \frac{1}{2}m\omega^2\overline{(\Delta x)^2}$，即 $\sqrt{\overline{(\Delta x)^2}} = \sqrt{\frac{\hbar}{2m\omega}}$，且 $\Delta x\cdot\Delta p = \frac{\hbar}{2}$。
+
+因此估算得到的基态能量下界为
+\[
+\boxed{E_0 \geqslant \frac{1}{2}\hbar\omega.}
+\]
+这与一维谐振子的精确基态能量 $E_0 = \frac{1}{2}\hbar\omega$ 完全相等，原因是谐振子基态波函数恰为高斯波包，取到最小不确定度 $\Delta x\cdot\Delta p = \frac{\hbar}{2}$。
+\end{solution}
+
+\begin{problem}{习题 4.22}{第 4 章\quad 课后习题}
+利用不确定度关系估计类氢原子中电子的基态能量（设原子核带电 $+Ze$）。
+\end{problem}
+
+\begin{solution}
+在 CGS 高斯单位制下，类氢原子中电子的哈密顿量为
+\[
+\hat{H} = \frac{\hat{\vec{p}}^2}{2m} - \frac{Ze^2}{r}.
+\]
+（注：若采用 SI 国际单位制，只需将 $e^2$ 替换为 $\frac{e^2}{4\pi\varepsilon_0}$。）
+
+用特征半径 $r$ 表示电子位置的不确定度（$\Delta x \sim r$），用 $p$ 表示动量的不确定度（$\Delta p \sim p$）。由三维各向同性估计及不确定度关系 $\Delta r\cdot\Delta p \sim \hbar$，取量级关系 $p \approx \frac{\hbar}{r}$。则基态能量的估计值为
+\[
+E(r) \approx \frac{p^2}{2m} - \frac{Ze^2}{r} \approx \frac{\hbar^2}{2mr^2} - \frac{Ze^2}{r}.
+\]
+对 $r$ 求极小值，令 $\frac{\dd E}{\dd r} = 0$：
+\[
+\frac{\dd E}{\dd r} = -\frac{\hbar^2}{mr^3} + \frac{Ze^2}{r^2} = 0 \implies r_0 = \frac{\hbar^2}{mZe^2} = \frac{a_0}{Z},
+\]
+其中 $a_0 = \frac{\hbar^2}{me^2}$ 为 Bohr 半径。验证二阶导数：
+\[
+\left.\frac{\dd^2 E}{\dd r^2}\right|_{r_0} = \frac{3\hbar^2}{mr_0^4} - \frac{2Ze^2}{r_0^3} = \frac{Ze^2}{r_0^3} > 0,
+\]
+故 $r_0$ 确为极小值点。将 $r_0$ 代回 $E(r)$ 得
+\[
+E_0 \approx \frac{\hbar^2}{2m}\left(\frac{mZe^2}{\hbar^2}\right)^2 - Ze^2\left(\frac{mZe^2}{\hbar^2}\right) = \frac{mZ^2 e^4}{2\hbar^2} - \frac{mZ^2 e^4}{\hbar^2} = -\frac{mZ^2 e^4}{2\hbar^2}.
+\]
+因此，类氢原子基态能量的估计值为
+\[
+\boxed{E_0 \approx -\frac{mZ^2 e^4}{2\hbar^2} \quad (\text{高斯制}), \qquad \text{或} \qquad E_0 \approx -\frac{mZ^2 e^4}{32\pi^2\varepsilon_0^2\hbar^2} \quad (\text{SI 制}).}
+\]
+此估算结果不仅给出了玻尔半径 $a_0/Z$ 的正确尺度，而且与精确基态能量完全一致（$Z=1$ 时 $E_0 \approx -13.6\,\mathrm{eV}$）。
+\end{solution}
+
+\begin{problem}{习题 4.23}{第 4 章\quad 课后习题}
+质量为 $m$ 的粒子在势场 $V(r) = -\lambda/r^{3/2}\ (\lambda > 0)$ 中运动，试用不确定度关系估算其基态能量。
+\end{problem}
+
+\begin{solution}
+粒子的哈密顿量为
+\[
+\hat{H} = \frac{\hat{\vec{p}}^2}{2m} - \frac{\lambda}{r^{3/2}}.
+\]
+按不确定度关系的量级估计，设电子局限在特征半径 $r$ 范围内，则 $\Delta r \sim r$，动量尺度为 $p \sim \Delta p \approx \frac{\hbar}{r}$（或按 $\Delta r\cdot\Delta p \geqslant \frac{\hbar}{2}$ 取最小不确定度 $p \approx \frac{\hbar}{2r}$）。先采用标准估计 $p \approx \frac{\hbar}{r}$：
+\[
+E(r) \approx \frac{\hbar^2}{2mr^2} - \frac{\lambda}{r^{3/2}}.
+\]
+令 $\frac{\dd E}{\dd r} = 0$ 求极值：
+\[
+\frac{\dd E}{\dd r} = -\frac{\hbar^2}{mr^3} + \frac{3\lambda}{2r^{5/2}} = 0 \implies r^{-1/2} = \frac{3m\lambda}{2\hbar^2} \implies r_0 = \frac{4\hbar^4}{9m^2\lambda^2}.
+\]
+量纲校验：$[\lambda] = E\cdot L^{3/2}$，$[m\lambda/\hbar^2] = L^{-1/2}$，故 $[\hbar^4/(m^2\lambda^2)] = L$，正确。
+
+验证二阶导数：
+\[
+\left.\frac{\dd^2 E}{\dd r^2}\right|_{r_0} = \frac{3\hbar^2}{mr_0^4} - \frac{15\lambda}{4r_0^{7/2}} = \frac{3\hbar^2}{mr_0^4} - \frac{15}{4}\cdot\frac{2\hbar^2}{3mr_0^4} = \frac{\hbar^2}{2mr_0^4} > 0,
+\]
+确为极小值点。将 $r_0^{-1/2} = \frac{3m\lambda}{2\hbar^2}$ 代入 $E(r)$：
+\begin{align*}
+E(r_0)
+&= \frac{\hbar^2}{2m}\left(\frac{3m\lambda}{2\hbar^2}\right)^4 - \lambda\left(\frac{3m\lambda}{2\hbar^2}\right)^3 \\
+&= \frac{81 m^3\lambda^4}{32\hbar^6} - \frac{27 m^3\lambda^4}{8\hbar^6} \\
+&= -\frac{27 m^3\lambda^4}{32\hbar^6}.
+\end{align*}
+因此，采用 $p \approx \frac{\hbar}{r}$ 估算得到的基态能量为
+\[
+\boxed{E_0 \approx -\frac{27 m^3\lambda^4}{32\hbar^6}.}
+\]
+（注：若按 $\Delta r\cdot\Delta p \geqslant \frac{\hbar}{2}$ 取 $p = \frac{\hbar}{2r}$，等价于将上式中的 $\hbar$ 替换为 $\hbar/2$，可得更低的估计值 $E_0 \approx -\frac{27 m^3\lambda^4}{32(\hbar/2)^6} = -\frac{54 m^3\lambda^4}{\hbar^6}$；若采用三维各向同性 $\overline{p^2} \geqslant \frac{9\hbar^2}{4r^2}$，则得 $E_0 \approx -\frac{2m^3\lambda^4}{3\hbar^6}$。不同系数选择仅差数值因子，能量标度均为 $-\frac{m^3\lambda^4}{\hbar^6}$，且因 $r \to 0$ 时动能 $r^{-2}$ 强于势能 $-r^{-3/2}$，体系存在稳定的基态束缚态。）
+\end{solution}
+
+\begin{problem}{习题 4.24}{第 4 章\quad 课后习题}
+在一维对称势阱中，粒子至少存在一个束缚态（见 3.2 节）。在给定势阱深度 $V_0$ 情况下，减小势阱宽度 $a$，使 $a^2 \ll \hbar^2/mV_0$。粒子动量不确定度 $\Delta p < \sqrt{mV_0}$，而位置不确定度 $\Delta x \approx a$，因此，下列关系式似乎成立：$\Delta x\cdot\Delta p \approx \sqrt{mV_0}\,a \ll \hbar$，这似与不确定度关系有矛盾。以上论证的错误何在？
+\end{problem}
+
+\begin{solution}
+题中论证的根本错误在于：**错误地将浅而窄势阱中束缚态粒子的位置不确定度 $\Delta x$ 估计为势阱宽度 $a$**。
+
+具体分析如下：
+\begin{enumerate}
+  \item 对于一维对称方势阱（宽 $a$，深 $V_0$），当 $a$ 很小、满足 $\frac{ma^2 V_0}{\hbar^2} \ll 1$ 时，基态能级非常接近势阱顶（束缚很弱），即 $E = -|E|$ 满足 $|E| \ll V_0$。
+  \item 此时在阱外区域（$|x| > a/2$），波函数呈指数衰减 $\psi(x) \propto \mathrm{e}^{-\kappa|x|}$，其中衰减常数 $\kappa = \frac{\sqrt{2m|E|}}{\hbar}$。对于浅而窄的势阱，有近似公式（3.2 节）：
+  \[
+  \kappa \approx \frac{mV_0 a}{\hbar^2} \implies \text{波函数延伸宽度 } \Delta x \sim \frac{1}{\kappa} \approx \frac{\hbar^2}{mV_0 a} \gg a.
+  \]
+  也就是说，粒子绝大多数概率实际上处于**势阱之外**（经典禁戒区），其波函数尾部延伸得非常远，因此 $\Delta x \approx \frac{1}{\kappa} \gg a$，而不是 $\Delta x \approx a$。
+  \item 与此同时，动量不确定度由 $\Delta p \sim \hbar\kappa \approx \frac{mV_0 a}{\hbar}$ 给出（满足 $\Delta p \ll \sqrt{mV_0}$）。将真实的 $\Delta x$ 与 $\Delta p$ 相乘：
+  \[
+  \Delta x\cdot\Delta p \sim \frac{1}{\kappa}\cdot\hbar\kappa = \hbar,
+  \]
+  精确检验时满足 $\Delta x\cdot\Delta p \geqslant \frac{\hbar}{2}$，**与 Heisenberg 不确定度关系完全不矛盾**。
+\end{enumerate}
+\[
+\boxed{\text{错误在于误取 }\Delta x \approx a;\text{ 实际上浅窄势阱中波函数大量渗透到阱外，}\Delta x \sim \frac{\hbar^2}{mV_0 a} \gg a,\ \Delta x\cdot\Delta p \geqslant \frac{\hbar}{2}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.25}{第 4 章\quad 课后习题}
+证明在不连续谱的能量本征态下，动量平均值为 $0$。
+\end{problem}
+
+\begin{solution}
+不连续谱（束缚态）的能量本征函数 $\psi_n(\vec{r})$ 属于平方可积函数空间，可归一化且在无穷远处满足 $\psi_n(\vec{r}) \to 0$。
+
+\textbf{证法一（对易关系法，最简洁且适用于任意维与任意势场）：}
+
+对于哈密顿量 $\hat{H} = \frac{\hat{\vec{p}}^2}{2m} + V(\vec{r})$，利用 $[\vec{r}, \hat{H}] = \left[\vec{r}, \frac{\hat{\vec{p}}^2}{2m}\right] = \frac{\mathrm{i}\hbar}{m}\hat{\vec{p}}$，得
+\[
+\hat{\vec{p}} = \frac{m}{\mathrm{i}\hbar}[\vec{r}, \hat{H}] = \frac{m}{\mathrm{i}\hbar}(\vec{r}\hat{H} - \hat{H}\vec{r}).
+\]
+在束缚态能量本征态 $\psi_n$（满足 $\hat{H}\psi_n = E_n\psi_n$，且 $E_n$ 为实数）中求平均值，利用 $\hat{H}$ 的厄米性：
+\begin{align*}
+\bar{\vec{p}}
+&= (\psi_n, \hat{\vec{p}}\psi_n) \\
+&= \frac{m}{\mathrm{i}\hbar}\bigl[(\psi_n, \vec{r}\hat{H}\psi_n) - (\psi_n, \hat{H}\vec{r}\psi_n)\bigr] \\
+&= \frac{m}{\mathrm{i}\hbar}\bigl[(\psi_n, \vec{r}E_n\psi_n) - (\hat{H}\psi_n, \vec{r}\psi_n)\bigr] \\
+&= \frac{m}{\mathrm{i}\hbar}(E_n - E_n)(\psi_n, \vec{r}\psi_n) = 0.
+\end{align*}
+
+\textbf{证法二（一维实波函数法，补充说明）：}
+
+对于一维束缚态，因能级不简并，本征波函数 $\psi_n(x)$ 在相差一个常相位因子的意义下必为实函数，即 $\psi_n^*(x) = \psi_n(x)$。于是
+\[
+\bar{p}_x = \int_{-\infty}^{\infty}\psi_n(x)\left(-\mathrm{i}\hbar\frac{\dd\psi_n}{\dd x}\right)\dd x = -\frac{\mathrm{i}\hbar}{2}\int_{-\infty}^{\infty}\frac{\dd}{\dd x}\bigl(\psi_n^2(x)\bigr)\dd x = -\frac{\mathrm{i}\hbar}{2}\Bigl[\psi_n^2(x)\Bigr]_{-\infty}^{\infty} = 0.
+\]
+（注：证法一不要求能级非简并，对含简并的三维束缚态如氢原子亦普遍成立；物理上，束缚态处于定态，粒子空间位置平均值 $\bar{\vec{r}}$ 不随时间变化，故平均动量 $\bar{\vec{p}} = m\frac{\dd\bar{\vec{r}}}{\dd t} = 0$。）
+\[
+\boxed{\bar{\vec{p}} = (\psi_n, \hat{\vec{p}}\psi_n) = 0.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.26}{第 4 章\quad 课后习题}
+证明对于任何两个量子态 $\psi$ 及 $\varphi$，满足下面 Schwarz 不等式：
+\[
+|(\psi, \varphi)| \leqslant \sqrt{(\psi, \psi)(\varphi, \varphi)}.
+\]
+\end{problem}
+
+\begin{solution}
+分两种情形证明：
+\begin{enumerate}
+  \item 若 $\varphi = 0$，则 $(\psi, \varphi) = 0$ 且 $(\varphi, \varphi) = 0$，不等式两边均为 $0$，显然成立。
+
+  \item 若 $\varphi \neq 0$，则 $(\varphi, \varphi) > 0$。构造态矢量 $\chi = \psi + \lambda\varphi$（$\lambda \in \mathbb{C}$ 为任意复参数）。由内积的正定性，总有 $(\chi, \chi) \geqslant 0$，展开得
+  \[
+  (\psi + \lambda\varphi, \psi + \lambda\varphi) = (\psi, \psi) + \lambda(\psi, \varphi) + \lambda^*(\varphi, \psi) + |\lambda|^2(\varphi, \varphi) \geqslant 0.
+  \]
+  取复参数 $\lambda = -\frac{(\varphi, \psi)}{(\varphi, \varphi)}$（注意到 $(\psi, \varphi)^* = (\varphi, \psi)$），代入上式得
+  \begin{align*}
+  0 &\leqslant (\psi, \psi) - \frac{(\varphi, \psi)(\psi, \varphi)}{(\varphi, \varphi)} - \frac{(\psi, \varphi)(\varphi, \psi)}{(\varphi, \varphi)} + \frac{|(\varphi, \psi)|^2}{(\varphi, \varphi)^2}(\varphi, \varphi) \\
+    &= (\psi, \psi) - \frac{|(\psi, \varphi)|^2}{(\varphi, \varphi)}.
+  \end{align*}
+  移项并同乘正数 $(\varphi, \varphi)$，得
+  \[
+  |(\psi, \varphi)|^2 \leqslant (\psi, \psi)(\varphi, \varphi).
+  \]
+  两边开平方，即得 Schwarz 不等式：
+  \[
+  \boxed{|(\psi, \varphi)| \leqslant \sqrt{(\psi, \psi)(\varphi, \varphi)}.}
+  \]
+\end{enumerate}
+等号成立当且仅当 $\chi = 0$，即 $\psi$ 与 $\varphi$ 线性相关。
+\end{solution}
+
+\begin{problem}{习题 4.27}{第 4 章\quad 课后习题}
+设 $H$ 为正定的厄米算符，$u$ 与 $v$ 为二任意态，证明：
+\[
+|(u, Hv)|^2 \leqslant (u, Hu)(v, Hv).
+\]
+\end{problem}
+
+\begin{solution}
+由于 $H$ 是正定的厄米算符，即 $H^+ = H$ 且对任意非零态 $w$ 有 $(w, Hw) > 0$（对 $w = 0$ 有 $(w, Hw) = 0$），我们可以定义新的双线性内积：
+\[
+\langle u, v \rangle_H \equiv (u, Hv).
+\]
+验证它满足内积的全部公理：
+\begin{itemize}
+  \item \textbf{共轭对称性}：$\langle v, u \rangle_H^* = (v, Hu)^* = (Hu, v) = (u, H^+ v) = (u, Hv) = \langle u, v \rangle_H$；
+  \item \textbf{线性性}：对第二个变元线性，对第一个变元共轭线性（由原内积与 $H$ 的线性性保证）；
+  \item \textbf{正定性}：$\langle w, w \rangle_H = (w, Hw) \geqslant 0$，且等号成立当且仅当 $w = 0$。
+\end{itemize}
+对内积 $\langle \cdot, \cdot \rangle_H$ 直接应用习题 4.26 的 Schwarz 不等式，得
+\[
+|\langle u, v \rangle_H|^2 \leqslant \langle u, u \rangle_H \langle v, v \rangle_H,
+\]
+即
+\[
+\boxed{|(u, Hv)|^2 \leqslant (u, Hu)(v, Hv).}
+\]
+（注：若只需直接代数验证而不引入新内积，同样可构造 $w = u + \lambda v$，展开 $(w, Hw) \geqslant 0$ 并取 $\lambda = -\frac{(v, Hu)}{(v, Hv)}$（当 $v \neq 0$ 时），一步即得结论。）
+\end{solution}
+
+\begin{problem}{习题 4.28}{第 4 章\quad 课后习题}
+求证力学量 $x$ 与 $F(p_x)$ 的不确定度关系：
+\[
+\sqrt{\overline{(\Delta x)^2}\cdot\overline{(\Delta F)^2}} \geqslant \frac{\hbar}{2}\left|\overline{\frac{\partial F}{\partial p_x}}\right|.
+\]
+\end{problem}
+
+\begin{solution}
+对任意两个厄米算符 $\hat{A}$ 与 $\hat{B}$，在任意归一化量子态中均有一般不确定度关系（Robertson 不等式）：
+\[
+\sqrt{\overline{(\Delta A)^2}\cdot\overline{(\Delta B)^2}} \geqslant \frac{1}{2}\left|\overline{[\hat{A}, \hat{B}]}\right|.
+\]
+（其证明简述如下：令 $\Delta\hat{A} = \hat{A} - \bar{A}$、$\Delta\hat{B} = \hat{B} - \bar{B}$，二者均为厄米算符且 $[\Delta\hat{A}, \Delta\hat{B}] = [\hat{A}, \hat{B}]$。由 Schwarz 不等式得 $\overline{(\Delta A)^2}\cdot\overline{(\Delta B)^2} \geqslant |\overline{\Delta\hat{A}\Delta\hat{B}}|^2$。将 $\Delta\hat{A}\Delta\hat{B}$ 分解为厄米部分 $\frac{1}{2}[\Delta\hat{A}, \Delta\hat{B}]_+$ 与反厄米部分 $\frac{1}{2}[\Delta\hat{A}, \Delta\hat{B}]$，二者平均值分别为实数与纯虚数，故 $|\overline{\Delta\hat{A}\Delta\hat{B}}|^2 = \frac{1}{4}\left|\overline{[\Delta\hat{A}, \Delta\hat{B}]_+}\right|^2 + \frac{1}{4}\left|\overline{[\hat{A}, \hat{B}]}\right|^2 \geqslant \frac{1}{4}\left|\overline{[\hat{A}, \hat{B}]}\right|^2$。）
+
+现取 $\hat{A} = x$、$\hat{B} = F(p_x)$（假设 $F$ 为实函数且可微，保证 $F(p_x)$ 为厄米算符）。利用习题 4.6（或在动量表象中 $x = \mathrm{i}\hbar\frac{\partial}{\partial p_x}$ 直接计算），得
+\[
+[x, F(p_x)] = \mathrm{i}\hbar\frac{\partial F}{\partial p_x}.
+\]
+代入一般不确定度关系，即得
+\[
+\sqrt{\overline{(\Delta x)^2}\cdot\overline{(\Delta F)^2}} \geqslant \frac{1}{2}\left|\mathrm{i}\hbar\overline{\frac{\partial F}{\partial p_x}}\right| = \frac{\hbar}{2}\left|\overline{\frac{\partial F}{\partial p_x}}\right|.
+\]
+即
+\[
+\boxed{\sqrt{\overline{(\Delta x)^2}\cdot\overline{(\Delta F)^2}} \geqslant \frac{\hbar}{2}\left|\overline{\frac{\partial F}{\partial p_x}}\right|.}
+\]
+当 $F(p_x) = p_x$ 时，$\frac{\partial F}{\partial p_x} = 1$，此式退化为 Heisenberg 不确定度关系 $\sqrt{\overline{(\Delta x)^2}\cdot\overline{(\Delta p_x)^2}} \geqslant \frac{\hbar}{2}$。
+\end{solution}
+
+\begin{problem}{习题 4.29}{第 4 章\quad 课后习题}
+求证在 $\hat{l}_z$ 的本征态下，$\bar{l}_x = \bar{l}_y = 0$。
+
+提示：利用 $\hat{l}_y\hat{l}_z - \hat{l}_z\hat{l}_y = \mathrm{i}\hbar\hat{l}_x$，两边求平均值。
+\end{problem}
+
+\begin{solution}
+设 $\psi$ 是 $\hat{l}_z$ 的归一化本征态，本征值为 $m\hbar$（$m \in \mathbb{Z}$），即 $\hat{l}_z\psi = m\hbar\psi$。
+
+利用角动量对易关系 $[\hat{l}_y, \hat{l}_z] = \hat{l}_y\hat{l}_z - \hat{l}_z\hat{l}_y = \mathrm{i}\hbar\hat{l}_x$，在态 $\psi$ 中两边求平均值，并利用 $\hat{l}_z$ 的厄米性：
+\begin{align*}
+\mathrm{i}\hbar\,\bar{l}_x
+&= (\psi, \hat{l}_y\hat{l}_z\psi) - (\psi, \hat{l}_z\hat{l}_y\psi) \\
+&= (\psi, \hat{l}_y m\hbar\psi) - (\hat{l}_z\psi, \hat{l}_y\psi) \\
+&= m\hbar(\psi, \hat{l}_y\psi) - m\hbar(\psi, \hat{l}_y\psi) = 0.
+\end{align*}
+因 $\mathrm{i}\hbar \neq 0$，故 $\bar{l}_x = 0$。
+
+同理，利用 $[\hat{l}_z, \hat{l}_x] = \hat{l}_z\hat{l}_x - \hat{l}_x\hat{l}_z = \mathrm{i}\hbar\hat{l}_y$ 在态 $\psi$ 中求平均值：
+\[
+\mathrm{i}\hbar\,\bar{l}_y = (\hat{l}_z\psi, \hat{l}_x\psi) - (\psi, \hat{l}_x\hat{l}_z\psi) = (m\hbar - m\hbar)(\psi, \hat{l}_x\psi) = 0,
+\]
+故 $\bar{l}_y = 0$。综上，
+\[
+\boxed{\bar{l}_x = \bar{l}_y = 0.}
+\]
+从几何图像看，在 $\hat{l}_z$ 本征态下，角动量在 $xy$ 平面上的方位角完全不确定（绕 $z$ 轴均匀分布），故其在 $x, y$ 轴上的投影平均值必为零。
+\end{solution}
+
+\begin{problem}{习题 4.30}{第 4 章\quad 课后习题}
+设粒子处于 $Y_l^m(\theta,\varphi)$ 状态，求 $\overline{\Delta l_x^2}$ 及 $\overline{\Delta l_y^2}$。
+\end{problem}
+
+\begin{solution}
+球谐函数 $Y_l^m(\theta, \varphi)$ 是 $\hat{\vec{l}}^2$ 与 $\hat{l}_z$ 的共同归一化本征态，满足
+\[
+\hat{\vec{l}}^2 Y_l^m = l(l+1)\hbar^2 Y_l^m, \qquad \hat{l}_z Y_l^m = m\hbar Y_l^m.
+\]
+由习题 4.29 可知，在 $Y_l^m$ 态下 $\bar{l}_x = \bar{l}_y = 0$，因此
+\[
+\overline{\Delta l_x^2} = \overline{l_x^2} - (\bar{l}_x)^2 = \overline{l_x^2}, \qquad
+\overline{\Delta l_y^2} = \overline{l_y^2} - (\bar{l}_y)^2 = \overline{l_y^2}.
+\]
+首先利用 $\hat{\vec{l}}^2 = \hat{l}_x^2 + \hat{l}_y^2 + \hat{l}_z^2$ 求 $\overline{l_x^2} + \overline{l_y^2}$：
+\[
+\overline{l_x^2} + \overline{l_y^2} = \overline{\vec{l}^2} - \overline{l_z^2} = l(l+1)\hbar^2 - m^2\hbar^2 = \bigl[l(l+1) - m^2\bigr]\hbar^2.
+\]
+其次，由绕 $z$ 轴的旋转对称性可知 $\overline{l_x^2} = \overline{l_y^2}$。亦可严格用升降算符证明：
+\[
+\hat{l}_x^2 - \hat{l}_y^2 = \frac{1}{2}(\hat{l}_+^2 + \hat{l}_-^2).
+\]
+由于 $\hat{l}_{\pm}^2 Y_l^m \propto Y_l^{m\pm 2}$ 与 $Y_l^m$ 正交，故 $\overline{l_x^2 - l_y^2} = 0$，即 $\overline{l_x^2} = \overline{l_y^2}$。
+
+联立两式即得
+\[
+\boxed{\overline{\Delta l_x^2} = \overline{\Delta l_y^2} = \frac{1}{2}\bigl[l(l+1) - m^2\bigr]\hbar^2.}
+\]
+**检验**：当 $l = 0, m = 0$ 时，方差为 $0$；当 $m = \pm l$ 时，$\overline{\Delta l_x^2} = \overline{\Delta l_y^2} = \frac{1}{2}l\hbar^2$，此时 $\Delta l_x\cdot\Delta l_y = \frac{1}{2}l\hbar^2 = \frac{\hbar}{2}|\bar{l}_z|$，恰取到角动量不确定度关系的等号。
+\end{solution}
+
+\begin{problem}{习题 4.31}{第 4 章\quad 课后习题}
+设体系处于 $\psi = c_1 Y_1^1 + c_2 Y_2^0$ 态，求：
+\begin{enumerate}[label=(\alph*)]
+  \item $l_z$ 的可能测值及平均值；
+  \item $\vec{l}^2$ 的可能测值及相应的概率；
+  \item $l_x$ 及 $l_y$ 的可能测值及相应的概率。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+题设态 $\psi = c_1 Y_1^1 + c_2 Y_2^0$ 假定已归一化，即 $|c_1|^2 + |c_2|^2 = 1$（若未归一化，以下各概率表达式需同除以 $|c_1|^2 + |c_2|^2$）。球谐函数满足正交归一性 $\langle Y_l^m | Y_{l'}^{m'} \rangle = \delta_{ll'}\delta_{mm'}$。
+
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{$l_z$ 的可能测值及平均值}：
+  $Y_1^1$ 与 $Y_2^0$ 分别是 $\hat{l}_z$ 本征值 $+\hbar$ 与 $0$ 的本征态。因此：
+  \begin{itemize}
+    \item 可能测值为 $\hbar$（概率 $|c_1|^2$）和 $0$（概率 $|c_2|^2$）；
+    \item 平均值为 $\bar{l}_z = |c_1|^2\cdot\hbar + |c_2|^2\cdot 0 = |c_1|^2\hbar$。
+  \end{itemize}
+  \[
+  \boxed{l_z \in \{\hbar, 0\},\qquad \bar{l}_z = |c_1|^2\hbar.}
+  \]
+
+  \item \textbf{$\vec{l}^2$ 的可能测值及相应概率}：
+  $Y_1^1$ 对应 $l = 1$，本征值为 $1(1+1)\hbar^2 = 2\hbar^2$；$Y_2^0$ 对应 $l = 2$，本征值为 $2(2+1)\hbar^2 = 6\hbar^2$。因此：
+  \[
+  \boxed{\vec{l}^2 = 2\hbar^2\ (\text{概率 } |c_1|^2), \qquad \vec{l}^2 = 6\hbar^2\ (\text{概率 } |c_2|^2).}
+  \]
+
+  \item \textbf{$l_x$ 及 $l_y$ 的可能测值及相应概率}：
+  因为 $[\hat{\vec{l}}^2, \hat{l}_x] = [\hat{\vec{l}}^2, \hat{l}_y] = 0$，可将 $l = 1$ 子空间（由 $Y_1^1$ 所属）与 $l = 2$ 子空间（由 $Y_2^0$ 所属）分开处理，两子空间内的概率直接按 $|c_1|^2$ 与 $|c_2|^2$ 加权。
+
+  \textbf{先计算 $\hat{l}_x$ 在 $l = 1$ 子空间中的矩阵及本征态}：以基矢 $\{Y_1^1, Y_1^0, Y_1^{-1}\}$ 排序，利用 $\hat{l}_{\pm}Y_l^m = \hbar\sqrt{l(l+1)-m(m\pm 1)}\,Y_l^{m\pm 1}$ 与 $\hat{l}_x = \frac{1}{2}(\hat{l}_+ + \hat{l}_-)$：
+  \[
+  \hat{l}_x^{(l=1)} = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
+  \]
+  其本征值为 $m_x\hbar \in \{+\hbar, 0, -\hbar\}$，对应的归一化本征态为
+  \begin{align*}
+  \ket{1, +1}_x &= \frac{1}{2}\begin{pmatrix} 1 \\ \sqrt{2} \\ 1 \end{pmatrix}, \\
+  \ket{1, 0}_x  &= \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}, \\
+  \ket{1, -1}_x &= \frac{1}{2}\begin{pmatrix} 1 \\ -\sqrt{2} \\ 1 \end{pmatrix}.
+  \end{align*}
+  将 $Y_1^1 = (1, 0, 0)^{\mathrm{T}}$ 投影到上述本征态，得到 $l = 1$ 部分对 $l_x = +\hbar, 0, -\hbar$ 的条件概率：
+  \[
+  \left|\braket{1, +1_x}{1, 1}\right|^2 = \frac{1}{4}, \qquad
+  \left|\braket{1, 0_x}{1, 1}\right|^2 = \frac{1}{2}, \qquad
+  \left|\braket{1, -1_x}{1, 1}\right|^2 = \frac{1}{4}.
+  \]
+
+  \textbf{再计算 $\hat{l}_x$ 在 $l = 2$ 子空间中的矩阵及本征态}：以基矢 $\{Y_2^2, Y_2^1, Y_2^0, Y_2^{-1}, Y_2^{-2}\}$ 排序，注意到 $Y_2^0$ 是 $\hat{l}_x$ 本征值 $m_x\hbar$（$m_x = 0, \pm 1, \pm 2$）的本征态叠加。由转动矩阵元（或直接解五阶本征方程）得：
+  设本征态 $\ket{2, m_x}_x = \sum_{m=-2}^{2} a_m Y_2^m$，条件概率为 $|a_0|^2$。利用矩阵元 $\hat{l}_x^{(l=2)}$ 中非零元 $\bra{2, \pm 2}\hat{l}_x\ket{2, \pm 1} = \hbar$、$\bra{2, \pm 1}\hat{l}_x\ket{2, 0} = \frac{\sqrt{6}}{2}\hbar$：
+  \[
+  \begin{cases}
+  a_1 = m_x a_2, \\
+  a_2 + \frac{\sqrt{6}}{2}a_0 = m_x a_1, \\
+  \frac{\sqrt{6}}{2}(a_1 + a_{-1}) = m_x a_0, \\
+  \frac{\sqrt{6}}{2}a_0 + a_{-2} = m_x a_{-1}, \\
+  a_{-1} = m_x a_{-2}.
+  \end{cases}
+  \]
+  解出归一化后的 $|a_0|^2$：
+  \begin{itemize}
+    \item $m_x = \pm 2$：由对称性取 $a_1 = \pm 2a_2$，$a_0 = \sqrt{6}a_2$，$a_{-1} = \pm 2a_2$，$a_{-2} = a_2$。归一化：$(1 + 4 + 6 + 4 + 1)|a_2|^2 = 16|a_2|^2 = 1$，故 $|a_0|^2 = \frac{6}{16} = \frac{3}{8}$；
+    \item $m_x = \pm 1$：由反对称性得 $a_0 = 0$（检验：若 $a_0 \neq 0$，则 $a_1 = m_x a_2$，$a_2 + \frac{\sqrt{6}}{2}a_0 = a_2 \implies a_0 = 0$），故 $|a_0|^2 = 0$；
+    \item $m_x = 0$：由 $a_1 = a_{-1} = 0$ 及 $a_2 = a_{-2} = -\frac{\sqrt{6}}{2}a_0$。归一化：$\left(\frac{6}{4} + 1 + \frac{6}{4}\right)|a_0|^2 = 4|a_0|^2 = 1$，故 $|a_0|^2 = \frac{1}{4}$。
+  \end{itemize}
+  （校验：$\frac{3}{8} + 0 + \frac{1}{4} + 0 + \frac{3}{8} = 1$，完全正确！）
+
+  合并两个子空间，得到 $l_x$ 的全部可能测值及相应概率：
+  \[
+  \boxed{
+  \begin{aligned}
+  P(l_x = +2\hbar) &= \frac{3}{8}|c_2|^2, & P(l_x = -2\hbar) &= \frac{3}{8}|c_2|^2, \\
+  P(l_x = +\hbar)  &= \frac{1}{4}|c_1|^2, & P(l_x = -\hbar)  &= \frac{1}{4}|c_1|^2, \\
+  P(l_x = 0)       &= \frac{1}{2}|c_1|^2 + \frac{1}{4}|c_2|^2.
+  \end{aligned}
+  }
+  \]
+  由于 $Y_1^1$ 和 $Y_2^0$ 均为 $\hat{l}_z$ 的本征态，在绕 $z$ 轴旋转 $\pi/2$ 的幺正变换 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat{l}_z/\hbar}$ 下，二者分别仅乘上纯相位因子 $-\mathrm{i}$ 和 $1$，而 $\hat{l}_x$ 变为 $\hat{l}_y$。因此 **$l_y$ 的可能测值及相应概率与 $l_x$ 完全相同**！
+  \[
+  \boxed{
+  \begin{aligned}
+  P(l_y = \pm 2\hbar) &= \frac{3}{8}|c_2|^2, \\
+  P(l_y = \pm \hbar)  &= \frac{1}{4}|c_1|^2, \\
+  P(l_y = 0)          &= \frac{1}{2}|c_1|^2 + \frac{1}{4}|c_2|^2.
+  \end{aligned}
+  }
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.32}{第 4 章\quad 课后习题}
+求证在 $\hat{l}_z$ 的本征态下，角动量沿与 $z$ 轴成 $\theta$ 角的方向上的分量的平均值为 $m\hbar\cos\theta$。
+\end{problem}
+
+\begin{solution}
+设与 $z$ 轴夹角为 $\theta$ 的单位矢量为 $\vec{n}$，在球坐标中可表示为
+\[
+\vec{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta).
+\]
+角动量沿 $\vec{n}$ 方向的投影算符为
+\[
+\hat{l}_n = \vec{n}\cdot\hat{\vec{l}} = \hat{l}_x\sin\theta\cos\varphi + \hat{l}_y\sin\theta\sin\varphi + \hat{l}_z\cos\theta.
+\]
+在 $\hat{l}_z$ 的归一化本征态 $\psi_m$（满足 $\hat{l}_z\psi_m = m\hbar\psi_m$）中求 $\hat{l}_n$ 的平均值。利用线性性及习题 4.29 的结论 $\bar{l}_x = \bar{l}_y = 0$，得
+\begin{align*}
+\bar{l}_n
+&= \bar{l}_x\sin\theta\cos\varphi + \bar{l}_y\sin\theta\sin\varphi + \bar{l}_z\cos\theta \\
+&= 0 + 0 + m\hbar\cos\theta \\
+&= m\hbar\cos\theta.
+\end{align*}
+故
+\[
+\boxed{\bar{l}_n = m\hbar\cos\theta.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.33}{第 4 章\quad 课后习题}
+设属于某能级 $E$ 有三个简并态（$\varphi_1, \varphi_2, \varphi_3$），彼此线性无关，但不正交。试找出三个彼此正交归一化的波函数。它们是否还简并？
+\end{problem}
+
+\begin{solution}
+采用 **Gram-Schmidt 正交归一化方法**依次构造三个彼此正交归一的波函数 $\psi_1, \psi_2, \psi_3$。记内积为 $(\varphi, \psi) = \int \varphi^*\psi\,\dd\tau$，范数为 $\|\varphi\| = \sqrt{(\varphi, \varphi)}$。
+
+\begin{enumerate}
+  \item \textbf{构造 $\psi_1$}：直接将 $\varphi_1$ 归一化：
+  \[
+  \psi_1 = \frac{\varphi_1}{\|\varphi_1\|} = \frac{\varphi_1}{\sqrt{(\varphi_1, \varphi_1)}}.
+  \]
+
+  \item \textbf{构造 $\psi_2$}：从 $\varphi_2$ 中减去它在 $\psi_1$ 方向上的投影，得到与 $\psi_1$ 正交的 $\tilde{\psi}_2$，再归一化：
+  \[
+  \tilde{\psi}_2 = \varphi_2 - (\psi_1, \varphi_2)\psi_1, \qquad
+  \psi_2 = \frac{\tilde{\psi}_2}{\|\tilde{\psi}_2\|}.
+  \]
+  因 $\varphi_1, \varphi_2$ 线性无关，故 $\tilde{\psi}_2 \neq 0$。验证：$(\psi_1, \tilde{\psi}_2) = (\psi_1, \varphi_2) - (\psi_1, \varphi_2)(\psi_1, \psi_1) = 0$。
+
+  \item \textbf{构造 $\psi_3$}：从 $\varphi_3$ 中减去它在 $\psi_1, \psi_2$ 方向上的投影，得到与二者均正交的 $\tilde{\psi}_3$，再归一化：
+  \[
+  \tilde{\psi}_3 = \varphi_3 - (\psi_1, \varphi_3)\psi_1 - (\psi_2, \varphi_3)\psi_2, \qquad
+  \psi_3 = \frac{\tilde{\psi}_3}{\|\tilde{\psi}_3\|}.
+  \]
+  因 $\varphi_1, \varphi_2, \varphi_3$ 线性无关，故 $\tilde{\psi}_3 \neq 0$。验证：$(\psi_1, \tilde{\psi}_3) = 0$，且 $(\psi_2, \tilde{\psi}_3) = 0$。
+\end{enumerate}
+
+所得 $\psi_1, \psi_2, \psi_3$ 满足正交归一关系 $(\psi_i, \psi_j) = \delta_{ij}$（$i, j = 1, 2, 3$）。
+
+\textbf{它们是否还简并？}
+**仍然简并，且属于同一能级 $E$**。因为每个 $\psi_i$ 都是 $\varphi_1, \varphi_2, \varphi_3$ 的线性组合，而 $\hat{H}\varphi_k = E\varphi_k$（$k = 1, 2, 3$）。设 $\psi_i = \sum_{k=1}^{3} c_{ik}\varphi_k$，由哈密顿算符的线性性得
+\[
+\hat{H}\psi_i = \sum_{k=1}^{3} c_{ik}\hat{H}\varphi_k = E\sum_{k=1}^{3} c_{ik}\varphi_k = E\psi_i \qquad (i = 1, 2, 3).
+\]
+因此三个正交归一化态 $\psi_1, \psi_2, \psi_3$ 仍然是同一能级 $E$ 的简并本征态。
+\[
+\boxed{
+\psi_1 = \frac{\varphi_1}{\|\varphi_1\|}, \quad
+\psi_2 = \frac{\varphi_2 - (\psi_1,\varphi_2)\psi_1}{\|\varphi_2 - (\psi_1,\varphi_2)\psi_1\|}, \quad
+\psi_3 = \frac{\varphi_3 - (\psi_1,\varphi_3)\psi_1 - (\psi_2,\varphi_3)\psi_2}{\|\varphi_3 - (\psi_1,\varphi_3)\psi_1 - (\psi_2,\varphi_3)\psi_2\|};\quad\text{仍然简并}.
+}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.34}{第 4 章\quad 课后习题}
+设 $\lambda$ 是一个小量，算符 $\hat{A}$ 之逆 $\hat{A}^{-1}$ 存在，求证：
+\[
+(\hat{A} - \lambda\hat{B})^{-1} = \hat{A}^{-1} + \lambda\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \lambda^2\hat{A}^{-1}\hat{B}\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \cdots.
+\]
+\end{problem}
+
+\begin{solution}
+由于 $\hat{A}^{-1}$ 存在，可将 $\hat{A} - \lambda\hat{B}$ 改写为
+\[
+\hat{A} - \lambda\hat{B} = \hat{A}\bigl(1 - \lambda\hat{A}^{-1}\hat{B}\bigr).
+\]
+利用练习 4.1.8 的结论 $(\hat{X}\hat{Y})^{-1} = \hat{Y}^{-1}\hat{X}^{-1}$，得
+\[
+(\hat{A} - \lambda\hat{B})^{-1} = \bigl(1 - \lambda\hat{A}^{-1}\hat{B}\bigr)^{-1}\hat{A}^{-1}.
+\]
+当 $\lambda$ 足够小（满足算符范数 $\|\lambda\hat{A}^{-1}\hat{B}\| < 1$，使 Neumann 级数收敛）时，可将 $(1 - \lambda\hat{X})^{-1}$ 展开为几何级数：
+\[
+(1 - \lambda\hat{X})^{-1} = \sum_{n=0}^{\infty}\lambda^n\hat{X}^n = 1 + \lambda\hat{X} + \lambda^2\hat{X}^2 + \cdots.
+\]
+取 $\hat{X} = \hat{A}^{-1}\hat{B}$ 并右乘 $\hat{A}^{-1}$，即得
+\begin{align*}
+(\hat{A} - \lambda\hat{B})^{-1}
+&= \left(\sum_{n=0}^{\infty}\lambda^n(\hat{A}^{-1}\hat{B})^n\right)\hat{A}^{-1} \\
+&= \hat{A}^{-1} + \lambda\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \lambda^2\hat{A}^{-1}\hat{B}\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \cdots.
+\end{align*}
+\textbf{直接验证}：将级数右端记为 $\hat{S}$，左乘 $(\hat{A} - \lambda\hat{B})$ 得
+\begin{align*}
+(\hat{A} - \lambda\hat{B})\hat{S}
+&= \bigl(1 + \lambda\hat{B}\hat{A}^{-1} + \lambda^2\hat{B}\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \cdots\bigr) \\
+&\quad - \bigl(\lambda\hat{B}\hat{A}^{-1} + \lambda^2\hat{B}\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \cdots\bigr) = 1.
+\end{align*}
+同理 $\hat{S}(\hat{A} - \lambda\hat{B}) = 1$。故
+\[
+\boxed{(\hat{A} - \lambda\hat{B})^{-1} = \hat{A}^{-1} + \lambda\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \lambda^2\hat{A}^{-1}\hat{B}\hat{A}^{-1}\hat{B}\hat{A}^{-1} + \cdots.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.35}{第 4 章\quad 课后习题}
+设算符 $\hat{A}(\xi)$ 依赖于一个连续变化的参数 $\xi$，它对 $\xi$ 的导数定义为
+\[
+\frac{\dd}{\dd\xi}\hat{A}(\xi) = \lim_{\epsilon\to 0}\frac{\hat{A}(\xi+\epsilon) - \hat{A}(\xi)}{\epsilon}.
+\]
+证明：
+\begin{enumerate}
+  \item 设 $\hat{A}(\xi)$ 与 $\hat{B}(\xi)$ 对 $\xi$ 可导，则 $\frac{\dd}{\dd\xi}(\hat{A}\hat{B}) = \frac{\dd\hat{A}}{\dd\xi}\hat{B} + \hat{A}\frac{\dd\hat{B}}{\dd\xi}$；
+  \item 设 $\hat{A}$ 之逆存在，$\hat{A}$ 对 $\xi$ 可导，则 $\frac{\dd}{\dd\xi}\hat{A}^{-1} = -\hat{A}^{-1}\frac{\dd\hat{A}}{\dd\xi}\hat{A}^{-1}$；
+  \item $\frac{\dd}{\dd\xi}\exp(\mathrm{i}\hat{O}\xi) = \mathrm{i}\hat{O}\exp(\mathrm{i}\hat{O}\xi)$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{乘积求导法则}：按导数定义，插入减加项 $\hat{A}(\xi)\hat{B}(\xi+\epsilon)$：
+  \begin{align*}
+  \frac{\dd}{\dd\xi}\bigl(\hat{A}(\xi)\hat{B}(\xi)\bigr)
+  &= \lim_{\epsilon\to 0}\frac{\hat{A}(\xi+\epsilon)\hat{B}(\xi+\epsilon) - \hat{A}(\xi)\hat{B}(\xi)}{\epsilon} \\
+  &= \lim_{\epsilon\to 0}\left[\frac{\hat{A}(\xi+\epsilon) - \hat{A}(\xi)}{\epsilon}\hat{B}(\xi+\epsilon) + \hat{A}(\xi)\frac{\hat{B}(\xi+\epsilon) - \hat{B}(\xi)}{\epsilon}\right] \\
+  &= \frac{\dd\hat{A}}{\dd\xi}\hat{B} + \hat{A}\frac{\dd\hat{B}}{\dd\xi}.
+  \end{align*}
+  （注意保持 $\hat{A}$ 在左、$\hat{B}$ 在右的次序。）故
+  \[
+  \boxed{\frac{\dd}{\dd\xi}(\hat{A}\hat{B}) = \frac{\dd\hat{A}}{\dd\xi}\hat{B} + \hat{A}\frac{\dd\hat{B}}{\dd\xi}.}
+  \]
+
+  \item \textbf{逆算符求导}：对恒等式 $\hat{A}\hat{A}^{-1} = 1$ 两边对 $\xi$ 求导，利用 (1) 的结论：
+  \[
+  \frac{\dd\hat{A}}{\dd\xi}\hat{A}^{-1} + \hat{A}\frac{\dd\hat{A}^{-1}}{\dd\xi} = 0.
+  \]
+  移项并在左边同乘 $\hat{A}^{-1}$，即得
+  \[
+  \boxed{\frac{\dd}{\dd\xi}\hat{A}^{-1} = -\hat{A}^{-1}\frac{\dd\hat{A}}{\dd\xi}\hat{A}^{-1}.}
+  \]
+
+  \item \textbf{指数算符求导}：将 $\exp(\mathrm{i}\hat{O}\xi) = \sum_{n=0}^{\infty}\frac{(\mathrm{i}\xi)^n}{n!}\hat{O}^n$ 按定义展开（$\hat{O}$ 与 $\xi$ 无关），逐项对 $\xi$ 求导（在级数一致收敛意义下）：
+  \begin{align*}
+  \frac{\dd}{\dd\xi}\exp(\mathrm{i}\hat{O}\xi)
+  &= \sum_{n=1}^{\infty}\frac{\mathrm{i}^n\cdot n\xi^{n-1}}{n!}\hat{O}^n \\
+  &= \mathrm{i}\hat{O}\sum_{n=1}^{\infty}\frac{(\mathrm{i}\xi)^{n-1}}{(n-1)!}\hat{O}^{n-1} \\
+  &= \mathrm{i}\hat{O}\sum_{k=0}^{\infty}\frac{(\mathrm{i}\xi)^k}{k!}\hat{O}^k \\
+  &= \mathrm{i}\hat{O}\exp(\mathrm{i}\hat{O}\xi).
+  \end{align*}
+  故
+  \[
+  \boxed{\frac{\dd}{\dd\xi}\exp(\mathrm{i}\hat{O}\xi) = \mathrm{i}\hat{O}\exp(\mathrm{i}\hat{O}\xi).}
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.36}{第 4 章\quad 课后习题}
+设 $A$ 为无量纲算符，$\xi$ 与 $\eta$ 为参量。定义 $\exp(\xi\hat{A}) = \sum_{n=0}^{\infty}\frac{\xi^n}{n!}\hat{A}^n$，证明：
+\begin{enumerate}
+  \item $\frac{\dd}{\dd\xi}\exp(\xi\hat{A}) = \hat{A}\exp(\xi\hat{A}) = \exp(\xi\hat{A})\cdot\hat{A}$；
+  \item $\exp[(\xi + \eta)\hat{A}] = \exp(\xi\hat{A})\cdot\exp(\eta\hat{A})$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{逐项求导}：$\hat{A}$ 与参量 $\xi$ 无关，且 $\hat{A}$ 与自身的任意次幂对易：$\hat{A}\hat{A}^k = \hat{A}^k\hat{A}$。对级数逐项求导：
+  \begin{align*}
+  \frac{\dd}{\dd\xi}\exp(\xi\hat{A})
+  &= \sum_{n=1}^{\infty}\frac{n\xi^{n-1}}{n!}\hat{A}^n
+   = \sum_{k=0}^{\infty}\frac{\xi^k}{k!}\hat{A}^{k+1} \\
+  &= \hat{A}\sum_{k=0}^{\infty}\frac{\xi^k}{k!}\hat{A}^k
+   = \left(\sum_{k=0}^{\infty}\frac{\xi^k}{k!}\hat{A}^k\right)\hat{A}.
+  \end{align*}
+  因此
+  \[
+  \boxed{\frac{\dd}{\dd\xi}\exp(\xi\hat{A}) = \hat{A}\exp(\xi\hat{A}) = \exp(\xi\hat{A})\cdot\hat{A}.}
+  \]
+
+  \item \textbf{加法定理}：将右边按幂级数展开并作 Cauchy 乘积（由于 $\hat{A}^k$ 与 $\hat{A}^l$ 对易，合并为 $\hat{A}^{k+l}$）：
+  \begin{align*}
+  \exp(\xi\hat{A})\cdot\exp(\eta\hat{A})
+  &= \left(\sum_{k=0}^{\infty}\frac{\xi^k}{k!}\hat{A}^k\right)\left(\sum_{l=0}^{\infty}\frac{\eta^l}{l!}\hat{A}^l\right) \\
+  &= \sum_{n=0}^{\infty}\frac{1}{n!}\left(\sum_{k=0}^{n}\frac{n!}{k!(n-k)!}\xi^k\eta^{n-k}\right)\hat{A}^n \\
+  &= \sum_{n=0}^{\infty}\frac{(\xi + \eta)^n}{n!}\hat{A}^n \\
+  &= \exp[(\xi + \eta)\hat{A}],
+  \end{align*}
+  其中利用了二项式定理。故
+  \[
+  \boxed{\exp[(\xi + \eta)\hat{A}] = \exp(\xi\hat{A})\cdot\exp(\eta\hat{A}).}
+  \]
+  （也可令 $f(\xi) = \mathrm{e}^{\xi\hat{A}}\mathrm{e}^{\eta\hat{A}}\mathrm{e}^{-(\xi+\eta)\hat{A}}$，由 (1) 证得 $\frac{\dd f}{\dd\xi} = 0$ 且 $f(0) = 1$，故 $f(\xi) \equiv 1$。）
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 4.37}{第 4 章\quad 课后习题}
+给定算符 $\hat{A}$、$\hat{B}$，令 $\hat{C}_0 = \hat{B}$，$\hat{C}_1 = [\hat{A}, \hat{B}]$，$\hat{C}_2 = [\hat{A}, \hat{C}_1] = [\hat{A}, [\hat{A}, \hat{B}]]$，$\cdots$，证明：
+\[
+\mathrm{e}^{\hat{A}}\hat{B}\mathrm{e}^{-\hat{A}} = \sum_{n=0}^{\infty}\frac{1}{n!}\hat{C}_n.
+\]
+提示：令 $f(\lambda) = \mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}}$，按 $\lambda$ 幂级数展开，然后令 $\lambda = 1$。
+\end{problem}
+
+\begin{solution}
+构造算符函数
+\[
+f(\lambda) = \mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}},
+\]
+其中 $\lambda$ 为实参量。利用习题 4.35 与习题 4.36 的结论计算一阶导数：
+\begin{align*}
+f'(\lambda)
+&= \hat{A}\mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}} - \mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}}\hat{A} \\
+&= [\hat{A}, f(\lambda)] \\
+&= \mathrm{e}^{\lambda\hat{A}}[\hat{A}, \hat{B}]\mathrm{e}^{-\lambda\hat{A}} = \mathrm{e}^{\lambda\hat{A}}\hat{C}_1\mathrm{e}^{-\lambda\hat{A}},
+\end{align*}
+其中利用了 $\hat{A}$ 与 $\mathrm{e}^{\pm\lambda\hat{A}}$ 对易。
+
+用数学归纳法可证明，对任意非负整数 $n$，均有
+\[
+f^{(n)}(\lambda) = \mathrm{e}^{\lambda\hat{A}}\hat{C}_n\mathrm{e}^{-\lambda\hat{A}},
+\]
+其中递推关系为 $\hat{C}_0 = \hat{B}$，$\hat{C}_{n} = [\hat{A}, \hat{C}_{n-1}]$。验证归纳步骤：若 $f^{(k)}(\lambda) = \mathrm{e}^{\lambda\hat{A}}\hat{C}_k\mathrm{e}^{-\lambda\hat{A}}$，则求导得
+\[
+f^{(k+1)}(\lambda) = \mathrm{e}^{\lambda\hat{A}}[\hat{A}, \hat{C}_k]\mathrm{e}^{-\lambda\hat{A}} = \mathrm{e}^{\lambda\hat{A}}\hat{C}_{k+1}\mathrm{e}^{-\lambda\hat{A}}.
+\]
+令 $\lambda = 0$，得各阶导数在原点的值：
+\[
+f^{(n)}(0) = \hat{C}_n \qquad (n = 0, 1, 2, \cdots).
+\]
+将 $f(\lambda)$ 在 $\lambda = 0$ 处作 Maclaurin 幂级数展开：
+\[
+f(\lambda) = \sum_{n=0}^{\infty}\frac{\lambda^n}{n!}f^{(n)}(0) = \sum_{n=0}^{\infty}\frac{\lambda^n}{n!}\hat{C}_n.
+\]
+最后令 $\lambda = 1$，即得 Baker-Campbell-Hausdorff (BCH) 相似变换公式：
+\[
+\boxed{\mathrm{e}^{\hat{A}}\hat{B}\mathrm{e}^{-\hat{A}} = \sum_{n=0}^{\infty}\frac{1}{n!}\hat{C}_n = \hat{B} + [\hat{A}, \hat{B}] + \frac{1}{2!}[\hat{A}, [\hat{A}, \hat{B}]] + \cdots.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.38}{第 4 章\quad 课后习题}
+设 $\hat{A}$ 与 $\hat{B}$ 不对易，令 $\hat{C} = [\hat{A}, \hat{B}]$，设 $\hat{C}$ 与 $\hat{A}$ 和 $\hat{B}$ 都对易，即 $[\hat{A}, \hat{C}] = 0$，$[\hat{B}, \hat{C}] = 0$。证明：
+\[
+[\hat{A}, \hat{B}^n] = n\hat{C}\hat{B}^{n-1}, \qquad [\hat{A}, \mathrm{e}^{\lambda\hat{B}}] = \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}} \qquad (\lambda\text{ 为参数}).
+\]
+特例：$[\hat{A}, \mathrm{e}^{\hat{B}}] = \hat{C}\mathrm{e}^{\hat{B}}$，$[\hat{A}, f(\hat{B})] = \hat{C}f'(\hat{B})$，$f(x)$ 是可以表示成 $x$ 正幂级数展开的函数。
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{证明 $[\hat{A}, \hat{B}^n] = n\hat{C}\hat{B}^{n-1}$}：
+  由习题 4.4（利用数学归纳法及 $[\hat{B}, \hat{C}] = 0$），直接有
+  \[
+  [\hat{A}, \hat{B}^n] = n\hat{B}^{n-1}\hat{C} = n\hat{C}\hat{B}^{n-1} \qquad (n \geqslant 1).
+  \]
+  当 $n = 0$ 时，$[\hat{A}, 1] = 0$，规定 $0\cdot\hat{B}^{-1} = 0$ 后对 $n = 0$ 亦成立。
+
+  \item \textbf{证明 $[\hat{A}, \mathrm{e}^{\lambda\hat{B}}] = \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}}$}：
+  将指数算符按幂级数展开并逐项求对易子：
+  \begin{align*}
+  [\hat{A}, \mathrm{e}^{\lambda\hat{B}}]
+  &= \sum_{n=0}^{\infty}\frac{\lambda^n}{n!}[\hat{A}, \hat{B}^n]
+   = \sum_{n=1}^{\infty}\frac{\lambda^n}{n!}n\hat{C}\hat{B}^{n-1} \\
+  &= \lambda\hat{C}\sum_{n=1}^{\infty}\frac{\lambda^{n-1}}{(n-1)!}\hat{B}^{n-1}
+   = \lambda\hat{C}\sum_{k=0}^{\infty}\frac{\lambda^k}{k!}\hat{B}^k \\
+  &= \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}}.
+  \end{align*}
+
+  \item \textbf{特例}：
+  \begin{itemize}
+    \item 令 $\lambda = 1$，立得 $[\hat{A}, \mathrm{e}^{\hat{B}}] = \hat{C}\mathrm{e}^{\hat{B}}$；
+    \item 若 $f(x) = \sum_{n=0}^{\infty} c_n x^n$，则
+    \[
+    [\hat{A}, f(\hat{B})] = \sum_{n=0}^{\infty} c_n[\hat{A}, \hat{B}^n] = \sum_{n=1}^{\infty} n c_n \hat{C}\hat{B}^{n-1} = \hat{C}f'(\hat{B}).
+    \]
+  \end{itemize}
+\end{enumerate}
+综上，
+\[
+\boxed{[\hat{A}, \hat{B}^n] = n\hat{C}\hat{B}^{n-1}, \qquad [\hat{A}, \mathrm{e}^{\lambda\hat{B}}] = \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}}, \qquad [\hat{A}, f(\hat{B})] = \hat{C}f'(\hat{B}).}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.39}{第 4 章\quad 课后习题}
+同上题，证明公式：
+\[
+\mathrm{e}^{\hat{A}+\hat{B}} = \mathrm{e}^{\hat{A}}\mathrm{e}^{\hat{B}}\mathrm{e}^{-\frac{1}{2}\hat{C}} = \mathrm{e}^{\hat{B}}\mathrm{e}^{\hat{A}}\mathrm{e}^{\frac{1}{2}\hat{C}},
+\]
+及更一般形式：
+\[
+\mathrm{e}^{\lambda(\hat{A}+\hat{B})} = \mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{-\frac{1}{2}\lambda^2\hat{C}} = \mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\frac{1}{2}\lambda^2\hat{C}} \qquad (\lambda\text{ 为参数}).
+\]
+\end{problem}
+
+\begin{solution}
+已知 $\hat{C} = [\hat{A}, \hat{B}]$，且 $[\hat{A}, \hat{C}] = [\hat{B}, \hat{C}] = 0$。我们直接证明一般形式（令 $\lambda = 1$ 即得前式）。
+
+定义算符函数
+\[
+F(\lambda) = \mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}}.
+\]
+对参数 $\lambda$ 求导（利用习题 4.35 与 4.36）：
+\[
+\frac{\dd F}{\dd\lambda} = \hat{A}\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}} + \mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{\lambda\hat{B}}.
+\]
+为了将 $\hat{B}$ 移到左侧，利用习题 4.38 的结论 $[\hat{A}, \mathrm{e}^{\lambda\hat{B}}] = \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}}$，即
+\[
+\hat{A}\mathrm{e}^{\lambda\hat{B}} = \mathrm{e}^{\lambda\hat{B}}\hat{A} + \lambda\hat{C}\mathrm{e}^{\lambda\hat{B}},
+\]
+或者由习题 4.37 计算 $\mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}}$（因 $[\hat{A}, \hat{C}] = 0$，高阶对易子全为零）：
+\[
+\mathrm{e}^{\lambda\hat{A}}\hat{B}\mathrm{e}^{-\lambda\hat{A}} = \hat{B} + \lambda[\hat{A}, \hat{B}] = \hat{B} + \lambda\hat{C} \implies \mathrm{e}^{\lambda\hat{A}}\hat{B} = (\hat{B} + \lambda\hat{C})\mathrm{e}^{\lambda\hat{A}}.
+\]
+代入 $\frac{\dd F}{\dd\lambda}$ 中，得
+\begin{align*}
+\frac{\dd F}{\dd\lambda}
+&= \hat{A}\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}} + (\hat{B} + \lambda\hat{C})\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}} \\
+&= (\hat{A} + \hat{B} + \lambda\hat{C})F(\lambda).
+\end{align*}
+注意到算符 $\hat{A} + \hat{B}$ 与 $\hat{C}$ 对易（$[\hat{A}+\hat{B}, \hat{C}] = 0$），因此上述微分方程在初值 $F(0) = 1$ 下的唯一解为
+\[
+F(\lambda) = \exp\left[\int_0^\lambda (\hat{A} + \hat{B} + \lambda'\hat{C})\,\dd\lambda'\right] = \mathrm{e}^{\lambda(\hat{A}+\hat{B}) + \frac{1}{2}\lambda^2\hat{C}} = \mathrm{e}^{\lambda(\hat{A}+\hat{B})}\mathrm{e}^{\frac{1}{2}\lambda^2\hat{C}},
+\]
+最后一步利用了 $[\lambda(\hat{A}+\hat{B}), \frac{1}{2}\lambda^2\hat{C}] = 0$。两边右乘 $\mathrm{e}^{-\frac{1}{2}\lambda^2\hat{C}}$（它与所有算符对易），得
+\[
+\mathrm{e}^{\lambda(\hat{A}+\hat{B})} = \mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{-\frac{1}{2}\lambda^2\hat{C}}.
+\]
+在上式中互换 $\hat{A}$ 与 $\hat{B}$（此时 $[\hat{B}, \hat{A}] = -\hat{C}$），立得第二式：
+\[
+\mathrm{e}^{\lambda(\hat{A}+\hat{B})} = \mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\frac{1}{2}\lambda^2\hat{C}}.
+\]
+综上，
+\[
+\boxed{\mathrm{e}^{\lambda(\hat{A}+\hat{B})} = \mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{-\frac{1}{2}\lambda^2\hat{C}} = \mathrm{e}^{\lambda\hat{B}}\mathrm{e}^{\lambda\hat{A}}\mathrm{e}^{\frac{1}{2}\lambda^2\hat{C}}.}
+\]
+令 $\lambda = 1$ 即得特例：
+\[
+\boxed{\mathrm{e}^{\hat{A}+\hat{B}} = \mathrm{e}^{\hat{A}}\mathrm{e}^{\hat{B}}\mathrm{e}^{-\frac{1}{2}\hat{C}} = \mathrm{e}^{\hat{B}}\mathrm{e}^{\hat{A}}\mathrm{e}^{\frac{1}{2}\hat{C}}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 4.40}{第 4 章\quad 课后习题}
+设 $U$ 为幺正算符，证明：
+\begin{enumerate}
+  \item $U$ 可以分解为 $U = A + \mathrm{i}B$，$A = \frac{1}{2}(U^+ + U)$，$B = \frac{\mathrm{i}}{2}(U^+ - U)$，$A^2 + B^2 = 1$，而且 $[A, B] = 0$；
+  \item 进一步证明 $U$ 可以表示为 $U = \exp(\mathrm{i}H)$，$H$ 为厄米算符。
+
+  提示：由于 $[A, B] = 0$，可以找它们的共同本征函数。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+已知 $U$ 为幺正算符，满足 $U^+ U = U U^+ = 1$。
+\begin{enumerate}
+  \item \textbf{分解及其性质}：定义
+  \[
+  A = \frac{1}{2}(U^+ + U), \qquad B = \frac{\mathrm{i}}{2}(U^+ - U) = \frac{1}{2\mathrm{i}}(U - U^+).
+  \]
+  直接验证：
+  \begin{itemize}
+    \item \textbf{重构 $U$}：
+    \[
+    A + \mathrm{i}B = \frac{1}{2}(U^+ + U) + \frac{\mathrm{i}^2}{2}(U^+ - U) = \frac{1}{2}(U^+ + U - U^+ + U) = U.
+    \]
+    \item \textbf{厄米性}：
+    \begin{align*}
+    A^+ &= \frac{1}{2}\bigl((U^+)^+ + U^+\bigr) = \frac{1}{2}(U + U^+) = A, \\
+    B^+ &= -\frac{\mathrm{i}}{2}\bigl((U^+)^+ - U^+\bigr) = \frac{\mathrm{i}}{2}(U^+ - U) = B.
+    \end{align*}
+    \item \textbf{对易性}：利用 $U^+ U = U U^+ = 1$，
+    \begin{align*}
+    [A, B]
+    &= \frac{\mathrm{i}}{4}[U^+ + U, U^+ - U] \\
+    &= \frac{\mathrm{i}}{4}\bigl(-[U^+, U] + [U, U^+]\bigr) \\
+    &= \frac{\mathrm{i}}{2}(U U^+ - U^+ U) = \frac{\mathrm{i}}{2}(1 - 1) = 0.
+    \end{align*}
+    \item \textbf{平方和}：
+    \begin{align*}
+    A^2 + B^2
+    &= \frac{1}{4}(U^+ + U)^2 - \frac{1}{4}(U^+ - U)^2 \\
+    &= \frac{1}{4}\bigl(2U^+ U + 2U U^+\bigr) = \frac{1}{2}(1 + 1) = 1.
+    \end{align*}
+  \end{itemize}
+  \[
+  \boxed{U = A + \mathrm{i}B, \qquad A^+ = A,\quad B^+ = B,\quad A^2 + B^2 = 1,\quad [A, B] = 0.}
+  \]
+
+  \item \textbf{证明 $U = \exp(\mathrm{i}H)$}：
+  因为 $A$ 与 $B$ 都是厄米算符且 $[A, B] = 0$，它们具有共同的完备正交归一（谱）本征态系 $\{\psi_\alpha\}$，满足
+  \[
+  A\psi_\alpha = a_\alpha\psi_\alpha, \qquad B\psi_\alpha = b_\alpha\psi_\alpha \qquad (a_\alpha, b_\alpha \in \mathbb{R}).
+  \]
+  将 $A^2 + B^2 = 1$ 作用于 $\psi_\alpha$ 上，得
+  \[
+  a_\alpha^2 + b_\alpha^2 = 1.
+  \]
+  因此，对每个本征态 $\psi_\alpha$，必存在实数 $\theta_\alpha \in [0, 2\pi)$（或 $(-\pi, \pi]$），使得
+  \[
+  a_\alpha = \cos\theta_\alpha, \qquad b_\alpha = \sin\theta_\alpha.
+  \]
+  从而
+  \[
+  U\psi_\alpha = (A + \mathrm{i}B)\psi_\alpha = (\cos\theta_\alpha + \mathrm{i}\sin\theta_\alpha)\psi_\alpha = \mathrm{e}^{\mathrm{i}\theta_\alpha}\psi_\alpha.
+  \]
+  现在定义一个算符 $H$，使它在共同本征态 $\{\psi_\alpha\}$ 上满足
+  \[
+  H\psi_\alpha = \theta_\alpha\psi_\alpha.
+  \]
+  （利用谱分解可写为 $H = \sum_\alpha \theta_\alpha \ket{\psi_\alpha}\bra{\psi_\alpha}$。）由于所有本征值 $\theta_\alpha$ 均为实数且 $\{\psi_\alpha\}$ 构成正交归一完备系，故 $H$ 是厄米算符（$H^+ = H$）。同时，对任意基矢 $\psi_\alpha$ 有
+  \[
+  \exp(\mathrm{i}H)\psi_\alpha = \sum_{n=0}^{\infty}\frac{(\mathrm{i}H)^n}{n!}\psi_\alpha = \sum_{n=0}^{\infty}\frac{(\mathrm{i}\theta_\alpha)^n}{n!}\psi_\alpha = \mathrm{e}^{\mathrm{i}\theta_\alpha}\psi_\alpha = U\psi_\alpha.
+  \]
+  因 $\{\psi_\alpha\}$ 完备，算符 $\exp(\mathrm{i}H)$ 与 $U$ 在所有量子态上的作用完全相同，故
+  \[
+  \boxed{U = \exp(\mathrm{i}H), \qquad H^+ = H.}
+  \]
+  （注：由于 $\mathrm{e}^{\mathrm{i}(\theta_\alpha + 2\pi k)} = \mathrm{e}^{\mathrm{i}\theta_\alpha}$，上述厄米算符 $H$ 在各本征值可相差 $2\pi$ 的整数倍的意义下确定。）
+\end{enumerate}
+\end{solution}

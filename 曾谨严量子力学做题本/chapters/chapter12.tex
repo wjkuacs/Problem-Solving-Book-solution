@@ -1,0 +1,672 @@
+\bookchapter{12}{量子跃迁}
+
+\booksection{正文例题与练习}
+\begin{problem}{例 12.1.1}{第 12 章\quad 正文例题}
+设一个定域电子处于沿 $x$ 方向的均匀磁场 $\vec{B}$ 中（不考虑电子的轨道运动），电子内禀磁矩与外磁场的作用为
+\[
+H = -\vec{\mu}_s\cdot\vec{B} = \frac{eB}{\mu c}s_x = \frac{eB\hbar}{2\mu c}\sigma_x = \hbar\omega_{\mathrm{L}}\sigma_x, \qquad \omega_{\mathrm{L}} = \frac{eB}{2\mu c}\ (\text{Larmor 频率}).
+\]
+设初始时刻电子自旋态为 $s_z$ 的本征态 $s_z = \hbar/2$，即（采用 $s_z$ 表象）$\chi(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$。求 $t$ 时刻电子自旋态 $\chi(t)$ 及自旋各分量平均值随时间的变化。
+\end{problem}
+\begin{solution}
+由于 Hamilton 量 $H = \hbar\omega_{\mathrm{L}}\sigma_x$ 与时间无关，体系的时间演化算符为
+\[
+U(t) = \exp\!\left(-\frac{\mathrm{i}}{\hbar}Ht\right) = \mathrm{e}^{-\mathrm{i}\omega_{\mathrm{L}}t\sigma_x}.
+\]
+利用 Pauli 矩阵的性质 $\sigma_x^2 = I$，可将指数算符展开为
+\begin{align*}
+U(t) &= \sum_{k=0}^{\infty}\frac{(-\mathrm{i}\omega_{\mathrm{L}}t)^{2k}}{(2k)!}I + \sum_{k=0}^{\infty}\frac{(-\mathrm{i}\omega_{\mathrm{L}}t)^{2k+1}}{(2k+1)!}\sigma_x \\
+&= \cos(\omega_{\mathrm{L}}t)\,I - \mathrm{i}\sin(\omega_{\mathrm{L}}t)\,\sigma_x \\
+&= \begin{pmatrix} \cos(\omega_{\mathrm{L}}t) & -\mathrm{i}\sin(\omega_{\mathrm{L}}t) \\ -\mathrm{i}\sin(\omega_{\mathrm{L}}t) & \cos(\omega_{\mathrm{L}}t) \end{pmatrix}.
+\end{align*}
+因此，$t$ 时刻电子的自旋态为
+\[
+\boxed{\chi(t) = U(t)\chi(0) = \begin{pmatrix} \cos(\omega_{\mathrm{L}}t) \\ -\mathrm{i}\sin(\omega_{\mathrm{L}}t) \end{pmatrix}.}
+\]
+由 $s_i = \frac{\hbar}{2}\sigma_i$，计算自旋各分量的平均值：
+\begin{align*}
+\avg{s_x} &= \frac{\hbar}{2}\chi^\dagger(t)\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\chi(t) \\
+&= \frac{\hbar}{2}\left[-\mathrm{i}\cos(\omega_{\mathrm{L}}t)\sin(\omega_{\mathrm{L}}t) + \mathrm{i}\sin(\omega_{\mathrm{L}}t)\cos(\omega_{\mathrm{L}}t)\right] = 0, \\
+\avg{s_y} &= \frac{\hbar}{2}\chi^\dagger(t)\begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}\chi(t) \\
+&= \frac{\hbar}{2}\left[-\sin(\omega_{\mathrm{L}}t)\cos(\omega_{\mathrm{L}}t) - \sin(\omega_{\mathrm{L}}t)\cos(\omega_{\mathrm{L}}t)\right] = -\frac{\hbar}{2}\sin(2\omega_{\mathrm{L}}t), \\
+\avg{s_z} &= \frac{\hbar}{2}\chi^\dagger(t)\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\chi(t) \\
+&= \frac{\hbar}{2}\left[\cos^2(\omega_{\mathrm{L}}t) - \sin^2(\omega_{\mathrm{L}}t)\right] = \frac{\hbar}{2}\cos(2\omega_{\mathrm{L}}t).
+\end{align*}
+最终结果为
+\[
+\boxed{\avg{s_x} = 0, \qquad \avg{s_y} = -\frac{\hbar}{2}\sin(2\omega_{\mathrm{L}}t), \qquad \avg{s_z} = \frac{\hbar}{2}\cos(2\omega_{\mathrm{L}}t).}
+\]
+
+\textbf{物理检验}：$\avg{s_x}^2 + \avg{s_y}^2 + \avg{s_z}^2 = (\hbar/2)^2$ 保持不变，自旋矢量平均值在 $yz$ 平面内绕磁场方向（$x$ 轴）做匀速 Larmor 进动，进动角频率为 $2\omega_{\mathrm{L}} = \frac{eB}{\mu c}$（因子 $2$ 源于电子自旋的反常磁矩 $g_s = 2$）。
+\end{solution}
+
+\begin{problem}{例 12.2.1}{第 12 章\quad 正文例题}
+考虑一维谐振子，荷电 $q$，设初始（$t=-\infty$）时刻处于基态 $\ket{0}$。设微扰为
+\[
+H' = -q\mathcal{E}x\,\mathrm{e}^{-t^2/\tau^2},
+\]
+$\mathcal{E}$ 为外电场强度，$\tau$ 为参数。用一级微扰论求当 $t = +\infty$ 时，测得振子处于激发态 $\ket{n}$ 的概率，并讨论 $\tau \to \infty$ 的绝热极限。
+\end{problem}
+\begin{solution}
+设一维谐振子的质量为 $\mu$、圆频率为 $\omega$，其能量本征值为 $E_n = \left(n+\frac{1}{2}\right)\hbar\omega$，玻尔频率 $\omega_{n0} = \frac{E_n - E_0}{\hbar} = n\omega$。
+
+根据含时微扰论一级近似，在 $t = +\infty$ 时体系处于激发态 $\ket{n}\ (n \geqslant 1)$ 的概率幅为
+\[
+c_n^{(1)}(+\infty) = \frac{1}{\mathrm{i}\hbar}\int_{-\infty}^{+\infty}\bra{n}H'(t)\ket{0}\mathrm{e}^{\mathrm{i}\omega_{n0}t}\,\dd t = \frac{\mathrm{i}q\mathcal{E}}{\hbar}\bra{n}x\ket{0}\int_{-\infty}^{+\infty}\mathrm{e}^{-t^2/\tau^2 + \mathrm{i}n\omega t}\,\dd t.
+\]
+利用产生、湮灭算符 $x = \sqrt{\frac{\hbar}{2\mu\omega}}(a + a^\dagger)$，可知只有 $n=1$ 的矩阵元非零：
+\[
+\bra{n}x\ket{0} = \sqrt{\frac{\hbar}{2\mu\omega}}\,\delta_{n1}.
+\]
+对 $n=1$，通过配方计算高斯积分：
+\[
+\int_{-\infty}^{+\infty}\mathrm{e}^{-t^2/\tau^2 + \mathrm{i}\omega t}\,\dd t = \mathrm{e}^{-\omega^2\tau^2/4}\int_{-\infty}^{+\infty}\exp\!\left[-\left(\frac{t}{\tau} - \frac{\mathrm{i}\omega\tau}{2}\right)^2\right]\dd t = \sqrt{\pi}\,\tau\,\mathrm{e}^{-\omega^2\tau^2/4}.
+\]
+因此，
+\[
+c_1^{(1)}(+\infty) = \mathrm{i}q\mathcal{E}\tau\sqrt{\frac{\pi}{2\mu\hbar\omega}}\,\mathrm{e}^{-\omega^2\tau^2/4}, \qquad c_n^{(1)}(+\infty) = 0\quad (n \geqslant 2).
+\]
+由此得到 $t = +\infty$ 时振子处于各激发态 $\ket{n}$ 的跃迁概率为
+\[
+\boxed{P_{0\to 1} = |c_1^{(1)}(+\infty)|^2 = \frac{\pi q^2\mathcal{E}^2\tau^2}{2\mu\hbar\omega}\,\mathrm{e}^{-\omega^2\tau^2/2}, \qquad P_{0\to n} = 0\quad (n \geqslant 2).}
+\]
+
+\textbf{绝热极限与讨论}：当 $\tau \to \infty$ 时，外电场随时间的变化特征时间 $\tau \gg 1/\omega$（远大于谐振子的固有周期），指数衰减因子 $\mathrm{e}^{-\omega^2\tau^2/2}$ 压倒了 $\tau^2$ 的增长，故 $P_{0\to 1} \to 0$。这正是量子绝热定理的体现：微扰极其缓慢地打开又缓慢地关闭时，体系始终停留在瞬时基态，最终回到初态 $\ket{0}$，不会发生跃迁。此外，在突变极限 $\tau \to 0$ 下，冲量 $\int H'\,\dd t \propto \tau \to 0$，同样有 $P_{0\to 1} \to 0$。
+\end{solution}
+
+\begin{problem}{例 12.2.2}{第 12 章\quad 正文例题}
+氢原子处于基态，受到脉冲电场
+\[
+\vec{\mathcal{E}}(t) = \vec{\mathcal{E}}_0\delta(t)
+\]
+作用，$\vec{\mathcal{E}}_0$ 为常矢。试用微扰论计算电子跃迁到各激发态的概率以及仍停留在基态的概率。
+\end{problem}
+\begin{solution}
+取电子电荷为 $-e$，脉冲微扰为
+\[
+H'(t) = e\vec{\mathcal{E}}_0\cdot\vec{r}\,\delta(t).
+\]
+设初态（$t < 0$）为氢原子基态 $\ket{100}$，其能量为 $E_1$，波函数为 $\psi_{100}(r) = \frac{1}{\sqrt{\pi a^3}}\mathrm{e}^{-r/a}$（$a = \frac{\hbar^2}{\mu e^2}$ 为 Bohr 半径）。
+
+\textbf{1. 跃迁到各激发态的概率}
+
+由含时微扰论一级近似，$t > 0$ 时处于激发态 $\ket{n}\ (n \neq 100)$ 的概率幅为
+\[
+c_n^{(1)} = \frac{1}{\mathrm{i}\hbar}\int_{-\infty}^{+\infty}\bra{n}e\vec{\mathcal{E}}_0\cdot\vec{r}\ket{100}\delta(t)\mathrm{e}^{\mathrm{i}\omega_{n1}t}\,\dd t = -\frac{\mathrm{i}e}{\hbar}\bra{n}\vec{\mathcal{E}}_0\cdot\vec{r}\ket{100}.
+\]
+因此，电子跃迁到激发态 $\ket{n}$ 的概率为
+\[
+\boxed{P_{100\to n} = |c_n^{(1)}|^2 = \frac{e^2}{\hbar^2}\left|\bra{n}\vec{\mathcal{E}}_0\cdot\vec{r}\ket{100}\right|^2\qquad (n \neq 100).}
+\]
+由电偶极选择定则，在一级近似下只有 $\mathrm{p}$ 态（$l=1$）能被直接激发。例如取 $\vec{\mathcal{E}}_0$ 沿 $z$ 轴方向时，跃迁到 $2\mathrm{p}\ (210)$ 态的概率为
+\[
+P_{1\mathrm{s}\to 2\mathrm{p}} = \frac{e^2\mathcal{E}_0^2}{\hbar^2}|\bra{210}z\ket{100}|^2 = \frac{2^{15}}{3^{10}}\frac{e^2\mathcal{E}_0^2 a^2}{\hbar^2} \approx 0.555\,\frac{e^2\mathcal{E}_0^2 a^2}{\hbar^2}.
+\]
+
+\textbf{2. 仍停留在基态的概率}
+
+由于宇称原因，$\bra{100}\vec{r}\ket{100} = 0$，故一级修正 $c_{100}^{(1)} = 0$。为了精确到 $\mathcal{E}_0^2$ 阶，计算激发到所有激发态的总概率并利用完备性关系 $\sum_n \ket{n}\bra{n} = I$（包含连续谱积分）：
+\begin{align*}
+\sum_{n\neq 100} P_{100\to n} &= \frac{e^2}{\hbar^2}\sum_{n\neq 100}\bra{100}\vec{\mathcal{E}}_0\cdot\vec{r}\ket{n}\bra{n}\vec{\mathcal{E}}_0\cdot\vec{r}\ket{100} \\
+&= \frac{e^2}{\hbar^2}\bra{100}(\vec{\mathcal{E}}_0\cdot\vec{r})^2\ket{100}.
+\end{align*}
+由于基态 $\ket{100}$ 球对称，$\avg{x^2} = \avg{y^2} = \avg{z^2} = \frac{1}{3}\avg{r^2}$，而
+\[
+\bra{100}r^2\ket{100} = \int_0^\infty r^4\frac{4}{a^3}\mathrm{e}^{-2r/a}\,\dd r = \frac{4}{a^3}\cdot 4!\left(\frac{a}{2}\right)^5 = 3a^2,
+\]
+故
+\[
+\sum_{n\neq 100} P_{100\to n} = \frac{e^2\mathcal{E}_0^2}{3\hbar^2}\cdot 3a^2 = \frac{e^2\mathcal{E}_0^2 a^2}{\hbar^2}.
+\]
+由概率守恒，仍停留在基态的概率（精确到 $\mathcal{E}_0^2$ 阶）为
+\[
+\boxed{P_{100\to 100} = 1 - \sum_{n\neq 100} P_{100\to n} = 1 - \frac{e^2\mathcal{E}_0^2 a^2}{\hbar^2}.}
+\]
+
+\textbf{注}：本题也可通过直接对含时 Schrödinger 方程在 $t=0$ 附近积分得到精确解 $\psi(0^+) = \exp\!\left(-\frac{\mathrm{i}e}{\hbar}\vec{\mathcal{E}}_0\cdot\vec{r}\right)\psi_{100}(\vec{r})$，再按 $\mathcal{E}_0$ 展开至二阶，结果与微扰论完全一致。微扰论成立条件为 $\frac{e\mathcal{E}_0 a}{\hbar} \ll 1$。
+\end{solution}
+
+\begin{problem}{例 12.5.1}{第 12 章\quad 正文例题}
+试计算氢原子第一激发态（$2\mathrm{p} \to 1\mathrm{s}$）的自发辐射系数 $A_{1\mathrm{s}, 2\mathrm{p}}$ 及 $2\mathrm{p}$ 态的平均寿命。
+\end{problem}
+\begin{solution}
+在 Gauss 单位制下，电偶极近似的自发辐射跃迁速率（Einstein $A$ 系数）为
+\[
+A_{fi} = \frac{4e^2\omega_{if}^3}{3\hbar c^3}\left|\bra{f}\vec{r}\ket{i}\right|^2.
+\]
+这里初态为 $\ket{i} = \ket{21m}\ (m = 0, \pm 1)$，终态为 $\ket{f} = \ket{100}$。
+
+\textbf{1. 跃迁频率}
+
+利用氢原子能级公式 $E_n = -\frac{e^2}{2na}$（$a = \frac{\hbar^2}{\mu e^2}$ 为 Bohr 半径），跃迁圆频率为
+\[
+\omega = \frac{E_2 - E_1}{\hbar} = \frac{e^2}{2\hbar a}\left(1 - \frac{1}{4}\right) = \frac{3e^2}{8\hbar a} = \frac{3}{8}\alpha\frac{c}{a},
+\]
+其中 $\alpha = \frac{e^2}{\hbar c} \approx \frac{1}{137.036}$ 为精细结构常数。
+
+\textbf{2. 电偶极矩矩阵元}
+
+由球对称性，$|\bra{100}\vec{r}\ket{21m}|^2$ 与 $m$ 无关，只需计算 $m=0$ 的情形。此时 $\bra{100}x\ket{210} = \bra{100}y\ket{210} = 0$，仅 $z$ 分量非零。氢原子径向波函数为
+\[
+R_{10}(r) = \frac{2}{a^{3/2}}\mathrm{e}^{-r/a}, \qquad R_{21}(r) = \frac{1}{\sqrt{24}\,a^{3/2}}\frac{r}{a}\mathrm{e}^{-r/(2a)}.
+\]
+因此，
+\begin{align*}
+\bra{100}z\ket{210} &= \left(\int_0^\infty r^3 R_{10}(r)R_{21}(r)\,\dd r\right)\left(\int Y_0^{0*}\cos\theta\,Y_1^0\,\dd\Omega\right) \\
+&= \left(\frac{2}{\sqrt{24}\,a^4}\int_0^\infty r^4\mathrm{e}^{-3r/(2a)}\,\dd r\right)\left(\frac{1}{\sqrt{3}}\right) \\
+&= \frac{2}{\sqrt{24}\,a^4}\cdot 4!\left(\frac{2a}{3}\right)^5\cdot\frac{1}{\sqrt{3}} = \frac{2^{15/2}}{3^5}\,a.
+\end{align*}
+故
+\[
+\left|\bra{100}\vec{r}\ket{21m}\right|^2 = \frac{2^{15}}{3^{10}}\,a^2.
+\]
+
+\textbf{3. 自发辐射系数与平均寿命}
+
+将 $\omega$ 与矩阵元代入 $A_{fi}$ 公式：
+\begin{align*}
+A_{1\mathrm{s}, 2\mathrm{p}} &= \frac{4e^2}{3\hbar c^3}\left(\frac{3e^2}{8\hbar a}\right)^3\frac{2^{15}}{3^{10}}\,a^2 \\
+&= \frac{2^2\cdot 3^3\cdot 2^{15}}{3\cdot 2^9\cdot 3^{10}}\left(\frac{e^2}{\hbar c}\right)^4\frac{c}{a} \\
+&= \left(\frac{2}{3}\right)^8\alpha^5\frac{\mu c^2}{\hbar}.
+\end{align*}
+代入数值 $\left(\frac{2}{3}\right)^8 \approx 0.03902$、$\alpha \approx 1/137.036$、$\mu c^2 \approx 0.5110\,\mathrm{MeV}$、$\hbar \approx 6.582\times 10^{-22}\,\mathrm{MeV\cdot s}$，得
+\[
+\boxed{A_{1\mathrm{s}, 2\mathrm{p}} = \left(\frac{2}{3}\right)^8\alpha^5\frac{\mu c^2}{\hbar} \approx 6.265\times 10^8\,\mathrm{s}^{-1}.}
+\]
+由于 $2\mathrm{p}$ 态在电偶极近似下只能自发跃迁到 $1\mathrm{s}$ 态，其平均寿命为
+\[
+\boxed{\tau_{2\mathrm{p}} = \frac{1}{A_{1\mathrm{s}, 2\mathrm{p}}} \approx 1.60\times 10^{-9}\,\mathrm{s} = 1.60\,\mathrm{ns}.}
+\]
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 12.1}{第 12 章\quad 课后习题}
+设体系的能量本征态和本征值分别记为 $\psi_n$ 和 $E_n\ (n=0,1,2,\cdots)$，初始时刻（$t=0$）体系处于基态 $\psi_0$。$t \geqslant 0$ 后，体系受到微扰 $H'(x,t) = F(x)\mathrm{e}^{-t/\tau}$ 作用，试用一级微扰近似计算在足够长时间后（$t/\tau \gg 1$），体系激发到 $\psi_n$ 态的概率，并给出微扰近似成立的条件。
+\end{problem}
+\begin{solution}
+记矩阵元 $F_{n0} = \bra{n}F(x)\ket{0}$，Bohr 频率 $\omega_{n0} = \frac{E_n - E_0}{\hbar}$。由含时微扰论一级近似，$t$ 时刻体系处于激发态 $\psi_n\ (n \neq 0)$ 的概率幅为
+\begin{align*}
+c_n^{(1)}(t) &= \frac{1}{\mathrm{i}\hbar}\int_0^t F_{n0}\mathrm{e}^{-t'/\tau}\mathrm{e}^{\mathrm{i}\omega_{n0}t'}\,\dd t' \\
+&= \frac{F_{n0}}{\mathrm{i}\hbar}\cdot\frac{\mathrm{e}^{(\mathrm{i}\omega_{n0} - 1/\tau)t} - 1}{\mathrm{i}\omega_{n0} - 1/\tau}.
+\end{align*}
+当 $t/\tau \gg 1$ 时，$\mathrm{e}^{-t/\tau} \to 0$，于是
+\[
+c_n^{(1)}(t) \approx \frac{F_{n0}}{\mathrm{i}\hbar(1/\tau - \mathrm{i}\omega_{n0})} = \frac{F_{n0}}{(E_n - E_0) + \mathrm{i}\hbar/\tau}.
+\]
+因此，体系激发到 $\psi_n$ 态的概率为
+\[
+\boxed{P_{0\to n} = \left|c_n^{(1)}(t)\right|^2 = \frac{|F_{n0}|^2}{(E_n - E_0)^2 + \hbar^2/\tau^2} = \frac{|F_{n0}|^2\tau^2}{\hbar^2(1 + \omega_{n0}^2\tau^2)}\qquad (n \neq 0).}
+\]
+
+\textbf{一级微扰近似成立的条件}：需满足 $|c_n^{(1)}(t)| \ll 1$（或所有激发态的总概率 $\sum_{n\neq 0} P_{0\to n} \ll 1$），即
+\[
+\boxed{\frac{|F_{n0}|}{\sqrt{(E_n - E_0)^2 + \hbar^2/\tau^2}} \ll 1\qquad (\forall\, n \neq 0).}
+\]
+在慢衰减极限 $\omega_{n0}\tau \gg 1$ 下，条件化为 $|F_{n0}| \ll |E_n - E_0|$，此时 $P_{0\to n} \approx \frac{|F_{n0}|^2}{(E_n - E_0)^2}$（相当于 $t=0$ 突然开启微扰 $F(x)$ 后再绝热关闭）；在快脉冲极限 $\omega_{n0}\tau \ll 1$ 下，条件化为 $|F_{n0}|\tau \ll \hbar$，此时 $P_{0\to n} \approx \frac{|F_{n0}|^2\tau^2}{\hbar^2}$。
+\end{solution}
+
+\begin{problem}{习题 12.2}{第 12 章\quad 课后习题}
+具有电荷 $q$ 的离子，在其平衡位置附近做一维简谐运动，在光的照射下发生跃迁。入射光能量密度为 $\rho(\omega)$，波长较长。求：
+\begin{enumerate}
+  \item 跃迁选择定则；
+  \item 设离子原来处于基态，求每秒跃迁到第一激发态的概率。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+设离子的质量为 $\mu$、固有圆频率为 $\omega_0$。因光波长远大于振子的振幅范围，可采用电偶极近似，相互作用微扰为 $H' = -\vec{D}\cdot\vec{\mathcal{E}}(t)$，其中电偶极矩为 $D_x = qx$。
+
+\textbf{1. 跃迁选择定则}
+
+利用谐振子的升降算符表示 $x = \sqrt{\frac{\hbar}{2\mu\omega_0}}(a + a^\dagger)$，电偶极跃迁矩阵元为
+\[
+\bra{n'}x\ket{n} = \sqrt{\frac{\hbar}{2\mu\omega_0}}\left(\sqrt{n}\,\delta_{n', n-1} + \sqrt{n+1}\,\delta_{n', n+1}\right).
+\]
+只有当 $n' = n \pm 1$ 时矩阵元非零，故电偶极跃迁的选择定则为
+\[
+\boxed{\Delta n = \pm 1.}
+\]
+
+\textbf{2. 从基态跃迁到第一激发态的速率}
+
+对于各向同性非偏振光照射（Gauss 单位制），由 Fermi 黄金规则与 Einstein 受激吸收系数 $B_{10} = \frac{4\pi^2}{3\hbar^2}|\bra{1}\vec{D}\ket{0}|^2$，从基态 $\ket{0}$ 到第一激发态 $\ket{1}$ 的跃迁速率为
+\[
+W_{0\to 1} = B_{10}\rho(\omega_0) = \frac{4\pi^2}{3\hbar^2}|\bra{1}qx\ket{0}|^2\rho(\omega_0).
+\]
+代入 $|\bra{1}x\ket{0}|^2 = \frac{\hbar}{2\mu\omega_0}$，得
+\[
+\boxed{W_{0\to 1} = \frac{2\pi^2 q^2}{3\mu\hbar\omega_0}\,\rho(\omega_0).}
+\]
+（注：若入射光为沿振子振动方向 $x$ 的线偏振光，则无需对偏振方向求平均 $\avg{\cos^2\theta} = 1/3$，跃迁速率为上式的 $3$ 倍，即 $W_{0\to 1} = \frac{2\pi^2 q^2}{\mu\hbar\omega_0}\rho(\omega_0)$。）
+\end{solution}
+
+\begin{problem}{习题 12.3}{第 12 章\quad 课后习题}
+设一带电 $q$ 的粒子，质量为 $\mu$，在宽度为 $a$ 的一维无限深势阱中运动。在入射光照射下，发生跃迁，光波长 $\lambda \gg a$。求：
+\begin{enumerate}
+  \item 跃迁选择定则；
+  \item 设粒子原来处于基态，求跃迁速率公式。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+取势阱区域为 $0 < x < a$。一维无限深势阱的本征波函数与能级为
+\[
+\psi_n(x) = \sqrt{\frac{2}{a}}\sin\!\left(\frac{n\pi x}{a}\right), \qquad E_n = \frac{n^2\pi^2\hbar^2}{2\mu a^2}\qquad (n = 1, 2, 3, \cdots).
+\]
+因 $\lambda \gg a$，可采用电偶极近似，微扰算符与坐标 $x$ 成正比。
+
+\textbf{1. 跃迁选择定则}
+
+计算电偶极矩阵元 $x_{nm} = \bra{n}x\ket{m}\ (n \neq m)$：
+\begin{align*}
+x_{nm} &= \frac{2}{a}\int_0^a x\sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi x}{a}\right)\dd x \\
+&= \frac{1}{a}\int_0^a x\left[\cos\!\left(\frac{(n-m)\pi x}{a}\right) - \cos\!\left(\frac{(n+m)\pi x}{a}\right)\right]\dd x.
+\end{align*}
+利用积分公式 $\int_0^a x\cos\!\left(\frac{k\pi x}{a}\right)\dd x = \frac{a^2}{k^2\pi^2}\left[(-1)^k - 1\right]$（$k$ 为非零整数），注意到 $n-m$ 与 $n+m$ 奇偶性相同：
+\begin{itemize}
+  \item 当 $n - m$ 为偶数时，$(-1)^{n-m} - 1 = (-1)^{n+m} - 1 = 0$，故 $x_{nm} = 0$；
+  \item 当 $n - m$ 为奇数时，
+  \[
+  x_{nm} = \frac{2a}{\pi^2}\left[\frac{1}{(n+m)^2} - \frac{1}{(n-m)^2}\right] = -\frac{8a}{\pi^2}\frac{nm}{(n^2 - m^2)^2}.
+  \]
+\end{itemize}
+因此，电偶极跃迁选择定则为
+\[
+\boxed{\Delta n = n - m = \text{奇数}.}
+\]
+（这也直接源于波函数关于阱中心 $x = a/2$ 的宇称为 $(-1)^{n-1}$，电偶极算符 $x - a/2$ 为奇宇称。）
+
+\textbf{2. 基态跃迁速率公式}
+
+粒子原来处于基态 $m = 1$，只能跃迁到偶数激发态 $n = 2, 4, 6, \cdots$。此时
+\[
+|x_{n1}|^2 = \frac{64a^2}{\pi^4}\frac{n^2}{(n^2 - 1)^4}.
+\]
+设入射光为各向同性非偏振光，能量密度为 $\rho(\omega)$（Gauss 单位制），跃迁速率为
+\[
+W_{1\to n} = \frac{4\pi^2 q^2}{3\hbar^2}|x_{n1}|^2\rho(\omega_{n1}) = \boxed{\frac{256q^2 a^2}{3\pi^2\hbar^2}\frac{n^2}{(n^2 - 1)^4}\,\rho(\omega_{n1})\qquad (n = 2, 4, 6, \cdots),}
+\]
+其中 $\omega_{n1} = \frac{E_n - E_1}{\hbar} = \frac{(n^2 - 1)\pi^2\hbar}{2\mu a^2}$。（若为沿 $x$ 方向的线偏振光，则系数需乘以 $3$。）
+\end{solution}
+
+\begin{problem}{习题 12.4}{第 12 章\quad 课后习题}
+有一个二能级体系，Hamilton 量记为 $H_0$，能级记为 $E_1, E_2\ (E_1 < E_2)$，相应本征态记为 $\psi_1, \psi_2$。设 $t=0$ 时刻体系处于 $\psi_1$ 态。$t \geqslant 0$ 后，体系受到微扰 $H'$ 作用。设在 $H_0$ 表象中
+\[
+H' = \begin{pmatrix} \alpha & \gamma \\ \gamma & \beta \end{pmatrix} \qquad (\alpha, \beta, \gamma\text{ 实数}).
+\]
+求 $t > 0$ 时，体系处于 $\psi_2$ 态的概率。
+\end{problem}
+\begin{solution}
+在 $H_0$ 表象中，$t > 0$ 时体系的总 Hamilton 量为
+\[
+H = H_0 + H' = \begin{pmatrix} E_1 + \alpha & \gamma \\ \gamma & E_2 + \beta \end{pmatrix}.
+\]
+令平均能量 $\bar{E} = \frac{1}{2}(E_1 + E_2 + \alpha + \beta)$，能量失谐半差 $\Delta = \frac{1}{2}(E_2 - E_1 + \beta - \alpha)$，则 $H$ 可写成 Pauli 矩阵的形式：
+\[
+H = \bar{E}\,I + \begin{pmatrix} -\Delta & \gamma \\ \gamma & \Delta \end{pmatrix} = \bar{E}\,I + \hbar\Omega\,(\vec{n}\cdot\vec{\sigma}),
+\]
+其中
+\[
+\Omega = \frac{1}{\hbar}\sqrt{\Delta^2 + \gamma^2} = \frac{1}{2\hbar}\sqrt{(E_2 - E_1 + \beta - \alpha)^2 + 4\gamma^2},
+\]
+单位矢量 $\vec{n} = (\sin\theta, 0, -\cos\theta)$，满足 $\sin\theta = \frac{\gamma}{\hbar\Omega}$，$\cos\theta = \frac{\Delta}{\hbar\Omega}$。
+
+利用 $(\vec{n}\cdot\vec{\sigma})^2 = I$，时间演化算符为
+\[
+U(t) = \mathrm{e}^{-\mathrm{i}Ht/\hbar} = \mathrm{e}^{-\mathrm{i}\bar{E}t/\hbar}\left[\cos(\Omega t)\,I - \mathrm{i}\sin(\Omega t)\,(\vec{n}\cdot\vec{\sigma})\right].
+\]
+将 $U(t)$ 作用于初态 $\psi(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$，得
+\[
+\psi(t) = \mathrm{e}^{-\mathrm{i}\bar{E}t/\hbar}\begin{pmatrix} \cos(\Omega t) + \mathrm{i}\cos\theta\sin(\Omega t) \\ -\mathrm{i}\sin\theta\sin(\Omega t) \end{pmatrix}.
+\]
+因此，$t > 0$ 时体系处于 $\psi_2$ 态的概率为（Rabi 振荡公式）
+\[
+P_{1\to 2}(t) = \sin^2\theta\sin^2(\Omega t) = \boxed{\frac{4\gamma^2}{(E_2 - E_1 + \beta - \alpha)^2 + 4\gamma^2}\sin^2\!\left(\frac{\sqrt{(E_2 - E_1 + \beta - \alpha)^2 + 4\gamma^2}}{2\hbar}\,t\right).}
+\]
+
+\textbf{检验}：当 $t=0$ 时 $P_{1\to 2}(0) = 0$；当 $\gamma = 0$ 时无耦合，$P_{1\to 2}(t) \equiv 0$；当有效共振条件 $E_1 + \alpha = E_2 + \beta$ 满足时，振幅达到最大值 $1$。
+\end{solution}
+
+\begin{problem}{习题 12.5}{第 12 章\quad 课后习题}
+同上题，设二能级简并，令 $E_1 = E_2 = E$，设 $\alpha = \beta = 0$。设 $\psi(t=0) = \psi_1$，求 $\psi(t)$，并与经典力学中耦合摆的共振现象对比讨论。
+\end{problem}
+\begin{solution}
+在 $E_1 = E_2 = E$ 且 $\alpha = \beta = 0$ 的条件下，上题中的参量简化为
+\[
+\bar{E} = E, \qquad \Delta = 0, \qquad \Omega = \frac{|\gamma|}{\hbar}, \qquad \cos\theta = 0, \qquad \sin\theta = \mathrm{sgn}(\gamma).
+\]
+代入上题的演化结果（注意到 $\mathrm{sgn}(\gamma)\sin(|\gamma|t/\hbar) = \sin(\gamma t/\hbar)$），得
+\[
+\boxed{\psi(t) = \mathrm{e}^{-\mathrm{i}Et/\hbar}\left[\cos\!\left(\frac{\gamma t}{\hbar}\right)\psi_1 - \mathrm{i}\sin\!\left(\frac{\gamma t}{\hbar}\right)\psi_2\right].}
+\]
+体系在 $\psi_1$ 与 $\psi_2$ 态上的概率随时间周期性振荡：
+\[
+P_1(t) = \cos^2\!\left(\frac{\gamma t}{\hbar}\right), \qquad P_2(t) = \sin^2\!\left(\frac{\gamma t}{\hbar}\right).
+\]
+
+\textbf{与经典耦合摆共振的对比}：
+
+总 Hamilton 量 $H$ 的两个能量本征态（对应经典耦合摆的对称、反对称简正模）为
+\[
+\psi_\pm = \frac{1}{\sqrt{2}}(\psi_1 \pm \psi_2), \qquad E_\pm = E \pm \gamma,
+\]
+相应角频率为 $\omega_\pm = (E \pm \gamma)/\hbar$。初态 $\psi_1 = \frac{1}{\sqrt{2}}(\psi_+ + \psi_-)$ 是两个简正模的等幅叠加，演化时两者产生相位差 $(\omega_+ - \omega_-)t = \frac{2\gamma t}{\hbar}$，形成拍频现象：
+\begin{itemize}
+  \item 在经典等长弱耦合双摆中，若最初只拉开摆 1，能量会在摆 1 和摆 2 之间周期性地完全传递，传递角频率等于两简正模频率之差 $\omega_+ - \omega_-$；
+  \item 在简并二能级量子体系中，存在完全相似的“概率拍频”：概率在 $\psi_1$ 与 $\psi_2$ 之间以角频率 $2|\gamma|/\hbar$（周期 $T = \frac{\pi\hbar}{|\gamma|}$）实现 $100\%$ 的完全交换。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 12.6}{第 12 章\quad 课后习题}
+一粒子具有自旋 $\frac{1}{2}$，磁矩 $\mu$，电荷为 $0$，处于磁场 $\vec{B}$ 中。$t=0$ 时，$\vec{B} = \vec{B}_0 = (0,0,B_0)$，粒子处于 $\sigma_z$ 的本征态 $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，即 $\sigma_z = -1$。$t > 0$ 后，再加上沿 $x$ 方向的较弱磁场 $\vec{B}_1 = (B_1,0,0)$。求 $t > 0$ 后粒子的自旋态，以及测得粒子自旋“向上”（$\sigma_z = +1$）的概率。
+\end{problem}
+\begin{solution}
+磁矩算符为 $\vec{\mu}_s = \mu\vec{\sigma}$。在 $t > 0$ 时，总磁场为 $\vec{B} = (B_1, 0, B_0)$，大小 $B = \sqrt{B_0^2 + B_1^2}$，粒子的自旋 Hamilton 量为
+\[
+H = -\vec{\mu}_s\cdot\vec{B} = -\mu(B_1\sigma_x + B_0\sigma_z) = -\hbar\omega\,(\vec{n}\cdot\vec{\sigma}),
+\]
+其中 $\omega = \frac{\mu B}{\hbar} = \frac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}$，单位矢量 $\vec{n} = (\sin\theta, 0, \cos\theta)$，满足
+\[
+\sin\theta = \frac{B_1}{\sqrt{B_0^2 + B_1^2}}, \qquad \cos\theta = \frac{B_0}{\sqrt{B_0^2 + B_1^2}}.
+\]
+时间演化算符为
+\begin{align*}
+U(t) &= \exp\!\left(\mathrm{i}\omega t\,\vec{n}\cdot\vec{\sigma}\right) = \cos(\omega t)\,I + \mathrm{i}\sin(\omega t)\,(\sin\theta\,\sigma_x + \cos\theta\,\sigma_z) \\
+&= \begin{pmatrix} \cos(\omega t) + \mathrm{i}\cos\theta\sin(\omega t) & \mathrm{i}\sin\theta\sin(\omega t) \\ \mathrm{i}\sin\theta\sin(\omega t) & \cos(\omega t) - \mathrm{i}\cos\theta\sin(\omega t) \end{pmatrix}.
+\end{align*}
+将 $U(t)$ 作用于初态 $\chi(0) = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得 $t > 0$ 时的自旋态：
+\[
+\boxed{\chi(t) = \begin{pmatrix} \mathrm{i}\sin\theta\sin(\omega t) \\ \cos(\omega t) - \mathrm{i}\cos\theta\sin(\omega t) \end{pmatrix} = \begin{pmatrix} \dfrac{\mathrm{i}B_1}{\sqrt{B_0^2 + B_1^2}}\sin(\omega t) \\[10pt] \cos(\omega t) - \dfrac{\mathrm{i}B_0}{\sqrt{B_0^2 + B_1^2}}\sin(\omega t) \end{pmatrix}.}
+\]
+因此，测得粒子自旋“向上”（$\sigma_z = +1$）的概率为
+\[
+\boxed{P_{\uparrow}(t) = \left|\braket{\uparrow}{\chi(t)}\right|^2 = \frac{B_1^2}{B_0^2 + B_1^2}\sin^2\!\left(\frac{\mu\sqrt{B_0^2 + B_1^2}}{\hbar}\,t\right).}
+\]
+
+\textbf{检验}：当 $B_1 \ll B_0$ 时，$P_\uparrow(t) \approx \frac{B_1^2}{B_0^2}\sin^2\!\left(\frac{\mu B_0}{\hbar}t\right)$，与把 $H' = -\mu B_1\sigma_x$ 当作微扰处理的一级微扰论结果一致；若 $B_1 = 0$，则 $P_\uparrow(t) = 0$。
+\end{solution}
+
+\begin{problem}{习题 12.7}{第 12 章\quad 课后习题}
+设把处于基态的氢原子放在平板电容器中。取平板法线方向为 $z$ 轴方向，电场沿 $z$ 轴方向，可视为均匀。设电容器突然充电，然后放电，电场随时间变化如下：
+\[
+\mathcal{E}(t) = \begin{cases} 0, & t < 0, \\ \mathcal{E}_0\exp(-t/\tau), & t > 0\ (\tau\text{ 常数}). \end{cases}
+\]
+求时间充分长以后，氢原子跃迁到 $2\mathrm{s}$ 态及 $2\mathrm{p}$ 态去的概率。
+\end{problem}
+\begin{solution}
+在 $t > 0$ 时，微扰为 $H'(t) = e\mathcal{E}_0 z\,\mathrm{e}^{-t/\tau}$，具有习题 12.1 中 $F(\vec{r})\mathrm{e}^{-t/\tau}$ 的形式，其中 $F(\vec{r}) = e\mathcal{E}_0 z$。由习题 12.1 的一级微扰结果，当 $t/\tau \gg 1$ 时，从基态 $\ket{100}$ 跃迁到任意激发态 $\ket{n}$ 的概率为
+\[
+P_{1\mathrm{s}\to n} = \frac{e^2\mathcal{E}_0^2|\bra{n}z\ket{100}|^2}{(E_n - E_1)^2 + \hbar^2/\tau^2}.
+\]
+
+\textbf{1. 跃迁到 $2\mathrm{s}$ 态的概率}
+
+$\ket{100}$ 与 $\ket{200}$ 均为偶宇称态，而 $z$ 为奇宇称算符（或由电偶极选择定则 $\Delta l = \pm 1$），故 $\bra{200}z\ket{100} = 0$。因此，在一级微扰近似下：
+\[
+\boxed{P_{1\mathrm{s}\to 2\mathrm{s}} = 0.}
+\]
+
+\textbf{2. 跃迁到 $2\mathrm{p}$ 态的概率}
+
+$2\mathrm{p}$ 能级包含 $m = 0, \pm 1$ 三个简并态。由选择定则 $\Delta m = 0$（算符 $z$ 不改变磁量子数），$\bra{21,\pm 1}z\ket{100} = 0$，仅 $m = 0$ 态有贡献。由例 12.5.1 的计算已知
+\[
+|\bra{210}z\ket{100}|^2 = \frac{2^{15}}{3^{10}}\,a^2, \qquad E_2 - E_1 = \frac{3e^2}{8a},
+\]
+其中 $a = \frac{\hbar^2}{\mu e^2}$ 为 Bohr 半径。代入公式得
+\[
+\boxed{P_{1\mathrm{s}\to 2\mathrm{p}} = P_{1\mathrm{s}\to 210} = \frac{2^{15}}{3^{10}}\frac{e^2\mathcal{E}_0^2 a^2}{\left(\dfrac{3e^2}{8a}\right)^2 + \dfrac{\hbar^2}{\tau^2}}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 12.8}{第 12 章\quad 课后习题}
+氢原子处于基态，加上交变电场 $\vec{\mathcal{E}} = \vec{\mathcal{E}}_0[\exp(\mathrm{i}\omega t) + \exp(-\mathrm{i}\omega t)]$，$\hbar\omega \gg$ 电离能。用微扰论一级近似计算氢原子的每秒电离的概率。
+\end{problem}
+\begin{solution}
+取 $\vec{\mathcal{E}}_0$ 沿 $z$ 轴方向，微扰为
+\[
+H'(t) = e\mathcal{E}_0 z\left(\mathrm{e}^{\mathrm{i}\omega t} + \mathrm{e}^{-\mathrm{i}\omega t}\right) = F\mathrm{e}^{\mathrm{i}\omega t} + F^\dagger\mathrm{e}^{-\mathrm{i}\omega t}, \qquad F = e\mathcal{E}_0 z.
+\]
+由于 $\hbar\omega \gg |E_1| = \frac{\hbar^2}{2\mu a^2}$（$a = \frac{\hbar^2}{\mu e^2}$ 为 Bohr 半径），出射电子的能量 $E_k = \frac{\hbar^2 k^2}{2\mu} \approx \hbar\omega \gg |E_1|$，库仑场对出射电子的影响可忽略，故可用箱归一化平面波近似末态：
+\[
+\psi_{\vec{k}}(\vec{r}) = \frac{1}{\sqrt{V}}\mathrm{e}^{\mathrm{i}\vec{k}\cdot\vec{r}}, \qquad \dd\nu = \frac{V}{(2\pi)^3}k^2\,\dd k\,\dd\Omega = \frac{V\mu k}{(2\pi)^3\hbar^2}\,\dd E_k\,\dd\Omega.
+\]
+对吸收光子过程（$\mathrm{e}^{-\mathrm{i}\omega t}$ 项），由 Fermi 黄金规则，单位时间电离到立体角 $\dd\Omega$ 内的概率为
+\[
+\dd W = \frac{2\pi}{\hbar}\left|\bra{\vec{k}}e\mathcal{E}_0 z\ket{100}\right|^2\frac{V\mu k}{(2\pi)^3\hbar^2}\,\dd\Omega.
+\]
+利用基态波函数 $\psi_{100}(r) = \frac{1}{\sqrt{\pi a^3}}\mathrm{e}^{-r/a}$ 和已知傅里叶积分
+\[
+\int\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r} - r/a}\,\dd^3 r = \frac{8\pi a^3}{(1 + k^2 a^2)^2},
+\]
+对 $k_z$ 求偏导得矩阵元：
+\[
+\int z\,\mathrm{e}^{-\mathrm{i}\vec{k}\cdot\vec{r} - r/a}\,\dd^3 r = \mathrm{i}\frac{\partial}{\partial k_z}\frac{8\pi a^3}{(1 + k^2 a^2)^2} = -\frac{32\mathrm{i}\pi a^5 k_z}{(1 + k^2 a^2)^3}.
+\]
+设 $\theta$ 为 $\vec{k}$ 与 $z$ 轴（$\vec{\mathcal{E}}_0$）的夹角，则 $k_z = k\cos\theta$，故
+\[
+\left|\bra{\vec{k}}e\mathcal{E}_0 z\ket{100}\right|^2 = \frac{e^2\mathcal{E}_0^2}{V\pi a^3}\cdot\frac{2^{10}\pi^2 a^{10}k^2\cos^2\theta}{(1 + k^2 a^2)^6} = \frac{2^{10}\pi e^2\mathcal{E}_0^2 a^7 k^2\cos^2\theta}{V(1 + k^2 a^2)^6}.
+\]
+代入 $\dd W$ 并对全立体角积分（$\int\cos^2\theta\,\dd\Omega = \frac{4\pi}{3}$）：
+\[
+W = \frac{2\pi}{\hbar}\cdot\frac{2^{10}\pi e^2\mathcal{E}_0^2 a^7 k^2}{(1 + k^2 a^2)^6}\cdot\frac{\mu k}{(2\pi)^3\hbar^2}\cdot\frac{4\pi}{3} = \frac{2^{10}}{3}\frac{\mu e^2\mathcal{E}_0^2 a^7 k^3}{\hbar^3(1 + k^2 a^2)^6}.
+\]
+在高能近似 $\hbar\omega \gg |E_1|$ 下，$k^2 a^2 \approx \frac{2\mu a^2\omega}{\hbar} \gg 1$，可将 $(1 + k^2 a^2)^6$ 近似为 $(ka)^{12}$，得到每秒电离概率：
+\[
+\boxed{W \approx \frac{2^{10}}{3}\frac{\mu e^2\mathcal{E}_0^2}{\hbar^3 a^5 k^9} = \frac{2^{11/2}}{3}\frac{e^2\mathcal{E}_0^2\hbar^{3/2}}{\mu^{7/2}a^5\omega^{9/2}}.}
+\]
+（注：由于入射光强与 $\mathcal{E}_0^2$ 成正比，光子通量 $\Phi \propto \mathcal{E}_0^2/\omega$，由此得到的电离截面 $\sigma = W/\Phi \propto \omega^{-7/2}$，符合高能光电效应的 Born 近似标度律。）
+\end{solution}
+
+\begin{problem}{习题 12.9}{第 12 章\quad 课后习题}
+设不考虑自旋，原子中的电子态表示为
+\[
+\psi_{nlm}(r,\theta,\varphi) = R_{nl}(r)Y_l^m(\theta,\varphi).
+\]
+对于初态为 $\mathrm{s}$ 态（$E_{nl}, l=0$），终态为 $\mathrm{p}$ 态（$E_{n'l'}, l'=1$）的电偶极自发跃迁，求终态分别为 $m = 1, 0, -1$ 的跃迁分支比。
+\end{problem}
+\begin{solution}
+自发辐射的电偶极跃迁速率正比于 $\left|\bra{n',1,m}\vec{r}\ket{n,0,0}\right|^2$。引进球张量分量
+\[
+r_{+1} = -\frac{1}{\sqrt{2}}(x + \mathrm{i}y) = r\sqrt{\frac{4\pi}{3}}\,Y_1^{+1}, \qquad
+r_0 = z = r\sqrt{\frac{4\pi}{3}}\,Y_1^0, \qquad
+r_{-1} = \frac{1}{\sqrt{2}}(x - \mathrm{i}y) = r\sqrt{\frac{4\pi}{3}}\,Y_1^{-1},
+\]
+则
+\[
+\left|\bra{n',1,m}\vec{r}\ket{n,0,0}\right|^2 = \sum_{q=-1}^{+1}\left|\bra{n',1,m}r_q\ket{n,0,0}\right|^2.
+\]
+记径向积分为 $R_{n'1,n0} = \int_0^\infty r^3 R_{n'1}^*(r)R_{n0}(r)\,\dd r$。利用 $Y_0^0 = \frac{1}{\sqrt{4\pi}}$ 及球谐函数的正交归一性，角度积分为
+\[
+\int Y_1^{m*}(\theta,\varphi)\sqrt{\frac{4\pi}{3}}\,Y_1^q(\theta,\varphi)\,Y_0^0\,\dd\Omega = \frac{1}{\sqrt{3}}\int Y_1^{m*}Y_1^q\,\dd\Omega = \frac{1}{\sqrt{3}}\,\delta_{mq}.
+\]
+因此，对每个终态 $m \in \{1, 0, -1\}$，仅 $q = m$ 的分量贡献非零，且
+\[
+\left|\bra{n',1,m}\vec{r}\ket{n,0,0}\right|^2 = \frac{1}{3}\left|R_{n'1,n0}\right|^2,
+\]
+结果与 $m$ 无关。由于三个终态简并、跃迁频率相同，终态分别为 $m = 1, 0, -1$ 的跃迁分支比为
+\[
+\boxed{W_{m=1} : W_{m=0} : W_{m=-1} = 1 : 1 : 1.}
+\]
+\end{solution}
+
+\begin{problem}{习题 12.10}{第 12 章\quad 课后习题}
+同上题，设初态为 $nlm$。
+\begin{enumerate}
+  \item 末态为 $n'l'm'$，$n'l'$ 固定，求跃迁到不同 $m'$ 态的分支比；
+  \item 跃迁到不同 $l'$ 能级的分支比（略去末态径向波函数的差异）。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+自发辐射电偶极跃迁速率正比于
+\[
+\left|\bra{n'l'm'}\vec{r}\ket{nlm}\right|^2 = \left|R_{n'l',nl}\right|^2\sum_{q=-1}^{+1}\left|\bra{l'm'}n_q\ket{lm}\right|^2,
+\]
+其中 $n_q = \sqrt{\frac{4\pi}{3}}\,Y_1^q(\theta,\varphi)$（$q = +1, 0, -1$）为单位矢量的球分量。由选择定则，仅允许 $l' = l \pm 1$ 且 $m' = m + q$。
+
+利用球谐函数的递推关系（或 Wigner-Eckart 定理与 Clebsch-Gordan 系数），各非零角度矩阵元的模平方如下：
+
+\textbf{1. 固定 $n'l'$，到不同 $m'$ 态的分支比}
+
+\begin{itemize}
+  \item \textbf{当 $l' = l + 1$ 时}：
+  \begin{align*}
+  \left|\bra{l+1, m+1}n_{+1}\ket{l, m}\right|^2 &= \frac{(l+m+1)(l+m+2)}{2(2l+1)(2l+3)}, \\
+  \left|\bra{l+1, m}n_0\ket{l, m}\right|^2 &= \frac{(l+m+1)(l-m+1)}{(2l+1)(2l+3)}, \\
+  \left|\bra{l+1, m-1}n_{-1}\ket{l, m}\right|^2 &= \frac{(l-m+1)(l-m+2)}{2(2l+1)(2l+3)}.
+  \end{align*}
+  故 $m' = m+1, m, m-1$ 的分支比为
+  \[
+  \boxed{W_{m+1} : W_m : W_{m-1} = (l+m+1)(l+m+2) : 2\left[(l+1)^2 - m^2\right] : (l-m+1)(l-m+2).}
+  \]
+  \item \textbf{当 $l' = l - 1$ 时}：
+  \begin{align*}
+  \left|\bra{l-1, m+1}n_{+1}\ket{l, m}\right|^2 &= \frac{(l-m-1)(l-m)}{2(2l-1)(2l+1)}, \\
+  \left|\bra{l-1, m}n_0\ket{l, m}\right|^2 &= \frac{(l-m)(l+m)}{(2l-1)(2l+1)}, \\
+  \left|\bra{l-1, m-1}n_{-1}\ket{l, m}\right|^2 &= \frac{(l+m-1)(l+m)}{2(2l-1)(2l+1)}.
+  \end{align*}
+  故 $m' = m+1, m, m-1$ 的分支比为
+  \[
+  \boxed{W_{m+1} : W_m : W_{m-1} = (l-m-1)(l-m) : 2(l^2 - m^2) : (l+m-1)(l+m).}
+  \]
+\end{itemize}
+
+\textbf{2. 跃迁到不同 $l'$ 能级的分支比}
+
+对末态磁量子数 $m'$ 求和：
+\begin{align*}
+\sum_{m'}\sum_{q}\left|\bra{l+1, m'}n_q\ket{l, m}\right|^2 &= \frac{(2l+2)^2 + (2l+2)}{2(2l+1)(2l+3)} = \frac{l+1}{2l+1}, \\
+\sum_{m'}\sum_{q}\left|\bra{l-1, m'}n_q\ket{l, m}\right|^2 &= \frac{4l^2 - 2l}{2(2l-1)(2l+1)} = \frac{l}{2l+1}.
+\end{align*}
+（两者之和恰好为 $\frac{l+1}{2l+1} + \frac{l}{2l+1} = 1 = \bra{lm}\hat{r}^2\ket{lm}$，验证无误。）略去径向波函数差异时，跃迁到 $l' = l+1$ 与 $l' = l-1$ 能级的分支比为
+\[
+\boxed{W(l \to l+1) : W(l \to l-1) = (l+1) : l.}
+\]
+\end{solution}
+
+\begin{problem}{习题 12.11}{第 12 章\quad 课后习题}
+以平面线偏振光射向处于基态的氢原子，电子可以跃迁到 $2\mathrm{p}$ 能级。设初态电子自旋“向上”（$s_z = \hbar/2$），设忽略末态 $\mathrm{p}_{3/2}$ 能级和 $\mathrm{p}_{1/2}$ 能级的能量差。
+\begin{enumerate}
+  \item 求到 $\mathrm{p}_{3/2}$ 和 $\mathrm{p}_{1/2}$ 能级的分支比（它与入射光偏振方向无关）；
+  \item 设入射光（电场）沿 $z$ 方向偏振，求到 $\mathrm{p}_{3/2}$ 能级的 $m_j = 3/2, 1/2, -1/2, -3/2$ 各态的分支比；
+  \item 设光沿 $x$ 方向入射，但非偏振光，求到 $\mathrm{p}_{3/2}$ 能级 $m_j = 3/2, 1/2, -1/2, -3/2$ 各态的分支比。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+电偶极算符只作用于轨道坐标而不改变电子自旋。设入射光的偏振单位矢量为 $\hat{e}$，将其按球基矢展开：
+\[
+\hat{e} = e_{+1}\hat{e}_{+1} + e_0\hat{e}_0 + e_{-1}\hat{e}_{-1}, \qquad |e_{+1}|^2 + |e_0|^2 + |e_{-1}|^2 = 1.
+\]
+电子从基态 $\ket{1\mathrm{s}}\ket{\uparrow}$ 吸收该光子后，末态正比于
+\[
+\ket{\psi_f} = \left(e_{+1}\ket{1, +1} + e_0\ket{1, 0} + e_{-1}\ket{1, -1}\right)\ket{\uparrow}.
+\]
+利用 $l = 1$ 与 $s = \frac{1}{2}$ 耦合的 Clebsch-Gordan 展开：
+\begin{align*}
+\ket{1, +1}\ket{\uparrow} &= \ket{\tfrac{3}{2}, +\tfrac{3}{2}}, \\
+\ket{1, 0}\ket{\uparrow} &= \sqrt{\tfrac{2}{3}}\ket{\tfrac{3}{2}, +\tfrac{1}{2}} - \sqrt{\tfrac{1}{3}}\ket{\tfrac{1}{2}, +\tfrac{1}{2}}, \\
+\ket{1, -1}\ket{\uparrow} &= \sqrt{\tfrac{1}{3}}\ket{\tfrac{3}{2}, -\tfrac{1}{2}} - \sqrt{\tfrac{2}{3}}\ket{\tfrac{1}{2}, -\tfrac{1}{2}}.
+\end{align*}
+因此，到 $\mathrm{p}_{3/2}$ 各磁亚能级的相对概率为
+\[
+P\!\left(\tfrac{3}{2}, \tfrac{3}{2}\right) = |e_{+1}|^2, \qquad
+P\!\left(\tfrac{3}{2}, \tfrac{1}{2}\right) = \tfrac{2}{3}|e_0|^2, \qquad
+P\!\left(\tfrac{3}{2}, -\tfrac{1}{2}\right) = \tfrac{1}{3}|e_{-1}|^2, \qquad
+P\!\left(\tfrac{3}{2}, -\tfrac{3}{2}\right) = 0,
+\]
+而到 $\mathrm{p}_{3/2}$ 和 $\mathrm{p}_{1/2}$ 的总概率分别为
+\[
+P(\mathrm{p}_{3/2}) = |e_{+1}|^2 + \tfrac{2}{3}|e_0|^2 + \tfrac{1}{3}|e_{-1}|^2, \qquad
+P(\mathrm{p}_{1/2}) = \tfrac{1}{3}|e_0|^2 + \tfrac{2}{3}|e_{-1}|^2.
+\]
+
+\textbf{1. 到 $\mathrm{p}_{3/2}$ 与 $\mathrm{p}_{1/2}$ 的分支比}
+
+对于任意方向的\emph{线偏振光}，设其偏振方向为 $(\theta, \varphi)$，则 $\hat{e}$ 为实单位矢量，满足 $|e_{+1}|^2 = |e_{-1}|^2 = \frac{1}{2}\sin^2\theta$，$|e_0|^2 = \cos^2\theta$。代入得
+\[
+P(\mathrm{p}_{3/2}) = \left(1 + \frac{1}{3}\right)\frac{\sin^2\theta}{2} + \frac{2}{3}\cos^2\theta = \frac{2}{3}, \qquad P(\mathrm{p}_{1/2}) = \frac{1}{3}.
+\]
+该结果与线偏振方向 $(\theta, \varphi)$ 无关，分支比为
+\[
+\boxed{P(\mathrm{p}_{3/2}) : P(\mathrm{p}_{1/2}) = 2 : 1.}
+\]
+
+\textbf{2. 沿 $z$ 方向偏振}
+
+此时 $e_0 = 1$，$e_{\pm 1} = 0$，仅 $\ket{\frac{3}{2}, +\frac{1}{2}}$ 态被激发（$P = \frac{2}{3}$）。因此 $\mathrm{p}_{3/2}$ 的 $m_j = 3/2, 1/2, -1/2, -3/2$ 各态分支比为
+\[
+\boxed{0 : 1 : 0 : 0.}
+\]
+
+\textbf{3. 沿 $x$ 方向入射的非偏振光}
+
+沿 $x$ 方向传播的非偏振光可视为沿 $z$ 偏振与沿 $y$ 偏振的等权（各 $\frac{1}{2}$）非相干叠加：
+\begin{itemize}
+  \item $\hat{e}_z$ 分量：$|e_0|^2 = 1$，$|e_{\pm 1}|^2 = 0$，给出 $P = \left(0, \frac{2}{3}, 0, 0\right)$；
+  \item $\hat{e}_y$ 分量：$|e_{+1}|^2 = |e_{-1}|^2 = \frac{1}{2}$，$|e_0|^2 = 0$，给出 $P = \left(\frac{1}{2}, 0, \frac{1}{6}, 0\right)$。
+\end{itemize}
+按各 $\frac{1}{2}$ 加权平均得：
+\[
+P\!\left(\tfrac{3}{2}, \tfrac{3}{2}\right) = \frac{1}{4}, \qquad
+P\!\left(\tfrac{3}{2}, \tfrac{1}{2}\right) = \frac{1}{3}, \qquad
+P\!\left(\tfrac{3}{2}, -\tfrac{1}{2}\right) = \frac{1}{12}, \qquad
+P\!\left(\tfrac{3}{2}, -\tfrac{3}{2}\right) = 0.
+\]
+（总和 $\frac{3+4+1+0}{12} = \frac{2}{3}$，与第 (1) 问一致。）因此分支比为
+\[
+\boxed{3 : 4 : 1 : 0.}
+\]
+\end{solution}
+
+\begin{problem}{习题 12.12}{第 12 章\quad 课后习题}
+用沿 $z$ 方向传播的右旋圆偏振光照射原子，原子从能级 $E_{nl} \to E_{n'l'}$，求选择定则。
+\end{problem}
+\begin{solution}
+在电偶极近似下，原子与辐射场的相互作用微扰为 $H' = -\vec{D}\cdot\vec{\mathcal{E}}(t)$，其中 $\vec{D} = -e\vec{r}$。
+
+按物理学中标准的正螺旋度（$\lambda = +1$）定义，沿 $+z$ 方向传播的右旋圆偏振光的电场为
+\[
+\vec{\mathcal{E}}(t) = \mathcal{E}_0\left(\hat{x}\cos\omega t + \hat{y}\sin\omega t\right) = \frac{\mathcal{E}_0}{2}\left[(\hat{x} + \mathrm{i}\hat{y})\mathrm{e}^{-\mathrm{i}\omega t} + (\hat{x} - \mathrm{i}\hat{y})\mathrm{e}^{\mathrm{i}\omega t}\right].
+\]
+注意到球分量关系：
+\[
+x + \mathrm{i}y = r\sin\theta\,\mathrm{e}^{\mathrm{i}\varphi} = -\sqrt{\frac{8\pi}{3}}\,r\,Y_1^{+1}(\theta,\varphi), \qquad
+x - \mathrm{i}y = r\sin\theta\,\mathrm{e}^{-\mathrm{i}\varphi} = \sqrt{\frac{8\pi}{3}}\,r\,Y_1^{-1}(\theta,\varphi).
+\]
+\begin{itemize}
+  \item \textbf{吸收跃迁}（$E_{n'l'} > E_{nl}$，由 $\mathrm{e}^{-\mathrm{i}\omega t}$ 项引起）：微扰正比于 $Y_1^{+1}(\theta,\varphi)$，角度积分要求 $l' = l \pm 1$ 且 $m' - m = +1$；
+  \item \textbf{受激发射}（$E_{n'l'} < E_{nl}$，由 $\mathrm{e}^{+\mathrm{i}\omega t}$ 项引起）：微扰正比于 $Y_1^{-1}(\theta,\varphi)$，角度积分要求 $l' = l \pm 1$ 且 $m' - m = -1$。
+\end{itemize}
+因此，选择定则为
+\[
+\boxed{\Delta l = \pm 1, \qquad \Delta m = \begin{cases} +1 & (\text{吸收}), \\ -1 & (\text{受激发射}). \end{cases}}
+\]
+（\textbf{注}：若采用经典光学约定——迎着光线观察电场矢量顺时针旋转称为右旋圆偏振光，即负螺旋度 $\lambda = -1$，则吸收与发射的 $\Delta m$ 符号相反，即吸收时 $\Delta m = -1$、发射时 $\Delta m = +1$。物理本质均为光子自旋沿传播方向的投影守恒。）
+\end{solution}
+
+\begin{problem}{习题 12.13}{第 12 章\quad 课后习题}
+一维运动的体系，从 $\ket{m}$ 态跃迁到 $\ket{n}$ 态所相应的振子强度定义为
+\[
+f_{nm} = \frac{2\mu\omega_{nm}}{\hbar}|\bra{n}x\ket{m}|^2,
+\]
+$\mu$ 为粒子质量。求证（Thomas-Reich-Kuhn 求和规则）：
+\[
+\sum_{n} f_{nm} = 1 \qquad (\sum_{n}\text{ 指对一切能量本征态求和}).
+\]
+\end{problem}
+\begin{solution}
+设体系的 Hamilton 量为 $H = \frac{p^2}{2\mu} + V(x)$。计算对易子 $[H, x]$ 及双重对易子 $[x, [H, x]]$：
+\begin{align*}
+[H, x] &= \frac{1}{2\mu}[p^2, x] = \frac{1}{2\mu}\left(p[p, x] + [p, x]p\right) = -\frac{\mathrm{i}\hbar}{\mu}p, \\
+[x, [H, x]] &= -\frac{\mathrm{i}\hbar}{\mu}[x, p] = -\frac{\mathrm{i}\hbar}{\mu}(\mathrm{i}\hbar) = \frac{\hbar^2}{\mu}.
+\end{align*}
+取能量本征态 $\ket{m}$ 的对角矩阵元，并插入能量本征态的完备性关系 $\sum_n \ket{n}\bra{n} = I$：
+\begin{align*}
+\frac{\hbar^2}{\mu} &= \bra{m}\left(x[H, x] - [H, x]x\right)\ket{m} \\
+&= \sum_n\left(\bra{m}x\ket{n}\bra{n}[H, x]\ket{m} - \bra{m}[H, x]\ket{n}\bra{n}x\ket{m}\right) \\
+&= \sum_n\left[\bra{m}x\ket{n}(E_n - E_m)\bra{n}x\ket{m} - (E_m - E_n)\bra{m}x\ket{n}\bra{n}x\ket{m}\right] \\
+&= 2\sum_n (E_n - E_m)|\bra{n}x\ket{m}|^2.
+\end{align*}
+两边同时除以 $\frac{\hbar^2}{\mu}$，并注意到 $\omega_{nm} = \frac{E_n - E_m}{\hbar}$，即得 Thomas-Reich-Kuhn 求和规则：
+\[
+\boxed{\sum_n f_{nm} = \sum_n \frac{2\mu\omega_{nm}}{\hbar}|\bra{n}x\ket{m}|^2 = 1.}
+\]
+证毕。
+\end{solution}

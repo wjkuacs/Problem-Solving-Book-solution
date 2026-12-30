@@ -1,0 +1,568 @@
+\bookchapter{8}{表象变换与量子力学的矩阵形式}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 8.2.1}{第 8 章\quad 正文练习}
+根据谐振子的能量表象中 $x$ 的矩阵，用矩阵乘法求出 $x^2$ 的矩阵。
+\end{problem}
+
+\begin{solution}
+设谐振子质量为 $m$、角频率为 $\omega$，在能量表象 $\{\ket{n}\}$（$n = 0, 1, 2, \dots$）中，坐标算符 $x$ 的矩阵元为
+\[
+x_{kl} = \sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt{l+1}\,\delta_{k,l+1} + \sqrt{l}\,\delta_{k,l-1}\right).
+\]
+按矩阵乘法规则，$(x^2)_{kl} = \sum_{j=0}^{\infty} x_{kj} x_{jl}$。将 $x$ 的矩阵元代入得
+\begin{align*}
+(x^2)_{kl} &= \frac{\hbar}{2m\omega}\sum_{j=0}^{\infty}\left(\sqrt{j+1}\,\delta_{k,j+1} + \sqrt{j}\,\delta_{k,j-1}\right)\left(\sqrt{l+1}\,\delta_{j,l+1} + \sqrt{l}\,\delta_{j,l-1}\right) \\
+&= \frac{\hbar}{2m\omega}\Bigl[\sqrt{(l+2)(l+1)}\,\delta_{k,l+2} + (l+1)\delta_{k,l} + l\delta_{k,l} + \sqrt{l(l-1)}\,\delta_{k,l-2}\Bigr] \\
+&= \frac{\hbar}{2m\omega}\left[\sqrt{(l+1)(l+2)}\,\delta_{k,l+2} + (2l+1)\delta_{k,l} + \sqrt{l(l-1)}\,\delta_{k,l-2}\right].
+\end{align*}
+（求和时注意到对于 $l = 0$，含 $\sqrt{l}$ 的项自动为零，因此不出现 $j = -1$ 的非法指标。）
+
+写成显式矩阵形式为
+\[
+\boxed{x^2 = \frac{\hbar}{2m\omega}
+\begin{pmatrix}
+1 & 0 & \sqrt{2} & 0 & 0 & \cdots \\
+0 & 3 & 0 & \sqrt{6} & 0 & \cdots \\
+\sqrt{2} & 0 & 5 & 0 & \sqrt{12} & \cdots \\
+0 & \sqrt{6} & 0 & 7 & 0 & \cdots \\
+0 & 0 & \sqrt{12} & 0 & 9 & \cdots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots
+\end{pmatrix}.}
+\]
+\textbf{核验}：对角元 $(x^2)_{nn} = \frac{\hbar}{2m\omega}(2n+1) = \frac{E_n}{m\omega^2}$，与维里定理 $\avg{V} = \frac{1}{2}m\omega^2\avg{x^2} = \frac{1}{2}E_n$ 完全一致；且矩阵为实对称矩阵，满足 $x^2$ 的厄米性。
+\end{solution}
+
+\begin{problem}{练习 8.2.2}{第 8 章\quad 正文练习}
+设粒子处于宽度为 $a$ 的无限深方势阱中，求能量表象中粒子的坐标及动量的矩阵表示。
+\end{problem}
+
+\begin{solution}
+取势阱范围为 $0 < x < a$，在能量表象中，粒子的归一能量本征函数为
+\[
+\psi_n(x) = \sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right), \qquad n = 1, 2, 3, \dots
+\]
+
+\textbf{（1）坐标算符 $x$ 的矩阵元}
+\[
+x_{kl} = \int_0^a \psi_k^*(x)\,x\,\psi_l(x)\,\dd x = \frac{2}{a}\int_0^a x\sin\left(\frac{k\pi x}{a}\right)\sin\left(\frac{l\pi x}{a}\right)\dd x.
+\]
+当 $k = l$ 时，
+\[
+x_{kk} = \frac{1}{a}\int_0^a x\left[1 - \cos\left(\frac{2k\pi x}{a}\right)\right]\dd x = \frac{a}{2},
+\]
+也可由波函数概率密度关于 $x = a/2$ 的对称性直接看出。
+
+当 $k \neq l$ 时，利用积化和差公式 $\sin\alpha\sin\beta = \frac{1}{2}[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$ 以及对任意非零整数 $s$ 有
+\[
+\int_0^a x\cos\left(\frac{s\pi x}{a}\right)\dd x = \left[\frac{ax}{s\pi}\sin\frac{s\pi x}{a} + \frac{a^2}{s^2\pi^2}\cos\frac{s\pi x}{a}\right]_0^a = \frac{a^2}{s^2\pi^2}\left[(-1)^s - 1\right],
+\]
+得到
+\[
+x_{kl} = \frac{a}{\pi^2}\left[\frac{(-1)^{k-l} - 1}{(k-l)^2} - \frac{(-1)^{k+l} - 1}{(k+l)^2}\right].
+\]
+注意到 $k - l$ 与 $k + l$ 奇偶性相同：
+\begin{itemize}
+  \item 若 $k - l$ 为偶数，则 $(-1)^{k-l} = (-1)^{k+l} = 1$，故 $x_{kl} = 0$；
+  \item 若 $k - l$ 为奇数，则 $(-1)^{k-l} = (-1)^{k+l} = -1$，故
+  \[
+  x_{kl} = \frac{2a}{\pi^2}\left[\frac{1}{(k+l)^2} - \frac{1}{(k-l)^2}\right] = -\frac{8a}{\pi^2}\frac{kl}{(k^2 - l^2)^2}.
+  \]
+\end{itemize}
+综上，坐标算符矩阵元为
+\[
+\boxed{x_{kl} = \begin{cases}
+\dfrac{a}{2}, & k = l, \\[6pt]
+0, & k \neq l,\; k - l\text{ 为偶数}, \\[6pt]
+-\dfrac{8a}{\pi^2}\dfrac{kl}{(k^2 - l^2)^2}, & k - l\text{ 为奇数}.
+\end{cases}}
+\]
+
+\textbf{（2）动量算符 $p$ 的矩阵元}
+\[
+p_{kl} = \int_0^a \psi_k^*(x)\left(-\mathrm{i}\hbar\frac{\dd}{\dd x}\right)\psi_l(x)\,\dd x = -\mathrm{i}\hbar\frac{2l\pi}{a^2}\int_0^a \sin\left(\frac{k\pi x}{a}\right)\cos\left(\frac{l\pi x}{a}\right)\dd x.
+\]
+当 $k = l$ 时，
+\[
+p_{kk} = -\mathrm{i}\hbar\frac{k\pi}{a^2}\int_0^a \sin\left(\frac{2k\pi x}{a}\right)\dd x = 0.
+\]
+当 $k \neq l$ 时，利用 $\sin\alpha\cos\beta = \frac{1}{2}[\sin(\alpha+\beta) + \sin(\alpha-\beta)]$，得
+\[
+\int_0^a \sin\left(\frac{k\pi x}{a}\right)\cos\left(\frac{l\pi x}{a}\right)\dd x = \frac{a}{2\pi}\left[\frac{1 - (-1)^{k+l}}{k+l} + \frac{1 - (-1)^{k-l}}{k-l}\right].
+\]
+当 $k - l$ 为偶数时此积分为 $0$；当 $k - l$ 为奇数时，
+\[
+\frac{a}{\pi}\left(\frac{1}{k+l} + \frac{1}{k-l}\right) = \frac{2ak}{\pi(k^2 - l^2)}.
+\]
+代入 $p_{kl}$ 表达式，得到
+\[
+\boxed{p_{kl} = \begin{cases}
+0, & k - l\text{ 为偶数（含 }k = l\text{）}, \\[6pt]
+-\mathrm{i}\hbar\dfrac{4kl}{a(k^2 - l^2)}, & k - l\text{ 为奇数}.
+\end{cases}}
+\]
+\textbf{核验}：显然 $x_{kl} = x_{lk}^*$、$p_{kl} = p_{lk}^*$（厄米性）；此外，利用 $p_{kl} = \frac{\mathrm{i}m}{\hbar}(E_k - E_l)x_{kl}$ 及 $E_k - E_l = \frac{\hbar^2\pi^2}{2ma^2}(k^2 - l^2)$，可直接由 $x_{kl}$ 复核得到完全相同的 $p_{kl}$。
+\end{solution}
+
+\begin{problem}{练习 8.4.1}{第 8 章\quad 正文练习}
+利用表象变换，从 $x_{x'x''} = \bra{x'}x\ket{x''} = x'\delta(x' - x'')$ 计算 $x_{p'p''}$，并类似计算 $p_{x'x''}$。
+\end{problem}
+
+\begin{solution}
+坐标表象与动量表象之间的变换函数为
+\[
+\braket{x}{p} = \frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}px/\hbar}, \qquad \braket{p}{x} = \frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{-\mathrm{i}px/\hbar}.
+\]
+
+\textbf{（1）计算 $x_{p'p''}$}
+
+利用完备性关系 $\int\ket{x'}\bra{x'}\dd x' = 1$ 和 $\int\ket{x''}\bra{x''}\dd x'' = 1$，有
+\begin{align*}
+x_{p'p''} &= \bra{p'}x\ket{p''} \\
+&= \iint \braket{p'}{x'}\bra{x'}x\ket{x''}\braket{x''}{p''}\,\dd x'\,\dd x'' \\
+&= \iint \frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{-\mathrm{i}p'x'/\hbar}\,x'\delta(x' - x'')\,\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}p''x''/\hbar}\,\dd x'\,\dd x'' \\
+&= \frac{1}{2\pi\hbar}\int x'\mathrm{e}^{-\mathrm{i}(p' - p'')x'/\hbar}\,\dd x'.
+\end{align*}
+注意到 $x'\mathrm{e}^{-\mathrm{i}(p'-p'')x'/\hbar} = \mathrm{i}\hbar\frac{\partial}{\partial p'}\mathrm{e}^{-\mathrm{i}(p'-p'')x'/\hbar}$，将偏导移出积分号并利用 Dirac $\delta$ 函数的傅里叶表示 $\frac{1}{2\pi\hbar}\int\mathrm{e}^{-\mathrm{i}(p'-p'')x'/\hbar}\dd x' = \delta(p' - p'')$，得到
+\[
+\boxed{x_{p'p''} = \mathrm{i}\hbar\frac{\partial}{\partial p'}\delta(p' - p'').}
+\]
+（若改用对 $p''$ 求导，亦可等效写成 $x_{p'p''} = -\mathrm{i}\hbar\frac{\partial}{\partial p''}\delta(p' - p'')$。）
+
+\textbf{（2）计算 $p_{x'x''}$}
+
+类似地，从 $p_{p'p''} = \bra{p'}p\ket{p''} = p'\delta(p' - p'')$ 出发，插入动量本征矢的完备性关系：
+\begin{align*}
+p_{x'x''} &= \bra{x'}p\ket{x''} \\
+&= \iint \braket{x'}{p'}\bra{p'}p\ket{p''}\braket{p''}{x''}\,\dd p'\,\dd p'' \\
+&= \iint \frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}p'x'/\hbar}\,p'\delta(p' - p'')\,\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{-\mathrm{i}p''x''/\hbar}\,\dd p'\,\dd p'' \\
+&= \frac{1}{2\pi\hbar}\int p'\mathrm{e}^{\mathrm{i}p'(x' - x'')/\hbar}\,\dd p' \\
+&= -\mathrm{i}\hbar\frac{\partial}{\partial x'}\left(\frac{1}{2\pi\hbar}\int\mathrm{e}^{\mathrm{i}p'(x' - x'')/\hbar}\,\dd p'\right) \\
+&= -\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta(x' - x'').
+\end{align*}
+即
+\[
+\boxed{p_{x'x''} = -\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta(x' - x'').}
+\]
+\textbf{核验}：将矩阵元作用在任意波函数上，通过分部积分可得 $\int p_{x'x''}\psi(x'')\dd x'' = -\mathrm{i}\hbar\frac{\partial\psi(x')}{\partial x'}$ 与 $\int x_{p'p''}\phi(p'')\dd p'' = \mathrm{i}\hbar\frac{\partial\phi(p')}{\partial p'}$，与算符在两表象中的作用规则一致。
+\end{solution}
+
+\begin{problem}{练习 8.4.2}{第 8 章\quad 正文练习}
+设粒子的 Hamilton 量 $H = \frac{p^2}{2m} + V(x)$，$V(x)$ 可以对 $x$ 做 Taylor 展开，证明：
+\begin{align*}
+H_{x'x''} &= \bra{x'}H\ket{x''} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x'^2}\delta(x' - x'') + V(x')\delta(x' - x''), \\
+H_{p'p''} &= \frac{p'^2}{2m}\delta(p' - p'') + V\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)\delta(p' - p'').
+\end{align*}
+\end{problem}
+
+\begin{solution}
+将 $V(x)$ 在 $x = 0$ 处作 Taylor 展开：
+\[
+V(x) = \sum_{n=0}^{\infty} \frac{V^{(n)}(0)}{n!}\,x^n.
+\]
+
+\textbf{（1）坐标表象中的 $H_{x'x''}$}
+
+由 $x_{x'x''} = x'\delta(x' - x'')$，用数学归纳法可证 $(x^n)_{x'x''} = x'^n\delta(x' - x'')$：当 $n = 0$ 时 $\braket{x'}{x''} = \delta(x' - x'')$ 成立；若对 $n-1$ 成立，则
+\[
+(x^n)_{x'x''} = \int x_{x'x'''}(x^{n-1})_{x'''x''}\,\dd x''' = \int x'\delta(x' - x''')x'''^{n-1}\delta(x''' - x'')\,\dd x''' = x'^n\delta(x' - x'').
+\]
+逐项求和即得
+\[
+V(x)_{x'x''} = \sum_{n=0}^{\infty}\frac{V^{(n)}(0)}{n!}x'^n\delta(x' - x'') = V(x')\delta(x' - x'').
+\]
+对于动能项，利用练习 8.4.1 的结果 $p_{x'x''} = -\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta(x' - x'')$，有
+\begin{align*}
+(p^2)_{x'x''} &= \int p_{x'x'''}p_{x'''x''}\,\dd x''' \\
+&= \int \left[-\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta(x' - x''')\right]\left[-\mathrm{i}\hbar\frac{\partial}{\partial x'''}\delta(x''' - x'')\right]\dd x''' \\
+&= -\hbar^2\frac{\partial}{\partial x'}\int \delta(x' - x''')\frac{\partial}{\partial x'''}\delta(x''' - x'')\,\dd x''' \\
+&= -\hbar^2\frac{\partial}{\partial x'}\left[\frac{\partial}{\partial x'}\delta(x' - x'')\right] = -\hbar^2\frac{\partial^2}{\partial x'^2}\delta(x' - x'').
+\end{align*}
+合并动能项与势能项，即得
+\[
+\boxed{H_{x'x''} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x'^2}\delta(x' - x'') + V(x')\delta(x' - x'').}
+\]
+
+\textbf{（2）动量表象中的 $H_{p'p''}$}
+
+对于动能项，由 $p_{p'p''} = p'\delta(p' - p'')$ 直接可得
+\[
+(p^2)_{p'p''} = \int p'\delta(p' - p''')p'''\delta(p''' - p'')\,\dd p''' = p'^2\delta(p' - p'').
+\]
+对于势能项，由练习 8.4.1 的 $x_{p'p''} = \mathrm{i}\hbar\frac{\partial}{\partial p'}\delta(p' - p'')$，用数学归纳法证明 $(x^n)_{p'p''} = \left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)^n\delta(p' - p'')$：当 $n = 0$ 时显然成立；设对 $n - 1$ 成立，则
+\begin{align*}
+(x^n)_{p'p''} &= \int x_{p'p'''}(x^{n-1})_{p'''p''}\,\dd p''' \\
+&= \int \left[\mathrm{i}\hbar\frac{\partial}{\partial p'}\delta(p' - p''')\right]\left[\left(\mathrm{i}\hbar\frac{\partial}{\partial p'''}\right)^{n-1}\delta(p''' - p'')\right]\dd p''' \\
+&= \mathrm{i}\hbar\frac{\partial}{\partial p'}\left[\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)^{n-1}\delta(p' - p'')\right] = \left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)^n\delta(p' - p'').
+\end{align*}
+将此结果代入 $V(x)$ 的 Taylor 展开并求和：
+\[
+V(x)_{p'p''} = \sum_{n=0}^{\infty}\frac{V^{(n)}(0)}{n!}\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)^n\delta(p' - p'') = V\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)\delta(p' - p'').
+\]
+合并两项，即得
+\[
+\boxed{H_{p'p''} = \frac{p'^2}{2m}\delta(p' - p'') + V\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)\delta(p' - p'').}
+\]
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 8.1}{第 8 章\quad 课后习题}
+设矩阵 $A$、$B$、$C$ 满足 $A^2 = B^2 = C^2 = 1$，$BC - CB = \mathrm{i}A$。
+\begin{enumerate}[label=(\alph*)]
+  \item 求证 $AB + BA = AC + CA = 0$；
+  \item 在 $A$ 表象中，求出 $B$、$C$ 的矩阵（设无简并）。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\textbf{(a) 证明 $AB + BA = AC + CA = 0$}
+
+将已知等式 $BC - CB = \mathrm{i}A$ 左乘 $B$ 和右乘 $B$，并利用 $B^2 = 1$：
+\begin{align*}
+B(BC - CB) = \mathrm{i}BA &\implies C - BCB = \mathrm{i}BA, \\
+(BC - CB)B = \mathrm{i}AB &\implies BCB - C = \mathrm{i}AB.
+\end{align*}
+两式相加，得 $0 = \mathrm{i}(AB + BA)$，即 $AB + BA = 0$。
+
+同理，将 $BC - CB = \mathrm{i}A$ 左乘 $C$ 和右乘 $C$，并利用 $C^2 = 1$：
+\begin{align*}
+C(BC - CB) = \mathrm{i}CA &\implies CBC - B = \mathrm{i}CA, \\
+(BC - CB)C = \mathrm{i}AC &\implies B - CBC = \mathrm{i}AC.
+\end{align*}
+两式相加，得 $0 = \mathrm{i}(AC + CA)$，即 $AC + CA = 0$。
+
+\textbf{(b) 在 $A$ 表象中求 $B$、$C$ 的矩阵}
+
+因为 $A^2 = 1$，$A$ 的本征值只能取 $+1$ 和 $-1$。又设 $A$ 无简并，而 $A$ 若为 $1\times 1$ 矩阵则 $BC - CB = 0$ 与 $A \neq 0$ 矛盾，故 $A$ 必为 $2\times 2$ 矩阵。在 $A$ 表象中可取
+\[
+A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+设 $B = \begin{pmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{pmatrix}$，由反对易关系 $AB + BA = 0$ 得
+\[
+\begin{pmatrix} 2b_{11} & 0 \\ 0 & -2b_{22} \end{pmatrix} = 0 \implies b_{11} = b_{22} = 0.
+\]
+再由 $B^2 = 1$ 得 $b_{12}b_{21} = 1$，故可设 $b_{12} = b$、$b_{21} = b^{-1}$（$b \neq 0$）。完全类似地，由 $AC + CA = 0$ 与 $C^2 = 1$ 可设 $C$ 的非对角元为 $c$ 和 $c^{-1}$（$c \neq 0$）。即
+\[
+B = \begin{pmatrix} 0 & b \\ b^{-1} & 0 \end{pmatrix}, \qquad C = \begin{pmatrix} 0 & c \\ c^{-1} & 0 \end{pmatrix}.
+\]
+最后代入 $BC - CB = \mathrm{i}A$：
+\[
+BC - CB = \begin{pmatrix} bc^{-1} - cb^{-1} & 0 \\ 0 & cb^{-1} - bc^{-1} \end{pmatrix} = \mathrm{i}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+令 $z = bc^{-1}$，则 $z - z^{-1} = \mathrm{i}$，即 $z^2 - \mathrm{i}z - 1 = 0$，解得
+\[
+z = \frac{b}{c} = \frac{\mathrm{i} \pm \sqrt{3}}{2}.
+\]
+因此，在 $A$ 表象中，$B$、$C$ 的一般解为
+\[
+\boxed{B = \begin{pmatrix} 0 & b \\ b^{-1} & 0 \end{pmatrix}, \qquad C = \begin{pmatrix} 0 & c \\ c^{-1} & 0 \end{pmatrix}, \qquad \frac{b}{c} = \frac{\mathrm{i} \pm \sqrt{3}}{2}\;(b, c \neq 0).}
+\]
+\textbf{注}：在量子力学中若进一步要求 $A$、$B$、$C$ 为厄米矩阵，则 $|b| = |c| = 1$，可写为 $b = \mathrm{e}^{\mathrm{i}\alpha}$、$c = \mathrm{e}^{\mathrm{i}\beta}$（$\alpha, \beta \in \mathbb{R}$），此时 $z = \mathrm{e}^{\mathrm{i}(\alpha-\beta)}$ 满足 $2\mathrm{i}\sin(\alpha - \beta) = \mathrm{i}$，即 $\sin(\alpha - \beta) = \frac{1}{2}$，故 $\alpha - \beta = \frac{\pi}{6}$ 或 $\frac{5\pi}{6}$（模 $2\pi$）；特别地，选取基矢相位使 $\alpha = 0$ 时，$B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$，$C = \begin{pmatrix} 0 & \mathrm{e}^{-\mathrm{i}\theta} \\ \mathrm{e}^{\mathrm{i}\theta} & 0 \end{pmatrix}$（$\theta = \frac{\pi}{6}$ 或 $\frac{5\pi}{6}$）。若题中对易关系为标准 Pauli 关系 $BC - CB = 2\mathrm{i}A$，则 $\theta = \frac{\pi}{2}$，恰得到 $A = \sigma_z$、$B = \sigma_x$、$C = \sigma_y$。
+\end{solution}
+
+\begin{problem}{习题 8.2}{第 8 章\quad 课后习题}
+矩阵 $A$ 和 $B$ 满足 $A^2 = 0$，$AA^+ + A^+A = 1$，$B = A^+A$。
+\begin{enumerate}
+  \item 证明 $B^2 = B$；
+  \item 在 $B$ 表象中求出 $A$ 的矩阵表示式。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\textbf{（1）证明 $B^2 = B$}
+
+利用 $B = A^+A$、$AA^+ + A^+A = 1$ 以及 $A^2 = 0$，直接计算：
+\[
+B^2 = (A^+A)(A^+A) = A^+(AA^+)A = A^+(1 - A^+A)A = A^+A - (A^+)^2 A^2 = A^+A = B.
+\]
+
+\textbf{（2）在 $B$ 表象中求 $A$ 的矩阵表示式}
+
+显然 $B^+ = (A^+A)^+ = A^+A = B$，故 $B$ 为厄米矩阵。由 $B^2 = B$ 可知 $B$ 的本征值 $\lambda$ 满足 $\lambda^2 = \lambda$，故只能取 $\lambda = 1$ 或 $\lambda = 0$。
+
+先计算 $B$ 与 $A$ 的乘积：
+\begin{align*}
+BA &= A^+A^2 = 0, \\
+AB &= A(A^+A) = (1 - A^+A)A = A - A^+A^2 = A.
+\end{align*}
+对通常的二维无简并情形（即 $B$ 的本征值为 $1$ 和 $0$ 各一个），在 $B$ 表象中取
+\[
+B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+设 $A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}$，代入 $BA = 0$ 得
+\[
+\begin{pmatrix} a_{11} & a_{12} \\ 0 & 0 \end{pmatrix} = 0 \implies a_{11} = a_{12} = 0.
+\]
+代入 $AB = A$ 得
+\[
+\begin{pmatrix} 0 & 0 \\ a_{21} & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ a_{21} & a_{22} \end{pmatrix} \implies a_{22} = 0.
+\]
+故 $A = \begin{pmatrix} 0 & 0 \\ a_{21} & 0 \end{pmatrix}$。再由 $B = A^+A$ 得
+\[
+\begin{pmatrix} |a_{21}|^2 & 0 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \implies |a_{21}| = 1.
+\]
+于是可令 $a_{21} = \mathrm{e}^{\mathrm{i}\varphi}$（$\varphi$ 为任意实常数）。综上，在 $B$ 表象中（对应 $B = \mathrm{diag}(1, 0)$），
+\[
+\boxed{A = \begin{pmatrix} 0 & 0 \\ \mathrm{e}^{\mathrm{i}\varphi} & 0 \end{pmatrix} \qquad (\varphi \in \mathbb{R}).}
+\]
+（若将 $B$ 的本征值按 $(0, 1)$ 排列，即 $B = \mathrm{diag}(0, 1)$，则 $A = \begin{pmatrix} 0 & \mathrm{e}^{\mathrm{i}\varphi} \\ 0 & 0 \end{pmatrix}$。在一般有限维或无穷维简并情形下，$B = \mathrm{diag}(I, 0)$，对应 $A = \begin{pmatrix} 0 & 0 \\ U & 0 \end{pmatrix}$，其中 $U$ 为幺正矩阵。）
+\end{solution}
+
+\begin{problem}{习题 8.3}{第 8 章\quad 课后习题}
+厄米算符 $A$ 与 $B$，满足 $A^2 = B^2 = 1$，$AB + BA = 0$。求：
+\begin{enumerate}
+  \item 在 $A$ 表象中 $A$ 与 $B$ 的矩阵表示式，并求 $B$ 的本征函数表示式；
+  \item 在 $B$ 表象中 $A$ 与 $B$ 的矩阵表示式，并求 $A$ 的本征函数表示式；
+  \item $A$ 表象到 $B$ 表象的幺正变换矩阵 $S$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+因为 $A$、$B$ 均为厄米算符且 $A^2 = B^2 = 1$，它们的本征值均只能取 $+1$ 与 $-1$。考虑最小非平凡（二维无简并）情形：
+
+\textbf{（1）在 $A$ 表象中的矩阵表示及 $B$ 的本征函数}
+
+在 $A$ 表象中取 $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$。由反对易关系 $AB + BA = 0$ 可知 $B$ 的对角元为零：$B_{11} = B_{22} = 0$。又因为 $B$ 厄米且 $B^2 = 1$，所以
+\[
+B = \begin{pmatrix} 0 & \mathrm{e}^{-\mathrm{i}\alpha} \\ \mathrm{e}^{\mathrm{i}\alpha} & 0 \end{pmatrix} \qquad (\alpha \in \mathbb{R}).
+\]
+适当选取 $A$ 表象基矢的相对相位（令 $\alpha = 0$），即得
+\[
+\boxed{A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.}
+\]
+解本征方程 $B\chi = b\chi$（$b = \pm 1$）：
+\[
+\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = b\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} \implies c_2 = b c_1.
+\]
+归一化后得到 $B$ 在 $A$ 表象中的本征函数（本征列矢）：
+\[
+\boxed{\chi_{B=+1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad \chi_{B=-1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.}
+\]
+（若保留相位因子 $\alpha$，则本征矢为 $\frac{1}{\sqrt{2}}\begin{pmatrix} \mathrm{e}^{-\mathrm{i}\alpha/2} \\ \pm\mathrm{e}^{\mathrm{i}\alpha/2} \end{pmatrix}$。）
+
+\textbf{（2）在 $B$ 表象中的矩阵表示及 $A$ 的本征函数}
+
+在 $B$ 表象中，$B$ 对角化为 $B' = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$。由（3）的变换矩阵 $S = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$（满足 $S^+ = S$）直接得到
+\[
+A' = S^+ A S = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+故在 $B$ 表象中：
+\[
+\boxed{B' = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad A' = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.}
+\]
+解 $A'\eta = a\eta$（$a = \pm 1$），得到 $A$ 在 $B$ 表象中的归一本征函数：
+\[
+\boxed{\eta_{A=+1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad \eta_{A=-1} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.}
+\]
+
+\textbf{（3）$A$ 表象到 $B$ 表象的幺正变换矩阵 $S$}
+
+按表象变换规则，$S$ 的各列即为 $B$ 的各归一相互正交本征矢在 $A$ 表象中的列矩阵，即
+\[
+\boxed{S = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.}
+\]
+\textbf{核验}：$S^+S = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = I$，确实为幺正矩阵；且 $S^+BS = \mathrm{diag}(1, -1) = B'$，$S^+AS = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = A'$。
+\end{solution}
+
+\begin{problem}{习题 8.4}{第 8 章\quad 课后习题}
+设 $K = LM$，$LM - ML = 1$，$\varphi$ 为 $K$ 的本征矢，即 $K\varphi = \lambda\varphi$，$\lambda$ 为本征值。证明 $u \equiv L\varphi$ 与 $v \equiv M\varphi$ 也是 $K$ 的本征函数，相应的本征值分别为 $\lambda - 1$ 与 $\lambda + 1$。
+\end{problem}
+
+\begin{solution}
+已知 $K = LM$、$LM - ML = 1$（即 $ML = LM - 1 = K - 1$，或 $LM = ML + 1$），以及 $K\varphi = \lambda\varphi$。
+
+对 $u \equiv L\varphi$ 作用 $K$：
+\[
+Ku = K(L\varphi) = (LM)L\varphi = L(ML)\varphi = L(LM - 1)\varphi = L(K - 1)\varphi = (\lambda - 1)L\varphi = (\lambda - 1)u.
+\]
+对 $v \equiv M\varphi$ 作用 $K$：
+\[
+Kv = K(M\varphi) = (LM)M\varphi = (ML + 1)M\varphi = M(LM + 1)\varphi = M(K + 1)\varphi = (\lambda + 1)M\varphi = (\lambda + 1)v.
+\]
+因此（只要 $u \neq 0$、$v \neq 0$），$u = L\varphi$ 与 $v = M\varphi$ 都是 $K$ 的本征函数，相应的本征值分别为
+\[
+\boxed{\lambda_u = \lambda - 1, \qquad \lambda_v = \lambda + 1.}
+\]
+\textbf{注}：这正是阶梯算符（如谐振子中的 $a$、$a^+$）升降本征值的代数本质；当 $u = 0$ 或 $v = 0$ 时，阶梯终止于最低或最高态。
+\end{solution}
+
+\begin{problem}{习题 8.5}{第 8 章\quad 课后习题}
+设任何一个厄米矩阵能用一个幺正变换对角化。由此证明，两个厄米矩阵能用同一个幺正变换对角化的充要条件是它们彼此对易。
+\end{problem}
+
+\begin{solution}
+设 $A$、$B$ 为两个 $N$ 阶厄米矩阵。我们要证明：存在同一个幺正矩阵 $S$ 使 $S^+AS$ 与 $S^+BS$ 同时为对角矩阵的充要条件是 $[A, B] = 0$。
+
+\textbf{（1）必要性}
+
+设存在幺正矩阵 $S$（$S^+ = S^{-1}$），使得 $D_A = S^+AS$ 和 $D_B = S^+BS$ 均为对角矩阵。由于任意两个对角矩阵相互对易，即 $[D_A, D_B] = 0$，所以
+\[
+S^+[A, B]S = S^+ABS - S^+BAS = (S^+AS)(S^+BS) - (S^+BS)(S^+AS) = [D_A, D_B] = 0.
+\]
+两边左乘 $S$、右乘 $S^+$，得 $[A, B] = 0$。
+
+\textbf{（2）充分性}
+
+设 $[A, B] = 0$。由题设，厄米矩阵 $A$ 可被某一幺正矩阵 $S_1$ 对角化，即 $A' = S_1^+AS_1$ 为对角矩阵。通过适当的基矢排列，可将 $A'$ 相同的本征值归到一起，写成分块对角形式：
+\[
+A' = \mathrm{diag}(\lambda_1 I_{d_1},\, \lambda_2 I_{d_2},\, \dots,\, \lambda_r I_{d_r}),
+\]
+其中 $\lambda_1, \dots, \lambda_r$ 为 $A$ 互不相同的本征值，$d_i$ 为 $\lambda_i$ 的简并度（$\sum_{i=1}^r d_i = N$），$I_{d_i}$ 为 $d_i$ 阶单位矩阵。
+
+令 $B' = S_1^+BS_1$，则 $B'$ 仍为厄米矩阵，且满足
+\[
+[A', B'] = S_1^+[A, B]S_1 = 0.
+\]
+将 $B'$ 按与 $A'$ 相同的维度分块为 $B' = (B'_{ij})_{r\times r}$，则 $A'B' = B'A'$ 给出
+\[
+(\lambda_i - \lambda_j)B'_{ij} = 0.
+\]
+当 $i \neq j$ 时，因 $\lambda_i \neq \lambda_j$，必有 $B'_{ij} = 0$。于是 $B'$ 为分块对角矩阵：
+\[
+B' = \mathrm{diag}(B'_1,\, B'_2,\, \dots,\, B'_r),
+\]
+其中每个对角子块 $B'_i$ 均为 $d_i$ 阶厄米矩阵。
+
+再由题设，对每一个 $i = 1, \dots, r$，存在 $d_i$ 阶幺正矩阵 $U_i$ 使 $U_i^+ B'_i U_i$ 对角化。构造分块对角幺正矩阵
+\[
+S_2 = \mathrm{diag}(U_1,\, U_2,\, \dots,\, U_r),
+\]
+则 $S_2^+S_2 = I$，并且
+\begin{align*}
+S_2^+ B' S_2 &= \mathrm{diag}(U_1^+ B'_1 U_1,\, \dots,\, U_r^+ B'_r U_r) \quad\text{（对角矩阵）}, \\
+S_2^+ A' S_2 &= \mathrm{diag}(U_1^+ (\lambda_1 I_{d_1}) U_1,\, \dots,\, U_r^+ (\lambda_r I_{d_r}) U_r) = A' \quad\text{（仍为对角矩阵）}.
+\end{align*}
+令 $S = S_1 S_2$，则 $S$ 为幺正矩阵，且 $S^+AS = A'$ 与 $S^+BS = S_2^+B'S_2$ 同时为对角矩阵。证毕。
+\end{solution}
+
+\begin{problem}{习题 8.6}{第 8 章\quad 课后习题}
+证明：
+\begin{enumerate}
+  \item 若一个 $N$ 阶矩阵与所有 $N$ 阶对角矩阵对易，则必为对角矩阵；
+  \item 若它与所有 $N$ 阶矩阵对易，则必为常数矩阵。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\textbf{（1）与所有 $N$ 阶对角矩阵对易的矩阵必为对角矩阵}
+
+设 $N$ 阶矩阵 $A = (A_{ij})$ 与所有 $N$ 阶对角矩阵对易。特别地，选取一个对角元互不相同的对角矩阵
+\[
+D = \mathrm{diag}(d_1, d_2, \dots, d_N), \qquad d_i \neq d_j\;(i \neq j).
+\]
+由 $AD = DA$ 写出第 $(i, j)$ 个矩阵元：
+\[
+A_{ij} d_j = d_i A_{ij} \implies (d_j - d_i)A_{ij} = 0.
+\]
+当 $i \neq j$ 时，因为 $d_j - d_i \neq 0$，必有 $A_{ij} = 0$。故 $A$ 的所有非对角元为零，即 $A$ 必为对角矩阵。
+
+\textbf{（2）与所有 $N$ 阶矩阵对易的矩阵必为常数矩阵}
+
+设 $N$ 阶矩阵 $A$ 与所有 $N$ 阶矩阵对易。特别地，它与所有 $N$ 阶对角矩阵对易，由（1）知 $A$ 必为对角矩阵：
+\[
+A = \mathrm{diag}(a_1, a_2, \dots, a_N).
+\]
+对任意 $i \neq j$，选取矩阵单位 $E^{(ij)}$（其第 $(i, j)$ 元为 $1$，其余元素全为 $0$）。由 $AE^{(ij)} = E^{(ij)}A$，比较两边的第 $(i, j)$ 元得
+\[
+\left(AE^{(ij)}\right)_{ij} = a_i, \qquad \left(E^{(ij)}A\right)_{ij} = a_j,
+\]
+故 $a_i = a_j$。由于 $i, j$ 任意，所有对角元均相等：$a_1 = a_2 = \dots = a_N = c$。因此
+\[
+\boxed{A = cI,}
+\]
+即 $A$ 必为常数矩阵（单位矩阵的数倍）。
+\end{solution}
+
+\begin{problem}{习题 8.7}{第 8 章\quad 课后习题}
+证明，对于矩阵 $A$、$B$、$C$、$\cdots$，
+\begin{align*}
+\det(AB) &= \det A \cdot \det B, \\
+\det(S^{-1}AS) &= \det A, \\
+\mathrm{tr}(AB) &= \mathrm{tr}(BA), \\
+\mathrm{tr}(ABC) &= \mathrm{tr}(CAB) = \mathrm{tr}(BCA), \\
+\mathrm{tr}(S^{-1}AS) &= \mathrm{tr}\,A.
+\end{align*}
+由此说明矩阵的 $\det$ 及 $\mathrm{tr}$ 不因表象而异，即矩阵的本征值之积不因表象而异以及矩阵的本征值之和不因表象而异。
+\end{problem}
+
+\begin{solution}
+\textbf{（1）证明 $\det(AB) = \det A \cdot \det B$}
+
+固定 $N$ 阶矩阵 $B$，考虑关于矩阵 $A$ 的行向量 $\vec{a}_1, \dots, \vec{a}_N$ 的函数 $f(A) = \det(AB)$。由于矩阵乘法 $AB$ 的第 $i$ 行等于 $\vec{a}_i B$，它是 $\vec{a}_i$ 的线性函数；而行列式对各行均为线性且反对称，因此：
+\begin{itemize}
+  \item $f(A)$ 对 $A$ 的每一行都是线性的；
+  \item 若 $A$ 有两行相同，则 $AB$ 也有两行相同，故 $f(A) = 0$。
+\end{itemize}
+由行列式的唯一性定理（任何满足多重线性与反对称性的 $N$ 元行函数必为行列式的常数倍），存在与 $A$ 无关的常数 $C$ 使 $f(A) = C\det A$。取 $A = I$，得 $C = f(I) = \det B$。因此
+\[
+\det(AB) = \det A \cdot \det B.
+\]
+
+\textbf{（2）证明 $\det(S^{-1}AS) = \det A$}
+
+由（1）及 $\det(S^{-1})\det S = \det(S^{-1}S) = \det I = 1$，有
+\[
+\det(S^{-1}AS) = \det(S^{-1})\det A \cdot \det S = \det A \cdot \det(S^{-1})\det S = \det A.
+\]
+
+\textbf{（3）证明 $\mathrm{tr}(AB) = \mathrm{tr}(BA)$}
+
+按矩阵迹与矩阵乘法的定义，交换有限求和次序：
+\[
+\mathrm{tr}(AB) = \sum_i (AB)_{ii} = \sum_i\sum_j A_{ij}B_{ji} = \sum_j\sum_i B_{ji}A_{ij} = \sum_j (BA)_{jj} = \mathrm{tr}(BA).
+\]
+
+\textbf{（4）证明 $\mathrm{tr}(ABC) = \mathrm{tr}(CAB) = \mathrm{tr}(BCA)$}
+
+反复利用（3）的循环性质：
+\[
+\mathrm{tr}(ABC) = \mathrm{tr}\bigl((AB)C\bigr) = \mathrm{tr}\bigl(C(AB)\bigr) = \mathrm{tr}(CAB),
+\]
+\[
+\mathrm{tr}(ABC) = \mathrm{tr}\bigl(A(BC)\bigr) = \mathrm{tr}\bigl((BC)A\bigr) = \mathrm{tr}(BCA).
+\]
+
+\textbf{（5）证明 $\mathrm{tr}(S^{-1}AS) = \mathrm{tr}\,A$}
+
+由（4）的循环性质及 $SS^{-1} = I$，得
+\[
+\mathrm{tr}(S^{-1}AS) = \mathrm{tr}(SS^{-1}A) = \mathrm{tr}(IA) = \mathrm{tr}\,A.
+\]
+
+\textbf{表象不变性与本征值结论}：在量子力学中，力学量算符在不同表象中的矩阵表示通过相似变换（特别是幺正变换）$A' = S^{-1}AS$ 联系。由 $\det(S^{-1}AS) = \det A$ 与 $\mathrm{tr}(S^{-1}AS) = \mathrm{tr}\,A$ 可知，矩阵的行列式 $\det A$ 与迹 $\mathrm{tr}\,A$ 均不因表象而异。特别地，若 $A$ 可对角化，在 $A$ 的本征表象中 $D = S^{-1}AS = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_N)$，于是
+\[
+\det A = \det D = \prod_{i=1}^N \lambda_i, \qquad \mathrm{tr}\,A = \mathrm{tr}\,D = \sum_{i=1}^N \lambda_i,
+\]
+这表明矩阵的本征值之积与本征值之和均不随表象改变。
+\end{solution}
+
+\begin{problem}{习题 8.8}{第 8 章\quad 课后习题}
+设 $A$ 为厄米或幺正矩阵（因而均可以对角化），证明：在任何表象中
+\[
+\det\exp(A) = \exp(\mathrm{tr}\,A).
+\]
+\end{problem}
+
+\begin{solution}
+因为 $A$ 为厄米或幺正矩阵，存在幺正变换矩阵 $S$（$S^{-1} = S^+$）将其对角化：
+\[
+D = S^{-1}AS = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_N),
+\]
+其中 $\lambda_1, \lambda_2, \dots, \lambda_N$ 为 $A$ 的本征值。
+
+利用矩阵指数函数的幂级数定义 $\exp(A) = \sum_{k=0}^{\infty}\frac{A^k}{k!}$ 以及 $S^{-1}A^kS = (S^{-1}AS)^k = D^k$，有
+\begin{align*}
+S^{-1}\exp(A)S &= \sum_{k=0}^{\infty}\frac{S^{-1}A^kS}{k!} = \sum_{k=0}^{\infty}\frac{D^k}{k!} \\
+&= \exp(D) = \mathrm{diag}\left(\mathrm{e}^{\lambda_1}, \mathrm{e}^{\lambda_2}, \dots, \mathrm{e}^{\lambda_N}\right).
+\end{align*}
+应用习题 8.7 已证的行列式和迹的相似不变性：
+\begin{align*}
+\det\exp(A) &= \det\bigl[S^{-1}\exp(A)S\bigr] = \det\exp(D) \\
+&= \prod_{i=1}^N \mathrm{e}^{\lambda_i} = \exp\left(\sum_{i=1}^N \lambda_i\right) \\
+&= \exp(\mathrm{tr}\,D) = \exp\bigl(\mathrm{tr}(S^{-1}AS)\bigr) = \exp(\mathrm{tr}\,A).
+\end{align*}
+因为等式两边在任何相似（幺正）表象变换下均保持不变，故在任何表象中都有
+\[
+\boxed{\det\exp(A) = \exp(\mathrm{tr}\,A).}
+\]
+\end{solution}

@@ -1,0 +1,514 @@
+\bookchapter{1}{量子力学的诞生}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 1.4.2}{第 1 章\quad 正文练习}
+一个自由电子具有能量 $10\,\mathrm{eV}$，求其波长。（注：在非相对论情况下，质量为 $m$、能量为 $E$ 的自由粒子，de Broglie 波长 $\lambda = h/p = h/\sqrt{2mE}$。）
+\end{problem}
+\begin{solution}
+电子静止能量为 $m_e c^2 \approx 0.511\,\mathrm{MeV} \gg 10\,\mathrm{eV}$，故可用非相对论公式计算。
+
+已知：
+\begin{align*}
+h &\approx 6.626 \times 10^{-34}\,\mathrm{J\cdot s}, \\
+m_e &\approx 9.109 \times 10^{-31}\,\mathrm{kg}, \\
+E &= 10\,\mathrm{eV} = 10 \times 1.602 \times 10^{-19}\,\mathrm{J} = 1.602 \times 10^{-18}\,\mathrm{J}.
+\end{align*}
+电子动量大小为
+\[
+p = \sqrt{2m_e E} = \sqrt{2 \times 9.109 \times 10^{-31} \times 1.602 \times 10^{-18}}\,\mathrm{kg\cdot m/s} \approx 1.708 \times 10^{-24}\,\mathrm{kg\cdot m/s}.
+\]
+因此，电子的 de Broglie 波长为
+\[
+\lambda = \frac{h}{p} = \frac{6.626 \times 10^{-34}}{1.708 \times 10^{-24}}\,\mathrm{m} \approx \boxed{3.88 \times 10^{-10}\,\mathrm{m} = 3.88\,\text{\AA}}.
+\]
+\textbf{检验：}利用常用经验公式 $\lambda \approx \frac{12.26}{\sqrt{E/\mathrm{eV}}}\,\text{\AA}$，得 $\lambda \approx \frac{12.26}{\sqrt{10}}\,\text{\AA} \approx 3.88\,\text{\AA}$，与上述结果一致。该波长与晶体原子间距（数 $\text{\AA}$）同量级，因此低能电子在晶体中会产生显著的衍射现象。
+\end{solution}
+
+\begin{problem}{练习 1.4.3}{第 1 章\quad 正文练习}
+一个具有 $5\,\mathrm{MeV}$ 能量的 $\alpha$ 粒子穿过原子时，可否用经典力学来处理？设枪弹质量为 $20\,\mathrm{g}$，飞行速度为 $1000\,\mathrm{m/s}$，求其 de Broglie 波长，并讨论有无必要用波动力学来处理。
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{$5\,\mathrm{MeV}$ 的 $\alpha$ 粒子穿过原子：}
+  $\alpha$ 粒子质量 $m_\alpha \approx 4m_p \approx 6.644 \times 10^{-27}\,\mathrm{kg}$，其静能 $m_\alpha c^2 \approx 3727\,\mathrm{MeV} \gg 5\,\mathrm{MeV}$，可用非相对论公式。能量为
+  \[
+  E = 5\,\mathrm{MeV} = 5 \times 10^6 \times 1.602 \times 10^{-19}\,\mathrm{J} = 8.01 \times 10^{-13}\,\mathrm{J}.
+  \]
+  动量及 de Broglie 波长分别为
+  \begin{align*}
+  p &= \sqrt{2m_\alpha E} \approx \sqrt{2 \times 6.644 \times 10^{-27} \times 8.01 \times 10^{-13}}\,\mathrm{kg\cdot m/s} \approx 1.032 \times 10^{-19}\,\mathrm{kg\cdot m/s}, \\
+  \lambda_\alpha &= \frac{h}{p} \approx \frac{6.626 \times 10^{-34}}{1.032 \times 10^{-19}}\,\mathrm{m} \approx \boxed{6.42 \times 10^{-15}\,\mathrm{m} = 6.42\,\mathrm{fm}}.
+  \end{align*}
+  原子的线度 $d \sim 10^{-10}\,\mathrm{m} = 10^5\,\mathrm{fm}$，显然满足 $\lambda_\alpha \ll d$（$\lambda_\alpha / d \sim 6 \times 10^{-5}$），波动效应（衍射）可以忽略，因此 $\alpha$ 粒子穿过原子时\boxed{\text{可以用经典力学处理}}。
+
+  \textbf{注：}若研究该 $\alpha$ 粒子与原子核（线度约 $1\text{--}10\,\mathrm{fm}$）的近距散射细节，则 $\lambda_\alpha$ 与核尺寸相当，波动性不可忽略，需用量子力学处理。
+
+  \item \textbf{高速飞行的枪弹：}
+  已知 $m = 20\,\mathrm{g} = 0.02\,\mathrm{kg}$，$v = 1000\,\mathrm{m/s}$，动量 $p = mv = 20\,\mathrm{kg\cdot m/s}$。其 de Broglie 波长为
+  \[
+  \lambda = \frac{h}{p} = \frac{6.626 \times 10^{-34}}{20}\,\mathrm{m} \approx \boxed{3.31 \times 10^{-35}\,\mathrm{m}}.
+  \]
+  该波长比原子核（$10^{-15}\,\mathrm{m}$）还小约 $20$ 个数量级，与宏观障碍物相比更是微不足道，波动性完全观测不到，因此\boxed{\text{完全没有必要用波动力学处理}}。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 1.4.4}{第 1 章\quad 正文练习}
+对于高速运动粒子（$E \gg mc^2$），$E = \sqrt{p^2c^2+m^2c^4} \approx pc$，de Broglie 波长为
+\[
+\lambdabar = \frac{\lambda}{2\pi} = \frac{\hbar c}{E} \approx \frac{200}{E},
+\]
+式中 $E$ 用 $\mathrm{MeV}$ 为单位，$\lambdabar$ 用 $\mathrm{fm}$ 为单位。设想用高能电子散射去探测原子核或核子的电荷分布的细节，对电子能量 $E$ 有何要求？（核子大小 $\approx 1\,\mathrm{fm}$，中等原子核的半径 $\approx 5\,\mathrm{fm}$。）
+\end{problem}
+\begin{solution}
+要通过散射实验探测尺度为 $R$ 的靶粒子的内部电荷分布细节，入射电子的约化 de Broglie 波长 $\lambdabar$ 必须不大于（最好远小于）靶的线度 $R$，即要求 $\lambdabar \ll R$（至少满足 $\lambdabar \lesssim R$）。
+
+利用极端相对论关系 $\lambdabar \approx \frac{200}{E}\,\mathrm{fm}$（$E$ 以 $\mathrm{MeV}$ 计），可得
+\[
+E \approx \frac{200}{\lambdabar}\,\mathrm{MeV}.
+\]
+\begin{enumerate}
+  \item \textbf{探测中等原子核（$R \approx 5\,\mathrm{fm}$）电荷分布细节：}
+  要求 $\lambdabar < 5\,\mathrm{fm}$（为看清分布细节，一般取 $\lambdabar \lesssim 1\,\mathrm{fm}$）。相应地，电子能量须满足
+  \[
+  E > \frac{200}{5}\,\mathrm{MeV} = 40\,\mathrm{MeV},
+  \]
+  若要求较好分辨率（$\lambdabar \lesssim 1\,\mathrm{fm}$），则需要 \boxed{E \gtrsim 200\,\mathrm{MeV}}（实际实验中通常使用数百 $\mathrm{MeV}$ 的电子束）。
+
+  \item \textbf{探测核子（$R \approx 1\,\mathrm{fm}$）电荷分布细节：}
+  要求 $\lambdabar \ll 1\,\mathrm{fm}$（例如 $\lambdabar \lesssim 0.2\,\mathrm{fm}$）。相应地，电子能量须满足
+  \[
+  E \gg \frac{200}{1}\,\mathrm{MeV} = 200\,\mathrm{MeV},
+  \]
+  通常要求 \boxed{E \gtrsim 1\,\mathrm{GeV}}（数个 $\mathrm{GeV}$ 以上）。
+\end{enumerate}
+\textbf{自洽性检验：}电子静能 $m_e c^2 \approx 0.511\,\mathrm{MeV}$，远小于上述几十 $\mathrm{MeV}$ 至数 $\mathrm{GeV}$ 的能量，因此极端相对论近似 $E \approx pc$ 完全成立。
+\end{solution}
+
+\begin{problem}{练习 1.4.5}{第 1 章\quad 正文练习}
+有人提出，如让宏观粒子的速度不断变慢（$v \to 0$），则 de Broglie 波长将不断变长，因而可以观测到粒子的波动性。你对此有何看法？
+\end{problem}
+\begin{solution}
+这种想法\textbf{在原理上形式正确，但在实验和物理事实上是不可行的}。主要原因如下：
+\begin{enumerate}
+  \item \textbf{所需速度极端微小，无法实现也无法观测：}
+  由 $\lambda = \frac{h}{mv}$，以一个质量 $m = 1\,\mathrm{g} = 10^{-3}\,\mathrm{kg}$ 的宏观物体为例，即使只要求其波长达到可观测的 $\lambda \sim 1\,\mathrm{mm} = 10^{-3}\,\mathrm{m}$，所需速度为
+  \[
+  v = \frac{h}{m\lambda} \approx \frac{6.626 \times 10^{-34}}{10^{-3} \times 10^{-3}}\,\mathrm{m/s} \approx 6.6 \times 10^{-28}\,\mathrm{m/s}.
+  \]
+  以此速度走完一个波长 $\lambda = 1\,\mathrm{mm}$ 需要的时间为
+  \[
+  t = \frac{\lambda}{v} \approx 1.5 \times 10^{24}\,\mathrm{s} \approx 5 \times 10^{16}\,\text{年},
+  \]
+  比宇宙年龄（约 $1.38 \times 10^{10}$ 年）还长数百万倍。因此粒子在实际上等同于静止，根本无法完成干涉或衍射实验。
+
+  \item \textbf{热运动涨落会彻底淹没微小速度：}
+  在温度 $T$ 下，粒子的平均热运动动能约为 $\frac{1}{2}k_B T$（一维）。要使上述 $1\,\mathrm{g}$ 粒子的热速度降到 $v \sim 6.6 \times 10^{-28}\,\mathrm{m/s}$，需要温度
+  \[
+  T \sim \frac{mv^2}{k_B} \approx \frac{10^{-3} \times (6.6 \times 10^{-28})^2}{1.38 \times 10^{-23}}\,\mathrm{K} \approx 3 \times 10^{-35}\,\mathrm{K},
+  \]
+  这在物理上完全不可能达到。
+
+  \item \textbf{环境退相干与测量干扰：}
+  宏观物体含有海量自由度（约 $10^{23}$ 个原子），不可避免地与周围环境（空气分子、热辐射光子等）发生相互作用，极短时间内就会发生退相干（decoherence），使其波动叠加性丧失；同时，若试图通过测量确定其位置，也必将引入比 $mv$ 大得多的动量扰动。
+\end{enumerate}
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 1.1}{第 1 章\quad 课后习题}
+试用量子化条件，求谐振子的能量。谐振子势能 $V(x)$ 取为
+\[
+V(x) = \frac{1}{2}m\omega^2 x^2.
+\]
+提示：
+\[
+\oint p\,\dd x = 2\int_{-a}^{a} \sqrt{2m\left(E - \frac{1}{2}m\omega^2 x^2\right)}\,\dd x, \qquad a = \sqrt{2E / m\omega^2},
+\]
+或设 $x = a\sin\omega t$，$p = m\dot{x} = ma\omega\cos\omega t$，用 $\oint p\,\dd x = nh$，求出 $a = \sqrt{nh / \pi m\omega}$，代入谐振子能量。
+\end{problem}
+\begin{solution}
+谐振子的总能量为
+\[
+E = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2.
+\]
+令经典转折点振幅为 $a = \sqrt{\frac{2E}{m\omega^2}}$，则 $E = \frac{1}{2}m\omega^2 a^2$。在相空间中，谐振子沿椭圆轨道 $\frac{x^2}{a^2} + \frac{p^2}{(ma\omega)^2} = 1$ 做周期运动。
+
+\textbf{方法一（直接积分）：}
+利用参数代换 $x = a\sin\theta$（$\theta \in [-\pi/2, \pi/2]$），则 $\dd x = a\cos\theta\,\dd\theta$，且
+\[
+\sqrt{2m\left(E - \frac{1}{2}m\omega^2 x^2\right)} = m\omega\sqrt{a^2 - x^2} = ma\omega\cos\theta.
+\]
+因此作用量积分为
+\begin{align*}
+\oint p\,\dd x &= 2\int_{-a}^{a} \sqrt{2m\left(E - \frac{1}{2}m\omega^2 x^2\right)}\,\dd x \\
+&= 2\int_{-\pi/2}^{\pi/2} (ma\omega\cos\theta)(a\cos\theta\,\dd\theta) \\
+&= 2ma^2\omega \int_{-\pi/2}^{\pi/2} \cos^2\theta\,\dd\theta = 2ma^2\omega \cdot \frac{\pi}{2} = \pi ma^2\omega.
+\end{align*}
+（也可以直接由相空间椭圆面积 $S = \pi \cdot a \cdot (ma\omega) = \pi ma^2\omega$ 得到。）
+
+由旧量子论的 Bohr--Sommerfeld 量子化条件 $\oint p\,\dd x = nh$（$n = 0,1,2,\cdots$），有
+\[
+\pi ma^2\omega = nh \implies a^2 = \frac{nh}{\pi m\omega} = \frac{2n\hbar}{m\omega}.
+\]
+代入总能量表达式得
+\[
+E_n = \frac{1}{2}m\omega^2 a^2 = \frac{1}{2}m\omega^2 \cdot \frac{2n\hbar}{m\omega} = \boxed{n\hbar\omega = nh\nu}, \qquad n = 0, 1, 2, \cdots.
+\]
+\textbf{方法二（说明）：}若采用习题 1.5 中给出的 WKB 量子化条件 $\oint p\,\dd x = \left(n + \frac{1}{2}\right)h$（$n = 0,1,2,\cdots$），则得到精确的量子力学谐振子能谱 $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$，比旧量子论结果多出零点能 $\frac{1}{2}\hbar\omega$。
+\end{solution}
+
+\begin{problem}{习题 1.2}{第 1 章\quad 课后习题}
+用量子化条件求限制在箱内运动的粒子的能量。箱的长宽高分别为 $a$、$b$ 和 $c$。
+\end{problem}
+\begin{solution}
+设箱内势能 $V(x,y,z) = 0$（$0 < x < a,\; 0 < y < b,\; 0 < z < c$），箱外势能为无穷大。粒子在三个正交方向上的运动相互独立，各分量动量大小 $|p_x|$、$|p_y|$、$|p_z|$ 在两次弹性碰撞之间保持恒定，往返一次的积分路程分别为 $2a$、$2b$、$2c$。
+
+应用量子化条件 $\oint p_i\,\dd q_i = n_i h$（或等效地应用含两个刚性壁的 WKB 条件 $\oint p_i\,\dd q_i = (n_i + 1)h$，$n_i = 0,1,2,\cdots$）：
+\begin{align*}
+\oint p_x\,\dd x &= 2|p_x|a = n_x h \implies |p_x| = \frac{n_x h}{2a}, \\
+\oint p_y\,\dd y &= 2|p_y|b = n_y h \implies |p_y| = \frac{n_y h}{2b}, \\
+\oint p_z\,\dd z &= 2|p_z|c = n_z h \implies |p_z| = \frac{n_z h}{2c},
+\end{align*}
+其中 $n_x, n_y, n_z = 1, 2, 3, \cdots$（若任一 $n_i = 0$，则该方向动量为零，在量子力学中对应的驻波波函数恒为零，不代表物理态）。
+
+因此，粒子的能量允许值为
+\[
+E = \frac{p_x^2 + p_y^2 + p_z^2}{2m} = \boxed{\frac{h^2}{8m}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2}\right) = \frac{\pi^2\hbar^2}{2m}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2}\right)},
+\]
+其中 $n_x, n_y, n_z = 1, 2, 3, \cdots$。
+
+\textbf{检验：}量纲 $[h^2/(ma^2)] = (ML^2T^{-1})^2 / (ML^2) = ML^2T^{-2}$，确为能量量纲；该结果与三维无限深方势阱的精确量子力学能谱完全一致。
+\end{solution}
+
+\begin{problem}{习题 1.3}{第 1 章\quad 课后习题}
+平面转子的转动惯量为 $I$，求它的能量允许值。
+\end{problem}
+\begin{solution}
+平面转子绕固定轴在平面内自由转动，只有一个广义坐标——转角 $\varphi \in [0, 2\pi)$。其拉格朗日量为 $L = \frac{1}{2}I\dot{\varphi}^2$，共轭广义动量即为角动量 $p_\varphi = \frac{\partial L}{\partial\dot{\varphi}} = I\dot{\varphi}$。由于体系不受力矩作用，$p_\varphi$ 是守恒量。
+
+转子每转过一周（$\varphi$ 改变 $2\pi$），应用 Bohr--Sommerfeld 量子化条件：
+\[
+\oint p_\varphi\,\dd\varphi = \int_0^{2\pi} p_\varphi\,\dd\varphi = 2\pi p_\varphi = nh \implies |p_\varphi| = n\hbar, \qquad n = 0, 1, 2, \cdots.
+\]
+平面转子的能量为
+\[
+E = \frac{p_\varphi^2}{2I},
+\]
+将量子化后的角动量代入，得能量允许值为
+\[
+E_n = \boxed{\frac{n^2\hbar^2}{2I}}, \qquad n = 0, 1, 2, \cdots.
+\]
+\textbf{说明：}$n = 0$ 时能级非简并；$n \geqslant 1$ 时 $p_\varphi = \pm n\hbar$（对应逆时针与顺时针转动），故每个能级都是二重简并的。此结果与精确量子力学求解完全一致。
+\end{solution}
+
+\begin{problem}{习题 1.4}{第 1 章\quad 课后习题}
+有一个带电 $q$、质量为 $m$ 的粒子在平面内运动，垂直于平面方向有磁场 $B$。求粒子能量允许值。
+\end{problem}
+\begin{solution}
+设匀强磁场 $\vec{B} = B\vec{e}_z$（$B > 0$），粒子在 $xy$ 平面内运动，受 Lorentz 力 $\vec{F} = q\vec{v}\times\vec{B}$ 作用，做匀速圆周运动（回旋运动）。由牛顿第二定律：
+\[
+|q|vB = \frac{mv^2}{r} \implies r = \frac{mv}{|q|B}, \qquad \omega_c = \frac{v}{r} = \frac{|q|B}{m}.
+\]
+带电粒子在电磁场中的\textbf{正则动量}为 $\vec{P} = m\vec{v} + q\vec{A}$，其中 $\vec{A}$ 为矢势（满足 $\nabla\times\vec{A} = \vec{B}$）。对一个回旋周期，沿粒子实际运动轨迹的闭合环路应用量子化条件 $\oint \vec{P}\cdot\dd\vec{r} = nh$：
+\[
+\oint \vec{P}\cdot\dd\vec{r} = \oint m\vec{v}\cdot\dd\vec{r} + q\oint \vec{A}\cdot\dd\vec{r}.
+\]
+下面分别计算两项（不妨设 $q > 0$，则提供向心力的圆周运动从 $+z$ 方向看为\textbf{顺时针}，即 $\dd\vec{S} = -\pi r^2\vec{e}_z$；$q < 0$ 时结果完全相同）：
+\begin{enumerate}
+  \item 机械动量项：沿运动方向 $\vec{v}\cdot\dd\vec{r} = v\,\dd s > 0$，故
+  \[
+  \oint m\vec{v}\cdot\dd\vec{r} = 2\pi mvr = 2\pi |q| B r^2.
+  \]
+  \item 矢势项：由 Stokes 定理，
+  \[
+  q\oint \vec{A}\cdot\dd\vec{r} = q\iint (\nabla\times\vec{A})\cdot\dd\vec{S} = -|q| B \pi r^2.
+  \]
+\end{enumerate}
+两项相加得
+\[
+\oint \vec{P}\cdot\dd\vec{r} = 2\pi |q| B r^2 - \pi |q| B r^2 = \pi |q| B r^2 = |q|\Phi_B,
+\]
+其中 $\Phi_B = \pi r^2 B$ 为轨道包围的磁通量。由量子化条件 $\oint \vec{P}\cdot\dd\vec{r} = nh$，得轨道磁通量子化关系：
+\[
+\pi |q| B r^2 = nh \implies r^2 = \frac{nh}{\pi |q|B} = \frac{2n\hbar}{|q|B}.
+\]
+因此，粒子的动能（总能量）允许值为
+\[
+E_n = \frac{1}{2}mv^2 = \frac{q^2 B^2 r^2}{2m} = \frac{q^2 B^2}{2m} \cdot \frac{2n\hbar}{|q|B} = \boxed{n\hbar\frac{|q|B}{m} = n\hbar\omega_c}, \qquad n = 0, 1, 2, \cdots.
+\]
+\textbf{注：}磁场中的二维运动可等效为一维谐振子，若改用更精确的 WKB 量子化条件 $\oint \vec{P}\cdot\dd\vec{r} = \left(n + \frac{1}{2}\right)h$，则得到精确的 Landau 能级：
+\[
+E_n = \left(n + \frac{1}{2}\right)\hbar\omega_c, \qquad n = 0, 1, 2, \cdots.
+\]
+\end{solution}
+
+\begin{problem}{习题 1.5}{第 1 章\quad 课后习题}
+用量子力学可以证明（WKB 近似，见本书卷 II 第 2 章），对于下列不同形式的势阱（图 1.11），量子化条件略有不同。
+\begin{enumerate}[label=(\alph*)]
+  \item $\oint p\,\dd x = \left(n + \frac{1}{2}\right)h,\quad n=0,1,2,\cdots,\quad p = \sqrt{2m[E - V(x)]}$；
+  \item $\oint p\,\dd x = \left(n + \frac{3}{4}\right)h,\quad n=0,1,2,\cdots$；
+  \item $\oint p\,\dd x = (n + 1)h,\quad n=0,1,2,\cdots$，或 $\oint p\,\dd x = nh,\quad n=1,2,3,\cdots$。
+\end{enumerate}
+\begin{center}
+\input{figures/chapter1/fig_1_11.tex}
+\par\smallskip{\small 图 1.11}
+\end{center}
+利用上述公式，计算在下列势阱中粒子的能量允许值：
+\begin{enumerate}
+  \item 势阱 $V(x) = g|x|$（见图 1.12）。先进行量纲分析，然后求能量允许值。
+  \item $V(x) = \begin{cases} \infty, & x < 0, \\ e\mathcal{E}x, & x > 0, \end{cases}$ $\mathcal{E}$ 为均匀电场强度，$-e$ 为粒子电荷（见图 1.13）。
+\end{enumerate}
+\begin{center}
+\begin{minipage}[b]{0.45\textwidth}\centering
+\input{figures/chapter1/fig_1_12.tex}
+\par\smallskip{\small 图 1.12}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.45\textwidth}\centering
+\input{figures/chapter1/fig_1_13.tex}
+\par\smallskip{\small 图 1.13}
+\end{minipage}
+\end{center}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{势阱 $V(x) = g|x|$（假设 $g > 0$）：}
+
+  \textbf{量纲分析：}能量量纲为 $[E] = ML^2T^{-2}$，由 $V = g|x|$ 知 $[g] = MLT^{-2}$；此外体系的特征参数还有质量 $[m] = M$ 和普朗克常数 $[\hbar] = ML^2T^{-1}$。设能量特征标度为 $E_0 \propto \hbar^\alpha m^\beta g^\gamma$，则
+  \[
+  [E] = M^{\alpha+\beta+\gamma} L^{2\alpha+\gamma} T^{-\alpha-2\gamma} = M^1 L^2 T^{-2}.
+  \]
+  比较指数得方程组：
+  \[
+  \begin{cases}
+  \alpha + \beta + \gamma = 1, \\
+  2\alpha + \gamma = 2, \\
+  -\alpha - 2\gamma = -2.
+  \end{cases}
+  \]
+  解得 $\alpha = \frac{2}{3}$，$\beta = -\frac{1}{3}$，$\gamma = \frac{2}{3}$。故能量特征标度为
+  \[
+  E_0 \propto \left(\frac{\hbar^2 g^2}{m}\right)^{1/3}.
+  \]
+
+  \textbf{求解能量允许值：}势阱两侧均非刚性壁（两个经典转折点分别为 $x = \pm a$，其中 $a = E/g$），故适用量子化条件 (a)。利用对称性计算作用量积分：
+  \[
+  \oint p\,\dd x = 2\int_{-a}^{a}\sqrt{2m(E - g|x|)}\,\dd x = 4\int_0^{E/g}\sqrt{2m(E - gx)}\,\dd x.
+  \]
+  作变量代换 $u = E - gx$（$\dd x = -\dd u / g$），得
+  \[
+  \oint p\,\dd x = \frac{4\sqrt{2m}}{g}\int_0^E u^{1/2}\,\dd u = \frac{4\sqrt{2m}}{g}\cdot\frac{2}{3}E^{3/2} = \frac{8\sqrt{2m}}{3g}E^{3/2}.
+  \]
+  代入条件 $\oint p\,\dd x = \left(n + \frac{1}{2}\right)h = 2\pi\left(n + \frac{1}{2}\right)\hbar$：
+  \[
+  E_n^{3/2} = \frac{3\pi g\hbar}{4\sqrt{2m}}\left(n + \frac{1}{2}\right),
+  \]
+  从而
+  \[
+  E_n = \boxed{\left[\frac{3\pi}{4}\left(n + \frac{1}{2}\right)\right]^{2/3}\left(\frac{g^2\hbar^2}{2m}\right)^{1/3} = \left[\frac{9\pi^2}{32}\left(n + \frac{1}{2}\right)^2\right]^{1/3}\left(\frac{g^2\hbar^2}{m}\right)^{1/3}}, \qquad n = 0, 1, 2, \cdots.
+  \]
+  可见能量依赖关系完全符合量纲分析结果 $\left(g^2\hbar^2/m\right)^{1/3}$。
+
+  \item \textbf{半无限线性势阱：}
+  假设 $e\mathcal{E} > 0$（否则无束缚态）。在 $x = 0$ 处为刚性壁，在 $x = a = E/(e\mathcal{E})$ 处为常规经典转折点，故适用量子化条件 (b)。作用量积分为
+  \[
+  \oint p\,\dd x = 2\int_0^{E/(e\mathcal{E})}\sqrt{2m(E - e\mathcal{E}x)}\,\dd x.
+  \]
+  同样作代换 $u = E - e\mathcal{E}x$（$\dd x = -\dd u/(e\mathcal{E})$）：
+  \[
+  \oint p\,\dd x = \frac{2\sqrt{2m}}{e\mathcal{E}}\int_0^E u^{1/2}\,\dd u = \frac{4\sqrt{2m}}{3e\mathcal{E}}E^{3/2}.
+  \]
+  代入条件 $\oint p\,\dd x = \left(n + \frac{3}{4}\right)h = 2\pi\left(n + \frac{3}{4}\right)\hbar$：
+  \[
+  E_n^{3/2} = \frac{3\pi e\mathcal{E}\hbar}{2\sqrt{2m}}\left(n + \frac{3}{4}\right),
+  \]
+  从而
+  \[
+  E_n = \boxed{\left[\frac{3\pi}{2}\left(n + \frac{3}{4}\right)\right]^{2/3}\left(\frac{e^2\mathcal{E}^2\hbar^2}{2m}\right)^{1/3} = \left[\frac{9\pi^2}{8}\left(n + \frac{3}{4}\right)^2\right]^{1/3}\left(\frac{e^2\mathcal{E}^2\hbar^2}{m}\right)^{1/3}}, \qquad n = 0, 1, 2, \cdots.
+  \]
+  \textbf{检验：}本势阱的本征态恰对应第 (1) 问中对称势阱 $V(x) = g|x|$（令 $g = e\mathcal{E}$）的奇宇称态（在 $x=0$ 处波函数为零），其量子数为 $n' = 2n+1$。将 $n' + \frac{1}{2} = 2\left(n + \frac{3}{4}\right)$ 代入第 (1) 问结果，恰好完全还原第 (2) 问。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 1.6}{第 1 章\quad 课后习题}
+中心力场 $V(r)$ 中，角动量为 $0$ 的粒子（在经典力学中这是什么图像？）的能量量子化条件为
+\[
+2\int_{0}^{\infty} \sqrt{2m[E - V(r)]}\,\dd r = \left(n + \frac{3}{4}\right)h, \qquad n = 0,1,2,\cdots.
+\]
+设 $V(r) = -\frac{e^2}{r}$（Coulomb 场），求粒子能量允许值。
+\end{problem}
+\begin{solution}
+\textbf{经典力学图像：}角动量 $\vec{L} = \vec{r}\times\vec{p} = 0$ 表示位置矢量 $\vec{r}$ 与动量 $\vec{p}$ 始终平行或反平行，粒子沿一条通过力心（$r = 0$）的直线做一维径向往返运动（对于吸引 Coulomb 场中的束缚态，可视为偏心率趋于 $1$ 的退化椭圆轨道）。
+
+\textbf{能量允许值：}对于束缚态，$E < 0$。经典允许区域由 $E - V(r) = E + \frac{e^2}{r} \geqslant 0$ 确定，即 $0 < r \leqslant r_0$，其中经典转折点为
+\[
+r_0 = \frac{e^2}{|E|} = -\frac{e^2}{E}.
+\]
+（注：题中积分上限写作 $\infty$ 应理解为积分遍及整个经典允许区间 $0 \leqslant r \leqslant r_0$。）
+
+于是径向作用量积分为
+\[
+I = 2\int_0^{r_0}\sqrt{2m\left(-|E| + \frac{e^2}{r}\right)}\,\dd r = 2\sqrt{2m|E|}\int_0^{r_0}\sqrt{\frac{r_0}{r} - 1}\,\dd r.
+\]
+作三角代换 $r = r_0\sin^2\theta$（$\theta \in [0, \pi/2]$），则 $\dd r = 2r_0\sin\theta\cos\theta\,\dd\theta$，且 $\sqrt{\frac{r_0}{r} - 1} = \cot\theta = \frac{\cos\theta}{\sin\theta}$。代入积分得
+\[
+\int_0^{r_0}\sqrt{\frac{r_0}{r} - 1}\,\dd r = 2r_0\int_0^{\pi/2}\cos^2\theta\,\dd\theta = 2r_0\cdot\frac{\pi}{4} = \frac{\pi r_0}{2}.
+\]
+因此
+\[
+I = 2\sqrt{2m|E|}\cdot\frac{\pi}{2}\frac{e^2}{|E|} = \pi e^2\sqrt{\frac{2m}{|E|}}.
+\]
+代入量子化条件 $I = \left(n + \frac{3}{4}\right)h = 2\pi\hbar\left(n + \frac{3}{4}\right)$：
+\[
+\pi e^2\sqrt{\frac{2m}{|E|}} = 2\pi\hbar\left(n + \frac{3}{4}\right) \implies \frac{2m}{|E|} = \frac{4\hbar^2}{e^4}\left(n + \frac{3}{4}\right)^2.
+\]
+解出 $E = -|E|$，得到能量允许值为
+\[
+E_n = \boxed{-\frac{me^4}{2\hbar^2\left(n + \frac{3}{4}\right)^2}}, \qquad n = 0, 1, 2, \cdots.
+\]
+\textbf{注：}Coulomb 场中氢原子 $s$ 态（$l = 0$）的精确量子力学能级为 $E_n = -\frac{me^4}{2\hbar^2(n+1)^2}$（$n = 0,1,2,\cdots$）。两者在大 $n$ 极限下一致；在精确 WKB 径向计算中引入 Langer 修正（将 $l(l+1)$ 换为 $(l+\frac{1}{2})^2$）后，恰可将 $n + \frac{3}{4}$ 修正为 $n + 1$。
+\end{solution}
+
+\begin{problem}{习题 1.7}{第 1 章\quad 课后习题}
+对于高速运动粒子（静质量 $m$），能量及动量由下式给出：
+\[
+E = \frac{mc^2}{\sqrt{1 - v^2/c^2}} \quad (v\text{ 是粒子速度}), \qquad p = \frac{mv}{\sqrt{1 - v^2/c^2}} = \frac{Ev}{c^2}.
+\]
+试根据 Hamilton 量 $H = E = \sqrt{m^2c^4 + p^2c^2}$ 及正则方程来验证这两式。由此求出粒子速度与 de Broglie 波的群速之间关系。计算其相速，并证明相速大于光速 $c$。
+
+提示：利用 $v_i = \frac{\partial H}{\partial p_i}$。
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{验证能量与动量公式：}
+  由 $H = E = \sqrt{m^2c^4 + p^2c^2}$（其中 $p^2 = p_x^2 + p_y^2 + p_z^2$），根据 Hamilton 正则方程：
+  \[
+  v_i = \dot{x}_i = \frac{\partial H}{\partial p_i} = \frac{2p_i c^2}{2\sqrt{m^2c^4 + p^2c^2}} = \frac{p_i c^2}{E}.
+  \]
+  写成矢量形式为 $\vec{v} = \frac{\vec{p}c^2}{E}$，即
+  \[
+  \vec{p} = \frac{E\vec{v}}{c^2}, \qquad p = \frac{Ev}{c^2}.
+  \]
+  将其平方后乘以 $c^2$，得 $p^2 c^2 = E^2 \frac{v^2}{c^2}$。代入 $E^2 = m^2c^4 + p^2c^2$ 中：
+  \[
+  E^2 = m^2c^4 + E^2\frac{v^2}{c^2} \implies E^2\left(1 - \frac{v^2}{c^2}\right) = m^2c^4.
+  \]
+  对正能粒子开方，即得
+  \[
+  \boxed{E = \frac{mc^2}{\sqrt{1 - v^2/c^2}}}.
+  \]
+  再代回 $p = \frac{Ev}{c^2}$，立即得到
+  \[
+  \boxed{p = \frac{mv}{\sqrt{1 - v^2/c^2}} = \frac{Ev}{c^2}}.
+  \]
+
+  \item \textbf{粒子速度与 de Broglie 波群速的关系：}
+  由 Einstein--de Broglie 关系 $E = \hbar\omega$、$p = \hbar k$，色散关系为 $\omega(k) = \frac{1}{\hbar}\sqrt{m^2c^4 + \hbar^2 k^2 c^2}$。de Broglie 波的群速为
+  \[
+  v_g = \frac{\dd\omega}{\dd k} = \frac{\dd E}{\dd p} = \frac{pc^2}{\sqrt{m^2c^4 + p^2c^2}} = \frac{pc^2}{E} = v.
+  \]
+  可见，de Broglie 波的群速\textbf{严格等于粒子的运动速度}：\boxed{v_g = v}。
+
+  \item \textbf{相速的计算与证明 $v_p > c$：}
+  de Broglie 波的相速为
+  \[
+  v_p = \frac{\omega}{k} = \frac{E}{p} = \frac{E}{Ev/c^2} = \boxed{\frac{c^2}{v}}.
+  \]
+  由此可见 $v_g v_p = c^2$。对于有静质量（$m > 0$）的粒子，由 $E = \frac{mc^2}{\sqrt{1-v^2/c^2}}$ 为有限实数可知其速度严格小于光速，即 $0 < v < c$。因此
+  \[
+  v_p = \frac{c^2}{v} > \frac{c^2}{c} = c,
+  \]
+  即相速严格大于光速 $c$。
+
+  \textbf{注：}相速 $v_p$ 只表示等相位面的移动速度，并不传递能量或信息（能量与信息的传播速度是群速 $v_g = v < c$），故不违背相对论因果律。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 1.8}{第 1 章\quad 课后习题}
+按照特殊相对论，粒子能量、动量和质量的关系式 $E^2 = p^2c^2 + m^2c^4$，求：
+\begin{enumerate}
+  \item 非相对论近似下的能量展开式；
+  \item 在极高速情况下（高能物理实验中经常碰到）能量的近似展开，并讨论无静质量（$m=0$）粒子（例如光子）的情形。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+对正能粒子，有 $E = \sqrt{p^2c^2 + m^2c^4}$。利用二项式展开
+\[
+(1 + \varepsilon)^{1/2} = 1 + \frac{1}{2}\varepsilon - \frac{1}{8}\varepsilon^2 + \frac{1}{16}\varepsilon^3 - \cdots \qquad (|\varepsilon| < 1).
+\]
+\begin{enumerate}
+  \item \textbf{非相对论近似（$v \ll c$，即 $p \ll mc$）：}
+  提取 $mc^2$ 并令 $\varepsilon = \frac{p^2}{m^2c^2} \ll 1$：
+  \begin{align*}
+  E &= mc^2\left(1 + \frac{p^2}{m^2c^2}\right)^{1/2} \\
+    &= mc^2\left(1 + \frac{1}{2}\frac{p^2}{m^2c^2} - \frac{1}{8}\frac{p^4}{m^4c^4} + \cdots\right) \\
+    &= \boxed{mc^2 + \frac{p^2}{2m} - \frac{p^4}{8m^3c^2} + \cdots}.
+  \end{align*}
+  第一项 $mc^2$ 为静能；第二项 $\frac{p^2}{2m}$ 即经典非相对论动能；第三项 $-\frac{p^4}{8m^3c^2}$ 为最低阶相对论动能修正项。
+
+  \item \textbf{极高速（极端相对论）近似（$v \to c$，即 $p \gg mc$）：}
+  提取 $pc$ 并令 $\varepsilon = \frac{m^2c^2}{p^2} \ll 1$：
+  \begin{align*}
+  E &= pc\left(1 + \frac{m^2c^2}{p^2}\right)^{1/2} \\
+    &= pc\left(1 + \frac{1}{2}\frac{m^2c^2}{p^2} - \frac{1}{8}\frac{m^4c^4}{p^4} + \cdots\right) \\
+    &= \boxed{pc + \frac{m^2c^3}{2p} - \frac{m^4c^5}{8p^3} + \cdots}.
+  \end{align*}
+  \textbf{无静质量粒子（$m = 0$，例如光子）：}
+  当 $m = 0$ 时，展开式中所有含 $m$ 的高阶项全部严格为零，能量与动量的关系精确化为
+  \[
+  \boxed{E = pc}.
+  \]
+  此时粒子的运动速度（群速）与相速相等，恒等于真空光速：$v = \frac{\dd E}{\dd p} = c$，且 $v_p = \frac{E}{p} = c$。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{习题 1.9}{第 1 章\quad 课后习题}
+\begin{enumerate}
+  \item 试用 Fermat 最短光程原理导出光的折射定律：$n_1\sin\alpha_1 = n_2\sin\alpha_2$（见图 1.14）。
+  \item 光的波动说的拥护者曾经向光的微粒论者提出下列非难：如认为光是“粒子”，则其运动遵守最小作用原理，$\delta\int p\,\dd l = 0$。若认为 $p=mv$，则 $\delta\int v\,\dd l = 0$，$p$ 指粒子“动量”，$v$ 指粒子“速度”。这样将导出下列折射定律：$n_1\sin\alpha_2 = n_2\sin\alpha_1$，这明显违反实验事实。即使考虑相对论效应，对于自由粒子，$p = Ev/c^2$ 仍然成立，$E$ 是粒子能量，从一种介质到另一种介质，$E$ 不改变。因此，仍然得到 $\delta\int v\,\dd l = 0$。矛盾依然存在。你怎样解决这矛盾？
+\end{enumerate}
+\begin{center}
+\input{figures/chapter1/fig_1_14.tex}
+\par\smallskip{\small 图 1.14}
+\end{center}
+\end{problem}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{由 Fermat 原理导出折射定律：}
+  如题图 1.14 所示，取介质分界面为 $x$ 轴（$y = 0$），设光线从介质 1（折射率 $n_1$）中的定点 $A(0, y_1)$（$y_1 > 0$）出发，经界面上的点 $P(x, 0)$ 折射后到达介质 2（折射率 $n_2$）中的定点 $B(L, -y_2)$（$y_2 > 0$）。在同种均匀介质中光程最短的路径为直线段，因此总光程为
+  \[
+  \mathcal{L}(x) = n_1\sqrt{x^2 + y_1^2} + n_2\sqrt{(L - x)^2 + y_2^2}.
+  \]
+  由 Fermat 原理 $\delta\int n\,\dd l = 0$，即 $\frac{\dd\mathcal{L}}{\dd x} = 0$：
+  \[
+  n_1\frac{x}{\sqrt{x^2 + y_1^2}} - n_2\frac{L - x}{\sqrt{(L - x)^2 + y_2^2}} = 0.
+  \]
+  注意到 $\frac{x}{\sqrt{x^2 + y_1^2}} = \sin\alpha_1$，$\frac{L - x}{\sqrt{(L - x)^2 + y_2^2}} = \sin\alpha_2$，于是即得折射定律：
+  \[
+  \boxed{n_1\sin\alpha_1 = n_2\sin\alpha_2}.
+  \]
+  （易验证 $\frac{\dd^2\mathcal{L}}{\dd x^2} = \frac{n_1 y_1^2}{(x^2+y_1^2)^{3/2}} + \frac{n_2 y_2^2}{[(L-x)^2+y_2^2]^{3/2}} > 0$，确实为极小值。）
+
+  \item \textbf{矛盾的解决：}
+  上述矛盾的根源在于\textbf{混淆了波的相速 $v_p$ 与粒子的运动速度（群速）$v_g$}，并错误地将经典力学公式 $p = mv$（或真空自由粒子公式 $p = Ev_g/c^2$）直接套用于介质中光波的相速 $v_p = c/n$。
+
+  具体分析如下：
+  \begin{itemize}
+    \item 光波在折射率为 $n$ 的介质中，\textbf{相速}为 $v_p = \frac{c}{n}$，波长为 $\lambda = \frac{\lambda_0}{n}$，波数为 $k = \frac{2\pi}{\lambda} = n\frac{2\pi}{\lambda_0} = n\frac{\omega}{c}$。
+    \item 根据量子力学的波粒二象性（de Broglie 关系），光在介质中的动量大小由波数决定，为
+    \[
+    p = \hbar k = \frac{h}{\lambda} = n\frac{h\nu}{c} = \frac{nE}{c} = \frac{E}{v_p}.
+    \]
+    \item 若从相对论自由粒子关系 $p = \frac{Ev_g}{c^2}$ 出发，再利用习题 1.7 中已证明的相速与群速关系 $v_g v_p = c^2$（即 $v_g = c^2/v_p$），同样得到
+    \[
+    p = \frac{E}{c^2}\cdot\frac{c^2}{v_p} = \frac{E}{v_p} = \frac{nE}{c}.
+    \]
+  \end{itemize}
+  可见，在光从介质 1 射入介质 2 时，能量 $E = h\nu$ 守恒，动量 $p$ 并非正比于相速 $v_p = c/n$，而是\textbf{反比于相速 $v_p$，即正比于折射率 $n$}！
+
+  因此，最小作用原理给出的恰为
+  \[
+  \delta\int p\,\dd l = \frac{E}{c}\delta\int n\,\dd l = 0,
+  \]
+  这与 Fermat 最短光程原理完全等价，从而导出正确的折射定律 $n_1\sin\alpha_1 = n_2\sin\alpha_2$，矛盾迎刃而解。
+\end{enumerate}
+\end{solution}

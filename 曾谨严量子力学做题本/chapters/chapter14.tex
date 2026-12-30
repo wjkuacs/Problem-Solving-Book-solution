@@ -1,0 +1,1107 @@
+\bookchapter{14}{其他近似方法}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 14.1.1}{第 14 章\quad 正文练习}
+设体系的 Hamilton 量为 $H$，$\phi$ 为基态的试探波函数（已归一化）。令 $K_n = \bra{\phi}H^n\ket{\phi}\ (n=1,2,\cdots)$，$E_0$ 为体系的基态能量，证明：
+\[
+K_1 - \sqrt{K_2 - K_1^2} \leqslant E_0 \leqslant K_1.
+\]
+\end{problem}
+\begin{solution}
+\textbf{上界证明}（Rayleigh--Ritz 变分原理）：设 $H$ 的完整正交归一能量本征态为 $\{\ket{\psi_m}\}$，对应本征值满足 $E_0 \leqslant E_1 \leqslant E_2 \leqslant \cdots$（连续谱部分以积分理解）。将归一化的试探波函数 $\ket{\phi}$ 展开为
+\[
+\ket{\phi} = \sum_m c_m \ket{\psi_m}, \qquad \sum_m |c_m|^2 = 1.
+\]
+于是
+\[
+K_1 = \bra{\phi}H\ket{\phi} = \sum_m |c_m|^2 E_m \geqslant E_0 \sum_m |c_m|^2 = E_0,
+\]
+即得右侧不等式 $E_0 \leqslant K_1$。
+
+\textbf{下界证明}：考察非负量
+\[
+K_2 - K_1^2 = \bra{\phi}(H - K_1)^2\ket{\phi} = \sum_m |c_m|^2 (E_m - K_1)^2 \geqslant 0.
+\]
+注意，对所有 $m$，由于 $E_m \geqslant E_0$，并不一定有 $|E_m - K_1| \geqslant |E_0 - K_1|$。为了得到正确的下界，利用 Temple/Weinstein 不等式的思想，对任意实数 $\lambda$，恒有
+\[
+\bra{\phi}(H - \lambda)^2\ket{\phi} = \sum_m |c_m|^2 (E_m - \lambda)^2 \geqslant \min_m (E_m - \lambda)^2 \sum_m |c_m|^2 = \min_m (E_m - \lambda)^2.
+\]
+取 $\lambda = K_1$，则上式给出
+\[
+K_2 - K_1^2 \geqslant \min_m (E_m - K_1)^2.
+\]
+也就是说，在 $H$ 的谱 $\{E_m\}$ 中，至少存在一个本征值 $E_k$ 满足
+\[
+|E_k - K_1| \leqslant \sqrt{K_2 - K_1^2},
+\]
+即
+\[
+K_1 - \sqrt{K_2 - K_1^2} \leqslant E_k \leqslant K_1 + \sqrt{K_2 - K_1^2}.
+\]
+因为 $E_0$ 是体系的\textbf{最低}能量本征值，必有 $E_0 \leqslant E_k$。然而，若 $E_k > E_0$，则不能仅由 $K_1 - \sqrt{K_2 - K_1^2} \leqslant E_k$ 直接推出 $K_1 - \sqrt{K_2 - K_1^2} \leqslant E_0$。事实上，下面的反例说明该下界对任意试探态并不无条件成立：
+
+\textbf{反例检验}：设体系有三个能级 $E_0 = 0$、$E_1 = 10$、$E_2 = 10.1$，取试探态 $\ket{\phi} = \frac{1}{\sqrt{2}}(\ket{\psi_1} + \ket{\psi_2})$。则
+\[
+K_1 = 10.05, \qquad K_2 - K_1^2 = 0.0025, \qquad \sqrt{K_2 - K_1^2} = 0.05,
+\]
+于是 $K_1 - \sqrt{K_2 - K_1^2} = 10.00 > E_0 = 0$！
+
+\textbf{正确结论的补充条件}：上述 Weinstein 下界不等式
+\[
+\boxed{K_1 - \sqrt{K_2 - K_1^2} \leqslant E_0 \leqslant K_1}
+\]
+仅在已知 $K_1 < \frac{E_0 + E_1}{2}$（即试探态足够接近基态，使得 $E_0$ 是与 $K_1$ 距离最近的本征值）时才保证严格成立。在该条件下，对所有 $m \geqslant 1$ 均有
+\[
+|E_m - K_1| \geqslant E_1 - K_1 > K_1 - E_0 = |E_0 - K_1|,
+\]
+从而 $\min_m (E_m - K_1)^2 = (E_0 - K_1)^2$。代入
+\[
+K_2 - K_1^2 = \sum_m |c_m|^2 (E_m - K_1)^2 \geqslant (E_0 - K_1)^2,
+\]
+开方即得
+\[
+K_1 - E_0 \leqslant \sqrt{K_2 - K_1^2} \implies K_1 - \sqrt{K_2 - K_1^2} \leqslant E_0.
+\]
+合并上界即证得
+\[
+\boxed{K_1 - \sqrt{K_2 - K_1^2} \leqslant E_0 \leqslant K_1.}
+\]
+
+\textbf{注}：原书习题未显式写出前提条件 $K_1 < (E_0 + E_1)/2$（或要求 $\ket{\phi}$ 为基态的足够好的近似）。若无此前提，Weinstein 不等式一般只能保证区间 $\bigl[K_1 - \sqrt{K_2 - K_1^2},\, K_1 + \sqrt{K_2 - K_1^2}\bigr]$ 内至少包含 $H$ 的\textbf{某个}能级（不一定是 $E_0$）。若要得到对 $E_0$ 始终成立的下界，需用 Temple 不等式：当 $K_1 < E_1$ 时，
+\[
+E_0 \geqslant K_1 - \frac{K_2 - K_1^2}{E_1 - K_1}.
+\]
+\end{solution}
+
+\begin{problem}{例 14.1.1}{第 14 章\quad 正文例题}
+设荷电多粒子体系处于定态，证明体系的动能平均值 $\overline{T}$ 和 Coulomb 相互作用的平均值 $\overline{V}$ 满足下列关系（位力定理）：
+\[
+2\overline{T} + \overline{V} = 0.
+\]
+\end{problem}
+\begin{solution}
+设体系由 $N$ 个荷电粒子组成，第 $i$ 个粒子的质量为 $m_i$、电荷为 $q_i$、位矢为 $\vec{r}_i$、动量为 $\vec{p}_i$。体系的 Hamilton 量为
+\[
+H = T + V,
+\]
+其中动能算符与 Coulomb 相互作用势能算符分别为
+\[
+T = \sum_{i=1}^N \frac{\vec{p}_i^2}{2m_i}, \qquad V = \sum_{1 \leqslant i < j \leqslant N} \frac{q_i q_j}{|\vec{r}_i - \vec{r}_j|}
+\]
+（采用 Gaussian 单位制；若用 SI 制，只需乘以常数 $\frac{1}{4\pi\varepsilon_0}$，不改变齐次性）。
+
+\textbf{方法一（标度变换变分法）}：设体系处于归一化的束缚定态 $\psi(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N)$。引入标度参数 $\alpha > 0$，构造归一化的试探波函数族
+\[
+\psi_\alpha(\vec{r}_1,\vec{r}_2,\cdots,\vec{r}_N) = \alpha^{3N/2}\,\psi(\alpha\vec{r}_1,\alpha\vec{r}_2,\cdots,\alpha\vec{r}_N).
+\]
+验证归一化：令 $\vec{r}_i' = \alpha\vec{r}_i$，则 $\dd^3 r_i' = \alpha^3 \dd^3 r_i$，故
+\[
+\int |\psi_\alpha|^2 \prod_{i=1}^N \dd^3 r_i = \int |\psi(\vec{r}_1',\cdots,\vec{r}_N')|^2 \prod_{i=1}^N \dd^3 r_i' = 1.
+\]
+计算 $T$ 和 $V$ 在 $\psi_\alpha$ 中的平均值：由于 $\nabla_i = \alpha\nabla_i'$，而 $V$ 是坐标的 $-1$ 次齐次函数（即 $V(\vec{r}_i'/\alpha) = \alpha V(\vec{r}_i')$），有
+\begin{align*}
+\overline{T}(\alpha) &= \bra{\psi_\alpha}T\ket{\psi_\alpha} = \alpha^2 \bra{\psi}T\ket{\psi} = \alpha^2 \overline{T}, \\
+\overline{V}(\alpha) &= \bra{\psi_\alpha}V\ket{\psi_\alpha} = \alpha \bra{\psi}V\ket{\psi} = \alpha \overline{V}.
+\end{align*}
+因此总能量期望值为
+\[
+E(\alpha) = \bra{\psi_\alpha}H\ket{\psi_\alpha} = \alpha^2 \overline{T} + \alpha \overline{V}.
+\]
+因为 $\psi$ 是 $H$ 的真实定态（本征态），它对应于 $\alpha = 1$，由变分原理（能量泛函在真实本征态处取驻值），必有
+\[
+\left.\frac{\dd E(\alpha)}{\dd\alpha}\right|_{\alpha=1} = 0.
+\]
+求导得 $2\alpha \overline{T} + \overline{V}\big|_{\alpha=1} = 0$，即
+\[
+\boxed{2\overline{T} + \overline{V} = 0.}
+\]
+
+\textbf{方法二（位力算符对易子法）}：定义位力算符 $G = \sum_{i=1}^N \vec{r}_i \cdot \vec{p}_i$。对任意束缚定态 $\ket{\psi}$（满足 $H\ket{\psi} = E\ket{\psi}$），恒有
+\[
+\bra{\psi}[G, H]\ket{\psi} = \bra{\psi}GH - HG\ket{\psi} = E\bra{\psi}G\ket{\psi} - E\bra{\psi}G\ket{\psi} = 0.
+\]
+另一方面，利用正则对易关系 $[x_{i\alpha}, p_{j\beta}] = \mathrm{i}\hbar\delta_{ij}\delta_{\alpha\beta}$，计算得
+\begin{align*}
+[G, T] &= \sum_{i,j} [\vec{r}_i \cdot \vec{p}_i, \frac{\vec{p}_j^2}{2m_j}] = \mathrm{i}\hbar \sum_{i=1}^N \frac{\vec{p}_i^2}{m_i} = 2\mathrm{i}\hbar T, \\
+[G, V] &= \sum_{i=1}^N \vec{r}_i \cdot [\vec{p}_i, V] = -\mathrm{i}\hbar \sum_{i=1}^N \vec{r}_i \cdot \nabla_i V.
+\end{align*}
+由欧拉齐次函数定理，$V$ 为 $-1$ 次齐次函数，满足 $\sum_{i=1}^N \vec{r}_i \cdot \nabla_i V = -V$，故 $[G, V] = \mathrm{i}\hbar V$。因此
+\[
+0 = \bra{\psi}[G, H]\ket{\psi} = \mathrm{i}\hbar\,(2\overline{T} + \overline{V}) \implies \boxed{2\overline{T} + \overline{V} = 0.}
+\]
+
+\textbf{物理核查}：对于氢原子（$N=2$，相对运动），基态有 $\overline{T} = -\frac{\mu e^4}{2\hbar^2} \cdot (-1) = 13.6\,\mathrm{eV}$，$\overline{V} = -27.2\,\mathrm{eV}$，$2\overline{T} + \overline{V} = 0$，且总能量 $E = \overline{T} + \overline{V} = -\overline{T} = \frac{1}{2}\overline{V} < 0$。
+\end{solution}
+
+\begin{problem}{例 14.1.2}{第 14 章\quad 正文例题}
+对于类氦离子（核电荷 $+Ze$，两个电子），取基态试探波函数为
+\[
+\Phi(\vec{r}_1,\vec{r}_2,\lambda) = \frac{\lambda^3}{\pi}\exp[-\lambda(r_1+r_2)],
+\]
+其中 $\lambda = Z - \sigma$ 为变分参数（$\sigma$ 刻画屏蔽效应）。试用变分法求最优的 $\lambda$、基态能量以及电离能。
+\end{problem}
+\begin{solution}
+采用原子单位制（$\hbar = m_e = e = 1$，能量单位为 $1\,\mathrm{Hartree} = \frac{m_e e^4}{\hbar^2} = 27.211\,\mathrm{eV}$，长度单位为 Bohr 半径 $a_0 = \frac{\hbar^2}{m_e e^2}$）。类氦离子的 Hamilton 量为
+\[
+H = \left(-\frac{1}{2}\nabla_1^2 - \frac{Z}{r_1}\right) + \left(-\frac{1}{2}\nabla_2^2 - \frac{Z}{r_2}\right) + \frac{1}{r_{12}}.
+\]
+试探波函数可分解为两个有效核电荷为 $\lambda$ 的类氢 $1\mathrm{s}$ 波函数之积：
+\[
+\Phi(\vec{r}_1,\vec{r}_2,\lambda) = \phi_\lambda(\vec{r}_1)\phi_\lambda(\vec{r}_2), \qquad \phi_\lambda(\vec{r}) = \sqrt{\frac{\lambda^3}{\pi}}\,\mathrm{e}^{-\lambda r},
+\]
+显然已归一化。由于 $\phi_\lambda(\vec{r})$ 满足
+\[
+\left(-\frac{1}{2}\nabla^2 - \frac{\lambda}{r}\right)\phi_\lambda(\vec{r}) = -\frac{\lambda^2}{2}\phi_\lambda(\vec{r}),
+\]
+将 $H$ 改写为
+\[
+H = \left(-\frac{1}{2}\nabla_1^2 - \frac{\lambda}{r_1}\right) + \left(-\frac{1}{2}\nabla_2^2 - \frac{\lambda}{r_2}\right) - (Z - \lambda)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) + \frac{1}{r_{12}}.
+\]
+利用已知的类氢 $1\mathrm{s}$ 态积分平均值：
+\[
+\bra{\phi_\lambda}\frac{1}{r}\ket{\phi_\lambda} = \lambda,
+\]
+以及电子--电子排斥能积分（可通过多极展开 $\frac{1}{r_{12}} = \sum_{l=0}^\infty \frac{r_<^l}{r_>^{l+1}} P_l(\cos\theta_{12})$，仅 $l=0$ 项对球对称态有贡献）：
+\begin{align*}
+\bra{\Phi}\frac{1}{r_{12}}\ket{\Phi} &= \frac{\lambda^6}{\pi^2} \cdot (4\pi)^2 \int_0^\infty r_1^2 \mathrm{e}^{-2\lambda r_1}\,\dd r_1 \left[\frac{1}{r_1}\int_0^{r_1} r_2^2 \mathrm{e}^{-2\lambda r_2}\,\dd r_2 + \int_{r_1}^\infty r_2 \mathrm{e}^{-2\lambda r_2}\,\dd r_2\right] \\
+&= 16\lambda^6 \cdot \frac{1}{(2\lambda)^5} \int_0^\infty x^2 \mathrm{e}^{-x} \left[\frac{1}{x}\bigl(2 - \mathrm{e}^{-x}(x^2 + 2x + 2)\bigr) + \mathrm{e}^{-x}(x + 1)\right]\dd x \\
+&= \frac{\lambda}{2} \int_0^\infty \left[2x\mathrm{e}^{-x} - (x^2 + 2x)\mathrm{e}^{-2x}\right]\dd x \\
+&= \frac{\lambda}{2}\left(2 - \frac{2}{8} - \frac{2}{4}\right) = \frac{\lambda}{2}\cdot\frac{5}{4} = \frac{5}{8}\lambda.
+\end{align*}
+
+于是能量泛函为
+\begin{align*}
+E(\lambda) &= \bra{\Phi}H\ket{\Phi} = -\frac{\lambda^2}{2} - \frac{\lambda^2}{2} - 2(Z - \lambda)\lambda + \frac{5}{8}\lambda \\
+&= \lambda^2 - 2\left(Z - \frac{5}{16}\right)\lambda.
+\end{align*}
+对 $\lambda$ 求驻值：
+\[
+\frac{\dd E}{\dd\lambda} = 2\lambda - 2\left(Z - \frac{5}{16}\right) = 0 \implies \boxed{\lambda_{\text{opt}} = Z - \frac{5}{16}}
+\]
+（屏蔽常数 $\sigma = \frac{5}{16} = 0.3125$），且 $\frac{\dd^2 E}{\dd\lambda^2} = 2 > 0$，确为极小值。
+
+将 $\lambda_{\text{opt}}$ 代回得类氦离子的基态能量上限：
+\[
+\boxed{E_0 \leqslant E(\lambda_{\text{opt}}) = -\left(Z - \frac{5}{16}\right)^2\,\mathrm{Hartree} = -\left(Z - \frac{5}{16}\right)^2 \frac{m_e e^4}{\hbar^2}.}
+\]
+单电离能 $I$ 为去掉一个电子后剩余类氢离子（核电荷 $Z$，基态能量 $E_0^{(+)} = -\frac{Z^2}{2}$）与中性/初始类氦离子基态能量之差：
+\[
+I = E_0^{(+)} - E_0 \approx -\frac{Z^2}{2} + \left(Z - \frac{5}{16}\right)^2 = \boxed{\left(\frac{Z^2}{2} - \frac{5}{8}Z + \frac{25}{256}\right)\frac{m_e e^4}{\hbar^2}.}
+\]
+\textbf{数值核查}：对氦原子（$Z = 2$）：
+- 变分基态能量 $E_0 \leqslant -(2 - 5/16)^2 = -(27/16)^2 \approx -2.8477\,\mathrm{Hartree} = -77.49\,\mathrm{eV}$（实验值 $-79.00\,\mathrm{eV}$，误差约 $1.9\%$）。
+- 单电离能 $I = (2 - 1.25 + 0.0977)\times 27.211 \approx 23.07\,\mathrm{eV}$（实验值 $24.59\,\mathrm{eV}$）。
+\end{solution}
+
+\begin{problem}{练习 14.1.2}{第 14 章\quad 正文练习}
+证明在 Hartree 方法中，体系的总能量为
+\[
+H = \sum_{i}\varepsilon_i - \frac{1}{2}\sum_{i\neq j}\iint \dd^3 x_i\,\dd^3 x_j\,\frac{|\phi_{k_i}(\vec{r}_i)|^2|\phi_{k_j}(\vec{r}_j)|^2}{r_{ij}} \neq \sum_{i}\varepsilon_i,
+\]
+并说明上式的物理意义。
+\end{problem}
+\begin{solution}
+在 Hartree 自洽场方法中（采用原子单位制 $\hbar = m_e = e = 1$），设 $N$ 电子体系（核电荷 $+Z$）的总 Hamilton 量为
+\[
+H_{\text{tot}} = \sum_{i=1}^N h_i + \frac{1}{2}\sum_{i\neq j} \frac{1}{r_{ij}}, \qquad h_i = -\frac{1}{2}\nabla_i^2 - \frac{Z}{r_i}.
+\]
+取可分离乘积形式的试探波函数（忽略反对称性，仅作为 Hartree 近似）：
+\[
+\Phi(\vec{r}_1,\cdots,\vec{r}_N) = \prod_{i=1}^N \phi_{k_i}(\vec{r}_i),
+\]
+其中每个单粒子波函数均已归一化 $\int \dd^3 r\,|\phi_{k_i}(\vec{r})|^2 = 1$。体系总能量期望值（题中记为 $H$）为
+\[
+\overline{H} = \bra{\Phi}H_{\text{tot}}\ket{\Phi} = \sum_{i=1}^N \int \dd^3 r_i\,\phi_{k_i}^*(\vec{r}_i) h_i \phi_{k_i}(\vec{r}_i) + \frac{1}{2}\sum_{i\neq j} J_{ij},
+\]
+其中直接 Coulomb 积分定义为
+\[
+J_{ij} = \iint \dd^3 r_i\,\dd^3 r_j\,\frac{|\phi_{k_i}(\vec{r}_i)|^2 |\phi_{k_j}(\vec{r}_j)|^2}{r_{ij}} = J_{ji}.
+\]
+另一方面，对 $\overline{H}$ 关于 $\phi_{k_i}^*(\vec{r}_i)$ 在归一化约束下做变分，得到第 $i$ 个电子满足的 Hartree 方程：
+\[
+\left[h_i + \sum_{j(\neq i)} \int \dd^3 r_j\,\frac{|\phi_{k_j}(\vec{r}_j)|^2}{r_{ij}}\right]\phi_{k_i}(\vec{r}_i) = \varepsilon_i \phi_{k_i}(\vec{r}_i).
+\]
+用 $\phi_{k_i}^*(\vec{r}_i)$ 左乘上式并对 $\vec{r}_i$ 积分，得到第 $i$ 个电子的单粒子轨道能量本征值：
+\[
+\varepsilon_i = \int \dd^3 r_i\,\phi_{k_i}^*(\vec{r}_i) h_i \phi_{k_i}(\vec{r}_i) + \sum_{j(\neq i)} J_{ij}.
+\]
+对所有 $i = 1, 2, \cdots, N$ 求和：
+\[
+\sum_{i=1}^N \varepsilon_i = \sum_{i=1}^N \int \dd^3 r_i\,\phi_{k_i}^*(\vec{r}_i) h_i \phi_{k_i}(\vec{r}_i) + \sum_{i\neq j} J_{ij}.
+\]
+与体系总能量 $\overline{H}$ 的表达式比较，可得
+\[
+\sum_{i=1}^N \varepsilon_i - \overline{H} = \frac{1}{2}\sum_{i\neq j} J_{ij},
+\]
+即
+\[
+\boxed{\overline{H} = \sum_{i=1}^N \varepsilon_i - \frac{1}{2}\sum_{i\neq j} \iint \dd^3 r_i\,\dd^3 r_j\,\frac{|\phi_{k_i}(\vec{r}_i)|^2 |\phi_{k_j}(\vec{r}_j)|^2}{r_{ij}} \neq \sum_{i=1}^N \varepsilon_i.}
+\]
+
+\textbf{物理意义}：每个单粒子能级 $\varepsilon_i$ 都包含了第 $i$ 个电子与\textbf{其余所有} $(N-1)$ 个电子之间的平均 Coulomb 排斥能 $\sum_{j\neq i} J_{ij}$。因此，将所有 $\varepsilon_i$ 直接相加时，每一对电子 $(i, j)$ 之间的相互作用能 $J_{ij}$ 都被\textbf{重复计算了两次}（在 $\varepsilon_i$ 中算了一次，在 $\varepsilon_j$ 中又算了一次）。为了得到正确的体系总能量，必须减去重复计算的这部分电子--电子排斥能 $\frac{1}{2}\sum_{i\neq j} J_{ij}$。
+\end{solution}
+
+\begin{problem}{练习 14.2.1}{第 14 章\quad 正文练习}
+由两个全同原子核组成的分子，如原子核自旋为 $s$，则转动光谱中的明线与暗线的强度比为 $(s+1)/s$，试证明之。
+\end{problem}
+\begin{solution}
+考虑由两个全同原子核组成的双原子分子（同核双原子分子）。设原子核自旋量子数为 $s$，则每个核有 $2s + 1$ 个自旋取向，两个核组成的总核自旋态空间维数为 $(2s + 1)^2$。
+
+总核自旋量子数 $S$ 可取 $0, 1, 2, \cdots, 2s$。考察交换两个全同原子核时自旋波函数的对称性：
+- 对最大的 $S = 2s$，态 $\ket{S=2s, M_S=2s} = \ket{s,s}_1\ket{s,s}_2$ 在交换下是\textbf{对称}的。
+- 随 $S$ 每减小 $1$，对称性交替变化：当 $2s - S$ 为偶数时自旋态对称，当 $2s - S$ 为奇数时自旋态反对称。
+
+直接按单粒子自旋态基底计数更为简明：设 $\ket{m_1}\ket{m_2}$ 为两核自旋直积基，其中 $m_1, m_2 \in \{-s, -s+1, \cdots, s\}$。
+- 当 $m_1 = m_2$ 时，可构造 $2s + 1$ 个对称态 $\ket{m}\ket{m}$；
+- 当 $m_1 \neq m_2$ 时，共有 $\frac{1}{2}(2s+1)(2s) = s(2s+1)$ 对无序组合 $\{m_1, m_2\}$，每一对可线性组合成一个对称态 $\frac{1}{\sqrt{2}}(\ket{m_1}\ket{m_2} + \ket{m_2}\ket{m_1})$ 和一个反对称态 $\frac{1}{\sqrt{2}}(\ket{m_1}\ket{m_2} - \ket{m_2}\ket{m_1})$。
+
+因此，核自旋对称态与反对称态的统计权重（简并度）分别为：
+\begin{align*}
+g_{\text{sym}} &= (2s + 1) + s(2s + 1) = (s + 1)(2s + 1), \\
+g_{\text{antisym}} &= s(2s + 1).
+\end{align*}
+（验证：$g_{\text{sym}} + g_{\text{antisym}} = (2s+1)^2$。）
+
+双原子分子的总波函数近似为电子、振动、转动和核自旋波函数的乘积：
+\[
+\Psi = \psi_{\text{el}}\,\psi_{\text{vib}}\,\psi_{\text{rot}}\,\chi_{\text{nuc}}.
+\]
+交换两个全同原子核时：
+- 核间距离不变，$\psi_{\text{vib}}$ 总是对称的；
+- 转动波函数为球谐函数 $Y_{lm}(\theta,\varphi)$，交换两核相当于空间反演 $(\theta,\varphi) \to (\pi-\theta, \varphi+\pi)$，故 $\psi_{\text{rot}}$ 乘以 $(-1)^l$（$l$ 为偶数对称，$l$ 为奇数反对称）；
+- 根据全同粒子的交换对称性要求：
+  - 若核为\textbf{玻色子}（$s$ 为整数），总波函数必须\textbf{对称}；
+  - 若核为\textbf{费米子}（$s$ 为半整数），总波函数必须\textbf{反对称}。
+
+无论核是玻色子还是费米子（以及无论 $\psi_{\text{el}}$ 在交换下是对称还是反对称），在给定的电子态和振动态下，分子的\textbf{偶数 $l$} 与\textbf{奇数 $l$} 转动能级必须分别与一种确定的核自旋对称性（一类全部配对称核自旋态，另一类全部配反对称核自旋态）相匹配。
+
+由于在正常热平衡条件下，核自旋与转动跃迁的耦合极弱，电偶极跃迁满足选择定则 $\Delta l = \pm 1$，且核自旋状态保持不变，所以转动光谱中相邻谱线的强度交替出现强（明线）、弱（暗线）变化。两类谱线的相对强度正比于相应核自旋态的统计权重之比：
+\[
+\boxed{\frac{I_{\text{明}}}{I_{\text{暗}}} = \frac{g_{\text{sym}}}{g_{\text{antisym}}} = \frac{(s+1)(2s+1)}{s(2s+1)} = \frac{s+1}{s}.}
+\]
+（当 $s = 0$ 时，$g_{\text{antisym}} = 0$，比值为 $\infty$，即一类转动能级完全缺失。）
+\end{solution}
+
+\begin{problem}{练习 14.2.2}{第 14 章\quad 正文练习}
+比较 $\mathrm{H}_2$、$\mathrm{D}_2$、$\mathrm{O}_2$ 及 $\mathrm{HD}$ 诸分子的转动光谱线的强度变化规律（$\mathrm{D}$ 原子核自旋为 $\hbar$，$\mathrm{O}$ 原子核自旋为零）。
+\end{problem}
+\begin{solution}
+根据练习 14.2.1 的结论，同核双原子分子转动光谱的明线与暗线强度比为
+\[
+\frac{I_{\text{明}}}{I_{\text{暗}}} = \frac{s + 1}{s},
+\]
+其中 $s$ 为原子核自旋量子数；而异核双原子分子无全同核交换对称性限制。结合各分子的基态电子态对称性，逐一分析如下：
+
+\begin{enumerate}
+  \item \textbf{$\mathrm{H}_2$ 分子}：质子是费米子，$s = \frac{1}{2}$，基态电子态为 ${}^1\Sigma_g^+$（交换对称）。总波函数必须反对称，故：
+  \begin{itemize}
+    \item $l$ 为偶数（仲氢，para-$\mathrm{H}_2$）：配核自旋单态 $S = 0$（反对称），统计权重 $g = 1$；
+    \item $l$ 为奇数（正氢，ortho-$\mathrm{H}_2$）：配核自旋三重态 $S = 1$（对称），统计权重 $g = 3$。
+  \end{itemize}
+  强度比为
+  \[
+  \frac{I_{\text{奇}}}{I_{\text{偶}}} = \frac{s+1}{s} = \frac{1/2 + 1}{1/2} = \boxed{3 : 1}
+  \]
+  （注：同核对称双原子分子没有永久电偶极矩，纯转动光谱是禁戒的，上述强弱交替是在振动--转动谱或转动 Raman 光谱中观测到的）。
+
+  \item \textbf{$\mathrm{D}_2$ 分子}：氘核是玻色子，$s = 1$，基态电子态为 ${}^1\Sigma_g^+$（对称）。总波函数必须对称，故：
+  \begin{itemize}
+    \item $l$ 为偶数（正氘，ortho-$\mathrm{D}_2$）：配核自旋对称态（$S = 0, 2$），统计权重 $g = (1+1)(2+1) = 6$；
+    \item $l$ 为奇数（仲氘，para-$\mathrm{D}_2$）：配核自旋反对称态（$S = 1$），统计权重 $g = 1\cdot 3 = 3$。
+  \end{itemize}
+  相邻谱线交替强弱，强度比为
+  \[
+  \frac{I_{\text{偶}}}{I_{\text{奇}}} = \frac{s+1}{s} = \frac{1 + 1}{1} = \boxed{2 : 1}.
+  \]
+
+  \item \textbf{$\mathrm{O}_2$ 分子（${}^{16}\mathrm{O}_2$）}：${}^{16}\mathrm{O}$ 核是玻色子，$s = 0$。只有一种核自旋对称态（$g_{\text{sym}} = 1$），\textbf{不存在反对称核自旋态}（$g_{\text{antisym}} = 0$）。基态电子态为 ${}^3\Sigma_g^-$（在核交换下\textbf{反对称}），总波函数必须对称，因此转动波函数必须反对称，即\textbf{只允许奇数 $l$（$l = 1, 3, 5, \cdots$）存在，所有偶数 $l$ 的转动能级完全缺失}。于是强度比为
+  \[
+  \frac{I_{\text{奇}}}{I_{\text{偶}}} = \boxed{\infty} \quad (\text{每隔一条谱线缺失一条}).
+  \]
+
+  \item \textbf{$\mathrm{HD}$ 分子}：质子与氘核是\textbf{非全同粒子}，不受全同粒子交换对称性的约束，偶数与奇数 $l$ 的转动能级均允许出现，核自旋统计权重完全相同。因此转动光谱\textbf{没有明暗交替现象}（强度比无核自旋调制，仅随 Boltzmann 分布及线强度因子平滑变化），且因为有微弱的永久电偶极矩（由核质量不对称引起），允许微弱的纯转动吸收光谱。
+\end{enumerate}
+\end{solution}
+
+\begin{problem}{练习 14.2.3}{第 14 章\quad 正文练习}
+设原子核 ${}_4^8\mathrm{Be}$ 可以看成两个 $\alpha$ 粒子组成（$\alpha$ 粒子自旋为零），相对运动的轨道角动量量子数用 $L$ 表示。证明 $L$ 必为偶数。
+\end{problem}
+\begin{solution}
+每个 $\alpha$ 粒子（${}_2^4\mathrm{He}$ 核）由 $2$ 个质子和 $2$ 个中子（共 $4$ 个费米子）组成，且总自旋 $s_\alpha = 0$，因此 $\alpha$ 粒子是\textbf{玻色子}。
+
+由全同玻色子的交换对称性原理，两个 $\alpha$ 粒子组成体系的波函数在交换两个 $\alpha$ 粒子时必须保持\textbf{对称}。
+
+在质心系中，两个 $\alpha$ 粒子的相对运动波函数可写为
+\[
+\psi(\vec{r}) = R(r)\,Y_{LM}(\theta,\varphi),
+\]
+其中 $\vec{r} = \vec{r}_1 - \vec{r}_2$ 为相对位矢。由于 $\alpha$ 粒子自旋为零，自旋部分为平凡常数（对称）。交换两个 $\alpha$ 粒子相当于 $\vec{r}_1 \leftrightarrow \vec{r}_2$，即 $\vec{r} \to -\vec{r}$，在球坐标下为
+\[
+r \to r, \qquad \theta \to \pi - \theta, \qquad \varphi \to \varphi + \pi.
+\]
+在此变换下，径向波函数 $R(r)$ 不变，而球谐函数具有确定的宇称：
+\[
+Y_{LM}(\pi - \theta, \varphi + \pi) = (-1)^L Y_{LM}(\theta, \varphi).
+\]
+因此交换两粒子后总波函数变为
+\[
+\psi(-\vec{r}) = (-1)^L \psi(\vec{r}).
+\]
+由玻色子的对称性要求 $\psi(-\vec{r}) = +\psi(\vec{r})$，必有
+\[
+(-1)^L = +1,
+\]
+故相对运动的轨道角动量量子数 \boxed{L \text{ 必为偶数}}（即 $L = 0, 2, 4, \cdots$）。
+
+\textbf{实验验证}：实验观测到 ${}_4^8\mathrm{Be}$ 核的低激发转动能谱的自旋--宇称序列确实为 $0^+, 2^+, 4^+, \cdots$，完全不包含 $1^-, 3^-, \cdots$ 能级，与上述结论一致。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 14.1}{第 14 章\quad 课后习题}
+试用变分法求一维谐振子的基态波函数和能量。
+
+提示：建议试探波函数取为 $\exp(-\lambda x^2)$，$\lambda$ 是待定参数。
+\end{problem}
+\begin{solution}
+一维谐振子的 Hamilton 量为
+\[
+H = -\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + \frac{1}{2}m\omega^2 x^2.
+\]
+取试探波函数 $\psi(x) = N\mathrm{e}^{-\lambda x^2}\ (\lambda > 0)$。由归一化条件及 Gaussian 积分 $\int_{-\infty}^\infty \mathrm{e}^{-2\lambda x^2}\,\dd x = \sqrt{\frac{\pi}{2\lambda}}$，得
+\[
+N^2 = \sqrt{\frac{2\lambda}{\pi}}.
+\]
+计算动能与势能的平均值（利用 $\int_{-\infty}^\infty x^2 \mathrm{e}^{-2\lambda x^2}\,\dd x = \frac{1}{4\lambda}\sqrt{\frac{\pi}{2\lambda}}$）：
+\begin{align*}
+\bra{\psi}T\ket{\psi} &= \frac{\hbar^2}{2m}\int_{-\infty}^\infty |\psi'(x)|^2\,\dd x = \frac{\hbar^2}{2m} N^2 (4\lambda^2) \int_{-\infty}^\infty x^2 \mathrm{e}^{-2\lambda x^2}\,\dd x = \frac{\hbar^2\lambda}{2m}, \\
+\bra{\psi}V\ket{\psi} &= \frac{1}{2}m\omega^2 N^2 \int_{-\infty}^\infty x^2 \mathrm{e}^{-2\lambda x^2}\,\dd x = \frac{m\omega^2}{8\lambda}.
+\end{align*}
+于是能量期望值为
+\[
+E(\lambda) = \bra{\psi}H\ket{\psi} = \frac{\hbar^2\lambda}{2m} + \frac{m\omega^2}{8\lambda}.
+\]
+对 $\lambda$ 求极值：
+\[
+\frac{\dd E}{\dd\lambda} = \frac{\hbar^2}{2m} - \frac{m\omega^2}{8\lambda^2} = 0 \implies \lambda_{\text{opt}} = \frac{m\omega}{2\hbar}.
+\]
+显然 $\frac{\dd^2 E}{\dd\lambda^2} = \frac{m\omega^2}{4\lambda^3} > 0$，确为极小值。代回得基态能量与基态波函数：
+\[
+\boxed{E_0 = \frac{1}{2}\hbar\omega, \qquad \psi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right).}
+\]
+由于试探波函数族恰好包含一维谐振子的精确基态波函数，变分法给出的就是精确的基态能量和波函数。
+\end{solution}
+
+\begin{problem}{习题 14.2}{第 14 章\quad 课后习题}
+一维谐振子，取自然单位（$\hbar=m=\omega=1$），Hamilton 量可表示成 $H = -\frac{1}{2}\frac{\dd^2}{\dd x^2} + \frac{1}{2}x^2$。取基态试探波函数为
+\[
+\psi = \begin{cases} N\left(1 - \frac{|x|}{a}\right), & |x| < a, \\ 0, & |x| > a, \end{cases}
+\]
+$a$ 为变分参数，$N$ 为归一化常数。求基态能量，并与精确解比较。
+\end{problem}
+\begin{solution}
+首先归一化试探波函数：
+\[
+1 = \int_{-a}^{a} |\psi(x)|^2\,\dd x = 2N^2 \int_0^a \left(1 - \frac{x}{a}\right)^2\dd x = 2N^2 \cdot \frac{a}{3} \implies N = \sqrt{\frac{3}{2a}}.
+\]
+该试探波函数连续且分段可微，因此动能平均值宜通过分部积分形式计算（避免在 $x = 0$ 与 $x = \pm a$ 处遗漏 $\delta$ 函数贡献）：
+\[
+\bra{\psi}T\ket{\psi} = \frac{1}{2}\int_{-a}^{a} |\psi'(x)|^2\,\dd x = \frac{1}{2}\cdot 2 \int_0^a \frac{N^2}{a^2}\,\dd x = \frac{N^2}{a} = \frac{3}{2a^2}.
+\]
+势能平均值为
+\begin{align*}
+\bra{\psi}V\ket{\psi} &= \frac{1}{2}\cdot 2N^2 \int_0^a x^2\left(1 - \frac{x}{a}\right)^2\dd x = N^2 a^3 \int_0^1 u^2(1 - u)^2\,\dd u \\
+&= \frac{3}{2}a^2 \left(\frac{1}{3} - \frac{2}{4} + \frac{1}{5}\right) = \frac{3}{2}a^2 \cdot \frac{1}{30} = \frac{a^2}{20}.
+\end{align*}
+于是能量泛函为
+\[
+E(a) = \frac{3}{2a^2} + \frac{a^2}{20}.
+\]
+由极值条件 $\frac{\dd E}{\dd a} = -\frac{3}{a^3} + \frac{a}{10} = 0$，得
+\[
+a^4 = 30 \implies a_{\text{opt}} = 30^{1/4} \approx 2.340.
+\]
+代入 $E(a)$ 得基态能量上限：
+\[
+\boxed{E_0 \leqslant E(a_{\text{opt}}) = 2\sqrt{\frac{3}{2}\cdot\frac{1}{20}} = \sqrt{\frac{3}{10}} \approx 0.5477.}
+\]
+\textbf{与精确解比较}：精确基态能量为 $E_0^{\text{exact}} = \frac{1}{2} = 0.5000$。变分结果偏高约 $0.0477$，相对误差为
+\[
+\frac{E(a_{\text{opt}}) - E_0^{\text{exact}}}{E_0^{\text{exact}}} = \frac{0.5477 - 0.5000}{0.5000} \approx 9.54\%.
+\]
+偏差主要源于试探波函数在 $x = 0$ 及 $x = \pm a$ 处存在尖点（一阶导数不连续），且在 $|x| > a$ 处过早截断为零。
+\end{solution}
+
+\begin{problem}{习题 14.3}{第 14 章\quad 课后习题}
+一维非简谐振子，$H = -\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + \lambda x^4$。假设处于基态，试用简谐振子的波函数
+\[
+\psi_0(x) = \frac{\sqrt{\alpha}}{\pi^{1/4}}\exp\left(-\frac{1}{2}\alpha^2 x^2\right)
+\]
+为试探波函数，$\alpha$ 为变分参数，求基态能量。
+\end{problem}
+\begin{solution}
+试探波函数 $\psi_0(x)$ 已归一化（对应于角频率满足 $\frac{m\omega}{\hbar} = \alpha^2$ 的谐振子基态）。计算动能和势能平均值：
+- 动能：由习题 14.1 的结果（将参数替换为 $\frac{1}{2}\alpha^2$）得
+\[
+\bra{\psi_0}T\ket{\psi_0} = \frac{\hbar^2\alpha^2}{4m}.
+\]
+- 势能：利用 Gaussian 积分 $\int_{-\infty}^\infty x^4 \mathrm{e}^{-\alpha^2 x^2}\,\dd x = \frac{3\sqrt{\pi}}{4\alpha^5}$，得
+\[
+\bra{\psi_0}\lambda x^4\ket{\psi_0} = \lambda \frac{\alpha}{\sqrt{\pi}} \cdot \frac{3\sqrt{\pi}}{4\alpha^5} = \frac{3\lambda}{4\alpha^4}.
+\]
+因此能量泛函为
+\[
+E(\alpha) = \frac{\hbar^2\alpha^2}{4m} + \frac{3\lambda}{4\alpha^4}.
+\]
+对 $\alpha$ 求极值：
+\[
+\frac{\dd E}{\dd\alpha} = \frac{\hbar^2\alpha}{2m} - \frac{3\lambda}{\alpha^5} = 0 \implies \alpha^6 = \frac{6m\lambda}{\hbar^2}, \qquad \alpha_{\text{opt}} = \left(\frac{6m\lambda}{\hbar^2}\right)^{1/6}.
+\]
+（验证：$\frac{\dd^2 E}{\dd\alpha^2} = \frac{\hbar^2}{2m} + \frac{15\lambda}{\alpha^6} > 0$，确为极小值。）
+
+代回 $E(\alpha)$，注意极值处满足 $\frac{3\lambda}{4\alpha^4} = \frac{\hbar^2\alpha^2}{8m} = \frac{1}{2}\overline{T}$（与四次势的位力定理 $2\overline{T} = 4\overline{V}$ 完全一致！），得
+\[
+\boxed{E_0 \leqslant E(\alpha_{\text{opt}}) = \frac{3\hbar^2}{8m}\alpha_{\text{opt}}^2 = \frac{3}{8}\left(\frac{6\hbar^4\lambda}{m^2}\right)^{1/3}.}
+\]
+\textbf{核查}：记 $E_0 = c\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}$，则 $c = \frac{3}{8}\cdot 6^{1/3} \approx 0.6814$；已知四次振子的精确数值基态能量系数约为 $0.6680$，变分结果略高于精确值，相对误差仅约 $2.0\%$。
+\end{solution}
+
+\begin{problem}{习题 14.4}{第 14 章\quad 课后习题}
+设 $\phi$ 为基态的试探波函数，$\psi_0$ 是真实的基态波函数，两者均已归一化。令 $\epsilon = 1 - |\braket{\psi_0}{\phi}|^2$ 表示 $\phi$ 偏离 $\psi_0$ 的程度。令 $E = \bra{\phi}H\ket{\phi}$，证明 $E - E_0 \geqslant (E_1 - E_0)\epsilon$，其中 $E_1$ 和 $E_0$ 分别是体系真实的第一激发态和基态能量。
+\end{problem}
+\begin{solution}
+设 $H$ 的完整正交归一能量本征态为 $\{\ket{\psi_n}\}$（$n = 0, 1, 2, \cdots$），对应本征值按递增顺序排列：
+\[
+E_0 \leqslant E_1 \leqslant E_2 \leqslant \cdots.
+\]
+（若有连续谱，求和自然理解为包含积分。）将归一化的试探波函数 $\ket{\phi}$ 展开为
+\[
+\ket{\phi} = \sum_{n=0}^\infty c_n \ket{\psi_n}, \qquad c_n = \braket{\psi_n}{\phi}.
+\]
+由归一化条件 $\sum_{n=0}^\infty |c_n|^2 = 1$ 及定义 $\epsilon = 1 - |\braket{\psi_0}{\phi}|^2 = 1 - |c_0|^2$，有
+\[
+\sum_{n=1}^\infty |c_n|^2 = 1 - |c_0|^2 = \epsilon.
+\]
+计算 $E - E_0$：
+\begin{align*}
+E - E_0 &= \bra{\phi}(H - E_0)\ket{\phi} = \sum_{n=0}^\infty |c_n|^2 (E_n - E_0) \\
+&= \sum_{n=1}^\infty |c_n|^2 (E_n - E_0).
+\end{align*}
+因为对所有 $n \geqslant 1$ 都有 $E_n \geqslant E_1$，即 $E_n - E_0 \geqslant E_1 - E_0$，故
+\[
+E - E_0 \geqslant (E_1 - E_0) \sum_{n=1}^\infty |c_n|^2 = (E_1 - E_0)\epsilon.
+\]
+即证得
+\[
+\boxed{E - E_0 \geqslant (E_1 - E_0)\epsilon.}
+\]
+\textbf{物理意义}：若试探波函数与真实基态的偏差在态矢量意义下为 $\delta$（即 $\epsilon \sim \delta^2$），则能量误差 $E - E_0$ 不仅非负，而且至少为 $(E_1 - E_0)\epsilon$。当 $E_1 > E_0$ 时，要使能量误差很小，必须有 $\epsilon$ 很小；反之若已知能隙 $E_1 - E_0$，该不等式还可用于估计试探波函数的保真度下界 $|\braket{\psi_0}{\phi}|^2 \geqslant 1 - \frac{E - E_0}{E_1 - E_0}$。
+\end{solution}
+
+\begin{problem}{习题 14.5}{第 14 章\quad 课后习题}
+设试探波函数 $\varphi$ 与本征函数 $\Psi_E$ 差一个小量，即 $\varphi = \Psi_E + \epsilon f\ (\epsilon \ll 1)$，$\Psi_E$ 及 $f$ 已归一化。证明 $\overline{H} = (\varphi, H\varphi)$ 与本征值 $E$ 之差为 $O(\epsilon^2)$。
+\end{problem}
+\begin{solution}
+题中 $\overline{H}$ 应理解为 Rayleigh 商 $\overline{H} = \frac{(\varphi, H\varphi)}{(\varphi, \varphi)}$（注意当 $\varphi = \Psi_E + \epsilon f$ 未重新归一化时，分子本身含 $O(\epsilon)$ 项，除以 $(\varphi, \varphi)$ 后才准确消去一阶项；若 $f \perp \Psi_E$，则 $(\varphi, \varphi) = 1 + \epsilon^2$，分子与商一致）。
+
+下面对一般情形计算 Rayleigh 商（设 $\epsilon$ 为实小量；复 $\epsilon$ 同理只需取 $\epsilon^*$）。因为 $H$ 是厄米算符且 $H\Psi_E = E\Psi_E$，分子为
+\begin{align*}
+(\varphi, H\varphi) &= (\Psi_E + \epsilon f, H\Psi_E + \epsilon Hf) \\
+&= (\Psi_E, H\Psi_E) + \epsilon\bigl[(\Psi_E, Hf) + (f, H\Psi_E)\bigr] + \epsilon^2 (f, Hf) \\
+&= E(\Psi_E, \Psi_E) + \epsilon E\bigl[(\Psi_E, f) + (f, \Psi_E)\bigr] + \epsilon^2 (f, Hf).
+\end{align*}
+分母为
+\[
+(\varphi, \varphi) = (\Psi_E, \Psi_E) + \epsilon\bigl[(\Psi_E, f) + (f, \Psi_E)\bigr] + \epsilon^2 (f, f).
+\]
+因此，利用 $(\Psi_E, \Psi_E) = 1$ 与 $(f, f) = 1$，二者之差为
+\begin{align*}
+\frac{(\varphi, H\varphi)}{(\varphi, \varphi)} - E &= \frac{(\varphi, H\varphi) - E(\varphi, \varphi)}{(\varphi, \varphi)} \\
+&= \frac{\epsilon^2 \bigl[(f, Hf) - E\bigr]}{1 + 2\epsilon\,\mathrm{Re}(\Psi_E, f) + \epsilon^2} = \epsilon^2\bigl[(f, Hf) - E\bigr] + O(\epsilon^3).
+\end{align*}
+可见所有 $O(\epsilon)$ 项精确抵消，故
+\[
+\boxed{\overline{H} - E = O(\epsilon^2).}
+\]
+\textbf{注}：若 $\varphi$ 已归一化（即要求 $\mathrm{Re}(\Psi_E, f) = -\frac{\epsilon}{2}$），或按常见约定取正交微扰 $f \perp \Psi_E$，则 $(\varphi, \varphi) = 1 + O(\epsilon^2)$，此时直接写 $(\varphi, H\varphi) - E = \epsilon^2[(f, Hf) - E] = O(\epsilon^2)$。
+\end{solution}
+
+\begin{problem}{习题 14.6}{第 14 章\quad 课后习题}
+设不加微扰前体系的 Hamilton 量 $H_0$ 的基态能量和波函数分别记为 $E_0$ 和 $\psi_0$（已归一化）。设体系受到微扰 $H'$，$H = H_0 + H'$。取试探波函数为 $\psi(\lambda) = N(1 + \lambda H')\psi_0$，$\lambda$ 为变分参数，$N$ 为归一化常数。试用变分法求 $H$ 基态能量的上限，计算时保留二级小量。
+\end{problem}
+\begin{solution}
+记微扰算符各次幂在基态 $\psi_0$ 中的平均值为 $H'_k = \bra{\psi_0}(H')^k\ket{\psi_0}$（为实数，因为 $H'$ 厄米），且假定 $\lambda$ 为实变分参数。
+
+首先计算归一化常数 $N$：
+\[
+\braket{\psi(\lambda)}{\psi(\lambda)} = N^2 \bra{\psi_0}(1 + \lambda H')^2\ket{\psi_0} = N^2 \bigl(1 + 2\lambda H'_1 + \lambda^2 H'_2\bigr) = 1.
+\]
+其次计算 $\bra{\psi(\lambda)}H\ket{\psi(\lambda)}$。利用 $H_0\ket{\psi_0} = E_0\ket{\psi_0}$ 及 $H_0$ 的厄米性：
+\begin{align*}
+\bra{\psi_0}(1 + \lambda H')(H_0 + H')(1 + \lambda H')\ket{\psi_0} &= \bigl(E_0 + 2\lambda E_0 H'_1 + \lambda^2 \bra{\psi_0}H' H_0 H'\ket{\psi_0}\bigr) \\
+&\quad + \bigl(H'_1 + 2\lambda H'_2 + \lambda^2 H'_3\bigr).
+\end{align*}
+将上式减去 $E_0(1 + 2\lambda H'_1 + \lambda^2 H'_2)$，即得
+\[
+E(\lambda) - E_0 = \frac{H'_1 + 2\lambda H'_2 + \lambda^2 \bigl[H'_3 + \bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0}\bigr]}{1 + 2\lambda H'_1 + \lambda^2 H'_2}.
+\]
+注意微扰论中，若令 $H' \sim g$（一阶小量），则最佳参数满足 $\lambda \sim O(1)$，使得 $\lambda H' \sim O(g)$。因此在分子和分母中保留到 $O(g^2)$（即二级小量）时：
+- 分母 $1 + 2\lambda H'_1 + \lambda^2 H'_2 = 1 + 2\lambda H'_1 + O(g^2)$；
+- 分子中 $\lambda^2 H'_3 = O(g^3)$ 可略去，而 $\bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0} \sim O(g^2)$ 须保留！
+
+记 $M = \bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0}$。注意因为 $E_0$ 是 $H_0$ 的基态能量，$H_0 - E_0 \geqslant 0$，故 $M \geqslant 0$。保留到二级小量：
+\begin{align*}
+E(\lambda) - E_0 &\approx \bigl(H'_1 + 2\lambda H'_2 + \lambda^2 M\bigr)(1 - 2\lambda H'_1) \\
+&\approx H'_1 + 2\lambda\bigl(H'_2 - (H'_1)^2\bigr) + \lambda^2 M.
+\end{align*}
+（这里 $2\lambda (H'_1)^2$ 也是二级小量，必须保留！）
+
+对 $\lambda$ 求极值：
+\[
+\frac{\dd E(\lambda)}{\dd\lambda} = 2\bigl(H'_2 - (H'_1)^2\bigr) + 2\lambda M = 0 \implies \lambda_{\text{opt}} = -\frac{H'_2 - (H'_1)^2}{M}.
+\]
+因 $M > 0$，二阶导数 $2M > 0$，确为极小值。代回得保留至二级小量的基态能量上限：
+\[
+\boxed{E_{\min} = E_0 + \bra{\psi_0}H'\ket{\psi_0} - \frac{\bigl[\bra{\psi_0}(H')^2\ket{\psi_0} - \bra{\psi_0}H'\ket{\psi_0}^2\bigr]^2}{\bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0}}.}
+\]
+\textbf{物理核查}：设 $H_0$ 的激发态为 $\{\ket{\psi_n}\}$（$n \geqslant 1$），记 $H'_{n0} = \bra{\psi_n}H'\ket{\psi_0}$，则：
+\[
+H'_2 - (H'_1)^2 = \sum_{n\neq 0} |H'_{n0}|^2, \qquad M = \sum_{n\neq 0} |H'_{n0}|^2 (E_n - E_0).
+\]
+由 Cauchy--Schwarz 不等式，
+\[
+\left(\sum_{n\neq 0} |H'_{n0}|^2\right)^2 = \left(\sum_{n\neq 0} \frac{|H'_{n0}|}{\sqrt{E_n - E_0}} \cdot |H'_{n0}|\sqrt{E_n - E_0}\right)^2 \leqslant \left(\sum_{n\neq 0} \frac{|H'_{n0}|^2}{E_n - E_0}\right)\left(\sum_{n\neq 0} |H'_{n0}|^2(E_n - E_0)\right),
+\]
+故
+\[
+-\frac{\bigl(\sum_{n\neq 0}|H'_{n0}|^2\bigr)^2}{\sum_{n\neq 0}|H'_{n0}|^2(E_n - E_0)} \geqslant -\sum_{n\neq 0}\frac{|H'_{n0}|^2}{E_n - E_0} = E_0^{(2)},
+\]
+恰好证实变分结果始终大于等于精确的二阶微扰能量 $E_0 + E_0^{(1)} + E_0^{(2)}$，仅当 $H'\ket{\psi_0}$ 只耦合到单一激发能级时取等号。
+\end{solution}
+
+\begin{problem}{习题 14.7}{第 14 章\quad 课后习题}
+设 Hamilton 量 $H$ 的最低的 $(n-1)$ 个本征函数已知，写出变分法的试探波函数的形式，用以求出第 $n$ 条能级的上界。
+\end{problem}
+\begin{solution}
+设 $H$ 的最低的 $(n-1)$ 个正交归一能量本征态已知，记为 $\ket{\psi_0}, \ket{\psi_1}, \cdots, \ket{\psi_{n-2}}$，对应本征值 $E_0 \leqslant E_1 \leqslant \cdots \leqslant E_{n-2}$（若按 $1$ 开始编号则为 $\ket{\psi_1}, \cdots, \ket{\psi_{n-1}}$）。
+
+为了求出第 $n$ 条能级 $E_{n-1}$（从 $0$ 开始编号）的上界，试探波函数 $\ket{\Phi}$ 必须与前面所有 $(n-1)$ 个低能级本征态\textbf{严格正交}。给定任意一个含变分参数 $\alpha$ 的归一化（或可归一化）基函数 $\ket{\varphi(\alpha)}$（要求其不能完全落在前 $(n-1)$ 个本征态张成的子空间内），利用 Gram--Schmidt 正交化方法构造试探波函数：
+\[
+\boxed{\ket{\Phi(\alpha)} = N\left[\ket{\varphi(\alpha)} - \sum_{k=0}^{n-2} \braket{\psi_k}{\varphi(\alpha)}\ket{\psi_k}\right],}
+\]
+其中 $N$ 为归一化常数：
+\[
+N = \left[\braket{\varphi(\alpha)}{\varphi(\alpha)} - \sum_{k=0}^{n-2} |\braket{\psi_k}{\varphi(\alpha)}|^2\right]^{-1/2}.
+\]
+\textbf{验证正交性与变分上界}：对任意 $j \in \{0, 1, \cdots, n-2\}$，
+\[
+\braket{\psi_j}{\Phi(\alpha)} = N\left[\braket{\psi_j}{\varphi(\alpha)} - \sum_{k=0}^{n-2} \braket{\psi_k}{\varphi(\alpha)}\delta_{jk}\right] = 0.
+\]
+因此将 $\ket{\Phi(\alpha)}$ 按 $H$ 的完整正交归一能量本征态展开时，前 $(n-1)$ 项的系数全部为零：
+\[
+\ket{\Phi(\alpha)} = \sum_{m \geqslant n-1} c_m \ket{\psi_m}, \qquad \sum_{m \geqslant n-1} |c_m|^2 = 1.
+\]
+于是能量期望值满足
+\[
+E(\alpha) = \bra{\Phi(\alpha)}H\ket{\Phi(\alpha)} = \sum_{m \geqslant n-1} |c_m|^2 E_m \geqslant E_{n-1} \sum_{m \geqslant n-1} |c_m|^2 = E_{n-1}.
+\]
+对变分参数 $\alpha$ 求极小值，即可得到第 $n$ 条能级的上界。
+
+（注：若体系存在与 $H$ 对易的守恒量（如宇称、角动量），而前 $(n-1)$ 个本征态均具有不同于第 $n$ 条能级的对称性，则只需将 $\ket{\varphi(\alpha)}$ 选在正确的对称性子空间内，正交性条件自动满足。）
+\end{solution}
+
+\begin{problem}{习题 14.8}{第 14 章\quad 课后习题}
+设氢原子的基态试探波函数取为
+\[
+\psi(\lambda, r) = N\exp[-\lambda(r/a)^2], \qquad a = \frac{\hbar^2}{\mu e^2},
+\]
+$N$ 为归一化常数，$\lambda$ 为变分参数。求基态能量，并与精确解比较。
+\end{problem}
+\begin{solution}
+取无量纲坐标 $\rho = r/a$，试探波函数为 $\psi(\lambda, r) = N\mathrm{e}^{-\lambda\rho^2}\ (\lambda > 0)$。
+
+\textbf{归一化}：利用球坐标积分 $\int_0^\infty \rho^2 \mathrm{e}^{-2\lambda\rho^2}\,\dd\rho = \frac{\sqrt{\pi}}{4(2\lambda)^{3/2}}$，得
+\[
+1 = 4\pi a^3 N^2 \int_0^\infty \rho^2 \mathrm{e}^{-2\lambda\rho^2}\,\dd\rho = \pi^{3/2} a^3 N^2 (2\lambda)^{-3/2} \implies N^2 = \left(\frac{2\lambda}{\pi a^2}\right)^{3/2}.
+\]
+
+\textbf{动能平均值}：由 $\psi$ 仅依赖于 $r$，有
+\begin{align*}
+\bra{\psi}T\ket{\psi} &= \frac{\hbar^2}{2\mu} \int |\nabla\psi|^2\,\dd^3 r = \frac{\hbar^2}{2\mu} \cdot 4\pi a N^2 \int_0^\infty \rho^2 \bigl(-2\lambda\rho\,\mathrm{e}^{-\lambda\rho^2}\bigr)^2\,\dd\rho \\
+&= \frac{\hbar^2}{2\mu} \cdot 4\pi a N^2 \cdot 4\lambda^2 \cdot \frac{3\sqrt{\pi}}{8(2\lambda)^{5/2}} = \frac{3\hbar^2}{2\mu a^2}\lambda = 3\lambda\,\frac{\mu e^4}{2\hbar^2}.
+\end{align*}
+（核查：直接利用三维各向同性谐振子基态能量 $\frac{3}{2}\hbar\omega$，此处 $\frac{\mu\omega}{2\hbar} = \frac{\lambda}{a^2}$，故 $\overline{T} = \frac{3}{4}\hbar\omega = \frac{3\hbar^2\lambda}{2\mu a^2}$，完全一致！）
+
+\textbf{势能平均值}：氢原子 Coulomb 势 $V(r) = -\frac{e^2}{r} = -\frac{e^2}{a\rho}$，利用 $\int_0^\infty \rho\,\mathrm{e}^{-2\lambda\rho^2}\,\dd\rho = \frac{1}{4\lambda}$，得
+\begin{align*}
+\bra{\psi}V\ket{\psi} &= -4\pi a^2 e^2 N^2 \int_0^\infty \rho\,\mathrm{e}^{-2\lambda\rho^2}\,\dd\rho = -4\pi a^2 e^2 \left(\frac{2\lambda}{\pi a^2}\right)^{3/2} \frac{1}{4\lambda} \\
+&= -2\sqrt{\frac{2\lambda}{\pi}}\,\frac{e^2}{a} = -4\sqrt{\frac{2\lambda}{\pi}}\,\frac{\mu e^4}{2\hbar^2}.
+\end{align*}
+
+\textbf{能量极小化}：记基态能量单位 $E_R = \frac{\mu e^4}{2\hbar^2} \approx 13.606\,\mathrm{eV}$，则
+\[
+E(\lambda) = \left(3\lambda - 4\sqrt{\frac{2\lambda}{\pi}}\right) E_R.
+\]
+对 $\lambda$ 求驻值：
+\[
+\frac{\dd E}{\dd\lambda} = \left(3 - 2\sqrt{\frac{2}{\pi\lambda}}\right) E_R = 0 \implies \sqrt{\lambda_{\text{opt}}} = \frac{2}{3}\sqrt{\frac{2}{\pi}}, \qquad \lambda_{\text{opt}} = \frac{8}{9\pi} \approx 0.2829.
+\]
+代回 $E(\lambda)$ 得基态能量上限：
+\[
+\boxed{E_0 \leqslant E(\lambda_{\text{opt}}) = -\frac{8}{3\pi} E_R = -\frac{4\mu e^4}{3\pi\hbar^2} \approx -0.8488\,E_R \approx -11.55\,\mathrm{eV}.}
+\]
+\textbf{与精确解比较}：精确基态能量为 $E_0^{\text{exact}} = -E_R = -13.606\,\mathrm{eV}$。变分结果偏高约 $2.06\,\mathrm{eV}$，相对误差为
+\[
+\frac{E(\lambda_{\text{opt}}) - E_0^{\text{exact}}}{|E_0^{\text{exact}}|} = 1 - \frac{8}{3\pi} \approx 15.1\%.
+\]
+偏差较大的原因是 Gaussian 函数在 $r = 0$ 处斜率为零（缺乏 Coulomb 势所需的尖点 $\psi'(0)/\psi(0) = -1/a$），且在 $r \to \infty$ 时衰减过快。
+\end{solution}
+
+\begin{problem}{习题 14.9}{第 14 章\quad 课后习题}
+处于基态的氢原子，受到沿 $z$ 轴方向的均匀电场 $\mathcal{E}$ 的作用，试用变分法计算其极化率。试探波函数取为 $(1 + \lambda z)\psi_{100}$，$\lambda$ 为变分参数。设电场 $\mathcal{E}$ 较弱，计算时略去 $\mathcal{E}$ 的高次项。
+\end{problem}
+\begin{solution}
+沿 $z$ 轴方向的均匀外电场引入的相互作用为 $H' = e\mathcal{E}z$（原子单位制中 $a_0 = \frac{\hbar^2}{\mu e^2}$，能量 $E_0 = -\frac{e^2}{2a_0}$）。总 Hamilton 量为 $H = H_0 + H'$。
+
+取归一化试探波函数 $\psi(\lambda) = N(1 + \lambda z)\psi_{100}$，其中 $\psi_{100}(r) = \frac{1}{\sqrt{\pi a_0^3}}\mathrm{e}^{-r/a_0}$。
+
+由习题 14.6 的一般公式，由于 $\psi_{100}$ 为偶宇称而 $z$ 为奇宇称，有一阶项 $\bra{\psi_{100}}z\ket{\psi_{100}} = 0$，且在弱场下 $\lambda \sim O(\mathcal{E})$，能量泛函（精确到 $\lambda^2$、$\lambda\mathcal{E}$ 项，略去高次项）为：
+\[
+E(\lambda) = E_0 + \frac{2\lambda e\mathcal{E}\bra{\psi_{100}}z^2\ket{\psi_{100}} + \lambda^2 \bra{\psi_{100}}z(H_0 - E_0)z\ket{\psi_{100}}}{1 + \lambda^2 \bra{\psi_{100}}z^2\ket{\psi_{100}}}.
+\]
+分别计算两个矩阵元：
+1. $\bra{\psi_{100}}z^2\ket{\psi_{100}}$：由球对称性，
+\[
+\bra{\psi_{100}}z^2\ket{\psi_{100}} = \frac{1}{3}\bra{\psi_{100}}r^2\ket{\psi_{100}} = \frac{1}{3}\cdot \frac{4}{a_0^3}\int_0^\infty r^4 \mathrm{e}^{-2r/a_0}\,\dd r = \frac{4}{3a_0^3}\cdot \frac{24}{(2/a_0)^5} = a_0^2.
+\]
+2. $\bra{\psi_{100}}z(H_0 - E_0)z\ket{\psi_{100}}$：利用 $(H_0 - E_0)\ket{\psi_{100}} = 0$ 及对易子 $[H_0, z] = \left[-\frac{\hbar^2}{2\mu}\frac{\partial^2}{\partial z^2}, z\right] = -\frac{\hbar^2}{\mu}\frac{\partial}{\partial z}$，有
+\begin{align*}
+\bra{\psi_{100}}z(H_0 - E_0)z\ket{\psi_{100}} &= \bra{\psi_{100}}z[H_0, z]\ket{\psi_{100}} = -\frac{\hbar^2}{\mu}\bra{\psi_{100}}z\frac{\partial}{\partial z}\ket{\psi_{100}} \\
+&= -\frac{\hbar^2}{2\mu}\int z\,\frac{\partial}{\partial z}\bigl(\psi_{100}^2\bigr)\,\dd^3 r = \frac{\hbar^2}{2\mu}\int \psi_{100}^2\,\dd^3 r = \frac{\hbar^2}{2\mu} = \frac{e^2 a_0}{2}.
+\end{align*}
+（极其优美！利用 $z(H_0-E_0)z$ 的双对易子 $\frac{1}{2}[z,[H_0,z]] = \frac{\hbar^2}{2\mu}$ 直接得到。）
+
+代入 $E(\lambda)$（保留到 $\mathcal{E}^2$ 量级，此时分母 $1 + \lambda^2 a_0^2 = 1 + O(\mathcal{E}^2)$ 与 $E_0$ 之外的分子本身已是 $O(\mathcal{E}^2)$，故分母直接取 $1$）：
+\[
+E(\lambda) = E_0 + 2\lambda e\mathcal{E} a_0^2 + \frac{1}{2}\lambda^2 e^2 a_0 + O(\mathcal{E}^4).
+\]
+对 $\lambda$ 求极值：
+\[
+\frac{\dd E}{\dd\lambda} = 2e\mathcal{E} a_0^2 + \lambda e^2 a_0 = 0 \implies \lambda_{\text{opt}} = -\frac{2\mathcal{E} a_0}{e}.
+\]
+代回得基态能量：
+\[
+E_0(\mathcal{E}) = E_0 - 2 a_0^3 \mathcal{E}^2.
+\]
+由电极化率 $\alpha$ 的定义 $E_0(\mathcal{E}) = E_0 - \frac{1}{2}\alpha\mathcal{E}^2$，立即得
+\[
+\boxed{\alpha = 4 a_0^3.}
+\]
+（注：采用 Gaussian 单位制；在 SI 单位制中为 $\alpha = 4\pi\varepsilon_0 \cdot 4a_0^3$。氢原子基态极化率的精确值为 $\alpha_{\text{exact}} = \frac{9}{2}a_0^3 = 4.5a_0^3$，如此简单的单参数试探波函数已给出精确值的 $88.9\%$！）
+\end{solution}
+
+\begin{problem}{习题 14.10}{第 14 章\quad 课后习题}
+粒子在一维势场 $V(x)$ 中运动，$V(x) < 0$。当 $x \to \pm\infty$ 时，$V(x) \to 0$。用变分法证明，至少存在一个束缚态（$E < 0$）。
+
+提示：建议取试探波函数为 $\psi(\lambda, x) = \frac{\sqrt{\lambda}}{\pi^{1/4}}\exp(-\lambda^2 x^2/2)$（已归一化），$\lambda > 0$。
+\end{problem}
+\begin{solution}
+由于 $x \to \pm\infty$ 时 $V(x) \to 0$，体系连续谱的下限为 $0$。因此，只需找到某个归一化试探波函数使能量期望值 $E(\lambda) = \bra{\psi(\lambda)}H\ket{\psi(\lambda)} < 0$，由变分原理即可断定基态能量 $E_0 \leqslant E(\lambda) < 0$，从而体系至少存在一个束缚态。
+
+取题设已归一化的试探波函数
+\[
+\psi(\lambda, x) = \frac{\sqrt{\lambda}}{\pi^{1/4}}\exp\!\left(-\frac{\lambda^2 x^2}{2}\right), \qquad \lambda > 0.
+\]
+动能平均值为（见习题 14.1/14.3）：
+\[
+\bra{\psi(\lambda)}T\ket{\psi(\lambda)} = \frac{\hbar^2\lambda^2}{4m}.
+\]
+势能平均值为
+\[
+\bra{\psi(\lambda)}V\ket{\psi(\lambda)} = \frac{\lambda}{\sqrt{\pi}} \int_{-\infty}^{\infty} V(x)\,\mathrm{e}^{-\lambda^2 x^2}\,\dd x.
+\]
+于是能量期望值为
+\[
+E(\lambda) = \lambda\left[\frac{\hbar^2}{4m}\lambda + \frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty} V(x)\,\mathrm{e}^{-\lambda^2 x^2}\,\dd x\right].
+\]
+当 $\lambda \to 0^+$ 时，因 $V(x) < 0$ 且 $\mathrm{e}^{-\lambda^2 x^2}$ 随 $\lambda \to 0^+$ 单调上升收敛于 $1$，由单调收敛定理（或 Fatou 引理），
+\[
+\lim_{\lambda \to 0^+} \int_{-\infty}^{\infty} V(x)\,\mathrm{e}^{-\lambda^2 x^2}\,\dd x = \int_{-\infty}^{\infty} V(x)\,\dd x \in [-\infty, 0).
+\]
+（只要 $V(x)$ 在某个非空开区间上严格小于 $0$，即有 $\int_{-\infty}^{\infty} V(x)\,\dd x < 0$；若积分发散到 $-\infty$ 结论更显然。）
+
+因此，记 $I = -\int_{-\infty}^{\infty} V(x)\,\dd x > 0$，则当 $\lambda > 0$ 足够小时，必有
+\[
+\frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty} V(x)\,\mathrm{e}^{-\lambda^2 x^2}\,\dd x < -\frac{I}{2\sqrt{\pi}} < 0.
+\]
+同时可选取 $\lambda$ 足够小使得 $\frac{\hbar^2}{4m}\lambda < \frac{I}{2\sqrt{\pi}}$，从而
+\[
+E(\lambda) = \lambda\left[\frac{\hbar^2}{4m}\lambda + \frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty} V(x)\,\mathrm{e}^{-\lambda^2 x^2}\,\dd x\right] < 0.
+\]
+由变分原理，基态能量满足
+\[
+\boxed{E_0 \leqslant E(\lambda) < 0,}
+\]
+故体系至少存在一个束缚态。证毕。
+
+（注：若条件放宽为 $\int_{-\infty}^\infty V(x)\,\dd x < 0$，哪怕势能有局部排斥区，上述证明依然完全成立。）
+\end{solution}
+
+\begin{problem}{习题 14.11}{第 14 章\quad 课后习题}
+粒子在无限深方势阱（$-a < x < +a$）中运动，试选用多项式形式波函数为试探波函数，求基态能量，并和精确解比较。
+
+提示：基态为偶宇称，可先尝试 $\psi(x) = c_0 + c_2(x/a)^2$，再尝试含变分参数 $\lambda$ 的 $\psi(\lambda, x) = N\left[1 + \lambda\left(\frac{x}{a}\right)^2 - (1+\lambda)\left(\frac{x}{a}\right)^4\right]$（已满足边条件 $\psi(\pm a)=0$）。
+\end{problem}
+\begin{solution}
+引进无量纲坐标 $u = x/a \in [-1, 1]$，阱内动能算符为
+\[
+H = -\frac{\hbar^2}{2ma^2}\frac{\dd^2}{\dd u^2}.
+\]
+精确基态波函数为 $\psi_0(u) = \cos(\frac{\pi}{2}u)$，精确基态能量为
+\[
+E_0^{\text{exact}} = \frac{\pi^2\hbar^2}{8ma^2} \approx 2.46740\,\frac{\hbar^2}{2ma^2}.
+\]
+
+\textbf{（1）二次多项式试探波函数}：由边条件 $\psi(\pm 1) = 0$ 得 $c_0 + c_2 = 0$，即 $\psi(u) = N(1 - u^2)$（无自由变分参数）。计算能量期望值：
+\begin{align*}
+\int_{-1}^{1} |\psi(u)|^2\,\dd u &= 2N^2\int_0^1 (1 - 2u^2 + u^4)\,\dd u = 2N^2\left(1 - \frac{2}{3} + \frac{1}{5}\right) = \frac{16}{15}N^2, \\
+\int_{-1}^{1} |\psi'(u)|^2\,\dd u &= 2N^2\int_0^1 (-2u)^2\,\dd u = \frac{8}{3}N^2.
+\end{align*}
+因此
+\[
+\boxed{E^{(1)} = \frac{\hbar^2}{2ma^2}\cdot \frac{8/3}{16/15} = \frac{5}{2}\,\frac{\hbar^2}{2ma^2} = 2.50000\,\frac{\hbar^2}{2ma^2}.}
+\]
+与精确值 $\frac{\pi^2}{4} \approx 2.46740$ 相比，相对误差仅为 $1.32\%$。
+
+\textbf{（2）含参数 $\lambda$ 的四次多项式试探波函数}：取
+\[
+\psi(\lambda, u) = N\bigl[1 + \lambda u^2 - (1 + \lambda)u^4\bigr] = N\bigl[(1 - u^4) + \lambda(u^2 - u^4)\bigr].
+\]
+其导数为 $\psi'(\lambda, u) = N\bigl[2\lambda u - 4(1 + \lambda)u^3\bigr]$。计算归一化积分与动能积分：
+\begin{align*}
+\int_{-1}^1 \bigl[\psi/N\bigr]^2\,\dd u &= \frac{64}{45} + \frac{128}{315}\lambda + \frac{16}{315}\lambda^2 = \frac{16}{315}\bigl(\lambda^2 + 8\lambda + 28\bigr), \\
+\int_{-1}^1 \bigl[\psi'/N\bigr]^2\,\dd u &= \frac{32}{7} + \frac{96}{35}\lambda + \frac{88}{105}\lambda^2 = \frac{24}{315}\bigl(11\lambda^2 + 36\lambda + 60\bigr).
+\end{align*}
+因此能量泛函为（记 $E(\lambda) = \epsilon(\lambda)\,\frac{\hbar^2}{2ma^2}$）
+\[
+\epsilon(\lambda) = \frac{3}{2}\cdot\frac{11\lambda^2 + 36\lambda + 60}{\lambda^2 + 8\lambda + 28}.
+\]
+令 $k = \frac{2}{3}\epsilon$，则方程 $(11 - k)\lambda^2 + (36 - 8k)\lambda + (60 - 28k) = 0$ 在极值处有重根，其判别式为零：
+\[
+(18 - 4k)^2 - (11 - k)(60 - 28k) = 0 \implies 3k^2 - 56k + 84 = 0.
+\]
+解得较小的正根为
+\[
+k_{\min} = \frac{28 - \sqrt{532}}{3} \approx 1.644958,
+\]
+对应的最优变分参数为
+\[
+\lambda_{\text{opt}} = -\frac{18 - 4k_{\min}}{11 - k_{\min}} \approx -1.22075.
+\]
+由此得基态能量上限：
+\[
+\boxed{E_0 \leqslant \frac{28 - \sqrt{532}}{2}\,\frac{\hbar^2}{2ma^2} \approx 2.467437\,\frac{\hbar^2}{2ma^2} = 0.1250018\,\frac{\pi^2\hbar^2}{ma^2}.}
+\]
+\textbf{与精确解比较}：精确值 $E_0^{\text{exact}} = 2.467401\,\frac{\hbar^2}{2ma^2}$，相对误差仅为 $1.47 \times 10^{-5}$（约 $0.0015\%$），精度极高！
+\end{solution}
+
+\begin{problem}{习题 14.12}{第 14 章\quad 课后习题}
+同上题，求第一激发态的能量，并与精确解比较。
+
+提示：第一激发态宇称为奇，可取 $\psi(x) = N\left[\left(\frac{x}{a}\right) + \lambda\left(\frac{x}{a}\right)^3 - (1+\lambda)\left(\frac{x}{a}\right)^5\right]$。
+\end{problem}
+\begin{solution}
+沿用无量纲坐标 $u = x/a \in [-1, 1]$。无限深方势阱的基态为偶宇称，而所有奇宇称态自动与基态正交，因此直接对奇宇称试探波函数极小化能量期望值即可给出第一激发态能量的严格上界。
+
+精确第一激发态为 $\psi_1(u) = \sin(\pi u)$，精确能量为
+\[
+E_1^{\text{exact}} = \frac{\pi^2\hbar^2}{2ma^2} \approx 9.869604\,\frac{\hbar^2}{2ma^2}.
+\]
+取题设奇宇称试探波函数（显然满足 $\psi(\pm 1) = 0$）：
+\[
+\psi(\lambda, u) = N\bigl[u + \lambda u^3 - (1 + \lambda)u^5\bigr] = N\bigl[(u - u^5) + \lambda(u^3 - u^5)\bigr],
+\]
+其导数为 $\psi'(\lambda, u) = N\bigl[(1 - 5u^4) + \lambda(3u^2 - 5u^4)\bigr]$。
+
+计算归一化积分与动能积分（通分至公分母 $3465$）：
+\begin{align*}
+\int_{-1}^1 \bigl[\psi/N\bigr]^2\,\dd u &= \frac{64}{231} + \frac{512}{3465}\lambda + \frac{16}{693}\lambda^2 = \frac{8}{3465}\bigl(10\lambda^2 + 64\lambda + 120\bigr), \\
+\int_{-1}^1 \bigl[\psi'/N\bigr]^2\,\dd u &= \frac{32}{9} + \frac{40}{63}\cdot 4\lambda + \frac{184}{315}\lambda^2 = \frac{8}{3465}\bigl(253\lambda^2 + 1100\lambda + 1540\bigr).
+\end{align*}
+（核查：$\int_{-1}^1 (u - u^5)^2\,\dd u = 2(\frac{1}{3}-\frac{2}{7}+\frac{1}{11}) = \frac{64}{231}$；$\int_{-1}^1 (1-5u^4)^2\,\dd u = 2(1-2+\frac{25}{9}) = \frac{32}{9}$；$\int_{-1}^1 2(1-5u^4)(3u^2-5u^4)\,\dd u = 4(1-1-\frac{15}{7}+\frac{25}{9}) = \frac{160}{63}$；$\int_{-1}^1 (3u^2-5u^4)^2\,\dd u = 2(\frac{9}{5}-\frac{30}{7}+\frac{25}{9}) = \frac{184}{315}$。全部精确无误。）
+
+于是能量泛函为（记 $E(\lambda) = \epsilon(\lambda)\,\frac{\hbar^2}{2ma^2}$）
+\[
+\epsilon(\lambda) = \frac{253\lambda^2 + 1100\lambda + 1540}{10\lambda^2 + 64\lambda + 120}.
+\]
+令判别式为零以求极值：
+\[
+(1100 - 64\epsilon)^2 - 4(253 - 10\epsilon)(1540 - 120\epsilon) = 0.
+\]
+解出较小的正根及其对应的最优变分参数（数值解精确到 $6$ 位小数）：
+\[
+\lambda_{\text{opt}} \approx -1.516975, \qquad \epsilon_{\min} \approx 9.875388.
+\]
+由此得第一激发态能量上限：
+\[
+\boxed{E_1 \leqslant 9.8754\,\frac{\hbar^2}{2ma^2}.}
+\]
+\textbf{与精确解比较}：精确值 $E_1^{\text{exact}} = \pi^2\,\frac{\hbar^2}{2ma^2} \approx 9.8696\,\frac{\hbar^2}{2ma^2}$，相对误差仅为 $0.059\%$。（作为对比，若取最简单的无参数奇宇称多项式 $\psi = N(u - u^3)$ 即 $\lambda = -1$，则 $\epsilon = 10.5$，相对误差为 $6.39\%$。）
+\end{solution}
+
+\begin{problem}{习题 14.13}{第 14 章\quad 课后习题}
+转动惯量为 $I$、具有电偶极矩 $D$ 的空间转子，自由转动时，Hamilton 量表示为 $H_0 = \vec{L}^2/2I$。设转子置于均匀电场（沿 $z$ 轴方向）中，则受到作用 $H' = -D\mathcal{E}\cos\theta$，$\theta$ 是电偶极矩 $\vec{D}$ 与电场方向的夹角。
+\begin{enumerate}
+  \item 写出 $H_0$ 的本征值与本征函数；
+  \item 视 $H'$ 为微扰，求基态能级（到二级微扰修正）；
+  \item 取试探波函数为 $\psi = N(1 + \lambda H')\psi_0$，$\psi_0$ 为 $H_0$ 基态波函数，$\lambda$ 为变分参数。求基态能量，并与微扰论计算结果比较。
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\textbf{（1）$H_0$ 的本征值与本征函数}：
+
+角动量平方算符 $\vec{L}^2$ 的本征值为 $l(l+1)\hbar^2$，本征函数为球谐函数 $Y_{lm}(\theta,\varphi)$。因此 $H_0 = \frac{\vec{L}^2}{2I}$ 的本征值与本征函数为：
+\[
+\boxed{E_l^{(0)} = \frac{l(l+1)\hbar^2}{2I}, \qquad \psi_{lm}^{(0)}(\theta,\varphi) = Y_{lm}(\theta,\varphi),}
+\]
+其中 $l = 0, 1, 2, \cdots$，$m = -l, -l+1, \cdots, l$，能级 $E_l^{(0)}$ 的简并度为 $2l + 1$。
+
+\textbf{（2）微扰论求基态能级（到二级修正）}：
+
+基态为非简并的 $l = 0, m = 0$ 态：$E_0^{(0)} = 0$，$\psi_0 = Y_{00} = \frac{1}{\sqrt{4\pi}}$。
+
+注意 $\cos\theta\,Y_{00} = \frac{1}{\sqrt{3}}\,Y_{10}$，因此 $H'$ 作用在基态上给出：
+\[
+H'\ket{Y_{00}} = -\frac{D\mathcal{E}}{\sqrt{3}}\ket{Y_{10}}.
+\]
+由此立得所有矩阵元 $\bra{Y_{lm}}H'\ket{Y_{00}} = -\frac{D\mathcal{E}}{\sqrt{3}}\delta_{l,1}\delta_{m,0}$。
+- 一级修正：
+\[
+E_0^{(1)} = \bra{Y_{00}}H'\ket{Y_{00}} = 0.
+\]
+- 二级修正（只有 $l=1, m=0$ 项非零，$E_1^{(0)} = \frac{\hbar^2}{I}$）：
+\[
+E_0^{(2)} = \sum_{l\neq 0, m} \frac{|\bra{Y_{lm}}H'\ket{Y_{00}}|^2}{E_0^{(0)} - E_l^{(0)}} = \frac{(D\mathcal{E})^2 / 3}{0 - \hbar^2/I} = -\frac{I D^2 \mathcal{E}^2}{3\hbar^2}.
+\]
+故到二级微扰修正的基态能量为
+\[
+\boxed{E_0 \approx -\frac{I D^2 \mathcal{E}^2}{3\hbar^2}.}
+\]
+
+\textbf{（3）变分法求基态能量并与微扰论比较}：
+
+取试探波函数 $\psi(\lambda) = N(1 + \lambda H')\psi_0 = N\left(Y_{00} - \frac{\lambda D\mathcal{E}}{\sqrt{3}}Y_{10}\right)$。为简洁计，令 $c = -\frac{\lambda D\mathcal{E}}{\sqrt{3}}$（实变分参数），则 $\psi = N(Y_{00} + c Y_{10})$，归一化条件为 $N^2(1 + c^2) = 1$。
+
+直接计算 $H = H_0 + H'$ 的矩阵元：
+- $\bra{Y_{00}}H\ket{Y_{00}} = 0$；
+- $\bra{Y_{10}}H\ket{Y_{10}} = E_1^{(0)} + \bra{Y_{10}}H'\ket{Y_{10}} = \frac{\hbar^2}{I}$（因为 $\cos\theta$ 是奇宇称，对角元为零）；
+- $\bra{Y_{10}}H\ket{Y_{00}} = \bra{Y_{00}}H\ket{Y_{10}} = -\frac{D\mathcal{E}}{\sqrt{3}}$。
+
+因此能量泛函（精确，未作任何弱场近似！）为
+\[
+E(c) = \frac{c^2 E_1^{(0)} - \frac{2c D\mathcal{E}}{\sqrt{3}}}{1 + c^2}.
+\]
+这正是 $2\times 2$ 矩阵 $\begin{pmatrix} 0 & -D\mathcal{E}/\sqrt{3} \\ -D\mathcal{E}/\sqrt{3} & E_1^{(0)} \end{pmatrix}$ 的 Rayleigh 商，其最小值就是该矩阵的较低本征值：
+\[
+\boxed{E_{\min} = \frac{1}{2}\left[E_1^{(0)} - \sqrt{\bigl(E_1^{(0)}\bigr)^2 + \frac{4}{3}(D\mathcal{E})^2}\right] = \frac{\hbar^2}{2I}\left[1 - \sqrt{1 + \frac{4}{3}\left(\frac{I D\mathcal{E}}{\hbar^2}\right)^2}\right].}
+\]
+（对应的最优变分参数由 $\lambda_{\text{opt}} = -\frac{\sqrt{3}}{D\mathcal{E}}c_{\text{opt}}$ 给出，弱场时 $\lambda_{\text{opt}} \approx -\frac{I}{\hbar^2}$.)
+
+\textbf{与微扰论比较}：当外场较弱（$\frac{ID\mathcal{E}}{\hbar^2} \ll 1$）时，将平方根按 Taylor 级数展开：
+\[
+E_{\min} = \frac{\hbar^2}{2I}\left[1 - \left(1 + \frac{2}{3}\frac{I^2 D^2 \mathcal{E}^2}{\hbar^4} + O(\mathcal{E}^4)\right)\right] = -\frac{I D^2 \mathcal{E}^2}{3\hbar^2} + O(\mathcal{E}^4).
+\]
+在 $O(\mathcal{E}^2)$ 量级上，变分结果与二级微扰论结果\textbf{完全相等}！原因在于一阶修正波函数 $\ket{\psi_0^{(1)}} = \frac{H'_{10,00}}{E_0^{(0)} - E_1^{(0)}}\ket{Y_{10}}$ 恰好正比于 $H'\ket{\psi_0}$，完全落在该试探波函数族之内。而在强场下，变分结果严格给出了能量上界（不发散且自动包含部分高阶修正）。
+\end{solution}
+
+\begin{problem}{习题 14.14}{第 14 章\quad 课后习题}
+质量为 $\mu$ 的粒子在具有空间反射不变性的势场 $V(x) = F|x|\ (F > 0)$ 中运动。分别取下列类型试探波函数求基态能量：
+\begin{enumerate}
+  \item $\psi = \sqrt{\lambda}\exp(-\lambda|x|)$；
+  \item $\psi = N\exp(-\alpha^2 x^2/2)$；
+  \item $\psi = \begin{cases} N\left(1 - \frac{|x|}{a}\right), & |x| < a, \\ 0, & |x| > a, \end{cases}$ $N$ 为归一化常数，$a$ 为变分参数。
+\end{enumerate}
+并与精确解比较，给予物理上说明。
+\end{problem}
+\begin{solution}
+引进特征能量单位 $E_u = \left(\frac{\hbar^2 F^2}{\mu}\right)^{1/3}$。对于 $x > 0$，精确的 Schrödinger 方程经变量替换可化为 Airy 方程，偶宇称基态满足 $\mathrm{Ai}'(-a_1) = 0$，其中 $a_1 \approx 1.01879$ 为 Airy 函数导数的第一个负零点的绝对值。因此精确基态能量为
+\[
+E_0^{\text{exact}} = a_1 \left(\frac{\hbar^2 F^2}{2\mu}\right)^{1/3} = 2^{-1/3} a_1 E_u \approx 0.8086\,E_u.
+\]
+注意势能 $V(x) = F|x|$ 是 $1$ 次齐次函数，由位力定理，在真实态和各标度变分极值处均满足 $2\overline{T} = \overline{V}$，故 $E_{\min} = 3\overline{T} = \frac{3}{2}\overline{V}$。
+
+\textbf{（1）指数型 $\psi(x) = \sqrt{\lambda}\mathrm{e}^{-\lambda|x|}$ （$\lambda > 0$）}：
+
+已归一化（$\int_{-\infty}^\infty \lambda \mathrm{e}^{-2\lambda|x|}\,\dd x = 1$）。用分部积分形式计算动能：
+\begin{align*}
+\overline{T} &= \frac{\hbar^2}{2\mu}\int_{-\infty}^{\infty} |\psi'(x)|^2\,\dd x = \frac{\hbar^2}{\mu}\int_0^\infty \lambda^3 \mathrm{e}^{-2\lambda x}\,\dd x = \frac{\hbar^2\lambda^2}{2\mu}, \\
+\overline{V} &= 2F\int_0^\infty x\,\lambda\mathrm{e}^{-2\lambda x}\,\dd x = \frac{F}{2\lambda}.
+\end{align*}
+能量泛函 $E(\lambda) = \frac{\hbar^2\lambda^2}{2\mu} + \frac{F}{2\lambda}$。由 $\frac{\dd E}{\dd\lambda} = \frac{\hbar^2\lambda}{\mu} - \frac{F}{2\lambda^2} = 0$ 得
+\[
+\lambda_{\text{opt}} = \left(\frac{\mu F}{2\hbar^2}\right)^{1/3}, \qquad \boxed{E^{(1)} = \frac{3}{2}\cdot 2^{-2/3} E_u = 3\cdot 2^{-5/3}\left(\frac{\hbar^2 F^2}{\mu}\right)^{1/3} \approx 0.9449\,E_u.}
+\]
+相对于精确值偏高约 $16.9\%$。
+
+\textbf{（2）Gaussian 型 $\psi(x) = N\mathrm{e}^{-\alpha^2 x^2/2}$ （$\alpha > 0$）}：
+
+归一化常数 $N = \left(\frac{\alpha}{\sqrt{\pi}}\right)^{1/2}$。动能与势能平均值为：
+\begin{align*}
+\overline{T} &= \frac{\hbar^2\alpha^2}{4\mu}, \\
+\overline{V} &= 2F\frac{\alpha}{\sqrt{\pi}}\int_0^\infty x\,\mathrm{e}^{-\alpha^2 x^2}\,\dd x = \frac{F}{\alpha\sqrt{\pi}}.
+\end{align*}
+能量泛函 $E(\alpha) = \frac{\hbar^2\alpha^2}{4\mu} + \frac{F}{\alpha\sqrt{\pi}}$。由 $\frac{\dd E}{\dd\alpha} = \frac{\hbar^2\alpha}{2\mu} - \frac{F}{\alpha^2\sqrt{\pi}} = 0$ 得
+\[
+\alpha_{\text{opt}} = \left(\frac{2\mu F}{\hbar^2\sqrt{\pi}}\right)^{1/3}, \qquad \boxed{E^{(2)} = \frac{3}{4}\left(\frac{4}{\pi}\right)^{1/3}\left(\frac{\hbar^2 F^2}{\mu}\right)^{1/3} \approx 0.8129\,E_u.}
+\]
+相对于精确值仅偏高约 $0.53\%$！
+
+\textbf{（3）三角函数型（分段线性） $\psi(x) = N(1 - |x|/a)\ (|x| < a)$}：
+
+归一化常数 $N = \sqrt{\frac{3}{2a}}$。动能（同习题 14.2）和势能平均值为：
+\begin{align*}
+\overline{T} &= \frac{\hbar^2}{2\mu}\cdot 2\int_0^a \frac{N^2}{a^2}\,\dd x = \frac{3\hbar^2}{2\mu a^2}, \\
+\overline{V} &= 2FN^2\int_0^a x\left(1 - \frac{x}{a}\right)^2\dd x = 2F\cdot\frac{3}{2a}\cdot a^2\left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right) = \frac{Fa}{4}.
+\end{align*}
+能量泛函 $E(a) = \frac{3\hbar^2}{2\mu a^2} + \frac{Fa}{4}$。由 $\frac{\dd E}{\dd a} = -\frac{3\hbar^2}{\mu a^3} + \frac{F}{4} = 0$ 得
+\[
+a_{\text{opt}} = \left(\frac{12\hbar^2}{\mu F}\right)^{1/3}, \qquad \boxed{E^{(3)} = \frac{3}{8}\cdot 12^{1/3}\left(\frac{\hbar^2 F^2}{\mu}\right)^{1/3} \approx 0.8585\,E_u.}
+\]
+相对于精确值偏高约 $6.17\%$。
+
+\textbf{比较与物理说明}：
+\[
+E_0^{\text{exact}} \approx 0.8086\,E_u < E^{(2)} \approx 0.8129\,E_u < E^{(3)} \approx 0.8585\,E_u < E^{(1)} \approx 0.9449\,E_u.
+\]
+（相对误差依次为 $0.53\%$、$6.17\%$、$16.9\%$。）原因在于：
+1. 在 $x = 0$ 处，势能 $V(x) = F|x|$ 连续且有限，因此精确波函数 $\psi_0(x)$ 必须是\textbf{光滑}的（一阶导数连续，且满足 $\psi_0''(0) = -\frac{2\mu E_0}{\hbar^2}\psi_0(0) < 0$，呈下凹形）。
+2. Gaussian 波函数在原点光滑且下凹，形态与 Airy 函数主峰最为接近，且在远处快速衰减，因此精度最高（误差仅 $0.53\%$）。
+3. 指数型和三角型波函数在 $x = 0$ 处都有\textbf{尖点}（一阶导数跳变），引入了过高的动能惩罚（三角型还在 $x = \pm a$ 处截断，但其在原点附近的斜率变化相对平缓，远端衰减也比纯指数快，因此优于指数型）。
+\end{solution}
+
+\begin{problem}{习题 14.15}{第 14 章\quad 课后习题}
+设在氘核中，质子与中子的作用表示成 $V(r) = -A\exp(-r/a)$（$A = 32.7\,\mathrm{MeV}$，$a = 2.16\times 10^{-13}\,\mathrm{cm}$）。氘核内部的中子与质子的相对运动波函数试取为 $R(r) = N\exp(-\lambda r/2a)$，$\lambda$ 为变分参数，$N = \sqrt{\lambda^3/2a^3}$ 为归一化常数。用变分法计算氘核的基态能量。
+\end{problem}
+\begin{solution}
+氘核基态为 $s$ 波（$l = 0$），完整归一化波函数为 $\psi(r) = \frac{1}{\sqrt{4\pi}}R(r) = \frac{N}{\sqrt{4\pi}}\mathrm{e}^{-\lambda r/2a}$，其中 $N^2 = \frac{\lambda^3}{2a^3}$（验证：$\int_0^\infty r^2 \mathrm{e}^{-\lambda r/a}\,\dd r = \frac{2a^3}{\lambda^3}$）。
+
+\textbf{计算动能平均值}：
+\begin{align*}
+\bra{\psi}T\ket{\psi} &= \frac{\hbar^2}{2\mu}\int_0^\infty r^2 \left|\frac{\dd R}{\dd r}\right|^2\dd r = \frac{\hbar^2}{2\mu} N^2 \left(\frac{\lambda}{2a}\right)^2 \int_0^\infty r^2 \mathrm{e}^{-\lambda r/a}\,\dd r \\
+&= \frac{\hbar^2}{2\mu}\cdot\frac{\lambda^2}{4a^2} = \frac{\hbar^2\lambda^2}{8\mu a^2},
+\end{align*}
+其中 $\mu = \frac{m_p m_n}{m_p + m_n}$ 为质子--中子约化质量。
+
+\textbf{计算势能平均值}：
+\begin{align*}
+\bra{\psi}V\ket{\psi} &= -A N^2 \int_0^\infty r^2 \mathrm{e}^{-(\lambda + 1)r/a}\,\dd r = -A\cdot\frac{\lambda^3}{2a^3}\cdot\frac{2a^3}{(\lambda + 1)^3} \\
+&= -A\left(\frac{\lambda}{\lambda + 1}\right)^3.
+\end{align*}
+
+因此能量泛函为
+\[
+E(\lambda) = \frac{\hbar^2}{8\mu a^2}\lambda^2 - A\left(\frac{\lambda}{\lambda + 1}\right)^3.
+\]
+代入物理常数：$\hbar c = 197.327\,\mathrm{MeV\cdot fm}$，$a = 2.16\,\mathrm{fm}$，$\mu c^2 = \frac{938.27 + 939.57}{4} \approx 469.46\,\mathrm{MeV}$，得
+\[
+T_0 \equiv \frac{\hbar^2}{8\mu a^2} = \frac{(\hbar c)^2}{8(\mu c^2) a^2} \approx 2.2222\,\mathrm{MeV}.
+\]
+对 $\lambda$ 求极值：
+\[
+\frac{\dd E}{\dd\lambda} = 2T_0 \lambda - \frac{3A\lambda^2}{(\lambda + 1)^4} = 0 \implies \frac{(\lambda + 1)^4}{\lambda} = \frac{3A}{2T_0} \approx \frac{3\times 32.7}{2\times 2.2222} \approx 22.073.
+\]
+函数 $f(\lambda) = \frac{(\lambda + 1)^4}{\lambda}$ 在 $\lambda > \frac{1}{3}$ 时严格单调递增（对应能量极小值）。数值求解该方程（例如二分法或 Newton 迭代）得：
+\[
+\lambda_{\text{opt}} \approx 1.3259.
+\]
+代回 $E(\lambda)$ 得氘核基态能量上限：
+\begin{align*}
+E(\lambda_{\text{opt}}) &= 2.2222\times (1.3259)^2 - 32.7\times\left(\frac{1.3259}{2.3259}\right)^3 \\
+&\approx 3.9068 - 6.0579 = \boxed{-2.151\,\mathrm{MeV}.}
+\end{align*}
+\textbf{物理核查}：氘核基态结合能的实验值为 $-2.225\,\mathrm{MeV}$。如此简单的单参数指数试探波函数给出的变分上限 $-2.151\,\mathrm{MeV}$ 仅比实验值高出约 $0.074\,\mathrm{MeV}$（约 $3.3\%$）。
+\end{solution}
+
+\begin{problem}{习题 14.16}{第 14 章\quad 课后习题}
+设氘核中质子与中子的作用为 Yukawa 势 $V(r) = -V_0\exp\left(-\frac{r}{a}\right)\Big/\left(\frac{r}{a}\right)\ (V_0, a > 0)$。取试探波函数 $\psi \sim \exp(-\lambda r/2a)$，求基态能量。
+\end{problem}
+\begin{solution}
+归一化的 $s$ 波试探波函数为
+\[
+\psi(r) = \sqrt{\frac{\lambda^3}{8\pi a^3}}\,\exp\!\left(-\frac{\lambda r}{2a}\right), \qquad \lambda > 0.
+\]
+动能平均值与习题 14.15 完全相同：
+\[
+\bra{\psi}T\ket{\psi} = \frac{\hbar^2\lambda^2}{8\mu a^2}.
+\]
+计算 Yukawa 势的平均值：
+\begin{align*}
+\bra{\psi}V\ket{\psi} &= -V_0 a \cdot 4\pi \cdot \frac{\lambda^3}{8\pi a^3} \int_0^\infty r\,\mathrm{e}^{-(\lambda + 1)r/a}\,\dd r \\
+&= -\frac{V_0 \lambda^3}{2a^2} \cdot \frac{a^2}{(\lambda + 1)^2} = -\frac{V_0}{2}\,\frac{\lambda^3}{(\lambda + 1)^2}.
+\end{align*}
+于是能量泛函为
+\[
+E(\lambda) = \frac{\hbar^2}{8\mu a^2}\lambda^2 - \frac{V_0}{2}\,\frac{\lambda^3}{(\lambda + 1)^2}.
+\]
+引入无量纲势阱强度参数 $\beta = \frac{2\mu a^2 V_0}{\hbar^2} > 0$，则
+\[
+E(\lambda) = \frac{\hbar^2}{8\mu a^2}\left[\lambda^2 - 2\beta\,\frac{\lambda^3}{(\lambda + 1)^2}\right].
+\]
+对 $\lambda$ 求极值：
+\[
+\frac{\dd E}{\dd\lambda} = \frac{\hbar^2}{8\mu a^2}\left[2\lambda - 2\beta\,\frac{3\lambda^2(\lambda+1) - 2\lambda^3}{(\lambda+1)^3}\right] = \frac{\hbar^2\lambda}{4\mu a^2}\left[1 - \beta\,\frac{\lambda(\lambda+3)}{(\lambda+1)^3}\right] = 0.
+\]
+非平凡极值满足三次代数方程：
+\[
+\boxed{\beta = \frac{(\lambda + 1)^3}{\lambda(\lambda + 3)} \qquad \left(\text{即 }\frac{\lambda(\lambda + 3)}{(\lambda + 1)^3} = \frac{\hbar^2}{2\mu a^2 V_0}\right).}
+\]
+利用极值条件将 $\beta$ 代回 $E(\lambda)$，得到参数化形式的基态能量上限：
+\[
+\boxed{E_0 \leqslant E(\lambda_{\text{opt}}) = \frac{\hbar^2}{8\mu a^2}\lambda_{\text{opt}}^2\left[1 - \frac{2(\lambda_{\text{opt}}+1)}{\lambda_{\text{opt}}+3}\right] = -\frac{\hbar^2}{8\mu a^2}\cdot\frac{\lambda_{\text{opt}}^2(\lambda_{\text{opt}} - 1)}{\lambda_{\text{opt}} + 3},}
+\]
+或等价地表示为 $V_0$ 的函数：
+\[
+E_0 \leqslant -\frac{V_0}{2}\,\frac{\lambda_{\text{opt}}^3(\lambda_{\text{opt}} - 1)}{(\lambda_{\text{opt}} + 1)^3}.
+\]
+\textbf{束缚态存在条件讨论}：要使 $E(\lambda_{\text{opt}}) < 0$，必须有 $\lambda_{\text{opt}} > 1$。在 $\lambda = 1$ 处对应 $\beta = \frac{2^3}{1\cdot 4} = 2$。因此由该变分波函数给出的存在束缚态的充分条件为：
+\[
+\beta = \frac{2\mu a^2 V_0}{\hbar^2} > 2 \quad (\text{即 }V_0 > \frac{\hbar^2}{\mu a^2}).
+\]
+（已知 Yukawa 势存在束缚态的精确数值阈值为 $\beta_c \approx 1.6799$，单参数变分法给出的阈值 $2$ 偏高约 $19\%$；而当 $\beta \gg 1$ 时，$\lambda_{\text{opt}} \approx \beta \gg 1$，能量趋近于 Coulomb 势极限 $E_0 \approx -\frac{\mu (V_0 a)^2}{2\hbar^2}$，物理图像完全正确！）
+\end{solution}
+
+\begin{problem}{习题 14.17}{第 14 章\quad 课后习题}
+氢原子置于均匀外电场 $\mathcal{E}$（沿 $z$ 轴方向）中，外场作用 $H' = e\mathcal{E}z$。取试探波函数为 $\psi = N(1 + \lambda H')\psi_0$，$\psi_0$ 是无外电场时的基态波函数（即 $\psi_{100}$），求基态能量和电极化率，和微扰论计算结果比较。
+\end{problem}
+\begin{solution}
+因为 $H' = e\mathcal{E}z$，试探波函数 $\psi = N(1 + \lambda H')\psi_0 = N(1 + \tilde{\lambda}z)\psi_{100}$（其中 $\tilde{\lambda} = \lambda e\mathcal{E}$）与习题 14.9 的试探波函数完全相同。
+
+\textbf{变分法计算（保留到 $\mathcal{E}^2$）}：
+
+由习题 14.9 的计算结果：
+\begin{align*}
+\bra{\psi_0}H'\ket{\psi_0} &= e\mathcal{E}\bra{\psi_{100}}z\ket{\psi_{100}} = 0, \\
+\bra{\psi_0}(H')^2\ket{\psi_0} &= e^2\mathcal{E}^2\bra{\psi_{100}}z^2\ket{\psi_{100}} = e^2\mathcal{E}^2 a_0^2, \\
+\bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0} &= e^2\mathcal{E}^2\bra{\psi_{100}}z(H_0 - E_0)z\ket{\psi_{100}} = e^2\mathcal{E}^2\frac{\hbar^2}{2\mu} = \frac{1}{2}e^4\mathcal{E}^2 a_0,
+\end{align*}
+其中 $a_0 = \frac{\hbar^2}{\mu e^2}$ 为 Bohr 半径，$E_0 = -\frac{e^2}{2a_0}$ 为无外场基态能量。
+
+直接代入习题 14.6 的一般公式：
+\[
+E_{\min} = E_0 - \frac{\bigl[\bra{\psi_0}(H')^2\ket{\psi_0}\bigr]^2}{\bra{\psi_0}H'(H_0 - E_0)H'\ket{\psi_0}} = E_0 - \frac{e^4\mathcal{E}^4 a_0^4}{\frac{1}{2}e^4\mathcal{E}^2 a_0} = E_0 - 2 a_0^3 \mathcal{E}^2.
+\]
+（最优变分参数为 $\lambda_{\text{opt}} = -\frac{2a_0}{e^2} = \frac{1}{E_0}$。）
+
+由 $E(\mathcal{E}) = E_0 - \frac{1}{2}\alpha\mathcal{E}^2$，得电极化率：
+\[
+\boxed{E(\mathcal{E}) = E_0 - 2a_0^3\mathcal{E}^2, \qquad \alpha = 4a_0^3.}
+\]
+（注：采用 Gaussian 单位制；在 SI 单位制中为 $\alpha = 4\pi\varepsilon_0\cdot 4a_0^3$。）
+
+\textbf{与微扰论结果比较}：
+- \textbf{精确二级微扰论结果}（Dalgarno--Lewis 精确求解或利用一阶修正波函数 $\psi_0^{(1)} = -\frac{\mu e\mathcal{E}}{\hbar^2}\left(a_0 + \frac{r}{2}\right)z\psi_{100}$）：
+\[
+E_0^{(2)} = -\frac{9}{4}a_0^3\mathcal{E}^2, \qquad \alpha_{\text{exact}} = \frac{9}{2}a_0^3 = 4.5a_0^3.
+\]
+- \textbf{单参数变分法结果}：$\alpha = 4a_0^3$，给出精确极化率的 $\frac{4}{4.5} = \frac{8}{9} \approx 88.9\%$，且满足变分上界 $E_0 - 2a_0^3\mathcal{E}^2 > E_0 - \frac{9}{4}a_0^3\mathcal{E}^2$。
+- 比较两者波函数可知，若将试探波函数推广为 $\psi = N\bigl[1 + (\lambda_1 + \lambda_2 r)z\bigr]\psi_{100}$，即可精确复现精确的二级微扰能量 $-\frac{9}{4}a_0^3\mathcal{E}^2$ 与极化率 $\frac{9}{2}a_0^3$。
+\end{solution}

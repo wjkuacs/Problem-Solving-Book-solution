@@ -1,0 +1,2298 @@
+\bookchapter{3}{一维定态问题}
+
+\booksection{正文例题与练习}
+\begin{problem}{练习 3.1.1}{第 3 章\quad 正文练习}
+对于三维情况，试证明一维定态一般性质的定理 1$\sim$4（即：能量本征值为实数；简并时本征函数可取为实函数；若势能具有空间反演对称性，则能量本征函数可取具有确定宇称；非简并束缚态必具有确定宇称）。
+\end{problem}
+
+\begin{solution}
+三维定态 Schrödinger 方程为
+\[
+\hat{H}\psi(\vec{r}) = E\psi(\vec{r}), \qquad \hat{H} = -\frac{\hbar^2}{2\mu}\nabla^2 + V(\vec{r}),
+\]
+其中势能 $V(\vec{r})$ 为实函数。下面逐一证明四个定理。
+
+\textbf{定理 1（能量本征值为实数）：}
+对束缚态波函数 $\psi(\vec{r})$（满足无穷远处 $\psi(\vec{r})\to 0$ 且归一化 $\int |\psi|^2\,\dd^3 r = 1$），用 $\psi^*(\vec{r})$ 左乘定态方程并在全空间积分，得
+\[
+E = \int \psi^*(\vec{r})\hat{H}\psi(\vec{r})\,\dd^3 r.
+\]
+取复共轭，并利用分部积分（Green 公式）及边界条件 $\psi\to 0$，有
+\begin{align*}
+E^* &= \int \psi(\vec{r})\left(-\frac{\hbar^2}{2\mu}\nabla^2 + V(\vec{r})\right)\psi^*(\vec{r})\,\dd^3 r \\
+    &= \int \psi^*(\vec{r})\left(-\frac{\hbar^2}{2\mu}\nabla^2 + V(\vec{r})\right)\psi(\vec{r})\,\dd^3 r = E.
+\end{align*}
+因此 $E^* = E$，即能量本征值 $E$ 必为实数。（对于连续谱散射态，也可由 $\hat{H}$ 的厄米性或归一化在有限大箱中得到相同结论。）
+
+\textbf{定理 2（简并时本征函数可取为实函数）：}
+由于 $E$ 与 $V(\vec{r})$ 均为实数，对定态方程取复共轭可得
+\[
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 + V(\vec{r})\right]\psi^*(\vec{r}) = E\psi^*(\vec{r}),
+\]
+即若 $\psi(\vec{r})$ 是属于能级 $E$ 的本征函数，则 $\psi^*(\vec{r})$ 也是属于同一能级 $E$ 的本征函数。因此线性组合
+\[
+\psi_1(\vec{r}) = \frac{1}{2}\bigl(\psi + \psi^*\bigr) = \operatorname{Re}\psi, \qquad
+\psi_2(\vec{r}) = \frac{1}{2\mathrm{i}}\bigl(\psi - \psi^*\bigr) = \operatorname{Im}\psi
+\]
+均为属于能级 $E$ 的实本征函数。若能级 $E$ 简并，通过将各简并本征函数分解为实部与虚部，总可从中选出一组线性无关的实本征函数作为该简并子空间的基（再经 Schmidt 正交化仍为实函数）。（特别地，若能级非简并，则 $\psi$ 与 $\psi^*$ 仅差一常数相位因子，故 $\psi$ 可取为实函数。）
+
+\textbf{定理 3（空间反演对称性下本征函数可取具有确定宇称）：}
+设势能满足空间反演对称性 $V(-\vec{r}) = V(\vec{r})$。在定态方程中作代换 $\vec{r}\to -\vec{r}$，因 $\nabla^2$ 在空间反演下不变，得
+\[
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 + V(\vec{r})\right]\psi(-\vec{r}) = E\psi(-\vec{r}),
+\]
+即 $\psi(-\vec{r})$ 与 $\psi(\vec{r})$ 属于同一能级 $E$。定义
+\[
+\psi_+(\vec{r}) = \frac{1}{2}\bigl[\psi(\vec{r}) + \psi(-\vec{r})\bigr], \qquad
+\psi_-(\vec{r}) = \frac{1}{2}\bigl[\psi(\vec{r}) - \psi(-\vec{r})\bigr],
+\]
+则二者均为属于能级 $E$ 的本征函数，且满足
+\[
+\psi_+(-\vec{r}) = +\psi_+(\vec{r}) \quad (\text{偶宇称}), \qquad
+\psi_-(-\vec{r}) = -\psi_-(\vec{r}) \quad (\text{奇宇称}).
+\]
+由于 $\psi = \psi_+ + \psi_-$，故能量本征函数总可取为具有确定宇称的函数。
+
+\textbf{定理 4（非简并束缚态必具有确定宇称）：}
+若 $V(-\vec{r}) = V(\vec{r})$ 且束缚态能级 $E$ 非简并，由定理 3 知 $\psi(-\vec{r})$ 与 $\psi(\vec{r})$ 必线性相关，即存在常数 $c$ 使得
+\[
+\psi(-\vec{r}) = c\,\psi(\vec{r}).
+\]
+再作一次空间反演 $\vec{r}\to -\vec{r}$，得
+\[
+\psi(\vec{r}) = c\,\psi(-\vec{r}) = c^2\psi(\vec{r}).
+\]
+因 $\psi(\vec{r})$ 不恒为零，故 $c^2 = 1$，从而 $c = +1$ 或 $c = -1$。即 $\psi(\vec{r})$ 必具有确定的宇称（偶宇称或奇宇称）。
+
+\textbf{注}：三维情况下，与一维不同，由于角动量等守恒量的存在，束缚态能级经常出现简并（如各向同性谐振子、库仑势），因此定理 4 中的“非简并”条件尤为重要。
+\end{solution}
+
+\begin{problem}{练习 3.2.1}{第 3 章\quad 正文练习}
+设粒子限制在二维无限深势阱中运动，
+\[
+V(x,y) = \begin{cases} 0, & 0 < x < a,\ 0 < y < b, \\ \infty, & \text{其他地方}. \end{cases}
+\]
+设 $a = b$，求粒子的能量本征值与本征函数，并讨论能级的简并度。
+\end{problem}
+
+\begin{solution}
+在势阱内部（$0 < x < a,\ 0 < y < b$），定态 Schrödinger 方程为
+\[
+-\frac{\hbar^2}{2\mu}\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right)\psi(x,y) = E\psi(x,y),
+\]
+边界条件为 $\psi(0,y) = \psi(a,y) = \psi(x,0) = \psi(x,b) = 0$。
+
+采用分离变量法，令 $\psi(x,y) = X(x)Y(y)$，代入方程并除以 $X(x)Y(y)$ 得
+\[
+-\frac{\hbar^2}{2\mu}\frac{X''(x)}{X(x)} - \frac{\hbar^2}{2\mu}\frac{Y''(y)}{Y(y)} = E.
+\]
+方程拆为两个独立的一维无限深势阱方程：
+\[
+-\frac{\hbar^2}{2\mu}X''(x) = E_x X(x), \qquad -\frac{\hbar^2}{2\mu}Y''(y) = E_y Y(y), \qquad E = E_x + E_y.
+\]
+结合边界条件与归一化条件，直接得到一般矩形势阱的本征值与本征函数：
+\[
+E_{n_x n_y} = \frac{\pi^2\hbar^2}{2\mu}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2}\right), \qquad
+\psi_{n_x n_y}(x,y) = \frac{2}{\sqrt{ab}}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{b},
+\]
+其中 $n_x, n_y = 1, 2, 3, \cdots$。
+
+当 $a = b$ 时，能量本征值和归一化本征函数为
+\[
+\boxed{E_{n_x n_y} = \frac{\pi^2\hbar^2}{2\mu a^2}\bigl(n_x^2 + n_y^2\bigr), \qquad
+\psi_{n_x n_y}(x,y) = \frac{2}{a}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}}
+\]
+（势阱外 $\psi(x,y) = 0$，$n_x, n_y = 1, 2, 3, \cdots$）。
+
+\textbf{能级简并度讨论：}
+能级简并度等于满足 $n_x^2 + n_y^2 = N$ 的正整数对 $(n_x, n_y)$ 的个数。由于 $x, y$ 具有交换对称性，只要 $n_x \neq n_y$，$(n_x, n_y)$ 与 $(n_y, n_x)$ 就对应同一能量（对称性简并，至少 $2$ 重）。此外，对于某些较大的 $N$，还可能存在非由交换对称性引起的“偶然简并”（如 $1^2 + 7^2 = 5^2 + 5^2 = 50$，简并度为 $3$；$1^2 + 8^2 = 4^2 + 7^2 = 65$，简并度为 $4$）。前几条能级的简并情况如下：
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n_x^2 + n_y^2$ & 能量（单位：$\frac{\pi^2\hbar^2}{2\mu a^2}$） & 量子数组合 $(n_x, n_y)$ & 简并度 \\
+\midrule
+$2$ & $2$ & $(1,1)$ & $1$ \\
+$5$ & $5$ & $(1,2),(2,1)$ & $2$ \\
+$8$ & $8$ & $(2,2)$ & $1$ \\
+$10$ & $10$ & $(1,3),(3,1)$ & $2$ \\
+$13$ & $13$ & $(2,3),(3,2)$ & $2$ \\
+$17$ & $17$ & $(1,4),(4,1)$ & $2$ \\
+$18$ & $18$ & $(3,3)$ & $1$ \\
+$50$ & $50$ & $(1,7),(7,1),(5,5)$ & $3$（含偶然简并） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{solution}
+
+\begin{problem}{练习 3.2.2}{第 3 章\quad 正文练习}
+设粒子限制在三维矩形“匣子”中运动，即
+\[
+V(x,y,z) = \begin{cases} 0, & 0 < x < a,\ 0 < y < b,\ 0 < z < c, \\ \infty, & \text{其他地方}. \end{cases}
+\]
+设 $a = b = c$，求粒子的能量本征值与本征函数，并讨论能级的简并度。
+\end{problem}
+
+\begin{solution}
+在匣子内部（$0 < x < a,\ 0 < y < b,\ 0 < z < c$），定态 Schrödinger 方程为
+\[
+-\frac{\hbar^2}{2\mu}\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\right)\psi(x,y,z) = E\psi(x,y,z),
+\]
+边界条件为波函数在六个壁面上均为零。
+
+采用分离变量法 $\psi(x,y,z) = X(x)Y(y)Z(z)$，得到三个独立的一维无限深势阱方程，能量满足 $E = E_x + E_y + E_z$。对一般矩形匣子，有
+\[
+E_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2\mu}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2}\right),
+\]
+\[
+\psi_{n_x n_y n_z}(x,y,z) = \sqrt{\frac{8}{abc}}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{b}\sin\frac{n_z\pi z}{c}
+\]
+（$n_x, n_y, n_z = 1, 2, 3, \cdots$）。
+
+当 $a = b = c$ 时，能量本征值和归一化本征函数为
+\[
+\boxed{E_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2\mu a^2}\bigl(n_x^2 + n_y^2 + n_z^2\bigr), \qquad
+\psi_{n_x n_y n_z}(x,y,z) = \left(\frac{2}{a}\right)^{3/2}\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}\sin\frac{n_z\pi z}{a}}
+\]
+（匣子外 $\psi(x,y,z) = 0$，$n_x, n_y, n_z = 1, 2, 3, \cdots$）。
+
+\textbf{能级简并度讨论：}
+能级简并度等于满足 $n_x^2 + n_y^2 + n_z^2 = N$ 的正整数三元组 $(n_x, n_y, n_z)$ 的个数。由于 $x, y, z$ 坐标具有置换对称性：
+\begin{itemize}
+  \item 三者全相等（如 $(1,1,1)$）：置换给出 $1$ 个态；
+  \item 两同异一（如 $(1,1,2)$）：置换给出 $3$ 个态；
+  \item 三者全不同（如 $(1,2,3)$）：置换给出 $6$ 个态。
+\end{itemize}
+此外，当不同组无序三元组给出相同平方和时（如 $3^2+3^2+3^2 = 1^2+1^2+5^2 = 27$），还会出现偶然简并（简并度 $1+3=4$）。前几条能级如下：
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n_x^2 + n_y^2 + n_z^2$ & 能量（单位：$\frac{\pi^2\hbar^2}{2\mu a^2}$） & 代表组合 $\{n_x, n_y, n_z\}$ & 简并度 \\
+\midrule
+$3$ & $3$ & $\{1,1,1\}$ & $1$ \\
+$6$ & $6$ & $\{1,1,2\}$ & $3$ \\
+$9$ & $9$ & $\{1,2,2\}$ & $3$ \\
+$11$ & $11$ & $\{1,1,3\}$ & $3$ \\
+$12$ & $12$ & $\{2,2,2\}$ & $1$ \\
+$14$ & $14$ & $\{1,2,3\}$ & $6$ \\
+$27$ & $27$ & $\{3,3,3\},\ \{1,1,5\}$ & $4$（含偶然简并） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{solution}
+
+\begin{problem}{练习 3.2.3}{第 3 章\quad 正文练习}
+对于一维（宽度 $L$）、二维（$a=b=L$）、三维（$a=b=c=L$）无限深方势阱中的粒子，在大量子数情况下，分别讨论它们的态密度 $\rho(E) = \frac{\dd N}{\dd E}$，即单位能量范围中的态数，并讨论 $\rho(E)$ 对能量 $E$、参数 $L$、质量 $m$ 的依赖关系。
+\end{problem}
+
+\begin{solution}
+在 $d$ 维（$d = 1, 2, 3$）边长为 $L$ 的无限深方势阱中，能量本征值为
+\[
+E = \frac{\pi^2\hbar^2}{2mL^2}\sum_{i=1}^{d} n_i^2 = \frac{\pi^2\hbar^2}{2mL^2} R^2,
+\]
+其中 $R = \sqrt{\sum_{i=1}^d n_i^2}$ 为量子数空间第一象限（卦限）的矢径。因此
+\[
+R = \frac{L}{\pi\hbar}\sqrt{2mE}.
+\]
+在大量子数极限下（$R \gg 1$），量子态在 $n_i > 0$ 的空间内近似均匀分布，每个量子态占据单位体积 $1$，因此能量小于或等于 $E$ 的总态数 $N(E)$ 近似等于半径为 $R$ 的 $d$ 维超球在第一象限（卦限）内的“体积”。由此求导即可得态密度 $\rho(E) = \frac{\dd N}{\dd E}$。
+
+\textbf{（1）一维（$d = 1$）：}
+\[
+N_1(E) \approx R = \frac{L}{\pi\hbar}\sqrt{2mE},
+\]
+求导得
+\[
+\boxed{\rho_1(E) = \frac{\dd N_1}{\dd E} = \frac{L}{\pi\hbar}\sqrt{\frac{m}{2E}} = \frac{L}{\pi\hbar}\left(\frac{m}{2}\right)^{1/2} E^{-1/2}.}
+\]
+
+\textbf{（2）二维（$d = 2$）：}
+第一象限四分之一圆的面积为
+\[
+N_2(E) \approx \frac{1}{4}\pi R^2 = \frac{1}{4}\pi \cdot \frac{2mL^2 E}{\pi^2\hbar^2} = \frac{mL^2}{2\pi\hbar^2} E,
+\]
+求导得
+\[
+\boxed{\rho_2(E) = \frac{\dd N_2}{\dd E} = \frac{mL^2}{2\pi\hbar^2}.}
+\]
+
+\textbf{（3）三维（$d = 3$）：}
+第一卦限八分之一球的体积为
+\[
+N_3(E) \approx \frac{1}{8}\cdot\frac{4}{3}\pi R^3 = \frac{\pi}{6}\left(\frac{L}{\pi\hbar}\sqrt{2mE}\right)^3 = \frac{L^3}{6\pi^2\hbar^3}(2mE)^{3/2},
+\]
+求导得
+\[
+\boxed{\rho_3(E) = \frac{\dd N_3}{\dd E} = \frac{L^3}{4\pi^2\hbar^3}(2m)^{3/2} E^{1/2}.}
+\]
+
+\textbf{依赖关系总结：}
+对一般维数 $d$，有统一的标度关系 $\rho_d(E) \propto L^d\, m^{d/2}\, E^{d/2 - 1}$：
+\begin{itemize}
+  \item \textbf{对体积 $L^d$ 的依赖}：均正比于系统尺度（长度 $L$、面积 $L^2$、体积 $L^3$），即 $\rho_d$ 是广延量；
+  \item \textbf{对质量 $m$ 的依赖}：分别为 $m^{1/2}$、$m^1$、$m^{3/2}$，质量越大，能级越密；
+  \item \textbf{对能量 $E$ 的依赖}：一维 $\propto E^{-1/2}$（随能量升高而减小）；二维 $\propto E^0$（与能量无关的常数）；三维 $\propto E^{1/2}$（随能量升高而增大）。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{练习 3.2.4}{第 3 章\quad 正文练习}
+试取一维无限深势阱的中心为坐标原点，即
+\[
+V(x) = \begin{cases} 0, & |x| < a/2, \\ \infty, & |x| > a/2. \end{cases}
+\]
+求其能量本征值与能量本征函数的表示式。
+\end{problem}
+
+\begin{solution}
+在势阱内（$|x| < a/2$），定态 Schrödinger 方程为
+\[
+\psi''(x) + k^2\psi(x) = 0, \qquad k = \frac{\sqrt{2\mu E}}{\hbar} > 0.
+\]
+势阱外（$|x| > a/2$），$\psi(x) = 0$。边界条件为 $\psi(\pm a/2) = 0$。
+
+由于势能 $V(x)$ 具有空间反演对称性 $V(-x) = V(x)$，且一维束缚态非简并，本征函数必具有确定宇称，即分为偶宇称和奇宇称两类：
+
+\textbf{（1）偶宇称态：}
+\[
+\psi_+(x) = A\cos(kx).
+\]
+由边界条件 $\psi_+(\pm a/2) = 0$ 得 $\cos\frac{ka}{2} = 0$，即
+\[
+\frac{ka}{2} = \left(l + \frac{1}{2}\right)\pi \implies k = \frac{(2l+1)\pi}{a} \qquad (l = 0, 1, 2, \cdots).
+\]
+令 $n = 2l + 1 = 1, 3, 5, \cdots$，归一化条件 $\int_{-a/2}^{a/2} A^2\cos^2\frac{n\pi x}{a}\,\dd x = \frac{a}{2}A^2 = 1$ 给出 $A = \sqrt{\frac{2}{a}}$。
+
+\textbf{（2）奇宇称态：}
+\[
+\psi_-(x) = B\sin(kx).
+\]
+由边界条件 $\psi_-(\pm a/2) = 0$ 得 $\sin\frac{ka}{2} = 0$，即
+\[
+\frac{ka}{2} = l\pi \implies k = \frac{2l\pi}{a} \qquad (l = 1, 2, 3, \cdots).
+\]
+令 $n = 2l = 2, 4, 6, \cdots$，归一化同样给出 $B = \sqrt{\frac{2}{a}}$。
+
+综合两类本征态，能量本征值为
+\[
+\boxed{E_n = \frac{n^2\pi^2\hbar^2}{2\mu a^2} \qquad (n = 1, 2, 3, \cdots),}
+\]
+能量本征函数为（$|x| < a/2$ 时，$|x| \ge a/2$ 时均为 $0$）
+\[
+\boxed{\psi_n(x) = \begin{cases}
+\sqrt{\dfrac{2}{a}}\cos\dfrac{n\pi x}{a}, & n = 1, 3, 5, \cdots \text{（偶宇称）}, \\[10pt]
+\sqrt{\dfrac{2}{a}}\sin\dfrac{n\pi x}{a}, & n = 2, 4, 6, \cdots \text{（奇宇称）}.
+\end{cases}}
+\]
+\textbf{说明}：与取 $0 < x < a$ 时相比，能级完全相同（平移坐标系不改变能量），波函数只需作代换 $x \to x + a/2$ 即可相互转换，且在中心对称坐标系下宇称特征更为明显。
+\end{solution}
+
+\begin{problem}{练习 3.2.5}{第 3 章\quad 正文练习}
+一维无限深势阱 $V(x)=\begin{cases} 0, & |x|<a/2 \\ \infty, & |x|>a/2 \end{cases}$ 中的粒子，处于基态（$n=1$），
+\[
+\psi_1(x) = \begin{cases} \sqrt{\frac{2}{a}}\cos\frac{\pi x}{a}, & |x| < a/2, \\ 0, & |x| > a/2. \end{cases}
+\]
+试讨论其动量和能量的概率分布。
+\end{problem}
+
+\begin{solution}
+\textbf{（1）能量的概率分布：}
+基态 $\psi_1(x)$ 本身就是哈密顿量 $\hat{H}$ 的本征态，对应的能量本征值为
+\[
+E_1 = \frac{\pi^2\hbar^2}{2\mu a^2}.
+\]
+因此能量有确定值 $E_1$，其概率分布为
+\[
+\boxed{w(E_n) = \delta_{n,1} = \begin{cases} 1, & n = 1 \ (E = E_1), \\ 0, & n \neq 1. \end{cases}}
+\]
+
+\textbf{（2）动量的概率分布：}
+粒子处于基态 $\psi_1(x)$ 时，其动量表象波函数为 $\psi_1(x)$ 的 Fourier 变换：
+\begin{align*}
+\varphi_1(p) &= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi_1(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x \\
+             &= \frac{1}{\sqrt{2\pi\hbar}}\sqrt{\frac{2}{a}}\int_{-a/2}^{a/2}\cos\frac{\pi x}{a}\,\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x.
+\end{align*}
+利用 $\cos\frac{\pi x}{a} = \frac{1}{2}\left(\mathrm{e}^{\mathrm{i}\pi x/a} + \mathrm{e}^{-\mathrm{i}\pi x/a}\right)$ 及 $k = p/\hbar$，积分得
+\begin{align*}
+\int_{-a/2}^{a/2}\cos\frac{\pi x}{a}\,\mathrm{e}^{-\mathrm{i}kx}\,\dd x
+&= \frac{1}{2}\int_{-a/2}^{a/2}\left[\mathrm{e}^{\mathrm{i}(\pi/a - k)x} + \mathrm{e}^{-\mathrm{i}(\pi/a + k)x}\right]\dd x \\
+&= \frac{\sin\left(\frac{\pi}{2} - \frac{ka}{2}\right)}{\pi/a - k} + \frac{\sin\left(\frac{\pi}{2} + \frac{ka}{2}\right)}{\pi/a + k} \\
+&= \cos\frac{ka}{2}\left(\frac{1}{\pi/a - k} + \frac{1}{\pi/a + k}\right)
+ = \frac{2\pi/a}{(\pi/a)^2 - k^2}\cos\frac{ka}{2}.
+\end{align*}
+代回 $\varphi_1(p)$ 并记 $p_1 = \frac{\pi\hbar}{a}$，得
+\begin{align*}
+\varphi_1(p) &= \sqrt{\frac{a}{\pi\hbar}}\,\frac{2\pi}{\pi^2 - (pa/\hbar)^2}\cos\frac{pa}{2\hbar} \\
+             &= \sqrt{\frac{4\pi\hbar^3}{a}}\,\frac{\cos\left(\frac{pa}{2\hbar}\right)}{p_1^2 - p^2}.
+\end{align*}
+因此动量的概率密度分布为
+\[
+\boxed{w(p) = |\varphi_1(p)|^2 = \frac{4\pi\hbar^3}{a}\,\frac{\cos^2\left(\dfrac{pa}{2\hbar}\right)}{\left(p_1^2 - p^2\right)^2}, \qquad p_1 = \frac{\pi\hbar}{a}.}
+\]
+\textbf{物理讨论：}
+\begin{itemize}
+  \item 在 $p = \pm p_1 = \pm\frac{\pi\hbar}{a}$ 处，分母为零但分子 $\cos^2(\pm\pi/2) = 0$，由 L'Hôpital 法则可得有限极限 $w(\pm p_1) = \frac{a}{4\pi\hbar}$；
+  \item 最大值位于 $p = 0$ 处，$w(0) = \frac{4a}{\pi^3\hbar}$；
+  \item 与经典粒子（动量仅取 $\pm p_1$）不同，量子基态粒子的动量呈连续分布，主要集中在 $|p| \lesssim p_1$ 的区域，并在 $p = \pm(2m+1)\frac{\pi\hbar}{a}$（$m = 1, 2, \cdots$）处出现概率为零的节点。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{练习 3.4.1}{第 3 章\quad 正文练习}
+利用 Hermite 多项式的递推关系，求证：
+\begin{align*}
+x\psi_n(x) &= \frac{1}{\alpha}\left[\sqrt{\frac{n}{2}}\psi_{n-1}(x) + \sqrt{\frac{n+1}{2}}\psi_{n+1}(x)\right], \\
+x^2\psi_n(x) &= \frac{1}{2\alpha^2}\left[\sqrt{n(n-1)}\psi_{n-2}(x) + (2n+1)\psi_n(x) + \sqrt{(n+1)(n+2)}\psi_{n+2}(x)\right],
+\end{align*}
+并由此证明在 $\psi_n$ 态下，谐振子的 $\bar{x} = 0$，$\overline{V} = E_n/2$。
+\end{problem}
+
+\begin{solution}
+一维谐振子的归一化能量本征函数为
+\[
+\psi_n(x) = N_n \mathrm{e}^{-\xi^2/2} H_n(\xi), \qquad \xi = \alpha x, \qquad \alpha = \sqrt{\frac{\mu\omega}{\hbar}}, \qquad N_n = \left(\frac{\alpha}{\sqrt{\pi}\,2^n n!}\right)^{1/2}.
+\]
+Hermite 多项式满足递推关系：
+\[
+2\xi H_n(\xi) = 2n H_{n-1}(\xi) + H_{n+1}(\xi),
+\]
+即
+\[
+\xi H_n(\xi) = n H_{n-1}(\xi) + \frac{1}{2}H_{n+1}(\xi).
+\]
+注意到归一化常数满足比值关系
+\[
+\frac{N_n}{N_{n-1}} = \frac{1}{\sqrt{2n}}, \qquad \frac{N_n}{N_{n+1}} = \sqrt{2(n+1)}.
+\]
+
+\textbf{（1）证明 $x\psi_n(x)$ 公式：}
+\begin{align*}
+x\psi_n(x) &= \frac{1}{\alpha}\xi N_n \mathrm{e}^{-\xi^2/2} H_n(\xi) \\
+           &= \frac{1}{\alpha} N_n \mathrm{e}^{-\xi^2/2}\left[n H_{n-1}(\xi) + \frac{1}{2}H_{n+1}(\xi)\right] \\
+           &= \frac{1}{\alpha}\left[n\frac{N_n}{N_{n-1}}\psi_{n-1}(x) + \frac{1}{2}\frac{N_n}{N_{n+1}}\psi_{n+1}(x)\right] \\
+           &= \frac{1}{\alpha}\left[\sqrt{\frac{n}{2}}\psi_{n-1}(x) + \sqrt{\frac{n+1}{2}}\psi_{n+1}(x)\right].
+\end{align*}
+（约定 $n = 0$ 时 $\psi_{-1}(x) \equiv 0$，系数 $\sqrt{n/2}=0$ 也自动使该项消失。）
+
+\textbf{（2）证明 $x^2\psi_n(x)$ 公式：}
+将 $x$ 再次作用于上式：
+\begin{align*}
+x^2\psi_n(x) &= \frac{1}{\alpha}\left[\sqrt{\frac{n}{2}}\,x\psi_{n-1}(x) + \sqrt{\frac{n+1}{2}}\,x\psi_{n+1}(x)\right] \\
+             &= \frac{1}{\alpha^2}\left[\sqrt{\frac{n}{2}}\left(\sqrt{\frac{n-1}{2}}\psi_{n-2} + \sqrt{\frac{n}{2}}\psi_n\right)\right. \\
+             &\qquad\quad \left. + \sqrt{\frac{n+1}{2}}\left(\sqrt{\frac{n+1}{2}}\psi_n + \sqrt{\frac{n+2}{2}}\psi_{n+2}\right)\right] \\
+             &= \frac{1}{2\alpha^2}\left[\sqrt{n(n-1)}\psi_{n-2}(x) + (2n+1)\psi_n(x) + \sqrt{(n+1)(n+2)}\psi_{n+2}(x)\right].
+\end{align*}
+
+\textbf{（3）计算 $\bar{x}$ 与 $\overline{V}$：}
+利用本征函数系的正交归一性 $\int_{-\infty}^{\infty}\psi_m^*(x)\psi_n(x)\,\dd x = \delta_{mn}$：
+\[
+\bar{x} = \int_{-\infty}^{\infty}\psi_n^*(x)\,x\psi_n(x)\,\dd x
+= \frac{1}{\alpha}\left(\sqrt{\frac{n}{2}}\delta_{n,n-1} + \sqrt{\frac{n+1}{2}}\delta_{n,n+1}\right) = \boxed{0.}
+\]
+而势能算符 $V(x) = \frac{1}{2}\mu\omega^2 x^2$ 的平均值为
+\begin{align*}
+\overline{V} &= \frac{1}{2}\mu\omega^2 \int_{-\infty}^{\infty}\psi_n^*(x)\,x^2\psi_n(x)\,\dd x \\
+             &= \frac{1}{2}\mu\omega^2 \cdot \frac{2n+1}{2\alpha^2}.
+\end{align*}
+将 $\alpha^2 = \frac{\mu\omega}{\hbar}$ 代入，得
+\[
+\boxed{\overline{V} = \frac{1}{2}\mu\omega^2\cdot\frac{(2n+1)\hbar}{2\mu\omega} = \frac{1}{2}\left(n + \frac{1}{2}\right)\hbar\omega = \frac{E_n}{2}.}
+\]
+这与经典谐振子在一个周期内的平均势能等于总能量的一半一致（维里定理的体现）。
+\end{solution}
+
+\begin{problem}{练习 3.4.2}{第 3 章\quad 正文练习}
+利用 Hermite 多项式的求导递推公式，证明：
+\begin{align*}
+\frac{\dd}{\dd x}\psi_n(x) &= \alpha\left(\sqrt{\frac{n}{2}}\psi_{n-1}(x) - \sqrt{\frac{n+1}{2}}\psi_{n+1}(x)\right), \\
+\frac{\dd^2}{\dd x^2}\psi_n(x) &= \frac{\alpha^2}{2}\left[\sqrt{n(n-1)}\psi_{n-2}(x) - (2n+1)\psi_n(x) + \sqrt{(n+1)(n+2)}\psi_{n+2}(x)\right],
+\end{align*}
+并证明在 $\psi_n$ 态下，$\bar{p} = 0$，$\overline{T} = \overline{p^2/2\mu} = E_n/2$。
+\end{problem}
+
+\begin{solution}
+Hermite 多项式满足求导公式与递推公式：
+\[
+H_n'(\xi) = 2n H_{n-1}(\xi), \qquad 2\xi H_n(\xi) = 2n H_{n-1}(\xi) + H_{n+1}(\xi).
+\]
+由此可得
+\[
+H_n'(\xi) - \xi H_n(\xi) = 2n H_{n-1}(\xi) - \left[n H_{n-1}(\xi) + \frac{1}{2}H_{n+1}(\xi)\right] = n H_{n-1}(\xi) - \frac{1}{2}H_{n+1}(\xi).
+\]
+
+\textbf{（1）证明 $\frac{\dd}{\dd x}\psi_n(x)$ 公式：}
+对 $\psi_n(x) = N_n\mathrm{e}^{-\xi^2/2}H_n(\xi)$（$\xi = \alpha x$）求导，得
+\begin{align*}
+\frac{\dd}{\dd x}\psi_n(x)
+&= \alpha N_n\mathrm{e}^{-\xi^2/2}\left[H_n'(\xi) - \xi H_n(\xi)\right] \\
+&= \alpha N_n\mathrm{e}^{-\xi^2/2}\left[n H_{n-1}(\xi) - \frac{1}{2}H_{n+1}(\xi)\right] \\
+&= \alpha\left[n\frac{N_n}{N_{n-1}}\psi_{n-1}(x) - \frac{1}{2}\frac{N_n}{N_{n+1}}\psi_{n+1}(x)\right] \\
+&= \alpha\left(\sqrt{\frac{n}{2}}\psi_{n-1}(x) - \sqrt{\frac{n+1}{2}}\psi_{n+1}(x)\right).
+\end{align*}
+
+\textbf{（2）证明 $\frac{\dd^2}{\dd x^2}\psi_n(x)$ 公式：}
+再次求导得
+\begin{align*}
+\frac{\dd^2}{\dd x^2}\psi_n(x)
+&= \alpha\left[\sqrt{\frac{n}{2}}\psi_{n-1}'(x) - \sqrt{\frac{n+1}{2}}\psi_{n+1}'(x)\right] \\
+&= \alpha^2\left[\sqrt{\frac{n}{2}}\left(\sqrt{\frac{n-1}{2}}\psi_{n-2} - \sqrt{\frac{n}{2}}\psi_n\right)\right. \\
+&\qquad\quad \left. - \sqrt{\frac{n+1}{2}}\left(\sqrt{\frac{n+1}{2}}\psi_n - \sqrt{\frac{n+2}{2}}\psi_{n+2}\right)\right] \\
+&= \frac{\alpha^2}{2}\left[\sqrt{n(n-1)}\psi_{n-2}(x) - (2n+1)\psi_n(x) + \sqrt{(n+1)(n+2)}\psi_{n+2}(x)\right].
+\end{align*}
+
+\textbf{（3）计算 $\bar{p}$ 与 $\overline{T}$：}
+在坐标表象中 $\hat{p} = -\mathrm{i}\hbar\frac{\dd}{\dd x}$，利用本征函数系的正交归一性：
+\[
+\bar{p} = -\mathrm{i}\hbar\int_{-\infty}^{\infty}\psi_n^*(x)\frac{\dd}{\dd x}\psi_n(x)\,\dd x
+= -\mathrm{i}\hbar\alpha\left(\sqrt{\frac{n}{2}}\delta_{n,n-1} - \sqrt{\frac{n+1}{2}}\delta_{n,n+1}\right) = \boxed{0.}
+\]
+动能算符 $\hat{T} = \frac{\hat{p}^2}{2\mu} = -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x^2}$ 的平均值为
+\[
+\overline{T} = -\frac{\hbar^2}{2\mu}\int_{-\infty}^{\infty}\psi_n^*(x)\frac{\dd^2}{\dd x^2}\psi_n(x)\,\dd x
+= -\frac{\hbar^2}{2\mu}\cdot\left(-\frac{\alpha^2}{2}(2n+1)\right)
+= \frac{\hbar^2\alpha^2}{4\mu}(2n+1).
+\]
+代入 $\alpha^2 = \frac{\mu\omega}{\hbar}$，得
+\[
+\boxed{\overline{T} = \frac{\hbar\omega}{4}(2n+1) = \frac{1}{2}\left(n + \frac{1}{2}\right)\hbar\omega = \frac{E_n}{2}.}
+\]
+与练习 3.4.1 结合可知 $\overline{T} = \overline{V} = E_n/2$，且 $\overline{T} + \overline{V} = E_n$。
+\end{solution}
+
+\begin{problem}{练习 3.4.3}{第 3 章\quad 正文练习}
+在谐振子本征态 $\psi_n$ 下，计算 $\Delta x = \sqrt{\overline{(x-\bar{x})^2}}$，$\Delta p_x = \sqrt{\overline{(p_x-\bar{p}_x)^2}}$ 及 $\Delta x\cdot\Delta p_x$，并与不确定度关系比较。
+\end{problem}
+
+\begin{solution}
+由练习 3.4.1 和练习 3.4.2 的结果，在谐振子第 $n$ 能量本征态 $\psi_n(x)$ 下，有
+\[
+\bar{x} = 0, \qquad \overline{x^2} = \frac{2n+1}{2\alpha^2} = \left(n + \frac{1}{2}\right)\frac{\hbar}{\mu\omega},
+\]
+\[
+\bar{p}_x = 0, \qquad \overline{p_x^2} = -\hbar^2\left(-\frac{\alpha^2}{2}(2n+1)\right) = \left(n + \frac{1}{2}\right)\hbar\mu\omega.
+\]
+因此位置与动量的标准差（涨落）分别为
+\[
+\boxed{\Delta x = \sqrt{\overline{x^2} - \bar{x}^2} = \sqrt{\left(n + \frac{1}{2}\right)\frac{\hbar}{\mu\omega}} = \frac{1}{\alpha}\sqrt{n + \frac{1}{2}},}
+\]
+\[
+\boxed{\Delta p_x = \sqrt{\overline{p_x^2} - \bar{p}_x^2} = \sqrt{\left(n + \frac{1}{2}\right)\hbar\mu\omega} = \alpha\hbar\sqrt{n + \frac{1}{2}}.}
+\]
+两者的乘积为
+\[
+\boxed{\Delta x\cdot\Delta p_x = \left(n + \frac{1}{2}\right)\hbar \qquad (n = 0, 1, 2, \cdots).}
+\]
+\textbf{与不确定度关系比较：}
+Heisenberg 不确定度关系要求 $\Delta x\cdot\Delta p_x \ge \frac{\hbar}{2}$。
+\begin{itemize}
+  \item 对于所有本征态 $n \ge 0$，均有 $\left(n+\frac{1}{2}\right)\hbar \ge \frac{\hbar}{2}$，完全满足不确定度关系；
+  \item 当处于基态 $n = 0$ 时，等号严格成立：$\Delta x\cdot\Delta p_x = \frac{\hbar}{2}$，即谐振子基态波包是最小不确定度波包（高斯波包）；
+  \item 随着量子数 $n$ 增大，不确定度乘积线性增大，这是高激发态概率分布逐渐偏离高斯型并向经典转折点聚集的结果。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{练习 3.4.4}{第 3 章\quad 正文练习}
+带电 $q$ 的谐振子，若再受到均匀外电场 $\mathcal{E}$ 的作用，
+\[
+V(x) = \frac{1}{2}\mu\omega_0^2 x^2 - q\mathcal{E}x,
+\]
+求能量本征值和本征函数。
+\end{problem}
+
+\begin{solution}
+对势能函数配方：
+\[
+V(x) = \frac{1}{2}\mu\omega_0^2 x^2 - q\mathcal{E}x
+= \frac{1}{2}\mu\omega_0^2\left(x - x_0\right)^2 - \frac{q^2\mathcal{E}^2}{2\mu\omega_0^2},
+\]
+其中平衡位置偏移量为
+\[
+x_0 = \frac{q\mathcal{E}}{\mu\omega_0^2}.
+\]
+作坐标平移变换 $x' = x - x_0$，由于 $\frac{\dd^2}{\dd x^2} = \frac{\dd^2}{\dd x'^2}$，定态 Schrödinger 方程化为
+\[
+\left[-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x'^2} + \frac{1}{2}\mu\omega_0^2 x'^2\right]\psi = \left(E + \frac{q^2\mathcal{E}^2}{2\mu\omega_0^2}\right)\psi.
+\]
+这是频率为 $\omega_0$、中心位于 $x_0$ 的标准一维线性谐振子方程，只是能量零点下移了 $\frac{q^2\mathcal{E}^2}{2\mu\omega_0^2}$。因此：
+
+能量本征值为
+\[
+\boxed{E_n = \left(n + \frac{1}{2}\right)\hbar\omega_0 - \frac{q^2\mathcal{E}^2}{2\mu\omega_0^2} \qquad (n = 0, 1, 2, \cdots),}
+\]
+能量本征函数为
+\[
+\boxed{\psi_n(x) = \left(\frac{\alpha}{\sqrt{\pi}\,2^n n!}\right)^{1/2}\exp\left[-\frac{1}{2}\alpha^2(x - x_0)^2\right]H_n\bigl(\alpha(x - x_0)\bigr),}
+\]
+其中 $\alpha = \sqrt{\frac{\mu\omega_0}{\hbar}}$，$x_0 = \frac{q\mathcal{E}}{\mu\omega_0^2}$。
+
+\textbf{物理讨论：}
+均匀外电场使谐振子所有能级产生相同的负位移 $\Delta E = -\frac{q^2\mathcal{E}^2}{2\mu\omega_0^2}$（即二阶 Stark 效应），能级间距 $\hbar\omega_0$ 保持不变，波函数形状不变，仅整体沿电场力方向平移 $x_0 = \frac{q\mathcal{E}}{\mu\omega_0^2}$。
+\end{solution}
+
+\begin{problem}{练习 3.4.5}{第 3 章\quad 正文练习}
+设谐振子初态为 $\psi(x,0) = A\sum_{n=0}^{\infty}\left(\frac{1}{\sqrt{2}}\right)^n\psi_n(x)$。
+\begin{enumerate}[label=(\alph*)]
+  \item 求归一化常数 $A$；
+  \item 求 $\psi(x,t)$。
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\textbf{（a）求归一化常数 $A$：}
+谐振子本征函数系 $\{\psi_n(x)\}$ 满足正交归一关系 $\int_{-\infty}^{\infty}\psi_m^*(x)\psi_n(x)\,\dd x = \delta_{mn}$。由初态归一化条件 $\int_{-\infty}^{\infty}|\psi(x,0)|^2\,\dd x = 1$ 得
+\[
+|A|^2\sum_{n=0}^{\infty}\left|\left(\frac{1}{\sqrt{2}}\right)^n\right|^2
+= |A|^2\sum_{n=0}^{\infty}\left(\frac{1}{2}\right)^n
+= |A|^2\cdot\frac{1}{1 - 1/2} = 2|A|^2 = 1.
+\]
+取 $A$ 为正实数，得
+\[
+\boxed{A = \frac{1}{\sqrt{2}}.}
+\]
+
+\textbf{（b）求 $\psi(x,t)$：}
+由于 $\psi_n(x)$ 是能量本征值为 $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$ 的定态，按含时 Schrödinger 方程演化，每个本征态只需乘以时间相位因子 $\mathrm{e}^{-\mathrm{i}E_n t/\hbar}$。因此
+\[
+\boxed{\psi(x,t) = \frac{1}{\sqrt{2}}\sum_{n=0}^{\infty}\left(\frac{1}{\sqrt{2}}\right)^n \psi_n(x)\,\exp\left[-\mathrm{i}\left(n + \frac{1}{2}\right)\omega t\right].}
+\]
+\textbf{注}：各能量本征态出现的概率为 $w_n = \left|A\left(\frac{1}{\sqrt{2}}\right)^n\right|^2 = 2^{-(n+1)}$，满足 $\sum_{n=0}^{\infty} w_n = 1$。因不同能级的相位因子以不同频率演化，概率密度 $|\psi(x,t)|^2$ 随时间作周期为 $T = 2\pi/\omega$ 的周期性变化。
+\end{solution}
+
+\booksection{课后习题}
+\begin{problem}{习题 3.1}{第 3 章\quad 课后习题}
+粒子在一维势场 $V(x)$ 中运动，证明属于不同能级的束缚态波函数彼此正交。
+\end{problem}
+
+\begin{solution}
+设 $\psi_1(x)$ 和 $\psi_2(x)$ 分别是属于不同束缚能级 $E_1$ 和 $E_2$（$E_1 \neq E_2$）的定态波函数，满足定态 Schrödinger 方程：
+\begin{align*}
+-\frac{\hbar^2}{2m}\psi_1''(x) + V(x)\psi_1(x) &= E_1\psi_1(x), \\
+-\frac{\hbar^2}{2m}\psi_2''(x) + V(x)\psi_2(x) &= E_2\psi_2(x).
+\end{align*}
+对第二式取复共轭（注意势能 $V(x)$ 和能量本征值 $E_2$ 均为实数）：
+\[
+-\frac{\hbar^2}{2m}\psi_2^{*\prime\prime}(x) + V(x)\psi_2^*(x) = E_2\psi_2^*(x).
+\]
+用 $\psi_2^*(x)$ 乘第一式，用 $\psi_1(x)$ 乘上式，两式相减得
+\[
+-\frac{\hbar^2}{2m}\left[\psi_2^*(x)\psi_1''(x) - \psi_1(x)\psi_2^{*\prime\prime}(x)\right] = (E_1 - E_2)\psi_2^*(x)\psi_1(x).
+\]
+注意到左侧括号是一个全导数：
+\[
+\psi_2^*\psi_1'' - \psi_1\psi_2^{*\prime\prime} = \frac{\dd}{\dd x}\left(\psi_2^*\psi_1' - \psi_1\psi_2^{*\prime}\right).
+\]
+在全空间 $(-\infty, +\infty)$ 上积分，得
+\[
+(E_1 - E_2)\int_{-\infty}^{\infty}\psi_2^*(x)\psi_1(x)\,\dd x
+= -\frac{\hbar^2}{2m}\left.\left(\psi_2^*\psi_1' - \psi_1\psi_2^{*\prime}\right)\right|_{-\infty}^{+\infty}.
+\]
+由于 $\psi_1(x)$ 和 $\psi_2(x)$ 均为束缚态波函数，在 $x \to \pm\infty$ 时波函数及其一阶导数均趋于零（平方可积），故右端边界项为零：
+\[
+(E_1 - E_2)\int_{-\infty}^{\infty}\psi_2^*(x)\psi_1(x)\,\dd x = 0.
+\]
+又因 $E_1 \neq E_2$，所以必有
+\[
+\boxed{\int_{-\infty}^{\infty}\psi_2^*(x)\psi_1(x)\,\dd x = 0.}
+\]
+证毕。
+\end{solution}
+
+\begin{problem}{习题 3.2}{第 3 章\quad 课后习题}
+对于无限深势阱中运动的粒子（见图 3.2），证明：
+\[
+\bar{x} = \frac{a}{2}, \qquad \overline{(x - \bar{x})^2} = \frac{a^2}{12}\left(1 - \frac{6}{n^2\pi^2}\right),
+\]
+并证明当 $n \to \infty$ 时，以上结果与经典结论一致。
+\begin{center}
+\input{figures/chapter3/fig_3_2.tex}
+\par\smallskip{\small 图 3.2}
+\end{center}
+\end{problem}
+
+\begin{solution}
+在图 3.2 所示的一维无限深势阱（$0 < x < a$）中，第 $n$ 能量本征态的归一化波函数为
+\[
+\psi_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a} \qquad (n = 1, 2, 3, \cdots),
+\]
+阱外 $\psi_n(x) = 0$。
+
+\textbf{（1）计算 $\bar{x}$：}
+\begin{align*}
+\bar{x} &= \int_0^a x\left|\psi_n(x)\right|^2\,\dd x
+         = \frac{2}{a}\int_0^a x\sin^2\frac{n\pi x}{a}\,\dd x \\
+        &= \frac{1}{a}\int_0^a x\left(1 - \cos\frac{2n\pi x}{a}\right)\dd x.
+\end{align*}
+令 $u = \frac{n\pi x}{a}$，或直接计算积分：
+\[
+\int_0^a x\,\dd x = \frac{a^2}{2},
+\]
+\[
+\int_0^a x\cos\frac{2n\pi x}{a}\,\dd x
+= \left.\frac{ax}{2n\pi}\sin\frac{2n\pi x}{a}\right|_0^a - \frac{a}{2n\pi}\int_0^a \sin\frac{2n\pi x}{a}\,\dd x = 0.
+\]
+因此
+\[
+\boxed{\bar{x} = \frac{a}{2}.}
+\]
+
+\textbf{（2）计算 $\overline{(x - \bar{x})^2}$：}
+先计算 $\overline{x^2}$：
+\begin{align*}
+\overline{x^2} &= \frac{2}{a}\int_0^a x^2\sin^2\frac{n\pi x}{a}\,\dd x
+                = \frac{1}{a}\int_0^a x^2\left(1 - \cos\frac{2n\pi x}{a}\right)\dd x.
+\end{align*}
+第一项为 $\frac{a^2}{3}$；对第二项连续两次分部积分：
+\begin{align*}
+\int_0^a x^2\cos\frac{2n\pi x}{a}\,\dd x
+&= \left.\frac{ax^2}{2n\pi}\sin\frac{2n\pi x}{a}\right|_0^a - \frac{a}{n\pi}\int_0^a x\sin\frac{2n\pi x}{a}\,\dd x \\
+&= -\frac{a}{n\pi}\left[\left.-\frac{ax}{2n\pi}\cos\frac{2n\pi x}{a}\right|_0^a + \frac{a}{2n\pi}\int_0^a \cos\frac{2n\pi x}{a}\,\dd x\right] \\
+&= \frac{a^3}{2n^2\pi^2}.
+\end{align*}
+于是
+\[
+\overline{x^2} = \frac{a^2}{3} - \frac{a^2}{2n^2\pi^2}.
+\]
+从而方差为
+\[
+\boxed{\overline{(x - \bar{x})^2} = \overline{x^2} - (\bar{x})^2
+= \frac{a^2}{3} - \frac{a^2}{2n^2\pi^2} - \frac{a^2}{4}
+= \frac{a^2}{12}\left(1 - \frac{6}{n^2\pi^2}\right).}
+\]
+
+\textbf{（3）经典极限（$n \to \infty$）：}
+经典粒子在 $0 < x < a$ 之间作等速率往复运动，其在任意区间 $\dd x$ 内出现的概率均匀分布，概率密度为 $\rho_{\text{cl}}(x) = \frac{1}{a}$（$0 < x < a$）。由此计算经典平均值与方差：
+\[
+\bar{x}_{\text{cl}} = \frac{1}{a}\int_0^a x\,\dd x = \frac{a}{2},
+\]
+\[
+\overline{(x - \bar{x})^2}_{\text{cl}} = \frac{1}{a}\int_0^a \left(x - \frac{a}{2}\right)^2\dd x
+= \frac{1}{a}\cdot\frac{a^3}{12} = \frac{a^2}{12}.
+\]
+当 $n \to \infty$ 时，量子结果中 $\frac{6}{n^2\pi^2} \to 0$，故
+\[
+\bar{x} = \frac{a}{2} = \bar{x}_{\text{cl}}, \qquad
+\lim_{n\to\infty}\overline{(x - \bar{x})^2} = \frac{a^2}{12} = \overline{(x - \bar{x})^2}_{\text{cl}},
+\]
+与经典结论完全一致（Bohr 对应原理）。
+\end{solution}
+
+\begin{problem}{习题 3.3}{第 3 章\quad 课后习题}
+设粒子处于无限深势阱（图 3.2）中，状态用波函数 $\psi(x) = Ax(x-a)$ 描述，$A = \sqrt{30}a^{-5/2}$ 是归一化常数。求：
+\begin{enumerate}[label=(\alph*)]
+  \item 粒子取不同能量的概率分布 $w_n$；
+  \item 能量平均值及涨落。
+\end{enumerate}
+提示：令 $\psi(x) = \sum_{n} C_n\psi_n(x)$，$\psi_n = \sqrt{\frac{2}{a}}\sin\frac{n\pi}{a}x\ (n=1,2,3,\cdots)$，计算 $w_n = |C_n|^2$。利用
+\[
+\sum_{n=1,3,5,\cdots}\frac{1}{n^4} = \frac{\pi^4}{96}, \qquad \sum_{n=1,3,5,\cdots}\frac{1}{n^2} = \frac{\pi^2}{8}.
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_2.tex}
+\par\smallskip{\small 图 3.2}
+\end{center}
+\end{problem}
+
+\begin{solution}
+\textbf{（a）能量的概率分布 $w_n$：}
+将 $\psi(x)$ 按无限深势阱能量本征函数系 $\{\psi_n(x)\}$ 展开：$\psi(x) = \sum_{n=1}^{\infty} C_n\psi_n(x)$，其中展开系数为
+\[
+C_n = \int_0^a \psi_n^*(x)\psi(x)\,\dd x
+= \sqrt{30}\,a^{-5/2}\sqrt{\frac{2}{a}}\int_0^a x(x - a)\sin\frac{n\pi x}{a}\,\dd x.
+\]
+令 $u = \frac{n\pi x}{a}$，则 $x = \frac{a}{n\pi}u$，$\dd x = \frac{a}{n\pi}\dd u$，积分化为
+\[
+I_n = \int_0^a x(x - a)\sin\frac{n\pi x}{a}\,\dd x
+= \frac{a^3}{n^3\pi^3}\int_0^{n\pi} u(u - n\pi)\sin u\,\dd u.
+\]
+两次分部积分：
+\begin{align*}
+\int_0^{n\pi} u(u - n\pi)\sin u\,\dd u
+&= \left[-u(u-n\pi)\cos u\right]_0^{n\pi} + \int_0^{n\pi}(2u - n\pi)\cos u\,\dd u \\
+&= \left[(2u - n\pi)\sin u\right]_0^{n\pi} - 2\int_0^{n\pi}\sin u\,\dd u \\
+&= 2\left[\cos u\right]_0^{n\pi} = 2\left[(-1)^n - 1\right]
+ = \begin{cases} 0, & n \text{ 为偶数}, \\ -4, & n \text{ 为奇数}. \end{cases}
+\end{align*}
+（也可由对称性直接看出：$\psi(x)$ 关于势阱中心 $x = a/2$ 为偶函数，故所有奇宇称态 $n=2,4,6,\cdots$ 的展开系数必为零。）
+
+于是对奇数 $n$，
+\[
+C_n = \frac{\sqrt{60}}{a^3}\cdot\frac{-4a^3}{n^3\pi^3} = -\frac{8\sqrt{15}}{n^3\pi^3}.
+\]
+因此粒子处于第 $n$ 能级 $E_n = \frac{n^2\pi^2\hbar^2}{2ma^2}$ 的概率为
+\[
+\boxed{w_n = |C_n|^2 = \begin{cases}
+\dfrac{960}{n^6\pi^6}, & n = 1, 3, 5, \cdots, \\[8pt]
+0, & n = 2, 4, 6, \cdots.
+\end{cases}}
+\]
+（检验：$w_1 = 960/\pi^6 \approx 0.998555$，几乎全部概率集中在基态上。）
+
+\textbf{（b）能量平均值 $\overline{H}$ 及涨落 $\Delta H$：}
+能量平均值为
+\[
+\overline{H} = \sum_{n=1,3,5,\cdots} w_n E_n
+= \sum_{n=1,3,5,\cdots}\frac{960}{n^6\pi^6}\cdot\frac{n^2\pi^2\hbar^2}{2ma^2}
+= \frac{480\hbar^2}{\pi^4 ma^2}\sum_{n=1,3,5,\cdots}\frac{1}{n^4}.
+\]
+利用题给级数 $\sum_{n=1,3,5,\cdots}\frac{1}{n^4} = \frac{\pi^4}{96}$，得
+\[
+\boxed{\overline{H} = \frac{480\hbar^2}{\pi^4 ma^2}\cdot\frac{\pi^4}{96} = \frac{5\hbar^2}{ma^2}.}
+\]
+（也可直接计算 $\overline{H} = \int_0^a \psi^*(x)\left(-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}\right)\psi(x)\,\dd x$ 验证：因 $\psi'' = 2A$，$\overline{H} = -\frac{\hbar^2}{2m}\cdot 2A^2\int_0^a x(x-a)\,\dd x = -\frac{\hbar^2 A^2}{m}\left(-\frac{a^3}{6}\right) = \frac{5\hbar^2}{ma^2}$，完全一致。）
+
+再计算 $\overline{H^2}$：
+\[
+\overline{H^2} = \sum_{n=1,3,5,\cdots} w_n E_n^2
+= \sum_{n=1,3,5,\cdots}\frac{960}{n^6\pi^6}\cdot\frac{n^4\pi^4\hbar^4}{4m^2 a^4}
+= \frac{240\hbar^4}{\pi^2 m^2 a^4}\sum_{n=1,3,5,\cdots}\frac{1}{n^2}.
+\]
+利用题给级数 $\sum_{n=1,3,5,\cdots}\frac{1}{n^2} = \frac{\pi^2}{8}$，得
+\[
+\overline{H^2} = \frac{240\hbar^4}{\pi^2 m^2 a^4}\cdot\frac{\pi^2}{8} = \frac{30\hbar^4}{m^2 a^4}.
+\]
+因此能量的方差与涨落（标准差）为
+\[
+\overline{(\Delta H)^2} = \overline{H^2} - (\overline{H})^2 = \frac{30\hbar^4}{m^2 a^4} - \frac{25\hbar^4}{m^2 a^4} = \frac{5\hbar^4}{m^2 a^4},
+\]
+\[
+\boxed{\Delta H = \sqrt{\overline{H^2} - (\overline{H})^2} = \frac{\sqrt{5}\,\hbar^2}{ma^2}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 3.4}{第 3 章\quad 课后习题}
+一维无限深势阱中粒子，设初态
+\[
+\psi(x,0) = \frac{1}{\sqrt{2}}[\psi_1(x) + \psi_2(x)].
+\]
+求 $\psi(x,t)$、$\bar{x}(t)$、$\overline{H}$ 及 $\overline{H^2}$。
+\end{problem}
+
+\begin{solution}
+设无限深势阱位于 $0 < x < a$，其能量本征值为
+\[
+E_n = \frac{n^2\pi^2\hbar^2}{2ma^2}, \qquad E_1 = \frac{\pi^2\hbar^2}{2ma^2}, \qquad E_2 = 4E_1,
+\]
+相应的能量本征函数为 $\psi_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}$。
+
+\textbf{（1）求 $\psi(x,t)$：}
+各定态按 $\mathrm{e}^{-\mathrm{i}E_n t/\hbar}$ 演化，因此
+\[
+\boxed{\psi(x,t) = \frac{1}{\sqrt{2}}\left[\psi_1(x)\mathrm{e}^{-\mathrm{i}\omega_1 t} + \psi_2(x)\mathrm{e}^{-\mathrm{i}\omega_2 t}\right],}
+\]
+其中 $\omega_n = E_n/\hbar = \frac{n^2\pi^2\hbar}{2ma^2}$， Bohr 频率 $\omega_{21} = \omega_2 - \omega_1 = \frac{E_2 - E_1}{\hbar} = \frac{3\pi^2\hbar}{2ma^2}$。
+
+\textbf{（2）求 $\bar{x}(t)$：}
+\begin{align*}
+\bar{x}(t) &= \int_0^a x\left|\psi(x,t)\right|^2\,\dd x \\
+           &= \frac{1}{2}\int_0^a x\left[\psi_1^2(x) + \psi_2^2(x) + 2\psi_1(x)\psi_2(x)\cos(\omega_{21} t)\right]\dd x.
+\end{align*}
+由习题 3.2 知 $\int_0^a x\psi_1^2\,\dd x = \int_0^a x\psi_2^2\,\dd x = \frac{a}{2}$。计算交叉积分：
+\begin{align*}
+x_{12} &= \int_0^a x\psi_1(x)\psi_2(x)\,\dd x
+        = \frac{2}{a}\int_0^a x\sin\frac{\pi x}{a}\sin\frac{2\pi x}{a}\,\dd x \\
+       &= \frac{1}{a}\int_0^a x\left(\cos\frac{\pi x}{a} - \cos\frac{3\pi x}{a}\right)\dd x.
+\end{align*}
+利用一般积分公式（$k$ 为奇数）
+\[
+\int_0^a x\cos\frac{k\pi x}{a}\,\dd x
+= \left.\frac{ax}{k\pi}\sin\frac{k\pi x}{a}\right|_0^a + \left.\frac{a^2}{k^2\pi^2}\cos\frac{k\pi x}{a}\right|_0^a
+= -\frac{2a^2}{k^2\pi^2},
+\]
+可得
+\[
+x_{12} = \frac{1}{a}\left(-\frac{2a^2}{\pi^2} + \frac{2a^2}{9\pi^2}\right) = -\frac{16a}{9\pi^2}.
+\]
+代入 $\bar{x}(t)$ 得
+\[
+\boxed{\bar{x}(t) = \frac{a}{2} - \frac{16a}{9\pi^2}\cos\omega_{21} t, \qquad \omega_{21} = \frac{3\pi^2\hbar}{2ma^2}.}
+\]
+（说明：若坐标原点取在势阱中心 $|x| < a/2$，则 $\bar{x}(t) = -\frac{16a}{9\pi^2}\cos\omega_{21} t$，振幅与振荡频率不变。）
+
+\textbf{（3）求 $\overline{H}$ 与 $\overline{H^2}$：}
+能量测量结果只能是 $E_1$ 或 $E_2$，各自的概率均为 $\left|\frac{1}{\sqrt{2}}\right|^2 = \frac{1}{2}$，且不随时间变化。因此
+\[
+\boxed{\overline{H} = \frac{1}{2}E_1 + \frac{1}{2}E_2 = \frac{5}{2}E_1 = \frac{5\pi^2\hbar^2}{4ma^2},}
+\]
+\[
+\boxed{\overline{H^2} = \frac{1}{2}E_1^2 + \frac{1}{2}E_2^2 = \frac{17}{2}E_1^2 = \frac{17\pi^4\hbar^4}{8m^2 a^4}.}
+\]
+\end{solution}
+
+\begin{problem}{习题 3.5}{第 3 章\quad 课后习题}
+一维无限深方势阱（图 3.2）中的粒子，设处于 $\psi_n(x)$ 态。求其动量分布概率。当 $n \gg 1$ 时，与经典粒子运动比较。
+\begin{center}
+\input{figures/chapter3/fig_3_2.tex}
+\par\smallskip{\small 图 3.2}
+\end{center}
+\end{problem}
+
+\begin{solution}
+在图 3.2 所示的一维无限深势阱（$0 < x < a$）中，第 $n$ 本征态为 $\psi_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}$（阱外为零）。令 $k = p/\hbar$，$k_n = \frac{n\pi}{a} = \frac{p_n}{\hbar}$。
+
+\textbf{（1）求动量分布概率 $w_n(p)$：}
+动量表象波函数为
+\begin{align*}
+\varphi_n(p) &= \frac{1}{\sqrt{2\pi\hbar}}\int_0^a \sqrt{\frac{2}{a}}\sin(k_n x)\,\mathrm{e}^{-\mathrm{i}kx}\,\dd x \\
+             &= \frac{1}{2\mathrm{i}\sqrt{\pi a\hbar}}\int_0^a\left[\mathrm{e}^{\mathrm{i}(k_n - k)x} - \mathrm{e}^{-\mathrm{i}(k_n + k)x}\right]\dd x \\
+             &= \frac{1}{2\mathrm{i}\sqrt{\pi a\hbar}}\left[\frac{\mathrm{e}^{\mathrm{i}(k_n - k)a} - 1}{\mathrm{i}(k_n - k)} + \frac{\mathrm{e}^{-\mathrm{i}(k_n + k)a} - 1}{\mathrm{i}(k_n + k)}\right].
+\end{align*}
+利用 $\mathrm{e}^{\pm\mathrm{i}k_n a} = \mathrm{e}^{\pm\mathrm{i}n\pi} = (-1)^n$，上式化为
+\begin{align*}
+\varphi_n(p) &= -\frac{1}{2\sqrt{\pi a\hbar}}\left[(-1)^n\mathrm{e}^{-\mathrm{i}ka} - 1\right]\left(\frac{1}{k_n - k} + \frac{1}{k_n + k}\right) \\
+             &= -\frac{1}{\sqrt{\pi a\hbar}}\,\frac{k_n}{k_n^2 - k^2}\left[(-1)^n\mathrm{e}^{-\mathrm{i}ka} - 1\right].
+\end{align*}
+取模平方，注意到 $\left|(-1)^n\mathrm{e}^{-\mathrm{i}ka} - 1\right|^2 = 2\left[1 - (-1)^n\cos(ka)\right]$：
+\begin{itemize}
+  \item $n$ 为偶数时：$1 - \cos(ka) = 2\sin^2\frac{ka}{2}$；
+  \item $n$ 为奇数时：$1 + \cos(ka) = 2\cos^2\frac{ka}{2}$。
+\end{itemize}
+因此动量概率密度分布为（$p_n = \frac{n\pi\hbar}{a}$）
+\[
+\boxed{w_n(p) = |\varphi_n(p)|^2 = \frac{4\hbar}{\pi a}\,\frac{p_n^2}{\left(p_n^2 - p^2\right)^2}\times\begin{cases}
+\cos^2\left(\dfrac{pa}{2\hbar}\right), & n \text{ 为奇数}, \\[8pt]
+\sin^2\left(\dfrac{pa}{2\hbar}\right), & n \text{ 为偶数}.
+\end{cases}}
+\]
+
+\textbf{（2）大 $n$ 极限（$n \gg 1$）与经典比较：}
+在 $p = \pm p_n$ 处分子与分母同时为零，由 L'Hôpital 法则可得两个主峰的高度：
+\[
+w_n(\pm p_n) = \frac{a}{4\pi\hbar}.
+\]
+同时主峰的宽度约为 $\Delta p \sim \frac{2\pi\hbar}{a} = \frac{2p_n}{n}$，故相对峰宽为
+\[
+\frac{\Delta p}{p_n} \sim \frac{2}{n} \xrightarrow{n\to\infty} 0.
+\]
+而在 $p$ 不等于 $\pm p_n$ 处，随 $n \gg 1$ 增大，分母 $(p_n^2 - p^2)^2$ 急剧增大，$w_n(p)$ 迅速衰减并伴随高频振荡。并且两个主峰的面积各自趋于 $\frac{1}{2}$，即
+\[
+w_n(p) \xrightarrow{n\to\infty} \frac{1}{2}\left[\delta(p - p_n) + \delta(p + p_n)\right].
+\]
+这表明当 $n \gg 1$ 时，粒子动量几乎完全集中在 $+p_n$ 与 $-p_n$ 两个值上，且取正、负值的概率各为 $\frac{1}{2}$，与经典粒子以速率 $v_n = p_n/m$ 在两壁间往复运动完全一致。
+\end{solution}
+
+\begin{problem}{习题 3.6}{第 3 章\quad 课后习题}
+求在不对称方势阱（图 3.37）中的粒子的能级。
+\begin{center}
+\input{figures/chapter3/fig_3_37.tex}
+\par\smallskip{\small 图 3.37\quad 不对称方势阱}
+\end{center}
+\end{problem}
+
+\begin{solution}
+由图 3.37 可知，不对称方势阱的势能函数为
+\[
+V(x) = \begin{cases}
+V_1, & x < 0, \\
+0, & 0 < x < a, \\
+V_2, & x > a,
+\end{cases}
+\]
+其中 $V_1 > V_2 > 0$。对于束缚态，能量满足 $0 < E < V_2$。定义实正波数与衰减常数：
+\[
+k = \frac{\sqrt{2mE}}{\hbar}, \qquad
+\beta_1 = \frac{\sqrt{2m(V_1 - E)}}{\hbar}, \qquad
+\beta_2 = \frac{\sqrt{2m(V_2 - E)}}{\hbar}.
+\]
+
+考虑到束缚态波函数在 $x \to \pm\infty$ 时必须趋于零，三个区域的通解可写为
+\[
+\psi(x) = \begin{cases}
+A\mathrm{e}^{\beta_1 x}, & x < 0, \\
+B\sin(kx + \delta), & 0 < x < a, \\
+C\mathrm{e}^{-\beta_2 x}, & x > a.
+\end{cases}
+\]
+
+利用波函数及其一阶导数在 $x = 0$ 和 $x = a$ 处连续的条件（等价于对数导数 $\psi'/\psi$ 连续）：
+\begin{align*}
+x = 0:\quad & k\cot\delta = \beta_1, \\
+x = a:\quad & k\cot(ka + \delta) = -\beta_2.
+\end{align*}
+由此可将相位 $\delta$ 与 $ka + \delta$ 写为
+\[
+\delta = \operatorname{arccot}\frac{\beta_1}{k} = \arcsin\frac{k}{\sqrt{k^2 + \beta_1^2}} = \arcsin\sqrt{\frac{E}{V_1}},
+\]
+\[
+ka + \delta = n\pi - \operatorname{arccot}\frac{\beta_2}{k} = n\pi - \arcsin\sqrt{\frac{E}{V_2}} \qquad (n = 1, 2, 3, \cdots).
+\]
+（取正值 $\arcsin \in (0, \pi/2)$，因 $\beta_1, \beta_2 > 0$ 保证 $\cot\delta > 0$ 且 $\cot(ka+\delta) < 0$。）
+
+消去 $\delta$，得到束缚态能级的超越方程：
+\[
+\boxed{ka = n\pi - \arcsin\frac{k}{k_1} - \arcsin\frac{k}{k_2} \qquad (n = 1, 2, 3, \cdots),}
+\]
+或等价写为
+\[
+\boxed{ka = n\pi - \arcsin\sqrt{\frac{E}{V_1}} - \arcsin\sqrt{\frac{E}{V_2}} \qquad (n = 1, 2, 3, \cdots),}
+\]
+其中 $k = \frac{\sqrt{2mE}}{\hbar}$，$k_1 = \frac{\sqrt{2mV_1}}{\hbar}$，$k_2 = \frac{\sqrt{2mV_2}}{\hbar}$。也可以写成三角函数形式：
+\[
+\tan(ka) = \frac{k(\beta_1 + \beta_2)}{k^2 - \beta_1\beta_2}.
+\]
+
+\textbf{极限检验与讨论：}
+\begin{itemize}
+  \item 当 $V_1 = V_2 = \infty$ 时，$\arcsin(k/k_i) \to 0$，退化为无限深势阱能级 $ka = n\pi$，$E_n = \frac{n^2\pi^2\hbar^2}{2ma^2}$；
+  \item 当 $V_1 = V_2 = V_0$ 时，退化为对称有限深方势阱方程 $ka = n\pi - 2\arcsin(k/k_0)$；
+  \item 对于 $V_1 > V_2$，即使 $n = 1$（基态），也必须满足 $k_2 a > \frac{\pi}{2} - \arcsin\sqrt{\frac{V_2}{V_1}}$ 才能出现至少一条束缚态。因此与对称方势阱不同，不对称方势阱不一定总有束缚态！
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.7}{第 3 章\quad 课后习题}
+粒子在深度为 $V_0$、宽度为 $a$ 的对称方势阱中运动（图 3.4）。求：
+\begin{enumerate}
+  \item 在阱口附近刚好出现一条束缚能级（即 $E \approx V_0$）的条件；
+  \item 束缚能级总数，并与无限深势阱比较，用不确定度关系定性说明。
+\end{enumerate}
+\begin{center}
+\input{figures/chapter3/fig_3_4.tex}
+\par\smallskip{\small 图 3.4}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.4 所示对称有限深方势阱为
+\[
+V(x) = \begin{cases}
+-V_0, & |x| < a/2, \\
+0, & |x| > a/2.
+\end{cases}
+\]
+（注：题干中“即 $E \approx V_0$”是按阱底作为能量零点的约定，此时束缚态能量范围是 $0 < E < V_0$，阱口对应 $E \approx V_0$；若按图 3.4 取无穷远处为能量零点，则阱口对应 $E_{\text{图}} = E - V_0 \approx 0$。）
+
+按阱底为能量零点，设束缚态能量为 $0 < E < V_0$，令
+\[
+k = \frac{\sqrt{2mE}}{\hbar}, \qquad \beta = \frac{\sqrt{2m(V_0 - E)}}{\hbar}, \qquad k_0 = \sqrt{k^2 + \beta^2} = \frac{\sqrt{2mV_0}}{\hbar}.
+\]
+对称势阱的束缚态分为偶宇称和奇宇称两类，对应的能级方程为：
+\begin{align*}
+\text{偶宇称态:}\quad & \beta = k\tan\frac{ka}{2}, \\
+\text{奇宇称态:}\quad & \beta = -k\cot\frac{ka}{2}.
+\end{align*}
+
+\textbf{（1）阱口附近刚好出现一条束缚能级的条件：}
+当能级刚从阱口（$E \to V_0^-$）出现时，$\beta \to 0^+$ 且 $k \to k_0 = \frac{\sqrt{2mV_0}}{\hbar}$。
+\begin{itemize}
+  \item 对于偶宇称态：$\tan\frac{k_0 a}{2} = 0 \implies \frac{k_0 a}{2} = l\pi$（$l = 0, 1, 2, \cdots$）；
+  \item 对于奇宇称态：$\cot\frac{k_0 a}{2} = 0 \implies \frac{k_0 a}{2} = \left(l + \frac{1}{2}\right)\pi$（$l = 0, 1, 2, \cdots$）。
+\end{itemize}
+合并两类情形，第 $n$ 条束缚能级在阱口附近刚好出现的条件为
+\[
+\boxed{\frac{k_0 a}{2} = \frac{(n - 1)\pi}{2} \quad \Longleftrightarrow \quad \frac{a\sqrt{2mV_0}}{\hbar} = (n - 1)\pi \qquad (n = 1, 2, 3, \cdots).}
+\]
+等价写为 $V_0 a^2 = \frac{(n-1)^2\pi^2\hbar^2}{2m}$。特别地，$n = 1$（基态，偶宇称）对应的临界值为 $V_0 a^2 = 0$，表明任何一维有限深对称方势阱（无论多浅多窄）都至少存在一个束缚态。
+
+\textbf{（2）束缚能级总数与不确定度关系定性说明：}
+随着无量纲参数 $\gamma \equiv \frac{k_0 a}{\pi} = \frac{a\sqrt{2mV_0}}{\pi\hbar}$ 的增大，每当 $\gamma$ 越过一个非负整数 $n - 1$，阱口就新出现一条束缚能级。因此严格束缚态的总数 $N$ 为
+\[
+\boxed{N = \left\lceil \frac{a\sqrt{2mV_0}}{\pi\hbar} \right\rceil,}
+\]
+其中 $\lceil x \rceil$ 表示不小于 $x$ 的最小整数（当 $\frac{a\sqrt{2mV_0}}{\pi\hbar}$ 为整数 $M$ 时，计入严格束缚态为 $M$ 条；若同时计入阱口临界态 $E = V_0$ 则为 $M + 1$ 条）。
+
+\textbf{与无限深势阱比较：}
+宽度同为 $a$ 的无限深势阱第 $n$ 能级为 $E_n^{(\infty)} = \frac{n^2\pi^2\hbar^2}{2ma^2}$，其中能量小于 $V_0$ 的能级数满足 $n < \frac{a\sqrt{2mV_0}}{\pi\hbar}$，因此两者数量级一致（约 $\frac{a\sqrt{2mV_0}}{\pi\hbar}$），且由于有限深势阱中波函数能向阱外指数渗透，等效阱宽略大于 $a$，故每一条束缚能级都比对应的无限深势阱能级略低，所能容纳的束缚能级数比无限深势阱中 $E_n^{(\infty)} < V_0$ 的能级数多出 $0 \sim 1$ 条。
+
+\textbf{不确定度关系定性说明：}
+若粒子被束缚在宽度为 $a$ 的势阱内，则位置不确定度 $\Delta x \sim a$，由不确定度关系 $\Delta p \gtrsim \frac{\hbar}{\Delta x} \sim \frac{\hbar}{a}$，故势阱内的动能估算为 $T \sim \frac{(\Delta p)^2}{2m} \sim \frac{\hbar^2}{2ma^2}$。只有当势阱深度 $V_0$ 足够大，能“压住”这些量子化的动能时，才会不断容纳新的束缚态；更一般地，每个量子态占据相空间面积 $h = 2\pi\hbar$，束缚态在相空间中的面积约为 $2 a p_{\max} = 2a\sqrt{2mV_0}$，因此束缚态总数约为
+\[
+N \sim \frac{2a\sqrt{2mV_0}}{2\pi\hbar} = \frac{a\sqrt{2mV_0}}{\pi\hbar},
+\]
+与精确结果完全吻合。
+\end{solution}
+
+\begin{problem}{习题 3.8}{第 3 章\quad 课后习题}
+同上题，设粒子处于第 $n$ 个束缚态 $\psi_n, E_n$，如 $V_0 \gg E_n$，计算粒子在阱外出现的概率。
+\end{problem}
+
+\begin{solution}
+沿用习题 3.7 的记号（以阱底为能量零点），$0 < E_n < V_0$，且
+\[
+k = \frac{\sqrt{2mE_n}}{\hbar}, \qquad \beta = \frac{\sqrt{2m(V_0 - E_n)}}{\hbar}, \qquad k_0 = \sqrt{k^2 + \beta^2} = \frac{\sqrt{2mV_0}}{\hbar}.
+\]
+
+\textbf{（1）偶宇称态（$n$ 为奇数）：}
+归一化前波函数可写为
+\[
+\psi(x) = \begin{cases}
+A\cos(kx), & |x| < a/2, \\
+B\mathrm{e}^{-\beta |x|}, & |x| > a/2.
+\end{cases}
+\]
+由 $x = a/2$ 处波函数及其导数连续得
+\[
+B\mathrm{e}^{-\beta a/2} = A\cos\frac{ka}{2}, \qquad \beta = k\tan\frac{ka}{2}.
+\]
+利用三角恒等式 $\cos^2\frac{ka}{2} = \frac{1}{1 + \tan^2(ka/2)} = \frac{k^2}{k^2 + \beta^2} = \frac{E_n}{V_0}$ 及 $\sin\frac{ka}{2}\cos\frac{ka}{2} = \frac{k\beta}{k_0^2}$，精确计算阱内与阱外积分：
+\begin{align*}
+I_{\text{in}} &= \int_{-a/2}^{a/2} A^2\cos^2(kx)\,\dd x
+               = A^2\left(\frac{a}{2} + \frac{\sin(ka)}{2k}\right)
+               = A^2\left(\frac{a}{2} + \frac{\beta}{k_0^2}\right), \\
+I_{\text{out}} &= 2\int_{a/2}^{\infty} B^2\mathrm{e}^{-2\beta x}\,\dd x
+                = \frac{B^2\mathrm{e}^{-\beta a}}{\beta}
+                = \frac{A^2\cos^2(ka/2)}{\beta}
+                = A^2\frac{k^2}{\beta k_0^2}.
+\end{align*}
+两者相加得总归一化积分：
+\[
+I_{\text{in}} + I_{\text{out}}
+= A^2\left(\frac{a}{2} + \frac{\beta^2 + k^2}{\beta k_0^2}\right)
+= A^2\left(\frac{a}{2} + \frac{1}{\beta}\right) = 1.
+\]
+因此粒子在阱外出现的精确概率为
+\[
+P_{\text{out}} = \frac{I_{\text{out}}}{I_{\text{in}} + I_{\text{out}}}
+= \frac{k^2 / (\beta k_0^2)}{a/2 + 1/\beta}
+= \frac{2k^2}{k_0^2(2 + \beta a)}
+= \frac{2E_n}{V_0(2 + \beta a)}.
+\]
+
+\textbf{（2）奇宇称态（$n$ 为偶数）：}
+类似地，$\psi(x) = A\sin(kx)$（$|x|<a/2$），$\beta = -k\cot\frac{ka}{2}$，有 $\sin^2\frac{ka}{2} = \frac{k^2}{k_0^2} = \frac{E_n}{V_0}$，代入计算得到完全相同的精确表达式：
+\[
+P_{\text{out}} = \frac{2E_n}{V_0(2 + \beta a)}.
+\]
+
+\textbf{（3）$V_0 \gg E_n$ 时的近似结果：}
+当 $V_0 \gg E_n$ 时，$\beta \approx k_0 = \frac{\sqrt{2mV_0}}{\hbar}$，且一般有 $\beta a \gg 1$（能级远低于阱口），同时能级近似为无限深势阱能级 $E_n \approx \frac{n^2\pi^2\hbar^2}{2ma^2}$。于是
+\[
+\boxed{P_{\text{out}} = \frac{2E_n}{V_0(2 + \beta a)} \approx \frac{2E_n}{\beta a V_0} \approx \frac{2\hbar E_n}{a V_0\sqrt{2mV_0}} \approx \frac{n^2\pi^2\hbar^3}{a^3 m\sqrt{2m}\,V_0^{3/2}}.}
+\]
+可见阱外概率随 $V_0^{-3/2}$ 迅速衰减，当 $V_0 \to \infty$ 时 $P_{\text{out}} \to 0$；同时随量子数 $n$ 的平方增大，高激发态向阱外渗透更明显。
+\end{solution}
+
+\begin{problem}{习题 3.9}{第 3 章\quad 课后习题}
+设粒子在一维无限深势阱中运动，试求粒子作用于势阱壁上的平均力。
+
+提示：先考虑有限深势阱（图 3.38），然后让深度 $V_0 \to \infty$。粒子对壁的作用力
+\[
+F(x) = \frac{\partial V}{\partial x} = V_0\left[\delta\left(x - \frac{a}{2}\right) + \delta\left(x + \frac{a}{2}\right)\right].
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_38.tex}
+\par\smallskip{\small 图 3.38}
+\end{center}
+\end{problem}
+
+\begin{solution}
+考虑图 3.38 所示的有限深对称方势阱：
+\[
+V(x) = \begin{cases}
+0, & |x| < a/2, \\
+V_0, & |x| > a/2,
+\end{cases}
+\]
+其能量本征值满足 $0 < E_n < V_0$。由习题 3.8 的精确推导，无论偶宇称态还是奇宇称态，均有归一化系数
+\[
+A^2 = \frac{1}{\frac{a}{2} + \frac{1}{\beta}}, \qquad \beta = \frac{\sqrt{2m(V_0 - E_n)}}{\hbar},
+\]
+且在阱壁 $x = \pm a/2$ 处波函数的模平方均为
+\[
+\left|\psi_n\left(\pm\frac{a}{2}\right)\right|^2 = A^2\frac{E_n}{V_0} = \frac{E_n}{V_0\left(\frac{a}{2} + \frac{1}{\beta}\right)}.
+\]
+
+对于单个阱壁（例如右壁 $x = a/2$），势能导数为 $V_0\delta(x - a/2)$，粒子作用于该壁的平均力大小为
+\[
+\bar{F}_{\text{单壁}} = \int_{-\infty}^{\infty} V_0\delta\left(x - \frac{a}{2}\right)|\psi_n(x)|^2\,\dd x
+= V_0\left|\psi_n\left(\frac{a}{2}\right)\right|^2
+= \frac{E_n}{\frac{a}{2} + \frac{1}{\beta}}.
+\]
+现在令势阱深度 $V_0 \to \infty$，则 $\beta \to \infty$，$\frac{1}{\beta} \to 0$，且 $E_n \to \frac{n^2\pi^2\hbar^2}{2ma^2}$，于是得到粒子作用于单个阱壁上的平均力：
+\[
+\boxed{\bar{F} = \lim_{V_0\to\infty}\frac{E_n}{\frac{a}{2} + \frac{1}{\beta}} = \frac{2E_n}{a} = \frac{n^2\pi^2\hbar^2}{ma^3}.}
+\]
+
+\textbf{交叉验证与说明：}
+\begin{itemize}
+  \item 由广义力（Hellmann--Feynman 定理）直接计算，作用在壁上的平均力为
+  \[
+  \bar{F} = -\frac{\partial E_n}{\partial a} = -\frac{\partial}{\partial a}\left(\frac{n^2\pi^2\hbar^2}{2ma^2}\right) = \frac{n^2\pi^2\hbar^2}{ma^3} = \frac{2E_n}{a},
+  \]
+  与上述极限结果完全一致；
+  \item 从经典角度看，粒子以速率 $v_n = \sqrt{2E_n/m}$ 在两壁间往复碰撞，每次碰撞动量变化 $2mv_n$，碰撞时间间隔 $\Delta t = 2a/v_n$，故对单壁的平均冲击力为 $\frac{2mv_n}{2a/v_n} = \frac{mv_n^2}{a} = \frac{2E_n}{a}$，完全一致；
+  \item \textbf{注}：若严格按题干提示公式 $F(x) = V_0\left[\delta\left(x - \frac{a}{2}\right) + \delta\left(x + \frac{a}{2}\right)\right]$ 对左右两壁的力大小求和，则得到两壁受力大小之和 $\bar{F}_{\text{两壁之和}} = 2V_0|\psi_n(a/2)|^2 = \frac{4E_n}{a}$；物理上粒子对左、右壁的力等大反向，单壁所受平均推力大小为 $\frac{2E_n}{a}$。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.10}{第 3 章\quad 课后习题}
+考虑粒子（$E > 0$）在下列势阱（图 3.39）壁（$x = 0$）处的反射系数：
+\[
+V(x) = \begin{cases} -V_0, & x < 0, \\ 0, & x > 0. \end{cases}
+\]
+\begin{center}
+\input{figures/chapter3/fig_3_39.tex}
+\par\smallskip{\small 图 3.39}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.39 所示阶梯势阱为
+\[
+V(x) = \begin{cases}
+-V_0, & x < 0, \\
+0, & x > 0.
+\end{cases}
+\]
+粒子能量 $E > 0$（高于势阱台阶），故在两个区域均为行波解。定义两区的实正波数：
+\[
+k_1 = \frac{\sqrt{2m(E + V_0)}}{\hbar} \quad (x < 0), \qquad
+k_2 = \frac{\sqrt{2mE}}{\hbar} \quad (x > 0).
+\]
+
+\textbf{情形 1：粒子从左侧（$x < 0$）入射：}
+波函数可写为
+\[
+\psi(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}k_1 x} + B\mathrm{e}^{-\mathrm{i}k_1 x}, & x < 0, \\
+C\mathrm{e}^{\mathrm{i}k_2 x}, & x > 0.
+\end{cases}
+\]
+由 $x = 0$ 处 $\psi$ 与 $\psi'$ 连续得
+\[
+1 + B = C, \qquad k_1(1 - B) = k_2 C.
+\]
+解得反射振幅与透射振幅：
+\[
+B = \frac{k_1 - k_2}{k_1 + k_2}, \qquad C = \frac{2k_1}{k_1 + k_2}.
+\]
+入射概率流密度为 $j_i = \frac{\hbar k_1}{m}$，反射概率流密度为 $j_r = -\frac{\hbar k_1}{m}|B|^2$，因此反射系数为
+\[
+\boxed{R = \frac{|j_r|}{|j_i|} = |B|^2 = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2 = \left(\frac{\sqrt{E + V_0} - \sqrt{E}}{\sqrt{E + V_0} + \sqrt{E}}\right)^2.}
+\]
+
+\textbf{情形 2：粒子从右侧（$x > 0$）入射：}
+波函数为
+\[
+\psi(x) = \begin{cases}
+C'\mathrm{e}^{-\mathrm{i}k_1 x}, & x < 0, \\
+\mathrm{e}^{-\mathrm{i}k_2 x} + B'\mathrm{e}^{\mathrm{i}k_2 x}, & x > 0.
+\end{cases}
+\]
+类似地解得 $B' = \frac{k_2 - k_1}{k_2 + k_1} = -B$，因此反射系数同样为
+\[
+R' = |B'|^2 = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2 = R.
+\]
+\textbf{物理讨论：}
+无论粒子从哪一侧入射，反射系数均相同。即使能量 $E > 0$（经典粒子能够 $100\%$ 通过势能突变处），量子力学中只要存在势能突变，仍会出现非零反射；当 $E \gg V_0$ 时 $R \approx \left(\frac{V_0}{4E}\right)^2 \to 0$，趋于经典结果。
+\end{solution}
+
+\begin{problem}{习题 3.11}{第 3 章\quad 课后习题}
+试证明对于任意势垒（如图 3.40），粒子的反射系数 $R$ 及透射系数 $S$ 满足 $R + S = 1$（取 $E > V_0$）。
+\begin{center}
+\input{figures/chapter3/fig_3_40.tex}
+\par\smallskip{\small 图 3.40}
+\end{center}
+\end{problem}
+
+\begin{solution}
+如图 3.40 所示，任意一维实势垒 $V(x)$ 满足 $V(x) \to 0$（$x \to -\infty$）和 $V(x) \to V_0$（$x \to +\infty$），粒子能量 $E > V_0$。定义渐近波数：
+\[
+k_1 = \frac{\sqrt{2mE}}{\hbar}, \qquad k_2 = \frac{\sqrt{2m(E - V_0)}}{\hbar}.
+\]
+设粒子从左侧入射，则在无穷远处的渐近波函数为
+\[
+\psi(x) \sim \begin{cases}
+A\mathrm{e}^{\mathrm{i}k_1 x} + B\mathrm{e}^{-\mathrm{i}k_1 x}, & x \to -\infty, \\
+C\mathrm{e}^{\mathrm{i}k_2 x}, & x \to +\infty.
+\end{cases}
+\]
+
+对于任意一维定态波函数，概率流密度定义为
+\[
+j(x) = \frac{\mathrm{i}\hbar}{2m}\left(\psi\frac{\dd\psi^*}{\dd x} - \psi^*\frac{\dd\psi}{\dd x}\right).
+\]
+利用定态 Schrödinger 方程 $\psi'' = \frac{2m}{\hbar^2}[V(x) - E]\psi$ 及其复共轭（因 $V(x)$ 和 $E$ 均为实数），对 $j(x)$ 求导得
+\[
+\frac{\dd j}{\dd x} = \frac{\mathrm{i}\hbar}{2m}\left(\psi\psi^{*\prime\prime} - \psi^*\psi''\right)
+= \frac{\mathrm{i}\hbar}{2m}\cdot\frac{2m}{\hbar^2}\bigl[V(x) - E\bigr]\left(\psi\psi^* - \psi^*\psi\right) = 0.
+\]
+（这正是概率连续性方程 $\frac{\partial\rho}{\partial t} + \frac{\partial j}{\partial x} = 0$ 在定态 $\frac{\partial\rho}{\partial t} = 0$ 时的直接结果。）
+
+因此概率流密度 $j(x)$ 在全空间为常数，特别地有 $j(-\infty) = j(+\infty)$。分别计算两侧的渐近概率流密度：
+\begin{itemize}
+  \item 在 $x \to -\infty$ 处：
+  \begin{align*}
+  \psi\psi^{*\prime} - \psi^*\psi'
+  &= \left(A\mathrm{e}^{\mathrm{i}k_1 x} + B\mathrm{e}^{-\mathrm{i}k_1 x}\right)\left(-\mathrm{i}k_1 A^*\mathrm{e}^{-\mathrm{i}k_1 x} + \mathrm{i}k_1 B^*\mathrm{e}^{\mathrm{i}k_1 x}\right) \\
+  &\quad - \left(A^*\mathrm{e}^{-\mathrm{i}k_1 x} + B^*\mathrm{e}^{\mathrm{i}k_1 x}\right)\left(\mathrm{i}k_1 A\mathrm{e}^{\mathrm{i}k_1 x} - \mathrm{i}k_1 B\mathrm{e}^{-\mathrm{i}k_1 x}\right) \\
+  &= -2\mathrm{i}k_1\left(|A|^2 - |B|^2\right),
+  \end{align*}
+  故 $j(-\infty) = \frac{\hbar k_1}{m}|A|^2 - \frac{\hbar k_1}{m}|B|^2 = j_i - |j_r|$；
+  \item 在 $x \to +\infty$ 处：
+  \[
+  j(+\infty) = \frac{\hbar k_2}{m}|C|^2 = j_t.
+  \]
+\end{itemize}
+由 $j(-\infty) = j(+\infty)$ 得
+\[
+\frac{\hbar k_1}{m}|A|^2 = \frac{\hbar k_1}{m}|B|^2 + \frac{\hbar k_2}{m}|C|^2.
+\]
+两边同除以入射概率流密度 $j_i = \frac{\hbar k_1}{m}|A|^2$，即得
+\[
+\boxed{R + S = \frac{|B|^2}{|A|^2} + \frac{k_2}{k_1}\frac{|C|^2}{|A|^2} = 1.}
+\]
+证毕。（若粒子从右侧入射，同理可证 $R + S = 1$。）
+\end{solution}
+
+\begin{problem}{习题 3.12}{第 3 章\quad 课后习题}
+设 $V(x) = \frac{-V_0}{\exp(x/a) + 1}$（图 3.41），求反射系数 $R$。
+
+提示：作变换 $\xi = -\exp(-x/a)$。
+\begin{center}
+\input{figures/chapter3/fig_3_41.tex}
+\par\smallskip{\small 图 3.41}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.41 所示势场为平滑阶梯势阱（Woods--Saxon 势）：
+\[
+V(x) = \frac{-V_0}{\mathrm{e}^{x/a} + 1},
+\]
+当 $x \to -\infty$ 时 $V \to -V_0$；当 $x \to +\infty$ 时 $V \to 0$。考虑能量 $E > 0$ 的散射态，定义渐近波数：
+\[
+k = \frac{\sqrt{2mE}}{\hbar} \quad (x\to +\infty), \qquad
+k' = \frac{\sqrt{2m(E + V_0)}}{\hbar} \quad (x\to -\infty).
+\]
+定态 Schrödinger 方程为
+\[
+\psi''(x) + \left(k^2 + \frac{k'^2 - k^2}{\mathrm{e}^{x/a} + 1}\right)\psi(x) = 0.
+\]
+
+按题示作变换 $\xi = -\mathrm{e}^{-x/a}$（则 $\xi \in (-\infty, 0)$），注意到
+\[
+\frac{1}{\mathrm{e}^{x/a} + 1} = \frac{\mathrm{e}^{-x/a}}{1 + \mathrm{e}^{-x/a}} = \frac{-\xi}{1 - \xi},
+\]
+\[
+\frac{\dd}{\dd x} = -\frac{\xi}{a}\frac{\dd}{\dd\xi}, \qquad
+\frac{\dd^2}{\dd x^2} = \frac{1}{a^2}\left(\xi^2\frac{\dd^2}{\dd\xi^2} + \xi\frac{\dd}{\dd\xi}\right).
+\]
+代入 Schrödinger 方程并乘以 $a^2$，得
+\[
+\xi^2\frac{\dd^2\psi}{\dd\xi^2} + \xi\frac{\dd\psi}{\dd\xi} + a^2\left(k^2 - (k'^2 - k^2)\frac{\xi}{1 - \xi}\right)\psi = 0.
+\]
+当 $x \to +\infty$（$\xi \to 0^-$）时，要求波函数为向右传播的透射波 $\psi \sim \mathrm{e}^{\mathrm{i}kx} = (-\xi)^{-\mathrm{i}ka}$；当 $x \to -\infty$（$\xi \to -\infty$）时，波函数为入射波与反射波的叠加 $\psi \sim A\mathrm{e}^{\mathrm{i}k'x} + B\mathrm{e}^{-\mathrm{i}k'x}$。
+
+为此作代换
+\[
+\psi(\xi) = (-\xi)^{-\mathrm{i}ka}\,F(\xi).
+\]
+代入方程并整理，可得标准 Gauss 超几何方程：
+\[
+\xi(1 - \xi)F'' + \bigl[\gamma - (\alpha + \beta + 1)\xi\bigr]F' - \alpha\beta F = 0,
+\]
+其中三个参数分别为
+\[
+\alpha = \mathrm{i}a(k' - k), \qquad \beta = -\mathrm{i}a(k' + k), \qquad \gamma = 1 - 2\mathrm{i}ka.
+\]
+（可以直接核验：$\alpha + \beta = -2\mathrm{i}ka = \gamma - 1$，$\alpha\beta = a^2(k'^2 - k^2)$，且当 $\xi \to 0^-$ 时 $F(\xi) \to 1$ 恰好给出纯向右传播的透射波 $\psi(x) \sim \mathrm{e}^{\mathrm{i}kx}$。）
+
+因此满足 $x \to +\infty$ 出射波边界条件的解为
+\[
+\psi(x) = \mathrm{e}^{\mathrm{i}kx}\,F\bigl(\mathrm{i}a(k'-k),\, -\mathrm{i}a(k'+k),\, 1-2\mathrm{i}ka;\, -\mathrm{e}^{-x/a}\bigr).
+\]
+
+下面利用超几何函数在 $\xi \to -\infty$ 处的解析延拓公式（连接公式）：
+\begin{align*}
+F(\alpha, \beta, \gamma; \xi)
+&= \frac{\Gamma(\gamma)\Gamma(\beta - \alpha)}{\Gamma(\beta)\Gamma(\gamma - \alpha)}(-\xi)^{-\alpha}F\left(\alpha, 1-\gamma+\alpha, 1-\beta+\alpha; \frac{1}{\xi}\right) \\
+&\quad + \frac{\Gamma(\gamma)\Gamma(\alpha - \beta)}{\Gamma(\alpha)\Gamma(\gamma - \beta)}(-\xi)^{-\beta}F\left(\beta, 1-\gamma+\beta, 1-\alpha+\beta; \frac{1}{\xi}\right).
+\end{align*}
+当 $x \to -\infty$（$\xi \to -\infty$）时，$(-\xi) = \mathrm{e}^{-x/a}$，且 $F(\cdots; 1/\xi) \to 1$，同时：
+\begin{align*}
+(-\xi)^{-\mathrm{i}ka - \alpha} &= \mathrm{e}^{\mathrm{i}kx}\cdot\mathrm{e}^{\mathrm{i}(k'-k)x} = \mathrm{e}^{\mathrm{i}k'x} \quad (\text{入射波}), \\
+(-\xi)^{-\mathrm{i}ka - \beta}  &= \mathrm{e}^{\mathrm{i}kx}\cdot\mathrm{e}^{-\mathrm{i}(k'+k)x} = \mathrm{e}^{-\mathrm{i}k'x} \quad (\text{反射波}).
+\end{align*}
+因此入射振幅 $A$ 与反射振幅 $B$ 之比为
+\[
+\frac{B}{A} = \frac{\Gamma(\alpha - \beta)\Gamma(\beta)\Gamma(\gamma - \alpha)}{\Gamma(\beta - \alpha)\Gamma(\alpha)\Gamma(\gamma - \beta)}.
+\]
+代入 $\alpha = \mathrm{i}a(k'-k)$、$\beta = -\mathrm{i}a(k'+k)$、$\gamma = 1 - 2\mathrm{i}ka$，注意到：
+\begin{align*}
+\alpha - \beta &= 2\mathrm{i}k'a, & \beta - \alpha &= -2\mathrm{i}k'a, \\
+\gamma - \alpha &= 1 - \mathrm{i}a(k' + k) = 1 + \beta, & \gamma - \beta &= 1 + \mathrm{i}a(k' - k) = 1 + \alpha.
+\end{align*}
+利用 $|\Gamma(\mathrm{i}y)|^2 = \frac{\pi}{y\sinh(\pi y)}$ 以及 $|\Gamma(1 + \mathrm{i}y)|^2 = \frac{\pi y}{\sinh(\pi y)}$（$y\in\mathbb{R}$），且 $|\Gamma(\alpha - \beta)| = |\Gamma(\beta - \alpha)|$，计算反射系数 $R = |B/A|^2$：
+\begin{align*}
+R &= \left|\frac{\Gamma(\beta)\Gamma(1+\beta)}{\Gamma(\alpha)\Gamma(1+\alpha)}\right|^2
+   = \frac{|\Gamma(\mathrm{i}a(k'+k))|^2\,|\Gamma(1+\mathrm{i}a(k'+k))|^2}{|\Gamma(\mathrm{i}a(k'-k))|^2\,|\Gamma(1+\mathrm{i}a(k'-k))|^2} \\
+  &= \frac{\dfrac{\pi^2}{\sinh^2[\pi a(k'+k)]}}{\dfrac{\pi^2}{\sinh^2[\pi a(k'-k)]}}
+   = \frac{\sinh^2[\pi a(k' - k)]}{\sinh^2[\pi a(k' + k)]}.
+\end{align*}
+（因为 $|\Gamma(z^*)| = |\Gamma(z)|$。）所以最终反射系数为
+\[
+\boxed{R = \left(\frac{\sinh[\pi a(k' - k)]}{\sinh[\pi a(k' + k)]}\right)^2,}
+\]
+其中 $k = \frac{\sqrt{2mE}}{\hbar}$，$k' = \frac{\sqrt{2m(E + V_0)}}{\hbar}$。
+
+\textbf{极限检验：}
+\begin{itemize}
+  \item 当 $a \to 0$（势阱过渡区宽度趋于零，变成阶梯势阱）时，$\sinh[\pi a(k'\mp k)] \approx \pi a(k'\mp k)$，故
+  \[
+  R \to \left(\frac{k' - k}{k' + k}\right)^2,
+  \]
+  与习题 3.10 的阶梯势阱结果完全一致；
+  \item 当 $a \to \infty$（势场极其缓慢平滑变化，WKB 近似高度成立）时，因 $k' > k > 0$，有 $R \sim \mathrm{e}^{-4\pi ka} \to 0$，几乎无反射。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.13}{第 3 章\quad 课后习题}
+考虑粒子对方势垒的散射，如图 3.42（$E < V_0$）。
+\begin{enumerate}
+  \item 设入射波为单色平面波 $\exp[\mathrm{i}(kx - \omega t)]$，$\omega = E/\hbar = \hbar k^2/2m$，求反射波函数。
+  \item 设入射波为波包，
+  \[
+  \psi_i(x,t) = \int_{0}^{\infty}\dd k\,A(k)\exp[\mathrm{i}(kx - \omega t)],
+  \]
+  其中 $A(k)$ 是以 $k_0$ 为对称中心的分布较窄的函数。设 $\psi_i$ 是宽度很窄（$\Delta x$ 很小）的波包，求反射波函数，写出反射波包中心的运动方程，并求反射弛豫时间。
+\end{enumerate}
+\begin{center}
+\input{figures/chapter3/fig_3_42.tex}
+\par\smallskip{\small 图 3.42}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.42 所示方势垒（台阶势垒）为
+\[
+V(x) = \begin{cases}
+0, & x < 0, \\
+V_0, & x > 0,
+\end{cases}
+\]
+粒子能量 $E < V_0$。定义实正波数与衰减常数：
+\[
+k = \frac{\sqrt{2mE}}{\hbar}, \qquad \beta = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.
+\]
+
+\textbf{（1）单色平面波入射的反射波函数：}
+定态波函数可写为
+\[
+\psi(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}kx} + B\mathrm{e}^{-\mathrm{i}kx}, & x < 0, \\
+C\mathrm{e}^{-\beta x}, & x > 0.
+\end{cases}
+\]
+由 $x = 0$ 处 $\psi$ 与 $\psi'$ 连续得
+\[
+1 + B = C, \qquad \mathrm{i}k(1 - B) = -\beta C.
+\]
+消去 $C$ 得反射振幅：
+\[
+B = \frac{\mathrm{i}k + \beta}{\mathrm{i}k - \beta} = \frac{k - \mathrm{i}\beta}{k + \mathrm{i}\beta} = \mathrm{e}^{-\mathrm{i}\delta(k)},
+\]
+其中相移 $\delta(k)$ 满足
+\[
+\delta(k) = 2\arctan\frac{\beta}{k} = 2\arctan\sqrt{\frac{V_0 - E}{E}} = 2\arccos\sqrt{\frac{E}{V_0}}.
+\]
+由于 $|B| = 1$，发生完全反射（$R = 1$）。乘以时间因子 $\mathrm{e}^{-\mathrm{i}\omega t}$，得反射波函数为
+\[
+\boxed{\psi_r(x,t) = \exp\bigl[-\mathrm{i}\bigl(kx + \omega t + \delta(k)\bigr)\bigr], \qquad \delta(k) = 2\arctan\frac{\sqrt{2m(V_0 - E)}}{\sqrt{2mE}}.}
+\]
+
+\textbf{（2）波包入射时的反射波函数、中心运动方程与反射弛豫时间：}
+由线性叠加原理，对每个 $k$ 分量乘以反射系数 $\mathrm{e}^{-\mathrm{i}\delta(k)}$ 并反向传播，得反射波包：
+\[
+\boxed{\psi_r(x,t) = \int_0^\infty \dd k\,A(k)\exp\bigl[-\mathrm{i}\bigl(kx + \omega(k)t + \delta(k)\bigr)\bigr].}
+\]
+因为 $A(k)$ 是以 $k_0$ 为对称中心的窄分布函数，可将 $\omega(k)$ 和 $\delta(k)$ 在 $k = k_0$ 附近作一阶 Taylor 展开：
+\[
+\omega(k) \approx \omega_0 + \omega_0'(k - k_0), \qquad \delta(k) \approx \delta_0 + \delta_0'(k - k_0),
+\]
+其中 $\omega_0 = \omega(k_0)$，$\delta_0 = \delta(k_0)$，群速度为 $v_0 = \left.\frac{\dd\omega}{\dd k}\right|_{k_0} = \frac{\hbar k_0}{m}$，$\delta_0' = \left.\frac{\dd\delta}{\dd k}\right|_{k_0}$。
+
+代入反射波包表达式，得
+\[
+\psi_r(x,t) \approx \mathrm{e}^{-\mathrm{i}(\omega_0 t + \delta_0 - k_0 v_0 t - k_0\delta_0')}
+\int_0^\infty \dd k\,A(k)\exp\left[-\mathrm{i}k\bigl(x + v_0 t + \delta_0'\bigr)\right].
+\]
+（对于入射波包，其中心位于总相位对 $k$ 的导数为零处，即 $x_i(t) - v_0 t = 0 \implies x_i(t) = v_0 t$，在 $t = 0$ 到达势垒壁 $x = 0$。）
+
+对于反射波包，总相位 $\Phi_r(k) = -kx - \omega(k)t - \delta(k)$ 在 $k = k_0$ 处取驻值：
+\[
+\left.\frac{\partial\Phi_r}{\partial k}\right|_{k_0} = -x - v_0 t - \delta_0' = 0.
+\]
+因此反射波包中心的运动方程为
+\[
+\boxed{x_r(t) = -v_0 t - \delta_0' = -v_0(t - \tau),}
+\]
+其中反射弛豫时间（Wigner 时间延迟）为
+\[
+\tau = -\frac{\delta_0'}{v_0} = -\frac{1}{v_0}\left.\frac{\dd\delta}{\dd k}\right|_{k_0} = -\hbar\left.\frac{\dd\delta}{\dd E}\right|_{E_0}.
+\]
+下面计算 $\delta_0'$。由 $\delta(k) = 2\arctan\frac{\beta}{k}$ 及 $k^2 + \beta^2 = k_{\max}^2 \equiv \frac{2mV_0}{\hbar^2}$（注意 $\frac{\dd\beta}{\dd k} = -\frac{k}{\beta}$）：
+\[
+\frac{\dd\delta}{\dd k}
+= \frac{2}{1 + \beta^2/k^2}\cdot\frac{\beta' k - \beta}{k^2}
+= \frac{2k^2}{k^2 + \beta^2}\cdot\frac{-k^2/\beta - \beta}{k^2}
+= -\frac{2}{\beta}.
+\]
+因此在 $k = k_0$ 处，$\delta_0' = -\frac{2}{\beta_0}$，其中 $\beta_0 = \frac{\sqrt{2m(V_0 - E_0)}}{\hbar}$。代回得反射弛豫时间：
+\[
+\boxed{\tau = -\frac{\delta_0'}{v_0} = \frac{2}{\beta_0 v_0} = \frac{2m}{\hbar k_0 \beta_0} = \frac{\hbar}{\sqrt{E_0(V_0 - E_0)}}.}
+\]
+反射波包中心运动方程也可明确写为
+\[
+x_r(t) = -v_0 t + \frac{2}{\beta_0} = -v_0\left(t - \frac{\hbar}{\sqrt{E_0(V_0 - E_0)}}\right).
+\]
+\textbf{物理意义：}
+波包入射到 $x = 0$ 后并非瞬间反弹出，而是渗入经典禁区约一个穿透深度 $\sim 1/\beta_0$ 后再被反射，因此在时间上延迟了 $\tau = \frac{2}{\beta_0 v_0}$。
+\end{solution}
+
+\begin{problem}{习题 3.14}{第 3 章\quad 课后习题}
+能量为 $E$ 的平行粒子束以 $\theta$ 角入射到 $x = 0$ 界面，如图 3.43。在 $x < 0$ 区域 $V = 0$，$x > 0$ 区域 $V = V_0$。试分析粒子束的反射和折射。
+\begin{center}
+\input{figures/chapter3/fig_3_43.tex}
+\par\smallskip{\small 图 3.43}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.43 所示二维阶梯势场为
+\[
+V(x,y) = \begin{cases}
+0, & x < 0, \\
+V_0, & x > 0.
+\end{cases}
+\]
+由于势能与 $y$ 无关，粒子沿 $y$ 方向的动量分量 $p_y = \hbar k_y$ 守恒。设入射波矢在 $x < 0$ 区域的大小为 $k = \frac{\sqrt{2mE}}{\hbar}$，入射角为 $\theta$（与 $x$ 轴法线夹角），则
+\[
+k_x = k\cos\theta, \qquad k_y = k\sin\theta.
+\]
+
+\textbf{情形 1：透射存在（$E\cos^2\theta > V_0$）：}
+在 $x > 0$ 区域，总能量 $E = \frac{\hbar^2}{2m}(k_x'^2 + k_y'^2) + V_0$。由 $k_y' = k_y$ 可知
+\[
+k_x'^2 = k^2 - \frac{2mV_0}{\hbar^2} - k_y^2 = k^2\cos^2\theta - \frac{2mV_0}{\hbar^2} > 0.
+\]
+定义折射波矢大小 $k' = \sqrt{k_x'^2 + k_y^2} = \frac{\sqrt{2m(E - V_0)}}{\hbar}$，折射角为 $\varphi$，则 $k_y' = k'\sin\varphi = k\sin\theta$，从而得到量子力学的\textbf{折射定律（Snell 定律）}：
+\[
+\boxed{\frac{\sin\theta}{\sin\varphi} = \frac{k'}{k} = \sqrt{1 - \frac{V_0}{E}}.}
+\]
+（当 $V_0 > 0$ 时 $\varphi > \theta$，折射束偏离法线；当 $V_0 < 0$ 时 $\varphi < \theta$，折射束偏向法线。）
+
+全空间波函数可分离为 $\psi(x,y) = \mathrm{e}^{\mathrm{i}k_y y} u(x)$，其中
+\[
+u(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}k_x x} + B\mathrm{e}^{-\mathrm{i}k_x x}, & x < 0, \\
+C\mathrm{e}^{\mathrm{i}k_x' x}, & x > 0.
+\end{cases}
+\]
+由 $x = 0$ 处 $u$ 与 $u'$ 连续得（显然反射角等于入射角 $\theta$）
+\[
+1 + B = C, \qquad k_x(1 - B) = k_x' C \implies
+B = \frac{k_x - k_x'}{k_x + k_x'}, \qquad C = \frac{2k_x}{k_x + k_x'}.
+\]
+沿 $x$ 轴方向的概率流密度决定反射系数 $R$ 和透射系数 $T$：
+\[
+\boxed{R = |B|^2 = \left(\frac{k_x - k_x'}{k_x + k_x'}\right)^2 = \left(\frac{k\cos\theta - k'\cos\varphi}{k\cos\theta + k'\cos\varphi}\right)^2 = \frac{\sin^2(\varphi - \theta)}{\sin^2(\varphi + \theta)},}
+\]
+\[
+\boxed{T = \frac{k_x'}{k_x}|C|^2 = \frac{4k_x k_x'}{(k_x + k_x')^2} = \frac{\sin 2\theta\sin 2\varphi}{\sin^2(\varphi + \theta)},}
+\]
+满足 $R + T = 1$（这里用到了 $\frac{k'}{k} = \frac{\sin\theta}{\sin\varphi}$）。
+
+\textbf{情形 2：全反射（$E\cos^2\theta \le V_0$，且 $V_0 > 0$）：}
+当 $\sin\theta \ge \sqrt{1 - \frac{V_0}{E}}$ 时，$k_x'^2 \le 0$，令 $\beta = \sqrt{\frac{2mV_0}{\hbar^2} - k^2\cos^2\theta} \ge 0$。则 $x > 0$ 区域的波函数为沿 $x$ 指数衰减的倏逝波：
+\[
+\psi(x,y) = C\,\mathrm{e}^{-\beta x + \mathrm{i}k_y y} \qquad (x > 0).
+\]
+此时反射振幅为 $B = \frac{k_x - \mathrm{i}\beta}{k_x + \mathrm{i}\beta}$，模为 $1$，故
+\[
+\boxed{R = 1, \qquad T = 0,}
+\]
+发生\textbf{全反射}，但粒子仍能以穿透深度 $\sim 1/\beta$ 渗入 $x > 0$ 区域并沿 $y$ 方向形成表面概率流。
+\end{solution}
+
+\begin{problem}{习题 3.15}{第 3 章\quad 课后习题}
+粒子在图 3.44 所示势场中运动，
+\[
+V(x) = \begin{cases} V_0, & |x| < a, \\ 0, & a < |x| < L, \\ \infty, & |x| > L. \end{cases}
+\]
+\begin{enumerate}
+  \item 求能级公式；
+  \item 讨论极限情况：$a \to 0$，$V_0 \to \infty$，但 $2aV_0 = \gamma$（有限值）。
+\end{enumerate}
+\begin{center}
+\input{figures/chapter3/fig_3_44.tex}
+\par\smallskip{\small 图 3.44}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.44 所示势场具有空间反演对称性 $V(-x) = V(x)$，因此能量本征态可分为\textbf{偶宇称态}与\textbf{奇宇称态}两类，只需在 $x \ge 0$ 半轴上求解。此外能量满足 $E > 0$，定义
+\[
+k = \frac{\sqrt{2mE}}{\hbar}, \qquad \beta = \frac{\sqrt{2m(V_0 - E)}}{\hbar} \quad (E < V_0), \qquad k' = \frac{\sqrt{2m(E - V_0)}}{\hbar} \quad (E > V_0).
+\]
+在 $x = L$ 处要求波函数为零 $\psi(L) = 0$。
+
+\textbf{（1）能级公式：}
+
+\emph{情形 A：$0 < E < V_0$（势垒内指数衰减）：}
+\begin{itemize}
+  \item \textbf{偶宇称态}：$\psi(x) = \begin{cases} A\cosh(\beta x), & 0 \le x < a, \\ B\sin[k(L - x)], & a < x \le L. \end{cases}$
+  由 $x = a$ 处对数导数 $\psi'/\psi$ 连续得
+  \[
+  \boxed{\beta\tanh(\beta a) = -k\cot\bigl[k(L - a)\bigr], \quad\text{即}\quad \tan\bigl[k(L - a)\bigr] = -\frac{k}{\beta}\coth(\beta a).}
+  \]
+  \item \textbf{奇宇称态}：$\psi(x) = \begin{cases} A\sinh(\beta x), & 0 \le x < a, \\ B\sin[k(L - x)], & a < x \le L. \end{cases}$
+  由 $x = a$ 处对数导数连续得
+  \[
+  \boxed{\beta\coth(\beta a) = -k\cot\bigl[k(L - a)\bigr], \quad\text{即}\quad \tan\bigl[k(L - a)\bigr] = -\frac{k}{\beta}\tanh(\beta a).}
+  \]
+\end{itemize}
+
+\emph{情形 B：$E > V_0$（势垒内振荡）：}
+将上述两式中的 $\beta$ 替换为 $\mathrm{i}k'$（利用 $\tanh(\mathrm{i}k'a) = \mathrm{i}\tan(k'a)$、$\coth(\mathrm{i}k'a) = -\mathrm{i}\cot(k'a)$），直接得到：
+\begin{align*}
+\text{偶宇称态:}\quad & \boxed{k'\tan(k'a) = k\cot\bigl[k(L - a)\bigr],} \\
+\text{奇宇称态:}\quad & \boxed{-k'\cot(k'a) = k\cot\bigl[k(L - a)\bigr].}
+\end{align*}
+
+\textbf{（2）极限情况（$a \to 0,\ V_0 \to \infty,\ 2aV_0 = \gamma$）：}
+在此极限下，中央势垒化为 $\delta$ 势垒 $V(x) = \gamma\delta(x)$，且 $E < V_0$ 恒成立，
+\[
+\beta = \frac{\sqrt{2m(V_0 - E)}}{\hbar} \approx \frac{\sqrt{2mV_0}}{\hbar} \to \infty, \qquad
+\beta^2 a \approx \frac{2mV_0 a}{\hbar^2} = \frac{m\gamma}{\hbar^2}, \qquad
+\beta a = \frac{\sqrt{2mV_0 a^2}}{\hbar} = \frac{\sqrt{m\gamma a}}{\hbar} \to 0.
+\]
+\begin{itemize}
+  \item \textbf{偶宇称态}：利用 $\tanh(\beta a) \approx \beta a$，得
+  \[
+  \beta\tanh(\beta a) \approx \beta^2 a = \frac{m\gamma}{\hbar^2},
+  \]
+  因此偶宇称能级公式化为
+  \[
+  \boxed{k\cot(kL) = -\frac{m\gamma}{\hbar^2}, \quad\text{即}\quad \tan(kL) = -\frac{\hbar^2 k}{m\gamma}.}
+  \]
+  \item \textbf{奇宇称态}：利用 $\coth(\beta a) \approx \frac{1}{\beta a} \to \infty$，得 $\cot(kL) \to -\infty$，即
+  \[
+  \boxed{\sin(kL) = 0 \implies k_n = \frac{n\pi}{L}, \qquad E_n = \frac{n^2\pi^2\hbar^2}{2mL^2} \qquad (n = 1, 2, 3, \cdots).}
+  \]
+  这是因为奇宇称波函数在 $x = 0$ 处有节点（$\psi(0) = 0$），完全感受不到中央的 $\delta$ 势垒。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.16}{第 3 章\quad 课后习题}
+设质量为 $m$ 的粒子在下列势阱中运动：
+\[
+V(x) = \begin{cases} \infty, & x < 0, \\ \frac{1}{2}m\omega^2 x^2, & x > 0. \end{cases}
+\]
+求粒子的能级。
+\end{problem}
+
+\begin{solution}
+在 $x > 0$ 区域，定态 Schrödinger 方程与完整一维谐振子完全相同：
+\[
+\left(-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + \frac{1}{2}m\omega^2 x^2\right)\psi(x) = E\psi(x) \qquad (x > 0).
+\]
+由于 $x < 0$ 区域 $V(x) = \infty$，粒子不能进入 $x < 0$ 区域，故波函数满足边界条件：
+\[
+\psi(x) = 0 \quad (x \le 0), \qquad \text{特别地 } \psi(0) = 0,
+\]
+以及无穷远处平方可积条件 $\lim_{x\to+\infty}\psi(x) = 0$。
+
+对于完整一维谐振子（$-\infty < x < +\infty$），能量本征值为 $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$（$n = 0, 1, 2, \cdots$），本征函数为 $\psi_n(x) = N_n \mathrm{e}^{-\alpha^2 x^2/2} H_n(\alpha x)$（$\alpha = \sqrt{m\omega/\hbar}$）。根据 Hermite 多项式的宇称性质 $H_n(-\xi) = (-1)^n H_n(\xi)$：
+\begin{itemize}
+  \item 当 $n$ 为偶数时，$\psi_n(x)$ 为偶宇称，$\psi_n(0) \neq 0$，不满足 $\psi(0) = 0$ 的边界条件，必须舍去；
+  \item 当 $n$ 为奇数时，$\psi_n(x)$ 为奇宇称，$\psi_n(0) = 0$，恰好自动满足 $x = 0$ 处的边界条件，且在 $x > 0$ 区域平方可积。
+\end{itemize}
+
+因此，半空间谐振子仅保留完整谐振子中的\textbf{奇宇称本征态}，即 $n = 2l + 1$（$l = 0, 1, 2, \cdots$）。相应的能量本征值为
+\[
+\boxed{E_l = \left(2l + \frac{3}{2}\right)\hbar\omega \qquad (l = 0, 1, 2, \cdots).}
+\]
+（其归一化波函数在 $x > 0$ 区域为 $\tilde{\psi}_l(x) = \sqrt{2}\,\psi_{2l+1}(x)$，$x \le 0$ 时为 $0$。）
+\end{solution}
+
+\begin{problem}{习题 3.17}{第 3 章\quad 课后习题}
+设在一维无限深势阱（图 3.2）中运动的粒子的状态用
+\[
+\psi(x) = \frac{4}{\sqrt{a}}\sin\frac{\pi x}{a}\cos^2\frac{\pi x}{a}
+\]
+描述，求粒子能量的可能测值及相应的概率。
+\begin{center}
+\input{figures/chapter3/fig_3_2.tex}
+\par\smallskip{\small 图 3.2}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.2 所示一维无限深势阱（$0 < x < a$）的能量本征值与归一化本征函数分别为
+\[
+E_n = \frac{n^2\pi^2\hbar^2}{2ma^2}, \qquad \psi_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a} \qquad (n = 1, 2, 3, \cdots).
+\]
+利用三角恒等式将 $\psi(x)$ 展开为本征函数 $\psi_n(x)$ 的线性叠加：
+\begin{align*}
+\sin\theta\cos^2\theta
+&= \sin\theta\cdot\frac{1 + \cos 2\theta}{2} \\
+&= \frac{1}{2}\sin\theta + \frac{1}{4}\bigl(\sin 3\theta - \sin\theta\bigr) \\
+&= \frac{1}{4}\sin\theta + \frac{1}{4}\sin 3\theta.
+\end{align*}
+令 $\theta = \frac{\pi x}{a}$，代入 $\psi(x)$ 得
+\begin{align*}
+\psi(x) &= \frac{4}{\sqrt{a}}\left(\frac{1}{4}\sin\frac{\pi x}{a} + \frac{1}{4}\sin\frac{3\pi x}{a}\right) \\
+        &= \frac{1}{\sqrt{2}}\left(\sqrt{\frac{2}{a}}\sin\frac{\pi x}{a}\right) + \frac{1}{\sqrt{2}}\left(\sqrt{\frac{2}{a}}\sin\frac{3\pi x}{a}\right) \\
+        &= \frac{1}{\sqrt{2}}\psi_1(x) + \frac{1}{\sqrt{2}}\psi_3(x).
+\end{align*}
+（检验归一化：$|C_1|^2 + |C_3|^2 = \frac{1}{2} + \frac{1}{2} = 1$，可见 $\psi(x)$ 已归一化。）
+
+因此，测量粒子能量时可能得到的测值及相应概率为：
+\[
+\boxed{E_1 = \frac{\pi^2\hbar^2}{2ma^2}\ \left(\text{概率 } w_1 = \frac{1}{2}\right), \qquad
+E_3 = \frac{9\pi^2\hbar^2}{2ma^2}\ \left(\text{概率 } w_3 = \frac{1}{2}\right),}
+\]
+测得其余能级 $E_n$（$n \neq 1, 3$）的概率均为 $0$。
+\end{solution}
+
+\begin{problem}{习题 3.18}{第 3 章\quad 课后习题}
+写出在动量表象中谐振子的 Schrödinger 方程，并求出动量概率分布。
+\end{problem}
+
+\begin{solution}
+在坐标表象中，一维谐振子的定态 Schrödinger 方程为
+\[
+\left(-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + \frac{1}{2}m\omega^2 x^2\right)\psi(x) = E\psi(x).
+\]
+在动量表象（$p$ 表象）中，算符代换规则为
+\[
+\hat{p} \to p, \qquad \hat{x} \to \mathrm{i}\hbar\frac{\dd}{\dd p}.
+\]
+因此动量表象波函数 $\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x$ 满足的 Schrödinger 方程为
+\[
+\boxed{\left(\frac{p^2}{2m} - \frac{1}{2}m\omega^2\hbar^2\frac{\dd^2}{\dd p^2}\right)\varphi(p) = E\varphi(p).}
+\]
+也可将其整理为标准形式：
+\[
+\left(-\frac{\dd^2}{\dd p^2} + \frac{p^2}{m^2\omega^2\hbar^2}\right)\varphi(p) = \frac{2E}{m\omega^2\hbar^2}\varphi(p).
+\]
+
+\textbf{求解本征函数与动量概率分布：}
+引入无量纲动量变量
+\[
+\eta = \frac{p}{\alpha\hbar} = \frac{p}{\sqrt{m\omega\hbar}}, \qquad \alpha = \sqrt{\frac{m\omega}{\hbar}}.
+\]
+则 $\frac{\dd^2}{\dd p^2} = \frac{1}{\alpha^2\hbar^2}\frac{\dd^2}{\dd\eta^2}$，方程化为
+\[
+\frac{\dd^2\varphi}{\dd\eta^2} + \left(\frac{2E}{\hbar\omega} - \eta^2\right)\varphi = 0.
+\]
+这与坐标表象中谐振子的无量纲方程（$\xi = \alpha x$）\textbf{形式完全相同}！因此由平方可积条件立即得到相同的能谱
+\[
+E_n = \left(n + \frac{1}{2}\right)\hbar\omega \qquad (n = 0, 1, 2, \cdots),
+\]
+以及动量表象中的归一化能量本征函数（相差常数相位因子 $(-\mathrm{i})^n$，可由 Fourier 变换验证）：
+\[
+\varphi_n(p) = (-\mathrm{i})^n\left(\frac{1}{\alpha\hbar\sqrt{\pi}\,2^n n!}\right)^{1/2}\exp\left(-\frac{p^2}{2\alpha^2\hbar^2}\right)H_n\left(\frac{p}{\alpha\hbar}\right).
+\]
+（归一化检验：$\int_{-\infty}^{\infty}|\varphi_n(p)|^2\,\dd p = \frac{1}{\sqrt{\pi}\,2^n n!}\int_{-\infty}^{\infty}\mathrm{e}^{-\eta^2}H_n^2(\eta)\,\dd\eta = 1$。）
+
+因此，在谐振子第 $n$ 能量本征态下，动量的概率密度分布为
+\[
+\boxed{w_n(p) = |\varphi_n(p)|^2 = \frac{1}{\sqrt{\pi m\omega\hbar}\,2^n n!}\exp\left(-\frac{p^2}{m\omega\hbar}\right)\left[H_n\left(\frac{p}{\sqrt{m\omega\hbar}}\right)\right]^2.}
+\]
+可见谐振子具有显著的坐标--动量对偶性：$\psi_n(x)$ 与 $\varphi_n(p)$ 具有完全相同的函数形式。
+\end{solution}
+
+\begin{problem}{习题 3.19}{第 3 章\quad 课后习题}
+质量为 $m$ 的粒子处于谐振子势 $V_1(x) = \frac{1}{2}Kx^2\ (K > 0)$ 的基态。
+\begin{enumerate}
+  \item 如弹性系数突然增大一倍，即势场突然变为 $V_2(x) = Kx^2$，随即测量粒子能量，求粒子处于 $V_2$ 势场的基态的概率。
+  \item 势场由 $V_1$ 突变为 $V_2$ 后，不进行测量，经过一段时间 $\tau$ 后，让势场重新恢复成 $V_1$。问 $\tau$ 取什么值时，粒子正好恢复到原来势场 $V_1$ 的基态（概率 $100\%$）？
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+在势场 $V_1(x) = \frac{1}{2}Kx^2$ 中，振子圆频率与特征尺度参数为
+\[
+\omega_1 = \sqrt{\frac{K}{m}}, \qquad \alpha_1 = \sqrt{\frac{m\omega_1}{\hbar}} = \left(\frac{mK}{\hbar^2}\right)^{1/4}.
+\]
+在势场 $V_2(x) = Kx^2 = \frac{1}{2}(2K)x^2$ 中，振子圆频率与特征尺度参数为
+\[
+\omega_2 = \sqrt{\frac{2K}{m}} = \sqrt{2}\,\omega_1, \qquad \alpha_2 = \sqrt{\frac{m\omega_2}{\hbar}} = 2^{1/4}\alpha_1.
+\]
+
+\textbf{（1）突变后立即处于 $V_2$ 基态的概率：}
+由于势场突然变化（突变近似），变化瞬间粒子波函数来不及改变，仍为 $V_1$ 的基态：
+\[
+\psi(x, 0^+) = \psi_0^{(1)}(x) = \left(\frac{\alpha_1}{\sqrt{\pi}}\right)^{1/2}\exp\left(-\frac{1}{2}\alpha_1^2 x^2\right).
+\]
+势场 $V_2$ 的基态波函数为
+\[
+\psi_0^{(2)}(x) = \left(\frac{\alpha_2}{\sqrt{\pi}}\right)^{1/2}\exp\left(-\frac{1}{2}\alpha_2^2 x^2\right).
+\]
+随即测量能量处于 $V_2$ 基态的概率振幅为交叠积分：
+\begin{align*}
+c_0 &= \int_{-\infty}^{\infty}\psi_0^{(2)*}(x)\psi_0^{(1)}(x)\,\dd x \\
+    &= \left(\frac{\alpha_1\alpha_2}{\pi}\right)^{1/2}\int_{-\infty}^{\infty}\exp\left[-\frac{1}{2}(\alpha_1^2 + \alpha_2^2)x^2\right]\dd x \\
+    &= \left(\frac{\alpha_1\alpha_2}{\pi}\right)^{1/2}\sqrt{\frac{2\pi}{\alpha_1^2 + \alpha_2^2}}
+     = \sqrt{\frac{2\alpha_1\alpha_2}{\alpha_1^2 + \alpha_2^2}}.
+\end{align*}
+代入 $\alpha_2^2 = \sqrt{2}\,\alpha_1^2$，得概率：
+\[
+\boxed{w_0 = |c_0|^2 = \frac{2\alpha_1\alpha_2}{\alpha_1^2 + \alpha_2^2}
+= \frac{2\cdot 2^{1/4}}{1 + \sqrt{2}}
+= \frac{2^{5/4}}{1 + \sqrt{2}} \approx 0.9852.}
+\]
+
+\textbf{（2）恢复为 $V_1$ 基态的时间 $\tau$：}
+在 $0 < t < \tau$ 期间，粒子在势场 $V_2$ 下演化。将初态 $\psi(x,0) = \psi_0^{(1)}(x)$ 按 $V_2$ 的本征函数系 $\{\psi_n^{(2)}(x)\}$ 展开：
+\[
+\psi(x,0) = \sum_{n=0}^{\infty} c_n \psi_n^{(2)}(x).
+\]
+因为 $\psi_0^{(1)}(x)$ 是偶函数，所以只有\textbf{偶数} $n = 2l$（$l = 0, 1, 2, \cdots$）的展开系数 $c_{2l}$ 不为零！
+
+经过时间 $\tau$ 后，波函数演化为
+\[
+\psi(x,\tau) = \sum_{l=0}^{\infty} c_{2l}\,\psi_{2l}^{(2)}(x)\,\exp\left[-\mathrm{i}\left(2l + \frac{1}{2}\right)\omega_2\tau\right]
+= \mathrm{e}^{-\mathrm{i}\omega_2\tau/2}\sum_{l=0}^{\infty} c_{2l}\,\psi_{2l}^{(2)}(x)\,\mathrm{e}^{-\mathrm{i}\cdot 2l\omega_2\tau}.
+\]
+当势场重新恢复为 $V_1$ 时，要使粒子以 $100\%$ 的概率回到原来的 $V_1$ 基态（即 $\psi(x,\tau)$ 与 $\psi(x,0)$ 仅差一个与 $l$ 无关的整体相位因子），必须对所有使 $c_{2l} \neq 0$ 的非负整数 $l$ 都有
+\[
+\mathrm{e}^{-\mathrm{i}\cdot 2l\omega_2\tau} = 1 \quad\Longleftrightarrow\quad 2\omega_2\tau = 2k\pi \qquad (k = 1, 2, 3, \cdots).
+\]
+即
+\[
+\boxed{\tau = \frac{k\pi}{\omega_2} = \frac{k\pi}{\sqrt{2}\,\omega_1} = k\pi\sqrt{\frac{m}{2K}} \qquad (k = 1, 2, 3, \cdots).}
+\]
+（注：最小恢复时间为半个 $V_2$ 振荡周期 $\tau_{\min} = \frac{T_2}{2} = \frac{\pi}{\omega_2}$。这是因为只涉及偶宇称态，相隔 $2\hbar\omega_2$ 的能级在半个周期后正好全部重新同相，此时波函数恢复为 $\pm\psi_0^{(1)}(x)$。）
+\end{solution}
+
+\begin{problem}{习题 3.20}{第 3 章\quad 课后习题}
+设粒子在周期场 $V(x) = V_0\cos bx$ 中运动，写出它在 $p$ 表象中的 Schrödinger 方程。
+\end{problem}
+
+\begin{solution}
+在坐标表象中，定态 Schrödinger 方程为
+\[
+\left(-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + V_0\cos bx\right)\psi(x) = E\psi(x).
+\]
+将势能写成指数形式：
+\[
+V(x) = V_0\cos bx = \frac{V_0}{2}\left(\mathrm{e}^{\mathrm{i}bx} + \mathrm{e}^{-\mathrm{i}bx}\right).
+\]
+利用动量表象波函数 $\varphi(p)$ 与坐标表象波函数 $\psi(x)$ 的 Fourier 变换关系
+\[
+\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x,
+\]
+计算势能项在 $p$ 表象中的表示：
+\begin{align*}
+\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\mathrm{e}^{\pm\mathrm{i}bx}\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x
+&= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi(x)\mathrm{e}^{-\mathrm{i}(p \mp \hbar b)x/\hbar}\,\dd x \\
+&= \varphi(p \mp \hbar b).
+\end{align*}
+（也可以通过平移算符 $\mathrm{e}^{\pm\mathrm{i}b\hat{x}} = \mathrm{e}^{\mp\hbar b\frac{\dd}{\dd p}}$ 作用在 $\varphi(p)$ 上直接得到 $\varphi(p \mp \hbar b)$。）
+
+而动能项在 $p$ 表象中为 $\frac{p^2}{2m}\varphi(p)$。因此，在动量表象中的定态 Schrödinger 方程为（差分方程）
+\[
+\boxed{\frac{p^2}{2m}\varphi(p) + \frac{V_0}{2}\bigl[\varphi(p - \hbar b) + \varphi(p + \hbar b)\bigr] = E\varphi(p).}
+\]
+（对于含时 Schrödinger 方程，只需将右端 $E\varphi(p)$ 替换为 $\mathrm{i}\hbar\frac{\partial}{\partial t}\varphi(p,t)$。）
+
+\textbf{说明}：周期势场在动量表象中只把动量相差 $\pm\hbar b$（即倒格矢）的态耦合在一起，这正是固体物理中 Bloch 定理与能带论（近自由电子近似）的直接出发点。
+\end{solution}
+
+\begin{problem}{习题 3.21}{第 3 章\quad 课后习题}
+设势场（见图 3.45）
+\[
+V(x) = V_0\left(\frac{a}{x} - \frac{x}{a}\right)^2 \qquad (a, x > 0),
+\]
+求粒子能级与波函数，并证明其能谱形状与谐振子相似。
+\begin{center}
+\input{figures/chapter3/fig_3_45.tex}
+\par\smallskip{\small 图 3.45}
+\end{center}
+\end{problem}
+
+\begin{solution}
+将图 3.45 所示势场（又称等时振子 / Davidson 势）展开：
+\[
+V(x) = V_0\left(\frac{a^2}{x^2} + \frac{x^2}{a^2} - 2\right) \qquad (x > 0).
+\]
+在 $x > 0$ 区域，定态 Schrödinger 方程为
+\[
+\psi''(x) + \frac{2m}{\hbar^2}\left(E + 2V_0 - \frac{V_0 a^2}{x^2} - \frac{V_0 x^2}{a^2}\right)\psi(x) = 0,
+\]
+边界条件为 $\psi(0) = 0$ 及 $\lim_{x\to\infty}\psi(x) = 0$。
+
+引入以下参数以简化方程：
+\[
+\omega_0 = \sqrt{\frac{2V_0}{ma^2}}, \qquad \alpha = \sqrt{\frac{m\omega_0}{\hbar}} = \left(\frac{2mV_0}{\hbar^2 a^2}\right)^{1/4},
+\]
+\[
+g = \frac{2mV_0 a^2}{\hbar^2}, \qquad \varepsilon = \frac{E + 2V_0}{\hbar\omega_0}.
+\]
+（注意 $\frac{1}{2}m\omega_0^2 x^2 = \frac{V_0 x^2}{a^2}$。）再作无量纲变量代换 $\xi = \alpha x$，方程化为
+\[
+\frac{\dd^2\psi}{\dd\xi^2} + \left(2\varepsilon - \xi^2 - \frac{g}{\xi^2}\right)\psi = 0.
+\]
+
+\textbf{渐近行为与合流超几何方程：}
+\begin{itemize}
+  \item 当 $\xi \to 0^+$ 时，主项为 $\psi'' - \frac{g}{\xi^2}\psi = 0$，试探解 $\psi \sim \xi^{\gamma}$ 给出指标方程 $\gamma(\gamma - 1) = g$。为满足 $\psi(0) = 0$ 取正根：
+  \[
+  \gamma = \frac{1 + \sqrt{1 + 4g}}{2} = \frac{1}{2}\left(1 + \sqrt{1 + \frac{8mV_0 a^2}{\hbar^2}}\right).
+  \]
+  \item 当 $\xi \to +\infty$ 时，主项为 $\psi'' - \xi^2\psi = 0$，为保证平方可积取衰减因子 $\mathrm{e}^{-\xi^2/2}$。
+\end{itemize}
+因此令 $\psi(\xi) = \xi^{\gamma}\mathrm{e}^{-\xi^2/2} F(z)$，其中 $z = \xi^2 = \alpha^2 x^2$。求导并代入方程（利用 $\gamma(\gamma-1) = g$ 消去 $1/\xi^2$ 项），化为标准 Kummer 合流超几何方程：
+\[
+z\frac{\dd^2 F}{\dd z^2} + \left(\gamma + \frac{1}{2} - z\right)\frac{\dd F}{\dd z} - \left(\frac{2\gamma + 1}{4} - \frac{\varepsilon}{2}\right)F = 0.
+\]
+方程在 $z = 0$ 处正则的解为合流超几何函数：
+\[
+F(z) = {}_1F_1\left(\frac{2\gamma + 1}{4} - \frac{\varepsilon}{2},\; \gamma + \frac{1}{2};\; z\right).
+\]
+
+\textbf{能量量子化条件：}
+当 $z \to +\infty$ 时，若合流超几何级数不中断，则 ${}_1F_1(A, C; z) \sim \mathrm{e}^{z} z^{A-C}$，导致 $\psi \sim \mathrm{e}^{+\xi^2/2}$ 发散。因此级数必须在有限项截断，即
+\[
+\frac{2\gamma + 1}{4} - \frac{\varepsilon}{2} = -n \qquad (n = 0, 1, 2, \cdots).
+\]
+由此解得 $\varepsilon = 2n + \gamma + \frac{1}{2}$，即
+\[
+E_n = \hbar\omega_0\left(2n + \gamma + \frac{1}{2}\right) - 2V_0.
+\]
+定义有效谐振子频率 $\omega = 2\omega_0 = \sqrt{\frac{8V_0}{ma^2}}$，并注意到 $\frac{2V_0}{\hbar\omega_0} = \sqrt{g}$、$\gamma + \frac{1}{2} = 1 + \frac{1}{2}\sqrt{1 + 4g}$，能量本征值可写为
+\[
+\boxed{E_n = \hbar\omega\left(n + \frac{1}{2}\right) + \frac{\hbar\omega}{4}\left(\sqrt{1 + \frac{8mV_0 a^2}{\hbar^2}} - \sqrt{\frac{8mV_0 a^2}{\hbar^2}}\right) \qquad (n = 0, 1, 2, \cdots),}
+\]
+其中 $\omega = \sqrt{\frac{8V_0}{ma^2}}$。相应的未归一化本征函数为（$x > 0$）
+\[
+\boxed{\psi_n(x) = N_n\,x^{\gamma}\exp\left(-\frac{1}{2}\alpha^2 x^2\right) {}_1F_1\left(-n,\; \gamma + \frac{1}{2};\; \alpha^2 x^2\right),}
+\]
+其中 ${}_1F_1\left(-n, \gamma + \frac{1}{2}; z\right) \propto L_n^{(\gamma - 1/2)}(z)$ 为广义 Laguerre 多项式。
+
+\textbf{能谱与谐振子相似性证明：}
+由能级表达式直接可得相邻能级间距：
+\[
+E_{n+1} - E_n = \hbar\omega = \hbar\sqrt{\frac{8V_0}{ma^2}} = \text{常数},
+\]
+与一维谐振子完全相同，都是严格等间距能谱！只是整体能量零点向上平移了一个与 $n$ 无关的正常数 $\Delta E = \frac{\hbar\omega}{4}(\sqrt{1+4g} - 2\sqrt{g})$。而且当势阱很深（$g \gg 1$）时，$\Delta E \to 0$，能谱趋近于 $E_n \approx \hbar\omega\left(n + \frac{1}{2}\right)$，这是因为 $V(x)$ 在平衡位置 $x = a$ 附近可展开为 $V(x) \approx \frac{4V_0}{a^2}(x - a)^2 = \frac{1}{2}m\omega^2(x - a)^2$，恰好是圆频率为 $\omega = \sqrt{\frac{8V_0}{ma^2}}$ 的谐振子势。
+\end{solution}
+
+\begin{problem}{习题 3.22}{第 3 章\quad 课后习题}
+在动量表象中，求解 $\delta$ 势阱 $V(x) = -\gamma\delta(x)$ 的束缚能级和本征函数。计算 $\Delta x$、$\Delta p$，验证不确定度关系。
+\end{problem}
+
+\begin{solution}
+在动量表象中，设波函数为 $\varphi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x$。$\delta$ 势阱 $V(x) = -\gamma\delta(x)$（$\gamma > 0$）对应的作用项为
+\begin{align*}
+\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\bigl[-\gamma\delta(x)\bigr]\psi(x)\mathrm{e}^{-\mathrm{i}px/\hbar}\,\dd x
+&= -\frac{\gamma}{\sqrt{2\pi\hbar}}\psi(0) \\
+&= -\frac{\gamma}{2\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p'.
+\end{align*}
+因此动量表象中的定态 Schrödinger 方程为积分方程：
+\[
+\frac{p^2}{2m}\varphi(p) - \frac{\gamma}{2\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p' = E\varphi(p).
+\]
+
+\textbf{（1）束缚能级与动量本征函数：}
+对于束缚态，$E < 0$，令 $E = -\frac{p_0^2}{2m}$（$p_0 > 0$），并定义常数
+\[
+C = \int_{-\infty}^{\infty}\varphi(p')\,\dd p'.
+\]
+移项解得
+\[
+\varphi(p) = \frac{m\gamma}{\pi\hbar}\,\frac{C}{p^2 + p_0^2}.
+\]
+（显然 $C \neq 0$，否则 $\varphi(p) \equiv 0$。）将上式在全动量空间 $(-\infty, +\infty)$ 上积分，得到自洽条件：
+\[
+C = \frac{m\gamma C}{\pi\hbar}\int_{-\infty}^{\infty}\frac{\dd p}{p^2 + p_0^2}
+  = \frac{m\gamma C}{\pi\hbar}\cdot\frac{\pi}{p_0}
+  = \frac{m\gamma}{\hbar p_0} C.
+\]
+消去 $C$ 得唯一解
+\[
+p_0 = \frac{m\gamma}{\hbar}.
+\]
+因此一维 $\delta$ 势阱只存在\textbf{唯一一个束缚能级}：
+\[
+\boxed{E = -\frac{p_0^2}{2m} = -\frac{m\gamma^2}{2\hbar^2}.}
+\]
+
+由归一化条件 $\int_{-\infty}^{\infty}|\varphi(p)|^2\,\dd p = 1$ 确定常数。记 $\varphi(p) = \frac{A}{p^2 + p_0^2}$，利用积分 $\int_{-\infty}^{\infty}\frac{\dd p}{(p^2 + p_0^2)^2} = \frac{\pi}{2p_0^3}$，得
+\[
+|A|^2\cdot\frac{\pi}{2p_0^3} = 1 \implies A = \sqrt{\frac{2p_0^3}{\pi}}.
+\]
+因此动量表象归一化本征函数为
+\[
+\boxed{\varphi(p) = \sqrt{\frac{2p_0^3}{\pi}}\,\frac{1}{p^2 + p_0^2}, \qquad p_0 = \frac{m\gamma}{\hbar}.}
+\]
+（作逆 Fourier 变换可还原坐标表象波函数：$\psi(x) = \sqrt{\kappa}\,\mathrm{e}^{-\kappa|x|}$，其中 $\kappa = \frac{p_0}{\hbar} = \frac{m\gamma}{\hbar^2}$。）
+
+\textbf{（2）计算 $\Delta x$、$\Delta p$ 并验证不确定度关系：}
+由对称性（$\varphi(p)$ 为偶函数），$\bar{p} = 0$。计算 $\overline{p^2}$：
+\[
+\overline{p^2} = \int_{-\infty}^{\infty} p^2|\varphi(p)|^2\,\dd p
+= \frac{2p_0^3}{\pi}\int_{-\infty}^{\infty}\frac{p^2}{(p^2 + p_0^2)^2}\,\dd p.
+\]
+令 $p = p_0\tan\theta$，积分化为
+\[
+\int_{-\infty}^{\infty}\frac{p^2}{(p^2 + p_0^2)^2}\,\dd p
+= \frac{1}{p_0}\int_{-\pi/2}^{\pi/2}\sin^2\theta\,\dd\theta = \frac{\pi}{2p_0}.
+\]
+故 $\overline{p^2} = p_0^2$，从而
+\[
+\boxed{\Delta p = \sqrt{\overline{p^2} - \bar{p}^2} = p_0 = \frac{m\gamma}{\hbar}.}
+\]
+
+在动量表象中，$\hat{x} = \mathrm{i}\hbar\frac{\dd}{\dd p}$，同样由对称性得 $\bar{x} = 0$。计算 $\overline{x^2}$：
+\begin{align*}
+\overline{x^2} &= \int_{-\infty}^{\infty}\left|\mathrm{i}\hbar\frac{\dd\varphi}{\dd p}\right|^2\dd p
+                = \hbar^2\cdot\frac{2p_0^3}{\pi}\int_{-\infty}^{\infty}\frac{4p^2}{(p^2 + p_0^2)^4}\,\dd p.
+\end{align*}
+再次令 $p = p_0\tan\theta$：
+\[
+\int_{-\infty}^{\infty}\frac{4p^2}{(p^2 + p_0^2)^4}\,\dd p
+= \frac{4}{p_0^5}\int_{-\pi/2}^{\pi/2}\sin^2\theta\cos^4\theta\,\dd\theta
+= \frac{4}{p_0^5}\cdot\frac{\pi}{16} = \frac{\pi}{4p_0^5}.
+\]
+于是 $\overline{x^2} = \frac{\hbar^2}{2p_0^2} = \frac{1}{2\kappa^2}$，从而
+\[
+\boxed{\Delta x = \sqrt{\overline{x^2} - \bar{x}^2} = \frac{\hbar}{\sqrt{2}\,p_0} = \frac{\hbar^2}{\sqrt{2}\,m\gamma}.}
+\]
+（用坐标表象 $\psi(x) = \sqrt{\kappa}\,\mathrm{e}^{-\kappa|x|}$ 验证：$\overline{x^2} = 2\kappa\int_0^\infty x^2\mathrm{e}^{-2\kappa x}\,\dd x = 2\kappa\cdot\frac{2}{(2\kappa)^3} = \frac{1}{2\kappa^2}$，完全一致！）
+
+不确定度乘积为
+\[
+\boxed{\Delta x\cdot\Delta p = \frac{\hbar}{\sqrt{2}} > \frac{\hbar}{2},}
+\]
+严格满足 Heisenberg 不确定度关系 $\Delta x\cdot\Delta p \ge \frac{\hbar}{2}$。
+\end{solution}
+
+\begin{problem}{习题 3.23}{第 3 章\quad 课后习题}
+在动量表象中计算粒子（能量 $E > 0$）对于势垒 $V(x) = \gamma\delta(x)$ 的透射系数，并与坐标表象中的计算结果进行比较。
+\end{problem}
+
+\begin{solution}
+\textbf{（1）在动量表象中求解：}
+对于排斥性 $\delta$ 势垒 $V(x) = \gamma\delta(x)$（$\gamma > 0$），设入射能量 $E = \frac{p_0^2}{2m} > 0$，其中 $p_0 = \hbar k > 0$。与习题 3.22 类似，动量表象中的定态 Schrödinger 方程为
+\[
+\left(\frac{p^2}{2m} - E\right)\varphi(p) = -\frac{\gamma}{2\pi\hbar}\int_{-\infty}^{\infty}\varphi(p')\,\dd p' = -\frac{\gamma}{2\pi\hbar} C,
+\]
+其中 $C \equiv \int_{-\infty}^{\infty}\varphi(p')\,\dd p'$。乘以 $2m$ 得
+\[
+\left(p^2 - p_0^2\right)\varphi(p) = -\frac{m\gamma}{\pi\hbar} C.
+\]
+为了描述从左侧入射的平面波 $\mathrm{e}^{\mathrm{i}p_0 x/\hbar}$（对应动量表象中的 $\delta(p - p_0)$）以及仅向外传播的反射波与透射波，按出射波边界条件（Lippmann--Schwinger 处方 $p_0^2 \to p_0^2 + \mathrm{i}\epsilon$，$\epsilon \to 0^+$）写出通解：
+\[
+\varphi(p) = \delta(p - p_0) - \frac{m\gamma C}{\pi\hbar}\,\frac{1}{p^2 - p_0^2 - \mathrm{i}\epsilon}.
+\]
+对全动量空间积分以确定常数 $C$，利用围道积分（上半平面闭合，仅包围极点 $p = p_0 + \mathrm{i}\epsilon'$）：
+\[
+\int_{-\infty}^{\infty}\frac{\dd p}{p^2 - p_0^2 - \mathrm{i}\epsilon}
+= 2\pi\mathrm{i}\cdot\frac{1}{2p_0} = \frac{\mathrm{i}\pi}{p_0}.
+\]
+因此自洽条件为
+\[
+C = 1 - \frac{m\gamma C}{\pi\hbar}\cdot\frac{\mathrm{i}\pi}{p_0} = 1 - \frac{\mathrm{i}m\gamma}{\hbar p_0} C
+\implies C = \frac{1}{1 + \dfrac{\mathrm{i}m\gamma}{\hbar p_0}}.
+\]
+代回 $\varphi(p)$ 并作逆 Fourier 变换回坐标空间：
+\begin{align*}
+\psi(x) &= \mathrm{e}^{\mathrm{i}p_0 x/\hbar} - \frac{m\gamma C}{\pi\hbar}\int_{-\infty}^{\infty}\frac{\mathrm{e}^{\mathrm{i}px/\hbar}}{p^2 - p_0^2 - \mathrm{i}\epsilon}\,\dd p.
+\end{align*}
+由留数定理，当 $x > 0$ 时向上半平面闭合（包围极点 $p = +p_0 + \mathrm{i}\epsilon'$）；当 $x < 0$ 时向下半平面闭合（包围极点 $p = -p_0 - \mathrm{i}\epsilon'$），合并得
+\[
+\int_{-\infty}^{\infty}\frac{\mathrm{e}^{\mathrm{i}px/\hbar}}{p^2 - p_0^2 - \mathrm{i}\epsilon}\,\dd p = \frac{\mathrm{i}\pi}{p_0}\mathrm{e}^{\mathrm{i}p_0|x|/\hbar}.
+\]
+代入 $\psi(x)$ 得到
+\[
+\psi(x) = \mathrm{e}^{\mathrm{i}kx} - \frac{\mathrm{i}\lambda}{1 + \mathrm{i}\lambda}\,\mathrm{e}^{\mathrm{i}k|x|}, \qquad \lambda \equiv \frac{m\gamma}{\hbar p_0} = \frac{m\gamma}{\hbar^2 k}.
+\]
+因此在 $x > 0$ 区域，透射波为
+\[
+\psi_t(x) = \left(1 - \frac{\mathrm{i}\lambda}{1 + \mathrm{i}\lambda}\right)\mathrm{e}^{\mathrm{i}kx} = \frac{1}{1 + \mathrm{i}\lambda}\,\mathrm{e}^{\mathrm{i}kx}.
+\]
+故透射系数（透射概率）为
+\[
+\boxed{T = \left|\frac{1}{1 + \mathrm{i}\lambda}\right|^2 = \frac{1}{1 + \lambda^2} = \frac{1}{1 + \dfrac{m^2\gamma^2}{\hbar^4 k^2}} = \frac{1}{1 + \dfrac{m\gamma^2}{2\hbar^2 E}}.}
+\]
+反射系数为 $R = \left|\frac{-\mathrm{i}\lambda}{1+\mathrm{i}\lambda}\right|^2 = \frac{\lambda^2}{1+\lambda^2}$，满足 $R + T = 1$。
+
+\textbf{（2）与坐标表象结果比较：}
+在坐标表象中，波函数为
+\[
+\psi(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}kx} + B\mathrm{e}^{-\mathrm{i}kx}, & x < 0, \\
+C\mathrm{e}^{\mathrm{i}kx}, & x > 0.
+\end{cases}
+\]
+由 $x = 0$ 处的连续条件与导数跃变条件 $\psi'(0^+) - \psi'(0^-) = \frac{2m\gamma}{\hbar^2}\psi(0)$ 得
+\[
+1 + B = C, \qquad \mathrm{i}k(C - 1 + B) = \frac{2m\gamma}{\hbar^2} C.
+\]
+消去 $B = C - 1$ 得 $2\mathrm{i}k(C - 1) = \frac{2m\gamma}{\hbar^2} C \implies C = \frac{1}{1 + \mathrm{i}\frac{m\gamma}{\hbar^2 k}}$，于是
+\[
+T = |C|^2 = \frac{1}{1 + \dfrac{m\gamma^2}{2\hbar^2 E}}.
+\]
+动量表象与坐标表象的计算结果\textbf{完全一致}。
+\end{solution}
+
+\begin{problem}{习题 3.24}{第 3 章\quad 课后习题}
+粒子在双 $\delta$ 势阱中运动（图 3.46），
+\[
+V(x) = -\gamma[\delta(x + a) + \delta(x - a)],
+\]
+求束缚态能级公式。
+\begin{center}
+\input{figures/chapter3/fig_3_46.tex}
+\par\smallskip{\small 图 3.46\quad 双 $\delta$ 势阱}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.46 所示双 $\delta$ 势阱 $V(x) = -\gamma[\delta(x + a) + \delta(x - a)]$（$\gamma > 0$）具有空间反演对称性 $V(-x) = V(x)$，因此束缚态可分为\textbf{偶宇称态}与\textbf{奇宇称态}，只需在 $x \ge 0$ 区域求解。
+
+设束缚态能量为 $E = -\frac{\hbar^2\kappa^2}{2m} < 0$（$\kappa > 0$），并定义特征波数
+\[
+\lambda = \frac{m\gamma}{\hbar^2} > 0.
+\]
+在 $x = a$ 处，波函数连续，一阶导数满足跃变条件：
+\[
+\psi'(a^+) - \psi'(a^-) = -\frac{2m\gamma}{\hbar^2}\psi(a) = -2\lambda\psi(a).
+\]
+
+\textbf{（1）偶宇称态：}
+波函数在 $x \ge 0$ 区域可写为
+\[
+\psi_+(x) = \begin{cases}
+A\cosh(\kappa x), & 0 \le x < a, \\
+B\mathrm{e}^{-\kappa x}, & x > a.
+\end{cases}
+\]
+由 $x = a$ 处连续与跃变条件得
+\begin{align*}
+A\cosh(\kappa a) &= B\mathrm{e}^{-\kappa a}, \\
+-\kappa B\mathrm{e}^{-\kappa a} - \kappa A\sinh(\kappa a) &= -2\lambda A\cosh(\kappa a).
+\end{align*}
+将第一式代入第二式并消去 $A$：
+\[
+\kappa\bigl[1 + \tanh(\kappa a)\bigr] = 2\lambda.
+\]
+利用 $1 + \tanh(\kappa a) = \frac{2}{1 + \mathrm{e}^{-2\kappa a}}$，整理得偶宇称能级公式：
+\[
+\boxed{\frac{\kappa}{\lambda} = 1 + \mathrm{e}^{-2\kappa a}, \quad\text{即}\quad \kappa = \frac{m\gamma}{\hbar^2}\left(1 + \mathrm{e}^{-2\kappa a}\right).}
+\]
+因为右端 $1 + \mathrm{e}^{-2\kappa a} \in (1, 2]$ 单调递减而左端 $\kappa/\lambda$ 单调递增，所以偶宇称束缚态\textbf{总是存在且唯一}（且其能量比单个 $\delta$ 势阱基态 $-\frac{m\gamma^2}{2\hbar^2}$ 更低，对应分子的“成键态”）。
+
+\textbf{（2）奇宇称态：}
+波函数在 $x \ge 0$ 区域可写为
+\[
+\psi_-(x) = \begin{cases}
+A\sinh(\kappa x), & 0 \le x < a, \\
+B\mathrm{e}^{-\kappa x}, & x > a.
+\end{cases}
+\]
+由 $x = a$ 处连续与跃变条件得
+\[
+\kappa\bigl[1 + \coth(\kappa a)\bigr] = 2\lambda.
+\]
+利用 $1 + \coth(\kappa a) = \frac{2}{1 - \mathrm{e}^{-2\kappa a}}$，整理得奇宇称能级公式：
+\[
+\boxed{\frac{\kappa}{\lambda} = 1 - \mathrm{e}^{-2\kappa a}, \quad\text{即}\quad \kappa = \frac{m\gamma}{\hbar^2}\left(1 - \mathrm{e}^{-2\kappa a}\right).}
+\]
+当 $\kappa \to 0^+$ 时，右端 $1 - \mathrm{e}^{-2\kappa a} \approx 2\kappa a$，故该方程有正根的充要条件为
+\[
+2\lambda a > 1 \quad\Longleftrightarrow\quad \frac{2m\gamma a}{\hbar^2} > 1.
+\]
+此时奇宇称束缚态唯一存在（能量高于单个 $\delta$ 势阱能级，对应分子的“反键态”）。
+
+合并偶、奇宇称两式，束缚态能级公式为（$E = -\frac{\hbar^2\kappa^2}{2m}$）
+\[
+\boxed{\kappa = \frac{m\gamma}{\hbar^2}\left(1 \pm \mathrm{e}^{-2\kappa a}\right) \qquad (\text{$+$ 号对应偶宇称，$-$ 号对应奇宇称}).}
+\]
+（当 $a \to \infty$ 时 $\mathrm{e}^{-2\kappa a} \to 0$，两能级简并退化为单个 $\delta$ 势阱的束缚能级 $\kappa = \frac{m\gamma}{\hbar^2}$。）
+\end{solution}
+
+\begin{problem}{习题 3.25}{第 3 章\quad 课后习题}
+粒子在势场（图 3.47）
+\[
+V(x) = \begin{cases} \gamma\delta(x), & |x| < a, \\ \infty, & |x| > a \end{cases}
+\]
+中运动（即无限深势阱中央有一个 $\delta$ 势垒），求能级公式，并讨论 $\gamma$ 很大和很小的极限情况。
+\begin{center}
+\input{figures/chapter3/fig_3_47.tex}
+\par\smallskip{\small 图 3.47}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.47 所示势场具有空间反演对称性 $V(-x) = V(x)$，能量本征态分为\textbf{奇宇称态}与\textbf{偶宇称态}两类，且能量满足 $E = \frac{\hbar^2 k^2}{2m} > 0$（$k > 0$）。在势阱壁 $x = \pm a$ 处要求 $\psi(\pm a) = 0$。
+
+\textbf{（1）奇宇称态：}
+波函数为
+\[
+\psi_-(x) = A\sin(kx) \qquad (|x| < a).
+\]
+由于 $\psi_-(0) = 0$，中央 $\delta$ 势垒的导数跃变条件 $\psi'(0^+) - \psi'(0^-) = \frac{2m\gamma}{\hbar^2}\psi(0) = 0$ 自动满足，粒子完全不受 $\delta$ 势垒影响。由边界条件 $\psi_-(a) = 0$ 得
+\[
+\sin(ka) = 0 \implies \boxed{k_n = \frac{n\pi}{a}, \qquad E_n = \frac{n^2\pi^2\hbar^2}{2ma^2} \qquad (n = 1, 2, 3, \cdots).}
+\]
+
+\textbf{（2）偶宇称态：}
+考虑到 $\psi_+(\pm a) = 0$ 及偶对称性，波函数可写为
+\[
+\psi_+(x) = A\sin\bigl[k(a - |x|)\bigr] \qquad (|x| < a).
+\]
+在 $x = 0$ 处波函数连续，导数满足跃变条件 $\psi_+'(0^+) - \psi_+'(0^-) = \frac{2m\gamma}{\hbar^2}\psi_+(0)$：
+\[
+\bigl[-kA\cos(ka)\bigr] - \bigl[+kA\cos(ka)\bigr] = \frac{2m\gamma}{\hbar^2} A\sin(ka).
+\]
+化简得偶宇称能级超越方程：
+\[
+\boxed{\tan(ka) = -\frac{\hbar^2 k}{m\gamma}, \quad\text{或等价写为}\quad ka\cot(ka) = -\frac{m\gamma a}{\hbar^2}.}
+\]
+
+\textbf{（3）极限情况讨论：}
+\begin{itemize}
+  \item \textbf{当 $\gamma$ 很小（$\frac{m\gamma a}{\hbar^2} \ll 1$）时}：
+  此时 $\cot(ka) \approx 0$，偶宇称态满足 $ka \approx \left(n - \frac{1}{2}\right)\pi$（$n = 1, 2, 3, \cdots$），即退化为宽度为 $2a$ 的无限深势阱的偶宇称能级 $E_n \approx \frac{(2n-1)^2\pi^2\hbar^2}{8ma^2}$；奇宇称态严格为 $E_n = \frac{(2n)^2\pi^2\hbar^2}{8ma^2}$。令 $ka = \left(n - \frac{1}{2}\right)\pi + \delta$（$\delta \ll 1$），有 $\cot(ka) \approx -\delta$，得一阶修正
+  \[
+  \delta \approx \frac{m\gamma a}{\hbar^2\left(n - \frac{1}{2}\right)\pi}, \qquad
+  E_n^+ \approx \frac{(2n-1)^2\pi^2\hbar^2}{8ma^2} + \frac{\gamma}{a},
+  \]
+  与一阶微扰论 $\Delta E = \int_{-a}^{a}\gamma\delta(x)|\psi_+(x)|^2\,\dd x = \gamma\cdot\frac{1}{a} = \frac{\gamma}{a}$ 完全一致！
+
+  \item \textbf{当 $\gamma$ 很大（$\frac{m\gamma a}{\hbar^2} \gg 1$）时}：
+  此时 $\tan(ka) \to 0^-$，偶宇称态满足 $ka \approx n\pi^-$（$n = 1, 2, 3, \cdots$），能量趋近于
+  \[
+  E_n^+ \approx \frac{n^2\pi^2\hbar^2}{2ma^2}\left(1 - \frac{2\hbar^2}{m\gamma a}\right) \longrightarrow \frac{n^2\pi^2\hbar^2}{2ma^2}.
+  \]
+  此时偶宇称能级与奇宇称能级两两趋于\textbf{二重简并}！物理上这是因为极强的 $\delta$ 势垒将宽度为 $2a$ 的势阱隔成了两个彼此独立、宽度各为 $a$ 的无限深势阱。
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.26}{第 3 章\quad 课后习题}
+粒子以能量 $E$ 入射到一个双 $\delta$ 势垒（图 3.48）
+\[
+V(x) = \gamma[\delta(x) + \delta(x - a)],
+\]
+求反射和透射概率以及发生完全透射的条件。
+\begin{center}
+\input{figures/chapter3/fig_3_48.tex}
+\par\smallskip{\small 图 3.48\quad 双 $\delta$ 势垒}
+\end{center}
+\end{problem}
+
+\begin{solution}
+图 3.48 所示双 $\delta$ 势垒为 $V(x) = \gamma[\delta(x) + \delta(x - a)]$（$\gamma > 0$）。设粒子能量为 $E = \frac{\hbar^2 k^2}{2m} > 0$（$k > 0$），从左侧入射，并引入无量纲势垒强度参数
+\[
+\lambda = \frac{m\gamma}{\hbar^2 k}.
+\]
+在三个区域内波函数分别为
+\[
+\psi(x) = \begin{cases}
+\mathrm{e}^{\mathrm{i}kx} + r\mathrm{e}^{-\mathrm{i}kx}, & x < 0, \\
+A\mathrm{e}^{\mathrm{i}kx} + B\mathrm{e}^{-\mathrm{i}kx}, & 0 < x < a, \\
+t\mathrm{e}^{\mathrm{i}kx}, & x > a.
+\end{cases}
+\]
+
+利用转移矩阵法求解。在任意 $\delta$ 势垒 $x = x_0$ 处，连续与导数跃变条件为 $\psi(x_0^+) = \psi(x_0^-)$、$\psi'(x_0^+) - \psi'(x_0^-) = 2k\lambda\psi(x_0)$。写成平面波振幅 $\begin{pmatrix} c_+ \\ c_- \end{pmatrix}$ 之间的关系，从右侧传向左侧的转移矩阵为
+\[
+M_\delta = \begin{pmatrix} 1 + \mathrm{i}\lambda & \mathrm{i}\lambda \\ -\mathrm{i}\lambda & 1 - \mathrm{i}\lambda \end{pmatrix}.
+\]
+在自由区 $0 < x < a$ 内，右侧振幅 $(A\mathrm{e}^{\mathrm{i}ka}, B\mathrm{e}^{-\mathrm{i}ka})^{\mathsf{T}}$ 与左侧振幅 $(A, B)^{\mathsf{T}}$ 之间的传播矩阵为
+\[
+P = \begin{pmatrix} \mathrm{e}^{-\mathrm{i}ka} & 0 \\ 0 & \mathrm{e}^{\mathrm{i}ka} \end{pmatrix}.
+\]
+因此总关系为
+\[
+\begin{pmatrix} 1 \\ r \end{pmatrix} = M_\delta P M_\delta \begin{pmatrix} t \\ 0 \end{pmatrix},
+\]
+其中总转移矩阵为 $M = M_\delta P M_\delta$。先计算乘积 $P M_\delta$ 的第一列：
+\[
+(P M_\delta)_{11} = (1 + \mathrm{i}\lambda)\mathrm{e}^{-\mathrm{i}ka}, \qquad
+(P M_\delta)_{21} = -\mathrm{i}\lambda\mathrm{e}^{\mathrm{i}ka}.
+\]
+再左乘 $M_\delta$ 得 $M_{11}$ 和 $M_{21}$：
+\begin{align*}
+M_{11} &= (1 + \mathrm{i}\lambda)^2 \mathrm{e}^{-\mathrm{i}ka} + \lambda^2 \mathrm{e}^{\mathrm{i}ka} \\
+       &= (1 - \lambda^2 + 2\mathrm{i}\lambda)\mathrm{e}^{-\mathrm{i}ka} + \lambda^2\mathrm{e}^{\mathrm{i}ka} \\
+       &= \bigl[\cos ka + 2\lambda\sin ka\bigr] + \mathrm{i}\bigl[2\lambda\cos ka + (2\lambda^2 - 1)\sin ka\bigr],
+\end{align*}
+\begin{align*}
+M_{21} &= (-\mathrm{i}\lambda)(1 + \mathrm{i}\lambda)\mathrm{e}^{-\mathrm{i}ka} + (1 - \mathrm{i}\lambda)(-\mathrm{i}\lambda)\mathrm{e}^{\mathrm{i}ka} \\
+       &= \bigl(-\mathrm{i}\lambda + \lambda^2\bigr)\mathrm{e}^{-\mathrm{i}ka} + \bigl(-\mathrm{i}\lambda - \lambda^2\bigr)\mathrm{e}^{\mathrm{i}ka} \\
+       &= -2\mathrm{i}\lambda\bigl(\cos ka + \lambda\sin ka\bigr).
+\end{align*}
+由 $\det M = (\det M_\delta)^2\det P = 1$ 知 $|M_{11}|^2 - |M_{21}|^2 = 1$，故
+\[
+|M_{11}|^2 = 1 + |M_{21}|^2 = 1 + 4\lambda^2\bigl(\cos ka + \lambda\sin ka\bigr)^2.
+\]
+由 $t = \frac{1}{M_{11}}$，$r = \frac{M_{21}}{M_{11}}$，即得透射概率 $T = |t|^2$ 与反射概率 $R = |r|^2$：
+\[
+\boxed{T = \frac{1}{1 + 4\lambda^2\bigl(\cos ka + \lambda\sin ka\bigr)^2},}
+\]
+\[
+\boxed{R = \frac{4\lambda^2\bigl(\cos ka + \lambda\sin ka\bigr)^2}{1 + 4\lambda^2\bigl(\cos ka + \lambda\sin ka\bigr)^2},}
+\]
+其中 $\lambda = \frac{m\gamma}{\hbar^2 k}$，$k = \frac{\sqrt{2mE}}{\hbar}$，显然满足 $R + T = 1$。
+
+\textbf{检验与完全透射条件：}
+\begin{itemize}
+  \item 当 $a = 0$ 时，$T = \frac{1}{1 + 4\lambda^2} = \frac{1}{1 + (2m\gamma/\hbar^2 k)^2}$，退化为强度 $2\gamma$ 的单个 $\delta$ 势垒透射率；
+  \item 发生\textbf{完全透射}（$T = 1,\ R = 0$，即共振隧穿现象）的条件为
+  \[
+  \cos ka + \lambda\sin ka = 0 \quad\Longleftrightarrow\quad \boxed{\tan(ka) = -\frac{1}{\lambda} = -\frac{\hbar^2 k}{m\gamma}.}
+  \]
+  （这恰好与习题 3.25 中宽度为 $a$ 的无限深势阱中央含 $\delta$ 势垒的偶宇称能级条件相同，体现了双势垒间驻波的共振增强效应。）
+\end{itemize}
+\end{solution}
+
+\begin{problem}{习题 3.27}{第 3 章\quad 课后习题}
+质量为 $m$ 的粒子束以动量 $p = \hbar k$ 从 $x = -\infty$ 入射，碰到周期性 $\delta$ 势垒，
+\[
+V(x) = \gamma\sum_{n=0}^{\infty}\delta(x - na), \qquad a > 0,
+\]
+求发生完全反射的动量值。
+\end{problem}
+
+\begin{solution}
+在 $x \ge 0$ 区域，势场是周期为 $a$ 的半无限周期性 $\delta$ 势垒（半无限 Kronig--Penney 模型）：
+\[
+V(x) = \gamma\sum_{n=0}^{\infty}\delta(x - na), \qquad a > 0.
+\]
+设入射粒子动量 $p = \hbar k > 0$，能量 $E = \frac{\hbar^2 k^2}{2m} > 0$，并记无量纲参数
+\[
+\lambda = \frac{m\gamma}{\hbar^2 k} = \frac{m\gamma}{\hbar p}.
+\]
+
+\textbf{单周期转移矩阵与 Bloch 波矢：}
+在第 $n$ 个周期区间 $na < x < (n+1)a$ 内，波函数是自由平面波的线性叠加：
+\[
+\psi_n(x) = A_n\mathrm{e}^{\mathrm{i}k(x - na)} + B_n\mathrm{e}^{-\mathrm{i}k(x - na)}.
+\]
+利用习题 3.26 中的单 $\delta$ 势垒转移矩阵与自由传播矩阵，相邻两周期的波函数振幅满足递推关系
+\[
+\begin{pmatrix} A_{n+1} \\ B_{n+1} \end{pmatrix} = \mathcal{T} \begin{pmatrix} A_n \\ B_n \end{pmatrix},
+\]
+其中从左向右传播的单周期转移矩阵 $\mathcal{T}$ 为（注意 $\mathcal{T} = (M_\delta P)^{-1}$ 的本征值与 $M_\delta P$ 相同）：
+\[
+\mathcal{T} = \begin{pmatrix} (1 - \mathrm{i}\lambda)\mathrm{e}^{\mathrm{i}ka} & -\mathrm{i}\lambda\mathrm{e}^{-\mathrm{i}ka} \\ \mathrm{i}\lambda\mathrm{e}^{\mathrm{i}ka} & (1 + \mathrm{i}\lambda)\mathrm{e}^{-\mathrm{i}ka} \end{pmatrix}.
+\]
+显然 $\det\mathcal{T} = (1 + \lambda^2) - \lambda^2 = 1$。其迹为
+\[
+\operatorname{Tr}\mathcal{T} = (1 - \mathrm{i}\lambda)\mathrm{e}^{\mathrm{i}ka} + (1 + \mathrm{i}\lambda)\mathrm{e}^{-\mathrm{i}ka}
+= 2\cos(ka) + 2\lambda\sin(ka).
+\]
+
+设 $\mathcal{T}$ 的本征值为 $\mu = \mathrm{e}^{\pm\mathrm{i}Ka}$（$K$ 为 Bloch 波矢），则特征方程 $\mu^2 - (\operatorname{Tr}\mathcal{T})\mu + 1 = 0$ 给出著名的 Kronig--Penney 色散关系：
+\[
+\cos(Ka) = \cos(ka) + \lambda\sin(ka) = \cos(ka) + \frac{m\gamma}{\hbar^2 k}\sin(ka).
+\]
+
+\textbf{完全反射条件（能隙 / 禁带）：}
+\begin{itemize}
+  \item 当 $\left|\cos(ka) + \lambda\sin(ka)\right| \le 1$ 时，$K$ 为实数，本征值 $|\mu| = 1$，波函数在 $x > 0$ 区域为等幅传播的 Bloch 波，存在透射（$R < 1$）；
+  \item 当 $\left|\cos(ka) + \lambda\sin(ka)\right| > 1$ 时，$K$ 为复数（$K = \frac{n\pi}{a} + \mathrm{i}\kappa$，$\kappa > 0$），本征值 $\mu$ 为两个互为倒数的实数 $|\mu_1| < 1 < |\mu_2|$。由无穷远处 $x \to +\infty$ 波函数不能发散的物理边界条件，只能取衰减本征态 $\psi(x + a) = \mu_1\psi(x)$（$|\mu_1| < 1$）。此时周期阵内部没有净概率流传入，故入射波在 $x = 0$ 界面处发生\textbf{完全反射}（$R = 1,\ T = 0$）。
+\end{itemize}
+
+因此，发生完全反射的动量 $p = \hbar k$ 满足条件：
+\[
+\boxed{\left|\cos\frac{pa}{\hbar} + \frac{m\gamma}{\hbar p}\sin\frac{pa}{\hbar}\right| > 1.}
+\]
+
+\textbf{物理讨论：}
+这一条件对应于周期晶格中的电子能量\textbf{禁带（能隙）}。特别地：
+\begin{itemize}
+  \item 若 $\gamma > 0$（排斥势垒），在每个布拉格反射点 $ka = n\pi$（$n = 1, 2, 3, \cdots$）右侧附近，存在一段连续的动量禁带区间发生完全反射，其左边界恰好精确位于 $p = \frac{n\pi\hbar}{a}$；
+  \item 当势垒很弱（$\frac{m\gamma}{\hbar p} \ll 1$）时，禁带宽度很窄，完全反射的动量值近似为 Bragg 条件 $p \approx \frac{n\pi\hbar}{a}$（$n = 1, 2, 3, \cdots$），且第一条禁带中心在 $p \approx \frac{\pi\hbar}{a}$ 附近。
+\end{itemize}
+\end{solution}
